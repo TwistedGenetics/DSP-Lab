@@ -1,0 +1,43 @@
+[build-system]
+# Exact pin so an isolated build is reproducible; the lock files pin the same version.
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsp-lab"
+version = "0.2.0.dev0"
+description = "Twisted Genetics DSP-Lab: independent audio DSP measurement and regression laboratory (M1 core)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Proprietary - Twisted Genetics (licence to be confirmed by owner)" }
+authors = [{ name = "Twisted Genetics" }]
+# Ranges here describe compatibility; the exact, reproducible environment is
+# requirements/runtime.lock.txt and requirements/dev.lock.txt.
+dependencies = [
+    "numpy>=2.0,<3",
+    "scipy>=1.14,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "jsonschema>=4.20",
+]
+
+[project.scripts]
+dsp-lab = "dsp_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers --strict-config"
+markers = [
+    "slow: longer-running analytic fixtures (still mandatory)",
+]
+filterwarnings = [
+    "error",
+]

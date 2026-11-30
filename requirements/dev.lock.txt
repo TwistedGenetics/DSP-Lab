@@ -1,0 +1,18 @@
+# DSP-Lab M1 development/test lock — exact versions, includes the runtime lock.
+# Install with: python -m pip install -r requirements/dev.lock.txt
+-r runtime.lock.txt
+# test runner
+pytest==9.1.1
+iniconfig==2.3.0
+packaging==26.3
+pluggy==1.6.0
+pygments==2.21.0
+colorama==0.4.6 ; sys_platform == "win32"
+# JSON schema validation of reports (tests only)
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.6.3
+attrs==26.1.0
+# build backend used with --no-build-isolation for the editable install
+setuptools==84.2.1
