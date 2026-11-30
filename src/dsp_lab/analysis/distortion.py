@@ -1,8 +1,14 @@
 """Harmonic distortion (DSP-005) and THD+N (DSP-006).
 
 Method (revision 1):
-* f0 from :func:`dsp_lab.analysis.frequency.estimate_frequency`: Hann-weighted
-  one-tone fit, then a Hann-weighted joint fit of fundamental + harmonics.
+* f0 is the INFERRED fundamental from :func:`dsp_lab.analysis.fundamental.infer_fundamental`
+  (LAB-M1-001), not the dominant spectral component: a signal whose 2nd or 3rd
+  harmonic is the strongest component is analysed relative to its true
+  fundamental (THD may exceed 100 %). An ambiguous inference is an ERROR
+  (AMBIGUOUS_FUNDAMENTAL) unless resolved with ``f0_hint``; an absent
+  fundamental (missing-fundamental signal) is an ERROR (NO_FUNDAMENTAL)
+  because THD is undefined without a fundamental. f0 is then refined by a
+  Hann-weighted joint fit of fundamental + all counted harmonics.
 * Harmonic amplitudes A_k from one Hann-weighted linear least-squares fit of
   DC plus harmonics k = 1..K at the fixed f0, where K counts harmonics with
   k*f0 <= band upper edge and k*f0 < Fs/2 (capped by ``max_harmonic``).
@@ -19,6 +25,15 @@ Method (revision 1):
   F3); components of r (noise, non-harmonic tones) within ~2 bins of a band
   edge are still counted partially.
 
+Order limit (LAB-M1-005): THD is LIMITED-ORDER THD over orders 2..K. When the
+cap ``max_harmonic`` excludes in-band orders, the result says so explicitly
+(``thd_is_order_limited``, ``thd_scope``, ``harmonics_in_band``,
+``harmonics_excluded_by_cap``) and reports a spectral estimate of the power in
+the excluded orders (Hann PSD of the fit remainder integrated over +/-3 bins
+around each excluded k*f0, never overlapping the neighbouring order) and the
+derived ``thd_full_band_estimate_ratio``. THD+N is always full-order within
+the band: excluded harmonics remain in the remainder and are band-integrated.
+
 Harmonics above the band or Nyquist are not counted in THD; their aliases,
 if any, fall wherever they fold and are counted only in THD+N if in band.
 Alias identification is M2 scope.
@@ -31,8 +46,9 @@ from dataclasses import dataclass, asdict
 from typing import Any
 
 from dsp_lab import errors
-from dsp_lab.analysis.frequency import estimate_frequency, fit_at_frequency, fit_weights
-from dsp_lab.analysis.spectrum import band_power, power_spectral_density
+from dsp_lab.analysis.frequency import fit_at_frequency, fit_weights, refine_frequency
+from dsp_lab.analysis.fundamental import infer_fundamental
+from dsp_lab.analysis.spectrum import DEFAULT_EDGE_MODE, band_power, power_spectral_density
 from dsp_lab.analysis.validation import as_mono_float64, require_sample_rate
 from dsp_lab.errors import MeasurementError
 
@@ -43,6 +59,7 @@ DEFAULT_MAX_HARMONIC = 50
 THDN_WINDOW = "hann"
 FIT_WEIGHTING = "hann"
 EDGE_REL_TOL = 1e-9
+EXCLUDED_ORDER_HALF_WIDTH_BINS = 3
 
 
 @dataclass(frozen=True)
@@ -68,6 +85,20 @@ class DistortionResult:
     thdn_percent: float
     thdn_db: float
     band_hz: tuple[float, float]
+    thd_scope: str
+    thd_order_limit: int
+    harmonics_in_band: int
+    thd_is_order_limited: bool
+    excluded_harmonics_power_ratio: float
+    excluded_harmonics_estimate_method: str
+    thd_full_band_estimate_ratio: float
+    thd_full_band_estimate_db: float
+    fundamental_status: str
+    fundamental_presence: str
+    strongest_harmonic_order: int
+    band_edge_mode: str
+    fit_diagnostics: dict
+    fundamental_inference: dict
     remainder_band_power: float
     fit_weighting: str
     residual_window: str
@@ -104,6 +135,7 @@ def measure_distortion(
     band: tuple[float, float] | None = None,
     f0_hint: float | None = None,
     max_harmonic: int = DEFAULT_MAX_HARMONIC,
+    edge_mode: str = DEFAULT_EDGE_MODE,
 ) -> DistortionResult:
     fs = require_sample_rate(fs)
     a = as_mono_float64(x, min_length=64)
@@ -113,9 +145,22 @@ def measure_distortion(
     if not (isinstance(max_harmonic, int) and max_harmonic >= 2):
         raise MeasurementError(errors.BAD_ARGUMENT, f"max_harmonic must be an integer >= 2, got {max_harmonic!r}")
 
-    # Stage 1: one-tone fit locates the fundamental.
-    freq = estimate_frequency(a, fs, f0_hint=f0_hint, weighting=FIT_WEIGHTING)
-    f0 = freq.frequency_hz
+    # Stage 1: infer the fundamental from the harmonic structure (not the dominant peak).
+    fund = infer_fundamental(a, fs, f0_hint=f0_hint, f_min=0.0, weighting=FIT_WEIGHTING)
+    if fund.status == "ambiguous":
+        raise MeasurementError(
+            errors.AMBIGUOUS_FUNDAMENTAL,
+            f"fundamental is ambiguous: {fund.fundamental_hz:.6g} Hz vs "
+            + ", ".join(f"{alt['frequency_hz']:.6g} Hz" for alt in fund.alternatives)
+            + "; supply a fundamental hint",
+            selected_hz=fund.fundamental_hz, alternatives=fund.alternatives)
+    if fund.presence == "missing":
+        raise MeasurementError(
+            errors.NO_FUNDAMENTAL,
+            f"fundamental {fund.fundamental_hz:.6g} Hz is absent (missing-fundamental signal, level "
+            f"{fund.fundamental_level_db_re_strongest} dB re strongest harmonic); THD is undefined",
+            inferred_fundamental_hz=fund.fundamental_hz)
+    f0 = fund.fundamental_hz
     if not (lo <= f0 <= hi):
         raise MeasurementError(errors.OUT_OF_BAND, f"fundamental {f0:.6g} Hz outside band [{lo}, {hi}] Hz",
                                fundamental_hz=f0)
@@ -128,10 +173,12 @@ def measure_distortion(
     while (k_band + 1) * f0 <= hi * (1.0 + EDGE_REL_TOL) and (k_band + 1) * f0 < (fs / 2.0) * (1.0 - EDGE_REL_TOL):
         k_band += 1
     k_used = min(k_band, max_harmonic)
-    # Stage 2: joint fundamental + harmonics fit.
+    w = fit_weights(FIT_WEIGHTING, a.size)
+    # Stage 2: joint fundamental + counted harmonics fit (f0 is already accurate to
+    # far better than the +/-0.25/K bin search window).
     if k_used > 1:
-        f0 = estimate_frequency(a, fs, f0_hint=f0, n_harmonics=k_used, weighting=FIT_WEIGHTING).frequency_hz
-    fit, coef, rest = fit_at_frequency(a, fs, f0, k_used, fit_weights(FIT_WEIGHTING, a.size))
+        f0, _ = refine_frequency(a, fs, f0, k_used, w, 0.25 / k_used)
+    fit, coef, rest = fit_at_frequency(a, fs, f0, k_used, w)
 
     a1 = fit.amplitudes[0]
     if a1 <= 0.0:
@@ -144,9 +191,21 @@ def measure_distortion(
 
     # THD+N: fitted in-band harmonics plus band-integrated remainder.
     psd = power_spectral_density(rest, fs, THDN_WINDOW)
-    p_rest = band_power(psd, lo, hi)
+    p_rest = band_power(psd, lo, hi, edge=edge_mode)
     fund_rms = a1 / math.sqrt(2.0)
     thdn = thdn_from_parts(fit.amplitudes, p_rest)
+
+    # Orders excluded by the cap: spectral estimate of their power (LAB-M1-005).
+    excluded_power = 0.0
+    df = fs / a.size
+    half = min(EXCLUDED_ORDER_HALF_WIDTH_BINS, max(0, int((f0 / df - 1.0) // 2)))
+    for k in range(k_used + 1, k_band + 1):
+        kc = int(round(k * f0 / df))
+        lo_b, hi_b = max(kc - half, 0), min(kc + half, psd.values.size - 1)
+        excluded_power += float(sum(psd.values[lo_b:hi_b + 1])) * df
+    excluded_ratio = excluded_power / (fund_rms * fund_rms)
+    thd_full = math.sqrt(thd * thd + excluded_ratio)
+    limited = k_band > k_used
 
     return DistortionResult(
         fundamental_hz=f0,
@@ -162,6 +221,22 @@ def measure_distortion(
         thdn_percent=100.0 * thdn,
         thdn_db=_ratio_db(thdn),
         band_hz=(float(lo), float(hi)),
+        thd_scope=(f"orders 2..{k_used} of {k_band} in-band orders" + (f" (limited by max_harmonic={max_harmonic})"
+                                                                         if limited else " (all in-band orders)")),
+        thd_order_limit=k_used,
+        harmonics_in_band=k_band - 1,
+        thd_is_order_limited=limited,
+        excluded_harmonics_power_ratio=excluded_ratio,
+        excluded_harmonics_estimate_method=(f"Hann PSD of fit remainder integrated over +/-{half} bins around "
+                                            f"each excluded order" if limited else "none excluded"),
+        thd_full_band_estimate_ratio=thd_full,
+        thd_full_band_estimate_db=_ratio_db(thd_full),
+        fundamental_status=fund.status,
+        fundamental_presence=fund.presence,
+        strongest_harmonic_order=fund.strongest_harmonic_order,
+        band_edge_mode=edge_mode,
+        fit_diagnostics=fit.diagnostics.to_dict() if fit.diagnostics else {},
+        fundamental_inference={k: v for k, v in fund.to_dict().items() if k not in ("parameters",)},
         remainder_band_power=p_rest,
         fit_weighting=FIT_WEIGHTING,
         residual_window=THDN_WINDOW,
