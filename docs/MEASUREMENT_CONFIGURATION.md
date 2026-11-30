@@ -172,7 +172,24 @@ File `measurement-config-3.0.0.json`, SHA-256 `4d73289714cd22e62bfa89199d944d91a
 | `…transfer.min_common_coverage` | 0.9 | LAB-M2-005 | Fraction of the primary estimate's valid bins that must also be valid in the evidence estimate before a deviation is judged |
 | `method_defaults.transfer.tail_window_samples` | 256 | LAB-M2-007 | Short-window RMS in the tail: 5.3 ms at 48 kHz, the scale of a discrete early reflection or a short burst |
 
-**Default version — pending decision D7.** On `development/m2-advanced` the default is 3.0.0, because the corrected transfer methods cannot run under 2.0.0. This departs from step 5 below (default changes need owner approval) until the product owner decides D7 (`docs/governance/OWNER_DECISIONS.md`, LIM-59). No approval entry exists for 3.0.0; its status says so.
+**Default version — decided (D7).** On `development/m2-advanced` the default was moved to 3.0.0 because the corrected transfer methods cannot run under 2.0.0. This departed from step 5 below until the product owner approved 3.0.0 as the M2 development default on 2026-11-30 (OWNER-021, decision D7), with the seven new settings accepted provisionally pending formal measurement uncertainty analysis. The approval is recorded in `approvals.json`. 3.0.0 has since been succeeded as default by 4.0.0 (OWNER-023); its approval stands.
+
+## Version 4.0.0 (M2.1 engineering decisions E2, E3)
+
+File `measurement-config-4.0.0.json`, SHA-256 `1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14` (canonical JSON), config_id `dsp-lab-m2`. **Default on `development/m2-advanced`, authorised by the product owner subject to successful validation (OWNER-023)**; recorded in `approvals.json`. Configurations 1.0.0, 2.0.0 and 3.0.0 are unchanged (files, hashes, approvals OWNER-004, OWNER-015/016, OWNER-021).
+
+**Compatibility.** Every 3.0.0 setting is present with an identical value (`test_config_4_0_0_is_a_strict_superset_of_3_0_0`); no existing tolerance or threshold changed. All 296 measured values of the 65 M1 cases are identical under 1.0.0 and 4.0.0 and identical to those of `eec62d4`.
+
+**Why a major version.** Both new keys are required (`config.REQUIRED_FROM_MAJOR[4]`): the analyzer reads the qualification limit, and the lab cases read the accuracy requirement. Under 3.0.0 the qualification would stop with `CONFIG_INVALID` instead of using a hidden default.
+
+**New settings** (both provisional engineering values pending formal measurement uncertainty analysis; derivations in `MEASUREMENT_MATHEMATICS.md` "Engineering decisions E1–E3"):
+
+| Setting | Value | Category | Meaning and justification |
+|---|---|---|---|
+| `measurement_validity.transfer.max_ir_ramp_wrap_sensitivity_samples` | 1e-6 samples | measurement validity | **Qualification criterion (E3), not an error bound.** An IR-ramp group-delay bin from periodic or Welch data is reported only when its wrap bound w_k = N·‖h(\|t\| > N/4)‖₁/\|H_k\| — an exact upper bound on how much the value changes when the samples the data cannot place are moved by one period — is at most this. Equal by design to the accuracy claimed for the IR ramp (`gd_ir_ramp_samples`): a value that may change by more than its claimed accuracy cannot be shown to meet the claim. Unqualified bins carry no value; raw values are kept |
+| `analyzer_tolerances.values.gd_absolute_numerical_accuracy_samples` | 1e-6 samples | analyzer tolerance | **Numerical accuracy requirement for absolute group-delay claims in the lab cases (E2).** A fixed number of samples, so a finer DFT grid cannot loosen it (the derived implementation bound `tf_phase_rad / dw` grows with N and is kept only for the implementation check). Predicted rounding ≤ 7.4e-10 samples at N = 2^20; worst measured 2.2e-11. Not a measurement accuracy: no total accuracy is claimed |
+
+Both values are tested one ulp below, at and one ulp above (`tests/negative/test_e2_e3_thresholds.py`).
 
 ## Using a configuration
 

@@ -1,0 +1,62 @@
+[Archived verbatim by the implementer. Received as a chat message from the product owner on 2026-11-30 at 21:38 Europe/London (UTC+00:00). Bullet markers reproduced as "* ". Not edited.]
+
+DSP-Lab — Owner Decisions D7/D8 and Independent Engineering Direction
+ChatGPT has inspected the M2.1 corrective-action completion report, implementation commit 6f4ccf3 and completion report commit c29dc33.
+The successful CI runs 46512999470 and 46515359685 have been independently verified on GitHub.
+The corrective-action implementation and reported 661 automated tests and 109 laboratory validation cases represent substantial progress.
+D7 — Configuration 3.0.0
+APPROVED as the M2 development default.
+The seven new measurement validity settings are accepted provisionally, pending formal measurement uncertainty analysis.
+Preserve configurations 1.0.0 and 2.0.0, their hashes, approvals and historical evidence.
+Configuration approval does not constitute product acceptance or approval of a measurement baseline.
+D8 — Bit-identical deterministic repeats
+A bit-identical result must not automatically disqualify two genuinely independent deterministic software renders.
+However, submitting the same capture twice must not count as independent evidence.
+For now, retain the existing unverified classification when independent provenance cannot be established.
+Add a future integration requirement for independently executed deterministic renders with recorded:
+
+* Unique execution identifiers.
+* Source and binary hashes.
+* Stimulus hashes.
+* Processing state and reset conditions.
+* Random seeds where applicable.
+* Sample rate and block size.
+* Render execution provenance.
+* Output hashes.
+
+Do not artificially introduce noise solely to make otherwise identical renders distinguishable.
+Verified independent deterministic renders may eventually count as repeatability evidence, but not as proof of general time invariance or linearity.
+Independent engineering decisions
+E1 — LAB-TF-011 notch FFT grid
+Retain the original documented grid for the historical regression fixture.
+Add a separate finer-grid characterization fixture so the known near-null numerical sensitivity is not hidden.
+Do not widen the historical tolerance.
+Investigate a condition-dependent or per-bin error estimate during the appropriate uncertainty-analysis stage.
+E2 — Phase-difference group-delay tolerance
+Retain the mathematically derived tf_phase_rad / dw implementation-error bound.
+Distinguish implementation error from discretisation error and total measurement error.
+Add a separately defined accuracy requirement in samples where an absolute group-delay accuracy claim is made.
+Do not allow increased FFT resolution to silently weaken an advertised measurement accuracy requirement.
+E3 — IR-ramp wrap sensitivity
+Wrap sensitivity must influence the measurement validity or qualification status.
+A result that cannot satisfy its claimed numerical accuracy must not be presented as a trusted measurement merely because the calculation completed successfully.
+Do not interpret the wrap-sensitivity diagnostic as a mathematically guaranteed error bound unless this has been demonstrated.
+Investigate a conservative rejection or qualification policy, with explicit limitations.
+Preserve raw diagnostic results.
+Add independent fixtures for:
+
+* High-Q filters.
+* Long-decay all-pass filters.
+* Circularly aliased responses.
+* Delayed secondary arrivals.
+* Near-null response bins.
+
+Any new configured threshold requires documented justification and appropriate configuration versioning.
+E4 — Formal M2.1 acceptance
+Formal acceptance remains pending ChatGPT's independent corrective-action review.
+Do not begin M2.2.
+Record the owner decisions and respond to E1–E3 with the proposed bounded corrections and supporting mathematical evidence.
+Preserve the existing corrective-action evidence and implementation history.
+Do not modify Paula's Revenge or any other product repository.
+Do not merge into main.
+Stop at the independent M2.1 acceptance checkpoint.

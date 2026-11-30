@@ -23,15 +23,16 @@ from dsp_lab import config, errors
 from dsp_lab.analysis import impulse, linearity, transfer
 from dsp_lab.reference import transfer as R
 from dsp_lab.runner.cases import K, T, TK
-from dsp_lab.runner.cases_m2_1 import (FS, J_CPLX, J_GD, J_IR, J_RAMP, conditioned, exact, multisine_period,
-                                       tf_checks)
+from dsp_lab.runner.cases_m2_1 import (FS, J_CPLX, J_IR, J_RAMP, conditioned, exact, ir_check,
+                                       multisine_period, tf_checks)
 from dsp_lab.runner.framework import CaseBody, case, check, expect_error
 from dsp_lab.signals import generators as gen
 from dsp_lab.signals import processors as P
 
 DSP_ALL = ("DSP-001", "DSP-002", "DSP-003", "DSP-004")
-J_FLOAT = ("Pure delay: the measured group delay is D up to float64 rounding of the FFT; same bound as the "
-           "phase-difference implementation check (tf_phase_rad / dw).")
+J_ABS = ("Absolute group-delay claim (E2): a pure delay has no discretisation error, so the measured delay must equal "
+         "D to the fixed numerical accuracy requirement gd_absolute_numerical_accuracy_samples, which does not "
+         "depend on the DFT grid (predicted rounding <= ~1e-9 samples for N <= 2^20).")
 
 
 def _centred_reference(m: int, n_fft: int) -> int:
@@ -54,28 +55,43 @@ def _median_gd(g: transfer.GroupDelay) -> float | None:
 
 def _ramp_self_report(est: transfer.TransferEstimate, taufun, label: str, aliasing: bool, why: str
                       ) -> tuple[list[Any], dict[str, Any]]:
-    """IR-ramp validity by construction (D6). ``aliasing`` is decided from the closed-form response (does it decay
-    within a quarter period?), never from the analyzer's output. Not aliasing: the wrap sensitivity the analyzer
-    reports must be within the ramp bound (the accuracy check itself is in tf_checks). Aliasing: the analyzer must
-    flag the ramp (sensitivity above the bound) and the flag must cover the actual error."""
+    """IR-ramp qualification by construction (E3). ``aliasing`` is decided from the closed-form response (does it
+    decay within a quarter period?), never from the analyzer's output.
+    Not aliasing: every computed bin must be qualified. Aliasing: the result must not be qualified as a whole, no
+    unqualified bin may carry a reported value, and the raw values must be preserved. The ratio of the actual error
+    to the wrap sensitivity is recorded as an observation only: the sensitivity is not an error bound."""
     g = est.group_delay("ir-ramp")
-    sens = g.ambiguity.get("wrap_sensitivity_samples")
+    q = g.qualification
+    sens = g.wrap_sensitivity_samples
+    wb = g.wrap_bound_samples
     tau = taufun(est.omega)
-    ok = np.isfinite(g.samples)
-    err = float(np.max(np.abs(g.samples[ok] - tau[ok])))
-    bound = K("gd_ir_ramp_samples")
-    meas = {f"{label}: ir_ramp_wrap_sensitivity_samples": sens, f"{label}: ir_ramp_actual_error_samples": err}
+    raw = g.raw_samples
+    ev = np.isfinite(raw)
+    err = np.abs(raw - tau)
+    qmask = np.isfinite(g.samples)
+    meas = {f"{label}: ir_ramp_qualification": q,
+            f"{label}: ir_ramp_actual_error_max_samples": float(np.max(err[ev])),
+            f"{label}: ir_ramp_actual_error_max_on_qualified_bins": float(np.max(err[qmask])) if np.any(qmask) else None,
+            f"{label}: ir_ramp_actual_error_over_wrap_sensitivity_max (observation, not a bound)":
+                float(np.max(err[ev] / np.maximum(sens[ev], np.finfo(float).tiny)))}
     if not aliasing:
-        return [exact(f"{label}: IR-ramp wrap sensitivity within the ramp bound (response decays within P/4)",
-                      sens is not None and sens <= bound, True)], meas
-    return [exact(f"{label}: IR ramp flags itself - wrap sensitivity above the ramp bound ({why})",
-                  sens is not None and sens > bound, True),
-            exact(f"{label}: reported wrap sensitivity covers the actual IR-ramp error",
-                  sens is not None and err <= sens, True)], meas
+        return [exact(f"{label}: IR ramp qualified on every computed bin (response decays within P/4)",
+                      q.get("status"), "qualified")], meas
+    lim = q.get("limit_samples")
+    unq = ev & ~(wb <= lim)
+    return [exact(f"{label}: IR ramp not qualified as a whole ({why})",
+                  q.get("status") in ("unqualified", "partially_qualified"), True),
+            exact(f"{label}: no unqualified bin carries a reported group delay",
+                  bool(np.all(~np.isfinite(g.samples[unq]))), True),
+            exact(f"{label}: raw IR-ramp values preserved on every computed bin",
+                  int(np.count_nonzero(np.isfinite(raw))), q.get("bins_evaluated"), "bins")], meas
 
 
-def _gd_abs_error(g: transfer.GroupDelay, d: float) -> float:
-    v = g.samples[np.isfinite(g.samples)]
+def _gd_abs_error(g: transfer.GroupDelay, d: float, raw: bool = False) -> float:
+    """Max |tau - d| over the reported (trusted) values, or over every computed value when ``raw`` is set
+    (used where a fixture verifies the computation itself on values the analyzer does not qualify)."""
+    src = g.raw_samples if raw and g.raw_samples is not None else g.samples
+    v = src[np.isfinite(src)]
     return float(np.max(np.abs(v - d))) if v.size else math.inf
 
 
@@ -102,7 +118,7 @@ def tf_periodic_ambiguity() -> CaseBody:
             checks.append(exact(f"D = {d}, {method}: reported as not absolute", g.absolute, False))
             checks.append(exact(f"D = {d}, {method}: modulus = period", g.modulus_samples, float(per), "samples"))
             checks.append(check(f"D = {d}, {method}: value = D mod P = {d0}", "samples", _gd_abs_error(g, d0), None,
-                                T("max", K("tf_phase_rad") / dw, "samples", J_FLOAT, key="tf_phase_rad / dw"),
+                                TK("max", "gd_absolute_numerical_accuracy_samples", "samples", J_ABS),
                                 "D mod P (construction)"))
         ir = impulse.deconvolve(est)
         checks.append(exact(f"D = {d}: circular IR peak at D mod P", ir.diagnostics["peak_time_samples"], d0,
@@ -125,7 +141,7 @@ def tf_periodic_ambiguity() -> CaseBody:
             g = est.group_delay(method)
             checks.append(exact(f"aperiodic D = {d}, {method}: absolute", g.absolute, True))
             checks.append(check(f"aperiodic D = {d}, {method}: value = D", "samples", _gd_abs_error(g, d), None,
-                                T("max", K("tf_phase_rad") / dwa, "samples", J_FLOAT, key="tf_phase_rad / dw"),
+                                TK("max", "gd_absolute_numerical_accuracy_samples", "samples", J_ABS),
                                 "D (construction)"))
     return CaseBody({"stimulus": f"periodic multisine P = {per}, {warm} warm-up + 4 analysed periods; aperiodic "
                      f"unit impulse, L = {L}", "delays": [d0, d0 + per, d0 + 2 * per], "fs": FS},
@@ -154,7 +170,7 @@ def tf_pd_range() -> CaseBody:
         exact("revision-1 grid: phase-difference modulus N", pd_s.modulus_samples, float(n_small), "samples"),
         check(f"revision-1 grid: phase-difference value is the alias D - N = {alias}", "samples",
               _gd_abs_error(pd_s, alias), None,
-              T("max", K("tf_phase_rad") / dw_small, "samples", J_FLOAT, key="tf_phase_rad / dw"),
+              TK("max", "gd_absolute_numerical_accuracy_samples", "samples", J_ABS),
               "D - N (construction)"),
         exact("revision-1 grid: IR ramp absolute (time index covers the capture window)", rp_s.absolute, True),
         check("revision-1 grid: IR ramp value = D", "samples", _gd_abs_error(rp_s, d), None,
@@ -162,7 +178,7 @@ def tf_pd_range() -> CaseBody:
         exact("default grid: N >= 4 max(len x, len y)", dflt.n_fft >= 4 * max(nx, ny), True),
         exact("default grid: phase-difference absolute", pd_d.absolute, True),
         check("default grid: phase-difference value = D", "samples", _gd_abs_error(pd_d, d), None,
-              T("max", K("tf_phase_rad") / dw_dflt, "samples", J_FLOAT, key="tf_phase_rad / dw"),
+              TK("max", "gd_absolute_numerical_accuracy_samples", "samples", J_ABS),
               "D (construction)"),
     ]
     return CaseBody({"stimulus": f"unit impulse, len x = {nx}", "capture": f"len y = {ny}, pure delay D = {d}",
@@ -200,9 +216,11 @@ def tf_signed_index() -> CaseBody:
     d = (per - 1) // 2
     est = transfer.estimate_periodic(xp, P.delay(np.tile(xp, 5), d), FS)
     g = est.group_delay("ir-ramp")
-    checks.append(check(f"periodic P = {per}, D = {d}: IR-ramp delay +{d} (not {d - per})", "samples",
-                        _gd_abs_error(g, d), None, TK("max", "gd_ir_ramp_samples", "samples", J_RAMP),
-                        "construction"))
+    checks.append(check(f"periodic P = {per}, D = {d}: IR-ramp delay +{d} (not {d - per}), computed values",
+                        "samples", _gd_abs_error(g, d, raw=True), None,
+                        TK("max", "gd_ir_ramp_samples", "samples", J_RAMP), "construction"))
+    checks.append(exact(f"periodic P = {per}, D = {d} > P/4: IR ramp not qualified (assignment ambiguous, E3)",
+                        g.qualification.get("status"), "unqualified"))
     checks.append(exact(f"periodic P = {per}: no midpoint note for odd N", "midpoint_sample" in g.ambiguity, False))
     xp8 = multisine_period(4096)[2]
     ge = transfer.estimate_periodic(xp8, np.tile(xp8, 5), FS).group_delay("ir-ramp")
@@ -298,6 +316,20 @@ def tfn_periodic_contract() -> CaseBody:
 
 # ============================================================================ LAB-M2-005: evidence integrity
 
+def measurement_chain(y: np.ndarray, seed: int, rms: float = 1e-7) -> tuple[np.ndarray, np.ndarray]:
+    """Model of a physical acquisition chain (analogue or acoustic capture): every capture - primary, repeat and
+    level alike - carries its own converter noise, white Gaussian at ``rms`` (1e-7 = -140 dBFS, about the floor of a
+    24-bit converter). Returns (capture, independent noise-only capture of the same chain). It models physical
+    captures; it is never used to make deterministic software renders distinguishable (OWNER-022, D8)."""
+    rng = np.random.default_rng(seed)
+    return y + rms * rng.standard_normal(y.size), rms * rng.standard_normal(y.size)
+
+
+def _chain_estimate(x: np.ndarray, y: np.ndarray, seed: int, n_fft: int | None = None) -> transfer.TransferEstimate:
+    cap, nz = measurement_chain(y, seed)
+    return transfer.estimate_aperiodic(x, cap, FS, noise=nz, n_fft=n_fft)
+
+
 def _sweep(n: int = 1 << 14, lo: float = 50.0, hi: float = 20000.0) -> np.ndarray:
     return np.concatenate([gen.faded_exponential_sweep(FS, n, lo, hi, 0.5, 512), np.zeros(1 << 12)])
 
@@ -312,8 +344,11 @@ def tfn_evidence_integrity() -> CaseBody:
     e = transfer.estimate_aperiodic(x, dev(x), FS)
     lo = 0.1 * x
     e_lo = transfer.estimate_aperiodic(lo, dev(lo), FS)
-    noise = 1e-9 * np.random.default_rng(5).standard_normal(x.size)
-    e_rep = transfer.estimate_aperiodic(x, dev(x) + noise, FS)
+    # Genuine evidence: independent captures through a modelled measurement chain (every capture has its own
+    # converter noise and a noise-only reference; no noise is added to a software render to separate it, D8).
+    c_a = _chain_estimate(x, dev(x), 101)
+    c_rep = _chain_estimate(x, dev(x), 102, n_fft=c_a.n_fft)
+    c_lo = _chain_estimate(lo, dev(lo), 103, n_fft=c_a.n_fft)
     other = _sweep(lo=100.0, hi=10000.0)
     e_other = transfer.estimate_aperiodic(other, dev(other), FS)
     xa_band = _sweep(hi=2000.0)
@@ -329,7 +364,7 @@ def tfn_evidence_integrity() -> CaseBody:
         "level stimuli not supplied": linearity.assess(level_pair=(e, e_lo)),
         "bit-identical repeat": linearity.assess(repeat_pair=(e, e), level_pair=(e, e_lo), level_stimuli=(x, lo)),
         "repeat with no common valid band": linearity.assess(repeat_pair=(e_a_band, e_b_band)),
-        "genuine repeat and level evidence": linearity.assess(repeat_pair=(e, e_rep), level_pair=(e, e_lo),
+        "genuine repeat and level evidence": linearity.assess(repeat_pair=(c_a, c_rep), level_pair=(c_a, c_lo),
                                                               level_stimuli=(x, lo)),
     }
     st = {k: {n: t.get("status") for n, t in a.tests.items()} for k, a in cases.items()}
@@ -365,8 +400,43 @@ def tfn_evidence_integrity() -> CaseBody:
         exact("genuine evidence: interpretation best_linear_approximation", g.interpretation,
               "best_linear_approximation"),
     ]
-    return CaseBody({"device": "tanh(x) soft clipper", "stimulus": "faded sweep 50 Hz - 20 kHz, 0.5 peak", "fs": FS},
+    return CaseBody({"device": "tanh(x) soft clipper", "stimulus": "faded sweep 50 Hz - 20 kHz, 0.5 peak", "fs": FS,
+                     "genuine evidence": "independent captures through a measurement chain, noise RMS 1e-7, seeds "
+                     "101-103, noise-only references"},
                     checks, {"x": x}, measurements={k: a.to_dict() for k, a in cases.items()})
+
+
+@case("LAB-TF-036", "Independent captures of an LTI biquad through a modelled measurement chain (own converter noise "
+      "in every capture, noise-only references) are lti_consistent; the same capture submitted twice is an "
+      "unverified repeat (LAB-M2-005, OWNER-022 / D8)", area="TF", kind="analytic", dsp_ids=("DSP-001",),
+      provenance="construction (measurement-chain model)")
+def tf_chain_lti() -> CaseBody:
+    b, a = R.rbj_biquad("peaking", 1000.0, FS, 1.41, 6.0)
+    x = _sweep()
+    lo = 0.1 * x
+    dev = (lambda s: P.iir_filter(b, a, s))
+    c_a = _chain_estimate(x, dev(x), 201)
+    c_rep = _chain_estimate(x, dev(x), 202, n_fft=c_a.n_fft)
+    c_lo = _chain_estimate(lo, dev(lo), 203, n_fft=c_a.n_fft)
+    ok = linearity.assess(repeat_pair=(c_a, c_rep), level_pair=(c_a, c_lo), level_stimuli=(x, lo))
+    twice = linearity.assess(repeat_pair=(c_a, c_a), level_pair=(c_a, c_lo), level_stimuli=(x, lo))
+    w = c_a.omega
+    v = c_a.magnitude_valid
+    href = R.rational_response(b, a, w)
+    checks = [
+        exact("independent chain captures: classification", ok.classification, linearity.LTI_CONSISTENT),
+        exact("independent chain captures: repeat evaluated", ok.tests["repeat"]["status"], linearity.EVALUATED),
+        exact("independent chain captures: level evaluated", ok.tests["level"]["status"], linearity.EVALUATED),
+        exact("same capture submitted twice: repeat unverified", twice.tests["repeat"]["status"], linearity.UNVERIFIED),
+        exact("same capture submitted twice: not lti_consistent", twice.classification,
+              linearity.INSUFFICIENT_EVIDENCE),
+    ]
+    meas = {"assessment": ok.to_dict(), "twice": twice.to_dict(),
+            "max_rel_error_vs_closed_form_valid_bins": float(np.max(np.abs(c_a.H[v] - href[v])) /
+                                                             np.max(np.abs(href[v])))}
+    return CaseBody({"device": "RBJ peaking 1 kHz Q 1.41 +6 dB", "stimulus": "faded sweep, 0.5 and 0.05 peak",
+                     "chain": "white noise RMS 1e-7 per capture, independent noise-only reference, seeds 201-203",
+                     "fs": FS}, checks, {"x": x}, measurements=meas)
 
 
 # ============================================================================ LAB-M2-007: truncation
@@ -546,7 +616,8 @@ def tf_grid_coverage() -> CaseBody:
         v = g.seconds[np.isfinite(g.seconds)]
         dw = 2.0 * math.pi / est.n_fft
         checks.append(check(f"Fs = {fs:g}: group delay {d} samples = {d}/Fs s", "s", float(np.max(np.abs(v - d / fs))),
-                            None, T("max", K("tf_phase_rad") / dw / fs, "s", J_GD, key="tf_phase_rad / dw / Fs"),
+                            None, T("max", K("gd_absolute_numerical_accuracy_samples") / fs, "s", J_ABS,
+                                   key="gd_absolute_numerical_accuracy_samples / Fs"),
                             "D / Fs (construction)"))
         checks.append(exact(f"Fs = {fs:g}: bin width Fs / P", est.sample_rate / est.n_fft, fs / 4096, "Hz"))
     return CaseBody({"periods": [1001, 4095, 4800, 3000], "rates_hz": [44100, 96000, 192000],
@@ -565,9 +636,11 @@ def tf_near_half() -> CaseBody:
     for d, want in ((2047, 2047.0), (2048, -2048.0), (1023, 1023.0)):
         est = transfer.estimate_periodic(xp, P.delay(x, d), FS)
         g = est.group_delay("ir-ramp")
-        checks.append(check(f"D = {d}: IR ramp gives {want:g} (signed representative modulo P)", "samples",
-                            _gd_abs_error(g, want), None, TK("max", "gd_ir_ramp_samples", "samples", J_RAMP),
-                            "modular reference"))
+        checks.append(check(f"D = {d}: IR ramp gives {want:g} (signed representative modulo P), computed values",
+                            "samples", _gd_abs_error(g, want, raw=True), None,
+                            TK("max", "gd_ir_ramp_samples", "samples", J_RAMP), "modular reference"))
+        checks.append(exact(f"D = {d}: IR-ramp qualification ({'inside' if d < per // 4 else 'beyond'} P/4)",
+                            g.qualification.get("status"), "qualified" if d < per // 4 else "unqualified"))
         pd = est.group_delay("phase-difference")
         n_pd = int(np.count_nonzero(np.isfinite(pd.samples)))
         if d >= per // 4:
@@ -576,7 +649,7 @@ def tf_near_half() -> CaseBody:
         else:
             dw = 2.0 * math.pi / per
             checks.append(check(f"D = {d} < P/4: phase-difference value", "samples", _gd_abs_error(pd, d), None,
-                                T("max", K("tf_phase_rad") / dw, "samples", J_FLOAT, key="tf_phase_rad / dw"),
+                                TK("max", "gd_absolute_numerical_accuracy_samples", "samples", J_ABS),
                                 "construction"))
     b, a = R.rbj_biquad("highpass", 15000.0, FS, 0.707)
     est = transfer.estimate_periodic(xp, P.iir_filter(b, a, x), FS)
@@ -645,3 +718,202 @@ def tf_short_long() -> CaseBody:
             checks.append(exact(f"L = {L}, {method}: absolute", est.group_delay(method).absolute, True))
     return CaseBody({"device": f"one-pole low-pass a = {a}", "lengths": [256, 1 << 18], "fs": FS}, checks, {},
                     measurements=meas)
+
+
+# ============================================================================ E1: near-null characterisation
+
+@case("LAB-TF-035", "Characterisation (E1): the LAB-TF-011 notch (RBJ 1 kHz, Q 5) on the revision-2 default grid "
+      "N = 2^17. The IR-ramp error stays within its bound except on the two bins straddling the unit-circle zero, "
+      "where the near-null rounding is largest; the values are recorded, the historical bound is not widened",
+      area="TF", kind="analytic", dsp_ids=("DSP-002", "DSP-004"),
+      provenance="reference.transfer.rational_group_delay (direct summation); zero location by construction")
+def tf_notch_fine_grid() -> CaseBody:
+    from dsp_lab.runner.cases_m2_1 import N_IMP, aperiodic_run, impulse_stimulus
+    b, a = R.rbj_biquad("notch", 1000.0, FS, 5.0, 0.0)
+    out: dict[str, Any] = {}
+    checks: list[Any] = []
+    for label, n_fft in (("documented grid N = 2^16", N_IMP), ("default grid", None)):
+        x, y, est = aperiodic_run(lambda s: P.iir_filter(b, a, s), n_fft=n_fft)
+        w = est.omega
+        tau = R.rational_group_delay(b, a, w)
+        cond = conditioned(est, R.rational_response(b, a, w))
+        g = est.group_delay("ir-ramp")
+        err = np.where(np.isfinite(g.samples) & cond, np.abs(g.samples - tau), 0.0)
+        k0 = 1000.0 * est.n_fft / FS
+        near = np.zeros(est.bins, dtype=bool)
+        near[[int(math.floor(k0)), int(math.ceil(k0))]] = True
+        kmax = int(np.argmax(err))
+        kf = int(round(1004.8828125 * est.n_fft / FS))
+        out[label] = {"n_fft": est.n_fft, "worst_error_samples": float(err[kmax]), "worst_bin": kmax,
+                      "worst_bin_hz": kmax * FS / est.n_fft, "worst_bin_from_zero_bins": kmax - k0,
+                      "abs_H_db_at_worst_bin": 20.0 * math.log10(abs(est.H[kmax])),
+                      "max_error_away_from_the_two_bins_samples": float(np.max(err[~near])),
+                      "error_at_1004.8828125_hz": float(err[kf]),
+                      "qualification": g.qualification.get("status")}
+        if n_fft is None:
+            checks += [
+                exact("default grid: N = 2^17", est.n_fft, 1 << 17, "samples"),
+                check("default grid: IR-ramp error away from the two bins straddling the zero", "samples",
+                      float(np.max(err[~near])), None, TK("max", "gd_ir_ramp_samples", "samples", J_RAMP),
+                      "closed form (direct summation)"),
+                exact("default grid: the largest IR-ramp error is on a bin straddling the zero (near-null rounding)",
+                      bool(near[kmax]), True),
+                exact("aperiodic capture: no circular assignment, qualification not required",
+                      g.qualification.get("status"), "not_required"),
+            ]
+    return CaseBody({"device": "RBJ notch f0 = 1 kHz, Q = 5", "record": "unit impulse, 2^15 samples", "fs": FS},
+                    checks, {}, measurements=out)
+
+
+# ============================================================================ E3: IR-ramp qualification fixtures
+
+def _echo_device(taps: list[tuple[int, float]]):
+    return (lambda s: P.echoes(s, taps, 0.0))
+
+
+@case("LAB-TF-037", "IR-ramp qualification with delayed secondary arrivals (E3): direct path at 37 and an echo at 537 "
+      "(inside P/4) are qualified and accurate; an echo at 1537 (between P/4 and P/2) cannot be told from one at "
+      "1537 - P, so the result is not qualified and carries no value, while its raw values are kept; an aperiodic "
+      "capture of the same device is absolute and accurate", area="TF", kind="analytic",
+      dsp_ids=("DSP-002", "DSP-004"), provenance="reference.transfer.echo_coefficients + rational_group_delay")
+def tf_secondary_arrivals() -> CaseBody:
+    per = 4096
+    _, _, xp = multisine_period(per)
+    x = np.tile(xp, 5)
+    checks: list[Any] = []
+    meas: dict[str, Any] = {}
+    for d2, qualified in ((537, True), (1537, False)):
+        taps = [(37, 1.0), (d2, 0.5)]
+        bref = R.echo_coefficients(taps, 0.0)
+        est = transfer.estimate_periodic(xp, _echo_device(taps)(x), FS)
+        g = est.group_delay("ir-ramp")
+        tau = R.rational_group_delay(bref, [1.0], est.omega)
+        raw_err = float(np.nanmax(np.abs(g.raw_samples - tau)))
+        meas[f"echo {d2}"] = {"qualification": g.qualification, "raw_error_samples": raw_err}
+        checks.append(check(f"echo at {d2}: computed IR-ramp values vs closed form", "samples", raw_err, None,
+                            TK("max", "gd_ir_ramp_samples", "samples", J_RAMP), "closed form (direct summation)"))
+        if qualified:
+            checks += [exact(f"echo at {d2} (< P/4): qualified", g.qualification.get("status"), "qualified"),
+                       check(f"echo at {d2}: reported values vs closed form", "samples",
+                             float(np.nanmax(np.abs(g.samples - tau))), None,
+                             TK("max", "gd_ir_ramp_samples", "samples", J_RAMP), "closed form")]
+        else:
+            checks += [exact(f"echo at {d2} (P/4 < t < P/2): not qualified", g.qualification.get("status"),
+                             "unqualified"),
+                       exact(f"echo at {d2}: no reported IR-ramp value", int(np.count_nonzero(np.isfinite(g.samples))),
+                             0, "bins"),
+                       exact(f"echo at {d2}: result labelled modulo P", (g.absolute, g.modulus_samples) ==
+                             (False, float(per)), True)]
+    # the ambiguous device captured aperiodically: absolute time axis, no qualification needed, accurate
+    taps = [(37, 1.0), (1537, 0.5)]
+    xi = np.zeros(1 << 13)
+    xi[0] = 1.0
+    ea = transfer.estimate_aperiodic(xi, _echo_device(taps)(xi), FS)
+    ga = ea.group_delay("ir-ramp")
+    tau = R.rational_group_delay(R.echo_coefficients(taps, 0.0), [1.0], ea.omega)
+    checks += [exact("aperiodic capture: absolute, qualification not required",
+                     (ga.absolute, ga.qualification.get("status")) == (True, "not_required"), True),
+               check("aperiodic capture: IR-ramp group delay vs closed form", "samples",
+                     float(np.nanmax(np.abs(ga.samples - tau))), None,
+                     TK("max", "gd_ir_ramp_samples", "samples", J_RAMP), "closed form")]
+    return CaseBody({"P": per, "devices": ["1.0 at 37 + 0.5 at 537", "1.0 at 37 + 0.5 at 1537"], "fs": FS},
+                    checks, {"x_period": xp}, measurements=meas)
+
+
+@case("LAB-TF-038", "Circularly aliased responses (E3): an arrival at P + 100 folds exactly onto t = 100, so the "
+      "wrap criterion qualifies it and the IR-ramp value equals that of the folded device - the criterion is not an "
+      "error bound; only the modulo-P label (absolute: false) and an aperiodic capture reveal the true arrival. A "
+      "feedback comb (D = 1000, g = 0.8) ringing far beyond P is not qualified", area="TF", kind="analytic",
+      dsp_ids=("DSP-002", "DSP-003", "DSP-004"), provenance="reference.transfer (echo and comb closed forms)")
+def tf_circular_aliasing() -> CaseBody:
+    per = 4096
+    _, _, xp = multisine_period(per)
+    checks: list[Any] = []
+    meas: dict[str, Any] = {}
+    taps = [(0, 1.0), (per + 100, 0.5)]
+    folded = [(0, 1.0), (100, 0.5)]
+    x = np.tile(xp, 6)
+    est = transfer.estimate_periodic(xp, _echo_device(taps)(x), FS, warmup_periods=3)
+    g = est.group_delay("ir-ramp")
+    w = est.omega
+    tau_true = R.rational_group_delay(R.echo_coefficients(taps, 0.0), [1.0], w)
+    tau_fold = R.rational_group_delay(R.echo_coefficients(folded, 0.0), [1.0], w)
+    dev_true = float(np.nanmax(np.abs(g.samples - tau_true)))
+    meas["fold"] = {"qualification": g.qualification, "max_deviation_from_absolute_device_samples": dev_true}
+    checks += [
+        exact("arrival at P + 100: wrap criterion qualifies the folded response", g.qualification.get("status"),
+              "qualified"),
+        check("arrival at P + 100: IR-ramp value = group delay of the folded device (1.0 at 0, 0.5 at 100)",
+              "samples", float(np.nanmax(np.abs(g.samples - tau_fold))), None,
+              TK("max", "gd_ir_ramp_samples", "samples", J_RAMP), "closed form of the folded device"),
+        exact("arrival at P + 100: deviation from the absolute device's group delay is large (> 1 sample): the "
+              "qualified value is not within any error bound of the true delay", dev_true > 1.0, True),
+        exact("arrival at P + 100: result labelled modulo P", (g.absolute, g.modulus_samples) == (False, float(per)),
+              True),
+    ]
+    xi = np.zeros(1 << 14)
+    xi[0] = 1.0
+    ea = transfer.estimate_aperiodic(xi, _echo_device(taps)(xi), FS)
+    ga = ea.group_delay("ir-ramp")
+    ir = impulse.deconvolve(ea)
+    checks += [
+        check("aperiodic capture: IR-ramp group delay of the absolute device", "samples",
+              float(np.nanmax(np.abs(ga.samples - R.rational_group_delay(R.echo_coefficients(taps, 0.0), [1.0],
+                                                                       ea.omega)))), None,
+              TK("max", "gd_ir_ramp_samples", "samples", J_RAMP), "closed form"),
+        ir_check("aperiodic capture: IR shows the arrival at P + 100 (closed-form IR)", ir.causal,
+                 R.echo_coefficients(taps, 0.0), ir.diagnostics["regularization_bias_max_valid"]),
+    ]
+    # feedback comb y = x + 0.8 y[n - 1000]: h[1000 m] = 0.8^m, still 0.33 at m = 5 (> P); 10 warm-up periods
+    # bring it to a periodic steady state (period deviation about -87 dB)
+    D, gc = 1000, 0.8
+    ac = np.zeros(D + 1)
+    ac[0], ac[D] = 1.0, -gc
+    xc = np.tile(xp, 14)
+    ec = transfer.estimate_periodic(xp, P.feedback_comb(xc, D, gc), FS, warmup_periods=10)
+    gcmb = ec.group_delay("ir-ramp")
+    raw_err = float(np.nanmax(np.abs(gcmb.raw_samples - R.rational_group_delay([1.0], ac, ec.omega))))
+    meas["comb"] = {"qualification": gcmb.qualification, "raw_error_samples": raw_err}
+    checks += [
+        exact("feedback comb ringing beyond P: not qualified", gcmb.qualification.get("status"), "unqualified"),
+        exact("feedback comb: no reported IR-ramp value", int(np.count_nonzero(np.isfinite(gcmb.samples))), 0, "bins"),
+        exact("feedback comb: raw values kept (and wrong by more than 1 sample)",
+              bool(np.any(np.isfinite(gcmb.raw_samples))) and raw_err > 1.0, True),
+    ]
+    return CaseBody({"P": per, "devices": ["1.0 at 0 + 0.5 at P + 100", "feedback comb D = 1000, g = 0.8"],
+                     "fs": FS}, checks, {"x_period": xp}, measurements=meas)
+
+
+@case("LAB-TF-039", "Near-null response bins (E3): RBJ notch, Q 2, with its unit-circle zero 0.001 bin from bin 85 "
+      "of P = 4096. The wrap bound grows as 1/|H|, so only bin 85 (|H| about -87 dB) is not qualified - and its "
+      "IR-ramp value does miss the IR-ramp bound - while every qualified value meets it", area="TF", kind="analytic",
+      dsp_ids=("DSP-002", "DSP-004"), provenance="reference.transfer.rational_group_delay (direct summation)")
+def tf_near_null_qualification() -> CaseBody:
+    per, q0 = 4096, 2.0
+    k_zero = 85.001
+    f0 = k_zero * FS / per
+    b, a = R.rbj_biquad("notch", f0, FS, q0)
+    _, _, xp = multisine_period(per)
+    est = transfer.estimate_periodic(xp, P.iir_filter(b, a, np.tile(xp, 6)), FS, warmup_periods=2)
+    g = est.group_delay("ir-ramp")
+    q = g.qualification
+    tau = R.rational_group_delay(b, a, est.omega)
+    ev = np.isfinite(g.raw_samples)
+    qm = np.isfinite(g.samples)
+    unq = np.nonzero(ev & ~qm)[0]
+    err = np.abs(g.raw_samples - tau)
+    meas = {"qualification": q, "unqualified_bins": unq.tolist(),
+            "abs_H_db_at_unqualified_bins": [20.0 * math.log10(abs(est.H[k])) for k in unq],
+            "raw_error_at_unqualified_bins_samples": [float(err[k]) for k in unq],
+            "max_error_qualified_bins_samples": float(np.max(err[qm]))}
+    checks = [
+        exact("partially qualified", q.get("status"), "partially_qualified"),
+        exact("the only unqualified bin is the one nearest the zero (bin 85)",
+              unq.size == 1 and int(unq[0]) == 85, True),
+        exact("the rejected value is unreliable: its error exceeds the IR-ramp bound",
+              bool(err[85] > K("gd_ir_ramp_samples")), True),
+        check("qualified bins: IR-ramp value vs closed form", "samples", meas["max_error_qualified_bins_samples"],
+              None, TK("max", "gd_ir_ramp_samples", "samples", J_RAMP), "closed form (direct summation)"),
+    ]
+    return CaseBody({"device": f"RBJ notch f0 = {f0:.6f} Hz (bin {k_zero}), Q = {q0:g}", "P": per,
+                     "warm-up periods": 2, "fs": FS}, checks, {"x_period": xp}, measurements=meas)

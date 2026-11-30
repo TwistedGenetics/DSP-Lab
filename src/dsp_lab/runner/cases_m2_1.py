@@ -176,16 +176,21 @@ def tf_checks(est: transfer.TransferEstimate, Hfun: Callable[[np.ndarray], np.nd
         meas[p + "gd_phase_difference_total_error_samples"] = float(np.max(np.abs(gd.samples[g] - tau[g])))
         meas[p + "gd_bins_evaluated"] = int(np.count_nonzero(g))
         if ramp:
+            # The IR-ramp accuracy check verifies the computation, so it uses every computed value (raw_samples).
+            # Since configuration 4.0.0 (E3) values from circular data are also qualified by their wrap
+            # sensitivity; the status is recorded here and checked in the corrective-action fixtures.
             gr = est.group_delay("ir-ramp")
-            gg = np.isfinite(gr.samples) & cond
-            rerr = float(np.max(np.abs(gr.samples[gg] - tau[gg])))
+            vals = gr.raw_samples if gr.raw_samples is not None else gr.samples
+            gg = np.isfinite(vals) & cond
+            rerr = float(np.max(np.abs(vals[gg] - tau[gg])))
             out.append(check(p + "group delay (IR ramp, Smith) vs analytic group delay", "samples", rerr, None,
                              TK("max", "gd_ir_ramp_samples", "samples", J_RAMP), ref_name + " (tau)"))
             out.append(check(p + "group delay (IR ramp) in seconds vs analytic tau / Fs", "s",
-                             float(np.max(np.abs(gr.seconds[gg] - tau[gg] / FS))), None,
+                             float(np.max(np.abs(vals[gg] / FS - tau[gg] / FS))), None,
                              T("max", K("gd_ir_ramp_samples") / FS, "s", "Same bound as in samples, divided by Fs.",
                                key="gd_ir_ramp_samples / Fs"), ref_name + " (tau / Fs)"))
             meas[p + "gd_ir_ramp_error_samples"] = rerr
+            meas[p + "gd_ir_ramp_qualification"] = gr.qualification.get("status")
     return out, meas
 
 
@@ -762,11 +767,6 @@ def _test(assessment: linearity.LinearityAssessment, name: str, key: str) -> Any
     return (assessment.tests.get(name) or {}).get(key)
 
 
-def _repeat_noise(n: int, amplitude: float = 1e-9, seed: int = 20261130) -> np.ndarray:
-    """Independent capture noise of a repeat capture (fixed seed, Gaussian, RMS ``amplitude``)."""
-    return amplitude * np.random.default_rng(seed).standard_normal(n)
-
-
 def _sweep_level_stimuli(levels=(1.0, 0.1)) -> tuple[np.ndarray, np.ndarray]:
     """The two stimuli of _sweep_pair's level test (linearity method revision 2
     verifies the level difference and the stimulus equivalence from them)."""
@@ -783,20 +783,27 @@ def _sweep_pair(device, levels=(1.0, 0.1)) -> tuple[transfer.TransferEstimate, .
 
 
 @case("LAB-TF-024", "Nonlinear distortion (tanh) is classified level-dependent (best linear approximation, not a "
-      "universal H); an LTI biquad under the same tests is lti_consistent", area="TF", kind="negative",
+      "universal H); an LTI biquad under the same tests shows no level dependence, and its deterministic re-render is "
+      "an unverified repeat, so it is not claimed lti_consistent (OWNER-022, D8)", area="TF", kind="negative",
       dsp_ids=("DSP-001",), provenance="Farina 2000 (harmonic IRs at negative time); Pintelon & Schoukens 2012 (BLA)")
 def tf_nonlinear() -> CaseBody:
     b, a = R.rbj_biquad("peaking", 1000.0, FS, 1.41, 6.0)
-    # The repeat (k = 1) is a second capture: it carries an independent noise realisation at 1e-9 (-180 dB re 1).
-    # A bit-identical re-render is not accepted as repeat evidence by linearity method revision 2 (LAB-M2-005):
-    # it cannot be told apart from one capture submitted twice.
-    lti = _sweep_pair(lambda s, k: P.iir_filter(b, a, s) + (_repeat_noise(s.size) if k == 1 else 0.0))
-    nl = _sweep_pair(lambda s, k: P.soft_clip(s, 1.0) + (_repeat_noise(s.size) if k == 1 else 0.0))
+    # Deterministic software renders, as in eec62d4: the repeat (k = 1) is a second render of the same device and is
+    # bit-identical to the first. Without recorded independent provenance it stays an unverified repeat (OWNER-022,
+    # D8; requirement M2-REQ-008). No noise is added to make the renders distinguishable. The lti_consistent path is
+    # covered by LAB-TF-036 (independent captures through a modelled measurement chain).
+    lti = _sweep_pair(lambda s, _: P.iir_filter(b, a, s))
+    nl = _sweep_pair(lambda s, _: P.soft_clip(s, 1.0))
     res = {}
     for name, (e_a, e_r, e_b) in (("lti", lti), ("tanh", nl)):
         res[name] = linearity.assess(repeat_pair=(e_a, e_r), level_pair=(e_a, e_b), levels_db=(-6.02, -26.02),
                                      sweep_ir=impulse.deconvolve(e_a), level_stimuli=_sweep_level_stimuli())
-    checks = [exact("biquad: classification", res["lti"].classification, linearity.LTI_CONSISTENT),
+    checks = [exact("biquad: classification (unverified deterministic repeat, D8)", res["lti"].classification,
+                    linearity.INSUFFICIENT_EVIDENCE),
+              exact("biquad: repeat status", _test(res["lti"], "repeat", "status"), linearity.UNVERIFIED),
+              exact("biquad: level test evaluated and not exceeded",
+                    (_test(res["lti"], "level", "status"), _test(res["lti"], "level", "exceeded")) ==
+                    (linearity.EVALUATED, False), True),
               exact("tanh: classification", res["tanh"].classification, linearity.LEVEL_DEPENDENT),
               exact("tanh: level test exceeded", _test(res["tanh"], "level", "exceeded"), True),
               exact("tanh: sweep harmonic (negative-time) energy above the limit",
@@ -807,7 +814,7 @@ def tf_nonlinear() -> CaseBody:
                     _test(res["lti"], "sweep_harmonics", "exceeded"), False)]
     return CaseBody({"devices": ["RBJ peaking (LTI control)", "tanh(x)/1 soft clipper"],
                      "stimulus": "faded sweep 50 Hz - 20 kHz at 0.5 and 0.05 peak", "fs": FS,
-                     "repeat": "second capture with independent Gaussian noise, RMS 1e-9, seed 20261130"}, checks, {},
+                     "repeat": "deterministic second render (bit-identical; provenance not recorded)"}, checks, {},
                     measurements={k: v.to_dict() for k, v in res.items()})
 
 

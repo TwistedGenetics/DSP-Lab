@@ -131,7 +131,13 @@ def _corrective_limitations(tv: dict[str, Any], tm: dict[str, Any]) -> list[str]
         "variation exceeds the period-deviation limit (variation slower than the analysed span is not detectable); "
         "repeat and level evidence is validated, and evidence that is rejected, insufficient or unverifiable "
         "(including a bit-identical repeat) gives insufficient_evidence, never a linearity or time-variance claim.",
-    ]
+    ] + ([
+        f"M2.1 engineering decision E3: IR-ramp group delay from periodic or Welch data is reported only on bins whose "
+        f"wrap sensitivity is at most {tv['max_ir_ramp_wrap_sensitivity_samples']:g} samples; other bins carry no "
+        "value (raw values kept). This is a qualification criterion, not an error bound: an arrival folded by a whole "
+        "period is not detected, and the result stays modulo the period. No total measurement accuracy is claimed "
+        "for any group delay (uncertainty not estimated).",
+    ] if "max_ir_ramp_wrap_sensitivity_samples" in tv else [])
 
 
 def _git(*args: str) -> str | None:

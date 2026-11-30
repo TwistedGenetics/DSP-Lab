@@ -19,6 +19,24 @@
       "decided_by": "Product owner (Twisted Genetics)",
       "status": "approved by the product owner as the M2 development default configuration (OWNER-015, 2026-11-30); M2.1 validity thresholds accepted provisionally pending measurement uncertainty analysis (OWNER-016); values remain provisional engineering settings, not standards",
       "record": "docs/governance/OWNER_DECISIONS.md#decisions-owner-015-to-owner-020-m21-engineering-decisions-d1-to-d6"
+    },
+    {
+      "version": "3.0.0",
+      "sha256": "4d73289714cd22e62bfa89199d944d91afbf4a509e7dc66020042d91f5e5f0cd",
+      "decision": "OWNER-021",
+      "date": "2026-11-30",
+      "decided_by": "Product owner (Twisted Genetics)",
+      "status": "approved by the product owner as the M2 development default (OWNER-021, decision D7, 2026-11-30); the seven M2.1 corrective-action validity settings accepted provisionally pending formal measurement uncertainty analysis; configuration approval is not product acceptance or approval of a measurement baseline",
+      "record": "docs/governance/OWNER_DECISIONS.md#decisions-owner-021-to-owner-023-configuration-defaults-and-deterministic-repeats"
+    },
+    {
+      "version": "4.0.0",
+      "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14",
+      "decision": "OWNER-023",
+      "date": "2026-11-30",
+      "decided_by": "Product owner (Twisted Genetics)",
+      "status": "authorised by the product owner as the M2 development default subject to successful validation (OWNER-023, 2026-11-30); the two settings added for engineering decisions E2 and E3 are provisional engineering values pending formal measurement uncertainty analysis; configuration approval is not product acceptance or approval of a measurement baseline",
+      "record": "docs/governance/OWNER_DECISIONS.md#decisions-owner-021-to-owner-023-configuration-defaults-and-deterministic-repeats"
     }
   ]
 }

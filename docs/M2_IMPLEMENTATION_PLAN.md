@@ -226,6 +226,10 @@ Deferred by OWNER-012: polyphonic and perceptual pitch (M2-REQ-007) are not in M
 
 The independent review of `eec62d4` found ten issues (LAB-M2-001…010). They were corrected within M2.1, without starting M2.2, by method revisions 2 of `transfer.h-estimate`, `impulse.response` and `transfer.linearity-assessment`, configuration 3.0.0 (superset of 2.0.0, no value changed), 14 new lab cases (LAB-TF-026…034, LAB-TF-N06…N10) and new pytest regression and mutation tests. The existing case identifiers are kept (OWNER-017). Dispositions, before/after evidence and residual limitations: `docs/reports/M2_1_CORRECTIVE_ACTION_REPORT.md`. Mathematics: `docs/MEASUREMENT_MATHEMATICS.md` "Corrective actions".
 
+## 8b. Owner decisions D7, D8 and engineering decisions E1–E3 (2026-11-30)
+
+Configuration 3.0.0 approved (D7); bit-identical repeats stay unverified, no artificial noise (D8, requirement M2-REQ-008); LAB-TF-011 keeps its grid with a finer-grid characterisation (E1); implementation, discretisation and total group-delay error separated, with a fixed accuracy requirement for absolute claims (E2); IR-ramp values from circular data qualified by their wrap bound (E3). Configuration 4.0.0 is the default (OWNER-023). Response: `docs/reports/M2_1_ENGINEERING_DIRECTION_RESPONSE.md`. Formal M2.1 acceptance pending; M2.2 not started.
+
 ## 9. Risks and open decisions for the reviewer
 
 1. **Default configuration 2.0.0 on the M2 branch** (§4): proposed, with equivalence evidence. The alternative is to keep 1.0.0 as default and require `--config 2.0.0` for M2.1 cases.

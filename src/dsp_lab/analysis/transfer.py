@@ -74,10 +74,20 @@ Revision 2 (M2.1 corrective actions LAB-M2-001, 002, 003, 007, D6):
   capture cannot prove that nothing arrives after its end.
 * Both group-delay methods are reported where applicable (D6, OWNER-020).
 
+Revision 3 (engineering decisions E2, E3; configuration 4.0.0):
+* Every group delay carries an ``error_budget`` that separates implementation
+  error, discretisation error and total measurement error (the last is not
+  estimated, and no accuracy is claimed).
+* IR-ramp values from circular (periodic or Welch) data are qualified per bin
+  by the wrap bound w_k = N ||h(|t| > N/4)||_1 / |H_k| >= the wrap sensitivity
+  s_k (ir_ramp_wrap_sensitivity, ir_ramp_wrap_bound). Bins with w_k above
+  max_ir_ramp_wrap_sensitivity_samples carry no value (NaN); the raw values,
+  s_k and w_k are kept. A qualification criterion, not an error bound.
+
 Thresholds and method parameters come from the active measurement
 configuration (measurement_validity.transfer, method_defaults.transfer;
-configuration 3.0.0 for revision 2); explicit arguments override them and
-every value used is recorded in ``settings``.
+configuration 3.0.0 for revision 2, 4.0.0 for revision 3); explicit arguments
+override them and every value used is recorded in ``settings``.
 """
 
 from __future__ import annotations
@@ -93,7 +103,7 @@ from dsp_lab.analysis.validation import as_mono_float64, require_sample_rate
 from dsp_lab.errors import MeasurementError
 
 METHOD_ID = "transfer.h-estimate"
-METHOD_REVISION = 2
+METHOD_REVISION = 3
 
 # Per-bin reason codes (uint8). 0 = valid for magnitude AND phase.
 VALID = 0
@@ -223,6 +233,7 @@ class TransferEstimate:
         if method == "ir-ramp" and N % 2 == 0 and self.time_window is None:
             res["midpoint_sample"] = {"index": N // 2, "assigned_time": -N // 2,
                                       "note": "for even N the sample at N/2 is equally +N/2 or -N/2"}
+        res["error_budget"] = _error_budget(method, N)
         return res
 
     def group_delay(self, method: str | None = None) -> "GroupDelay":
@@ -234,27 +245,34 @@ class TransferEstimate:
         else:
             raise MeasurementError(errors.BAD_ARGUMENT, f"unknown group-delay method {method!r}")
         amb = self.delay_ambiguity(method)
+        raw = tau.copy()
+        sens = None
+        bound = None
         if method == "ir-ramp" and self.time_window is None:
-            # Wrap sensitivity (LAB-M2-001, D6): circular data do not say whether a sample with |t| > N/4 belongs at
-            # t or at t -/+ N. Re-evaluate with those samples moved by one period; the change bounds how much the
-            # result depends on that arbitrary assignment (rounding level when the response lies in |t| < N/4;
-            # large when the response does not decay within the period - time aliasing).
-            t1 = self.time_index()
-            t2 = t1.copy()
-            outer = np.abs(t1) > self.n_fft / 4.0
-            t2[outer] -= np.sign(t1[outer]) * self.n_fft
-            tau2 = group_delay_ir_ramp(self.H, self.reasons, self.n_fft, t2)
-            ok = np.isfinite(tau) & np.isfinite(tau2)
-            amb["wrap_sensitivity_samples"] = float(np.max(np.abs(tau[ok] - tau2[ok]))) if np.any(ok) else None
-            amb["wrap_sensitivity_note"] = ("max over bins of |tau(centred) - tau(samples beyond N/4 moved by one "
-                                            "period)|; compare with the accuracy needed before relying on the "
-                                            "IR-ramp value")
+            ti = self.time_index()
+            sens = ir_ramp_wrap_sensitivity(self.H, self.reasons, self.n_fft, ti, tau)
+            bound = ir_ramp_wrap_bound(self.H, self.n_fft, ti)
+            bound[~np.isfinite(raw)] = np.nan
+            ok = np.isfinite(sens)
+            amb["wrap_sensitivity_samples"] = float(np.max(sens[ok])) if np.any(ok) else None
+            amb["wrap_sensitivity_note"] = ("per bin |tau(centred) - tau(samples beyond N/4 moved by one period)| "
+                                            "<= wrap bound N ||h(|t| > N/4)||_1 / |H_k|; qualification diagnostics, "
+                                            "not error bounds")
+            qual, tau = qualify_ir_ramp(raw, bound)
+        elif method == "ir-ramp":
+            qual = {"status": "not_required", "basis": "aperiodic linear deconvolution: the capture window is an "
+                    "absolute time axis, so there is no circular assignment to qualify"}
+        else:
+            qual = {"status": "not_required", "basis": "phase-difference values exist only where every adjacent "
+                    "phase step is resolved (|tau| < N/4); outside that range no value is reported"}
+        amb["qualification"] = qual
         if method == "ir-ramp" and "midpoint_sample" in amb:
             h = np.fft.irfft(np.where(np.isfinite(self.H), self.H, 0.0), self.n_fft)
             e = float(np.dot(h, h))
             amb["midpoint_sample"]["energy_fraction"] = float(h[self.n_fft // 2] ** 2 / e) if e > 0 else 0.0
         return GroupDelay(method, tau, tau / self.sample_rate, self.sample_rate, bool(amb["absolute"]),
-                          amb["modulus_samples"], tuple(amb["representative_range_samples"]), amb)
+                          amb["modulus_samples"], tuple(amb["representative_range_samples"]), amb,
+                          raw_samples=raw, wrap_sensitivity_samples=sens, wrap_bound_samples=bound)
 
     def group_delays(self) -> dict[str, Any]:
         """Both group-delay methods where applicable (D6): GroupDelay, or a record of why not."""
@@ -302,6 +320,13 @@ class GroupDelay:
     modulus_samples: float | None = None       # delay known only modulo this (None when absolute)
     representative_range_samples: tuple[float, float] = (0.0, 0.0)
     ambiguity: dict[str, Any] = field(default_factory=dict)
+    raw_samples: np.ndarray | None = None              # every computed value, before qualification (E3: kept)
+    wrap_sensitivity_samples: np.ndarray | None = None  # per bin (IR ramp on periodic / Welch data)
+    wrap_bound_samples: np.ndarray | None = None        # per bin upper bound of the sensitivity (qualification)
+
+    @property
+    def qualification(self) -> dict[str, Any]:
+        return self.ambiguity.get("qualification", {"status": "not_required"})
 
     def metadata(self) -> dict[str, Any]:
         v = self.samples[np.isfinite(self.samples)]
@@ -398,6 +423,100 @@ def group_delay_ir_ramp(H: np.ndarray, reasons: np.ndarray, n_fft: int,
     with np.errstate(divide="ignore", invalid="ignore"):
         tau[ok] = np.real(G[ok] / H[ok])
     return tau
+
+
+def _error_budget(method: str, n_fft: int) -> dict[str, Any]:
+    """What each error component of a group delay is, and which are estimated (engineering decision E2). The
+    analyzer claims no measurement accuracy: uncertainty is not estimated until M2.10."""
+    total = {"definition": "implementation + discretisation + measurement noise, bias and drift", "estimated": False,
+             "note": "no measurement accuracy is claimed by the analyzer (uncertainty not_estimated; M2.10)"}
+    if method == "phase-difference":
+        return {"implementation": {"definition": "computed central difference minus the exact central difference "
+                                                 "of the phase of H on the same grid",
+                                   "phase_error_sensitivity_samples_per_rad": n_fft / (2.0 * math.pi),
+                                   "note": "a phase error of d rad per bin moves tau by up to d N / (2 pi) samples, "
+                                           "so a finer grid is more sensitive to the same phase error"},
+                "discretisation": {"definition": "exact central difference minus the true derivative: "
+                                                 "(dw^2 / 6) x (third derivative of the phase) + O(dw^4), dw = 2 pi / N", "estimated": False},
+                "total": total}
+    return {"implementation": {"definition": "rounding of Re{DFT(t h) / DFT(h)}, of order eps sum|t h(t)| / |H| "
+                                             "plus a 1/|H|^2 term; largest near response nulls"},
+            "discretisation": {"definition": "none for a response inside the buffer (exact logarithmic derivative)"},
+            "time_aliasing": {"definition": "periodic and Welch data: response beyond the buffer folds onto it; see "
+                                            "the qualification (wrap sensitivity)"},
+            "total": total}
+
+
+def ir_ramp_wrap_sensitivity(H: np.ndarray, reasons: np.ndarray, n_fft: int, time_index: np.ndarray,
+                             tau: np.ndarray | None = None) -> np.ndarray:
+    """Per-bin wrap sensitivity of the IR-ramp group delay on circular (periodic or Welch) data (E3).
+
+    Circular data do not say whether a sample at |t| > N/4 belongs at t or at t -/+ N. Let t' equal t except
+    that those samples are moved by one period (t' = t - sign(t) N). Because e^{-j w_k t} has period N on the DFT
+    grid, the ramp numerator changes by -N sum_{|t| > N/4} sign(t) h(t) e^{-j w_k t} while H_k is unchanged, so
+        s_k = |tau_k(t) - tau_k(t')| = N |Re{ sum_{|t| > N/4} sign(t) h(t) e^{-j w_k t} / H_k }|
+    (an identity up to rounding). s_k measures how much the result depends on an assignment the data cannot
+    decide. It is NOT an error bound: content that has folded by a whole period into |t| < N/4 (for example an
+    arrival at P + 100) leaves s_k unchanged, and genuine content at N/4 < |t| < N/2 raises s_k although the
+    centred assignment may be right. NaN where tau is not computed."""
+    if tau is None:
+        tau = group_delay_ir_ramp(H, reasons, n_fft, time_index)
+    t2 = np.asarray(time_index, dtype=np.float64).copy()
+    outer = np.abs(t2) > n_fft / 4.0
+    t2[outer] -= np.sign(t2[outer]) * n_fft
+    tau2 = group_delay_ir_ramp(H, reasons, n_fft, t2)
+    return np.abs(tau - tau2)
+
+
+def ir_ramp_wrap_bound(H: np.ndarray, n_fft: int, time_index: np.ndarray) -> np.ndarray:
+    """Per-bin upper bound of the wrap sensitivity (E3): w_k = N ||h_outer||_1 / |H_k|, where h_outer is the
+    circular IR on |t| > N/4. By the triangle inequality s_k <= w_k for every bin (see
+    ir_ramp_wrap_sensitivity), so a small w_k cannot arise from a chance cancellation in one bin, as s_k can.
+    It is still not an error bound for the IR-ramp value (whole-period folds and noise inside |t| < N/4 are not
+    in it). NaN where H is not finite or zero."""
+    Hf = np.where(np.isfinite(H), H, 0.0)
+    h = np.fft.irfft(Hf, n_fft)
+    t = np.asarray(time_index, dtype=np.float64)
+    l1 = float(np.sum(np.abs(h[np.abs(t) > n_fft / 4.0])))
+    mag = np.abs(H)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        w = n_fft * l1 / mag
+    w[~(np.isfinite(H) & (mag > 0.0))] = np.nan
+    return w
+
+
+def qualify_ir_ramp(raw: np.ndarray, sens: np.ndarray, limit: float | None = None
+                    ) -> tuple[dict[str, Any], np.ndarray]:
+    """Qualification of IR-ramp values from circular data (E3, configuration 4.0.0).
+
+    ``sens`` is the per-bin qualification statistic (the wrap bound w_k of ir_ramp_wrap_bound). A bin is
+    qualified when it is at most max_ir_ramp_wrap_sensitivity_samples; unqualified bins carry no group-delay value
+    in the result (NaN) and keep their raw value in ``raw_samples``. The limit is a qualification criterion - a
+    value that may depend on an undecidable time assignment by more than the accuracy claimed for the method is
+    not trusted - not a guaranteed error bound."""
+    lim = float(_validity("max_ir_ramp_wrap_sensitivity_samples") if limit is None else limit)
+    if not (math.isfinite(lim) and lim >= 0.0):
+        raise MeasurementError(errors.BAD_THRESHOLD, f"max_ir_ramp_wrap_sensitivity_samples {lim} must be >= 0")
+    ev = np.isfinite(raw)
+    q = ev & np.isfinite(sens) & (sens <= lim)
+    n_ev, n_q = int(np.count_nonzero(ev)), int(np.count_nonzero(q))
+    if n_ev == 0:
+        status = "not_evaluated"
+    elif n_q == n_ev:
+        status = "qualified"
+    elif n_q == 0:
+        status = "unqualified"
+    else:
+        status = "partially_qualified"
+    out = {"status": status,
+           "criterion": "wrap bound N ||h(|t| > N/4)||_1 / |H_k| <= max_ir_ramp_wrap_sensitivity_samples",
+           "limit_samples": lim, "bins_evaluated": n_ev, "bins_qualified": n_q, "bins_unqualified": n_ev - n_q,
+           "max_wrap_bound_samples": float(np.max(sens[ev & np.isfinite(sens)])) if np.any(ev & np.isfinite(sens))
+           else None,
+           "statement": ("qualification criterion, not an error bound: unqualified bins carry no group-delay value "
+                         "(raw values kept); qualified bins can still be wrong by a whole-period fold, which the data "
+                         "cannot reveal (absolute: false)")}
+    return out, np.where(q, raw, np.nan)
 
 
 def _threshold(value: Any, key: str, settings: dict[str, Any], getter=_validity) -> float:

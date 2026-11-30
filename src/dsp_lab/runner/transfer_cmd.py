@@ -227,8 +227,20 @@ def analyse_transfer(stim: AudioFile, cap: AudioFile, *, mode: str = "aperiodic"
             _save(out, stem, name, np.asarray(arr), listing, **tag)
         for m_name, g in gd_all.items():
             if isinstance(g, transfer.GroupDelay):
-                _save(out, stem, f"group_delay_{m_name.replace('-', '_')}_samples", g.samples, listing,
-                      group_delay_method=m_name, absolute=g.absolute, modulus_samples=g.modulus_samples, **tag)
+                mn = m_name.replace('-', '_')
+                _save(out, stem, f"group_delay_{mn}_samples", g.samples, listing,
+                      group_delay_method=m_name, absolute=g.absolute, modulus_samples=g.modulus_samples,
+                      qualification=g.qualification.get("status"), **tag)
+                if g.wrap_sensitivity_samples is not None:
+                    # E3: raw diagnostic results are preserved beside the qualified values
+                    _save(out, stem, f"group_delay_{mn}_raw_samples", g.raw_samples, listing,
+                          group_delay_method=m_name, content="every computed value, before qualification", **tag)
+                    _save(out, stem, f"{mn}_wrap_sensitivity_samples", g.wrap_sensitivity_samples, listing,
+                          group_delay_method=m_name, content="per-bin wrap sensitivity (diagnostic, not an error "
+                          "bound)", **tag)
+                    _save(out, stem, f"{mn}_wrap_bound_samples", g.wrap_bound_samples, listing,
+                          group_delay_method=m_name, content="per-bin wrap bound N ||h(|t| > N/4)||_1 / |H| "
+                          "(qualification statistic, not an error bound)", **tag)
         if est.coherence is not None:
             _save(out, stem, "coherence", est.coherence, listing, **tag)
             _save(out, stem, "H2", est.H_alternative, listing, **tag)
@@ -239,7 +251,8 @@ def analyse_transfer(stim: AudioFile, cap: AudioFile, *, mode: str = "aperiodic"
               metric("phase_segments", "", len(runs), M, R),
               metric("group_delay_method", "", gd.method, M, R),
               metric("group_delay_absolute", "", gd.absolute, M, R),
-              metric("group_delay_modulus_samples", "samples", gd.modulus_samples, M, R)]
+              metric("group_delay_modulus_samples", "samples", gd.modulus_samples, M, R),
+              metric("group_delay_qualification", "", gd.qualification.get("status"), M, R)]
         applied: dict[str, Any] = {"mode": mode, "channel": channel, "n_fft": est.n_fft,
                                    "group_delay_method": gd.method,
                                    "group_delay_method_source": "argument" if group_delay_method else "configuration",
@@ -288,6 +301,12 @@ def analyse_transfer(stim: AudioFile, cap: AudioFile, *, mode: str = "aperiodic"
         if diag_only:
             notes.insert(0, "DIAGNOSTIC ONLY: the device is time-varying; H, phase, group delay and impulse "
                             "response describe this capture only and are not a transfer function of the device.")
+        qs = gd.qualification
+        if qs.get("status") in ("unqualified", "partially_qualified"):
+            notes.append(f"Group delay ({gd.method}) {qs['status'].replace('_', ' ')}: {qs['bins_unqualified']} of "
+                         f"{qs['bins_evaluated']} bins have a wrap bound above {qs['limit_samples']:g} samples "
+                         "and carry no group-delay value; their raw values are kept in the *_raw_samples artifact. "
+                         "The criterion is a qualification, not an error bound.")
         notes += [f"Group delay ({gd.method}): " + (
             "absolute (time origin known)." if gd.absolute else
             f"known only modulo {gd.modulus_samples:g} samples; not an absolute latency."),

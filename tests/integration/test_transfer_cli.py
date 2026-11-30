@@ -55,7 +55,7 @@ def test_aperiodic_sweep_report_artifacts_and_accuracy(tmp_path, schema_validato
     # float32 WAV quantisation of stimulus and capture limits the agreement to ~1e-7 relative
     assert np.max(np.abs(H[ok] - Href[ok]) / np.abs(Href[ok])) < 1e-5
     assert any("M2.1" in line for line in rep["limitations"])
-    assert rep["measurement_config"]["version"] == "3.0.0"   # default since the M2.1 corrective actions (D7)
+    assert rep["measurement_config"]["version"] == "4.0.0"   # default since engineering decisions E2/E3 (OWNER-023)
 
 
 def test_repeat_and_level_evidence_classify_an_lti_device(tmp_path):
@@ -63,13 +63,15 @@ def test_repeat_and_level_evidence_classify_an_lti_device(tmp_path):
     xs = _wav(tmp_path / "stim.wav", x)
     xq = x.astype(np.float32).astype(np.float64)
     y = P.iir_filter(B, A, xq)
-    ys = _wav(tmp_path / "cap.wav", y)
-    # A repeat is a second capture: it carries its own noise realisation. A bit-identical copy of the capture is
-    # not accepted as repeat evidence since linearity method revision 2 (LAB-M2-005; see
-    # tests/integration/test_transfer_cli_corrective.py).
-    rs = _wav(tmp_path / "rep.wav", y + 1e-6 * np.random.default_rng(7).standard_normal(y.size))
+    # Independent captures through a modelled measurement chain: every capture (primary, repeat, level) carries its
+    # own converter noise (RMS 1e-7, -140 dBFS). A bit-identical copy of the capture is an unverified repeat
+    # (LAB-M2-005; OWNER-022 / D8 forbids adding noise only to separate renders), so this models physical captures.
+    rng = np.random.default_rng(7)
+    ys = _wav(tmp_path / "cap.wav", y + 1e-7 * rng.standard_normal(y.size))
+    rs = _wav(tmp_path / "rep.wav", y + 1e-7 * rng.standard_normal(y.size))
     lx = _wav(tmp_path / "stim_low.wav", 0.25 * xq)
-    ly = _wav(tmp_path / "cap_low.wav", P.iir_filter(B, A, (0.25 * xq).astype(np.float32).astype(np.float64)))
+    yl = P.iir_filter(B, A, (0.25 * xq).astype(np.float32).astype(np.float64))
+    ly = _wav(tmp_path / "cap_low.wav", yl + 1e-7 * rng.standard_normal(yl.size))
     js = tmp_path / "r.json"
     assert main(["transfer", xs, ys, "--repeat", rs, "--level-stimulus", lx, "--level-capture", ly,
                  "--json", str(js)]) == 0

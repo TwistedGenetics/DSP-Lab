@@ -137,6 +137,10 @@ REQUIRED_FROM_MAJOR: dict[int, dict[tuple[str, ...], Any]] = {
         ("measurement_validity", "transfer", "min_common_coverage"): _in(0.0, 1.0, lo_open=True),
         ("method_defaults", "transfer", "tail_window_samples"): _int_in(1, 1 << 24),
     },
+    4: {  # M2.1 engineering decisions E2 and E3 (owner decision OWNER-023)
+        ("measurement_validity", "transfer", "max_ir_ramp_wrap_sensitivity_samples"): _in(0.0, 1.0e6),
+        ("analyzer_tolerances", "values", "gd_absolute_numerical_accuracy_samples"): _in(0.0, 1.0, lo_open=True),
+    },
 }
 
 

@@ -1,0 +1,29 @@
+[Archived verbatim by the implementer. Question put to the product owner by the implementer through the session's multiple-choice question tool on 2026-11-30 (after 21:38 Europe/London), and the product owner's answer. Not edited.]
+
+QUESTION (implementer):
+E2 and E3 each need one new configured threshold, so they need a new configuration version, 4.0.0. That means 3.0.0 plus a fixed group-delay accuracy requirement in samples (E2) and an IR-ramp wrap-sensitivity qualification limit (E3); both values provisional, with written justification. Changing the default needs your approval. Which configuration should be the M2 development default?
+
+Options offered:
+1. Make 4.0.0 the default (Recommended) — Approve 4.0.0 as default once released, thresholds provisional pending uncertainty analysis, as for D7. 1.0.0–3.0.0 stay unchanged.
+2. Keep 3.0.0 as the default — 4.0.0 released but not default; the E2/E3 checks run only with --config 4.0.0 in a separate CI step until you decide.
+3. No new thresholds yet — Implement E1 and the non-threshold parts of E2/E3 now; send the threshold proposals for review first.
+
+ANSWER (product owner):
+Option 1 approved.
+Configuration 4.0.0 is authorised as the new M2 development default, subject to successful validation.
+The two new thresholds are provisional engineering values pending formal measurement uncertainty analysis.
+Requirements:
+
+* Preserve configurations 1.0.0, 2.0.0 and 3.0.0, including their hashes, approvals and historical evidence.
+* Provide mathematical justification for both new thresholds.
+* Distinguish numerical implementation accuracy from total measurement accuracy.
+* Establish that the IR-ramp wrap-sensitivity threshold is a qualification criterion, not an unsupported mathematical error guarantee.
+* Test values immediately below, at and above each threshold.
+* Demonstrate that unreliable measurements cannot silently receive a valid classification.
+* Do not relax existing tolerances merely to achieve passing results.
+* Verify that all existing M1 measurements remain unchanged.
+* Complete cross-platform CI validation.
+* Record this approval in the owner decision register.
+
+Include the exact threshold values and their justification in the completion report for independent engineering review.
+Do not begin M2.2 until ChatGPT has completed the M2.1 independent acceptance review.

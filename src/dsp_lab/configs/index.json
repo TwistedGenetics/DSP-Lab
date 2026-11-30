@@ -1,7 +1,7 @@
 {
   "schema": "dsp-lab.measurement-config-index/1",
   "description": "Released measurement configurations. Entries are append-only and each file is immutable: its canonical-JSON SHA-256 must match the value recorded here (checked at load time and by tests/analytic/test_measurement_config.py). To change a value, add a new version file and entry; never edit or delete an existing one.",
-  "default": "3.0.0",
+  "default": "4.0.0",
   "versions": [
     {
       "version": "1.0.0",
@@ -23,6 +23,13 @@
       "sha256": "4d73289714cd22e62bfa89199d944d91afbf4a509e7dc66020042d91f5e5f0cd",
       "status": "provisional: every 2.0.0 setting carried over unchanged; settings added by the M2.1 corrective actions are engineering-judgement values pending independent review; use as the M2 development default pending product-owner decision D7",
       "summary": "M2.1 corrective actions (independent review 2026-11-30, LAB-M2-001..010). Strict superset of 2.0.0 with every 2.0.0 value unchanged; adds the truncation tail-peak and short-window settings (LAB-M2-007), the periodic-stimulus contract tolerance (LAB-M2-004) and the linearity-evidence settings (LAB-M2-005). Required by transfer method revision 2. Made the default on development/m2-advanced because the corrected methods cannot run under 2.0.0 (decision D7, flagged for product-owner approval)."
+    },
+    {
+      "version": "4.0.0",
+      "file": "measurement-config-4.0.0.json",
+      "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14",
+      "status": "provisional: every 3.0.0 setting carried over unchanged; the two settings added for engineering decisions E2 and E3 are provisional engineering values pending formal measurement uncertainty analysis; authorised as the M2 development default subject to successful validation (OWNER-023)",
+      "summary": "M2.1 engineering decisions E2 and E3. Strict superset of 3.0.0 with every 3.0.0 value unchanged; adds max_ir_ramp_wrap_sensitivity_samples (IR-ramp qualification) and the analyzer tolerance gd_absolute_numerical_accuracy_samples (fixed accuracy requirement for absolute group-delay claims). Default on development/m2-advanced by owner decision OWNER-023."
     }
   ]
 }

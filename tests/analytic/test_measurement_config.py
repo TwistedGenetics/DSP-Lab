@@ -35,6 +35,7 @@ RELEASED = {
     "1.0.0": "f4b840f30eb935d1580dc7d1bd90724cff2f31b4ef96ea1a24c4227b9d0d32b5",
     "2.0.0": "b7d6184b223ce015fc95d062e39f4579a0c3d7b2e2816ff553e46a4c6a1d7a8d",
     "3.0.0": "4d73289714cd22e62bfa89199d944d91afbf4a509e7dc66020042d91f5e5f0cd",
+    "4.0.0": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14",
 }
 
 # Hard-coded defaults of commit 614ab90 (before configuration support), i.e. the
@@ -150,7 +151,7 @@ def _keys_in(path: Path) -> set[str]:
 
 
 def test_analyzer_tolerance_keys_match_the_lab_cases():
-    """1.0.0 holds exactly the tolerances of the M1 cases; the default (3.0.0)
+    """1.0.0 holds exactly the tolerances of the M1 cases; the default (4.0.0)
     holds exactly those of the M1 and M2.1 cases (including the corrective-action cases)."""
     configured = set(config.load("1.0.0").get("analyzer_tolerances", "values"))
     used = _used_tolerance_keys()
@@ -411,13 +412,13 @@ def test_config_2_0_0_is_a_strict_superset_of_1_0_0():
     assert any(k[:2] == ("method_defaults", "transfer") for k in added)
 
 
-def test_default_configuration_is_3_0_0_and_earlier_versions_still_load():
-    # M2.1 corrective actions: the default moved from 2.0.0 to 3.0.0 (decision D7, pending owner approval);
-    # 1.0.0 and 2.0.0 load unchanged with their released hashes.
-    assert config.default_version() == "3.0.0"
-    assert config.load(None).sha256 == RELEASED["3.0.0"]
-    assert config.load("2.0.0").sha256 == RELEASED["2.0.0"]
-    assert config.load("1.0.0").sha256 == RELEASED["1.0.0"]
+def test_default_configuration_is_4_0_0_and_earlier_versions_still_load():
+    # The default moved 2.0.0 -> 3.0.0 (M2.1 corrective actions, approved as D7 / OWNER-021) -> 4.0.0
+    # (engineering decisions E2/E3, authorised by OWNER-023); 1.0.0, 2.0.0 and 3.0.0 load unchanged.
+    assert config.default_version() == "4.0.0"
+    assert config.load(None).sha256 == RELEASED["4.0.0"]
+    for v in ("3.0.0", "2.0.0", "1.0.0"):
+        assert config.load(v).sha256 == RELEASED[v]
 
 
 def test_transfer_keys_are_required_from_major_version_2_only(tmp_path):
@@ -490,15 +491,48 @@ def test_config_3_0_0_is_a_strict_superset_of_2_0_0():
     assert config.load("3.0.0").sha256 == RELEASED["3.0.0"]
 
 
-def test_config_3_0_0_awaits_owner_approval_and_2_0_0_approval_is_unchanged():
-    """3.0.0 is the development default pending decision D7: no approval record exists for it, its status
-    says so, and the OWNER-015/016 record for 2.0.0 still matches the released 2.0.0 content."""
-    assert not [d for d in config.read_approvals() if d["version"] == "3.0.0"]
+def test_config_3_0_0_approval_is_recorded_and_earlier_approvals_are_unchanged():
+    """D7 (OWNER-021): 3.0.0 approved as the M2 development default, thresholds provisional. The approval is a
+    separate record that matches the released 3.0.0 content; the 2.0.0 (OWNER-015/016) and 1.0.0 (OWNER-004)
+    records still match theirs. (At submission of 6f4ccf3 no 3.0.0 approval existed.)"""
+    dec = [d for d in config.read_approvals() if d["version"] == "3.0.0"]
+    assert len(dec) == 1 and dec[0]["decision"] == "OWNER-021" and dec[0]["sha256"] == RELEASED["3.0.0"]
     cfg = config.load("3.0.0")
-    assert "D7" in cfg.status and "pending" in cfg.status
-    assert "OWNER-015" in config.load("2.0.0").status
+    assert "OWNER-021" in cfg.status and "provisionally" in cfg.status and "not product acceptance" in cfg.status
+    assert "OWNER-015" in config.load("2.0.0").status and "OWNER-004" in config.load("1.0.0").status
 
 
 def test_corrective_keys_are_required_only_from_major_3():
     keys2, keys3 = set(config.required_keys("2.0.0")), set(config.required_keys("3.0.0"))
     assert CORRECTIVE_KEYS.isdisjoint(keys2) and CORRECTIVE_KEYS <= keys3
+
+
+# --------------------------------------------------------------------------- 4.0.0 (engineering decisions E2, E3)
+
+E2_E3_KEYS = {
+    ("measurement_validity", "transfer", "max_ir_ramp_wrap_sensitivity_samples"),
+    ("analyzer_tolerances", "values", "gd_absolute_numerical_accuracy_samples"),
+}
+
+
+def test_config_4_0_0_is_a_strict_superset_of_3_0_0():
+    """Every 3.0.0 setting (and so every earlier one) is in 4.0.0 with an identical value; the only additions are
+    the two E2/E3 settings, both 1e-6 samples. No existing tolerance or threshold changed."""
+    s3 = dict(_leaves(config.load("3.0.0").data["sections"]))
+    s4 = dict(_leaves(config.load("4.0.0").data["sections"]))
+    assert [k for k, v in s3.items() if k not in s4 or s4[k] != v] == []
+    assert {k for k in s4 if k not in s3} == E2_E3_KEYS
+    assert all(s4[k] == 1e-6 for k in E2_E3_KEYS)
+    assert config.load("4.0.0").sha256 == RELEASED["4.0.0"]
+
+
+def test_config_4_0_0_owner_authorisation_is_recorded():
+    """OWNER-023: 4.0.0 authorised as the M2 development default subject to successful validation."""
+    dec = [d for d in config.read_approvals() if d["version"] == "4.0.0"]
+    assert len(dec) == 1 and dec[0]["decision"] == "OWNER-023" and dec[0]["sha256"] == RELEASED["4.0.0"]
+    assert "subject to successful validation" in config.load("4.0.0").status
+
+
+def test_e2_e3_keys_are_required_only_from_major_4():
+    keys3, keys4 = set(config.required_keys("3.0.0")), set(config.required_keys("4.0.0"))
+    assert E2_E3_KEYS.isdisjoint(keys3) and E2_E3_KEYS <= keys4

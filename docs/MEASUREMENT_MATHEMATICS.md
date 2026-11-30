@@ -100,6 +100,30 @@ The small-signal response and the operating-point response are the same estimato
 - bias: the regularisation bias on valid bins (revision 1).
 The reported peak (time and value) is the validated reconstruction's. Revision 1 reported the raw peak, so an interference burst twice the direct path became the reported arrival at t = 500 (LAB-TF-N10).
 
+### Engineering decisions E1–E3 and owner decision D8 (configuration 4.0.0)
+
+Evidence and numbers: `docs/reports/M2_1_ENGINEERING_DIRECTION_RESPONSE.md`.
+
+**Error components of a group delay (E2).** Three quantities are kept apart, in the analyzer's `error_budget` metadata and in the lab cases:
+- *implementation error*: the computed value minus the exact value of the same formula on the same grid. For the phase difference, a phase error δφ per bin moves τ by at most δφ·N/(2π) samples (`phase_error_sensitivity_samples_per_rad`), so the same phase error weighs more on a finer grid. The lab check against the exact central difference keeps its derived bound `tf_phase_rad / dw` (unchanged).
+- *discretisation error*: the exact central difference minus the true derivative, (Δω²/6)·φ‴(ω) + O(Δω⁴); recorded in every LAB-TF case (`gd_phase_difference_discretisation_samples`), not estimated by the analyzer.
+- *total measurement error*: implementation + discretisation + noise, bias and drift. **Not estimated and not claimed** (uncertainty `not_estimated`, M2.10).
+
+**Absolute numerical accuracy requirement (E2), `analyzer_tolerances.values.gd_absolute_numerical_accuracy_samples` = 1 × 10⁻⁶ samples.** Used wherever a lab case claims an absolute group delay (a pure delay D, which has no discretisation error: τ = D exactly). It is a fixed number of samples, so a finer DFT grid cannot loosen it. Derivation of the margin: for a pure delay |H_k| = 1 and the FFT gives H_k with relative error ε_H ≲ log₂N·ε (ε = 2.2 × 10⁻¹⁶); the product H_{k+1}·conj(H_{k−1}) then has a phase error ≤ 2ε_H, so the phase-difference error is ≤ ε_H·N/(2π) ≈ 7.4 × 10⁻¹⁰ samples at N = 2²⁰. The IR ramp of a pure delay rounds to about ε·D. Largest measured error over the 15 absolute-claim checks: 2.2 × 10⁻¹¹ samples (LAB-TF-026, aperiodic, N = 2¹⁶). The requirement leaves a margin of more than 1000 up to N = 2²⁰; by the linear model it would be reached near N ≈ 2³⁰, where it fails visibly instead of loosening. It is a numerical requirement on exact fixtures, not a measurement accuracy.
+
+**IR-ramp qualification (E3), `measurement_validity.transfer.max_ir_ramp_wrap_sensitivity_samples` = 1 × 10⁻⁶ samples.** Circular (periodic or Welch) data cannot say whether a sample at |t| > N/4 belongs at t or at t ∓ N. Moving those samples by one period (t' = t − sign(t)·N) leaves H_k unchanged and changes the ramp numerator by −N·Σ_{|t|>N/4} sign(t) h(t) e^{−jω_k t}, so the per-bin **wrap sensitivity** is the identity
+
+  s_k = |τ_k(t) − τ_k(t')| = N·|Re{ Σ_{|t|>N/4} sign(t) h(t) e^{−jω_k t} / H_k }|,
+
+and by the triangle inequality the **wrap bound** w_k = N·‖h_{|t|>N/4}‖₁ / |H_k| ≥ s_k on every bin. A bin is *qualified* when w_k ≤ L. Unqualified bins carry no group-delay value (NaN); their raw values, s_k and w_k are kept as artifacts. Statuses: `qualified`, `partially_qualified`, `unqualified`, `not_required` (aperiodic: the capture window is an absolute time axis; phase difference: values exist only where every step is resolved).
+- *Why w_k, not s_k:* s_k can be small in a bin by a chance cancellation of the real part (on a float32-quantised capture 17 of 2049 bins had s_k ≤ 10⁻⁶ although their errors reached 3.7 × 10⁻⁵ samples); w_k cannot cancel.
+- *Why L = 10⁻⁶ samples:* the IR ramp is claimed exact up to rounding, and the lab bound for that claim is `gd_ir_ramp_samples` = 10⁻⁶ samples. A value that may change by more than the claimed accuracy under an assignment the data cannot decide cannot be shown to meet the claim, so it is not qualified. Equivalently, a qualified bin has outer content ‖h_{|t|>N/4}‖₁ ≤ L·|H_k|/N (2.4 × 10⁻¹⁰·|H_k| at N = 4096). The two keys are separate settings in different categories (lab tolerance vs measurement validity) that are equal by design.
+- *What it is not:* not an error bound. (1) A response folded by a whole period lands inside |t| < N/4 and leaves w_k at rounding level: an arrival at P + 100 is qualified and its value is that of the folded device, 4096 samples from the absolute device's (LAB-TF-038); only `absolute: false` and an aperiodic capture reveal it. (2) Noise inside |t| < N/4 is not in w_k; under stationary noise the inner noise term is about w_k/4, which is the only reason w_k also guards against noise. (3) Per bin, the actual error can exceed s_k (observed ratios up to 603 on clean data, where both are at rounding level). (4) It is conservative: genuine content beyond N/4 also raises w_k (LAB-TF-010, Q = 10: computed error 1.6 × 10⁻⁷, unqualified; LAB-TF-037: echo at 1537, error within 10⁻⁶, unqualified because it cannot be told from one at 1537 − P). In practice, IR-ramp values from noisy periodic captures are not qualified; use the phase-difference method (the default) or an aperiodic capture.
+
+**Near-null characterisation (E1).** LAB-TF-011 keeps its documented grid. LAB-TF-035 measures the same notch on the revision-2 default grid N = 2¹⁷: the IR-ramp error is within the unchanged 10⁻⁶ bound on every conditioned bin except the two straddling the zero (worst 1.28 × 10⁻⁶ at 0.12 Hz from the zero, |H| = −58 dB; 5.4 × 10⁻⁸ elsewhere). A per-bin or condition-dependent error estimate is requirement M2-REQ-009 (M2.10).
+
+**Deterministic repeats (D8, OWNER-022).** A repeat bit-identical to the primary capture stays `unverified` until independent execution can be shown (M2-REQ-008). Noise is never added to software renders to separate them; the lab's `lti_consistent` fixtures model physical captures, in which every capture (primary, repeat and level) has its own converter noise and a noise-only reference (LAB-TF-036, LAB-TF-N07).
+
 ### References and independence
 
 `dsp_lab.reference.transfer` imports only NumPy and the standard library, and evaluates expected values in several independent forms:

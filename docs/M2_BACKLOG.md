@@ -30,3 +30,26 @@ Acceptance of M2-REQ-001 requires the analyzer to detect the M1 undetected-echo 
 | M2-REQ-005 | Noise-separated full-band THD estimate for low f0 (replacing the `not_valid` label where possible) | LIM-05 |
 | M2-REQ-006 | Stereo and inter-channel metrics; recovery behaviour for DSP-022 | LIM-12 |
 | M2-REQ-007 | Pitch scope beyond the harmonic comb (inharmonic or polyphonic), if the owner wants it | LIM-04 |
+
+## Requirements added during the M2.1 corrective-action review
+
+### M2-REQ-008: provenance of independently executed deterministic renders (owner decision OWNER-022, D8)
+
+Status: **open, future integration requirement** (M3 product integration or a later M2 stage; not part of M2.1). Until it is met, a repeat that is bit-identical to the primary capture stays `unverified` in the linearity assessment (LAB-M2-005, LIM-57).
+
+A deterministic software render of a digital device may be accepted as a repeat even when it is bit-identical to the primary render, but only when both renders were independently executed and the following is recorded for each:
+
+1. a unique execution identifier;
+2. source and binary hashes of the device under test and of the host;
+3. stimulus hashes;
+4. processing state and reset conditions before the render;
+5. random seeds, where applicable;
+6. sample rate and block size;
+7. render execution provenance (host, process, time, command);
+8. output hashes.
+
+The same capture submitted twice is never independent evidence. Noise must **not** be added artificially to make otherwise identical renders distinguishable. A verified pair counts as **repeatability** evidence only, never as proof of general time invariance or linearity.
+
+### M2-REQ-009: condition-dependent or per-bin group-delay error estimate (engineering decision E1)
+
+Status: open, for the uncertainty-analysis stage (M2.10). The IR-ramp rounding error grows near response nulls (about 1/|H|², LIM-53; characterised by LAB-TF-035) and the phase-difference total error includes a discretisation term (Δω²/6)·φ‴ (LIM-42). A per-bin error estimate (or a condition-dependent bound) shall replace the present fixed lab bounds where a measurement accuracy is claimed.
