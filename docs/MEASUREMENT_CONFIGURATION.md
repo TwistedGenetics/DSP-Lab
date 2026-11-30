@@ -2,7 +2,9 @@
 
 Every number that decides a DSP-Lab result lives in one **versioned measurement configuration**. This document describes the format, the six sections, every setting of version 1.0.0, how a report records the configuration, and how a configuration may change.
 
-Status: version **1.0.0**, provisional. The values were accepted as provisional engineering defaults in the M1 acceptance response (2026-11-30). They are not industry standards, and the product owner has not approved them.
+Status:
+- **1.0.0** (M1): approved by the product owner as the provisional M1 reference (OWNER-004; recorded in `approvals.json`; file and hash unchanged). Its values are engineering settings, not industry standards.
+- **2.0.0** (M2.1, on `development/m2-advanced`): a strict superset of 1.0.0. It is provisional, pending independent review and owner approval. It is the index default **on the development branch only**; see "Version 2.0.0" below for that pending decision.
 
 ## Files
 
@@ -111,6 +113,44 @@ These are the 34 mathematical tolerances of the lab self-tests. Each one's justi
 | `zero_power_abs`, `edge_rounding_ulps`, `numerical_contamination_max` | 1e-24 FS², 4, 1e-12 | LAB-FFT-008 and LAB-THD-008 (new in 1.0.0) |
 
 `tests/analytic/test_measurement_config.py` checks that every key is used by a lab case and that no numeric literal tolerance remains in `cases.py`.
+
+## Version 2.0.0 (M2.1)
+
+File `measurement-config-2.0.0.json`, SHA-256 `b7d6184b223ce015fc95d062e39f4579a0c3d7b2e2816ff553e46a4c6a1d7a8d`, config_id `dsp-lab-m2`.
+
+**Compatibility.** Every 1.0.0 setting is present with an identical value. `test_config_2_0_0_is_a_strict_superset_of_1_0_0` enforces this. In CI, every M1 lab case is re-run under 1.0.0 and compared check by check with the default run (`config-1.0.0-vs-default.json` in each platform's evidence). Locally that comparison covers 65 cases and 190 measured values, with no changed tolerance, expected value or verdict and a maximum measured difference of 0.0. Version 1.0.0 still loads. Under it the M2.1 cases are ERROR `CONFIG_INVALID` (missing settings), so M1 results are reproduced with `--config 1.0.0 validate-lab --select <M1 case IDs>`.
+
+**Why a major version.** It adds keys that the M2.1 analyzers require. The loader now checks required keys by major version (`config.REQUIRED_FROM_MAJOR`): 1.x files are validated against the keys they were released with, and 2.x files must also carry the transfer settings, with range checks.
+
+**New settings** (all provisional engineering judgement; to be derived from an uncertainty budget in M2.10):
+
+| Setting | Value | Category | Meaning |
+|---|---|---|---|
+| `measurement_validity.transfer.excitation_threshold_db` | −60 | validity | Bins with stimulus power below this, re the strongest bin, are not excited: no H |
+| `…transfer.response_null_db` | −120 | validity | Below this, re max\|H\|, phase and group delay are masked |
+| `…transfer.min_valid_bins` | 16 | validity | Fewer valid bins → ERROR `INSUFFICIENT_EXCITATION` |
+| `…transfer.min_snr_db` | 20 | validity | With a noise-only capture: per-bin SNR mask |
+| `…transfer.min_coherence` | 0.5 | validity | Welch H1/H2: coherence mask (validity indicator only) |
+| `…transfer.max_period_deviation_db` | −40 | validity | Periodic mode: period-to-period deviation above this → ERROR `NON_STATIONARY` |
+| `…transfer.capture_tail_max_db` | −100 | validity | Tail RMS re capture peak (no noise reference) above this → ERROR `CAPTURE_TRUNCATED` |
+| `…transfer.tail_above_noise_max_db` | 6 | validity | With a noise reference: tail RMS may exceed the noise RMS by at most this |
+| `…transfer.max_acausal_energy_ratio` | 1e-6 | validity | Sweep negative-time energy (beyond the guard) above this → `level_dependent` |
+| `…transfer.max_level_deviation` | 0.01 | validity | Level test: max\|H_a − H_b\|/max\|H_a\| above this → `level_dependent` |
+| `…transfer.max_repeat_deviation` | 0.01 | validity | Repeat test above this → `time_varying` |
+| `…transfer.max_phase_step_rad` | π/2 | validity | A larger step between adjacent bins is unresolved: unwrapping is split there |
+| `method_defaults.transfer.group_delay_method` | `phase-difference` | method | `ir-ramp` is exact but needs a fully valid spectrum |
+| `…transfer.regularization_beta` | 1e-10 | method | Tikhonov β (relative to max\|X\|²) for deconvolution |
+| `…transfer.tail_fraction` | 0.05 | method | Fraction of the capture used for the truncation and IR-tail diagnostics |
+| `…transfer.acausal_guard_ms` | 10 | method | Excludes regularisation-kernel pre-ringing near t = 0 from the acausal-energy test |
+| `…transfer.warmup_periods` | 1 | method | Periodic mode: periods discarded before analysis |
+| `…transfer.welch_segment`, `…welch_overlap` | 4096, 0.5 | method | Welch H1/H2 segment length and overlap (periodic Hann window) |
+| `analyzer_tolerances.values.tf_*`, `gd_ir_ramp_samples`, `ir_abs`, `h1h2_median_bias_rel`, `coherence_noise_max` | see `MEASUREMENT_MATHEMATICS.md` "M2.1 tolerances" | analyzer tolerance | LAB-TF lab cases |
+| `product_acceptance.profiles.embedded` | status only | product acceptance | The sixth OWNER-005 profile (embedded DSP); no targets |
+| `product_acceptance.profile_names`, `profiles_note`, `intentional_characteristics` | text | product acceptance | OWNER-005: intentional distortion, noise, quantisation and aliasing are not penalised by non-transparent profiles |
+
+Unchanged from 1.0.0: `regression_comparison` (no baselines exist), `platform_numerical`, and every M1 value. Report schema `dsp-lab.report/2` is unchanged. The `transfer` command emits an `analyse`-type report, with array artifacts listed in `measurements.artifacts`.
+
+**Default version — pending owner decision.** Step 5 below says the index default changes only with owner approval. On `development/m2-advanced` the default was moved to 2.0.0 so that `validate-lab` runs the M1 and M2.1 cases together without extra arguments. That departs from step 5 until the owner decides. The change is confined to the development branch and reaches `main` only through an owner-approved merge. The alternative is to keep 1.0.0 as the default and run M2.1 with `--config 2.0.0` (CI scripts and the pytest harness would pass it explicitly). The M2.1 completion report lists this as decision D1.
 
 ## Using a configuration
 

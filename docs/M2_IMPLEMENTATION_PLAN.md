@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Plan for review. M2.1 is authorised for implementation; M2.2 to M2.12 are planned only and each needs a separate authorisation after the previous stage's review (specification §7, §14). |
+| Status | Plan for review. **M2.1 implemented and submitted for independent review** (`docs/reports/M2_1_COMPLETION_REPORT.md`); M2.2 to M2.12 are planned only and each needs a separate authorisation after the previous stage's review (specification §7, §14). |
 | Authority | `docs/governance/reviews/2026-11-30_3_M1_FORMAL_ACCEPTANCE_OWNER_DECISIONS_M2_SPECIFICATION.txt` (SHA-256 `40b7fe8c…a7e`), owner decisions OWNER-007 and OWNER-012 (`docs/governance/OWNER_DECISIONS.md`) |
 | Starting point | `main` at `0195b44` (merge of the accepted M1 core, version 0.2.0); branch `development/m2-advanced` |
 | Inputs read | CLAUDE.md, AGENTS.md, MASTER_SPECIFICATION, DSP_TESTING_STANDARDS, MEASUREMENT_MATHEMATICS, MEASUREMENT_CONFIGURATION, VALIDATION_PROTOCOL, ACCEPTANCE_CRITERIA, RESEARCH_LIBRARY, M2_BACKLOG, LIMITATIONS_REGISTER, the M1 completion, review-response, final-acceptance and closure reports, and the three archived review documents |
@@ -233,3 +233,16 @@ Deferred by OWNER-012: polyphonic and perceptual pitch (M2-REQ-007) are not in M
 ## 10. References
 
 Full citation records, with verification date, applicability and licensing notes, are in `docs/RESEARCH_LIBRARY.md`, section "M2.1".
+
+## 11. M2.1 as implemented: deviations from this plan
+
+| Plan item | As implemented | Reason |
+|---|---|---|
+| Aperiodic fixtures on a 2^16-sample record | Unit impulse of 2^15 samples, N = 2^16 (truncation fixture 2^18, N = 2^19) | N = len x + len y rounded up to a power of two |
+| Fixture 19: sweep 20 Hz–20 kHz | Faded sweep 100 Hz–10 kHz through an RBJ peaking filter, 2^16 + 2^14 samples | A clearly band-limited stimulus exercises the mask on both sides |
+| Phase unwrapping split at invalid bins only (§3.3) | **Also split at unresolved steps** (> `max_phase_step_rad`, π/2) | A unit-circle zero *between* bins (notch, linear-phase FIR stopband) gives a ~π step that no per-bin mask catches; joining across it would guess the sign |
+| Group delay validated against the analytic value | Phase-difference method checked against the exact central difference of the analytic phase (implementation), with its discretisation error reported; IR-ramp method checked against the analytic group delay | A check of the phase-difference method against analytic τ, with the discretisation term in the bound, was tautological (margin 1.000); see the completion report |
+| Sweep harmonic test as linearity evidence | Kept in the lab fixtures; **opt-in** on the command line (`--sweep-harmonics`) | Capture noise also appears at negative time (LIM-41) |
+| CLI report type | `analyse`-type report with a MEAS-TF record; schema unchanged | `report_type` is an enum in schema 2; avoiding a schema change keeps historical compatibility |
+| Configuration default | 2.0.0 on the development branch | Pending owner decision D1 (procedure step 5) |
+

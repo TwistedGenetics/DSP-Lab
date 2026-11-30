@@ -1,8 +1,10 @@
 # M2 backlog: requirements recorded during M1 acceptance
 
-M2 ("Advanced DSP Analysis") has **not started**. It begins only after the final M1 review and product-owner approval. This file records requirements that the M1 reviews assigned to M2, so they are not lost. It is a requirements list, not a design and not an approval.
+M2 ("Advanced DSP Analysis") was authorised on 2026-11-30 in independently reviewed stages (`docs/M2_IMPLEMENTATION_PLAN.md`). M2.1 (transfer functions and impulse responses) is implemented and awaiting review; M2.2 onwards has not started. This file records requirements that the M1 reviews assigned to M2, so they are not lost. It is a requirements list, not a design and not an approval.
 
 ## M2-REQ-001: independent impulse-response and residual-echo analyzer
+
+Status: item 1 (impulse-response estimation, validated against pure delay, single and multiple echoes, all-pass, FIR and IIR fixtures) and item 5 (group delay versus frequency) are implemented in M2.1 (LAB-TF-004, -008, -013 … -017). Items 2, 3, 4 and 6 (detection with noise-model thresholds, leakage, ringing classification, false-positive rates) are M2.2.
 
 Origin: M1 acceptance response, item 2 ("weak-echo limitation accepted"). Related: LIM-01, LIM-02.
 

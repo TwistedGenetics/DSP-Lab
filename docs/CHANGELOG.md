@@ -1,4 +1,20 @@
 # Engineering changelog
+## Unreleased — 0.3.0.dev1, M2.1 transfer functions and impulse responses (branch development/m2-advanced, pending independent review)
+Authorised by the M2 specification (§7, M2.1 only); plan in docs/M2_IMPLEMENTATION_PLAN.md; report docs/reports/M2_1_COMPLETION_REPORT.md.
+- New analyzers:
+  - `analysis.transfer` (`transfer.h-estimate` r1): aperiodic division without circular wrap, periodic steady state with a period-consistency check, and Welch H1/H2 with coherence. Per-bin validity masks; unwrapping per valid run, split at unresolved steps; group delay by phase difference and IR ramp, in samples and seconds.
+  - `analysis.impulse` (`impulse.response` r1): direct impulse with time origin at the stimulus and pre-stimulus samples kept, and regularised deconvolution with reported bias, acausal energy, truncation and time-aliasing diagnostics.
+  - `analysis.linearity` (`transfer.linearity-assessment` r1): lti_consistent, level_dependent, time_varying or not_evaluated.
+- Independent references `reference.transfer` (NumPy only) and time-domain mock devices `signals.processors`. Stimuli: Schroeder multisine by direct summation, faded exponential sweep.
+- 30 lab cases: LAB-TF-001…025 (the 25 mandatory fixtures) and LAB-TF-N01…N05 (defective devices). DSP-001…004 implemented. New error codes: INSUFFICIENT_EXCITATION, CAPTURE_TRUNCATED, NON_STATIONARY, NOT_APPLICABLE.
+- Measurement configuration 2.0.0: strict superset of 1.0.0, which is unchanged (file, hash and OWNER-004 approval). Required keys checked by major version. 2.0.0 is the default on the development branch, pending owner decision D1.
+- `dsp-lab transfer`: report schema unchanged, with `.npy` artifacts and SHA-256. Report limitations gain the M2.1 statements under 2.0.0.
+- Tests:
+  - 26 M2.1 mutation tests; reference cross-checks (two closed forms, numerical derivative, three-way IR, SciPy Welch/CSD as a third implementation); CLI integration tests; configuration 2.0.0 tests.
+  - Two M1 tests adjusted only for the new default.
+  - CI re-runs every M1 case under 1.0.0 and requires check-for-check identity.
+- Development finding F1: unregularised deconvolution accepted masked bins with rounding-level energy. Fixed, with a regression test.
+- Plots and data tables: `scripts/review/m2_1_plots.py` writes to results/m2.1/plots/. Generated test inventory: docs/TEST_INVENTORY.md.
 ## 0.2.0 — M1 closure (tag v0.2.0-m1)
 M1 formally accepted by independent engineering review at `fc6cf25` (docs/governance/ENGINEERING_APPROVALS.md); product-owner decisions OWNER-001..014 recorded (docs/governance/OWNER_DECISIONS.md, review documents archived verbatim in docs/governance/reviews/).
 - LAB-M1-013: `scripts/review/compare_platforms.py` rejects incompatible evidence (configuration hash, overrides or settings; source commit or modified working tree unless `--mode version-regression`; duplicate platforms; missing checks; units; tolerance definitions; value statuses; expected values; analyzer method revisions; invalid, incomplete or inconsistent reports; missing mandatory evidence) with exit code 2 and never substitutes fallback tolerances; schema-1 evidence only with `--allow-legacy-v1 --legacy-config`. Reports record `environment.analyzer_methods`. CI job `cross-platform comparison`. 47 new positive, negative and mutation tests.

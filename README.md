@@ -28,6 +28,7 @@ Commands (`dsp-lab` or `python -m dsp_lab`):
 | `generate sine\|harmonics\|impulse\|noise\|silence --out F.wav ...` | Deterministic float32 WAV stimulus + JSON sidecar with SHA-256 |
 | `analyse F.wav [--expect-frequency HZ --tolerance-cents C] [--fundamental HZ] [--max-thd-db DB] ...` | Integrity, RMS/peak/DC, spectrum, dominant frequency and inferred fundamental, THD (order-limited, flagged), THD+N |
 | `latency --stimulus A.wav --response B.wav [--declared-latency N --tolerance-samples T]` | Processing latency (integer + fractional) with pure-delay and ambiguity checks |
+| `transfer STIM.wav CAPTURE.wav [--mode aperiodic\|periodic\|cross-spectral\|impulse] [--period P] [--noise N.wav] [--repeat R.wav] [--level-stimulus S2.wav --level-capture C2.wav] [--out-dir DIR]` | M2.1: transfer function, magnitude, phase, group delay and impulse response with validity masks, `.npy` artifacts (SHA-256) and an LTI / level-dependent / time-varying label |
 | `report R.json --html R.html` | Re-render HTML from a JSON report |
 | `config list\|show\|verify` | Versioned measurement configurations: list released versions, show settings, verify hashes |
 | `env` | Environment and lab commit provenance |
