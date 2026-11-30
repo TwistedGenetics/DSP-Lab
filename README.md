@@ -1,6 +1,6 @@
 # Twisted Genetics DSP-Lab
 
-Independent, reusable audio DSP measurement and regression laboratory for desktop plugins, DAWs and embedded hardware. Status: **M1 core implemented on branch `development/m1-core`, pending independent review** (see [M1 completion report](docs/reports/M1_COMPLETION_REPORT.md)). M1 validates the laboratory's own analyzers only; no product measurements, baselines or certification.
+Independent, reusable audio DSP measurement and regression laboratory for desktop plugins, DAWs and embedded hardware. Status: **M1 core implemented on branch `development/m1-core`; independent review items LAB-M1-001..008 addressed, pending M1 acceptance review** (see [M1 completion report](docs/reports/M1_COMPLETION_REPORT.md) and [review response](docs/reports/M1_INDEPENDENT_REVIEW_RESPONSE.md)). M1 validates the laboratory's own analyzers only; no product measurements, baselines or certification.
 
 ## M1 quick start
 
@@ -24,10 +24,10 @@ Commands (`dsp-lab` or `python -m dsp_lab`):
 
 | Command | Purpose |
 |---|---|
-| `validate-lab [--select GLOB] [--out-dir DIR]` | Run the 46 analytic and negative lab self-tests; JSON + HTML report |
+| `validate-lab [--select GLOB] [--out-dir DIR]` | Run the 63 analytic and negative lab self-tests; JSON + HTML report |
 | `generate sine\|harmonics\|impulse\|noise\|silence --out F.wav ...` | Deterministic float32 WAV stimulus + JSON sidecar with SHA-256 |
-| `analyse F.wav [--expect-frequency HZ --tolerance-cents C] [--max-thd-db DB] ...` | Integrity, RMS/peak/DC, spectrum, frequency/pitch, THD, THD+N |
-| `latency --stimulus A.wav --response B.wav [--declared-latency N --tolerance-samples T]` | Processing latency (integer + fractional) |
+| `analyse F.wav [--expect-frequency HZ --tolerance-cents C] [--fundamental HZ] [--max-thd-db DB] ...` | Integrity, RMS/peak/DC, spectrum, dominant frequency and inferred fundamental, THD (order-limited, flagged), THD+N |
+| `latency --stimulus A.wav --response B.wav [--declared-latency N --tolerance-samples T]` | Processing latency (integer + fractional) with pure-delay and ambiguity checks |
 | `report R.json --html R.html` | Re-render HTML from a JSON report |
 | `env` | Environment and lab commit provenance |
 
