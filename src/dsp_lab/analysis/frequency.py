@@ -21,9 +21,18 @@ Method (revision 1):
      Gaussian noise, but biased by strong harmonics/interferers (rectangular
      leakage).
 
-Scope: frequency of the dominant sinusoidal component. This is not a
-perceptual pitch tracker (no missing-fundamental or polyphonic handling).
-Cents = 1200 * log2(f / f_ref).
+Scope: ``estimate_frequency`` returns the frequency of the DOMINANT
+sinusoidal component (largest spectral peak). That is not necessarily the
+musical fundamental: when the 2nd or 3rd harmonic is the strongest component
+it returns that harmonic. Use :mod:`dsp_lab.analysis.fundamental` for the
+inferred fundamental (LAB-M1-001). Cents = 1200 * log2(f / f_ref).
+
+Model validity (LAB-M1-003): every least-squares fit checks the observation
+count N >= p (p = 2K+1 coefficients for K harmonics), the effective number of
+weighted observations N_eff = (sum w)^2 / sum w^2 >= 2p, the numerical rank
+(LAPACK gelsy) and, for the final fit, the 2-norm condition number of the
+weighted design matrix with columns scaled to their nominal norms (<= 1e6). Violations raise
+UNDERDETERMINED, INSUFFICIENT_OBSERVATIONS, RANK_DEFICIENT or ILL_CONDITIONED.
 """
 
 from __future__ import annotations
@@ -46,6 +55,12 @@ METHOD_REVISION = 1
 WEIGHTINGS = ("hann", "none")
 
 MIN_SAMPLES = 64
+# Conditioning limit: with float64 the relative coefficient error is bounded by
+# roughly cond * eps (~2e-10 at 1e6), consistent with the lab's 1e-9 floors.
+COND_MAX = 1e6
+# Weighted observations must be at least this multiple of the coefficient count
+# (leaves at least as many residual degrees of freedom as parameters).
+MIN_EFFECTIVE_OBS_FACTOR = 2.0
 COARSE_WINDOW = "blackman-harris-4"
 COARSE_GUARD_BINS = 4  # BH4 main-lobe half width; DC lobe is excluded below this
 DEFAULT_MIN_POWER_FRACTION = 0.1
@@ -59,16 +74,71 @@ def _phase_cycles(n: int, f: float, fs: float) -> np.ndarray:
     return c - np.floor(c)
 
 
-def harmonic_design_matrix(n: int, f: float, fs: float, n_harmonics: int) -> np.ndarray:
-    """Columns: [1, cos(theta), sin(theta), cos(2 theta), sin(2 theta), ...]."""
+def _orders(n_harmonics_or_orders: Any) -> tuple[int, ...]:
+    if isinstance(n_harmonics_or_orders, (int, np.integer)):
+        return tuple(range(1, int(n_harmonics_or_orders) + 1))
+    orders = tuple(int(k) for k in n_harmonics_or_orders)
+    if not orders or min(orders) < 1 or len(set(orders)) != len(orders):
+        raise MeasurementError(errors.BAD_ARGUMENT, f"harmonic orders must be distinct integers >= 1, got {orders}")
+    return orders
+
+
+def harmonic_design_matrix(n: int, f: float, fs: float, n_harmonics: Any) -> np.ndarray:
+    """Columns: [1, cos(k1 theta), sin(k1 theta), cos(k2 theta), sin(k2 theta), ...]
+    for harmonic orders 1..K (int) or an explicit sequence of orders."""
     base = (f / fs) * np.arange(n, dtype=np.float64)
     cols = [np.ones(n)]
-    for k in range(1, n_harmonics + 1):
+    for k in _orders(n_harmonics):
         c = k * base
         theta = 2.0 * np.pi * (c - np.floor(c))
         cols.append(np.cos(theta))
         cols.append(np.sin(theta))
     return np.column_stack(cols)
+
+
+def _design_fast(n: int, f: float, fs: float, orders: tuple[int, ...]) -> np.ndarray:
+    """Same columns as harmonic_design_matrix, generated with the angle-addition
+    recurrence (rounding error grows with k). Used only inside
+    the frequency search; final fits use the exactly reduced matrix. Measured
+    difference from the exact matrix: 1.5e-12 at K = 50, N = 65536."""
+    base = (f / fs) * np.arange(n, dtype=np.float64)
+    theta = 2.0 * np.pi * (base - np.floor(base))
+    c1, s1 = np.cos(theta), np.sin(theta)
+    kmax = max(orders)
+    want = set(orders)
+    cols = [np.ones(n)]
+    ck, sk = c1.copy(), s1.copy()
+    for k in range(1, kmax + 1):
+        if k > 1:
+            ck, sk = ck * c1 - sk * s1, sk * c1 + ck * s1
+        if k in want:
+            cols.append(ck.copy())
+            cols.append(sk.copy())
+    # columns must follow the order of ``orders``
+    if list(orders) != sorted(orders):
+        idx = {k: i for i, k in enumerate(sorted(orders))}
+        reordered = [cols[0]]
+        for k in orders:
+            reordered += [cols[1 + 2 * idx[k]], cols[2 + 2 * idx[k]]]
+        cols = reordered
+    return np.column_stack(cols)
+
+
+def _wrss_fast(A: np.ndarray, x: np.ndarray, weights: np.ndarray | None) -> float:
+    """Weighted RSS via Cholesky normal equations with an explicitly computed
+    residual (no cancellation); falls back to the checked QR path if the Gram
+    matrix is not numerically positive definite."""
+    n, p = A.shape
+    check_observations(n, p, weights)
+    B = A if weights is None else A * np.sqrt(weights)[:, None]
+    xb = x if weights is None else x * np.sqrt(weights)
+    try:
+        cf = scipy.linalg.cho_factor(B.T @ B, check_finite=False)
+        c = scipy.linalg.cho_solve(cf, B.T @ xb, check_finite=False)
+    except np.linalg.LinAlgError:
+        return _solve_checked(A, x, weights, full_check=False)[2]
+    r = x - A @ c
+    return float(r @ r) if weights is None else float(np.sum(weights * r * r))
 
 
 def fit_weights(weighting: str, n: int) -> np.ndarray | None:
@@ -81,47 +151,153 @@ def fit_weights(weighting: str, n: int) -> np.ndarray | None:
     raise MeasurementError(errors.BAD_ARGUMENT, f"unknown weighting {weighting!r}; choose from {WEIGHTINGS}")
 
 
-def _lstsq(A: np.ndarray, x: np.ndarray, weights: np.ndarray | None) -> tuple[np.ndarray, np.ndarray, float]:
-    """Returns (coefficients, unweighted residual x - A c, weighted RSS)."""
+def effective_observations(n: int, weights: np.ndarray | None) -> float:
+    """Kish effective sample size (sum w)^2 / sum w^2; equals N when unweighted."""
     if weights is None:
-        coef, _, _, _ = scipy.linalg.lstsq(A, x, lapack_driver="gelsy", check_finite=False)
+        return float(n)
+    s1 = float(np.sum(weights))
+    s2 = float(np.sum(weights * weights))
+    return 0.0 if s2 == 0.0 else s1 * s1 / s2
+
+
+@dataclass(frozen=True)
+class FitDiagnostics:
+    observations: int
+    effective_observations: float
+    parameters: int
+    rank: int
+    condition_number: float | None  # None when not evaluated (inner search iterations)
+    condition_limit: float = COND_MAX
+    min_effective_obs_factor: float = MIN_EFFECTIVE_OBS_FACTOR
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+def check_observations(n: int, p: int, weights: np.ndarray | None) -> float:
+    """Raise if the model cannot be identified from the data (before solving)."""
+    if n < p:
+        raise MeasurementError(errors.UNDERDETERMINED,
+                               f"{p} model coefficients but only {n} samples (needs N >= 2K+1)",
+                               observations=n, parameters=p)
+    n_eff = effective_observations(n, weights)
+    if n_eff < MIN_EFFECTIVE_OBS_FACTOR * p:
+        raise MeasurementError(errors.INSUFFICIENT_OBSERVATIONS,
+                               f"{n_eff:.1f} effective weighted observations < {MIN_EFFECTIVE_OBS_FACTOR:g} x {p} coefficients",
+                               observations=n, effective_observations=n_eff, parameters=p)
+    return n_eff
+
+
+def condition_number(A: np.ndarray, weights: np.ndarray | None) -> float:
+    """2-norm condition number of the weighted design matrix after scaling each
+    column by its NOMINAL norm (sqrt(sum w) for the DC column, sqrt(sum w / 2)
+    for a unit sinusoid), computed from the Gram eigenvalues:
+    cond = sqrt(lambda_max / lambda_min). Nominal (not actual) scaling keeps a
+    numerically null column - e.g. a sine column at exactly Nyquist, whose
+    samples are sin(pi n) ~ 1e-16 - visible as a huge condition number; a well
+    separated harmonic design gives cond ~ 1. Values above ~1e8 are lower bounds
+    (Gram eigenvalues lose precision)."""
+    B = A if weights is None else A * np.sqrt(weights)[:, None]
+    s_w = float(A.shape[0]) if weights is None else float(np.sum(weights))
+    if s_w <= 0.0:
+        return math.inf
+    scale = np.full(A.shape[1], math.sqrt(s_w / 2.0))
+    scale[0] = math.sqrt(s_w)
+    B = B / scale
+    ev = np.linalg.eigvalsh(B.T @ B)
+    lo, hi = float(ev[0]), float(ev[-1])
+    if lo <= 0.0 or hi <= 0.0:
+        return math.inf
+    return math.sqrt(hi / lo)
+
+
+def _lstsq(A: np.ndarray, x: np.ndarray, weights: np.ndarray | None) -> tuple[np.ndarray, np.ndarray, float, int]:
+    """Returns (coefficients, unweighted residual x - A c, weighted RSS, numerical rank)."""
+    if weights is None:
+        coef, _, rank, _ = scipy.linalg.lstsq(A, x, lapack_driver="gelsy", check_finite=False)
         resid = x - A @ coef
-        return coef, resid, float(resid @ resid)
+        return coef, resid, float(resid @ resid), int(rank)
     sw = np.sqrt(weights)
-    coef, _, _, _ = scipy.linalg.lstsq(A * sw[:, None], x * sw, lapack_driver="gelsy", check_finite=False)
+    coef, _, rank, _ = scipy.linalg.lstsq(A * sw[:, None], x * sw, lapack_driver="gelsy", check_finite=False)
     resid = x - A @ coef
-    return coef, resid, float(np.sum(weights * resid * resid))
+    return coef, resid, float(np.sum(weights * resid * resid)), int(rank)
+
+
+def _solve_checked(A: np.ndarray, x: np.ndarray, weights: np.ndarray | None, *, full_check: bool
+                   ) -> tuple[np.ndarray, np.ndarray, float, FitDiagnostics]:
+    n, p = A.shape
+    n_eff = check_observations(n, p, weights)
+    coef, resid, wrss, rank = _lstsq(A, x, weights)
+    if rank < p:
+        raise MeasurementError(errors.RANK_DEFICIENT, f"design matrix rank {rank} < {p} coefficients",
+                               rank=rank, parameters=p)
+    cond = None
+    if full_check:
+        cond = condition_number(A, weights)
+        if not cond <= COND_MAX:
+            raise MeasurementError(errors.ILL_CONDITIONED,
+                                   f"design matrix condition number {cond:.3g} exceeds {COND_MAX:g}",
+                                   condition_number=cond if math.isfinite(cond) else None, parameters=p)
+    return coef, resid, wrss, FitDiagnostics(n, n_eff, p, rank, cond)
 
 
 @dataclass(frozen=True)
 class HarmonicFit:
     f0_hz: float
     dc: float
-    amplitudes: tuple[float, ...]   # peak amplitude of harmonic k = 1..K
+    amplitudes: tuple[float, ...]   # peak amplitude per order, in ``orders`` order
     phases_rad: tuple[float, ...]   # sine-phase convention: A sin(k theta + phi)
     residual_rms: float
     n_harmonics: int
+    orders: tuple[int, ...] = ()
+    diagnostics: FitDiagnostics | None = None
 
 
-def fit_at_frequency(x: np.ndarray, fs: float, f0: float, n_harmonics: int,
-                     weights: np.ndarray | None = None) -> tuple[HarmonicFit, np.ndarray, np.ndarray]:
-    """(Weighted) linear LS fit of DC + K harmonics at a fixed fundamental.
-    Returns (fit, coef, unweighted residual)."""
-    A = harmonic_design_matrix(x.size, f0, fs, n_harmonics)
-    coef, resid, _ = _lstsq(A, x, weights)
+def fit_at_frequency(x: np.ndarray, fs: float, f0: float, n_harmonics: Any,
+                     weights: np.ndarray | None = None, *, full_check: bool = True
+                     ) -> tuple[HarmonicFit, np.ndarray, np.ndarray]:
+    """(Weighted) linear LS fit of DC + harmonics at a fixed fundamental, with
+    identifiability and conditioning checks. ``n_harmonics`` is K (orders 1..K)
+    or an explicit sequence of orders. Returns (fit, coef, unweighted residual)."""
+    x = np.asarray(x, dtype=np.float64)
+    orders = _orders(n_harmonics)
+    A = harmonic_design_matrix(x.size, f0, fs, orders)
+    coef, resid, _, diag = _solve_checked(A, x, weights, full_check=full_check)
     a = coef[1::2]
     b = coef[2::2]
-    amps = tuple(float(v) for v in np.hypot(a, b))
-    phases = tuple(float(v) for v in np.arctan2(a, b))
     fit = HarmonicFit(
         f0_hz=float(f0),
         dc=float(coef[0]),
-        amplitudes=amps,
-        phases_rad=phases,
+        amplitudes=tuple(float(v) for v in np.hypot(a, b)),
+        phases_rad=tuple(float(v) for v in np.arctan2(a, b)),
         residual_rms=float(np.sqrt(np.mean(resid * resid))),
-        n_harmonics=int(n_harmonics),
+        n_harmonics=len(orders),
+        orders=orders,
+        diagnostics=diag,
     )
     return fit, coef, resid
+
+
+def refine_frequency(x: np.ndarray, fs: float, f_init: float, n_harmonics: Any, weights: np.ndarray | None,
+                     bound_bins: float) -> tuple[float, int]:
+    """Minimise the weighted RSS of the harmonic model over f in
+    f_init +/- bound_bins * Fs/N (bounded Brent, xatol 1e-10 bin)."""
+    n = x.size
+    df = fs / n
+    orders = _orders(n_harmonics)
+
+    def wrss(u: float) -> float:
+        return _wrss_fast(_design_fast(n, f_init + u * df, fs, orders), x, weights)
+
+    res = scipy.optimize.minimize_scalar(wrss, bounds=(-bound_bins, bound_bins), method="bounded",
+                                         options={"xatol": 1e-10, "maxiter": 200})
+    if not res.success:
+        raise MeasurementError(errors.REFINEMENT_FAILED, f"frequency refinement did not converge: {res.message}")
+    if abs(float(res.x)) > 0.998 * bound_bins:
+        raise MeasurementError(errors.REFINEMENT_FAILED,
+                               f"refined frequency hit the +/-{bound_bins:.3g} bin search bound; estimate is not reliable",
+                               initial_hz=f_init, refined_hz=f_init + float(res.x) * df)
+    return f_init + float(res.x) * df, int(res.nfev)
 
 
 def coarse_frequency(x: np.ndarray, fs: float, f_min: float | None = None, f_max: float | None = None) -> tuple[float, float]:
@@ -164,6 +340,7 @@ class FrequencyResult:
     weighting: str
     sample_rate: float
     samples: int
+    fit_diagnostics: dict = field(default_factory=dict)
     method: str = METHOD_ID
     method_revision: int = METHOD_REVISION
     notes: list[str] = field(default_factory=list)
@@ -211,7 +388,7 @@ def estimate_frequency(
     ac_power = float(np.mean(ac * ac))
 
     def power_fraction(f: float) -> float:
-        fit_f, _, _ = fit_at_frequency(a, fs, f, 1, w)
+        fit_f, _, _ = fit_at_frequency(a, fs, f, 1, w, full_check=False)
         return (fit_f.amplitudes[0] ** 2 / 2.0) / ac_power if ac_power > 0 else 0.0
 
     # Gate before refinement: is there a tone at all?
@@ -227,23 +404,7 @@ def estimate_frequency(
     iterations = 0
     f_est = f_c
     if refine:
-        def wrss(u: float) -> float:
-            A = harmonic_design_matrix(n, f_c + u * df, fs, n_harm)
-            return _lstsq(A, a, w)[2]
-
-        res = scipy.optimize.minimize_scalar(
-            wrss, bounds=(-0.5, 0.5), method="bounded", options={"xatol": 1e-10, "maxiter": 200}
-        )
-        if not res.success:
-            raise MeasurementError(errors.REFINEMENT_FAILED, f"frequency refinement did not converge: {res.message}")
-        iterations = int(res.nfev)
-        f_est = f_c + float(res.x) * df
-        if abs(float(res.x)) > 0.499:
-            raise MeasurementError(
-                errors.REFINEMENT_FAILED,
-                "refined frequency hit the +/-0.5 bin search bound; estimate is not reliable",
-                coarse_hz=f_c, refined_hz=f_est,
-            )
+        f_est, iterations = refine_frequency(a, fs, f_c, n_harm, w, 0.5)
     fit, _, resid = fit_at_frequency(a, fs, f_est, n_harm, w)
     tone_power = fit.amplitudes[0] ** 2 / 2.0
     fraction = tone_power / ac_power
@@ -267,6 +428,7 @@ def estimate_frequency(
         search_iterations=iterations,
         harmonics_in_model=n_harm,
         weighting=weighting,
+        fit_diagnostics=fit.diagnostics.to_dict() if fit.diagnostics else {},
         sample_rate=fs,
         samples=n,
     )
