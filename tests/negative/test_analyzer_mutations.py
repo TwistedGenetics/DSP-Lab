@@ -11,7 +11,7 @@ import math
 import numpy as np
 import pytest
 
-from dsp_lab.analysis import distortion, frequency, latency, levels, spectrum, validation
+from dsp_lab.analysis import distortion, frequency, fundamental, latency, levels, spectrum, validation
 from dsp_lab.runner import cases
 from dsp_lab.runner.framework import REGISTRY, run_case
 
@@ -49,6 +49,19 @@ ORIG_PSD = spectrum.power_spectral_density
 ORIG_WINDOW = spectrum.window
 ORIG_EST = frequency.estimate_frequency
 ORIG_LAT = latency.measure_latency
+ORIG_FUND = fundamental.infer_fundamental
+ORIG_BAND = spectrum.band_power
+ORIG_DIST = distortion.measure_distortion
+
+
+def _trust_dominant_peak(x, fs, **kw):
+    peaks = fundamental.find_spectral_peaks(np.asarray(x, dtype=float), fs)
+    return ORIG_FUND(x, fs, **{**kw, "f0_hint": peaks[0].frequency_hz})
+
+
+def _never_order_limited(*a, **k):
+    import dataclasses
+    return dataclasses.replace(ORIG_DIST(*a, **k), thd_is_order_limited=False)
 
 
 MUTATIONS = [
@@ -86,7 +99,31 @@ MUTATIONS = [
      [(cases, "evaluate", lambda m, e, t: ("PASS", None, "mutated"))]),
     ("capture-check-ignores-length", "LAB-INT-N04",
      [(validation, "check_capture", lambda *a, **k: None)]),
+    # --- added for the M1 independent review ---
+    ("fundamental-is-dominant-peak", "LAB-FRQ-006",
+     [(fundamental, "infer_fundamental", _trust_dominant_peak)]),
+    ("octave-ambiguity-ignored", "LAB-FRQ-N04",
+     [(fundamental, "infer_fundamental", lambda x, fs, **kw: ORIG_FUND(x, fs, **{**kw, "ambiguity_margin": -1.0}))]),
+    ("latency-pure-delay-check-disabled", "LAB-LAT-N03",
+     [(latency, "measure_latency", lambda *a, **k: ORIG_LAT(*a, **{**k, "max_phase_residual_rad": 1e9}))]),
+    ("latency-ambiguity-check-disabled", "LAB-LAT-N05",
+     [(latency, "measure_latency", lambda *a, **k: ORIG_LAT(*a, **{**k, "max_secondary_ratio": 1.0}))]),
+    ("fit-conditioning-check-disabled", "LAB-FIT-N02",
+     [(frequency, "COND_MAX", math.inf)]),
+    ("fit-observation-check-disabled", "LAB-FIT-N01",
+     [(frequency, "MIN_EFFECTIVE_OBS_FACTOR", 0.0)]),
+    ("band-power-always-inclusive", "LAB-FFT-007",
+     [(spectrum, "band_power", lambda p, lo, hi, edge="fractional": ORIG_BAND(p, lo, hi, edge="inclusive"))]),
+    ("order-limit-not-flagged", "LAB-THD-007",
+     [(distortion, "measure_distortion", _never_order_limited)]),
 ]
+
+
+# Mutations that the analyzer's own validity checks now stop before the reference
+# comparison is reached (still never PASS). Since LAB-M1-002, a sign-flipped
+# fractional slope leaves a 0.128 rad phase residual, so the pure-delay check
+# raises LATENCY_MODEL_INVALID and the case is ERROR.
+EXPECTED_VERDICT = {"fractional-sign-flip": ("ERROR", "LATENCY_MODEL_INVALID")}
 
 
 def _shift(res, d):
@@ -103,6 +140,10 @@ def test_mutation_is_caught(monkeypatch, name, case_id, patches):
         assert hasattr(obj, attr), f"mutation target {obj.__name__}.{attr} missing"
         monkeypatch.setattr(obj, attr, repl)
     mutated = _run(case_id)
+    if name in EXPECTED_VERDICT:
+        verdict, code = EXPECTED_VERDICT[name]
+        assert mutated["verdict"] == verdict and (mutated.get("error") or {}).get("code") == code, mutated.get("error")
+        return
     # FAIL (not merely ERROR) proves the reference comparison itself caught the bug.
     assert mutated["verdict"] == "FAIL", (f"mutation {name}: {case_id} gave {mutated['verdict']} "
                                           f"{(mutated.get('error') or {}).get('message', '')}")
