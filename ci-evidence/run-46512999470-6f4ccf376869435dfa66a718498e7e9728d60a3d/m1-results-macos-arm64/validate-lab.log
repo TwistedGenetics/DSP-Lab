@@ -1,0 +1,113 @@
+PASS          LAB-FFT-001      FFT equals independent direct DFT (even and odd N)
+PASS          LAB-FFT-002      FFT of off-bin cosine equals closed-form Dirichlet kernel (all bins)
+PASS          LAB-FFT-003      Window sums, coherent gain and ENBW equal cosine-sum closed forms
+PASS          LAB-FFT-004      Windows equal SciPy's independent periodic window implementations
+PASS          LAB-FFT-005      Amplitude spectrum scaling: interior, DC and Nyquist bins
+PASS          LAB-FFT-006      PSD normalisation: Parseval (rectangular) and coherent sine power (Hann)
+PASS          LAB-LVL-001      RMS of coherent sine equals A/sqrt(2)
+PASS          LAB-LVL-002      RMS of non-coherent sine with DC equals Dirichlet closed form
+PASS          LAB-LVL-003      Sample peak: exact peak sample and sample-peak below continuous peak
+PASS          LAB-LVL-004      dBFS conventions, DC and digital silence (-inf represented explicitly)
+PASS          LAB-LVL-005      RMS of float32-quantised sine within float32 rounding bound
+PASS          LAB-FRQ-001      Frequency of off-bin tones across the audio band
+PASS          LAB-FRQ-002      Frequency across sample rates 44.1-192 kHz
+PASS          LAB-FRQ-003      Pitch: nearest 12-TET note and cents offset (A4 = 440 Hz)
+PASS          LAB-FRQ-004      Frequency in white noise (60 dB SNR) within 5x the estimator's theoretical std
+PASS          LAB-FRQ-005      Frequency of harmonic-rich and low-cycle tones
+PASS          LAB-THD-001      THD and THD+N of a known non-coherent harmonic mix
+PASS          LAB-THD-002      Pure sine: THD and THD+N at numerical floor
+PASS          LAB-THD-003      THD+N with deterministic inharmonic and out-of-band tones
+PASS          LAB-THD-004      THD+N of sine plus seeded white noise within statistical bound
+PASS          LAB-THD-005      THD of a hard-clipped coherent sine equals direct Fourier projection
+PASS          LAB-THD-006      Band edge: harmonic at band edge counted, aliased harmonic excluded
+PASS          LAB-LAT-001      Integer latency of delayed Kronecker impulses (two independent methods)
+PASS          LAB-LAT-002      Integer latency of delayed seeded white noise
+PASS          LAB-LAT-003      Fractional latency of band-limited pulses
+PASS          LAB-LAT-004      Latency of linear-phase FIR processors equals (L-1)/2
+PASS          LAB-LAT-005      Inverted-polarity response: latency and polarity reported
+PASS          LAB-IO-001       float32 WAV round trip is bit-exact
+PASS          LAB-IO-N01       Missing and malformed WAV files are ERRORs
+PASS          LAB-INT-N01      NaN in signal: every analyzer returns ERROR NON_FINITE
+PASS          LAB-INT-N02      +Inf / -Inf in signal: every analyzer returns ERROR NON_FINITE
+PASS          LAB-INT-N03      Empty signal, wrong shape and invalid sample rates are ERRORs
+PASS          LAB-INT-N04      Render contract: truncated length, wrong channels, wrong rate are ERRORs
+PASS          LAB-INT-N05      Invalid thresholds and missing measurements are ERROR, never PASS
+PASS          LAB-INT-N06      Integrity counts: NaN, Inf, float32 subnormals, over-full-scale samples
+PASS          LAB-LVL-N01      Gain errors: 0.05 dB detected (FAIL), 0.005 dB within draft tolerance (PASS)
+PASS          LAB-LVL-N02      Incorrect scaling (unnormalised int16) detected
+PASS          LAB-LVL-N03      DC offset defect quantified exactly
+PASS          LAB-FRQ-N01      Detuning: +0.5 cent detected (FAIL), +0.05 cent within draft tolerance (PASS)
+PASS          LAB-FRQ-N02      Wrong declared sample rate (48 kHz audio analysed as 44.1 kHz) detected
+PASS          LAB-FRQ-N03      No tone: silence, DC only and white noise return ERROR NO_FUNDAMENTAL
+PASS          LAB-THD-N01      Injected -60 dBc third harmonic quantified and fails -90 dBc draft target
+PASS          LAB-THD-N02      Slight clipping (0.99 FS) quantified and fails -90 dBc draft target
+PASS          LAB-THD-N03      THD without a valid fundamental is ERROR (noise only, out-of-band tone)
+PASS          LAB-LAT-N01      Off-by-one latency vs declared latency fails zero-discrepancy draft target
+PASS          LAB-LAT-N02      Response without the stimulus is ERROR NO_CORRELATION
+PASS          LAB-FRQ-006      Weak fundamental: H2 or H3 strongest - dominant frequency and fundamental reported separately
+PASS          LAB-FRQ-007      Harmonic-rich oscillators: sawtooth, square and triangle fundamentals
+PASS          LAB-FRQ-008      Missing fundamental inferred from H2..H6 and reported as missing
+PASS          LAB-FRQ-009      Interfering inharmonic tone: fundamental unaffected, interferer reported as unexplained
+PASS          LAB-FRQ-010      Explicit fundamental hint resolves an octave-ambiguous spectrum
+PASS          LAB-FRQ-N04      Octave-ambiguous spectrum is reported as ambiguous, never silently resolved
+PASS          LAB-FRQ-N05      Missing fundamental makes THD an ERROR; an inconsistent hint is an ERROR
+PASS          LAB-LAT-006      All-pass response: fitted delay and phase residual equal the closed-form values
+PASS          LAB-LAT-007      Broadband stimuli give a unique, reliable latency (noise, exponential sweep)
+PASS          LAB-LAT-N03      Dispersive responses (all-pass, Butterworth IIR) are ERROR LATENCY_MODEL_INVALID
+PASS          LAB-LAT-N04      Comb filtering and multiple delayed components are rejected
+PASS          LAB-LAT-N05      Periodic and sparse-spectrum stimuli are ERROR LATENCY_AMBIGUOUS
+PASS          LAB-FIT-001      Well-posed harmonic fits report rank, effective observations and condition number
+PASS          LAB-FIT-N01      Underdetermined and observation-starved harmonic models are ERRORs
+PASS          LAB-FIT-N02      Rank-deficient and ill-conditioned harmonic models are ERRORs
+PASS          LAB-THD-007      Low-frequency sawtooth with energy above harmonic 50: limited-order THD flagged, full-band estimate and THD+N match analytic values
+PASS          LAB-FFT-007      Band power edge rule: fractional weighting is unbiased for white noise; a tone on the edge counts half
+PASS          LAB-FFT-008      Band power at DC and Nyquist (even and odd N): full-band conservation, additivity, narrow endpoint bands, DC-only and Nyquist-only signals
+PASS          LAB-THD-008      Full-band THD estimate is labelled: exact without excluded orders, estimate when resolved and clean, not_valid when noise-dominated or unresolved
+PASS          LAB-TF-001       Unity gain: H = 1, zero phase and group delay; IR is a unit impulse at t = 0
+PASS          LAB-TF-002       Fixed attenuation 0.5 (-6.0206 dB): flat magnitude, zero phase
+PASS          LAB-TF-003       Polarity inversion: H = -1 (phase +/-pi on every bin), periodic multisine
+PASS          LAB-TF-004       Integer delay D = 37: H = e^{-jwD}, group delay 37 samples = 0.771 ms; latency preserved in the IR
+PASS          LAB-TF-005       Fractional delay d = 0.37 (ideal band-limited, periodic): phase -w d and group delay 0.37 samples on every excited bin
+PASS          LAB-TF-006       First-order low-pass y = (1-a)x + a y[n-1], a = 0.9: closed-form response, group delay and IR
+PASS          LAB-TF-007       First-order high-pass a = 0.95 (zero at DC): DC is a response null, group delay 1/2 + pole term
+PASS          LAB-TF-008       First-order all-pass a = -0.6: |H| = 1, dispersive group delay (1-a^2)/(1+2a cos w+a^2)
+PASS          LAB-TF-009       RBJ biquads (low-pass, high-pass, band-pass, peaking +6 dB): response, phase, group delay, IR
+PASS          LAB-TF-010       Resonant low-pass (RBJ, 2 kHz, Q = 10): resonance peak, steep phase and group-delay peak
+PASS          LAB-TF-011       Notch (RBJ, 1 kHz, Q = 5, zeros on the unit circle): phase not unwrapped across the null, no group delay at the null
+PASS          LAB-TF-012       Feedback comb y = x + 0.7 y[n-50]: resonant comb response and closed-form IR h[50m] = 0.7^m
+PASS          LAB-TF-013       Linear-phase FIR (63-tap Hann-windowed sinc): constant group delay 31 samples
+PASS          LAB-TF-014       Minimum-phase FIR (all zeros inside the unit circle): response, group delay and fastest energy build-up
+PASS          LAB-TF-015       Known 4th-order IIR (stated poles and zeros, unit-circle zero pair at 0.75 pi): response, group delay and IR by partial fractions
+PASS          LAB-TF-016       Single echo g = 0.02 (-34 dB) at 37 samples (the M1 undetected-echo case): visible in H and IR
+PASS          LAB-TF-017       Multiple echoes (23: 0.5, 61: -0.25, 149: 0.1), periodic multisine: H and circular IR
+PASS          LAB-TF-018       Spectral nulls (y = x - x[n-64]): 33 exact nulls masked as response nulls, phase split into 32 segments, no phase or group delay at a null
+PASS          LAB-TF-019       Band-limited excitation (faded sweep 100 Hz - 10 kHz): unexcited bins masked, never divided; regularised IR bias reported and bounding the in-band error
+PASS          LAB-TF-020       Noisy capture: H1 unbiased and H2 biased by 1 + 1/SNR with output noise; the converse with input-measurement noise; low-coherence bins masked
+PASS          LAB-TF-021       Inadequate excitation: an unexcited band is masked (no interpolation); a single tone or silence is ERROR INSUFFICIENT_EXCITATION
+PASS          LAB-TF-022       Truncated impulse response: a capture ending before the response decays is ERROR CAPTURE_TRUNCATED; the same device captured long enough is measured correctly
+PASS          LAB-TF-023       Incorrect capture sample rate: declared rate mismatch is ERROR RATE_MISMATCH (no resampling); a 1000 ppm or 10 ppm clock offset is ERROR NON_STATIONARY
+PASS          LAB-TF-024       Nonlinear distortion (tanh) is classified level-dependent (best linear approximation, not a universal H); an LTI biquad under the same tests is lti_consistent
+PASS          LAB-TF-025       Time-varying processing (2 Hz gain LFO, depth 0.2) is classified time_varying; no single H is claimed
+PASS          LAB-TF-N01       Defective attenuator (0.5 dB gain error) is rejected against its declared response
+PASS          LAB-TF-N02       Defective inverter (polarity not inverted) is rejected
+PASS          LAB-TF-N03       Defective delay (38 samples instead of 37) is rejected
+PASS          LAB-TF-N04       Defective biquad (a1 perturbed by 1e-3) is rejected against the declared RBJ peaking filter
+PASS          LAB-TF-N05       Defective one-pole low-pass (pole sign error) is rejected
+PASS          LAB-TF-026       Periodic delay ambiguity: D, D + P and D + 2P give identical estimates, reported modulo P and never as absolute; an aperiodic capture of the same three delays resolves them absolutely (LAB-M2-001)
+PASS          LAB-TF-027       Phase-difference representative range |tau| < N/4: with N = next_pow2(len x + len y) (the revision-1 grid) a 50 000-sample delay aliases to -15 536 and is flagged not absolute; the revision-2 default grid N >= 4 max(len x, len y) reports it absolutely (LAB-M2-001)
+PASS          LAB-TF-028       Signed circular time index for odd and even N, impulses either side of the circular boundary: odd N is symmetric (index (N-1)/2 -> +(N-1)/2); even N maps index N/2 to -N/2 (documented midpoint) (LAB-M2-002)
+PASS          LAB-TF-029       Per-bin stationarity: a weak component whose amplitude changes every period at bin 300 passes the global RMS check yet is masked non_stationary at its bin; the same component held constant is valid (LAB-M2-003)
+PASS          LAB-TF-N06       Periodic stimulus contract: a stream whose first period is at half amplitude, a wrong declared period, an incomplete final period, a phase-shifted period and a stream/capture length mismatch are ERRORs, never attributed to the device (LAB-M2-004)
+PASS          LAB-TF-N07       Linearity evidence integrity: identical or reshaped level stimuli are rejected, a bit-identical repeat is unverified, no common band is insufficient - none is classified LTI, nonlinear or time-varying; genuine evidence still classifies tanh as level-dependent with the measured level difference (LAB-M2-005)
+PASS          LAB-TF-N08       Truncation by a late isolated echo: main path 1.0, echo 0.0005 (-66 dB) 5 000 samples before the end of a 200 000-sample capture. Tail RMS -106 dB passes the -100 dB RMS rule (revision 1 accepted the capture); the tail-peak rule rejects it (LAB-M2-007)
+PASS          LAB-TF-N09       Truncation against a noise reference: a 256-sample tone burst at 4 sigma near the end of the capture raises neither the whole-tail RMS nor the tail peak above the noise limits, but the short-window RMS does (LAB-M2-007)
+PASS          LAB-TF-N10       Invalid-bin IR content is never trusted: an 18 kHz interference burst present in the noise capture is masked low_snr; the raw IR keeps a -30 dB 'echo' at t = 500 that does not rise above the trust floor, the reported peak comes from the validated reconstruction, and a burst stronger than the direct path cannot become the reported arrival (LAB-M2-008)
+PASS          LAB-TF-030       Masking ringing of the validated reconstruction: identity device, stimulus with an unexcited band; validated IR = IDFT(M W) equals its direct cosine synthesis (M the valid-bin mask, W the regularisation weight) (LAB-M2-008)
+PASS          LAB-TF-031       Odd, even and non-power-of-two periods (1001, 4095, 4800, 3000) and sample rates 44.1, 96 and 192 kHz: RBJ peaking response, phase and group delay against the closed form; group delay in seconds scales with 1/Fs (LAB-M2-009)
+PASS          LAB-TF-032       Delays near N/2 and near-Nyquist bins: periodic P = 4096 with D = 2047 (last positive index) and D = 2048 (midpoint, reported -2048 by convention); the phase-difference method gives no value beyond |tau| < N/4; a high-pass response checked up to the Nyquist bin (LAB-M2-009)
+PASS          LAB-TF-033       High Q, sharp phase and a severe null: RBJ peaking Q = 30 (+12 dB), second-order all-pass with pole radius 0.999 and RBJ notch Q = 50 at 7 kHz - response, phase, phase steps and group delay against the closed form (LAB-M2-009)
+PASS          LAB-TF-034       Short and long aperiodic captures on the revision-2 default grid: 256-sample and 2^18-sample impulse records through a one-pole low-pass; both group-delay methods absolute and correct (LAB-M2-009)
+
+Overall: PASS (PASS=109; total=109) exit=0
+JSON report: results/m1/darwin-arm64/validate-lab.json
+HTML report: results/m1/darwin-arm64/validate-lab.html
