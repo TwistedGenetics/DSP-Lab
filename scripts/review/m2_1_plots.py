@@ -81,22 +81,40 @@ class Chart:
             ok &= y > 0
         return ok
 
+    def keep(self, x, y) -> np.ndarray:
+        """Display decimation: indices of the min and max y in every pixel column
+        (no visible information loss; nulls and peaks are kept)."""
+        x, y = np.asarray(x, float), np.asarray(y, float)
+        ok = np.nonzero(self._ok(x, y))[0]
+        if ok.size <= 2 * (self.W - self.L - self.R):
+            return ok
+        col = np.floor(self._tx(x[ok])).astype(np.int64)
+        keep = []
+        for c in np.unique(col):
+            sel = ok[col == c]
+            keep += [sel[np.argmin(y[sel])], sel[np.argmax(y[sel])]]
+        return np.unique(np.array(keep))
+
     def line(self, x, y, color, label, width=2.0, legend=True):
+        """Polyline broken only at unmeasured bins (NaN / outside a log axis), never
+        drawn across them; display-decimated within each run."""
         x, y = np.asarray(x, float), np.asarray(y, float)
         ok = self._ok(x, y)
-        # break the polyline at gaps (NaN): never draw across unmeasured bins
+        kept = np.zeros(x.size, dtype=bool)
+        kept[self.keep(x, y)] = True
         runs, cur = [], []
-        for xi, yi, good in zip(x, y, ok):
-            if good:
-                cur.append((xi, yi))
-            elif cur:
-                runs.append(cur)
-                cur = []
+        for i in range(x.size):
+            if not ok[i]:
+                if cur:
+                    runs.append(cur)
+                    cur = []
+            elif kept[i]:
+                cur.append(i)
         if cur:
             runs.append(cur)
         for r in runs:
-            px = self._tx(np.array([p[0] for p in r]))
-            py = self._ty(np.array([p[1] for p in r]))
+            idx = np.array(r)
+            px, py = self._tx(x[idx]), self._ty(y[idx])
             pts = " ".join(f"{a:.2f},{b:.2f}" for a, b in zip(px, py))
             self.items.append(f'<polyline fill="none" stroke="{color}" stroke-width="{width}" '
                               f'stroke-linejoin="round" stroke-linecap="round" points="{pts}"/>')
@@ -227,8 +245,9 @@ def fig_magnitude():
         c.markers(f2[k2], 20 * np.log10(np.abs(R.rational_response(b2, a2, e2.omega[k2]))), S2, "closed form")
     c.legend = c.legend[:3]
     rows = [("series", "frequency_hz", "magnitude_db")]
-    rows += [("lowpass_q10_measured", f, m) for f, m in zip(f1[1:], e1.magnitude_db()[1:])]
-    rows += [("notch_measured", f, m) for f, m in zip(f2[1:], e2.magnitude_db()[1:])]
+    m1, m2 = e1.magnitude_db(), e2.magnitude_db()
+    rows += [("lowpass_q10_measured", f1[i], m1[i]) for i in c.keep(f1, m1)]
+    rows += [("notch_measured", f2[i], m2[i]) for i in c.keep(f2, m2)]
     return c, rows
 
 
@@ -244,9 +263,12 @@ def fig_phase():
         c.line(f[a0:b0], np.degrees(unw[a0:b0]), S1, "unwrapped within segments", legend=(i == 0))
     k = logpick(f, 70, 100, 10000)
     c.markers(f[k], np.degrees(np.angle(R.rational_response(b, a, e.omega[k]))), S2, "closed form (wrapped)")
-    rows = [("frequency_hz", "phase_wrapped_deg", "phase_unwrapped_deg")]
-    sel = (f >= 100) & (f <= 10000)
-    rows += list(zip(f[sel], np.degrees(e.phase_wrapped_rad()[sel]), np.degrees(unw[sel])))
+    rows = [("frequency_hz", "phase_wrapped_deg", "phase_unwrapped_deg", "segment")]
+    seg = np.full(f.size, -1)
+    for i, (a0, b0) in enumerate(runs):
+        seg[a0:b0] = i
+    wr = np.degrees(e.phase_wrapped_rad())
+    rows += [(f[i], wr[i], np.degrees(unw[i]), int(seg[i])) for i in c.keep(f, np.degrees(unw))]
     return c, rows
 
 
@@ -264,9 +286,9 @@ def fig_group_delay():
     k = logpick(e1.frequencies_hz, 45)
     c.markers(e1.frequencies_hz[k], R.allpass1_group_delay(a, e1.omega[k]), S2, "closed form")
     rows = [("series", "frequency_hz", "group_delay_samples", "group_delay_seconds")]
-    rows += [("allpass", f, s, t) for f, s, t in zip(e1.frequencies_hz, g1.samples, g1.seconds) if np.isfinite(s)]
-    rows += [("fractional_delay", f, s, t) for f, s, t in zip(e2.frequencies_hz, g2.samples, g2.seconds)
-             if np.isfinite(s)]
+    f1, f2 = e1.frequencies_hz, e2.frequencies_hz
+    rows += [("allpass", f1[i], g1.samples[i], g1.seconds[i]) for i in c.keep(f1, g1.samples)]
+    rows += [("fractional_delay", f2[i], g2.samples[i], g2.seconds[i]) for i in c.keep(f2, g2.samples)]
     return c, rows
 
 
@@ -323,7 +345,7 @@ def fig_mask():
     c.line(f[1:], e.excitation_db[1:], S1, "stimulus |X|^2")
     c.hline(thr, f"excitation threshold {thr:g} dB")
     rows = [("frequency_hz", "excitation_db", "reason")] + [
-        (fi, ex, transfer.REASONS[int(r)]) for fi, ex, r in zip(f, e.excitation_db, e.reasons)]
+        (f[i], e.excitation_db[i], transfer.REASONS[int(e.reasons[i])]) for i in c.keep(f, e.excitation_db)]
     return c, rows
 
 
@@ -373,6 +395,9 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     cfg = config.active()
     manifest = {"source_commit": _commit(), "configuration": {"version": cfg.version, "sha256": cfg.sha256},
+                "display_decimation": "series longer than two points per pixel column keep the minimum and maximum "
+                                      "of each column (plots and CSV tables alike); full arrays: rerun this script "
+                                      "or `dsp-lab transfer` (.npy artifacts)",
                 "files": {}}
     for stem, fn in FIGS:
         chart, rows = fn()
