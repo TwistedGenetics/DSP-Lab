@@ -31,7 +31,8 @@ Thresholds are quoted from measurement configuration 1.0.0 (`docs/MEASUREMENT_CO
 | LIM-22 | macOS and Windows were never run interactively by the implementer. Their evidence is CI only. | Evidence limited to CI runner images | `ci-evidence/` | Owner or tester run on target hardware before release |
 | LIM-23 | Python 3.12 and other 3.13 patch releases are not reference environments. | Results from them are flagged `is_reference_version: false` | `scripts/check_python.py` | Policy (LAB-M1-009) |
 | LIM-24 | No automated security monitoring of dependencies | Advisories must be noticed manually | `docs/DEPENDENCY_MANAGEMENT.md` | Owner: enable Dependabot alerts |
-| LIM-25 | CI evidence committed to the branch grows the repository by about 115 KB (compressed) per evidence run. Evidence commits are now opt-in (`[evidence]`). | Repository growth | `docs/DEPENDENCY_MANAGEMENT.md` | Owner: branch protection on `main`; evidence retention decision |
+| LIM-25 | CI evidence committed to the branch grows the repository by about 115 to 156 KB (compressed) per evidence run. Evidence commits are now opt-in (`[evidence]`). | Repository growth | `docs/DEPENDENCY_MANAGEMENT.md` | Owner: branch protection on `main`; evidence retention decision |
+| LIM-26 | The lock files embed a generation timestamp. A change to the lock workflow or generator with unchanged pins therefore produces a timestamp-only regeneration commit (example: `8c98c65`, which shows identical hashes 48 minutes after `396fde5` and so also demonstrates reproducible generation). | Noise commits on the branch | `git diff 99db6a2 8c98c65` (three header lines only) | Housekeeping: drop the timestamp or ignore header-only changes (M2) |
 
 ## Open: governance
 

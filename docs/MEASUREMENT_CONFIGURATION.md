@@ -34,7 +34,7 @@ User limits given on the command line (`--tolerance-cents`, `--max-thd-db` and s
 
 Configuration 1.0.0 holds exactly the values that were hard-coded at commit `614ab90`. CI proves this on every platform: it re-runs `validate-lab` with the code of `614ab90` on the same runner and requires all 264 checks of that run to have identical tolerance, expected value and verdict (`scripts/review/pre_config_equivalence.py`, evidence `config-equivalence.json`).
 
-Version 1.0.0 adds four keys, used only by the new checks LAB-FFT-008 and LAB-THD-008: three lab tolerances (`zero_power_abs`, `edge_rounding_ulps`, `numerical_contamination_max`) and one validity setting (`thd_full_band_estimate.max_noise_contamination`). The validity setting only labels the full-band THD estimate and changes no measured value.
+Version 1.0.0 adds four keys, used only by the new checks LAB-FFT-008 and LAB-THD-008: three lab tolerances (`zero_power_abs`, `edge_rounding_ulps`, `numerical_contamination_max`) and one validity setting (`thd_full_band_estimate.max_noise_contamination`). The validity setting only labels the full-band THD estimate and changes no measured value. The section `platform_numerical` is also new. Its verdict-equality requirement already existed in `compare_platforms.py`. Its spread limit (0.1 of a check's tolerance) is a new pass criterion; it was chosen with the earlier cross-platform evidence in view, whose largest spread was 0.011.
 
 ### measurement_validity
 
@@ -69,6 +69,13 @@ Version 1.0.0 adds four keys, used only by the new checks LAB-FFT-008 and LAB-TH
 Profile `transparent` holds the provisional "transparent-mode" targets of `docs/ACCEPTANCE_CRITERIA.md`: gain ±0.01 dB, tuning ±0.1 cent, latency discrepancy 0 samples, clean oscillator -90 dBc and invalid samples 0. The targets M1 cannot evaluate are listed in `targets_not_evaluated_in_m1`.
 
 These are provisional targets, not universal release requirements. The profiles `modern`, `character`, `vintage` and `hardware` exist only as placeholders marked "not defined; requires owner approval". Character and vintage modes must get their own approved targets; there is no blanket THD threshold. No profile and no baseline is promoted without explicit owner approval.
+
+### platform_numerical
+
+| Setting | Value | Meaning |
+|---|---|---|
+| `require_identical_verdicts` | true | Every case and check verdict must agree across platforms for one commit |
+| `max_spread_fraction_of_tolerance` | 0.1 | The spread of a measured value across platforms must stay within 10 % of that check's tolerance (`scripts/review/compare_platforms.py` exits 1 otherwise) |
 
 ### analyzer_tolerances
 

@@ -1,0 +1,21 @@
+{
+  "distributions": 194,
+  "without_licence_information": [],
+  "items_requiring_review": [
+    "certifi: declared licence MPL-2.0",
+    "certifi: declared licence MPL-2.0",
+    "launchpadlib: declared licence LGPL v3",
+    "lazr.restfulclient: declared licence LGPL v3",
+    "lazr.uri: declared licence LGPL v3",
+    "numpy: bundled GCC runtime library (GPL-3.0-or-later WITH GCC-exception-3.1)",
+    "numpy: bundled libquadmath (LGPL-2.1-or-later)",
+    "odfpy: declared licence License :: OSI Approved :: Apache Software License; License :: OSI Approved :: GNU General Public License (GPL); License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)",
+    "pathspec: declared licence License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
+    "pikepdf: declared licence MPL-2.0",
+    "PyGObject: declared licence GNU LGPL",
+    "python-apt: declared licence GNU GPL",
+    "scipy: bundled GCC runtime library (GPL-3.0-or-later WITH GCC-exception-3.1)",
+    "scipy: bundled libquadmath (LGPL-2.1-or-later)",
+    "wadllib: declared licence LGPL v3"
+  ]
+}

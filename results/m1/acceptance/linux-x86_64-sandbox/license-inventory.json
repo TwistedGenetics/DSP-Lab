@@ -1,0 +1,3304 @@
+{
+  "schema": "dsp-lab.license-inventory/1",
+  "platform": "linux-x86_64",
+  "python": {
+    "implementation": "CPython",
+    "version": "3.13.18",
+    "license": "PSF-2.0 (CPython; not redistributed by DSP-Lab)"
+  },
+  "distributions": [
+    {
+      "name": "absl-py",
+      "version": "2.5.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": "Apache-2.0",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "absl_py-2.5.1.dist-info/licenses/AUTHORS",
+        "absl_py-2.5.1.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "annotated_types-0.8.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "anyio",
+      "version": "4.15.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "anyio-4.15.1.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "argcomplete",
+      "version": "3.1.4",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache Software License",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "ast_serialize",
+      "version": "0.11.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "ast_serialize-0.11.2.dist-info/licenses/LICENSE",
+        "ast_serialize-0.11.2.dist-info/licenses/crates/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "role": "dev/test",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "attrs-26.1.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "babel",
+      "version": "2.18.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD-3-Clause",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "babel-2.18.0.dist-info/licenses/LICENSE",
+        "babel/locale-data/LICENSE.unicode"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "backrefs",
+      "version": "8.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "backrefs-8.1.dist-info/licenses/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "beautifulsoup4",
+      "version": "4.15.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT License",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "beautifulsoup4-4.15.0.dist-info/licenses/AUTHORS",
+        "beautifulsoup4-4.15.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "blinker",
+      "version": "1.9.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "blinker-1.9.0.dist-info/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "blinker",
+      "version": "1.7.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "camelot-py",
+      "version": "1.0.9",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "camelot_py-1.0.9.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "certifi",
+      "version": "2026.10.18",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MPL-2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ],
+      "license_files": [
+        "certifi-2026.10.18.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": [
+        "declared licence MPL-2.0"
+      ]
+    },
+    {
+      "name": "certifi",
+      "version": "2026.10.18",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MPL-2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ],
+      "license_files": [
+        "certifi-2026.10.18.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": [
+        "declared licence MPL-2.0"
+      ]
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT-0",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "cffi-2.1.1.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "chardet",
+      "version": "7.7.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "0BSD",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "chardet-7.7.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [],
+      "license_files": [
+        "charset_normalizer-3.5.1.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [],
+      "license_files": [
+        "charset_normalizer-3.5.1.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "claude-agent-sdk",
+      "version": "0.2.172",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "claude_agent_sdk-0.2.172.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "click",
+      "version": "8.5.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "click-8.5.0.dist-info/licenses/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "click",
+      "version": "8.1.6",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD-3-Clause",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "cloudpickle",
+      "version": "3.1.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD-3-Clause",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "cloudpickle-3.1.2.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "cobble",
+      "version": "0.1.4",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "role": "dev/test",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "colorama-0.4.6.dist-info/licenses/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "role": "dev/test",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "colorama-0.4.6.dist-info/licenses/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "role": "dev/test",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "conan",
+      "version": "2.32.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "conan-2.32.0.dist-info/LICENSE.md",
+        "conan/tools/sbom/__pycache__/spdx_licenses.cpython-313.pyc",
+        "conan/tools/sbom/spdx_licenses.py"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "contourpy",
+      "version": "1.4.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "contourpy-1.4.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": "Apache-2.0 OR BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "cryptography-50.0.1.dist-info/licenses/LICENSE",
+        "cryptography-50.0.1.dist-info/licenses/LICENSE.APACHE",
+        "cryptography-50.0.1.dist-info/licenses/LICENSE.BSD"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "cryptography",
+      "version": "41.0.7",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache-2.0 OR BSD-3-Clause",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License",
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "cryptography",
+      "version": "41.0.7",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache-2.0 OR BSD-3-Clause",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License",
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "cycler",
+      "version": "0.12.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Copyright (c) 2015, matplotlib project",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "cycler-0.12.1.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "dbus-python",
+      "version": "1.3.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Expat (MIT/X11)",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "PSFL",
+      "license_classifiers": [
+        "License :: OSI Approved :: Python Software Foundation License"
+      ],
+      "license_files": [
+        "defusedxml-0.7.1.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "distro",
+      "version": "1.9.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache License, Version 2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "distro-1.9.0.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "distro",
+      "version": "1.9.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache License, Version 2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "docopt",
+      "version": "0.6.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "docopt-0.6.2.dist-info/licenses/LICENSE-MIT"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "et_xmlfile",
+      "version": "2.0.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "et_xmlfile-2.0.0.dist-info/LICENCE.python",
+        "et_xmlfile-2.0.0.dist-info/LICENCE.rst"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "fasteners",
+      "version": "0.20",
+      "role": "tooling (installer/venv)",
+      "license_expression": "Apache-2.0",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "fasteners-0.20.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "Flask",
+      "version": "3.1.3",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "flask-3.1.3.dist-info/licenses/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "flatbuffers",
+      "version": "25.12.19",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache 2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "fonttools",
+      "version": "4.67.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [],
+      "license_files": [
+        "fonttools-4.67.0.dist-info/licenses/LICENSE",
+        "fonttools-4.67.0.dist-info/licenses/LICENSE.external"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "ghp-import",
+      "version": "2.1.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache Software License",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "ghp_import-2.1.0.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "greenlet",
+      "version": "3.5.6",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT AND PSF-2.0",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "greenlet-3.5.6.dist-info/licenses/LICENSE",
+        "greenlet-3.5.6.dist-info/licenses/LICENSE.PSF"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "grip",
+      "version": "4.6.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [],
+      "license_files": [
+        "grip-4.6.2.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "h11-0.16.0.dist-info/licenses/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.13.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "httpcore2-2.13.1.dist-info/licenses/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "httplib2",
+      "version": "0.20.4",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "httpx2",
+      "version": "2.13.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "httpx2-2.13.1.dist-info/licenses/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "idna-3.20.dist-info/licenses/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "idna",
+      "version": "3.19",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "idna-3.19.dist-info/licenses/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "ImageIO",
+      "version": "2.38.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-2-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "imageio-2.38.1.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "imageio-ffmpeg",
+      "version": "0.6.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD-2-Clause",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "imageio_ffmpeg-0.6.0.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "img2pdf",
+      "version": "0.6.3",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)"
+      ],
+      "license_files": [
+        "img2pdf-0.6.3.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.0",
+      "role": "dev/test",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "iniconfig-2.3.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "itsdangerous",
+      "version": "2.2.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "itsdangerous-2.2.0.dist-info/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "jinja2-3.1.6.dist-info/licenses/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "jinja2-3.1.6.dist-info/licenses/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "joblib",
+      "version": "1.6.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "joblib-1.6.0.dist-info/licenses/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "role": "dev/test",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "jsonschema-4.26.0.dist-info/licenses/COPYING"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "role": "dev/test",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "=========================",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "kiwisolver-1.5.1.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "launchpadlib",
+      "version": "1.11.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "LGPL v3",
+      "license_classifiers": [
+        "License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": [
+        "declared licence LGPL v3"
+      ]
+    },
+    {
+      "name": "lazr.restfulclient",
+      "version": "0.14.6",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "LGPL v3",
+      "license_classifiers": [
+        "License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": [
+        "declared licence LGPL v3"
+      ]
+    },
+    {
+      "name": "lazr.uri",
+      "version": "1.0.6",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "LGPL v3",
+      "license_classifiers": [
+        "License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": [
+        "declared licence LGPL v3"
+      ]
+    },
+    {
+      "name": "lazy-loader",
+      "version": "0.6",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "lazy_loader-0.6.dist-info/licenses/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "librt",
+      "version": "0.15.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "librt-0.15.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "lxml",
+      "version": "6.1.3",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD-3-Clause",
+      "license_classifiers": [],
+      "license_files": [
+        "lxml-6.1.3.dist-info/licenses/LICENSE.txt",
+        "lxml-6.1.3.dist-info/licenses/LICENSES.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "magika",
+      "version": "0.6.3",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache-2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "mammoth",
+      "version": "1.11.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD-2-Clause",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "mammoth-1.11.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "Markdown",
+      "version": "3.11",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "markdown-3.11.dist-info/licenses/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.2.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "markdown_it_py-4.2.0.dist-info/licenses/LICENSE",
+        "markdown_it_py-4.2.0.dist-info/licenses/LICENSE.markdown-it"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "markdownify",
+      "version": "1.2.3",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "markdownify-1.2.3.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "markitdown",
+      "version": "0.1.7",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "marko",
+      "version": "2.1.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [],
+      "license_files": [
+        "marko-2.1.2.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.3",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "markupsafe-3.0.3.dist-info/licenses/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "markupsafe-3.0.4.dist-info/licenses/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "License agreement for matplotlib versions 1.3.0 and later",
+      "license_classifiers": [
+        "License :: OSI Approved :: Python Software Foundation License"
+      ],
+      "license_files": [
+        "matplotlib-3.11.2.dist-info/LICENSE",
+        "matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+        "matplotlib/mpl-data/fonts/ttf/LICENSE_STIX"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "mcp",
+      "version": "2.3.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "mcp-2.3.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "mcp-types",
+      "version": "2.3.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "mcp_types-2.3.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "mdurl-0.1.2.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "mediapipe",
+      "version": "0.10.32",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache 2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "mediapipe-0.10.32.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "mergedeep",
+      "version": "1.3.4",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "UNKNOWN",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "mergedeep-1.3.4.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "mistune",
+      "version": "3.4.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD-3-Clause",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "mistune-3.4.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "mkdocs",
+      "version": "1.6.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-2-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "mkdocs-1.6.1.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "mkdocs-get-deps",
+      "version": "0.2.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "mkdocs_get_deps-0.2.2.dist-info/licenses/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "mkdocs-material",
+      "version": "9.7.7",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "material/templates/.icons/fontawesome/LICENSE.txt",
+        "material/templates/.icons/fontawesome/regular/drivers-license.svg",
+        "material/templates/.icons/fontawesome/solid/drivers-license.svg",
+        "material/templates/.icons/material/LICENSE",
+        "material/templates/.icons/material/license.svg",
+        "material/templates/.icons/octicons/LICENSE",
+        "material/templates/.icons/simple/LICENSE.md",
+        "material/templates/.icons/simple/unlicense.svg",
+        "mkdocs_material-9.7.7.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "mkdocs-material-extensions",
+      "version": "1.3.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "mkdocs_material_extensions-1.3.1.dist-info/licenses/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "mypy",
+      "version": "2.3.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "mypy-2.3.1.dist-info/licenses/LICENSE",
+        "mypy-2.3.1.dist-info/licenses/mypy/typeshed/LICENSE",
+        "mypy/typeshed/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "mypy_extensions",
+      "version": "1.1.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "mypy_extensions-1.1.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "narwhals",
+      "version": "2.27.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "narwhals-2.27.1.dist-info/licenses/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "networkx",
+      "version": "3.7",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "networkx-3.7.dist-info/licenses/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.3",
+      "role": "runtime",
+      "license_expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "numpy-2.5.3.dist-info/licenses/LICENSE.txt",
+        "numpy-2.5.3.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+        "numpy-2.5.3.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+        "numpy-2.5.3.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+        "numpy-2.5.3.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+        "numpy-2.5.3.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+        "numpy-2.5.3.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+        "numpy-2.5.3.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+        "numpy-2.5.3.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+        "numpy-2.5.3.dist-info/licenses/numpy/ma/LICENSE",
+        "numpy-2.5.3.dist-info/licenses/numpy/random/LICENSE.md",
+        "numpy-2.5.3.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+        "numpy-2.5.3.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+        "numpy-2.5.3.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+        "numpy-2.5.3.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+        "numpy-2.5.3.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+        "numpy-2.5.3.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+        "numpy/_core/include/numpy/random/LICENSE.txt",
+        "numpy/ma/LICENSE",
+        "numpy/random/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [
+        "numpy.libs/libgfortran-83c28eba-468e71e5.so.5.0.0",
+        "numpy.libs/libquadmath-2284e583-a9307bba.so.0.0.0",
+        "numpy.libs/libscipy_openblas64_-f48b354e.so"
+      ],
+      "bundled_components_declared": [
+        {
+          "name": "OpenBLAS",
+          "files": "numpy.libs/libscipy_openblas*.so",
+          "description": "bundled as a dynamically linked library",
+          "availability": "https://github.com/OpenMathLib/OpenBLAS/",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "LAPACK",
+          "files": "numpy.libs/libscipy_openblas*.so",
+          "description": "bundled in OpenBLAS",
+          "availability": "https://github.com/OpenMathLib/OpenBLAS/",
+          "license": "BSD-3-Clause-Open-MPI"
+        },
+        {
+          "name": "GCC runtime library",
+          "files": "numpy.libs/libgfortran*.so",
+          "description": "dynamically linked to files compiled with gcc",
+          "availability": "https://gcc.gnu.org/git/?p=gcc.git;a=tree;f=libgfortran",
+          "license": "GPL-3.0-or-later WITH GCC-exception-3.1"
+        },
+        {
+          "name": "libquadmath",
+          "files": "numpy.libs/libquadmath*.so",
+          "description": "dynamically linked to files compiled with gcc",
+          "availability": "https://gcc.gnu.org/git/?p=gcc.git;a=tree;f=libquadmath",
+          "license": "LGPL-2.1-or-later"
+        }
+      ],
+      "requires_review": [
+        "bundled GCC runtime library (GPL-3.0-or-later WITH GCC-exception-3.1)",
+        "bundled libquadmath (LGPL-2.1-or-later)"
+      ]
+    },
+    {
+      "name": "oauthlib",
+      "version": "3.2.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD",
+      "license_classifiers": [
+        "License :: OSI Approved",
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "odfpy",
+      "version": "1.4.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License",
+        "License :: OSI Approved :: GNU General Public License (GPL)",
+        "License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": [
+        "declared licence License :: OSI Approved :: Apache Software License; License :: OSI Approved :: GNU General Public License (GPL); License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)"
+      ]
+    },
+    {
+      "name": "onnxruntime",
+      "version": "1.29.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT License",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "onnxruntime/LICENSE",
+        "onnxruntime/ThirdPartyNotices.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "opencv-contrib-python",
+      "version": "5.0.0.93",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache 2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "cv2/LICENSE-3RD-PARTY.txt",
+        "cv2/LICENSE.txt",
+        "opencv_contrib_python-5.0.0.93.dist-info/LICENSE-3RD-PARTY.txt",
+        "opencv_contrib_python-5.0.0.93.dist-info/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [
+        "opencv_contrib_python.libs/libQt5Core-9088e21b.so.5.15.19",
+        "opencv_contrib_python.libs/libQt5Gui-afbd4980.so.5.15.19",
+        "opencv_contrib_python.libs/libQt5Test-2553f470.so.5.15.19",
+        "opencv_contrib_python.libs/libQt5Widgets-5be2f68b.so.5.15.19",
+        "opencv_contrib_python.libs/libQt5XcbQpa-bb93e554.so.5.15.19",
+        "opencv_contrib_python.libs/libX11-xcb-b482bfde.so.1.0.0",
+        "opencv_contrib_python.libs/libXau-154567c4.so.6.0.0",
+        "opencv_contrib_python.libs/libaom-a0d22147.so.3.14.1",
+        "opencv_contrib_python.libs/libavcodec-c4204469.so.62.28.101",
+        "opencv_contrib_python.libs/libavdevice-f388f22c.so.62.3.101",
+        "opencv_contrib_python.libs/libavfilter-8d3f2f4f.so.11.14.101",
+        "opencv_contrib_python.libs/libavformat-4762a711.so.62.12.101",
+        "opencv_contrib_python.libs/libavif-43e630fc.so.16.4.2",
+        "opencv_contrib_python.libs/libavutil-befbbc48.so.60.26.101",
+        "opencv_contrib_python.libs/libdrm-b0291a67.so.2.4.0",
+        "opencv_contrib_python.libs/libgfortran-83c28eba.so.5.0.0",
+        "opencv_contrib_python.libs/libopenblasp-r0-59ffcd50.3.15.so",
+        "opencv_contrib_python.libs/libpcre2-16-bca4e6b3.so.0.7.1",
+        "opencv_contrib_python.libs/libpng16-529cb57a.so.16.58.0",
+        "opencv_contrib_python.libs/libquadmath-2284e583.so.0.0.0",
+        "opencv_contrib_python.libs/libswresample-2dfded3b.so.6.3.101",
+        "opencv_contrib_python.libs/libswscale-fe215b0b.so.9.5.101",
+        "opencv_contrib_python.libs/libvpx-4fb239ff.so.11.0.1",
+        "opencv_contrib_python.libs/libxcb-icccm-9453e4f7.so.4.0.0",
+        "opencv_contrib_python.libs/libxcb-image-c881c1c3.so.0.0.0",
+        "opencv_contrib_python.libs/libxcb-keysyms-28f5419b.so.1.0.0",
+        "opencv_contrib_python.libs/libxcb-randr-562554c2.so.0.1.0",
+        "opencv_contrib_python.libs/libxcb-render-161c0eb5.so.0.0.0",
+        "opencv_contrib_python.libs/libxcb-render-util-f04ad2c5.so.0.0.0",
+        "opencv_contrib_python.libs/libxcb-shape-7716c890.so.0.0.0",
+        "opencv_contrib_python.libs/libxcb-shm-0be6dfbf.so.0.0.0",
+        "opencv_contrib_python.libs/libxcb-sync-e532c63b.so.1.0.0",
+        "opencv_contrib_python.libs/libxcb-util-9255dd30.so.1.0.0",
+        "opencv_contrib_python.libs/libxcb-xfixes-6de855b8.so.0.0.0",
+        "opencv_contrib_python.libs/libxcb-xinerama-fe4b410c.so.0.0.0",
+        "opencv_contrib_python.libs/libxcb-xkb-fd53f741.so.1.0.0",
+        "opencv_contrib_python.libs/libxkbcommon-de59cad2.so.0.0.0",
+        "opencv_contrib_python.libs/libxkbcommon-x11-27b61ed0.so.0.0.0"
+      ],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "opencv-python",
+      "version": "5.0.0.93",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache 2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "cv2/LICENSE-3RD-PARTY.txt",
+        "cv2/LICENSE.txt",
+        "opencv_python-5.0.0.93.dist-info/LICENSE-3RD-PARTY.txt",
+        "opencv_python-5.0.0.93.dist-info/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [
+        "opencv_python.libs/libQt5Core-9088e21b.so.5.15.19",
+        "opencv_python.libs/libQt5Gui-afbd4980.so.5.15.19",
+        "opencv_python.libs/libQt5Test-2553f470.so.5.15.19",
+        "opencv_python.libs/libQt5Widgets-5be2f68b.so.5.15.19",
+        "opencv_python.libs/libQt5XcbQpa-bb93e554.so.5.15.19",
+        "opencv_python.libs/libX11-xcb-b482bfde.so.1.0.0",
+        "opencv_python.libs/libXau-154567c4.so.6.0.0",
+        "opencv_python.libs/libaom-a0d22147.so.3.14.1",
+        "opencv_python.libs/libavcodec-c4204469.so.62.28.101",
+        "opencv_python.libs/libavdevice-f388f22c.so.62.3.101",
+        "opencv_python.libs/libavfilter-8d3f2f4f.so.11.14.101",
+        "opencv_python.libs/libavformat-4762a711.so.62.12.101",
+        "opencv_python.libs/libavif-43e630fc.so.16.4.2",
+        "opencv_python.libs/libavutil-befbbc48.so.60.26.101",
+        "opencv_python.libs/libdrm-b0291a67.so.2.4.0",
+        "opencv_python.libs/libgfortran-83c28eba.so.5.0.0",
+        "opencv_python.libs/libopenblasp-r0-59ffcd50.3.15.so",
+        "opencv_python.libs/libpcre2-16-bca4e6b3.so.0.7.1",
+        "opencv_python.libs/libpng16-529cb57a.so.16.58.0",
+        "opencv_python.libs/libquadmath-2284e583.so.0.0.0",
+        "opencv_python.libs/libswresample-2dfded3b.so.6.3.101",
+        "opencv_python.libs/libswscale-fe215b0b.so.9.5.101",
+        "opencv_python.libs/libvpx-4fb239ff.so.11.0.1",
+        "opencv_python.libs/libxcb-icccm-9453e4f7.so.4.0.0",
+        "opencv_python.libs/libxcb-image-c881c1c3.so.0.0.0",
+        "opencv_python.libs/libxcb-keysyms-28f5419b.so.1.0.0",
+        "opencv_python.libs/libxcb-randr-562554c2.so.0.1.0",
+        "opencv_python.libs/libxcb-render-161c0eb5.so.0.0.0",
+        "opencv_python.libs/libxcb-render-util-f04ad2c5.so.0.0.0",
+        "opencv_python.libs/libxcb-shape-7716c890.so.0.0.0",
+        "opencv_python.libs/libxcb-shm-0be6dfbf.so.0.0.0",
+        "opencv_python.libs/libxcb-sync-e532c63b.so.1.0.0",
+        "opencv_python.libs/libxcb-util-9255dd30.so.1.0.0",
+        "opencv_python.libs/libxcb-xfixes-6de855b8.so.0.0.0",
+        "opencv_python.libs/libxcb-xinerama-fe4b410c.so.0.0.0",
+        "opencv_python.libs/libxcb-xkb-fd53f741.so.1.0.0",
+        "opencv_python.libs/libxkbcommon-de59cad2.so.0.0.0",
+        "opencv_python.libs/libxkbcommon-x11-27b61ed0.so.0.0.0"
+      ],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "opencv-python-headless",
+      "version": "5.0.0.93",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache 2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "cv2/LICENSE-3RD-PARTY.txt",
+        "cv2/LICENSE.txt",
+        "opencv_python_headless-5.0.0.93.dist-info/LICENSE-3RD-PARTY.txt",
+        "opencv_python_headless-5.0.0.93.dist-info/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [
+        "opencv_python_headless.libs/libaom-a0d22147.so.3.14.1",
+        "opencv_python_headless.libs/libavcodec-c4204469.so.62.28.101",
+        "opencv_python_headless.libs/libavformat-4762a711.so.62.12.101",
+        "opencv_python_headless.libs/libavif-43e630fc.so.16.4.2",
+        "opencv_python_headless.libs/libavutil-befbbc48.so.60.26.101",
+        "opencv_python_headless.libs/libdrm-b0291a67.so.2.4.0",
+        "opencv_python_headless.libs/libgfortran-83c28eba.so.5.0.0",
+        "opencv_python_headless.libs/libopenblasp-r0-59ffcd50.3.15.so",
+        "opencv_python_headless.libs/libpng16-529cb57a.so.16.58.0",
+        "opencv_python_headless.libs/libquadmath-2284e583.so.0.0.0",
+        "opencv_python_headless.libs/libswresample-2dfded3b.so.6.3.101",
+        "opencv_python_headless.libs/libswscale-fe215b0b.so.9.5.101",
+        "opencv_python_headless.libs/libvpx-4fb239ff.so.11.0.1"
+      ],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "openpyxl-3.1.5.dist-info/LICENCE.rst"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "Apache-2.0",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "opentelemetry_api-1.45.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.3",
+      "role": "dev/test",
+      "license_expression": "Apache-2.0 OR BSD-2-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "packaging-26.3.dist-info/licenses/LICENSE",
+        "packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+        "packaging-26.3.dist-info/licenses/LICENSE.BSD",
+        "packaging/licenses/__init__.py",
+        "packaging/licenses/_spdx.py"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "packaging",
+      "version": "24.0",
+      "role": "dev/test",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License",
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "paginate",
+      "version": "0.5.7",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "paginate-0.5.7.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pandas",
+      "version": "3.0.5",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD 3-Clause License",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "pandas-3.0.5.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "patch-ng",
+      "version": "1.19.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "patch_ng-1.19.1.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "path-and-address",
+      "version": "2.0.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [],
+      "license_files": [
+        "path_and_address-2.0.1.dist-info/licenses/AUTHORS.md",
+        "path_and_address-2.0.1.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pathspec",
+      "version": "1.1.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ],
+      "license_files": [
+        "pathspec-1.1.1.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": [
+        "declared licence License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ]
+    },
+    {
+      "name": "pdf2image",
+      "version": "1.17.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "pdf2image-1.17.0.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pdfkit",
+      "version": "1.0.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [],
+      "license_files": [
+        "pdfkit-1.0.0.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pdfminer.six",
+      "version": "20260107",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "pdfminer_six-20260107.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pdfplumber",
+      "version": "0.11.10",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "pdfplumber-0.11.10.dist-info/licenses/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pikepdf",
+      "version": "10.16.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MPL-2.0",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "pikepdf-10.16.0.dist-info/licenses/LICENSE.txt",
+        "pikepdf-10.16.0.dist-info/licenses/third-party-licenses/CC-BY-4.0-veraPDF.txt",
+        "pikepdf-10.16.0.dist-info/licenses/third-party-licenses/GCC-exception-3.1.txt",
+        "pikepdf-10.16.0.dist-info/licenses/third-party-licenses/GPL-3.0.txt",
+        "pikepdf-10.16.0.dist-info/licenses/third-party-licenses/README.md",
+        "pikepdf-10.16.0.dist-info/licenses/third-party-licenses/libjpeg-turbo-README.ijg.txt",
+        "pikepdf-10.16.0.dist-info/licenses/third-party-licenses/libjpeg-turbo.txt",
+        "pikepdf-10.16.0.dist-info/licenses/third-party-licenses/microsoft-visual-cpp-runtime.txt",
+        "pikepdf-10.16.0.dist-info/licenses/third-party-licenses/openssl.txt",
+        "pikepdf-10.16.0.dist-info/licenses/third-party-licenses/pdfminer.six.txt",
+        "pikepdf-10.16.0.dist-info/licenses/third-party-licenses/qpdf.txt",
+        "pikepdf-10.16.0.dist-info/licenses/third-party-licenses/sRGB-icc-profile.txt",
+        "pikepdf-10.16.0.dist-info/licenses/third-party-licenses/zlib.txt"
+      ],
+      "bundled_shared_libraries": [
+        "pikepdf.libs/libjpeg-e87d2658.so.62.2.0",
+        "pikepdf.libs/libqpdf-781b0270.so.30.4.2"
+      ],
+      "bundled_components_declared": [],
+      "requires_review": [
+        "declared licence MPL-2.0"
+      ]
+    },
+    {
+      "name": "pillow",
+      "version": "12.3.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT-CMU",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "pillow-12.3.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [
+        "pillow.libs/libXau-154567c4.so.6.0.0",
+        "pillow.libs/libavif-8a7f9d56.so.16.4.2",
+        "pillow.libs/libbrotlicommon-53534446.so.1.2.0",
+        "pillow.libs/libbrotlidec-7e5462ba.so.1.2.0",
+        "pillow.libs/libfreetype-9fc94c80.so.6.20.6",
+        "pillow.libs/libharfbuzz-172d1f63.so.0.61421.0",
+        "pillow.libs/libjpeg-31e2ca52.so.62.4.0",
+        "pillow.libs/liblcms2-dade1fbf.so.2.0.19",
+        "pillow.libs/liblzma-2be87c3e.so.5.8.3",
+        "pillow.libs/libopenjp2-b07f72ad.so.2.5.4",
+        "pillow.libs/libpng16-abb096d5.so.16.58.0",
+        "pillow.libs/libsharpyuv-0066295b.so.0.1.2",
+        "pillow.libs/libtiff-fc87e79d.so.6.2.0",
+        "pillow.libs/libwebp-51b0b3f7.so.7.2.0",
+        "pillow.libs/libwebpdemux-9fe2abcc.so.2.0.17",
+        "pillow.libs/libwebpmux-8fb1c9f6.so.3.1.2",
+        "pillow.libs/libxcb-ad31f5a3.so.1.1.0",
+        "pillow.libs/libzstd-44be1190.so.1.5.7"
+      ],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pip",
+      "version": "26.2.1.post1",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "pip-26.2.1.post1.dist-info/licenses/AUTHORS.txt",
+        "pip-26.2.1.post1.dist-info/licenses/LICENSE.txt",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/cachecontrol/LICENSE.txt",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/certifi/LICENSE",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/distlib/LICENSE.txt",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/distro/LICENSE",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/msgpack/COPYING",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.APACHE",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.BSD",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/pkg_resources/LICENSE",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/platformdirs/LICENSE",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/pygments/LICENSE",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/pyproject_hooks/LICENSE",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/requests/LICENSE",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/resolvelib/LICENSE",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/rich/LICENSE",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/tomli/LICENSE",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/tomli_w/LICENSE",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/truststore/LICENSE",
+        "pip-26.2.1.post1.dist-info/licenses/src/pip/_vendor/urllib3/LICENSE.txt",
+        "pip/_vendor/cachecontrol/LICENSE.txt",
+        "pip/_vendor/certifi/LICENSE",
+        "pip/_vendor/distlib/LICENSE.txt",
+        "pip/_vendor/distro/LICENSE",
+        "pip/_vendor/idna/LICENSE.md",
+        "pip/_vendor/msgpack/COPYING",
+        "pip/_vendor/packaging/LICENSE",
+        "pip/_vendor/packaging/LICENSE.APACHE",
+        "pip/_vendor/packaging/LICENSE.BSD",
+        "pip/_vendor/packaging/licenses/__init__.py",
+        "pip/_vendor/packaging/licenses/_spdx.py",
+        "pip/_vendor/pkg_resources/LICENSE",
+        "pip/_vendor/platformdirs/LICENSE",
+        "pip/_vendor/pygments/LICENSE",
+        "pip/_vendor/pyproject_hooks/LICENSE",
+        "pip/_vendor/requests/LICENSE",
+        "pip/_vendor/resolvelib/LICENSE",
+        "pip/_vendor/rich/LICENSE",
+        "pip/_vendor/tomli/LICENSE",
+        "pip/_vendor/tomli_w/LICENSE",
+        "pip/_vendor/truststore/LICENSE",
+        "pip/_vendor/urllib3/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pip",
+      "version": "24.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pipx",
+      "version": "1.4.3",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "platformdirs",
+      "version": "4.13.5",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "platformdirs-4.13.5.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "platformdirs",
+      "version": "4.2.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "playwright",
+      "version": "1.63.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "Apache-2.0",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "playwright-1.63.0.dist-info/licenses/LICENSE",
+        "playwright/driver/LICENSE",
+        "playwright/driver/package/LICENSE",
+        "playwright/driver/package/NOTICE",
+        "playwright/driver/package/ThirdPartyNotices.txt",
+        "playwright/driver/package/lib/serverRegistry.js.LICENSE",
+        "playwright/driver/package/lib/utilsBundle.js.LICENSE",
+        "playwright/driver/package/lib/webp_codec.LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pluggy",
+      "version": "1.6.0",
+      "role": "dev/test",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "pluggy-1.6.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "protobuf",
+      "version": "7.36.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "3-Clause BSD License",
+      "license_classifiers": [],
+      "license_files": [
+        "protobuf-7.36.1.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD-3-Clause",
+      "license_classifiers": [],
+      "license_files": [
+        "psutil-7.2.2.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pycparser",
+      "version": "3.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "pycparser-3.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.13.5",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "pydantic-2.13.5.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.46.5",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "pydantic_core-2.46.5.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pyee",
+      "version": "13.0.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "pyee-13.0.1.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.0",
+      "role": "dev/test",
+      "license_expression": "BSD-2-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "pygments-2.21.0.dist-info/licenses/AUTHORS",
+        "pygments-2.21.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "PyGObject",
+      "version": "3.48.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "GNU LGPL",
+      "license_classifiers": [
+        "License :: OSI Approved :: GNU Lesser General Public License v2 or later (LGPLv2+)"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": [
+        "declared licence GNU LGPL"
+      ]
+    },
+    {
+      "name": "PyJWT",
+      "version": "2.15.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "pyjwt-2.15.0.dist-info/licenses/AUTHORS.rst",
+        "pyjwt-2.15.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "PyJWT",
+      "version": "2.7.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pymdown-extensions",
+      "version": "12.3",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "pymdown_extensions-12.3.dist-info/licenses/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pyoo",
+      "version": "1.4",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "pyoo-1.4.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "pyparsing-3.3.3.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.1.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pypdf",
+      "version": "6.17.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "pypdf-6.17.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pypdfium2",
+      "version": "5.14.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD-3-Clause, Apache-2.0, dependency licenses",
+      "license_classifiers": [],
+      "license_files": [
+        "pypdfium2-5.14.0.dist-info/licenses/LICENSES/Apache-2.0.txt",
+        "pypdfium2-5.14.0.dist-info/licenses/LICENSES/BSD-3-Clause.txt",
+        "pypdfium2-5.14.0.dist-info/licenses/LICENSES/CC-BY-4.0.txt",
+        "pypdfium2-5.14.0.dist-info/licenses/data/linux_x64/BUILD_LICENSES/abseil.txt",
+        "pypdfium2-5.14.0.dist-info/licenses/data/linux_x64/BUILD_LICENSES/agg23.txt",
+        "pypdfium2-5.14.0.dist-info/licenses/data/linux_x64/BUILD_LICENSES/fast_float.txt",
+        "pypdfium2-5.14.0.dist-info/licenses/data/linux_x64/BUILD_LICENSES/freetype.txt",
+        "pypdfium2-5.14.0.dist-info/licenses/data/linux_x64/BUILD_LICENSES/icu.txt",
+        "pypdfium2-5.14.0.dist-info/licenses/data/linux_x64/BUILD_LICENSES/lcms.txt",
+        "pypdfium2-5.14.0.dist-info/licenses/data/linux_x64/BUILD_LICENSES/libjpeg_turbo.ijg",
+        "pypdfium2-5.14.0.dist-info/licenses/data/linux_x64/BUILD_LICENSES/libjpeg_turbo.md",
+        "pypdfium2-5.14.0.dist-info/licenses/data/linux_x64/BUILD_LICENSES/libopenjpeg.txt",
+        "pypdfium2-5.14.0.dist-info/licenses/data/linux_x64/BUILD_LICENSES/libpng.txt",
+        "pypdfium2-5.14.0.dist-info/licenses/data/linux_x64/BUILD_LICENSES/llvm-libc.txt",
+        "pypdfium2-5.14.0.dist-info/licenses/data/linux_x64/BUILD_LICENSES/pdfium-binaries.txt",
+        "pypdfium2-5.14.0.dist-info/licenses/data/linux_x64/BUILD_LICENSES/pdfium.txt",
+        "pypdfium2-5.14.0.dist-info/licenses/data/linux_x64/BUILD_LICENSES/simdutf.txt",
+        "pypdfium2-5.14.0.dist-info/licenses/data/linux_x64/BUILD_LICENSES/zlib.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pytesseract",
+      "version": "0.3.13",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache License 2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "pytesseract-0.3.13.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pytest",
+      "version": "9.1.1",
+      "role": "dev/test",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "pytest-9.1.1.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "python-apt",
+      "version": "2.7.7+ubuntu5.3",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "GNU GPL",
+      "license_classifiers": [],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": [
+        "declared licence GNU GPL"
+      ]
+    },
+    {
+      "name": "python-calamine",
+      "version": "0.8.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "python_calamine-0.8.2.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Dual License",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License",
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "python_dateutil-2.9.0.post0.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Dual License",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License",
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "python_dateutil-2.9.0.post0.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "python-docx",
+      "version": "1.2.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "python_docx-1.2.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.3",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD-3-Clause",
+      "license_classifiers": [],
+      "license_files": [
+        "python_dotenv-1.2.3.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.32",
+      "role": "tooling (installer/venv)",
+      "license_expression": "Apache-2.0",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "python_multipart-0.0.32.dist-info/licenses/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "python-pptx",
+      "version": "1.0.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "python_pptx-1.0.2.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "pyyaml-6.0.3.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "pyyaml-6.0.3.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pyyaml_env_tag",
+      "version": "1.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "pyyaml_env_tag-1.1.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "role": "dev/test",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "referencing-0.37.0.dist-info/licenses/COPYING"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "reportlab",
+      "version": "5.0.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc.",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "reportlab-5.0.1.dist-info/licenses/LICENSE",
+        "reportlab/fonts/DarkGarden-copying-gpl.txt",
+        "reportlab/fonts/DarkGarden-copying.txt",
+        "reportlab/fonts/bitstream-vera-license.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache-2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "requests-2.34.2.dist-info/licenses/LICENSE",
+        "requests-2.34.2.dist-info/licenses/NOTICE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache-2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "requests-2.34.2.dist-info/licenses/LICENSE",
+        "requests-2.34.2.dist-info/licenses/NOTICE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "rl_accel",
+      "version": "0.9.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD license (see LICENSE.txt for details), Copyright (c) 2000-2022, ReportLab Inc.",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "rl_accel-0.9.1.dist-info/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.6.3",
+      "role": "dev/test",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "rpds_py-2026.6.3.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "scikit-image",
+      "version": "0.26.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Files: *",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "scikit_image-0.26.0.dist-info/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.9.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "scikit_learn-1.9.1.dist-info/licenses/COPYING",
+        "sklearn/externals/array_api_compat/LICENSE",
+        "sklearn/externals/array_api_extra/LICENSE"
+      ],
+      "bundled_shared_libraries": [
+        "scikit_learn.libs/libgomp-e985bcbb.so.1.0.0"
+      ],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "role": "runtime",
+      "license_expression": null,
+      "license_field_first_line": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "scipy-1.18.1.dist-info/LICENSE.txt",
+        "scipy/_lib/_uarray/LICENSE",
+        "scipy/fft/_duccfft/LICENSE.md",
+        "scipy/integrate/LICENSE_DOP",
+        "scipy/spatial/qhull_src/COPYING_QHULL.txt"
+      ],
+      "bundled_shared_libraries": [
+        "scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0",
+        "scipy.libs/libgfortran-83c28eba.so.5.0.0",
+        "scipy.libs/libquadmath-2284e583.so.0.0.0",
+        "scipy.libs/libquadmath-96973f99-934c22de.so.0.0.0",
+        "scipy.libs/libscipy_openblas-5f890258.so"
+      ],
+      "bundled_components_declared": [
+        {
+          "name": "OpenBLAS",
+          "files": "scipy.libs/libscipy_openblas*.so",
+          "description": "bundled as a dynamically linked library",
+          "availability": "https://github.com/OpenMathLib/OpenBLAS/",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "LAPACK",
+          "files": "scipy.libs/libscipy_openblas*.so",
+          "description": "bundled in OpenBLAS",
+          "availability": "https://github.com/OpenMathLib/OpenBLAS/",
+          "license": "BSD-3-Clause-Open-MPI"
+        },
+        {
+          "name": "GCC runtime library",
+          "files": "scipy.libs/libgfortran*.so",
+          "description": "dynamically linked to files compiled with gcc",
+          "availability": "https://gcc.gnu.org/git/?p=gcc.git;a=tree;f=libgfortran",
+          "license": "GPL-3.0-or-later WITH GCC-exception-3.1"
+        },
+        {
+          "name": "libquadmath",
+          "files": "scipy.libs/libquadmath*.so",
+          "description": "dynamically linked to files compiled with gcc",
+          "availability": "https://gcc.gnu.org/git/?p=gcc.git;a=tree;f=libquadmath",
+          "license": "LGPL-2.1-or-later"
+        }
+      ],
+      "requires_review": [
+        "bundled GCC runtime library (GPL-3.0-or-later WITH GCC-exception-3.1)",
+        "bundled libquadmath (LGPL-2.1-or-later)"
+      ]
+    },
+    {
+      "name": "seaborn",
+      "version": "0.13.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "seaborn-0.13.2.dist-info/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "role": "dev/test",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "setuptools-84.2.1.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+        "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+        "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+        "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+        "setuptools/_vendor/packaging/licenses/__init__.py",
+        "setuptools/_vendor/packaging/licenses/_spdx.py",
+        "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+        "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+        "setuptools/config/NOTICE",
+        "setuptools/config/_validate_pyproject/NOTICE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "setuptools",
+      "version": "68.1.2",
+      "role": "dev/test",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "six-1.17.0.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "six-1.17.0.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "six",
+      "version": "1.16.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "sniffio",
+      "version": "1.3.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT OR Apache-2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License",
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "sniffio-1.3.1.dist-info/LICENSE",
+        "sniffio-1.3.1.dist-info/LICENSE.APACHE2",
+        "sniffio-1.3.1.dist-info/LICENSE.MIT"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "sounddevice",
+      "version": "0.5.6",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "sounddevice-0.5.6.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "soupsieve",
+      "version": "2.9.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "soupsieve-2.9.2.dist-info/licenses/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "sse-starlette",
+      "version": "3.4.11",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "sse_starlette-3.4.11.dist-info/licenses/AUTHORS",
+        "sse_starlette-3.4.11.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "starlette",
+      "version": "1.7.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "starlette-1.7.0.dist-info/licenses/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "tabula-py",
+      "version": "2.10.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "The MIT License (MIT)",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "tabula_py-2.10.0.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "tabulate",
+      "version": "0.10.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "tabulate-0.10.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "threadpoolctl",
+      "version": "3.7.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "threadpoolctl-3.7.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "tifffile",
+      "version": "2026.9.20",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD-3-Clause",
+      "license_classifiers": [],
+      "license_files": [
+        "tifffile-2026.9.20.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "toml",
+      "version": "0.10.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.4",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "truststore-0.10.4.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.4",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "typing_inspection-0.4.4.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "PSF-2.0",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "unoserver",
+      "version": "3.7",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "unoserver-3.7.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "urllib3-2.8.0.dist-info/licenses/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "urllib3",
+      "version": "2.7.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "urllib3-2.7.0.dist-info/licenses/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "userpath",
+      "version": "1.9.1",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "uvicorn-0.54.0.dist-info/licenses/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "wadllib",
+      "version": "1.3.6",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "LGPL v3",
+      "license_classifiers": [
+        "License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": [
+        "declared licence LGPL v3"
+      ]
+    },
+    {
+      "name": "Wand",
+      "version": "0.7.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "wand-0.7.2.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "watchdog",
+      "version": "6.0.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache-2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "watchdog-6.0.0.dist-info/COPYING",
+        "watchdog-6.0.0.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "Werkzeug",
+      "version": "3.1.9",
+      "role": "tooling (installer/venv)",
+      "license_expression": "BSD-3-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "werkzeug-3.1.9.dist-info/licenses/LICENSE.txt",
+        "werkzeug/debug/shared/ICON_LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "wheel",
+      "version": "0.48.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "wheel-0.48.0.dist-info/licenses/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "wheel",
+      "version": "0.42.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "xlrd",
+      "version": "2.0.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "xlrd-2.0.2.dist-info/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "xlsxwriter",
+      "version": "3.2.9",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "BSD-2-Clause",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "xlsxwriter-3.2.9.dist-info/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "xmltodict",
+      "version": "0.13.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "yq",
+      "version": "3.1.0",
+      "role": "tooling (installer/venv)",
+      "license_expression": null,
+      "license_field_first_line": "Apache Software License",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    }
+  ],
+  "summary": {
+    "distributions": 194,
+    "without_licence_information": [],
+    "items_requiring_review": [
+      "certifi: declared licence MPL-2.0",
+      "certifi: declared licence MPL-2.0",
+      "launchpadlib: declared licence LGPL v3",
+      "lazr.restfulclient: declared licence LGPL v3",
+      "lazr.uri: declared licence LGPL v3",
+      "numpy: bundled GCC runtime library (GPL-3.0-or-later WITH GCC-exception-3.1)",
+      "numpy: bundled libquadmath (LGPL-2.1-or-later)",
+      "odfpy: declared licence License :: OSI Approved :: Apache Software License; License :: OSI Approved :: GNU General Public License (GPL); License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)",
+      "pathspec: declared licence License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
+      "pikepdf: declared licence MPL-2.0",
+      "PyGObject: declared licence GNU LGPL",
+      "python-apt: declared licence GNU GPL",
+      "scipy: bundled GCC runtime library (GPL-3.0-or-later WITH GCC-exception-3.1)",
+      "scipy: bundled libquadmath (LGPL-2.1-or-later)",
+      "wadllib: declared licence LGPL v3"
+    ]
+  },
+  "note": "Generated from installed wheel metadata. Not legal advice; obligations are assessed in docs/THIRD_PARTY_LICENSES.md."
+}
