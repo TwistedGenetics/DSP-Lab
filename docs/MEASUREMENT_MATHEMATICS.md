@@ -53,7 +53,7 @@ Coherence is a validity indicator only. It falls with noise, nonlinearity, time 
 Reported in samples and in seconds (τ_s = τ/Fs).
 
 1. **Phase difference (default):** τ[k] = −angle(H[k+1]·conj(H[k−1]))/(2Δω), Δω = 2π/N. It is evaluated only where bins k−1, k and k+1 are phase-valid and both single steps are resolved. Segment edges are not extrapolated. The discretisation error is (Δω²/6)·φ‴(ω) + O(Δω⁴), so it grows with the curvature of the group delay and with coarser resolution. Example: multiple echoes at P = 4096 give 7.4 samples of error at the sharpest features; see the M2.1 completion report.
-2. **IR ramp (Smith):** τ[k] = Re{DFT(n·h[n])[k] / DFT(h[n])[k]}, where n is the signed circular index (n − N for n ≥ N/2) and h = IDFT(H). It is exact (logarithmic derivative, no differentiation error) for a response that fits the buffer. It needs every bin valid (masked bins leave h unknown), so otherwise the analyzer returns NOT_APPLICABLE.
+2. **IR ramp (Smith):** τ[k] = Re{DFT(n·h[n])[k] / DFT(h[n])[k]}, where n is the signed time of each circular sample and h = IDFT(H). Revision 2: periodic and Welch estimates use the centred index n − N for n ≥ ⌈N/2⌉ (odd N symmetric, −(N−1)/2 … (N−1)/2; even N assigns the midpoint N/2 to −N/2, a documented convention); revision 1 used n ≥ ⌊N/2⌋, which put index (N−1)/2 of an odd N at −(N+1)/2 (LAB-M2-002). Aperiodic estimates use the capture window [−len x, len y). It is exact (logarithmic derivative, no differentiation error) for a response that fits the buffer. It needs every bin valid (masked bins leave h unknown), so otherwise the analyzer returns NOT_APPLICABLE.
 
 ### Impulse response
 
@@ -74,6 +74,31 @@ Reported in samples and in seconds (τ_s = τ/Fs).
 | `not_evaluated` | Evidence missing | H under an unverified LTI assumption |
 
 The small-signal response and the operating-point response are the same estimator, labelled with the stated stimulus level and offset.
+
+### Corrective actions (method revisions 2, review of 2026-11-30)
+
+`transfer.h-estimate` r2, `impulse.response` r2, `transfer.linearity-assessment` r2. Evidence and before/after numbers: `docs/reports/M2_1_CORRECTIVE_ACTION_REPORT.md`.
+
+**Delay ambiguity (LAB-M2-001).** A periodic steady state is invariant under a shift by whole periods: delays D, D + P and D + 2P give identical captured periods, hence identical H, phase, group delay and circular IR. From periodic (and Welch-segment) data a delay is therefore known only modulo P; every group delay and IR peak time from such data carries `absolute: false` and `modulus_samples: P`. Only an aperiodic capture (linear deconvolution, N ≥ len x + len y) places a response on an absolute time axis, the window [−len x, len y). Each method also has a representative range:
+- phase difference: a step of 2πτ/N per bin is resolved only below `max_phase_step_rad` (π/2), so |τ| < N/4; beyond it the value is either absent (unresolved steps) or aliased by a multiple of N;
+- IR ramp: the time index (centred, or the aperiodic window); a response that does not decay within the buffer is time-aliased. Periodic/Welch results report a **wrap sensitivity**: the largest change of τ over the bins when the samples beyond |t| = N/4 are moved by one period. It is at rounding level when the response lies within |t| < N/4 and large when it does not (LAB-TF-031, -033).
+- Aperiodic default grid: N = next_pow2(max(len x + len y, 4·max(len x, len y))), so the capture window lies inside the phase-difference range and both methods are absolute. With the revision-1 grid N = next_pow2(len x + len y) a delay above 3N/4 aliased to D − N without any flag (LAB-TF-027: 50 000 → −15 536).
+
+**Per-bin stationarity (LAB-M2-003).** Besides the global RMS deviation of the periods (unchanged, an ERROR), each excited bin k is checked: d_k = sqrt(mean_p |Y_p[k] − Ȳ[k]|²) relative to max(|Ȳ[k]|, f), f = max|Ȳ| · 10^(response_null_db/20); bins with 20 log10(d_k / max(|Ȳ[k]|, f)) > `max_period_deviation_db` are masked `non_stationary`. A weak component that varies from period to period no longer hides under a strong stable one (LAB-TF-029). Variation identical in every analysed period, or slower than the analysed span, is not detectable; bins at the floor f are counted as not assessable.
+
+**Periodic stimulus contract (LAB-M2-004).** The stimulus is either one period (a template) or the complete played stream: a whole number of periods, each equal to the first within `max_stimulus_period_deviation` (1e-6) of the stimulus peak, and as long as the capture. Otherwise ERROR `STIMULUS_NOT_PERIODIC` (wrong period, incomplete period, inconsistent amplitude or phase) or `LENGTH_MISMATCH`.
+
+**Evidence integrity (LAB-M2-005).** For a level test the stimuli must be scaled copies: g = ⟨x_a, x_b⟩/⟨x_a, x_a⟩, shape residual r = ‖x_b − g x_a‖/‖g x_a‖ ≤ `max_stimulus_shape_deviation` (1e-4), and |20 log10|g|| ≥ `min_level_difference_db` (6 dB); the measured levels and gain are recorded. Each test has a status: `evaluated`, `rejected` (evidence not valid for the test), `insufficient` (no common valid bin, or common coverage below `min_common_coverage` = 0.9), `unverified` (level stimuli not supplied, or a repeat bit-identical to the primary capture). Only evaluated tests support a classification; otherwise the result is `insufficient_evidence` (not nonlinearity, not time variance). Revision 1 counted a missing common band as "exceeded" and accepted identical stimuli as a level test.
+
+**Truncation (LAB-M2-007).** On the last `tail_fraction` of the capture three statistics are judged: the RMS (revision 1), the peak (`capture_tail_peak_max_db`, −100 dB re capture peak) and the largest RMS over windows of `tail_window_samples` (256). With a noise capture each is compared with the same statistic of the noise capture's final window (`tail_above_noise_max_db` for the RMS values, `tail_peak_above_noise_max_db` for the peak). A late isolated echo at −66 dB in a 200 000-sample capture has a tail RMS of −106 dB and passed revision 1 (LAB-TF-N08). A capture-convergence diagnostic reports max|H(full) − H(without the tail)|/max|H|. Passing shows only that no response above the limits is present near the end of the capture; **a finite capture cannot prove that no later echo exists.**
+
+**Reconstruction policy for invalid bins (LAB-M2-008).** Regularisation bounds amplification but does not make low-SNR, low-coherence or non-stationary data reliable; zeroing masked bins would instead convolve the response with the masking kernel. Both reconstructions are therefore kept and quantified:
+- raw: h = IDFT(H_reg) over all bins (revision 1, unchanged);
+- validated: h_v = IDFT(H_reg·M), M the valid-bin mask; h_v = h_true ⊛ k_M (circular), with k_M = IDFT(M), whose peak sidelobe is reported (`masking_kernel_peak_sidelobe_db`; LAB-TF-030 checks h_v against direct cosine synthesis);
+- invalid-bin contribution c = h − h_v: max|c| is the raw IR's trust floor; its energy ratio is reported;
+- with a noise capture: the noise IR (noise spectrum through the same reconstruction) gives noise floors for raw and validated, and a feature must exceed them by `min_snr_db` to be trusted; each valid bin's noise is ≤ 10^(−min_snr_db/20)·|H| (statistical);
+- bias: the regularisation bias on valid bins (revision 1).
+The reported peak (time and value) is the validated reconstruction's. Revision 1 reported the raw peak, so an interference burst twice the direct path became the reported arrival at t = 500 (LAB-TF-N10).
 
 ### References and independence
 
@@ -96,7 +121,7 @@ The mock devices (`dsp_lab.signals.processors`) are time-domain recursions with 
 | `tf_phase_rad` | 1e-6 | Same relative bound in radians |
 | `tf_phase_step_rad` | 2e-6 | A step is the difference of two phases |
 | phase-difference group delay | `tf_phase_rad`/Δω | Implementation check against the exact central difference of the analytic phase; derived, no separate key |
-| `gd_ir_ramp_samples` | 1e-6 | IR-ramp rounding on conditioned bins. Measured worst: 1.6e-7 (Q = 10) |
+| `gd_ir_ramp_samples` | 1e-6 | IR-ramp rounding on conditioned bins. Measured worst: 1.6e-7 (Q = 10). Holds only for a response that decays within the buffer (otherwise the ramp reports its wrap sensitivity) and on the grid of each fixture: near a unit-circle zero the rounding grows roughly as 1/\|H\|², so LAB-TF-011 stays on its documented N = 2^16 (1.10e-7); on N = 2^17 a bin 0.12 Hz from the zero gives 1.28e-6 (LIM-53). Unchanged in 3.0.0 |
 | `ir_abs` | 1e-12 | Recursion rounding < 1e-13 over the compared spans; plus the reported regularisation bias × ‖h‖₁ when β > 0 |
 | `h1h2_median_bias_rel` | 0.01 | Bendat–Piersol random error of \|H\| ≤ 0.044 per bin (γ² ≥ 0.5, 255 segments); the standard error of the median over > 500 bins is < 0.004 |
 | `coherence_noise_max` | 0.999 | The noisy-capture fixture must show coherence below 1 (measured median 0.78) |

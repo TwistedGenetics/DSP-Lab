@@ -106,7 +106,7 @@ jobs:
           PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
           "$PY" scripts/review/pre_config_equivalence.py "results/m1/${{ steps.tag.outputs.tag }}/validate-lab.json" \
             --commit "$PRE_CONFIG_COMMIT" --out "results/m1/${{ steps.tag.outputs.tag }}/config-equivalence.json"
-      - name: M1 cases identical under configurations 1.0.0 and the default 2.0.0 (M2.1)
+      - name: M1 cases identical under configurations 1.0.0 and the default 3.0.0 (M2.1 corrective actions)
         shell: bash
         run: |
           PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe

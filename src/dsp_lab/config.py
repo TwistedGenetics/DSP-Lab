@@ -128,6 +128,15 @@ REQUIRED_FROM_MAJOR: dict[int, dict[tuple[str, ...], Any]] = {
         ("method_defaults", "transfer", "welch_segment"): _int_in(8, 1 << 24),
         ("method_defaults", "transfer", "welch_overlap"): _in(0.0, 1.0, hi_open=True),
     },
+    3: {  # M2.1 corrective actions (LAB-M2-004, 005, 007)
+        ("measurement_validity", "transfer", "capture_tail_peak_max_db"): _in(-400.0, 0.0),
+        ("measurement_validity", "transfer", "tail_peak_above_noise_max_db"): _in(0.0, 100.0),
+        ("measurement_validity", "transfer", "max_stimulus_period_deviation"): _in(0.0, 1.0, lo_open=True),
+        ("measurement_validity", "transfer", "min_level_difference_db"): _in(0.0, 200.0, lo_open=True),
+        ("measurement_validity", "transfer", "max_stimulus_shape_deviation"): _in(0.0, 1.0, lo_open=True),
+        ("measurement_validity", "transfer", "min_common_coverage"): _in(0.0, 1.0, lo_open=True),
+        ("method_defaults", "transfer", "tail_window_samples"): _int_in(1, 1 << 24),
+    },
 }
 
 

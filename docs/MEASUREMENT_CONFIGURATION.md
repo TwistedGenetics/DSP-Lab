@@ -152,6 +152,28 @@ Unchanged from 1.0.0: `regression_comparison` (no baselines exist), `platform_nu
 
 **Default version — decided.** On `development/m2-advanced` the default was moved to 2.0.0 so that `validate-lab` runs the M1 and M2.1 cases together. This departed from step 5 below until the product owner approved it as the M2 development default on 2026-11-30 (OWNER-015, decision D1). The approval is recorded in `approvals.json`.
 
+## Version 3.0.0 (M2.1 corrective actions)
+
+File `measurement-config-3.0.0.json`, SHA-256 `4d73289714cd22e62bfa89199d944d91afbf4a509e7dc66020042d91f5e5f0cd`, config_id `dsp-lab-m2`. Created for the corrective actions of the M2.1 independent review (2026-11-30, LAB-M2-001…010). Configurations 1.0.0 and 2.0.0 are unchanged (files, hashes, `approvals.json` entries OWNER-004 and OWNER-015/016).
+
+**Compatibility.** Every 2.0.0 setting (and so every 1.0.0 setting) is present with an identical value; no analyzer tolerance, validity threshold or method default was changed or relaxed (`test_config_3_0_0_is_a_strict_superset_of_2_0_0`). The only additions are the seven settings below. In CI every M1 case is still re-run under 1.0.0 and compared check by check with the default run.
+
+**Why a major version.** Transfer method revision 2 requires the new keys (`config.REQUIRED_FROM_MAJOR[3]`). Under 2.0.0 the transfer analyses stop with ERROR `CONFIG_INVALID` naming the missing setting, rather than running with hidden defaults (`test_transfer_methods_need_configuration_3_0_0`). Results computed under 2.0.0 by revision 1 reproduce at commit `eec62d4`.
+
+**New settings** (provisional engineering judgement, like the 2.0.0 transfer settings under OWNER-016; to be derived from the M2.10 uncertainty budget):
+
+| Setting | Value | Finding | Meaning and justification |
+|---|---|---|---|
+| `measurement_validity.transfer.capture_tail_peak_max_db` | −100 | LAB-M2-007 | Tail peak re capture peak above this → `CAPTURE_TRUNCATED`. Same level as the existing RMS limit, applied to the peak, so an isolated late arrival is no longer diluted by the tail length |
+| `…transfer.tail_peak_above_noise_max_db` | 6 | LAB-M2-007 | With a noise capture: tail peak may exceed the noise capture's peak over the same final window by at most this (same margin as the existing RMS rule) |
+| `…transfer.max_stimulus_period_deviation` | 1e-6 | LAB-M2-004 | Periodic stream: max\|x_p − x_0\| / max\|x\| over periods. A float32 WAV of a periodic float64 signal repeats exactly; 1e-6 is ~10× float32 resolution (6e-8) and far below a 1-sample shift or a 0.1 dB level step |
+| `…transfer.min_level_difference_db` | 6 | LAB-M2-005 | A level test needs \|20 log10 g\| ≥ 6 dB: below that the test cannot separate level dependence from the repeat variation it is compared with |
+| `…transfer.max_stimulus_shape_deviation` | 1e-4 | LAB-M2-005 | Level stimuli must be scaled copies: residual ‖x_b − g x_a‖/‖g x_a‖. float32 quantisation of a scaled copy gives ~1e-7; a different stimulus gives O(1) |
+| `…transfer.min_common_coverage` | 0.9 | LAB-M2-005 | Fraction of the primary estimate's valid bins that must also be valid in the evidence estimate before a deviation is judged |
+| `method_defaults.transfer.tail_window_samples` | 256 | LAB-M2-007 | Short-window RMS in the tail: 5.3 ms at 48 kHz, the scale of a discrete early reflection or a short burst |
+
+**Default version — pending decision D7.** On `development/m2-advanced` the default is 3.0.0, because the corrected transfer methods cannot run under 2.0.0. This departs from step 5 below (default changes need owner approval) until the product owner decides D7 (`docs/governance/OWNER_DECISIONS.md`, LIM-59). No approval entry exists for 3.0.0; its status says so.
+
 ## Using a configuration
 
 ```bash

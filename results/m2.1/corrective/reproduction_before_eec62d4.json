@@ -1,0 +1,275 @@
+{
+  "label": "before",
+  "source_tree": "/tmp/m2work/old/src",
+  "source_commit": "eec62d40aea5db2a90006b8b028a0a83b40bcadb",
+  "dsp_lab_version": "0.3.0.dev1",
+  "configuration": {
+    "version": "2.0.0",
+    "sha256": "b7d6184b223ce015fc95d062e39f4579a0c3d7b2e2816ff553e46a4c6a1d7a8d"
+  },
+  "findings": {
+    "LAB-M2-001": {
+      "D=37": {
+        "phase_difference": {
+          "method": "phase-difference",
+          "median_samples": 37.0,
+          "bins_reported": 2047,
+          "absolute": "field absent (no ambiguity metadata)",
+          "modulus_samples": "field absent"
+        },
+        "ir_ramp": {
+          "method": "ir-ramp",
+          "median_samples": 37.00000000000001,
+          "bins_reported": 2049,
+          "absolute": "field absent (no ambiguity metadata)",
+          "modulus_samples": "field absent"
+        },
+        "ir_peak_time_samples": 37,
+        "ir_peak_time_absolute": "field absent"
+      },
+      "D=4133": {
+        "phase_difference": {
+          "method": "phase-difference",
+          "median_samples": 37.0,
+          "bins_reported": 2047,
+          "absolute": "field absent (no ambiguity metadata)",
+          "modulus_samples": "field absent"
+        },
+        "ir_ramp": {
+          "method": "ir-ramp",
+          "median_samples": 37.00000000000001,
+          "bins_reported": 2049,
+          "absolute": "field absent (no ambiguity metadata)",
+          "modulus_samples": "field absent"
+        },
+        "ir_peak_time_samples": 37,
+        "ir_peak_time_absolute": "field absent"
+      },
+      "D=8229": {
+        "phase_difference": {
+          "method": "phase-difference",
+          "median_samples": 37.0,
+          "bins_reported": 2047,
+          "absolute": "field absent (no ambiguity metadata)",
+          "modulus_samples": "field absent"
+        },
+        "ir_ramp": {
+          "method": "ir-ramp",
+          "median_samples": 37.00000000000001,
+          "bins_reported": 2049,
+          "absolute": "field absent (no ambiguity metadata)",
+          "modulus_samples": "field absent"
+        },
+        "ir_peak_time_samples": 37,
+        "ir_peak_time_absolute": "field absent"
+      },
+      "aperiodic D=37": {
+        "n_fft": 65536,
+        "phase_difference": {
+          "method": "phase-difference",
+          "median_samples": 37.0,
+          "bins_reported": 32767,
+          "absolute": "field absent (no ambiguity metadata)",
+          "modulus_samples": "field absent"
+        },
+        "ir_ramp": {
+          "method": "ir-ramp",
+          "median_samples": 37.00000000000001,
+          "bins_reported": 32769,
+          "absolute": "field absent (no ambiguity metadata)",
+          "modulus_samples": "field absent"
+        }
+      },
+      "aperiodic D=20000": {
+        "n_fft": 65536,
+        "phase_difference": {
+          "method": "phase-difference",
+          "median_samples": null,
+          "bins_reported": 0,
+          "absolute": "field absent (no ambiguity metadata)",
+          "modulus_samples": "field absent"
+        },
+        "ir_ramp": {
+          "method": "ir-ramp",
+          "median_samples": 20000.0,
+          "bins_reported": 32769,
+          "absolute": "field absent (no ambiguity metadata)",
+          "modulus_samples": "field absent"
+        }
+      }
+    },
+    "LAB-M2-002": {
+      "N=5, impulse at index 2": {
+        "tau_samples": -3.0,
+        "centred_representative": 2
+      },
+      "N=7, impulse at index 3": {
+        "tau_samples": -4.0,
+        "centred_representative": 3
+      },
+      "N=1001, impulse at index 500": {
+        "tau_samples": -501.0,
+        "centred_representative": 500
+      },
+      "N=8, impulse at index 3": {
+        "tau_samples": 3.0,
+        "centred_representative": 3
+      },
+      "N=8, impulse at index 4": {
+        "tau_samples": -4.0,
+        "centred_representative": -4
+      },
+      "odd-period multisine generator (P=1001): rms requested 0.25": {
+        "rms": 0.24975037437609238,
+        "phase_of_bin_500": 0.0
+      }
+    },
+    "LAB-M2-003": {
+      "global_period_deviation_db": -51.88527495984794,
+      "bin_300_reason": "valid",
+      "bin_300_H": [
+        1.2058866599605949,
+        -0.17311835041458096
+      ],
+      "bin_300_error_vs_device_gain_1": 0.2689968029549705,
+      "bins_flagged_non_stationary": 0
+    },
+    "LAB-M2-004": {
+      "first period at half amplitude": {
+        "exit_code": 0,
+        "verdict": "NOT_EVALUATED",
+        "error": null,
+        "median_abs_H_for_a_unity_device": 2.0
+      },
+      "well-formed stream": {
+        "exit_code": 0,
+        "verdict": "NOT_EVALUATED",
+        "error": null,
+        "median_abs_H_for_a_unity_device": 1.0
+      },
+      "declared period 2000 for a 2048-sample periodic stimulus": {
+        "exit_code": 2,
+        "verdict": "ERROR",
+        "error": "LENGTH_MISMATCH"
+      }
+    },
+    "LAB-M2-005": {
+      "tanh device, identical files as repeat and level evidence": {
+        "exit_code": 0,
+        "verdict": "NOT_EVALUATED",
+        "error": null,
+        "classification": "lti_consistent"
+      },
+      "library: assess(repeat=(e, e), level=(e, e)) for the tanh device": {
+        "classification": "lti_consistent"
+      }
+    },
+    "LAB-M2-006": {
+      "exit_code": 0,
+      "places": {
+        "measurements.applicability.classification": "lti_consistent",
+        "measurements.transfer.applicability": "not_evaluated",
+        "metric applicability": "lti_consistent"
+      },
+      "consistent": false
+    },
+    "LAB-M2-007": {
+      "tail_rms_db_re_peak": -106.02059991327963,
+      "tail_peak_db_re_peak": -66.02059991327963,
+      "estimate": {
+        "outcome": "accepted",
+        "tail": {
+          "tail_samples": 10000,
+          "tail_rms_db_re_peak": -106.02059991327963,
+          "truncated": false,
+          "rule": "tail RMS <= -100.0 dB re capture peak (no noise reference supplied)"
+        }
+      }
+    },
+    "LAB-M2-008": {
+      "bins_masked": 501,
+      "reasons": {
+        "valid": 15884,
+        "not_excited": 0,
+        "low_snr": 501,
+        "low_coherence": 0,
+        "non_stationary": 0,
+        "response_null": 0
+      },
+      "raw_ir_abs_at_500": 0.029999999996999996,
+      "raw_ir_peak_outside_t0_db": -30.457574906475344,
+      "trust_floor": "field absent",
+      "raw_trust_floor_with_noise_margin": "field absent",
+      "reported_peak_time_samples": 0,
+      "reported_peak_source": "raw (field absent)",
+      "validated_ir_abs_at_500": "no validated reconstruction",
+      "policy": "field absent",
+      "strong interference (burst amplitude 2.0, direct path 1.0)": {
+        "reported_peak_time_samples": 500,
+        "reported_peak_value": -1.9999999998,
+        "reported_peak_source": "raw (field absent)",
+        "raw_peak_above_trust_floor": "field absent"
+      }
+    },
+    "LAB-M2-009": {
+      "P=1001": {
+        "rms": 0.24975136741735546,
+        "ir_ramp_median": 11.000000000000004,
+        "max_complex_error": 7.0078293956059606e-15
+      },
+      "P=4095": {
+        "rms": 0.24993901695238102,
+        "ir_ramp_median": 11.0,
+        "max_complex_error": 7.695855875066547e-15
+      },
+      "P=4800": {
+        "rms": 0.2500000000000007,
+        "ir_ramp_median": 10.999999999999996,
+        "max_complex_error": 8.322971118520122e-15
+      },
+      "P=3000": {
+        "rms": 0.2500000000000002,
+        "ir_ramp_median": 10.999999999999993,
+        "max_complex_error": 9.054445641378375e-15
+      },
+      "fs=44100": {
+        "gd_seconds_median": 0.00022675736961451243,
+        "expected": 0.00022675736961451248
+      },
+      "fs=96000": {
+        "gd_seconds_median": 0.00010416666666666665,
+        "expected": 0.00010416666666666667
+      },
+      "fs=192000": {
+        "gd_seconds_median": 5.208333333333332e-05,
+        "expected": 5.208333333333334e-05
+      }
+    },
+    "LAB-M2-010": {
+      "periodic + --noise": {
+        "exit_code": 0,
+        "verdict": "NOT_EVALUATED",
+        "error": null,
+        "settings": "no supplied/applied record"
+      },
+      "cross-spectral + --noise": {
+        "exit_code": 0,
+        "verdict": "NOT_EVALUATED",
+        "error": null,
+        "settings": "no supplied/applied record"
+      },
+      "aperiodic (impulse stimulus) + --period": {
+        "exit_code": 0,
+        "verdict": "NOT_EVALUATED",
+        "error": null,
+        "settings": "no supplied/applied record"
+      },
+      "impulse + --beta": {
+        "exit_code": 0,
+        "verdict": "NOT_EVALUATED",
+        "error": null,
+        "settings": "no supplied/applied record"
+      }
+    }
+  }
+}

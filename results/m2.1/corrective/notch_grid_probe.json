@@ -1,0 +1,39 @@
+{
+  "configuration": {
+    "version": "3.0.0",
+    "sha256": "4d73289714cd22e62bfa89199d944d91afbf4a509e7dc66020042d91f5e5f0cd"
+  },
+  "device": "RBJ notch f0 = 1 kHz, Q = 5",
+  "record_samples": 32768,
+  "bound_samples": 1e-06,
+  "grids": {
+    "documented grid (revision-1 default)": {
+      "n_fft": 65536,
+      "max_error_samples": 1.0958039808883768e-07,
+      "at_bin": 1365,
+      "at_hz": 999.755859375,
+      "bins_from_zero": -0.33333333333325754,
+      "abs_H_at_bin_db": -52.22135133338032,
+      "errors_near_the_same_frequencies": {
+        "+5 Hz (bin 1372, 1004.8828 Hz)": 2.0509105524979532e-10,
+        "+10 Hz (bin 1379, 1010.0098 Hz)": 5.417177817435004e-11,
+        "+20 Hz (bin 1393, 1020.2637 Hz)": 3.623767952376511e-11,
+        "+100 Hz (bin 1502, 1100.0977 Hz)": 1.5631940186722204e-12
+      }
+    },
+    "revision-2 default grid": {
+      "n_fft": 131072,
+      "max_error_samples": 1.2836063945087517e-06,
+      "at_bin": 2731,
+      "at_hz": 1000.1220703125,
+      "bins_from_zero": 0.3333333333334849,
+      "abs_H_at_bin_db": -58.24351319994303,
+      "errors_near_the_same_frequencies": {
+        "+5 Hz (bin 2744, 1004.8828 Hz)": 2.049915792667889e-10,
+        "+10 Hz (bin 2758, 1010.0098 Hz)": 7.430855930579128e-11,
+        "+20 Hz (bin 2785, 1019.8975 Hz)": 4.409628218127182e-11,
+        "+100 Hz (bin 3004, 1100.0977 Hz)": 7.339906460401835e-12
+      }
+    }
+  }
+}

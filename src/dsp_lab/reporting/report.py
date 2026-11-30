@@ -105,6 +105,32 @@ def _transfer_limitations(cfg: config.MeasurementConfig) -> list[str]:
         f"than {tv['max_period_deviation_db']:g} dB are ERROR NON_STATIONARY; rate mismatches are never resampled.",
         "M2.1 validity settings are provisional engineering judgement pending independent review; they are not "
         "derived from an uncertainty budget (M2.10).",
+    ] + _corrective_limitations(tv, tm)
+
+
+def _corrective_limitations(tv: dict[str, Any], tm: dict[str, Any]) -> list[str]:
+    """Statements added by the M2.1 corrective actions; present only with configuration 3.0.0 or later."""
+    if "capture_tail_peak_max_db" not in tv:
+        return []
+    return [
+        "M2.1 corrective actions (LAB-M2-001, D6): group delay and impulse-response peak times from periodic or "
+        "Welch estimates are known only modulo the period (absolute: false; D, D + P and D + 2P are "
+        "indistinguishable); only an aperiodic capture gives an absolute delay. The phase-difference method is "
+        "representative for |tau| < N/4; the IR ramp needs a response that decays within the buffer and reports its "
+        "wrap sensitivity.",
+        f"M2.1 corrective actions (LAB-M2-007): a capture is also truncated when its tail peak exceeds "
+        f"{tv['capture_tail_peak_max_db']:g} dB re peak (or the noise peak + {tv['tail_peak_above_noise_max_db']:g} "
+        f"dB) or a {tm['tail_window_samples']}-sample window of the tail exceeds the RMS limit. Passing shows only "
+        "that no response above these limits is present near the end of the capture: a finite capture cannot prove "
+        "that no later echo exists.",
+        "M2.1 corrective actions (LAB-M2-008): the raw regularised IR is kept beside the validated reconstruction "
+        "(valid bins only); raw features not above the trust floor (masked-bin content, and the noise-IR floor + "
+        "min_snr_db with a noise capture) are not evidence of echoes; reported peaks come from the validated "
+        "reconstruction.",
+        "M2.1 corrective actions (LAB-M2-003, LAB-M2-005): periodic estimates mask bins whose period-to-period "
+        "variation exceeds the period-deviation limit (variation slower than the analysed span is not detectable); "
+        "repeat and level evidence is validated, and evidence that is rejected, insufficient or unverifiable "
+        "(including a bit-identical repeat) gives insufficient_evidence, never a linearity or time-variance claim.",
     ]
 
 

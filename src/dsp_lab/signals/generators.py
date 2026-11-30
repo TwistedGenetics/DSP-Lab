@@ -159,7 +159,11 @@ def multisine_components(period: int, k_lo: int = 1, k_hi: int | None = None, *,
                          ) -> tuple[list[float], list[float]]:
     """Amplitudes A_k and Schroeder phases phi_k = -pi k (k-1) / K for a
     flat-spectrum periodic multisine over bins k_lo..k_hi (k_hi defaults to
-    period // 2, the Nyquist bin, which is included as cos(pi n + phi)).
+    period // 2). For an even period, bin period // 2 is the Nyquist bin and is
+    included as cos(pi n + phi) with phi = 0; for an odd period there is no
+    Nyquist bin and bin (period - 1) / 2 is an ordinary interior bin (fixed in
+    the M2.1 corrective actions, LAB-M2-009: it was treated as Nyquist, giving
+    phase 0 and half the intended power, so the RMS was below the request).
     ``gap`` = (g_lo, g_hi) leaves bins g_lo..g_hi-1 unexcited. The common
     amplitude gives the requested RMS. Index k of the returned lists is the bin."""
     p = int(period)
@@ -170,12 +174,13 @@ def multisine_components(period: int, k_lo: int = 1, k_hi: int | None = None, *,
     if include_dc and 0 not in ks:
         ks = [0] + ks
     count = len(ks)
-    # mean square: interior bins contribute A^2/2, DC and Nyquist (real, cos phi) contribute A^2 cos^2(phi)
+    # mean square: interior bins contribute A^2/2, DC and (even period) Nyquist (real, phase 0) contribute A^2
+    real_bins = (0, p // 2) if p % 2 == 0 else (0,)
     amp = [0.0] * (p // 2 + 1)
     ph = [0.0] * (p // 2 + 1)
     for k in ks:
-        ph[k] = -math.pi * k * (k - 1) / count if k not in (0, p // 2) else 0.0
-    ms_unit = sum(0.5 if k not in (0, p // 2) else 1.0 for k in ks)
+        ph[k] = -math.pi * k * (k - 1) / count if k not in real_bins else 0.0
+    ms_unit = sum(0.5 if k not in real_bins else 1.0 for k in ks)
     a = float(rms) / math.sqrt(ms_unit)
     for k in ks:
         amp[k] = a

@@ -38,6 +38,7 @@ from dsp_lab.signals import processors as P
 
 FS = 48000.0
 L_IMP = 1 << 15          # aperiodic impulse record (stimulus and capture length); N_fft = 2^16
+N_IMP = 1 << 16          # documented DFT length of the L_IMP record (LAB-TF-011 keeps it; see tf_notch)
 PER = 4096               # periodic stimulus period; 1 warm-up + 4 analysed periods
 REPEATS = 5
 
@@ -97,11 +98,12 @@ def periodic_run(device: Callable[[np.ndarray], np.ndarray], **ms) -> tuple[np.n
     return xp, y, transfer.estimate_periodic(xp, y, FS)
 
 
-def aperiodic_run(device: Callable[[np.ndarray], np.ndarray], x: np.ndarray | None = None
-                  ) -> tuple[np.ndarray, np.ndarray, transfer.TransferEstimate]:
+def aperiodic_run(device: Callable[[np.ndarray], np.ndarray], x: np.ndarray | None = None,
+                  n_fft: int | None = None) -> tuple[np.ndarray, np.ndarray, transfer.TransferEstimate]:
+    """``n_fft`` None: the estimator's default grid (revision 2: N >= 4 max(len x, len y))."""
     x = impulse_stimulus() if x is None else x
     y = device(x)
-    return x, y, transfer.estimate_aperiodic(x, y, FS)
+    return x, y, transfer.estimate_aperiodic(x, y, FS, n_fft=n_fft)
 
 
 # ============================================================================ check helpers
@@ -365,13 +367,14 @@ BIQUADS = (("lowpass", 1000.0, 0.7071067811865476, 0.0), ("highpass", 1000.0, 0.
            ("bandpass", 2000.0, 2.0, 0.0), ("peaking", 1000.0, 1.41, 6.0))
 
 
-def _biquad_body(kind: str, f0: float, q: float, gdb: float, *, periodic: bool, label: str):
+def _biquad_body(kind: str, f0: float, q: float, gdb: float, *, periodic: bool, label: str,
+                 n_fft: int | None = None):
     b, a = R.rbj_biquad(kind, f0, FS, q, gdb)
     dev = (lambda s: P.iir_filter(b, a, s))
     if periodic:
         xp, y, est = periodic_run(dev)
     else:
-        xp, y, est = aperiodic_run(dev)
+        xp, y, est = aperiodic_run(dev, n_fft=n_fft)
     zeros, poles = R.quadratic_roots(b), R.quadratic_roots(a)
     checks, meas = tf_checks(est, lambda w: R.rational_response(b, a, w), lambda w: R.rational_group_delay(b, a, w),
                              f"RBJ {kind} (direct summation of b, a)", label=label, ramp=True)
@@ -420,8 +423,13 @@ def tf_resonant() -> CaseBody:
       "group delay at the null", area="TF", kind="analytic", dsp_ids=DSP_ALL,
       provenance="reference.transfer.rational_*; construction (zero at 1 kHz between bins)")
 def tf_notch() -> CaseBody:
-    xp, checks, meas, (b, a) = _biquad_body("notch", 1000.0, 5.0, 0.0, periodic=False, label="notch")
-    x, y, est = aperiodic_run(lambda s: P.iir_filter(b, a, s))
+    # Analysed on the fixture's documented grid N = 2^16 (the revision-1 default; L_IMP comment). On the
+    # revision-2 default grid (N = 2^17, LAB-M2-001) a bin falls 1/3 bin (0.12 Hz) from the unit-circle zero, where
+    # |H| is -58 dB, and the IR-ramp rounding error there (1.28e-6 samples) exceeds the unchanged 1e-6 bound; at
+    # matching frequencies the two grids agree (2.05e-10 at 1004.88 Hz). Recorded as a numerical-resolution
+    # limitation (D6, LIM-53) in the corrective-action report; the tolerance is not widened.
+    xp, checks, meas, (b, a) = _biquad_body("notch", 1000.0, 5.0, 0.0, periodic=False, label="notch", n_fft=N_IMP)
+    x, y, est = aperiodic_run(lambda s: P.iir_filter(b, a, s), n_fft=N_IMP)
     unw, runs = est.phase_unwrapped_rad()
     k0 = 1000.0 * est.n_fft / FS          # fractional bin of the unit-circle zero
     split = any(abs(a0 - k0) <= 1.0 for a0, _ in runs[1:])
@@ -754,6 +762,18 @@ def _test(assessment: linearity.LinearityAssessment, name: str, key: str) -> Any
     return (assessment.tests.get(name) or {}).get(key)
 
 
+def _repeat_noise(n: int, amplitude: float = 1e-9, seed: int = 20261130) -> np.ndarray:
+    """Independent capture noise of a repeat capture (fixed seed, Gaussian, RMS ``amplitude``)."""
+    return amplitude * np.random.default_rng(seed).standard_normal(n)
+
+
+def _sweep_level_stimuli(levels=(1.0, 0.1)) -> tuple[np.ndarray, np.ndarray]:
+    """The two stimuli of _sweep_pair's level test (linearity method revision 2
+    verifies the level difference and the stimulus equivalence from them)."""
+    x = _sweep(1 << 15, 50.0, 20000.0, 0.5, 1024, 4096)
+    return levels[0] * x, levels[1] * x
+
+
 def _sweep_pair(device, levels=(1.0, 0.1)) -> tuple[transfer.TransferEstimate, ...]:
     x = _sweep(1 << 15, 50.0, 20000.0, 0.5, 1024, 4096)
     e_a = transfer.estimate_aperiodic(levels[0] * x, device(levels[0] * x, 0), FS)
@@ -767,12 +787,15 @@ def _sweep_pair(device, levels=(1.0, 0.1)) -> tuple[transfer.TransferEstimate, .
       dsp_ids=("DSP-001",), provenance="Farina 2000 (harmonic IRs at negative time); Pintelon & Schoukens 2012 (BLA)")
 def tf_nonlinear() -> CaseBody:
     b, a = R.rbj_biquad("peaking", 1000.0, FS, 1.41, 6.0)
-    lti = _sweep_pair(lambda s, _: P.iir_filter(b, a, s))
-    nl = _sweep_pair(lambda s, _: P.soft_clip(s, 1.0))
+    # The repeat (k = 1) is a second capture: it carries an independent noise realisation at 1e-9 (-180 dB re 1).
+    # A bit-identical re-render is not accepted as repeat evidence by linearity method revision 2 (LAB-M2-005):
+    # it cannot be told apart from one capture submitted twice.
+    lti = _sweep_pair(lambda s, k: P.iir_filter(b, a, s) + (_repeat_noise(s.size) if k == 1 else 0.0))
+    nl = _sweep_pair(lambda s, k: P.soft_clip(s, 1.0) + (_repeat_noise(s.size) if k == 1 else 0.0))
     res = {}
     for name, (e_a, e_r, e_b) in (("lti", lti), ("tanh", nl)):
         res[name] = linearity.assess(repeat_pair=(e_a, e_r), level_pair=(e_a, e_b), levels_db=(-6.02, -26.02),
-                                     sweep_ir=impulse.deconvolve(e_a))
+                                     sweep_ir=impulse.deconvolve(e_a), level_stimuli=_sweep_level_stimuli())
     checks = [exact("biquad: classification", res["lti"].classification, linearity.LTI_CONSISTENT),
               exact("tanh: classification", res["tanh"].classification, linearity.LEVEL_DEPENDENT),
               exact("tanh: level test exceeded", _test(res["tanh"], "level", "exceeded"), True),
@@ -783,7 +806,8 @@ def tf_nonlinear() -> CaseBody:
               exact("biquad: sweep harmonic energy within the limit",
                     _test(res["lti"], "sweep_harmonics", "exceeded"), False)]
     return CaseBody({"devices": ["RBJ peaking (LTI control)", "tanh(x)/1 soft clipper"],
-                     "stimulus": "faded sweep 50 Hz - 20 kHz at 0.5 and 0.05 peak", "fs": FS}, checks, {},
+                     "stimulus": "faded sweep 50 Hz - 20 kHz at 0.5 and 0.05 peak", "fs": FS,
+                     "repeat": "second capture with independent Gaussian noise, RMS 1e-9, seed 20261130"}, checks, {},
                     measurements={k: v.to_dict() for k, v in res.items()})
 
 
@@ -792,8 +816,9 @@ def tf_nonlinear() -> CaseBody:
       "LFO phase)")
 def tf_time_varying() -> CaseBody:
     lfo = _sweep_pair(lambda s, k: P.lfo_gain(s, FS, 2.0, 0.2, 0.0 if k == 0 else 1.0))
-    res = linearity.assess(repeat_pair=(lfo[0], lfo[1]), level_pair=(lfo[0], lfo[2]), levels_db=(-6.02, -26.02))
-    nores = linearity.assess(level_pair=(lfo[0], lfo[2]))
+    res = linearity.assess(repeat_pair=(lfo[0], lfo[1]), level_pair=(lfo[0], lfo[2]), levels_db=(-6.02, -26.02),
+                           level_stimuli=_sweep_level_stimuli())
+    nores = linearity.assess(level_pair=(lfo[0], lfo[2]), level_stimuli=_sweep_level_stimuli())
     checks = [exact("classification", res.classification, linearity.TIME_VARYING),
               exact("repeat test exceeded", _test(res, "repeat", "exceeded"), True),
               exact("without a repeat pair the analyzer does not claim LTI", nores.classification,
@@ -847,3 +872,7 @@ def tfn_onepole() -> CaseBody:
     c, dev = deviation_verdict("declared a = 0.9, device a = -0.9", est,
                                lambda w: R.onepole_lowpass_response(0.9, w))
     return CaseBody({"declared": "a = 0.9", "actual": "a = -0.9"}, [c], {}, measurements={"deviation": dev})
+
+
+# M2.1 corrective-action fixtures (LAB-TF-026 onwards, LAB-TF-N06 onwards)
+from dsp_lab.runner import cases_m2_1_ca as _cases_m2_1_ca  # noqa: E402,F401

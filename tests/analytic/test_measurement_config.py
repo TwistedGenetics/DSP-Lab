@@ -34,6 +34,7 @@ REPO = Path(__file__).resolve().parents[2]
 RELEASED = {
     "1.0.0": "f4b840f30eb935d1580dc7d1bd90724cff2f31b4ef96ea1a24c4227b9d0d32b5",
     "2.0.0": "b7d6184b223ce015fc95d062e39f4579a0c3d7b2e2816ff553e46a4c6a1d7a8d",
+    "3.0.0": "4d73289714cd22e62bfa89199d944d91afbf4a509e7dc66020042d91f5e5f0cd",
 }
 
 # Hard-coded defaults of commit 614ab90 (before configuration support), i.e. the
@@ -126,7 +127,7 @@ def test_sections_separate_the_five_threshold_categories():
         assert "requires owner approval" in cfg.get("product_acceptance", "profiles", name, "status")
 
 
-CASE_MODULES = ("cases.py", "cases_m2_1.py")
+CASE_MODULES = ("cases.py", "cases_m2_1.py", "cases_m2_1_ca.py")
 
 
 def _used_tolerance_keys(modules=("cases.py",)) -> set[str]:
@@ -149,8 +150,8 @@ def _keys_in(path: Path) -> set[str]:
 
 
 def test_analyzer_tolerance_keys_match_the_lab_cases():
-    """1.0.0 holds exactly the tolerances of the M1 cases; the default (2.0.0)
-    holds exactly those of the M1 and M2.1 cases."""
+    """1.0.0 holds exactly the tolerances of the M1 cases; the default (3.0.0)
+    holds exactly those of the M1 and M2.1 cases (including the corrective-action cases)."""
     configured = set(config.load("1.0.0").get("analyzer_tolerances", "values"))
     used = _used_tolerance_keys()
     assert used - configured == set(), "lab cases use tolerances missing from the configuration"
@@ -410,9 +411,12 @@ def test_config_2_0_0_is_a_strict_superset_of_1_0_0():
     assert any(k[:2] == ("method_defaults", "transfer") for k in added)
 
 
-def test_default_configuration_is_2_0_0_and_1_0_0_still_loads():
-    assert config.default_version() == "2.0.0"
-    assert config.load(None).sha256 == RELEASED["2.0.0"]
+def test_default_configuration_is_3_0_0_and_earlier_versions_still_load():
+    # M2.1 corrective actions: the default moved from 2.0.0 to 3.0.0 (decision D7, pending owner approval);
+    # 1.0.0 and 2.0.0 load unchanged with their released hashes.
+    assert config.default_version() == "3.0.0"
+    assert config.load(None).sha256 == RELEASED["3.0.0"]
+    assert config.load("2.0.0").sha256 == RELEASED["2.0.0"]
     assert config.load("1.0.0").sha256 == RELEASED["1.0.0"]
 
 
@@ -461,3 +465,40 @@ def test_owner_approval_of_2_0_0_is_recorded_without_touching_the_released_confi
     assert decision["sha256"] == RELEASED["2.0.0"] and "OWNER-015" in decision["decision"]
     cfg = config.load("2.0.0")
     assert "OWNER-015" in cfg.status and "provisionally" in cfg.status and cfg.sha256 == RELEASED["2.0.0"]
+
+
+# --------------------------------------------------------------------------- 3.0.0 (M2.1 corrective actions)
+
+CORRECTIVE_KEYS = {
+    ("measurement_validity", "transfer", "capture_tail_peak_max_db"),
+    ("measurement_validity", "transfer", "tail_peak_above_noise_max_db"),
+    ("measurement_validity", "transfer", "max_stimulus_period_deviation"),
+    ("measurement_validity", "transfer", "min_level_difference_db"),
+    ("measurement_validity", "transfer", "max_stimulus_shape_deviation"),
+    ("measurement_validity", "transfer", "min_common_coverage"),
+    ("method_defaults", "transfer", "tail_window_samples"),
+}
+
+
+def test_config_3_0_0_is_a_strict_superset_of_2_0_0():
+    """Every 2.0.0 setting (and so every 1.0.0 setting) exists in 3.0.0 with an identical value; the
+    only additions are the corrective-action settings (LAB-M2-004, 005, 007). No tolerance was changed."""
+    s2 = dict(_leaves(config.load("2.0.0").data["sections"]))
+    s3 = dict(_leaves(config.load("3.0.0").data["sections"]))
+    assert [k for k, v in s2.items() if k not in s3 or s3[k] != v] == []
+    assert {k for k in s3 if k not in s2} == CORRECTIVE_KEYS
+    assert config.load("3.0.0").sha256 == RELEASED["3.0.0"]
+
+
+def test_config_3_0_0_awaits_owner_approval_and_2_0_0_approval_is_unchanged():
+    """3.0.0 is the development default pending decision D7: no approval record exists for it, its status
+    says so, and the OWNER-015/016 record for 2.0.0 still matches the released 2.0.0 content."""
+    assert not [d for d in config.read_approvals() if d["version"] == "3.0.0"]
+    cfg = config.load("3.0.0")
+    assert "D7" in cfg.status and "pending" in cfg.status
+    assert "OWNER-015" in config.load("2.0.0").status
+
+
+def test_corrective_keys_are_required_only_from_major_3():
+    keys2, keys3 = set(config.required_keys("2.0.0")), set(config.required_keys("3.0.0"))
+    assert CORRECTIVE_KEYS.isdisjoint(keys2) and CORRECTIVE_KEYS <= keys3

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Plan for review. **M2.1 implemented and submitted for independent review** (`docs/reports/M2_1_COMPLETION_REPORT.md`); M2.2 to M2.12 are planned only and each needs a separate authorisation after the previous stage's review (specification §7, §14). |
+| Status | Plan for review. **M2.1 implemented, reviewed (conditional acceptance at `eec62d4`, 2026-11-30), corrective actions LAB-M2-001…010 implemented and submitted for review** (`docs/reports/M2_1_COMPLETION_REPORT.md`, `docs/reports/M2_1_CORRECTIVE_ACTION_REPORT.md`); M2.1 is not formally accepted. M2.2 to M2.12 are planned only and each needs a separate authorisation after the previous stage's review (specification §7, §14). |
 | Authority | `docs/governance/reviews/2026-11-30_3_M1_FORMAL_ACCEPTANCE_OWNER_DECISIONS_M2_SPECIFICATION.txt` (SHA-256 `40b7fe8c…a7e`), owner decisions OWNER-007 and OWNER-012 (`docs/governance/OWNER_DECISIONS.md`) |
 | Starting point | `main` at `0195b44` (merge of the accepted M1 core, version 0.2.0); branch `development/m2-advanced` |
 | Inputs read | CLAUDE.md, AGENTS.md, MASTER_SPECIFICATION, DSP_TESTING_STANDARDS, MEASUREMENT_MATHEMATICS, MEASUREMENT_CONFIGURATION, VALIDATION_PROTOCOL, ACCEPTANCE_CRITERIA, RESEARCH_LIBRARY, M2_BACKLOG, LIMITATIONS_REGISTER, the M1 completion, review-response, final-acceptance and closure reports, and the three archived review documents |
@@ -221,6 +221,10 @@ Each stage follows the same gate: stage plan update → implementation in review
 | **M2.12** Final validation | Whole-suite validation: analytic references, correct and defective processors, boundary conditions, mutations, cross-platform comparison, reproducible environments, documentation. Review before M3 | — | — | All |
 
 Deferred by OWNER-012: polyphonic and perceptual pitch (M2-REQ-007) are not in M2.
+
+## 8a. M2.1 corrective actions (review of 2026-11-30)
+
+The independent review of `eec62d4` found ten issues (LAB-M2-001…010). They were corrected within M2.1, without starting M2.2, by method revisions 2 of `transfer.h-estimate`, `impulse.response` and `transfer.linearity-assessment`, configuration 3.0.0 (superset of 2.0.0, no value changed), 14 new lab cases (LAB-TF-026…034, LAB-TF-N06…N10) and new pytest regression and mutation tests. The existing case identifiers are kept (OWNER-017). Dispositions, before/after evidence and residual limitations: `docs/reports/M2_1_CORRECTIVE_ACTION_REPORT.md`. Mathematics: `docs/MEASUREMENT_MATHEMATICS.md` "Corrective actions".
 
 ## 9. Risks and open decisions for the reviewer
 

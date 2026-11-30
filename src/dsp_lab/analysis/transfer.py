@@ -49,10 +49,35 @@ Group delay tau = -dphi/dw in samples and seconds (tau_s = tau / Fs):
   signed circular time index n. Exact for a finite response inside the
   buffer; requires every bin to be valid, otherwise NOT_APPLICABLE.
 
+Revision 2 (M2.1 corrective actions LAB-M2-001, 002, 003, 007, D6):
+* Delay ambiguity (LAB-M2-001). Periodic and Welch data determine delay only
+  modulo the period (segment) length: D, D + P, D + 2P give identical data.
+  Every group-delay result therefore carries ``absolute`` (bool),
+  ``modulus_samples`` and ``representative_range_samples``. Aperiodic
+  estimates use N >= 4 max(len x, len y) (power of two), so the capture window
+  t in [-len x, len y) lies inside the phase-difference representative range
+  [-N/4, N/4) and the IR-ramp time index is the window time itself: both
+  methods are then absolute for a complete capture. A smaller explicit n_fft
+  makes the phase-difference result modulo N.
+* Signed circular time index (LAB-M2-002): t = n for n < ceil(N/2), else n - N
+  (the numpy.fft.fftfreq convention); for even N the midpoint sample N/2 is
+  assigned -N/2, an inherent ambiguity that is reported when it carries energy.
+* Per-bin stationarity (LAB-M2-003): in periodic mode each bin's RMS deviation
+  across the analysed periods, relative to max(|Ybar_k|, the response-null
+  floor), above max_period_deviation_db marks the bin ``non_stationary``. The
+  global RMS check (ERROR NON_STATIONARY) is kept. A noise-only capture gives
+  a per-bin SNR mask (LAB-M2-010).
+* Truncation (LAB-M2-007): besides the tail RMS, the tail peak and the largest
+  short-window RMS (tail_window_samples) are checked, each against the capture
+  peak or, with a noise capture, against the noise. A capture-convergence
+  diagnostic (change of H when the final tail is removed) is reported. A finite
+  capture cannot prove that nothing arrives after its end.
+* Both group-delay methods are reported where applicable (D6, OWNER-020).
+
 Thresholds and method parameters come from the active measurement
 configuration (measurement_validity.transfer, method_defaults.transfer;
-configuration 2.0.0 or later); explicit arguments override them and every
-value used is recorded in ``settings``.
+configuration 3.0.0 for revision 2); explicit arguments override them and
+every value used is recorded in ``settings``.
 """
 
 from __future__ import annotations
@@ -68,7 +93,7 @@ from dsp_lab.analysis.validation import as_mono_float64, require_sample_rate
 from dsp_lab.errors import MeasurementError
 
 METHOD_ID = "transfer.h-estimate"
-METHOD_REVISION = 1
+METHOD_REVISION = 2
 
 # Per-bin reason codes (uint8). 0 = valid for magnitude AND phase.
 VALID = 0
@@ -108,6 +133,10 @@ class TransferEstimate:
     applicability: str = "not_evaluated"      # set by dsp_lab.analysis.linearity
     stimulus_spectrum: np.ndarray | None = None  # X (aperiodic / periodic), for deconvolution
     response_spectrum: np.ndarray | None = None  # Y (or mean Y)
+    time_window: tuple[int, int] | None = None   # aperiodic: absolute window [-len x, len y)
+    period: int | None = None                    # periodic: P; Welch: segment length (delay modulus)
+    noise_spectrum: np.ndarray | None = None     # noise-only capture on the same grid (aperiodic: N; periodic: mean
+                                                 # over the analysed periods), for the IR noise floor (LAB-M2-008)
 
     # ---------------------------------------------------------------- views
     @property
@@ -150,15 +179,92 @@ class TransferEstimate:
     def phase_unwrapped_rad(self) -> tuple[np.ndarray, list[tuple[int, int]]]:
         return unwrap_segments(self.H, self.phase_valid, self.max_phase_step_rad)
 
+    def time_index(self) -> np.ndarray:
+        """Time (samples) of each sample of the circular IR buffer of length n_fft.
+        Aperiodic: the absolute capture window (t = n for n < N - len x, else n - N).
+        Periodic / Welch: the centred convention (numpy.fft.fftfreq order)."""
+        if self.time_window is not None:
+            nx = -int(self.time_window[0])
+            t = np.arange(self.n_fft, dtype=np.float64)
+            t[self.n_fft - nx:] -= self.n_fft
+            return t
+        return centred_time_index(self.n_fft)
+
+    def delay_ambiguity(self, method: str) -> dict[str, Any]:
+        """Unambiguous range and modulus of a group-delay estimate (LAB-M2-001)."""
+        N = self.n_fft
+        res = {"bin_width_hz": self.sample_rate / N, "bin_width_rad_per_sample": 2.0 * math.pi / N}
+        if method == "phase-difference":
+            rng = (-N / 4.0, N / 4.0)
+            res["resolution_note"] = ("central difference over two bins; discretisation error (dw^2/6) x third derivative of the phase, and "
+                                      "no value where an adjacent phase step exceeds max_phase_step_rad")
+        else:
+            t = self.time_index()
+            rng = (float(t.min()), float(t.max()) + 1.0)
+            res["resolution_note"] = ("exact for a response inside the buffer; needs every bin valid; rounding error "
+                                      "grows near response nulls (about 1/|H|^2), so a finer grid with a bin closer to a null "
+                                      "shows a larger error there")
+        if self.time_window is not None:
+            lo, hi = self.time_window
+            inside = rng[0] <= lo and hi <= rng[1]
+            res.update({"absolute": bool(inside), "modulus_samples": None if inside else float(N),
+                        "representative_range_samples": list(rng), "capture_window_samples": [lo, hi],
+                        "basis": ("aperiodic linear deconvolution: every component of a complete capture lies in the "
+                                  "window [-len x, len y), which lies inside the representative range" if inside else
+                                  "the capture window extends beyond the representative range of this method at this "
+                                  "DFT length: values are known only modulo N")})
+        else:
+            mod = float(self.period or N)
+            res.update({"absolute": False, "modulus_samples": mod, "representative_range_samples": list(rng),
+                        "capture_window_samples": None,
+                        "basis": (f"{self.estimator} estimate: steady-state data determine delay only modulo "
+                                  f"{mod:g} samples (D, D + {mod:g}, D + {2 * mod:g} are indistinguishable); an "
+                                  "absolute delay needs time-domain evidence from an aperiodic capture")})
+        if method == "ir-ramp" and N % 2 == 0 and self.time_window is None:
+            res["midpoint_sample"] = {"index": N // 2, "assigned_time": -N // 2,
+                                      "note": "for even N the sample at N/2 is equally +N/2 or -N/2"}
+        return res
+
     def group_delay(self, method: str | None = None) -> "GroupDelay":
         method = method or _method("group_delay_method")
         if method == "phase-difference":
             tau = group_delay_phase_difference(self.H, self.phase_valid, self.n_fft, self.max_phase_step_rad)
         elif method == "ir-ramp":
-            tau = group_delay_ir_ramp(self.H, self.reasons, self.n_fft)
+            tau = group_delay_ir_ramp(self.H, self.reasons, self.n_fft, self.time_index())
         else:
             raise MeasurementError(errors.BAD_ARGUMENT, f"unknown group-delay method {method!r}")
-        return GroupDelay(method, tau, tau / self.sample_rate, self.sample_rate)
+        amb = self.delay_ambiguity(method)
+        if method == "ir-ramp" and self.time_window is None:
+            # Wrap sensitivity (LAB-M2-001, D6): circular data do not say whether a sample with |t| > N/4 belongs at
+            # t or at t -/+ N. Re-evaluate with those samples moved by one period; the change bounds how much the
+            # result depends on that arbitrary assignment (rounding level when the response lies in |t| < N/4;
+            # large when the response does not decay within the period - time aliasing).
+            t1 = self.time_index()
+            t2 = t1.copy()
+            outer = np.abs(t1) > self.n_fft / 4.0
+            t2[outer] -= np.sign(t1[outer]) * self.n_fft
+            tau2 = group_delay_ir_ramp(self.H, self.reasons, self.n_fft, t2)
+            ok = np.isfinite(tau) & np.isfinite(tau2)
+            amb["wrap_sensitivity_samples"] = float(np.max(np.abs(tau[ok] - tau2[ok]))) if np.any(ok) else None
+            amb["wrap_sensitivity_note"] = ("max over bins of |tau(centred) - tau(samples beyond N/4 moved by one "
+                                            "period)|; compare with the accuracy needed before relying on the "
+                                            "IR-ramp value")
+        if method == "ir-ramp" and "midpoint_sample" in amb:
+            h = np.fft.irfft(np.where(np.isfinite(self.H), self.H, 0.0), self.n_fft)
+            e = float(np.dot(h, h))
+            amb["midpoint_sample"]["energy_fraction"] = float(h[self.n_fft // 2] ** 2 / e) if e > 0 else 0.0
+        return GroupDelay(method, tau, tau / self.sample_rate, self.sample_rate, bool(amb["absolute"]),
+                          amb["modulus_samples"], tuple(amb["representative_range_samples"]), amb)
+
+    def group_delays(self) -> dict[str, Any]:
+        """Both group-delay methods where applicable (D6): GroupDelay, or a record of why not."""
+        out: dict[str, Any] = {}
+        for m in ("phase-difference", "ir-ramp"):
+            try:
+                out[m] = self.group_delay(m)
+            except MeasurementError as exc:
+                out[m] = {"applicable": False, "code": exc.code, "reason": exc.message}
+        return out
 
     def valid_ranges_hz(self) -> list[tuple[float, float]]:
         f = self.frequencies_hz
@@ -178,6 +284,8 @@ class TransferEstimate:
             "valid_ranges_hz": self.valid_ranges_hz()[:50],
             "phase_segments": len(self.phase_unwrapped_rad()[1]),
             "applicability": self.applicability,
+            "group_delay_methods": {m: (g.metadata() if isinstance(g, GroupDelay) else g)
+                                    for m, g in self.group_delays().items()},
             "settings": self.settings,
             "diagnostics": self.diagnostics,
             "method": {"id": METHOD_ID, "revision": METHOD_REVISION},
@@ -190,6 +298,19 @@ class GroupDelay:
     samples: np.ndarray   # NaN where not evaluated
     seconds: np.ndarray
     sample_rate: float
+    absolute: bool = False                     # True only when the delay is not modulo anything
+    modulus_samples: float | None = None       # delay known only modulo this (None when absolute)
+    representative_range_samples: tuple[float, float] = (0.0, 0.0)
+    ambiguity: dict[str, Any] = field(default_factory=dict)
+
+    def metadata(self) -> dict[str, Any]:
+        v = self.samples[np.isfinite(self.samples)]
+        return {"method": self.method, "applicable": True, "bins_reported": int(v.size),
+                "absolute": self.absolute, "modulus_samples": self.modulus_samples,
+                "representative_range_samples": list(self.representative_range_samples),
+                "min_samples": float(v.min()) if v.size else None, "max_samples": float(v.max()) if v.size else None,
+                **{k: val for k, val in self.ambiguity.items()
+                   if k not in ("absolute", "modulus_samples", "representative_range_samples")}}
 
 
 # ------------------------------------------------------------------ helpers
@@ -246,16 +367,31 @@ def group_delay_phase_difference(H: np.ndarray, valid: np.ndarray, n_fft: int,
     return tau
 
 
-def group_delay_ir_ramp(H: np.ndarray, reasons: np.ndarray, n_fft: int) -> np.ndarray:
+def centred_time_index(n_fft: int) -> np.ndarray:
+    """Signed circular index t = n for n < ceil(N/2), else n - N (numpy.fft.fftfreq order):
+    N = 5 -> [0, 1, 2, -2, -1]; N = 4 -> [0, 1, -2, -1] (midpoint N/2 assigned -N/2)."""
+    t = np.arange(n_fft, dtype=np.float64)
+    t[(n_fft + 1) // 2:] -= n_fft
+    return t
+
+
+def group_delay_ir_ramp(H: np.ndarray, reasons: np.ndarray, n_fft: int,
+                        time_index: np.ndarray | None = None) -> np.ndarray:
     """Smith's method on the one-sided spectrum of a real response. Needs every
-    bin valid (the circular IR is otherwise unknown)."""
+    bin valid (the circular IR is otherwise unknown). ``time_index`` assigns a
+    time to each circular sample (default: centred convention).
+
+    Numerical resolution: rounding error of order eps sum|t h[t]| / |H| (plus a
+    1/|H|^2 term from the denominator) - it grows near response nulls, where a
+    finer frequency grid places bins closer to the null."""
     if np.any((reasons != VALID) & (reasons != RESPONSE_NULL)):
         raise MeasurementError(errors.NOT_APPLICABLE,
                                "ir-ramp group delay needs a fully excited, fully valid spectrum; "
                                "use the phase-difference method")
     h = np.fft.irfft(H, n_fft)
-    n = np.arange(n_fft, dtype=np.float64)
-    n[n_fft // 2:] -= n_fft  # signed circular time index
+    n = centred_time_index(n_fft) if time_index is None else np.asarray(time_index, dtype=np.float64)
+    if n.size != n_fft:
+        raise MeasurementError(errors.BAD_ARGUMENT, "time index length differs from the DFT length")
     G = np.fft.rfft(n * h, n_fft)
     tau = np.full(H.size, np.nan)
     ok = reasons == VALID
@@ -325,36 +461,133 @@ def check_rates(fs: Any, capture_fs: Any | None) -> float:
     return fs
 
 
+def _db(num: float, den: float) -> float:
+    if num <= 0.0:
+        return -math.inf
+    if den <= 0.0:
+        return math.inf
+    return 20.0 * math.log10(num / den)
+
+
+def _max_window_rms(v: np.ndarray, w: int) -> float:
+    w = max(1, min(int(w), v.size))
+    c = np.concatenate([[0.0], np.cumsum(v * v)])
+    return math.sqrt(max(0.0, float(np.max(c[w:] - c[:-w])) / w))
+
+
 def tail_diagnostic(y: np.ndarray, settings: dict[str, Any], noise: np.ndarray | None,
                     tail_fraction: float | None, tail_max_db: float | None,
                     tail_above_noise_max_db: float | None) -> dict[str, Any]:
-    """Truncation check: RMS of the last ``tail_fraction`` of the capture,
-    relative to the capture peak (no noise reference) or to the RMS of a
-    noise-only capture."""
+    """Truncation check on the last ``tail_fraction`` of the capture (LAB-M2-007).
+
+    Three statistics of the tail, each judged against the capture peak (no
+    noise reference) or against the same statistic of the noise-only capture's
+    final window (noise reference):
+      * RMS of the whole tail (revision 1);
+      * peak |y| in the tail: an isolated late arrival that the RMS dilutes;
+      * largest RMS over short windows of ``tail_window_samples``.
+    Any one above its limit marks the capture truncated. Passing proves only
+    that no response energy above these limits is present near the capture
+    end; it cannot prove that nothing arrives after the capture ends."""
     frac = _threshold(tail_fraction, "tail_fraction", settings, _method)
     if not 0.0 < frac < 1.0:
         raise MeasurementError(errors.BAD_THRESHOLD, f"tail_fraction {frac} must be in (0, 1)")
+    win = int(_threshold(None, "tail_window_samples", settings, _method))
+    if win < 1:
+        raise MeasurementError(errors.BAD_THRESHOLD, f"tail_window_samples {win} must be >= 1")
     nt = max(1, int(round(frac * y.size)))
     tail = y[-nt:]
-    tail_rms = math.sqrt(float(np.mean(tail * tail)))
     peak = float(np.max(np.abs(y)))
-    out: dict[str, Any] = {"tail_samples": nt}
-    with np.errstate(divide="ignore"):
-        out["tail_rms_db_re_peak"] = 20.0 * math.log10(tail_rms / peak) if tail_rms > 0 and peak > 0 else -math.inf
+    t_rms = math.sqrt(float(np.mean(tail * tail)))
+    t_peak = float(np.max(np.abs(tail)))
+    t_win = _max_window_rms(tail, win)
+    out: dict[str, Any] = {"tail_samples": nt, "tail_window_samples": min(win, nt),
+                           "tail_rms_db_re_peak": _db(t_rms, peak), "tail_peak_db_re_peak": _db(t_peak, peak),
+                           "tail_window_rms_max_db_re_peak": _db(t_win, peak),
+                           "statement": "a finite capture cannot prove that no response arrives after its end"}
+    failed = []
+    if noise is not None:
+        if not np.any(noise):
+            raise MeasurementError(errors.BAD_ARGUMENT, "noise-only capture is silent; cannot use it as a reference")
+        ntail = noise[-nt:]
+        if not np.any(ntail):
+            # Digital silence over the final window: no noise level to refer the tail to there. The capture-peak
+            # rule below applies instead (the noise capture still serves the per-bin SNR mask).
+            out["noise_reference_note"] = ("the noise capture is digitally silent over the final window; the "
+                                           "capture-peak truncation rule was applied")
+            noise = None
     if noise is not None:
         lim = _threshold(tail_above_noise_max_db, "tail_above_noise_max_db", settings)
-        n_rms = math.sqrt(float(np.mean(noise * noise)))
-        if not n_rms > 0.0:
-            raise MeasurementError(errors.BAD_ARGUMENT, "noise-only capture is silent; cannot use it as a reference")
-        out["noise_rms_db_re_peak"] = 20.0 * math.log10(n_rms / peak) if peak > 0 else -math.inf
-        out["tail_re_noise_db"] = 20.0 * math.log10(tail_rms / n_rms) if tail_rms > 0 else -math.inf
-        out["truncated"] = bool(out["tail_re_noise_db"] > lim)
-        out["rule"] = f"tail RMS <= noise RMS + {lim} dB"
+        plim = _threshold(None, "tail_peak_above_noise_max_db", settings)
+        n_rms = math.sqrt(float(np.mean(ntail * ntail)))
+        n_peak = float(np.max(np.abs(ntail)))
+        n_win = _max_window_rms(ntail, win)
+        out.update({"noise_rms_db_re_peak": _db(n_rms, peak), "tail_re_noise_db": _db(t_rms, n_rms),
+                    "tail_peak_re_noise_peak_db": _db(t_peak, n_peak),
+                    "tail_window_rms_re_noise_window_rms_db": _db(t_win, n_win)})
+        if out["tail_re_noise_db"] > lim:
+            failed.append(f"tail RMS {out['tail_re_noise_db']:.1f} dB above the noise RMS (limit {lim:g})")
+        if out["tail_peak_re_noise_peak_db"] > plim:
+            failed.append(f"tail peak {out['tail_peak_re_noise_peak_db']:.1f} dB above the noise peak (limit {plim:g})")
+        if out["tail_window_rms_re_noise_window_rms_db"] > lim:
+            failed.append(f"short-window tail RMS {out['tail_window_rms_re_noise_window_rms_db']:.1f} dB above the "
+                          f"noise (limit {lim:g})")
+        out["rule"] = (f"tail RMS and short-window RMS <= noise RMS + {lim:g} dB; tail peak <= noise peak + "
+                       f"{plim:g} dB (same final window of the noise capture)")
     else:
         lim = _threshold(tail_max_db, "capture_tail_max_db", settings)
-        out["truncated"] = bool(out["tail_rms_db_re_peak"] > lim)
-        out["rule"] = f"tail RMS <= {lim} dB re capture peak (no noise reference supplied)"
+        plim = _threshold(None, "capture_tail_peak_max_db", settings)
+        if out["tail_rms_db_re_peak"] > lim:
+            failed.append(f"tail RMS {out['tail_rms_db_re_peak']:.1f} dB re peak (limit {lim:g})")
+        if out["tail_peak_db_re_peak"] > plim:
+            failed.append(f"tail peak {out['tail_peak_db_re_peak']:.1f} dB re peak (limit {plim:g})")
+        if out["tail_window_rms_max_db_re_peak"] > lim:
+            failed.append(f"short-window tail RMS {out['tail_window_rms_max_db_re_peak']:.1f} dB re peak "
+                          f"(limit {lim:g})")
+        out["rule"] = (f"tail RMS and short-window RMS <= {lim:g} dB, tail peak <= {plim:g} dB re capture peak "
+                       "(no noise reference supplied)")
+    out["truncated"] = bool(failed)
+    out["failed_criteria"] = failed
     return out
+
+
+def validate_periodic_stimulus(x: Any, period: int, capture_length: int | None = None) -> np.ndarray:
+    """Periodic stimulus contract (LAB-M2-004). ``x`` is either exactly one period
+    (a template) or the complete played stream: a whole number of periods, each
+    equal to the first within max_stimulus_period_deviation of the stimulus
+    peak, and as long as the capture. Returns the one-period template.
+    Violations are ERROR STIMULUS_NOT_PERIODIC or LENGTH_MISMATCH, so a malformed
+    stimulus is never attributed to the device."""
+    x = as_mono_float64(x, name="stimulus", min_length=1)
+    P = int(period)
+    if P < 4:
+        raise MeasurementError(errors.BAD_ARGUMENT, f"period {P} must be >= 4 samples")
+    if x.size < P:
+        raise MeasurementError(errors.LENGTH_MISMATCH, f"stimulus ({x.size}) is shorter than one period ({P})",
+                               actual=x.size, expected=P)
+    if x.size == P:
+        return x.copy()
+    if x.size % P != 0:
+        raise MeasurementError(errors.STIMULUS_NOT_PERIODIC,
+                               f"stimulus length {x.size} is not a whole number of {P}-sample periods "
+                               "(incomplete period or wrong period length)", actual=x.size, expected=P)
+    if capture_length is not None and int(capture_length) != x.size:
+        raise MeasurementError(errors.LENGTH_MISMATCH,
+                               f"the stimulus stream ({x.size}) and the capture ({capture_length}) differ in length; "
+                               "supply the played stream and its full capture, or a one-period template",
+                               actual=int(capture_length), expected=x.size)
+    lim = float(_validity("max_stimulus_period_deviation"))
+    per = x.reshape(-1, P)
+    peak = float(np.max(np.abs(x)))
+    dev = float(np.max(np.abs(per - per[0]))) / peak if peak > 0 else math.inf
+    if not dev <= lim:
+        worst = int(np.argmax(np.max(np.abs(per - per[0]), axis=1)))
+        raise MeasurementError(errors.STIMULUS_NOT_PERIODIC,
+                               f"stimulus period {worst} differs from period 0 by {dev:.3g} of the stimulus peak "
+                               f"(limit {lim:g}): the supplied stimulus is not periodic with period {P} (wrong period, "
+                               "or inconsistent amplitude or phase between periods)", deviation=dev, limit=lim,
+                               period_index=worst)
+    return per[0].copy()
 
 
 # ------------------------------------------------------------------ estimators
@@ -384,7 +617,9 @@ def estimate_aperiodic(x: Any, y: Any, fs: float, *, capture_fs: float | None = 
     minb = int(_threshold(min_valid_bins, "min_valid_bins", settings))
     _step_setting(settings)
     need = x.size + y.size
-    N = next_pow2(need) if n_fft is None else int(n_fft)
+    # Revision 2 (LAB-M2-001): N >= 4 max(len x, len y) puts the whole capture window [-len x, len y) inside the
+    # phase-difference representative range [-N/4, N/4), so both group-delay methods are absolute by default.
+    N = next_pow2(max(need, 4 * max(x.size, y.size))) if n_fft is None else int(n_fft)
     if N < need:
         raise MeasurementError(errors.BAD_ARGUMENT,
                                f"n_fft {N} < len(stimulus) + len(capture) = {need}: circular wrap would corrupt "
@@ -395,8 +630,8 @@ def estimate_aperiodic(x: Any, y: Any, fs: float, *, capture_fs: float | None = 
                                                     tail_above_noise_max_db)}
     if diag["tail"]["truncated"] and strict:
         raise MeasurementError(errors.CAPTURE_TRUNCATED,
-                               "the capture ends before the response has decayed (" + diag["tail"]["rule"] + "; "
-                               f"tail {diag['tail'].get('tail_rms_db_re_peak', float('nan')):.1f} dB re peak)",
+                               "response energy is present near the end of the capture: "
+                               + "; ".join(diag["tail"]["failed_criteria"]) + " (" + diag["tail"]["rule"] + ")",
                                **{k: v for k, v in diag["tail"].items() if isinstance(v, (int, float, bool))})
     X = np.fft.rfft(x, N)
     Y = np.fft.rfft(y, N)
@@ -414,14 +649,32 @@ def estimate_aperiodic(x: Any, y: Any, fs: float, *, capture_fs: float | None = 
     H[ok] = Y[ok] / X[ok]
     _response_null(H, reasons, null_db)
     _require_valid_bins(reasons, minb)
+    # Capture-length convergence (LAB-M2-007): how much H changes when the final tail is removed.
+    nt = int(diag["tail"]["tail_samples"])
+    yt = y.copy()
+    yt[-nt:] = 0.0
+    dY = Y - np.fft.rfft(yt, N)
+    mv = (reasons == VALID) | (reasons == RESPONSE_NULL)
+    href = float(np.max(np.abs(H[mv]))) if np.any(mv) else 0.0
+    diag["capture_convergence_rel"] = (float(np.max(np.abs(dY[mv] / X[mv]))) / href) if href > 0 else None
+    diag["capture_convergence_note"] = ("max |H(full) - H(capture without its final tail)| / max |H| on valid bins; "
+                                        "a small value supports, but cannot prove, a complete capture")
     return TransferEstimate("aperiodic-division", fs, N, H, reasons, exc_db, settings, diag,
-                            stimulus_spectrum=X, response_spectrum=Y)
+                            stimulus_spectrum=X, response_spectrum=Y, time_window=(-int(x.size), int(y.size)),
+                            noise_spectrum=Nn if nz is not None else None)
 
 
 def estimate_periodic(x_period: Any, y: Any, fs: float, *, capture_fs: float | None = None,
                       warmup_periods: int | None = None, excitation_threshold_db: float | None = None,
                       response_null_db: float | None = None, min_valid_bins: int | None = None,
-                      max_period_deviation_db: float | None = None, strict: bool = True) -> TransferEstimate:
+                      max_period_deviation_db: float | None = None, noise: Any = None,
+                      min_snr_db: float | None = None, strict: bool = True) -> TransferEstimate:
+    """Periodic steady-state estimate. Revision 2: per-bin period consistency
+    (bins whose RMS deviation across periods exceeds max_period_deviation_db
+    relative to max(|Ybar_k|, the response-null floor) are masked
+    ``non_stationary``; the global RMS check remains an ERROR), and an optional
+    noise-only capture (same length) giving a per-bin SNR mask against the
+    noise power of the period mean, mean_p |N_p|^2 / M."""
     fs = check_rates(fs, capture_fs)
     xp = as_mono_float64(x_period, name="stimulus period", min_length=4)
     y = as_mono_float64(y, name="capture", min_length=2)
@@ -442,6 +695,12 @@ def estimate_periodic(x_period: Any, y: Any, fs: float, *, capture_fs: float | N
     M = y.size // P - W
     if M < 2:
         raise MeasurementError(errors.TOO_SHORT, f"need >= 2 analysed periods after {W} warm-up period(s), have {M}")
+    nz = None
+    if noise is not None:
+        nz = as_mono_float64(noise, name="noise capture", min_length=2)
+        if nz.size != y.size:
+            raise MeasurementError(errors.LENGTH_MISMATCH, "noise capture length must equal the capture length",
+                                   actual=nz.size, expected=y.size)
     seg = y[W * P:].reshape(M, P)
     ybar = seg.mean(axis=0)
     rms_mean = math.sqrt(float(np.mean(ybar * ybar)))
@@ -460,13 +719,44 @@ def estimate_periodic(x_period: Any, y: Any, fs: float, *, capture_fs: float | N
     Y = Ys.mean(axis=0)
     exc_db, excited = _excitation(X, thr)
     reasons = np.where(excited, VALID, NOT_EXCITED).astype(np.uint8)
+    # Per-bin period consistency (LAB-M2-003). The reference level is |Ybar_k|, floored at the response-null
+    # level of the strongest excited bin, so rounding-level variation in a null is not called non-stationary.
+    exc_idx = reasons == VALID
+    ymax = float(np.max(np.abs(Y[exc_idx]))) if np.any(exc_idx) else 0.0
+    floor = ymax * 10.0 ** (null_db / 20.0)
+    bin_dev = np.sqrt(np.mean(np.abs(Ys - Y) ** 2, axis=0))
+    ref = np.maximum(np.abs(Y), floor)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        bin_dev_db = 20.0 * np.log10(bin_dev / ref)
+    bad = exc_idx & (bin_dev_db > dev_lim)
+    reasons[bad] = NON_STATIONARY
+    below_floor = exc_idx & (np.abs(Y) < floor)
+    diag["per_bin_stationarity"] = {
+        "bins_non_stationary": int(np.count_nonzero(bad)),
+        "bins_at_null_floor": int(np.count_nonzero(below_floor & ~bad)),
+        "max_bin_deviation_db_on_valid": float(np.max(bin_dev_db[exc_idx & ~bad])) if np.any(exc_idx & ~bad) else None,
+        "limit_db": dev_lim, "periods_analysed": M,
+        "evidence": (f"evaluated per bin over {M} analysed periods; variation slower than the analysed span or "
+                     "identical in every analysed period cannot be detected; bins at the null floor are not "
+                     "assessable (their variation is below the floor)")}
+    Nbar = None
+    if nz is not None:
+        snr_min = _threshold(min_snr_db, "min_snr_db", settings)
+        Ns = np.fft.rfft(nz[W * P:].reshape(M, P), axis=1)
+        Nbar = Ns.mean(axis=0)
+        noise_mean_power = np.mean(np.abs(Ns) ** 2, axis=0) / M
+        with np.errstate(divide="ignore", invalid="ignore"):
+            snr = 10.0 * np.log10(np.abs(Y) ** 2 / noise_mean_power)
+        reasons[(reasons == VALID) & ~(snr >= snr_min)] = LOW_SNR
+        diag["snr_db_median_valid"] = float(np.median(snr[reasons == VALID])) if np.any(reasons == VALID) else None
+        diag["noise_reference"] = "per-bin SNR of the period mean against mean_p |N_p|^2 / M"
     H = np.full(X.size, np.nan + 1j * np.nan)
     ok = reasons == VALID
     H[ok] = Y[ok] / X[ok]
     _response_null(H, reasons, null_db)
     _require_valid_bins(reasons, minb)
     return TransferEstimate("periodic", fs, P, H, reasons, exc_db, settings, diag,
-                            stimulus_spectrum=X, response_spectrum=Y)
+                            stimulus_spectrum=X, response_spectrum=Y, period=P, noise_spectrum=Nbar)
 
 
 def _periodic_hann(n: int) -> np.ndarray:
@@ -536,5 +826,6 @@ def estimate_cross_spectral(x: Any, y: Any, fs: float, *, capture_fs: float | No
         "coherence": "validity indicator only; reduced by noise, nonlinearity, time variance and window bias; "
                      "not a proof of linearity"},
         "coherence_median_valid": float(np.median(coh[ok])) if np.any(ok) else None}
-    est = TransferEstimate("h1", fs, L, H, reasons, exc_db, settings, diag, coherence=coh, H_alternative=H2)
+    est = TransferEstimate("h1", fs, L, H, reasons, exc_db, settings, diag, coherence=coh, H_alternative=H2,
+                           period=L)
     return est

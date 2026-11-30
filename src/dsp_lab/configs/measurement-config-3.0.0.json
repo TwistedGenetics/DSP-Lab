@@ -1,0 +1,204 @@
+{
+  "schema": "dsp-lab.measurement-config/1",
+  "config_id": "dsp-lab-m2",
+  "version": "3.0.0",
+  "status": "provisional: every 2.0.0 setting carried over unchanged (2.0.0 approved as the M2 development default, OWNER-015; M2.1 thresholds provisional, OWNER-016); settings added by the M2.1 corrective actions (LAB-M2-004, 005, 007) are engineering-judgement values pending independent review",
+  "description": "Measurement configuration for the M2.1 corrective actions (review LAB-M2-001..010). Strict superset of 2.0.0 (and therefore of 1.0.0): every earlier setting keeps its value. New in 3.0.0 (major version: new required keys): measurement_validity.transfer.capture_tail_peak_max_db and tail_peak_above_noise_max_db (truncation by tail peak, LAB-M2-007), max_stimulus_period_deviation (periodic stimulus contract, LAB-M2-004), min_level_difference_db, max_stimulus_shape_deviation and min_common_coverage (linearity evidence, LAB-M2-005), and method_defaults.transfer.tail_window_samples (short-window truncation check, LAB-M2-007). Configurations 1.0.0 and 2.0.0 are unchanged. See docs/MEASUREMENT_CONFIGURATION.md.",
+  "sections": {
+    "analyzer_tolerances": {
+      "purpose": "Mathematical tolerances used by the lab self-validation (validate-lab) to judge the analyzers against analytic references. They describe numerical accuracy of the lab, not products.",
+      "values": {
+        "frequency_cents": 0.0001,
+        "thd_floor_ratio": 1e-09,
+        "thd_relative": 1e-09,
+        "thdn_relative": 1e-08,
+        "harmonic_level_db": 1e-08,
+        "thd_db_abs": 1e-06,
+        "inharmonic_leakage_rel": 1e-05,
+        "direct_dft_abs": 1e-10,
+        "dirichlet_closed_form_abs": 1e-09,
+        "window_vs_scipy_abs": 1e-14,
+        "float64_sum_rel_tight": 1e-13,
+        "float64_sum_rel": 1e-12,
+        "phase_rounding_rel": 1e-10,
+        "exact_float_abs": 1e-15,
+        "bit_exact": 0.0,
+        "db_conversion_abs": 1e-12,
+        "level_error_db": 1e-09,
+        "float32_unit_roundoff": 5.960464477539063e-08,
+        "latency_integer_samples": 1e-09,
+        "latency_integer_ms": 1e-09,
+        "latency_fractional_samples": 1e-06,
+        "correlation_coefficient_abs": 1e-12,
+        "phase_residual_exact_rad": 1e-09,
+        "closed_form_metric_abs": 1e-09,
+        "broadband_secondary_ratio_max": 0.25,
+        "condition_number_abs": 0.001,
+        "band_edge_fraction_abs": 1e-12,
+        "peak_interpolation_bins": 0.25,
+        "statistical_k_sigma": 5.0,
+        "estimate_leakage_factor": 10.0,
+        "estimate_rel_floor": 1e-09,
+        "zero_power_abs": 1e-24,
+        "numerical_contamination_max": 1e-12,
+        "edge_rounding_ulps": 4.0,
+        "tf_complex_rel": 1e-09,
+        "tf_conditioned_range_db": 60.0,
+        "tf_magnitude_db": 1e-05,
+        "tf_phase_rad": 1e-06,
+        "tf_phase_step_rad": 2e-06,
+        "gd_ir_ramp_samples": 1e-06,
+        "ir_abs": 1e-12,
+        "h1h2_median_bias_rel": 0.01,
+        "coherence_noise_max": 0.999
+      }
+    },
+    "measurement_validity": {
+      "purpose": "Thresholds that decide whether a measurement is valid at all; a violation is ERROR (or, for the full-band THD estimate, a NOT_VALID estimate status). Engineering judgement accepted as provisional defaults; they are not industry standards and not product acceptance criteria. The fundamental_inference group also holds the search parameters of the harmonic-comb inference so that the group can be reproduced as one unit.",
+      "latency": {
+        "max_secondary_ratio": 0.5,
+        "max_phase_residual_rad": 0.05,
+        "min_correlation": 0.5
+      },
+      "harmonic_fit": {
+        "max_condition_number": 1000000.0,
+        "min_effective_observation_factor": 2.0
+      },
+      "fundamental_inference": {
+        "tie_margin": 0.01,
+        "ambiguity_margin": 0.2,
+        "min_explained": 0.5,
+        "peak_threshold_db": -60.0,
+        "max_peaks": 40,
+        "max_divisor": 10,
+        "match_tol_bins": 0.25,
+        "hint_tolerance": 0.03,
+        "missing_level_db": -60.0,
+        "max_refine_orders": 20
+      },
+      "dominant_frequency": {
+        "min_power_fraction": 0.1
+      },
+      "thd_full_band_estimate": {
+        "max_noise_contamination": 0.1
+      },
+      "transfer": {
+        "excitation_threshold_db": -60.0,
+        "response_null_db": -120.0,
+        "min_valid_bins": 16,
+        "min_snr_db": 20.0,
+        "min_coherence": 0.5,
+        "max_period_deviation_db": -40.0,
+        "capture_tail_max_db": -100.0,
+        "tail_above_noise_max_db": 6.0,
+        "max_acausal_energy_ratio": 1e-06,
+        "max_level_deviation": 0.01,
+        "max_repeat_deviation": 0.01,
+        "max_phase_step_rad": 1.5707963267948966,
+        "capture_tail_peak_max_db": -100.0,
+        "tail_peak_above_noise_max_db": 6.0,
+        "max_stimulus_period_deviation": 1e-06,
+        "min_level_difference_db": 6.0,
+        "max_stimulus_shape_deviation": 0.0001,
+        "min_common_coverage": 0.9
+      }
+    },
+    "method_defaults": {
+      "purpose": "Default measurement-method parameters. They are not thresholds: they define what is measured (band, order cap, edge rule, fit weighting) and are recorded so that a result can be reproduced exactly.",
+      "harmonic_fit": {
+        "weighting": "hann"
+      },
+      "latency": {
+        "phase_fit_threshold_db": -20.0
+      },
+      "spectrum": {
+        "band_edge_mode": "fractional"
+      },
+      "distortion": {
+        "default_band_hz": [
+          20.0,
+          20000.0
+        ],
+        "max_harmonic": 50,
+        "excluded_order_half_width_bins": 3
+      },
+      "transfer": {
+        "group_delay_method": "phase-difference",
+        "regularization_beta": 1e-10,
+        "tail_fraction": 0.05,
+        "acausal_guard_ms": 10.0,
+        "warmup_periods": 1,
+        "welch_segment": 4096,
+        "welch_overlap": 0.5,
+        "tail_window_samples": 256
+      }
+    },
+    "product_acceptance": {
+      "purpose": "Provisional engineering targets from docs/ACCEPTANCE_CRITERIA.md ('proposed transparent-mode target'). They are not universal release requirements and not industry certification standards. Character and vintage modes need their own approved targets; there is no blanket THD threshold. Owner approval is required before any profile or baseline is promoted.",
+      "status": "acceptance-draft-0.1 (provisional)",
+      "profiles": {
+        "transparent": {
+          "status": "draft targets (acceptance-draft-0.1), not owner-approved",
+          "gain_db": 0.01,
+          "tuning_cents": 0.1,
+          "latency_discrepancy_samples": 0.0,
+          "clean_oscillator_dbc": -90.0,
+          "invalid_samples": 0,
+          "targets_not_evaluated_in_m1": [
+            "MIDI timing: exact intended sample",
+            "transparent bypass: bit exact where contractual",
+            "deterministic null: investigate below -120 dBFS RMS",
+            "high-quality SRC: <0.01 dB passband ripple, >=100 dB stopband rejection",
+            "real-time allocations / blocking: zero",
+            "deadline misses: zero under defined workload",
+            "soak: 24 hours without crash"
+          ]
+        },
+        "modern": {
+          "status": "not defined; requires owner approval"
+        },
+        "character": {
+          "status": "not defined; requires owner approval"
+        },
+        "vintage": {
+          "status": "not defined; requires owner approval"
+        },
+        "hardware": {
+          "status": "not defined; requires owner approval"
+        },
+        "embedded": {
+          "status": "not defined; requires owner approval (embedded DSP profile, OWNER-005)"
+        }
+      },
+      "profile_names": {
+        "transparent": "transparent",
+        "modern": "modern high-quality",
+        "character": "character",
+        "vintage": "vintage",
+        "embedded": "embedded DSP",
+        "hardware": "physical hardware"
+      },
+      "intentional_characteristics": {
+        "rule": "OWNER-005: intentional distortion, noise, quantisation and aliasing that a product declares as part of its character are not penalised by any non-transparent profile. They are measured and reported, and judged only against targets the owner approves for that profile.",
+        "applies_to": [
+          "modern",
+          "character",
+          "vintage",
+          "embedded",
+          "hardware"
+        ]
+      },
+      "profiles_note": "Only the transparent profile has (draft) targets; the other five profiles have none until the owner approves them."
+    },
+    "regression_comparison": {
+      "purpose": "Thresholds for comparing a run against an approved baseline (M5). No baselines exist in M1.",
+      "status": "not defined in M1",
+      "values": {}
+    },
+    "platform_numerical": {
+      "purpose": "Agreement required between platforms for the same lab commit (scripts/review/compare_platforms.py).",
+      "require_identical_verdicts": true,
+      "max_spread_fraction_of_tolerance": 0.1
+    }
+  }
+}

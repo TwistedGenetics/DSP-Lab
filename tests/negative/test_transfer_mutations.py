@@ -94,7 +94,9 @@ def _h1_h2_swapped(*a, **k):
 
 
 def _no_padding(n):
-    return max(1, n // 2)                      # bug: N < len(x) + len(y)
+    # bug: N < len(x) + len(y). Revision 2 requests next_pow2(max(len x + len y, 4 max(len x, len y)))
+    # (LAB-M2-001), so the mutation divides by 8 (it divided by 2 under revision 1) to still drop below len x + len y.
+    return max(1, n // 8)
 
 
 def _regularisation_bias_hidden(est, **kw):

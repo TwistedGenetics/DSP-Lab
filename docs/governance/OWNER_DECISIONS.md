@@ -34,6 +34,15 @@ The product owner (Twisted Genetics) decides product direction, licensing, liste
 | OWNER-019 (D5) | Retain report schema 2 unless a documented technical requirement demands a revision. | `dsp-lab.report/2` unchanged; the `transfer` command keeps the `analyse` report type. | In force |
 | OWNER-020 (D6) | Report both group-delay methods where applicable, with explicit validity limitations (review: also ambiguity ranges and numerical resolution; never present an unavailable or ambiguous measurement as valid). | Implemented with the corrective actions (LAB-M2-001, LAB-M2-002): both methods are reported where applicable, each with its applicability, ambiguity modulus, representative range, absolute/modulo status and resolution. See `docs/reports/M2_1_CORRECTIVE_ACTION_REPORT.md`. | Implemented (pending review) |
 
+## Pending decisions raised by the M2.1 corrective actions (not decided)
+
+Raised in `docs/reports/M2_1_CORRECTIVE_ACTION_REPORT.md` §9. They are **not** decisions: they are recorded here so that the register shows what awaits the product owner. Nothing in this section supersedes OWNER-015 to OWNER-020.
+
+| ID | Question for the product owner | Engineering recommendation | Current state on `development/m2-advanced` |
+|---|---|---|---|
+| D7 | Approve configuration 3.0.0 (`4d73289714cd22e62bfa89199d944d91afbf4a509e7dc66020042d91f5e5f0cd`) as the M2 development default, and its new validity settings provisionally (as OWNER-016 did for 2.0.0)? | Approve. Transfer method revision 2 reads settings that only 3.0.0 carries, so under 2.0.0 every transfer analysis stops with `CONFIG_INVALID`; 2.0.0 itself is unchanged and its results reproduce at `eec62d4`. | `index.json` default is 3.0.0 pending this decision. This departs from procedure step 5 (default changes need owner approval) as LIM-50 did for 2.0.0; recorded as LIM-59. No approval entry exists for 3.0.0 in `approvals.json`. |
+| D8 | May a bit-identical repeat capture count as time-invariance evidence when its provenance is declared (for example a deterministic offline re-render of a digital device)? | Not now. Keep the conservative rule (a bit-identical repeat is `unverified`) until a provenance record exists (M2 later stage); a deterministic device can be repeated through an independent capture chain (its own noise realisation). | Bit-identical repeats are `unverified` and give `insufficient_evidence` (LAB-M2-005, LIM-57). |
+
 ## Decisions recorded before OWNER-001
 
 | Date | Decision | Source |

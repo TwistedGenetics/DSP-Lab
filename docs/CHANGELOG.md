@@ -1,4 +1,22 @@
 # Engineering changelog
+## Unreleased — M2.1 corrective actions LAB-M2-001…010 (branch development/m2-advanced, pending independent review)
+Authorised by "M2.1 Independent Engineering Review and Corrective Action Authorisation" (2026-11-30, archived in docs/governance/reviews/); report docs/reports/M2_1_CORRECTIVE_ACTION_REPORT.md. M2.1 is not formally accepted; M2.2 not started.
+- Method revisions: `transfer.h-estimate` r2, `impulse.response` r2, `transfer.linearity-assessment` r2.
+  - LAB-M2-001: delay ambiguity metadata on every group delay (absolute, modulus, representative range, basis); periodic/Welch results are modulo the period; IR peak times carry `peak_time_absolute`; the IR ramp reports its wrap sensitivity; aperiodic default grid N ≥ 4·max(len x, len y).
+  - LAB-M2-002: centred signed index `n[(N+1)//2:] -= N`; even-N midpoint convention documented in the result.
+  - LAB-M2-003: per-bin period consistency in periodic mode (mask `non_stationary`), global check kept.
+  - LAB-M2-004: `validate_periodic_stimulus` (template or complete stream of identical periods); new error `STIMULUS_NOT_PERIODIC`.
+  - LAB-M2-005: evidence statuses (evaluated, rejected, insufficient, unverified), stimulus-equivalence and level-difference checks, coverage, bit-identical repeats unverified; new classification `insufficient_evidence`; new error `INVALID_EVIDENCE`.
+  - LAB-M2-006: applicability decided before any summary; interpretation and `diagnostic_only` in JSON, metrics, artifacts and HTML notes.
+  - LAB-M2-007: tail peak and short-window RMS criteria (peak- or noise-referenced), capture-convergence diagnostic, finite-capture statement.
+  - LAB-M2-008: raw and validated (valid-bin) reconstructions, invalid-bin contribution and trust floor, masking-kernel sidelobe, noise-IR floors; reported peaks from the validated reconstruction.
+  - LAB-M2-009: generator fix F3 (odd-period multisine treated bin (P−1)/2 as Nyquist); boundary fixtures.
+  - LAB-M2-010: per-mode argument table; unsupported arguments are ERROR `UNSUPPORTED_ARGUMENT`; supplied and applied settings recorded; periodic `--noise` implemented.
+  - D6 (OWNER-020): both group-delay methods saved with their validity.
+- Configuration 3.0.0 (`4d732897…f0cd`): strict superset of 2.0.0, seven new settings, no value changed; default on the development branch pending owner decision D7. 1.0.0 and 2.0.0 unchanged.
+- 14 lab cases LAB-TF-026…034 and LAB-TF-N06…N10; pytest: CLI corrective tests (26), corrective mutations (15), configuration 3.0.0 tests. Existing tests changed only where the corrected behaviour requires it (listed in the report).
+- Reproduction script `scripts/review/m2_1_corrective_reproduction.py` with before (eec62d4) and after evidence in results/m2.1/corrective/.
+
 ## Unreleased — 0.3.0.dev1, M2.1 transfer functions and impulse responses (branch development/m2-advanced, pending independent review)
 Authorised by the M2 specification (§7, M2.1 only); plan in docs/M2_IMPLEMENTATION_PLAN.md; report docs/reports/M2_1_COMPLETION_REPORT.md.
 - New analyzers:

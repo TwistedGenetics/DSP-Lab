@@ -25,6 +25,27 @@ Method (revision 1); derivations in docs/MEASUREMENT_MATHEMATICS.md, "M2.1".
   Periodic estimates give a circular (period-length) IR; the energy in its
   last tail_fraction is the time-aliasing indicator (a response longer than
   the period wraps onto its start).
+
+Revision 2 (LAB-M2-008, LAB-M2-001): reconstruction policy for bins that fail
+the validity masks. Regularisation bounds inverse amplification but does not
+make low-SNR, low-coherence or non-stationary data reliable. Therefore:
+* ``raw``: the regularised reconstruction over ALL bins (unchanged; kept).
+* ``validated``: the reconstruction from the magnitude-valid bins only,
+  h_v = IDFT(H_reg M). It equals the true response convolved (circularly) with
+  the masking kernel k = IDFT(M); the kernel's peak sidelobe level, reported,
+  is the masking-induced ringing relative to each response component.
+* ``invalid_bin_contribution`` c = IDFT(H_reg (1 - M)) = raw - validated; its
+  maximum magnitude is the **trust floor** of the raw IR: a raw feature not
+  above it cannot be told from invalid-bin content (for example a weak "echo"
+  produced by interference in masked bins). Its energy ratio is reported too.
+* The reported peak (time, value) is that of the validated reconstruction, so
+  masked-bin content can never become the reported arrival; the raw peak is
+  reported beside it with ``raw_peak_above_trust_floor``.
+* With a noise reference, ``valid_bin_noise_bound_rel`` = 10^(-min_snr_db/20)
+  bounds (statistically) the noise left in each valid bin relative to |H|.
+* Peak times carry ``peak_time_absolute``: True for direct impulses and
+  aperiodic deconvolution (absolute capture window), False for periodic
+  deconvolution, where time is known only modulo the period.
 """
 
 from __future__ import annotations
@@ -41,7 +62,7 @@ from dsp_lab.analysis.validation import as_mono_float64
 from dsp_lab.errors import MeasurementError
 
 METHOD_ID = "impulse.response"
-METHOD_REVISION = 1
+METHOD_REVISION = 2
 
 
 @dataclass
@@ -55,6 +76,22 @@ class ImpulseResponse:
     circular: bool              # periodic IR: time is modulo the period
     settings: dict[str, Any]
     diagnostics: dict[str, Any] = field(default_factory=dict)
+    validated: np.ndarray | None = None          # reconstruction from valid bins only (deconvolution)
+    invalid_contribution: np.ndarray | None = None  # raw - validated (content from masked bins)
+
+    def region(self, buf: np.ndarray, kind: str) -> np.ndarray:
+        """Causal or acausal part of a deconvolution buffer of the same length as ``raw``,
+        split exactly as ``raw`` was (``kind`` is "causal" or "acausal")."""
+        if kind not in ("causal", "acausal"):
+            raise ValueError(kind)
+        if self.method == "direct-impulse":
+            raise ValueError("region() applies to deconvolution buffers only")
+        if self.circular:
+            return buf.copy() if kind == "causal" else np.zeros(0)
+        if kind == "causal":
+            return buf[:self.causal.size].copy()
+        n_ac = self.acausal.size
+        return buf[buf.size - n_ac:].copy() if n_ac else np.zeros(0)
 
     def summary(self) -> dict[str, Any]:
         return {"method": self.method, "sample_rate": self.sample_rate, "raw_samples": int(self.raw.size),
@@ -108,7 +145,8 @@ def direct_impulse(x: Any, y: Any, fs: float, *, capture_fs: float | None = None
     causal = raw[n0:].copy()
     pre = raw[:n0].copy()
     total = _energy(raw)
-    diag = {"tail": tail, **_peak(causal, fs),
+    diag = {"tail": tail, **_peak(causal, fs), "peak_time_absolute": True,
+            "reconstruction_policy": "direct capture: no spectral reconstruction, no masks",
             "pre_stimulus_energy_ratio": (_energy(pre) / total) if total > 0 else None,
             "ir_tail_db_re_peak": _tail_level_db(causal, settings["tail_fraction"])}
     if nz is not None:
@@ -144,16 +182,49 @@ def deconvolve(est: transfer.TransferEstimate, *, beta: float | None = None,
     bias = (b * pmax) / denom
     N = est.n_fft
     h = np.fft.irfft(Hreg, N)
-    diag: dict[str, Any] = {"regularization_bias_max_valid": float(np.max(bias[valid])) if np.any(valid) else None}
+    # Reconstruction policy (LAB-M2-008): raw = all bins; validated = valid bins only; difference = masked content.
+    Mv = valid.astype(np.float64)
+    hv = np.fft.irfft(Hreg * Mv, N)
+    c = h - hv
+    tot_raw = _energy(h)
+    kernel = np.fft.irfft(Mv, N)
+    diag: dict[str, Any] = {
+        "regularization_bias_max_valid": float(np.max(bias[valid])) if np.any(valid) else None,
+        "reconstruction_policy": ("raw = regularised reconstruction over all bins (kept); validated = reconstruction "
+                                  "from magnitude-valid bins only; raw features not above the trust floor "
+                                  "(max |raw - validated|; with a noise reference also the raw noise-IR floor + min_snr_db) cannot be "
+                                  "distinguished from masked-bin content or noise; the reported peak is the validated "
+                                  "reconstruction's, compared with its own noise-IR floor"),
+        "masked_bins": int(np.count_nonzero(~valid)),
+        "invalid_bin_energy_ratio": (_energy(c) / tot_raw) if tot_raw > 0 else None,
+        "invalid_bin_contribution_max_abs": float(np.max(np.abs(c))),
+        "invalid_bin_contribution_peak_index": int(np.argmax(np.abs(c))),
+        "masking_kernel_peak_sidelobe_db": _kernel_sidelobe_db(kernel),
+        "peak_source": "validated reconstruction (identical to raw when no bin is masked)",
+    }
+    if est.noise_spectrum is not None and "min_snr_db" in est.settings:
+        # Noise contamination (LAB-M2-008): the noise-only capture passed through the same reconstruction gives the
+        # IR noise floor of the raw and of the validated reconstruction. A time-domain feature is trusted only when
+        # it exceeds the floor by min_snr_db (the per-bin SNR criterion, applied in the time domain). Statistical:
+        # the reference is another realisation of the noise unless the noise is deterministic.
+        margin_db = float(est.settings["min_snr_db"])
+        Nr = est.noise_spectrum * np.conj(X) / denom
+        diag["valid_bin_noise_bound_rel"] = 10.0 ** (-margin_db / 20.0)
+        diag["noise_ir_max_abs_raw"] = float(np.max(np.abs(np.fft.irfft(Nr, N))))
+        diag["noise_ir_max_abs_validated"] = float(np.max(np.abs(np.fft.irfft(Nr * Mv, N))))
+        diag["noise_trust_margin_db"] = margin_db
     if est.estimator == "periodic":
         causal = h.copy()
         nt = max(1, int(round(frac * N)))
         tot = _energy(h)
-        diag.update(_peak(causal, est.sample_rate))
+        diag.update(_peak_with_trust(hv, causal, diag, est.sample_rate))
+        diag["peak_time_absolute"] = False
+        diag["peak_time_modulus_samples"] = int(N)
         diag["time_aliasing_tail_energy_ratio"] = (_energy(h[-nt:]) / tot) if tot > 0 else None
-        diag["note"] = "circular IR of one period; time origin modulo the period"
+        diag["note"] = ("circular IR of one period: time is known only modulo the period; an absolute delay needs an "
+                        "aperiodic capture")
         return ImpulseResponse("periodic-deconvolution", est.sample_rate, h, 0, causal, np.zeros(0), True,
-                               settings, diag)
+                               settings, diag, validated=hv, invalid_contribution=c)
     nx = int(est.diagnostics.get("stimulus_samples", 0))
     ny = int(est.diagnostics.get("capture_samples", 0))
     if nx <= 0 or ny <= 0 or nx + ny > N:
@@ -164,7 +235,8 @@ def deconvolve(est: transfer.TransferEstimate, *, beta: float | None = None,
     acausal = h[N - nx:].copy()
     tot = _energy(h)
     far = acausal[: max(0, nx - guard)]
-    diag.update(_peak(causal, est.sample_rate))
+    diag.update(_peak_with_trust(hv[:ny], causal, diag, est.sample_rate))
+    diag["peak_time_absolute"] = True
     diag.update({
         "acausal_energy_ratio": (_energy(acausal) / tot) if tot > 0 else None,
         "acausal_energy_ratio_beyond_guard": (_energy(far) / tot) if tot > 0 else None,
@@ -172,4 +244,45 @@ def deconvolve(est: transfer.TransferEstimate, *, beta: float | None = None,
         "unused_buffer_energy_ratio": (_energy(h[ny:N - nx]) / tot) if tot > 0 and N - nx > ny else 0.0,
         "ir_tail_db_re_peak": _tail_level_db(causal, frac),
     })
-    return ImpulseResponse("deconvolution", est.sample_rate, h, 0, causal, acausal, False, settings, diag)
+    return ImpulseResponse("deconvolution", est.sample_rate, h, 0, causal, acausal, False, settings, diag,
+                           validated=hv, invalid_contribution=c)
+
+
+def _peak_with_trust(validated_causal: np.ndarray, raw_causal: np.ndarray, diag: dict[str, Any],
+                     fs: float) -> dict[str, Any]:
+    """Peak of the validated reconstruction (LAB-M2-008: masked-bin content can never set the reported peak),
+    plus the raw peak and whether each rises above its trust floor:
+    raw: above max |raw - validated| and (with a noise reference) above the raw noise floor + margin;
+    validated: (with a noise reference) above the validated noise floor + margin."""
+    out = _peak(validated_causal, fs)
+    i = int(np.argmax(np.abs(raw_causal)))
+    m = 10.0 ** (float(diag.get("noise_trust_margin_db", 0.0)) / 20.0)
+    raw_floor = float(diag.get("invalid_bin_contribution_max_abs", 0.0))
+    if "noise_ir_max_abs_raw" in diag:
+        raw_floor = max(raw_floor, m * diag["noise_ir_max_abs_raw"])
+    out.update({"raw_peak_time_samples": i, "raw_peak_value": float(raw_causal[i]),
+                "raw_trust_floor": raw_floor, "raw_peak_above_trust_floor": bool(abs(raw_causal[i]) > raw_floor)})
+    if "noise_ir_max_abs_validated" in diag:
+        vf = m * diag["noise_ir_max_abs_validated"]
+        out.update({"validated_trust_floor": vf, "peak_above_trust_floor": bool(abs(out["peak_value"]) > vf)})
+    return out
+
+
+def _kernel_sidelobe_db(k: np.ndarray) -> float | None:
+    """Peak sidelobe of the (zero-phase) masking kernel relative to its peak at t = 0:
+    the main lobe extends from t = 0 while |k| does not increase (both directions,
+    circularly). None when no bin is masked (k is a unit impulse, no masking
+    ringing) or when no bin is valid (k = 0)."""
+    a = np.abs(k)
+    if a[0] <= 0.0:
+        return None
+    n = a.size
+    i = 1
+    while i < n // 2 and a[i] <= a[i - 1]:
+        i += 1
+    j = n - 1
+    while j > n // 2 and a[j] <= a[(j + 1) % n]:
+        j -= 1
+    side = a[i:j + 1] if j >= i else np.zeros(0)
+    m = float(np.max(side)) if side.size else 0.0
+    return 20.0 * math.log10(m / a[0]) if m > 0.0 else None
