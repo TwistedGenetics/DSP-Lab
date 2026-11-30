@@ -121,6 +121,13 @@ The implementer's API proxy refuses branch protection, rulesets and Dependabot-a
 
 The result of the pull request (number, checks, merge commit) is recorded in `docs/governance/ENGINEERING_APPROVALS.md` notes and in the M2 implementation plan's starting point.
 
+**Outcome (recorded after the closure-report commit, on `development/m2-advanced`):**
+
+- Pull request **#1** was opened through the REST API. Run 46478886786 passed `macos-arm64`, `windows-x64`, `linux-x64` and `cross-platform comparison`; the evidence job is skipped on pull requests by design.
+- #1 was **merged with a merge commit**: `0195b443905586cc323fb379f30aa9e3769931aa`, parents `beaf816` (old `main`) and `e21e937`. Its tree is identical to `e21e937`, and the history is preserved.
+- The annotated tag `v0.2.0-m1` exists in the implementer's clone. The **push was refused by the API proxy (HTTP 403)** and was not retried. Owner action 3 in `docs/governance/REPOSITORY_SETTINGS.md` gives the exact commands.
+- `development/m2-advanced` was created from `0195b44`.
+
 ## 8. Outstanding limitations
 
 All open items are in `docs/LIMITATIONS_REGISTER.md`. Those that carry into M2:

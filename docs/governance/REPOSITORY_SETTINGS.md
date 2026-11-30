@@ -71,3 +71,20 @@ Feature availability on the current plan was not visible through the proxy. If t
 | 2026-11-30 | Dependabot alerts / dependency graph | Not enabled; owner action 2 pending | Implementer (blocked by proxy) |
 | 2026-11-30 | `.github/dependabot.yml` | Committed; active once on `main` | Implementer |
 | 2026-11-30 | Auto-merge | Disabled (repository setting); leave off | Verified via API |
+| 2026-11-30 | Annotated tag `v0.2.0-m1` | Created locally on `e21e937`; **push refused by the proxy (HTTP 403)**, not retried; owner action 3 pending | Implementer (blocked by proxy) |
+| 2026-11-30 | Pull request #1 `development/m1-core` → `main` | Opened through the REST API; checks `macos-arm64`, `windows-x64`, `linux-x64`, `cross-platform comparison` green in run 46478886786 (evidence job skipped by design on pull requests) | Implementer |
+| 2026-11-30 | Controlled merge of #1 | **Merged with a merge commit** `0195b443905586cc323fb379f30aa9e3769931aa` (parents `beaf816` and `e21e937`, tree identical to `e21e937`). No protection existed to bypass; the protected-branch procedure was followed manually | Implementer (OWNER-006) |
+
+## Owner action 3: push the M1 checkpoint tag
+
+The implementer's proxy refuses tag pushes (`git push origin refs/tags/v0.2.0-m1` → `RPC failed; HTTP 403`). The tag should mark commit `e21e9371058c98e7eb890de8a19975cc04f925c0` (the closure-report commit, the second parent of the merge commit on `main`). From your own clone:
+
+```bash
+git fetch origin
+git tag -a v0.2.0-m1 e21e9371058c98e7eb890de8a19975cc04f925c0 \
+  -m "DSP-Lab M1 checkpoint (version 0.2.0): accepted at fc6cf25, closed at e21e937 (LAB-M1-013, owner decisions OWNER-001..014). Internal use only (OWNER-014)."
+git push origin v0.2.0-m1
+git ls-remote origin refs/tags/v0.2.0-m1    # expect one line ending in refs/tags/v0.2.0-m1
+```
+
+Alternatively: **Releases → Draft a new release → Choose a tag → type `v0.2.0-m1` → Target: the commit `e21e937`**. Save it as a draft or pre-release only. Do not publish binaries or source archives outside the organisation (OWNER-014).
