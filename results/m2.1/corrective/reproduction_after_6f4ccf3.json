@@ -1,0 +1,289 @@
+{
+  "label": "after",
+  "source_tree": "/home/claude/dsp-lab/src",
+  "source_commit": "6f4ccf376869435dfa66a718498e7e9728d60a3d",
+  "dsp_lab_version": "0.3.0.dev1",
+  "configuration": {
+    "version": "3.0.0",
+    "sha256": "4d73289714cd22e62bfa89199d944d91afbf4a509e7dc66020042d91f5e5f0cd"
+  },
+  "findings": {
+    "LAB-M2-001": {
+      "D=37": {
+        "phase_difference": {
+          "method": "phase-difference",
+          "median_samples": 37.0,
+          "bins_reported": 2047,
+          "absolute": false,
+          "modulus_samples": 4096.0
+        },
+        "ir_ramp": {
+          "method": "ir-ramp",
+          "median_samples": 37.00000000000001,
+          "bins_reported": 2049,
+          "absolute": false,
+          "modulus_samples": 4096.0
+        },
+        "ir_peak_time_samples": 37,
+        "ir_peak_time_absolute": false
+      },
+      "D=4133": {
+        "phase_difference": {
+          "method": "phase-difference",
+          "median_samples": 37.0,
+          "bins_reported": 2047,
+          "absolute": false,
+          "modulus_samples": 4096.0
+        },
+        "ir_ramp": {
+          "method": "ir-ramp",
+          "median_samples": 37.00000000000001,
+          "bins_reported": 2049,
+          "absolute": false,
+          "modulus_samples": 4096.0
+        },
+        "ir_peak_time_samples": 37,
+        "ir_peak_time_absolute": false
+      },
+      "D=8229": {
+        "phase_difference": {
+          "method": "phase-difference",
+          "median_samples": 37.0,
+          "bins_reported": 2047,
+          "absolute": false,
+          "modulus_samples": 4096.0
+        },
+        "ir_ramp": {
+          "method": "ir-ramp",
+          "median_samples": 37.00000000000001,
+          "bins_reported": 2049,
+          "absolute": false,
+          "modulus_samples": 4096.0
+        },
+        "ir_peak_time_samples": 37,
+        "ir_peak_time_absolute": false
+      },
+      "aperiodic D=37": {
+        "n_fft": 131072,
+        "phase_difference": {
+          "method": "phase-difference",
+          "median_samples": 37.0,
+          "bins_reported": 65535,
+          "absolute": true,
+          "modulus_samples": null
+        },
+        "ir_ramp": {
+          "method": "ir-ramp",
+          "median_samples": 37.000000000000014,
+          "bins_reported": 65537,
+          "absolute": true,
+          "modulus_samples": null
+        }
+      },
+      "aperiodic D=20000": {
+        "n_fft": 131072,
+        "phase_difference": {
+          "method": "phase-difference",
+          "median_samples": 20000.0,
+          "bins_reported": 65535,
+          "absolute": true,
+          "modulus_samples": null
+        },
+        "ir_ramp": {
+          "method": "ir-ramp",
+          "median_samples": 20000.0,
+          "bins_reported": 65537,
+          "absolute": true,
+          "modulus_samples": null
+        }
+      }
+    },
+    "LAB-M2-002": {
+      "N=5, impulse at index 2": {
+        "tau_samples": 2.0,
+        "centred_representative": 2
+      },
+      "N=7, impulse at index 3": {
+        "tau_samples": 3.0,
+        "centred_representative": 3
+      },
+      "N=1001, impulse at index 500": {
+        "tau_samples": 500.0,
+        "centred_representative": 500
+      },
+      "N=8, impulse at index 3": {
+        "tau_samples": 3.0,
+        "centred_representative": 3
+      },
+      "N=8, impulse at index 4": {
+        "tau_samples": -4.0,
+        "centred_representative": -4
+      },
+      "odd-period multisine generator (P=1001): rms requested 0.25": {
+        "rms": 0.2500000000000007,
+        "phase_of_bin_500": -1567.6547341413068
+      }
+    },
+    "LAB-M2-003": {
+      "global_period_deviation_db": -51.88527495984794,
+      "bin_300_reason": "non_stationary",
+      "bin_300_H": null,
+      "bin_300_error_vs_device_gain_1": null,
+      "bins_flagged_non_stationary": 1
+    },
+    "LAB-M2-004": {
+      "first period at half amplitude": {
+        "exit_code": 2,
+        "verdict": "ERROR",
+        "error": "STIMULUS_NOT_PERIODIC"
+      },
+      "well-formed stream": {
+        "exit_code": 0,
+        "verdict": "NOT_EVALUATED",
+        "error": null,
+        "median_abs_H_for_a_unity_device": 1.0
+      },
+      "declared period 2000 for a 2048-sample periodic stimulus": {
+        "exit_code": 2,
+        "verdict": "ERROR",
+        "error": "STIMULUS_NOT_PERIODIC"
+      }
+    },
+    "LAB-M2-005": {
+      "tanh device, identical files as repeat and level evidence": {
+        "exit_code": 2,
+        "verdict": "ERROR",
+        "error": "INVALID_EVIDENCE",
+        "classification": null
+      },
+      "library: assess(repeat=(e, e), level=(e, e)) for the tanh device": {
+        "classification": "insufficient_evidence"
+      }
+    },
+    "LAB-M2-006": {
+      "exit_code": 0,
+      "places": {
+        "measurements.applicability.classification": "insufficient_evidence",
+        "measurements.transfer.applicability": "insufficient_evidence",
+        "metric applicability": "insufficient_evidence"
+      },
+      "consistent": true
+    },
+    "LAB-M2-007": {
+      "tail_rms_db_re_peak": -106.02059991327963,
+      "tail_peak_db_re_peak": -66.02059991327963,
+      "estimate": {
+        "outcome": "ERROR",
+        "code": "CAPTURE_TRUNCATED"
+      }
+    },
+    "LAB-M2-008": {
+      "bins_masked": 1003,
+      "reasons": {
+        "valid": 31766,
+        "not_excited": 0,
+        "low_snr": 1003,
+        "low_coherence": 0,
+        "non_stationary": 0,
+        "response_null": 0
+      },
+      "raw_ir_abs_at_500": 0.029999999996999996,
+      "raw_ir_peak_outside_t0_db": -30.457574906475344,
+      "trust_floor": 0.030482303215829232,
+      "raw_trust_floor_with_noise_margin": 0.29999999996999993,
+      "reported_peak_time_samples": 0,
+      "reported_peak_source": "validated reconstruction (identical to raw when no bin is masked)",
+      "validated_ir_abs_at_500": 0.0016168513834677112,
+      "policy": "raw = regularised reconstruction over all bins (kept); validated = reconstruction from magnitude-valid bins only; raw features not above the trust floor (max |raw - validated|; with a noise reference also the raw noise-IR floor + min_snr_db) cannot be distinguished from masked-bin content or noise; the reported peak is the validated reconstruction's, compared with its own noise-IR floor",
+      "strong interference (burst amplitude 2.0, direct path 1.0)": {
+        "reported_peak_time_samples": 0,
+        "reported_peak_value": 0.9523095666838068,
+        "reported_peak_source": "validated reconstruction (identical to raw when no bin is masked)",
+        "raw_peak_above_trust_floor": false
+      }
+    },
+    "LAB-M2-009": {
+      "P=1001": {
+        "rms": 0.2499999999999998,
+        "ir_ramp_median": 11.0,
+        "max_complex_error": 7.0014505417448634e-15
+      },
+      "P=4095": {
+        "rms": 0.25000000000000133,
+        "ir_ramp_median": 11.000000000000002,
+        "max_complex_error": 7.74554634223049e-15
+      },
+      "P=4800": {
+        "rms": 0.2500000000000007,
+        "ir_ramp_median": 10.999999999999996,
+        "max_complex_error": 8.322971118520122e-15
+      },
+      "P=3000": {
+        "rms": 0.2500000000000002,
+        "ir_ramp_median": 10.999999999999993,
+        "max_complex_error": 9.054445641378375e-15
+      },
+      "fs=44100": {
+        "gd_seconds_median": 0.00022675736961451243,
+        "expected": 0.00022675736961451248
+      },
+      "fs=96000": {
+        "gd_seconds_median": 0.00010416666666666665,
+        "expected": 0.00010416666666666667
+      },
+      "fs=192000": {
+        "gd_seconds_median": 5.208333333333332e-05,
+        "expected": 5.208333333333334e-05
+      }
+    },
+    "LAB-M2-010": {
+      "periodic + --noise": {
+        "exit_code": 0,
+        "verdict": "NOT_EVALUATED",
+        "error": null,
+        "settings": {
+          "supplied": {
+            "period": 2048,
+            "noise": "/tmp/tmp3p479i44/n.wav",
+            "repeat": null,
+            "level": null,
+            "beta": null,
+            "sweep_harmonics": false,
+            "group_delay_method": null
+          },
+          "applied": {
+            "mode": "periodic",
+            "channel": 0,
+            "n_fft": 2048,
+            "group_delay_method": "phase-difference",
+            "group_delay_method_source": "configuration",
+            "period": 2048,
+            "noise_reference": "per-bin SNR mask of the period mean (primary capture only)",
+            "beta": 1e-10,
+            "sweep_harmonics": false,
+            "evidence": [],
+            "stimulus_contract": "played stream of 5 identical periods (validated)"
+          }
+        }
+      },
+      "cross-spectral + --noise": {
+        "exit_code": 2,
+        "verdict": "ERROR",
+        "error": "UNSUPPORTED_ARGUMENT",
+        "settings": "no supplied/applied record"
+      },
+      "aperiodic (impulse stimulus) + --period": {
+        "exit_code": 2,
+        "verdict": "ERROR",
+        "error": "UNSUPPORTED_ARGUMENT",
+        "settings": "no supplied/applied record"
+      },
+      "impulse + --beta": {
+        "exit_code": 2,
+        "verdict": "ERROR",
+        "error": "UNSUPPORTED_ARGUMENT",
+        "settings": "no supplied/applied record"
+      }
+    }
+  }
+}

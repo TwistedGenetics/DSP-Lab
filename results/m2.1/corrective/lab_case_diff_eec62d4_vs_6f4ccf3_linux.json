@@ -1,0 +1,2620 @@
+{
+  "old": {
+    "file": "ci-evidence/run-46490664604-eec62d40aea5db2a90006b8b028a0a83b40bcadb/m1-results-linux-x64/validate-lab.json",
+    "commit": null,
+    "config": "2.0.0"
+  },
+  "new": {
+    "file": "ci-evidence/run-46512999470-6f4ccf376869435dfa66a718498e7e9728d60a3d/m1-results-linux-x64/validate-lab.json",
+    "commit": null,
+    "config": "3.0.0"
+  },
+  "cases_added": [
+    "LAB-TF-026",
+    "LAB-TF-027",
+    "LAB-TF-028",
+    "LAB-TF-029",
+    "LAB-TF-030",
+    "LAB-TF-031",
+    "LAB-TF-032",
+    "LAB-TF-033",
+    "LAB-TF-034",
+    "LAB-TF-N06",
+    "LAB-TF-N07",
+    "LAB-TF-N08",
+    "LAB-TF-N09",
+    "LAB-TF-N10"
+  ],
+  "cases_removed": [],
+  "cases": {
+    "LAB-FFT-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-FFT-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-FFT-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 12,
+      "changed": []
+    },
+    "LAB-FFT-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-FFT-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-FFT-006": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-FFT-007": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 7,
+      "changed": []
+    },
+    "LAB-FFT-008": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 22,
+      "changed": []
+    },
+    "LAB-FIT-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-FIT-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-FIT-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-FRQ-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-FRQ-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-FRQ-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 12,
+      "changed": []
+    },
+    "LAB-FRQ-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": [
+        {
+          "check": "frequency error, Hann-weighted fit (default)",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            5.410818175732857e-07,
+            5.410818175732857e-07
+          ],
+          "bound": [
+            1.2071714570842112e-05,
+            1.2071714570842105e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: statistical_k_sigma * std",
+            "analyzer_tolerances.values: statistical_k_sigma * std"
+          ]
+        },
+        {
+          "check": "frequency error, unweighted fit",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.5575931178755127e-07,
+            3.5575931178755127e-07
+          ],
+          "bound": [
+            7.886990679529295e-06,
+            7.886990679529304e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: statistical_k_sigma * std",
+            "analyzer_tolerances.values: statistical_k_sigma * std"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-FRQ-006": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 12,
+      "changed": [
+        {
+          "check": "H2 strongest: dominant frequency",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            -1.3542805887533244e-09,
+            -7.442777070449502e-09
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-007": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": [
+        {
+          "check": "sawtooth 55 Hz (100 harmonics): fundamental",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.3375971434692534e-07,
+            1.3810279186339644e-07
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        },
+        {
+          "check": "triangle 440 Hz (odd harmonics to 49): fundamental",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.5376447218311597e-12,
+            -2.624182923397093e-09
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-008": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": [
+        {
+          "check": "dominant frequency is the 2nd harmonic",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            7.592282265072359e-07,
+            7.744232316416409e-07
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-009": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": [
+        {
+          "check": "fundamental",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.4577785682143694e-09,
+            2.1796113931955327e-10
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-010": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 7,
+      "changed": [
+        {
+          "check": "THD with hint 200 Hz",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.8000000004148479,
+            0.8000000004148481
+          ],
+          "bound": [
+            1.8000000000000002e-09,
+            1.8000000000000002e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected"
+          ]
+        },
+        {
+          "check": "hint 200 Hz: fundamental",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.93713931024421e-09,
+            3.925222563650045e-09
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-FRQ-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-FRQ-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-FRQ-N04": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-FRQ-N05": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-INT-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 5,
+      "changed": []
+    },
+    "LAB-INT-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 5,
+      "changed": []
+    },
+    "LAB-INT-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-INT-N04": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-INT-N05": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 8,
+      "changed": []
+    },
+    "LAB-INT-N06": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-IO-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-IO-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 8,
+      "changed": []
+    },
+    "LAB-LAT-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 8,
+      "changed": []
+    },
+    "LAB-LAT-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-006": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-LAT-007": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-LAT-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-N04": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 5,
+      "changed": []
+    },
+    "LAB-LAT-N05": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-LVL-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-LVL-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-LVL-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-LVL-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-LVL-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-LVL-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-LVL-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-LVL-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 11,
+      "changed": [
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.0,
+            0.0
+          ],
+          "bound": [
+            2.172995489681344e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.0,
+            0.0
+          ],
+          "bound": [
+            0.010430378350470452,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": [
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.0,
+            0.0
+          ],
+          "bound": [
+            2.172995489681344e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.0,
+            0.0
+          ],
+          "bound": [
+            0.010430378350470452,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": []
+    },
+    "LAB-TF-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 16,
+      "changed": [
+        {
+          "check": "deconvolved IR: max |h - h_ref| over 128 samples",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.718755175718319e-17,
+            1.7742415123288445e-17
+          ],
+          "bound": [
+            1e-12,
+            1e-12
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: ir_abs + regularisation_bias x ||h_ref||_1",
+            "analyzer_tolerances.values: ir_abs + regularisation_bias x ||h_ref||_1"
+          ]
+        },
+        {
+          "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.592692991381206e-16,
+            1.1838403521369223e-15
+          ],
+          "bound": [
+            2.0833333333333332e-11,
+            2.0833333333333332e-11
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_ir_ramp_samples / Fs",
+            "analyzer_tolerances.values: gd_ir_ramp_samples / Fs"
+          ]
+        },
+        {
+          "check": "group delay (IR ramp, Smith) vs analytic group delay",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            7.645439836778678e-12,
+            5.682210257873521e-11
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_ir_ramp_samples",
+            "analyzer_tolerances.values: gd_ir_ramp_samples"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.081776591389417e-15,
+            2.146395040869553e-15
+          ],
+          "bound": [
+            2.172995489681344e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            9.992362492994289e-11,
+            1.0302869668521453e-10
+          ],
+          "bound": [
+            0.010430378350470452,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        },
+        {
+          "check": "max magnitude error, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            5.785964799319725e-15,
+            7.714619732426294e-15
+          ],
+          "bound": [
+            1e-05,
+            1e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_magnitude_db",
+            "analyzer_tolerances.values: tf_magnitude_db"
+          ]
+        },
+        {
+          "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.9577255065508615e-14,
+            1.9690782207419013e-14
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad",
+            "analyzer_tolerances.values: tf_phase_rad"
+          ]
+        },
+        {
+          "check": "max |H - H_ref| / max |H_ref| over valid bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.9555373935507586e-14,
+            1.9715838621158482e-14
+          ],
+          "bound": [
+            1e-09,
+            1e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_complex_rel",
+            "analyzer_tolerances.values: tf_complex_rel"
+          ]
+        },
+        {
+          "check": "unwrapped-phase steps inside segments vs reference steps",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.4377388168895777e-14,
+            1.4372183998467847e-14
+          ],
+          "bound": [
+            2e-06,
+            2e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_step_rad",
+            "analyzer_tolerances.values: tf_phase_step_rad"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 7,
+      "changed": []
+    },
+    "LAB-TF-006": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": [
+        {
+          "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.3246121457729035e-15,
+            5.634268347557737e-15
+          ],
+          "bound": [
+            2.0833333333333332e-11,
+            2.0833333333333332e-11
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_ir_ramp_samples / Fs",
+            "analyzer_tolerances.values: gd_ir_ramp_samples / Fs"
+          ]
+        },
+        {
+          "check": "group delay (IR ramp, Smith) vs analytic group delay",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            6.358136239725809e-11,
+            2.7044488870586747e-10
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_ir_ramp_samples",
+            "analyzer_tolerances.values: gd_ir_ramp_samples"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.983724378680108e-16,
+            6.090319356688925e-16
+          ],
+          "bound": [
+            2.172995489681344e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.432187701766452e-11,
+            2.923356001716115e-11
+          ],
+          "bound": [
+            0.010430378350470452,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        },
+        {
+          "check": "max magnitude error, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.9894151463151953e-14,
+            3.0858478929705245e-14
+          ],
+          "bound": [
+            1e-05,
+            1e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_magnitude_db",
+            "analyzer_tolerances.values: tf_magnitude_db"
+          ]
+        },
+        {
+          "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.863548465593507e-15,
+            1.98401465405444e-15
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad",
+            "analyzer_tolerances.values: tf_phase_rad"
+          ]
+        },
+        {
+          "check": "unwrapped-phase steps inside segments vs reference steps",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.6032507313006326e-15,
+            3.028393508186511e-15
+          ],
+          "bound": [
+            2e-06,
+            2e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_step_rad",
+            "analyzer_tolerances.values: tf_phase_step_rad"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-007": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": []
+    },
+    "LAB-TF-008": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": [
+        {
+          "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.2585357480872934e-16,
+            1.1294159441769917e-15
+          ],
+          "bound": [
+            2.0833333333333332e-11,
+            2.0833333333333332e-11
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_ir_ramp_samples / Fs",
+            "analyzer_tolerances.values: gd_ir_ramp_samples / Fs"
+          ]
+        },
+        {
+          "check": "group delay (IR ramp, Smith) vs analytic group delay",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.564104401552413e-11,
+            5.421196824784147e-11
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_ir_ramp_samples",
+            "analyzer_tolerances.values: gd_ir_ramp_samples"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.0381913427906508e-16,
+            1.864488923496166e-16
+          ],
+          "bound": [
+            2.172995489681344e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            4.983347068332478e-12,
+            8.949729846108312e-12
+          ],
+          "bound": [
+            0.010430378350470452,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        },
+        {
+          "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            6.623929552790667e-16,
+            6.449494731185128e-16
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad",
+            "analyzer_tolerances.values: tf_phase_rad"
+          ]
+        },
+        {
+          "check": "max | |H| - 1 | (all-pass)",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            6.661338147750939e-16,
+            7.771561172376096e-16
+          ],
+          "bound": [
+            1e-09,
+            1e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_complex_rel",
+            "analyzer_tolerances.values: tf_complex_rel"
+          ]
+        },
+        {
+          "check": "max |H - H_ref| / max |H_ref| over valid bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            7.802476885071847e-16,
+            7.920071861333849e-16
+          ],
+          "bound": [
+            1e-09,
+            1e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_complex_rel",
+            "analyzer_tolerances.values: tf_complex_rel"
+          ]
+        },
+        {
+          "check": "unwrapped-phase steps inside segments vs reference steps",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            9.203250141143204e-16,
+            9.312009171570657e-16
+          ],
+          "bound": [
+            2e-06,
+            2e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_step_rad",
+            "analyzer_tolerances.values: tf_phase_step_rad"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-009": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 40,
+      "changed": []
+    },
+    "LAB-TF-010": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": []
+    },
+    "LAB-TF-011": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 12,
+      "changed": []
+    },
+    "LAB-TF-012": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": [
+        {
+          "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            4.906014830496908e-16,
+            1.851708890387993e-15
+          ],
+          "bound": [
+            2.0833333333333332e-11,
+            2.0833333333333332e-11
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_ir_ramp_samples / Fs",
+            "analyzer_tolerances.values: gd_ir_ramp_samples / Fs"
+          ]
+        },
+        {
+          "check": "group delay (IR ramp, Smith) vs analytic group delay",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.354738626308972e-11,
+            8.888179081623093e-11
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_ir_ramp_samples",
+            "analyzer_tolerances.values: gd_ir_ramp_samples"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            7.575537419590717e-15,
+            7.589415207398531e-15
+          ],
+          "bound": [
+            2.172995489681344e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.6361313959787367e-10,
+            3.6430947147891857e-10
+          ],
+          "bound": [
+            0.010430378350470452,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        },
+        {
+          "check": "max magnitude error, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.3462163089399707e-13,
+            3.606584724909219e-13
+          ],
+          "bound": [
+            1e-05,
+            1e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_magnitude_db",
+            "analyzer_tolerances.values: tf_magnitude_db"
+          ]
+        },
+        {
+          "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            6.243489119082029e-14,
+            7.01357254676474e-14
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad",
+            "analyzer_tolerances.values: tf_phase_rad"
+          ]
+        },
+        {
+          "check": "max |H - H_ref| / max |H_ref| over valid bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            6.291908932439813e-14,
+            7.013607016595965e-14
+          ],
+          "bound": [
+            1e-09,
+            1e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_complex_rel",
+            "analyzer_tolerances.values: tf_complex_rel"
+          ]
+        },
+        {
+          "check": "unwrapped-phase steps inside segments vs reference steps",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            8.407684271016791e-14,
+            4.8953896492065496e-14
+          ],
+          "bound": [
+            2e-06,
+            2e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_step_rad",
+            "analyzer_tolerances.values: tf_phase_step_rad"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-013": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": [
+        {
+          "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.2706589253008715e-13,
+            2.1629182819782322e-13
+          ],
+          "bound": [
+            2.0833333333333332e-11,
+            2.0833333333333332e-11
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_ir_ramp_samples / Fs",
+            "analyzer_tolerances.values: gd_ir_ramp_samples / Fs"
+          ]
+        },
+        {
+          "check": "group delay (IR ramp, Smith) vs analytic group delay",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            6.099160287931227e-09,
+            1.0382006365716734e-08
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_ir_ramp_samples",
+            "analyzer_tolerances.values: gd_ir_ramp_samples"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.6005881516012455e-13,
+            3.1621352671734604e-13
+          ],
+          "bound": [
+            2.172995489681344e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            7.682825042820696e-09,
+            1.5178251544512023e-08
+          ],
+          "bound": [
+            0.010430378350470452,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        },
+        {
+          "check": "max magnitude error, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            4.7097753466449775e-12,
+            4.881425635691368e-12
+          ],
+          "bound": [
+            1e-05,
+            1e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_magnitude_db",
+            "analyzer_tolerances.values: tf_magnitude_db"
+          ]
+        },
+        {
+          "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            7.530940344925225e-13,
+            9.383500926503898e-13
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad",
+            "analyzer_tolerances.values: tf_phase_rad"
+          ]
+        },
+        {
+          "check": "max |H - H_ref| / max |H_ref| over valid bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.4495230300271324e-15,
+            3.467296554662794e-15
+          ],
+          "bound": [
+            1e-09,
+            1e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_complex_rel",
+            "analyzer_tolerances.values: tf_complex_rel"
+          ]
+        },
+        {
+          "check": "unwrapped-phase steps inside segments vs reference steps",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.0429725659510947e-12,
+            1.2623801743522067e-12
+          ],
+          "bound": [
+            2e-06,
+            2e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_step_rad",
+            "analyzer_tolerances.values: tf_phase_step_rad"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-014": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": [
+        {
+          "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.6902440818505893e-15,
+            4.883526105747306e-15
+          ],
+          "bound": [
+            2.0833333333333332e-11,
+            2.0833333333333332e-11
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_ir_ramp_samples / Fs",
+            "analyzer_tolerances.values: gd_ir_ramp_samples / Fs"
+          ]
+        },
+        {
+          "check": "group delay (IR ramp, Smith) vs analytic group delay",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            8.113176797053256e-11,
+            2.3440926977258414e-10
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_ir_ramp_samples",
+            "analyzer_tolerances.values: gd_ir_ramp_samples"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.8502390837212574e-16,
+            8.0580277151375e-16
+          ],
+          "bound": [
+            2.172995489681344e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.8481216557120206e-11,
+            3.867861586570598e-11
+          ],
+          "bound": [
+            0.010430378350470452,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        },
+        {
+          "check": "max magnitude error, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.796549653004537e-14,
+            3.0858478929705245e-14
+          ],
+          "bound": [
+            1e-05,
+            1e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_magnitude_db",
+            "analyzer_tolerances.values: tf_magnitude_db"
+          ]
+        },
+        {
+          "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.3758053634271114e-15,
+            2.7453655781154285e-15
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad",
+            "analyzer_tolerances.values: tf_phase_rad"
+          ]
+        },
+        {
+          "check": "max |H - H_ref| / max |H_ref| over valid bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            7.533604922777069e-16,
+            8.334768661106848e-16
+          ],
+          "bound": [
+            1e-09,
+            1e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_complex_rel",
+            "analyzer_tolerances.values: tf_complex_rel"
+          ]
+        },
+        {
+          "check": "unwrapped-phase steps inside segments vs reference steps",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.868406246373968e-15,
+            3.920542818343364e-15
+          ],
+          "bound": [
+            2e-06,
+            2e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_step_rad",
+            "analyzer_tolerances.values: tf_phase_step_rad"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-015": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": []
+    },
+    "LAB-TF-016": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 11,
+      "changed": [
+        {
+          "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            8.486423098540835e-18,
+            1.0584693115479188e-16
+          ],
+          "bound": [
+            2.0833333333333332e-11,
+            2.0833333333333332e-11
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_ir_ramp_samples / Fs",
+            "analyzer_tolerances.values: gd_ir_ramp_samples / Fs"
+          ]
+        },
+        {
+          "check": "group delay (IR ramp, Smith) vs analytic group delay",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            4.0734082773496993e-13,
+            5.080713627592104e-12
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_ir_ramp_samples",
+            "analyzer_tolerances.values: gd_ir_ramp_samples"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            4.2161911982530054e-17,
+            4.326983107753868e-17
+          ],
+          "bound": [
+            2.172995489681344e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.0237145292867353e-12,
+            2.077005234468743e-12
+          ],
+          "bound": [
+            0.010430378350470452,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        },
+        {
+          "check": "unwrapped-phase steps inside segments vs reference steps",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.961674738262033e-16,
+            3.46463580481321e-16
+          ],
+          "bound": [
+            2e-06,
+            2e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_step_rad",
+            "analyzer_tolerances.values: tf_phase_step_rad"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-017": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": []
+    },
+    "LAB-TF-018": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 11,
+      "changed": [
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.7211709488207383e-15,
+            6.77572147694816e-15
+          ],
+          "bound": [
+            2.172995489681344e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            8.261480388682685e-11,
+            3.2523317372579186e-10
+          ],
+          "bound": [
+            0.010430378350470452,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        },
+        {
+          "check": "max magnitude error, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.6057092473775457e-11,
+            5.5786343939928514e-11
+          ],
+          "bound": [
+            1e-05,
+            1e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_magnitude_db",
+            "analyzer_tolerances.values: tf_magnitude_db"
+          ]
+        },
+        {
+          "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.7129476597038416e-14,
+            2.889108549794273e-14
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad",
+            "analyzer_tolerances.values: tf_phase_rad"
+          ]
+        },
+        {
+          "check": "unwrapped-phase steps inside segments vs reference steps",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.7987347722403513e-14,
+            3.3510303906747474e-14
+          ],
+          "bound": [
+            2e-06,
+            2e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_step_rad",
+            "analyzer_tolerances.values: tf_phase_step_rad"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-019": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": [
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.7174860437920575e-12,
+            2.0618963757516526e-12
+          ],
+          "bound": [
+            8.691981958725376e-07,
+            1.7383963917450753e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            8.243933047324958e-08,
+            9.897102559719428e-08
+          ],
+          "bound": [
+            0.04172151340188181,
+            0.08344302680376361
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        },
+        {
+          "check": "max magnitude error, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.9657815405711002e-11,
+            1.94543423102678e-11
+          ],
+          "bound": [
+            1e-05,
+            1e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_magnitude_db",
+            "analyzer_tolerances.values: tf_magnitude_db"
+          ]
+        },
+        {
+          "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.790879548319694e-12,
+            2.788488101378826e-12
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad",
+            "analyzer_tolerances.values: tf_phase_rad"
+          ]
+        },
+        {
+          "check": "max |H - H_ref| / max |H_ref| over valid bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.4488420155919414e-12,
+            1.4451934580552938e-12
+          ],
+          "bound": [
+            1e-09,
+            1e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_complex_rel",
+            "analyzer_tolerances.values: tf_complex_rel"
+          ]
+        },
+        {
+          "check": "regularised IR: in-band relative deviation <= reported regularisation bias",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            9.990496208643147e-05,
+            9.990496206536728e-05
+          ],
+          "bound": [
+            0.0001009049620681468,
+            0.0001009049620681468
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: reported bias + tf_complex_rel x 1e3",
+            "analyzer_tolerances.values: reported bias + tf_complex_rel x 1e3"
+          ]
+        },
+        {
+          "check": "unwrapped-phase steps inside segments vs reference steps",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.050109878409291e-12,
+            1.2443732296755355e-12
+          ],
+          "bound": [
+            2e-06,
+            2e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_step_rad",
+            "analyzer_tolerances.values: tf_phase_step_rad"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-020": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-TF-021": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": []
+    },
+    "LAB-TF-022": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 7,
+      "changed": [
+        {
+          "check": "max magnitude error, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            6.35106069469673e-11,
+            8.021083001259897e-11
+          ],
+          "bound": [
+            1e-05,
+            1e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_magnitude_db",
+            "analyzer_tolerances.values: tf_magnitude_db"
+          ]
+        },
+        {
+          "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.7559109064810917e-11,
+            1.7559038125475866e-11
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad",
+            "analyzer_tolerances.values: tf_phase_rad"
+          ]
+        },
+        {
+          "check": "max |H - H_ref| / max |H_ref| over valid bins",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.765277818269822e-11,
+            1.7651511373327463e-11
+          ],
+          "bound": [
+            1e-09,
+            1e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_complex_rel",
+            "analyzer_tolerances.values: tf_complex_rel"
+          ]
+        },
+        {
+          "check": "unwrapped-phase steps inside segments vs reference steps",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.857451081306195e-11,
+            2.8806970697736745e-11
+          ],
+          "bound": [
+            2e-06,
+            2e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_step_rad",
+            "analyzer_tolerances.values: tf_phase_step_rad"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-023": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 5,
+      "changed": []
+    },
+    "LAB-TF-024": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-TF-025": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-TF-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-N04": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-N05": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-THD-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-THD-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-THD-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": [
+        {
+          "check": "THD",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.002236067977394649,
+            0.002236067977394541
+          ],
+          "bound": [
+            1e-05,
+            1e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: inharmonic_leakage_rel",
+            "analyzer_tolerances.values: inharmonic_leakage_rel"
+          ]
+        },
+        {
+          "check": "THD+N",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.0024999999999034826,
+            0.0024999999999031674
+          ],
+          "bound": [
+            1e-05,
+            1e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: inharmonic_leakage_rel",
+            "analyzer_tolerances.values: inharmonic_leakage_rel"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": [
+        {
+          "check": "THD+N",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.00012770501765444405,
+            0.0001277050175930307
+          ],
+          "bound": [
+            0.021106717125852315,
+            0.021106717125852315
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: statistical_k_sigma * std",
+            "analyzer_tolerances.values: statistical_k_sigma * std"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": [
+        {
+          "check": "THD",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.13845075217717823,
+            0.1384507521771784
+          ],
+          "bound": [
+            1.1384507521771784e-09,
+            1.1384507521771784e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected"
+          ]
+        },
+        {
+          "check": "THD+N",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.1384507521771782,
+            0.13845075217717842
+          ],
+          "bound": [
+            2.384507521771783e-09,
+            2.384507521771783e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thdn_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thdn_relative * expected"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-006": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": [
+        {
+          "check": "THD",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.0037416573867741824,
+            0.0037416573867748108
+          ],
+          "bound": [
+            1.003741657386774e-09,
+            1.003741657386774e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected"
+          ]
+        },
+        {
+          "check": "THD+N",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.003741657386774533,
+            0.0037416573867750727
+          ],
+          "bound": [
+            1.0374165738677395e-09,
+            1.0374165738677395e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thdn_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thdn_relative * expected"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-007": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 7,
+      "changed": [
+        {
+          "check": "excluded harmonic power ratio",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.016473063432538983,
+            0.01647306343253997
+          ],
+          "bound": [
+            0.0007028397761077443,
+            0.0007028397761077443
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: estimate_leakage_factor * leakage",
+            "analyzer_tolerances.values: estimate_leakage_factor * leakage"
+          ]
+        },
+        {
+          "check": "full-band THD estimate",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.8010029942441885,
+            0.8010029942441884
+          ],
+          "bound": [
+            9.022874302773123e-06,
+            9.022874302773123e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: max(estimate_leakage_factor * leakage, estimate_rel_floor)",
+            "analyzer_tolerances.values: max(estimate_leakage_factor * leakage, estimate_rel_floor)"
+          ]
+        },
+        {
+          "check": "limited-order THD (orders 2..50)",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.7906533585305361,
+            0.7906533585305354
+          ],
+          "bound": [
+            1.7906533586986965e-09,
+            1.7906533586986965e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-008": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": [
+        {
+          "check": "clean: noise contamination of the estimate",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.4105897859738678e-21,
+            3.603459066696612e-21
+          ],
+          "bound": [
+            1e-12,
+            1e-12
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: numerical_contamination_max",
+            "analyzer_tolerances.values: numerical_contamination_max"
+          ]
+        },
+        {
+          "check": "labelling does not change limited-order THD",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.7906533586986838,
+            0.7906533586986836
+          ],
+          "bound": [
+            1.7906533586986965e-09,
+            1.7906533586986965e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected"
+          ]
+        },
+        {
+          "check": "sigma 0.01: noise power in the integration windows",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.8917586776208962e-06,
+            2.8917586775091654e-06
+          ],
+          "bound": [
+            0.05020757117025661,
+            0.05020757117025661
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: statistical_k_sigma * std",
+            "analyzer_tolerances.values: statistical_k_sigma * std"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-THD-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-THD-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    }
+  }
+}
