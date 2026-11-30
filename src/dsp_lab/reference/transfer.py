@@ -126,6 +126,8 @@ def poly_from_roots(roots: Sequence[complex]) -> np.ndarray:
 
 # --------------------------------------------------------------- impulse responses
 
+POLE_SEPARATION_MIN = 1e-6
+
 def rational_impulse_response(b: Sequence[float], a: Sequence[float], n: int,
                               poles: Sequence[complex] | None = None) -> np.ndarray:
     """h[0..n-1] of B(z)/A(z) by polynomial division in z^-1 (direct terms) and
@@ -146,9 +148,12 @@ def rational_impulse_response(b: Sequence[float], a: Sequence[float], n: int,
         raise ValueError(f"expected {m} poles, got {p.size}")
     if np.any(np.abs(p) >= 1.0):
         raise ValueError("unstable or marginal pole")
+    # A root finder splits an m-fold root by ~eps^(1/m) (about 1.5e-8 for a double root; LAPACK
+    # implementations differ, e.g. Accelerate on macOS vs OpenBLAS: finding F2), and residues grow
+    # as 1/separation. Poles closer than 1e-6 are therefore treated as repeated and refused.
     d = np.abs(p[:, None] - p[None, :]) + np.eye(m)
-    if np.min(d) < 1e-9:
-        raise ValueError("repeated poles are not supported by this reference")
+    if np.min(d) < POLE_SEPARATION_MIN:
+        raise ValueError("repeated (or numerically near-repeated) poles are not supported by this reference")
     # polynomial division in z^-1: B = Q A + R with len(R) <= m
     rem = b.copy()
     q = np.zeros(max(b.size - m, 0))

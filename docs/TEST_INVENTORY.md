@@ -131,7 +131,7 @@ Analytic: 60; negative (defective input, device or threshold): 35.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 23 (186 test functions)
+## pytest modules: 23 (187 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -143,7 +143,7 @@ Analytic: 60; negative (defective input, device or threshold): 35.
 | `tests/analytic/test_reference_independence.py` | 1 | dsp_lab.reference must not depend on the analyzers it is used to check. |
 | `tests/analytic/test_reference_selfcheck.py` | 8 | Check the closed-form references themselves against brute-force summation |
 | `tests/analytic/test_thd_order_limit.py` | 9 | LAB-M1-005: limited-order THD is labelled as such and the excluded orders are reported. |
-| `tests/analytic/test_transfer_reference.py` | 19 | M2.1 reference and independence tests. |
+| `tests/analytic/test_transfer_reference.py` | 20 | M2.1 reference and independence tests. |
 | `tests/integration/test_cli.py` | 14 | End-to-end CLI tests: real files, real exit codes, schema-valid reports. |
 | `tests/integration/test_compare_platforms.py` | 15 | LAB-M1-013: the cross-platform comparator rejects incompatible evidence. |
 | `tests/integration/test_config_cli.py` | 5 | CLI behaviour of the versioned measurement configuration (LAB-M1-012). |

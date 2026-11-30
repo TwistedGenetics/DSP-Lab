@@ -132,9 +132,23 @@ def test_rational_impulse_response_with_direct_terms():
 
 def test_repeated_or_unstable_poles_are_refused():
     with pytest.raises(ValueError):
-        R.rational_impulse_response([1.0], [1.0, -1.0, 0.25], 10)      # double pole at 0.5
+        R.rational_impulse_response([1.0], [1.0, -1.0, 0.25], 10)      # double pole at 0.5 (np.roots)
     with pytest.raises(ValueError):
         R.rational_impulse_response([1.0], [1.0, -1.1], 10)
+
+
+def test_numerically_split_double_pole_is_refused_on_every_platform():
+    """Regression for finding F2: np.roots splits a double root by ~1e-8 on macOS (Accelerate)
+    but not on Linux; the reference must refuse near-repeated poles independently of the
+    LAPACK in use. The poles are given explicitly so the test is platform-independent."""
+    a = R.poly_from_roots([0.5 + 1e-8, 0.5 - 1e-8])
+    with pytest.raises(ValueError):
+        R.rational_impulse_response([1.0], a, 10, poles=[0.5 + 1e-8, 0.5 - 1e-8])
+    ok = [0.5 + 1e-3, 0.5 - 1e-3]                                    # well separated: accepted and accurate
+    x = np.zeros(64)
+    x[0] = 1.0
+    h = R.rational_impulse_response([1.0], R.poly_from_roots(ok), 64, poles=ok)
+    assert np.max(np.abs(h - ss.lfilter([1.0], R.poly_from_roots(ok), x))) <= 1e-10
 
 
 # ----------------------------------------------------------------------- stimuli and processors

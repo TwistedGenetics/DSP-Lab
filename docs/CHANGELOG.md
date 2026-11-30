@@ -14,6 +14,7 @@ Authorised by the M2 specification (§7, M2.1 only); plan in docs/M2_IMPLEMENTAT
   - Two M1 tests adjusted only for the new default.
   - CI re-runs every M1 case under 1.0.0 and requires check-for-check identity.
 - Development finding F1: unregularised deconvolution accepted masked bins with rounding-level energy. Fixed, with a regression test.
+- Development finding F2, found by the CI matrix on macOS only: the reference partial-fraction routine accepted a double pole that `np.roots` (Accelerate LAPACK) splits by about 1e-8. The guard is now 1e-6, with a platform-independent regression test.
 - Plots and data tables: `scripts/review/m2_1_plots.py` writes to results/m2.1/plots/. Generated test inventory: docs/TEST_INVENTORY.md.
 ## 0.2.0 — M1 closure (tag v0.2.0-m1)
 M1 formally accepted by independent engineering review at `fc6cf25` (docs/governance/ENGINEERING_APPROVALS.md); product-owner decisions OWNER-001..014 recorded (docs/governance/OWNER_DECISIONS.md, review documents archived verbatim in docs/governance/reviews/).
