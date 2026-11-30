@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.17, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/runner/work/DSP-Lab/DSP-Lab
+configfile: pyproject.toml
+testpaths: tests
+collected 688 items
+
+tests/analytic/test_band_power_edges.py ................................ [  4%]
+..                                                                       [  4%]
+tests/analytic/test_band_power_endpoints.py ............................ [  9%]
+...............................                                          [ 13%]
+tests/analytic/test_fundamental_inference.py ........................... [ 17%]
+......................                                                   [ 20%]
+tests/analytic/test_lab_registry_analytic.py ........................... [ 24%]
+................................................                         [ 31%]
+tests/analytic/test_measurement_config.py .............................. [ 35%]
+............................................                             [ 42%]
+tests/analytic/test_reference_independence.py .                          [ 42%]
+tests/analytic/test_reference_selfcheck.py ............                  [ 44%]
+tests/analytic/test_thd_order_limit.py ...........                       [ 45%]
+tests/analytic/test_transfer_reference.py .............................. [ 50%]
+.                                                                        [ 50%]
+tests/integration/test_cli.py ..............                             [ 52%]
+tests/integration/test_compare_platforms.py ............................ [ 56%]
+...................                                                      [ 59%]
+tests/integration/test_config_cli.py .....                               [ 59%]
+tests/integration/test_dependency_locks.py ........                      [ 61%]
+tests/integration/test_dsp_id_audit.py ...                               [ 61%]
+tests/integration/test_exit_codes.py .............................       [ 65%]
+tests/integration/test_io_and_signals.py .......                         [ 66%]
+tests/integration/test_transfer_cli.py ......                            [ 67%]
+tests/integration/test_transfer_cli_corrective.py ...................... [ 70%]
+....                                                                     [ 71%]
+tests/negative/test_analyzer_mutations.py ..........................     [ 75%]
+tests/negative/test_corrective_mutations.py ...............              [ 77%]
+tests/negative/test_defective_signals.py ..........................      [ 81%]
+tests/negative/test_e2_e3_thresholds.py ...................              [ 83%]
+tests/negative/test_fit_conditioning.py ..............                   [ 85%]
+tests/negative/test_lab_registry_negative.py ........................... [ 89%]
+..............                                                           [ 91%]
+tests/negative/test_latency_validity.py ..............................   [ 96%]
+tests/negative/test_transfer_mutations.py ..........................     [100%]
+
+- generated xml file: /Users/runner/work/DSP-Lab/DSP-Lab/results/m1/darwin-arm64/pytest-junit.xml -
+======================= 688 passed in 212.46s (0:03:32) ========================
