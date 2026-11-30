@@ -12,7 +12,8 @@ name: m1-core
 on:
   push:
     branches: ["development/**", "main"]
-    paths-ignore: ["ci-evidence/**"]
+    # Evidence, results and documentation-only pushes do not re-run CI.
+    paths-ignore: ["ci-evidence/**", "results/**", "docs/**", "*.md"]
   pull_request:
   workflow_dispatch:
 

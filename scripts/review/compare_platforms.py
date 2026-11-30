@@ -28,9 +28,10 @@ def load(d: Path) -> dict:
             if "==" in line:
                 k, v = line.split("==", 1)
                 freeze[k.strip().lower()] = v.strip()
+    tag = rep["environment"]["platform"]["platform_tag"] + (" (CI)" if ci else " (local)")
     return {
         "dir": str(d),
-        "tag": rep["environment"]["platform"]["platform_tag"],
+        "tag": tag,
         "report": rep,
         "junit": {k: suite.get(k) for k in ("tests", "failures", "errors", "skipped", "time")},
         "exit_codes": (d / "exit-codes.txt").read_text().strip() if (d / "exit-codes.txt").is_file() else None,
@@ -39,11 +40,27 @@ def load(d: Path) -> dict:
     }
 
 
+def _bound(c: dict) -> float | None:
+    t = c["tolerance"]
+    v = t.get("value")
+    if not isinstance(v, (int, float)) or isinstance(v, bool):
+        return None
+    if t["kind"] == "rel":
+        e = c["expected"]["value"]
+        return v * abs(e) if isinstance(e, (int, float)) else None
+    return float(v) if t["kind"] in ("abs", "max") else None
+
+
 def values(rep: dict) -> dict[tuple[str, str], tuple]:
     out = {}
     for r in rep["results"]:
+        seen: dict[str, int] = {}
         for c in r["checks"]:
-            out[(r["test_id"], c["metric"])] = (c["measured"]["value"], c["measured"]["value_status"], c["verdict"])
+            label = f"{c['metric']} [{c['unit']}]" if c["unit"] else c["metric"]
+            seen[label] = seen.get(label, 0) + 1
+            if seen[label] > 1:
+                label = f"{label} #{seen[label]}"
+            out[(r["test_id"], label)] = (c["measured"]["value"], c["measured"]["value_status"], c["verdict"], _bound(c))
     return out
 
 
@@ -72,13 +89,17 @@ def main() -> int:
             else:
                 a = max(abs(x - y) for x, y in itertools.combinations(nums, 2))
                 scale = max(abs(v) for v in nums)
+                bound = rows[0][3]
                 diffs.append({"check": list(k), "max_abs_diff": a, "max_rel_diff": a / scale if scale else math.inf,
+                              "diff_over_tolerance": (a / bound) if bound else None,
                               "values": dict(zip(tags, nums))})
         elif len({repr(v) for v in nums}) == 1:
             identical += 1
         else:
-            diffs.append({"check": list(k), "max_abs_diff": None, "max_rel_diff": None, "values": dict(zip(tags, nums))})
-    diffs.sort(key=lambda d: -(d["max_rel_diff"] if d["max_rel_diff"] is not None else math.inf))
+            diffs.append({"check": list(k), "max_abs_diff": None, "max_rel_diff": None, "diff_over_tolerance": None,
+                          "values": dict(zip(tags, nums))})
+    diffs.sort(key=lambda d: -(d["diff_over_tolerance"] if d["diff_over_tolerance"] is not None else math.inf))
+    worst_frac = max((d["diff_over_tolerance"] for d in diffs if d["diff_over_tolerance"] is not None), default=0.0)
     case_verdicts = {p["tag"]: {r["test_id"]: r["verdict"] for r in p["report"]["results"]} for p in plats}
     summary = {
         "platforms": tags,
@@ -100,6 +121,7 @@ def main() -> int:
         "checks_compared": len(keys),
         "checks_bitwise_identical": identical,
         "checks_differing": len(diffs),
+        "largest_cross_platform_difference_over_tolerance": worst_frac,
         "verdict_mismatches": verdict_mismatch,
         "checks_missing_on_some_platform": missing,
         "case_verdicts_equal": len({json.dumps(v, sort_keys=True) for v in case_verdicts.values()}) == 1,
@@ -120,12 +142,15 @@ def main() -> int:
     md += ["", f"- Checks compared: {len(keys)}; bitwise identical measured values: {identical}; differing: {len(diffs)}.",
            f"- Case verdicts identical on all platforms: {summary['case_verdicts_equal']}; "
            f"check-level verdict mismatches: {len(verdict_mismatch)}; checks missing somewhere: {len(missing)}.", "",
-           "Largest measured-value differences (relative to the largest magnitude):", "",
-           "| Test ID | Check | max abs diff | max rel diff |", "|---|---|---|---|"]
+           f"- Largest spread of a measured value across platforms, as a fraction of that check's tolerance: {worst_frac:.3g}.", "",
+           "Measured values that differ between platforms, largest spread relative to the check's tolerance first "
+           "(the relative column is relative to the largest magnitude, which is meaningless for values that are errors near 0):", "",
+           "| Test ID | Check | max abs diff | diff / tolerance | max rel diff |", "|---|---|---|---|---|"]
     for d in diffs[:25]:
         a = "n/a" if d["max_abs_diff"] is None else f"{d['max_abs_diff']:.3g}"
         r = "n/a" if d["max_rel_diff"] is None else f"{d['max_rel_diff']:.3g}"
-        md.append(f"| `{d['check'][0]}` | {d['check'][1]} | {a} | {r} |")
+        f = "n/a" if d["diff_over_tolerance"] is None else f"{d['diff_over_tolerance']:.3g}"
+        md.append(f"| `{d['check'][0]}` | {d['check'][1]} | {a} | {f} | {r} |")
     md += ["", "Evidence directories: " + ", ".join(f"`{p['dir']}`" for p in plats)]
     out.with_suffix(".md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md[:12]))

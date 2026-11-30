@@ -1137,7 +1137,7 @@ def fit_ill_conditioned() -> CaseBody:
                                   lambda: frequency.fit_at_frequency(x, FS, 0.0, 1), errors.RANK_DEFICIENT, "rank 2 < 3"),
                      expect_error("harmonic exactly at Nyquist (f0 = 8 kHz, K = 3)",
                                   lambda: frequency.fit_at_frequency(x, FS, 8000.0, 3), errors.ILL_CONDITIONED, "null sine column"),
-                     expect_error("f0 = 0.001 Hz on 4096 samples (2.6e-4 cycle)",
+                     expect_error("f0 = 0.001 Hz on 4096 samples (8.5e-5 cycle)",
                                   lambda: frequency.fit_at_frequency(x, FS, 0.001, 1), errors.ILL_CONDITIONED,
                                   "cos column ~ constant")],
                     {"stimulus": x})
