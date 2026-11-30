@@ -23,7 +23,7 @@ The product owner (Twisted Genetics) decides product direction, licensing, liste
 
 ## Decisions OWNER-015 to OWNER-020: M2.1 engineering decisions D1 to D6
 
-**Source:** product-owner message of 2026-11-30, 19:56 UTC: "As product owner, I approve ChatGPT's recommendations for engineering decisions D1 through D6". The decisions are those listed in `docs/reports/M2_1_COMPLETION_REPORT.md` §8 (source `eec62d4`). ChatGPT's recommendation document itself had not been received by the implementer when these entries were made; the wording below is the owner's.
+**Source:** product-owner message of 2026-11-30, 19:56 UTC: "As product owner, I approve ChatGPT's recommendations for engineering decisions D1 through D6". The decisions are those listed in `docs/reports/M2_1_COMPLETION_REPORT.md` §8 (source `eec62d4`). The recommendations and the owner's authorisation are §3 of "M2.1 Independent Engineering Review and Corrective Action Authorisation", received 2026-11-30 20:15 UTC and archived verbatim as [`reviews/2026-11-30_4_M2_1_INDEPENDENT_REVIEW_CORRECTIVE_ACTIONS.txt`](reviews/2026-11-30_4_M2_1_INDEPENDENT_REVIEW_CORRECTIVE_ACTIONS.txt) (SHA-256 `72ae6d89d7ef78ca06e7a72fd0805dca9283de0e96dab506368d5ed7b450be79`). That document adds, for D1, "Preserve the original configuration 1.0.0 file, hash, approval and historical results"; for D5, "Any schema changes must preserve historical report interpretation and compatibility"; and for D6, "Record their respective validity limitations, ambiguity ranges and numerical resolution constraints. Do not present an unavailable or mathematically ambiguous measurement as valid."
 
 | ID | Decision (owner's wording) | Implementation | Status |
 |---|---|---|---|
@@ -32,7 +32,7 @@ The product owner (Twisted Genetics) decides product direction, licensing, liste
 | OWNER-017 (D3) | Retain existing test identifiers. | LAB-TF-001…025 and LAB-TF-N01…N05 unchanged; LIM-51 closed as a documented convention. | In force |
 | OWNER-018 (D4) | Keep sweep harmonic detection opt-in. | `dsp-lab transfer --sweep-harmonics` stays opt-in; LIM-41 remains open (noise-sensitive test). | In force |
 | OWNER-019 (D5) | Retain report schema 2 unless a documented technical requirement demands a revision. | `dsp-lab.report/2` unchanged; the `transfer` command keeps the `analyse` report type. | In force |
-| OWNER-020 (D6) | Report both group-delay methods where applicable, with explicit validity limitations. | Requires a change to the `transfer` command and records (today one method per run). Implemented with the corrective actions that follow the M2.1 review. | Pending implementation |
+| OWNER-020 (D6) | Report both group-delay methods where applicable, with explicit validity limitations (review: also ambiguity ranges and numerical resolution; never present an unavailable or ambiguous measurement as valid). | Implemented with the corrective actions (LAB-M2-001, LAB-M2-002): both methods are reported where applicable, each with its applicability, ambiguity modulus, representative range, absolute/modulo status and resolution. See `docs/reports/M2_1_CORRECTIVE_ACTION_REPORT.md`. | Implemented (pending review) |
 
 ## Decisions recorded before OWNER-001
 

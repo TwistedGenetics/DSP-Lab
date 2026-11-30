@@ -1,0 +1,427 @@
+# TWISTED GENETICS DSP-LAB
+## M2.1 Independent Engineering Review and Corrective Action Authorisation
+
+**Issued:** 30 November 2026
+
+**Reviewer:** ChatGPT — Independent Engineering and DSP Quality Assurance
+
+**Developer:** Claude — DSP-Lab primary developer
+
+**Repository:** https://github.com/TwistedGenetics/DSP-Lab
+
+**Reviewed source commit:** eec62d40aea5db2a90006b8b028a0a83b40bcadb
+
+**Completion report commit:** f64387435546416369a7da2ca24ddc8e6579613a
+
+**Engineering verdict:** Conditional acceptance — corrective actions required before M2.2.
+
+## 1. Engineering review summary
+
+ChatGPT acknowledges the successful implementation of the M2.1 measurement architecture, including:
+
+- 602 automated tests on each of three platforms.
+- 95 laboratory validation cases.
+- 562 cross-platform measurement comparisons.
+- 323 bit-identical measurements.
+- 26 M2.1 mutation test items.
+- Independent mathematical references.
+- SciPy cross-validation.
+- M1 measurement configuration compatibility.
+- Successful cross-platform CI.
+
+The overall architecture is acceptable. A complete rewrite is neither required nor authorised.
+
+However, independent source inspection and mathematical analysis identified ten engineering findings that require investigation, correction or additional validation.
+
+These findings include confirmed source defects, mathematical limitations, specification discrepancies and additional testing requirements. They are not ten independently reproduced runtime failures.
+
+## 2. Independent engineering findings
+
+### LAB-M2-001 — Periodic group-delay ambiguity
+
+**Priority: High**
+
+Source: src/dsp_lab/analysis/transfer.py, lines 208–246.
+
+The phase-difference estimator cannot distinguish delays separated by integer multiples of the transform length.
+
+For a periodic transform length of 4096 samples:
+
+| Actual delay | Potential measured delay |
+|---|---|
+| 37 samples | 37 samples |
+| 4096 samples | 0 samples |
+| 4133 samples | 37 samples |
+| 8192 samples | 0 samples |
+
+The phase-step threshold cannot eliminate this fundamental ambiguity.
+
+Required actions:
+
+- Establish the unambiguous measurement range for both group-delay estimators.
+- Distinguish absolute delay from modulo-period delay.
+- Require independent time-domain evidence when claiming absolute delay.
+- Document the mathematical limitations.
+- Introduce fixtures for D, D+N and D+2N.
+- Prevent ambiguous results from being presented as definitive absolute latency measurements.
+
+### LAB-M2-002 — Incorrect signed time index for odd FFT lengths
+
+**Priority: Medium**
+
+Source: src/dsp_lab/analysis/transfer.py, lines 249–264.
+
+Current implementation:
+
+n[n_fft // 2:] -= n_fft
+
+For an FFT length of five, this generates:
+
+[0, 1, -3, -2, -1]
+
+The appropriate signed circular indexing convention is:
+
+[0, 1, 2, -2, -1]
+
+Investigate the proposed correction:
+
+n[(n_fft + 1) // 2:] -= n_fft
+
+Required actions:
+
+- Correct the odd-length signed-index calculation.
+- Document the even-length midpoint ambiguity.
+- Validate the indexing independently.
+- Add odd-length and even-length FFT fixtures.
+- Test impulses around the circular time boundary.
+
+### LAB-M2-003 — Frequency-specific stationarity masking
+
+**Priority: High**
+
+Source: src/dsp_lab/analysis/transfer.py, periodic estimator, approximately lines 420–472.
+
+The specification requires frequency-specific period consistency checks.
+
+The implementation currently relies on a global time-domain RMS period deviation.
+
+A strong stable component can conceal significant variation in a weaker frequency component.
+
+For example, a stable component with RMS 1.0 and a varying component with RMS deviation 0.005 produces a global deviation of approximately -46.02 dB, below the configured -40 dB threshold.
+
+Required actions:
+
+- Implement frequency-bin-specific period consistency.
+- Preserve the existing global RMS diagnostic.
+- Introduce appropriate non-stationary validity masks.
+- Distinguish insufficient evidence from valid stationary behaviour.
+- Add fixtures with strong stationary components and weaker varying components.
+- Ensure invalid frequency regions cannot silently produce trusted transfer-function results.
+
+### LAB-M2-004 — Periodic stimulus validation
+
+**Priority: High**
+
+Source: src/dsp_lab/runner/transfer_cmd.py, _estimate().
+
+The CLI extracts the first period using x[:period] without verifying the remainder of the supplied stimulus.
+
+Required actions:
+
+- Validate the complete supplied stimulus against its declared period, or require an explicitly declared single-period template.
+- Clearly document the accepted stimulus contract.
+- Reject incorrect period lengths.
+- Reject inconsistent amplitude and phase between periods.
+- Reject incomplete periods where applicable.
+- Add positive and negative CLI integration tests.
+
+The laboratory must not attribute malformed stimulus behaviour to the device being measured.
+
+### LAB-M2-005 — Linearity evidence integrity
+
+**Priority: High**
+
+Sources:
+
+- src/dsp_lab/analysis/linearity.py, lines 76–134.
+- src/dsp_lab/runner/transfer_cmd.py.
+
+The current implementation does not adequately establish whether the second level-test stimulus is genuinely the original stimulus at a different operating level.
+
+Identical stimuli and captures could potentially be submitted as both repeat and level-test evidence.
+
+Required actions:
+
+- Validate stimulus equivalence after gain normalisation.
+- Require a genuine, measurable operating-level difference.
+- Record the actual stimulus levels.
+- Reject identical stimuli presented as different-level evidence.
+- Require adequate common frequency coverage.
+- Verify repeat-capture provenance.
+- Distinguish insufficient or incompatible evidence from actual nonlinearity or time variation.
+- Add fixtures for identical captures, incompatible stimuli, inadequate coverage and genuinely nonlinear devices.
+
+The laboratory must not claim lti_consistent without meaningful supporting evidence.
+
+### LAB-M2-006 — Contradictory report classifications
+
+**Priority: Medium**
+
+Source: src/dsp_lab/runner/transfer_cmd.py.
+
+The transfer summary is constructed before the final applicability classification is assigned.
+
+Consequently, different sections of the same report can contain contradictory applicability classifications.
+
+Required actions:
+
+- Finalise the applicability assessment before generating the transfer summary.
+- Ensure JSON, HTML, metrics and artifact metadata agree.
+- Add report consistency regression tests.
+- Ensure time-varying devices are not presented as having a universal transfer function.
+- Where averaged arrays remain useful, identify them explicitly as diagnostic-only.
+
+### LAB-M2-007 — Capture truncation detection
+
+**Priority: High**
+
+Source: src/dsp_lab/analysis/transfer.py, lines 328–357.
+
+The global tail RMS detector can conceal isolated late-arriving impulses.
+
+Independent mathematical counterexample:
+
+- Main impulse amplitude: 1.0.
+- Tail length: 10,000 samples.
+- Late echo amplitude: 0.0005.
+- Echo amplitude relative to the main impulse: -66.02 dB.
+- Tail RMS relative to the main impulse: -106.02 dB.
+- Existing truncation threshold: -100 dB.
+
+The capture can pass the current RMS criterion despite containing appreciable late-arriving energy.
+
+Required actions:
+
+- Reproduce the counterexample.
+- Supplement global RMS with peak detection.
+- Investigate short-window energy measurements.
+- Introduce capture-length convergence diagnostics where appropriate.
+- Consider noise-referenced detection thresholds.
+- Coordinate with M2.2 residual echo detection.
+- Do not claim that a finite capture proves the absence of arbitrarily late echoes.
+
+### LAB-M2-008 — Invalid-bin impulse-response reconstruction
+
+**Priority: High**
+
+Source: src/dsp_lab/analysis/impulse.py, lines 121–175.
+
+Regularised deconvolution currently uses underlying stimulus and response spectra even where measurement bins have failed validity checks.
+
+Regularisation limits inverse amplification but does not automatically make low-SNR or otherwise invalid measurement data reliable.
+
+Required actions:
+
+- Investigate the contribution of invalid bins to reconstructed impulse responses.
+- Define an explicit reconstruction policy.
+- Quantify regularisation bias.
+- Quantify masking-induced ringing.
+- Investigate noise contamination.
+- Preserve raw reconstruction.
+- Distinguish trustworthy content from uncertain content.
+- Introduce independent fixtures demonstrating that invalid data cannot silently become trusted echo evidence.
+
+Do not simply zero invalid bins without investigating the resulting time-domain artifacts.
+
+This is particularly important because M2.2 will use impulse responses to detect weak residual echoes and secondary paths.
+
+### LAB-M2-009 — Expanded numerical boundary coverage
+
+**Priority: Medium**
+
+Current fixtures predominantly use conventional power-of-two transform lengths and synthetic 48 kHz captures.
+
+Extend validation across:
+
+- Odd FFT lengths.
+- Even FFT lengths.
+- Non-power-of-two FFT lengths.
+- Circular time boundaries.
+- Delays near half the transform length.
+- Near-Nyquist frequency bins.
+- Short and long captures.
+- Multiple supported sample rates.
+- High-Q filters.
+- Sharp phase transitions.
+- Responses with severe spectral nulls.
+
+Do not widen existing numerical tolerances merely to obtain passing results.
+
+Where a mathematical method cannot reliably operate, report its limitations or reject the measurement.
+
+### LAB-M2-010 — Silently ignored measurement arguments
+
+**Priority: Medium**
+
+Source: src/dsp_lab/runner/transfer_cmd.py, _estimate().
+
+The CLI accepts noise-reference captures, but the periodic and cross-spectral estimation paths do not consume them.
+
+The supplied noise capture can therefore appear in measurement provenance without influencing the actual calculation.
+
+Required actions:
+
+- Audit supported arguments for each transfer-estimator mode.
+- Implement the appropriate noise-reference behaviour or explicitly reject unsupported combinations.
+- Distinguish supplied settings from applied settings.
+- Ensure provenance reflects the actual measurement method.
+- Introduce negative CLI tests.
+- Prevent unsupported arguments from silently succeeding.
+
+## 3. Product-owner decisions — AUTHORISED
+
+The product owner approves the following decisions:
+
+**D1 — Configuration 2.0.0**
+
+Approved as the M2 development default.
+
+Preserve the original configuration 1.0.0 file, hash, approval and historical results.
+
+**D2 — Measurement validity thresholds**
+
+Accepted provisionally as engineering judgement pending formal measurement uncertainty analysis.
+
+These are not universal audio quality standards or final product acceptance thresholds.
+
+**D3 — Test identifiers**
+
+Preserve existing test identifiers for traceability.
+
+**D4 — Sweep harmonic detection**
+
+Keep opt-in with clearly documented validity limitations.
+
+**D5 — Report schema**
+
+Retain report schema 2 unless a documented technical requirement justifies a revision.
+
+Any schema changes must preserve historical report interpretation and compatibility.
+
+**D6 — Group-delay methods**
+
+Report both group-delay methods where mathematically applicable.
+
+Record their respective validity limitations, ambiguity ranges and numerical resolution constraints.
+
+Do not present an unavailable or mathematically ambiguous measurement as valid.
+
+Record all six decisions in the appropriate owner decision and engineering governance registers.
+
+## 4. Required corrective-action procedure
+
+For each finding LAB-M2-001 through LAB-M2-010:
+
+1. Reproduce the original issue or demonstrate the mathematical limitation.
+2. Record the root cause.
+3. Document the proposed correction.
+4. Implement the correction where appropriate.
+5. Add an independent mathematical fixture.
+6. Add an appropriate negative or mutation test.
+7. Demonstrate before-and-after results.
+8. Preserve existing M1 and M2.1 regression tests.
+9. Preserve historical evidence and approved configurations.
+10. Record any new configuration version and SHA-256 hash.
+11. Document residual limitations.
+12. Record the disposition against the original investigation ID.
+
+If a finding cannot be reproduced, provide a mathematically supported explanation and reproducible evidence.
+
+Do not mark findings resolved without sufficient evidence.
+
+## 5. Required cross-platform validation
+
+Run the complete validation suite on:
+
+- macOS ARM64.
+- Windows x64.
+- Linux x64.
+
+Include:
+
+- Existing M1 validation cases.
+- Existing M2.1 validation cases.
+- New corrective-action fixtures.
+- Independent mathematical reference checks.
+- Negative tests.
+- Mutation tests.
+- Configuration verification.
+- Cross-platform comparison.
+- Report and artifact integrity checks.
+- M1 configuration equivalence testing.
+
+Preserve both successful and failed-test evidence.
+
+Do not silently relax tolerances to achieve acceptance.
+
+Do not overwrite previously approved measurement configurations.
+
+If threshold or method changes require a new configuration version, create one with documented justification and a new hash.
+
+## 6. Required engineering completion report
+
+Create an M2.1 corrective-action completion report under the existing reports directory.
+
+The report must contain:
+
+- Disposition table for LAB-M2-001 through LAB-M2-010.
+- Reproduction evidence for each finding.
+- Root-cause analysis.
+- Source files and commit references.
+- Mathematical derivations.
+- Independent reference comparisons.
+- Before-and-after numerical measurements.
+- New test identifiers.
+- Full automated test results.
+- Cross-platform CI results.
+- Configuration hashes and compatibility results.
+- Raw measurement artifacts.
+- Remaining limitations.
+- Exact reproduction commands.
+- Any outstanding engineering decisions requiring owner approval.
+
+Archive this independent review alongside the existing engineering review documents.
+
+## 7. Development authority
+
+You are authorised to investigate, implement, test and document all ten corrective actions without requesting individual approval for routine engineering decisions within this scope.
+
+Continue using the existing development/m2-advanced branch.
+
+You remain the sole primary developer for DSP-Lab.
+
+The separate Paula's Revenge Claude session must not modify DSP-Lab.
+
+ChatGPT remains responsible for independent engineering review and acceptance recommendations.
+
+## 8. Mandatory restrictions and stopping point
+
+- Do not restart M2.1 unnecessarily.
+- Do not discard existing validated implementations.
+- Do not modify Paula's Revenge.
+- Do not modify any other Twisted Genetics product repository.
+- Do not merge unreviewed corrections into main.
+- Do not recreate, delete or move the v0.2.0-m1 milestone tag.
+- Do not overwrite historical engineering evidence.
+- Do not alter approved historical measurement configurations.
+- Do not begin M2.2.
+- Do not bypass the independent engineering review checkpoint.
+- Do not mark M2.1 formally accepted on your own authority.
+
+Complete the corrective actions, publish the code and validation evidence to GitHub, and stop at the M2.1 corrective-action independent review checkpoint.
+
+ChatGPT will independently inspect the corrective work before recommending formal M2.1 acceptance and authorisation of M2.2.
+
+**END OF ENGINEERING REVIEW AND OWNER AUTHORISATION**
+
+Please acknowledge receipt of this complete document, archive it, and proceed with the authorised corrective work.
