@@ -1,0 +1,1841 @@
+{
+  "old": {
+    "file": "ci-evidence/run-46512999470-6f4ccf376869435dfa66a718498e7e9728d60a3d/m1-results-linux-x64/validate-lab.json",
+    "commit": null,
+    "config": "3.0.0"
+  },
+  "new": {
+    "file": "ci-evidence/run-46525839776-420ac013e2e4daec27f6c6634734af66e41c53d9/m1-results-linux-x64/validate-lab.json",
+    "commit": null,
+    "config": "4.0.0"
+  },
+  "cases_added": [
+    "LAB-TF-035",
+    "LAB-TF-036",
+    "LAB-TF-037",
+    "LAB-TF-038",
+    "LAB-TF-039"
+  ],
+  "cases_removed": [],
+  "cases": {
+    "LAB-FFT-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-FFT-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-FFT-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 12,
+      "changed": []
+    },
+    "LAB-FFT-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-FFT-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-FFT-006": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-FFT-007": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 7,
+      "changed": []
+    },
+    "LAB-FFT-008": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 22,
+      "changed": []
+    },
+    "LAB-FIT-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-FIT-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-FIT-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-FRQ-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-FRQ-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-FRQ-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 12,
+      "changed": []
+    },
+    "LAB-FRQ-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": [
+        {
+          "check": "frequency error, Hann-weighted fit (default)",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            5.410818175732857e-07,
+            5.410818175732857e-07
+          ],
+          "bound": [
+            1.2071714570842105e-05,
+            1.2071714570842112e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: statistical_k_sigma * std",
+            "analyzer_tolerances.values: statistical_k_sigma * std"
+          ]
+        },
+        {
+          "check": "frequency error, unweighted fit",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.5575931178755127e-07,
+            3.5575931178755127e-07
+          ],
+          "bound": [
+            7.886990679529304e-06,
+            7.886990679529295e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: statistical_k_sigma * std",
+            "analyzer_tolerances.values: statistical_k_sigma * std"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-FRQ-006": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 12,
+      "changed": [
+        {
+          "check": "H2 strongest: dominant frequency",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            -7.442777070449502e-09,
+            -1.3542805887533244e-09
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-007": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": [
+        {
+          "check": "sawtooth 55 Hz (100 harmonics): fundamental",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.3810279186339644e-07,
+            1.3375971434692534e-07
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        },
+        {
+          "check": "triangle 440 Hz (odd harmonics to 49): fundamental",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            -2.624182923397093e-09,
+            1.5376447218311597e-12
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-008": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": [
+        {
+          "check": "dominant frequency is the 2nd harmonic",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            7.744232316416409e-07,
+            7.592282265072359e-07
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-009": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": [
+        {
+          "check": "fundamental",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.1796113931955327e-10,
+            3.4577785682143694e-09
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-010": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 7,
+      "changed": [
+        {
+          "check": "THD with hint 200 Hz",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.8000000004148481,
+            0.8000000004148479
+          ],
+          "bound": [
+            1.8000000000000002e-09,
+            1.8000000000000002e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected"
+          ]
+        },
+        {
+          "check": "hint 200 Hz: fundamental",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.925222563650045e-09,
+            3.93713931024421e-09
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-FRQ-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-FRQ-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-FRQ-N04": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-FRQ-N05": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-INT-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 5,
+      "changed": []
+    },
+    "LAB-INT-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 5,
+      "changed": []
+    },
+    "LAB-INT-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-INT-N04": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-INT-N05": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 8,
+      "changed": []
+    },
+    "LAB-INT-N06": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-IO-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-IO-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 8,
+      "changed": []
+    },
+    "LAB-LAT-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 8,
+      "changed": []
+    },
+    "LAB-LAT-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-006": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-LAT-007": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-LAT-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-N04": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 5,
+      "changed": []
+    },
+    "LAB-LAT-N05": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-LVL-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-LVL-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-LVL-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-LVL-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-LVL-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-LVL-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-LVL-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-LVL-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 11,
+      "changed": []
+    },
+    "LAB-TF-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": []
+    },
+    "LAB-TF-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": []
+    },
+    "LAB-TF-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 16,
+      "changed": []
+    },
+    "LAB-TF-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 7,
+      "changed": []
+    },
+    "LAB-TF-006": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": []
+    },
+    "LAB-TF-007": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": []
+    },
+    "LAB-TF-008": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": []
+    },
+    "LAB-TF-009": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 40,
+      "changed": []
+    },
+    "LAB-TF-010": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": []
+    },
+    "LAB-TF-011": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 12,
+      "changed": []
+    },
+    "LAB-TF-012": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": []
+    },
+    "LAB-TF-013": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": []
+    },
+    "LAB-TF-014": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": []
+    },
+    "LAB-TF-015": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": []
+    },
+    "LAB-TF-016": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 11,
+      "changed": []
+    },
+    "LAB-TF-017": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": []
+    },
+    "LAB-TF-018": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 11,
+      "changed": []
+    },
+    "LAB-TF-019": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": []
+    },
+    "LAB-TF-020": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-TF-021": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": []
+    },
+    "LAB-TF-022": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 7,
+      "changed": []
+    },
+    "LAB-TF-023": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 5,
+      "changed": []
+    },
+    "LAB-TF-024": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 8,
+      "changed": [
+        {
+          "check": "biquad: classification",
+          "change": "removed"
+        },
+        {
+          "check": "biquad: classification (unverified deterministic repeat, D8)",
+          "change": "added"
+        },
+        {
+          "check": "biquad: level test evaluated and not exceeded",
+          "change": "added"
+        },
+        {
+          "check": "biquad: repeat status",
+          "change": "added"
+        }
+      ]
+    },
+    "LAB-TF-025": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-TF-026": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 38,
+      "changed": [
+        {
+          "check": "D = 37, ir-ramp: value = D mod P = 37",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            9.592326932761353e-13,
+            9.592326932761353e-13
+          ],
+          "bound": [
+            0.0006518986469044032,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        },
+        {
+          "check": "D = 37, phase-difference: value = D mod P = 37",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.055333763768431e-13,
+            3.055333763768431e-13
+          ],
+          "bound": [
+            0.0006518986469044032,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        },
+        {
+          "check": "D = 4133, ir-ramp: value = D mod P = 37",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            9.592326932761353e-13,
+            9.592326932761353e-13
+          ],
+          "bound": [
+            0.0006518986469044032,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        },
+        {
+          "check": "D = 4133, phase-difference: value = D mod P = 37",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.055333763768431e-13,
+            3.055333763768431e-13
+          ],
+          "bound": [
+            0.0006518986469044032,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        },
+        {
+          "check": "D = 8229, ir-ramp: value = D mod P = 37",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            9.592326932761353e-13,
+            9.592326932761353e-13
+          ],
+          "bound": [
+            0.0006518986469044032,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        },
+        {
+          "check": "D = 8229, phase-difference: value = D mod P = 37",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.055333763768431e-13,
+            3.055333763768431e-13
+          ],
+          "bound": [
+            0.0006518986469044032,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        },
+        {
+          "check": "aperiodic D = 37, ir-ramp: value = D",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.064126647383091e-11,
+            2.064126647383091e-11
+          ],
+          "bound": [
+            0.010430378350470452,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        },
+        {
+          "check": "aperiodic D = 37, phase-difference: value = D",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.2950530365051236e-12,
+            2.2950530365051236e-12
+          ],
+          "bound": [
+            0.010430378350470452,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        },
+        {
+          "check": "aperiodic D = 4133, ir-ramp: value = D",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.1827872842550278e-11,
+            2.1827872842550278e-11
+          ],
+          "bound": [
+            0.010430378350470452,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        },
+        {
+          "check": "aperiodic D = 4133, phase-difference: value = D",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.637978807091713e-12,
+            3.637978807091713e-12
+          ],
+          "bound": [
+            0.010430378350470452,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        },
+        {
+          "check": "aperiodic D = 8229, ir-ramp: value = D",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.1827872842550278e-11,
+            2.1827872842550278e-11
+          ],
+          "bound": [
+            0.010430378350470452,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        },
+        {
+          "check": "aperiodic D = 8229, phase-difference: value = D",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.637978807091713e-12,
+            3.637978807091713e-12
+          ],
+          "bound": [
+            0.010430378350470452,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-027": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": [
+        {
+          "check": "default grid: phase-difference value = D",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.4551915228366852e-11,
+            1.4551915228366852e-11
+          ],
+          "bound": [
+            0.04172151340188181,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        },
+        {
+          "check": "revision-1 grid: phase-difference value is the alias D - N = -15536",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.637978807091713e-12,
+            3.637978807091713e-12
+          ],
+          "bound": [
+            0.010430378350470452,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-028": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 39,
+      "changed": [
+        {
+          "check": "periodic P = 1001, D = 500 > P/4: IR ramp not qualified (assignment ambiguous, E3)",
+          "change": "added"
+        },
+        {
+          "check": "periodic P = 1001, D = 500: IR-ramp delay +500 (not -501)",
+          "change": "removed"
+        },
+        {
+          "check": "periodic P = 1001, D = 500: IR-ramp delay +500 (not -501), computed values",
+          "change": "added"
+        }
+      ]
+    },
+    "LAB-TF-029": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 8,
+      "changed": []
+    },
+    "LAB-TF-030": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-TF-031": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 42,
+      "changed": [
+        {
+          "check": "Fs = 192000: group delay 11 samples = 11/Fs s",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.3891340334970526e-18,
+            1.3891340334970526e-18
+          ],
+          "bound": [
+            3.3953054526271e-09,
+            5.208333333333333e-12
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples / Fs"
+          ]
+        },
+        {
+          "check": "Fs = 44100: group delay 11 samples = 11/Fs s",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            6.071532165918825e-18,
+            6.071532165918825e-18
+          ],
+          "bound": [
+            1.4782282242730232e-08,
+            2.2675736961451245e-11
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples / Fs"
+          ]
+        },
+        {
+          "check": "Fs = 96000: group delay 11 samples = 11/Fs s",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.778268066994105e-18,
+            2.778268066994105e-18
+          ],
+          "bound": [
+            6.7906109052542e-09,
+            1.0416666666666666e-11
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples / Fs"
+          ]
+        },
+        {
+          "check": "P = 1001: IR ramp flags itself - wrap sensitivity above the ramp bound (|h(P/2)| = 3.6e-9)",
+          "change": "removed"
+        },
+        {
+          "check": "P = 1001: IR ramp not qualified as a whole (|h(P/2)| = 3.6e-9)",
+          "change": "added"
+        },
+        {
+          "check": "P = 1001: no unqualified bin carries a reported group delay",
+          "change": "added"
+        },
+        {
+          "check": "P = 1001: raw IR-ramp values preserved on every computed bin",
+          "change": "added"
+        },
+        {
+          "check": "P = 1001: reported wrap sensitivity covers the actual IR-ramp error",
+          "change": "removed"
+        },
+        {
+          "check": "P = 3000: IR ramp qualified on every computed bin (response decays within P/4)",
+          "change": "added"
+        },
+        {
+          "check": "P = 3000: IR-ramp wrap sensitivity within the ramp bound (response decays within P/4)",
+          "change": "removed"
+        },
+        {
+          "check": "P = 4095: IR ramp qualified on every computed bin (response decays within P/4)",
+          "change": "added"
+        },
+        {
+          "check": "P = 4095: IR-ramp wrap sensitivity within the ramp bound (response decays within P/4)",
+          "change": "removed"
+        },
+        {
+          "check": "P = 4800: IR ramp qualified on every computed bin (response decays within P/4)",
+          "change": "added"
+        },
+        {
+          "check": "P = 4800: IR-ramp wrap sensitivity within the ramp bound (response decays within P/4)",
+          "change": "removed"
+        }
+      ]
+    },
+    "LAB-TF-032": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 11,
+      "changed": [
+        {
+          "check": "D = 1023 < P/4: phase-difference value",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.2737367544323206e-13,
+            2.2737367544323206e-13
+          ],
+          "bound": [
+            0.0006518986469044032,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        },
+        {
+          "check": "D = 1023: IR ramp gives 1023 (signed representative modulo P)",
+          "change": "removed"
+        },
+        {
+          "check": "D = 1023: IR ramp gives 1023 (signed representative modulo P), computed values",
+          "change": "added"
+        },
+        {
+          "check": "D = 1023: IR-ramp qualification (inside P/4)",
+          "change": "added"
+        },
+        {
+          "check": "D = 2047: IR ramp gives 2047 (signed representative modulo P)",
+          "change": "removed"
+        },
+        {
+          "check": "D = 2047: IR ramp gives 2047 (signed representative modulo P), computed values",
+          "change": "added"
+        },
+        {
+          "check": "D = 2047: IR-ramp qualification (beyond P/4)",
+          "change": "added"
+        },
+        {
+          "check": "D = 2048: IR ramp gives -2048 (signed representative modulo P)",
+          "change": "removed"
+        },
+        {
+          "check": "D = 2048: IR ramp gives -2048 (signed representative modulo P), computed values",
+          "change": "added"
+        },
+        {
+          "check": "D = 2048: IR-ramp qualification (beyond P/4)",
+          "change": "added"
+        }
+      ]
+    },
+    "LAB-TF-033": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 27,
+      "changed": [
+        {
+          "check": "all-pass r 0.999: IR ramp flags itself - wrap sensitivity above the ramp bound (response longer than P/4)",
+          "change": "removed"
+        },
+        {
+          "check": "all-pass r 0.999: IR ramp not qualified as a whole (response longer than P/4)",
+          "change": "added"
+        },
+        {
+          "check": "all-pass r 0.999: no unqualified bin carries a reported group delay",
+          "change": "added"
+        },
+        {
+          "check": "all-pass r 0.999: raw IR-ramp values preserved on every computed bin",
+          "change": "added"
+        },
+        {
+          "check": "all-pass r 0.999: reported wrap sensitivity covers the actual IR-ramp error",
+          "change": "removed"
+        },
+        {
+          "check": "notch Q 50: IR ramp flags itself - wrap sensitivity above the ramp bound (response longer than P/4)",
+          "change": "removed"
+        },
+        {
+          "check": "notch Q 50: IR ramp not qualified as a whole (response longer than P/4)",
+          "change": "added"
+        },
+        {
+          "check": "notch Q 50: no unqualified bin carries a reported group delay",
+          "change": "added"
+        },
+        {
+          "check": "notch Q 50: raw IR-ramp values preserved on every computed bin",
+          "change": "added"
+        },
+        {
+          "check": "notch Q 50: reported wrap sensitivity covers the actual IR-ramp error",
+          "change": "removed"
+        },
+        {
+          "check": "peaking Q 30: IR ramp flags itself - wrap sensitivity above the ramp bound (response longer than P/4)",
+          "change": "removed"
+        },
+        {
+          "check": "peaking Q 30: IR ramp not qualified as a whole (response longer than P/4)",
+          "change": "added"
+        },
+        {
+          "check": "peaking Q 30: no unqualified bin carries a reported group delay",
+          "change": "added"
+        },
+        {
+          "check": "peaking Q 30: raw IR-ramp values preserved on every computed bin",
+          "change": "added"
+        },
+        {
+          "check": "peaking Q 30: reported wrap sensitivity covers the actual IR-ramp error",
+          "change": "removed"
+        }
+      ]
+    },
+    "LAB-TF-034": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 22,
+      "changed": []
+    },
+    "LAB-TF-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-N04": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-N05": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-N06": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 8,
+      "changed": []
+    },
+    "LAB-TF-N07": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 17,
+      "changed": []
+    },
+    "LAB-TF-N08": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-TF-N09": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 5,
+      "changed": []
+    },
+    "LAB-TF-N10": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 14,
+      "changed": []
+    },
+    "LAB-THD-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-THD-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-THD-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": [
+        {
+          "check": "THD",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.002236067977394541,
+            0.002236067977394649
+          ],
+          "bound": [
+            1e-05,
+            1e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: inharmonic_leakage_rel",
+            "analyzer_tolerances.values: inharmonic_leakage_rel"
+          ]
+        },
+        {
+          "check": "THD+N",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.0024999999999031674,
+            0.0024999999999034826
+          ],
+          "bound": [
+            1e-05,
+            1e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: inharmonic_leakage_rel",
+            "analyzer_tolerances.values: inharmonic_leakage_rel"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": [
+        {
+          "check": "THD+N",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.0001277050175930307,
+            0.00012770501765444405
+          ],
+          "bound": [
+            0.021106717125852315,
+            0.021106717125852315
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: statistical_k_sigma * std",
+            "analyzer_tolerances.values: statistical_k_sigma * std"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": [
+        {
+          "check": "THD",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.1384507521771784,
+            0.13845075217717823
+          ],
+          "bound": [
+            1.1384507521771784e-09,
+            1.1384507521771784e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected"
+          ]
+        },
+        {
+          "check": "THD+N",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.13845075217717842,
+            0.1384507521771782
+          ],
+          "bound": [
+            2.384507521771783e-09,
+            2.384507521771783e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thdn_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thdn_relative * expected"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-006": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": [
+        {
+          "check": "THD",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.0037416573867748108,
+            0.0037416573867741824
+          ],
+          "bound": [
+            1.003741657386774e-09,
+            1.003741657386774e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected"
+          ]
+        },
+        {
+          "check": "THD+N",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.0037416573867750727,
+            0.003741657386774533
+          ],
+          "bound": [
+            1.0374165738677395e-09,
+            1.0374165738677395e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thdn_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thdn_relative * expected"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-007": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 7,
+      "changed": [
+        {
+          "check": "excluded harmonic power ratio",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.01647306343253997,
+            0.016473063432538983
+          ],
+          "bound": [
+            0.0007028397761077443,
+            0.0007028397761077443
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: estimate_leakage_factor * leakage",
+            "analyzer_tolerances.values: estimate_leakage_factor * leakage"
+          ]
+        },
+        {
+          "check": "full-band THD estimate",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.8010029942441884,
+            0.8010029942441885
+          ],
+          "bound": [
+            9.022874302773123e-06,
+            9.022874302773123e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: max(estimate_leakage_factor * leakage, estimate_rel_floor)",
+            "analyzer_tolerances.values: max(estimate_leakage_factor * leakage, estimate_rel_floor)"
+          ]
+        },
+        {
+          "check": "limited-order THD (orders 2..50)",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.7906533585305354,
+            0.7906533585305361
+          ],
+          "bound": [
+            1.7906533586986965e-09,
+            1.7906533586986965e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-008": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": [
+        {
+          "check": "clean: noise contamination of the estimate",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.603459066696612e-21,
+            1.4105897859738678e-21
+          ],
+          "bound": [
+            1e-12,
+            1e-12
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: numerical_contamination_max",
+            "analyzer_tolerances.values: numerical_contamination_max"
+          ]
+        },
+        {
+          "check": "labelling does not change limited-order THD",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.7906533586986836,
+            0.7906533586986838
+          ],
+          "bound": [
+            1.7906533586986965e-09,
+            1.7906533586986965e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected"
+          ]
+        },
+        {
+          "check": "sigma 0.01: noise power in the integration windows",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.8917586775091654e-06,
+            2.8917586776208962e-06
+          ],
+          "bound": [
+            0.05020757117025661,
+            0.05020757117025661
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: statistical_k_sigma * std",
+            "analyzer_tolerances.values: statistical_k_sigma * std"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-THD-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-THD-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    }
+  }
+}

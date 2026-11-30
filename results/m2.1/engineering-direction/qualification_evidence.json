@@ -1,0 +1,748 @@
+{
+ "configuration": {
+  "version": "4.0.0",
+  "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"
+ },
+ "limits": {
+  "max_ir_ramp_wrap_sensitivity_samples": 1e-06,
+  "gd_absolute_numerical_accuracy_samples": 1e-06,
+  "gd_ir_ramp_samples": 1e-06
+ },
+ "devices": {
+  "peaking 1 kHz Q 1.41, P 4096 (clean)": {
+   "qualification": {
+    "status": "qualified",
+    "bins_evaluated": 2049,
+    "bins_qualified": 2049,
+    "bins_unqualified": 0,
+    "max_wrap_bound_samples": 5.178719694623626e-10
+   },
+   "max_error_all_bins": 3.170708140487477e-11,
+   "max_error_qualified_bins": 3.170708140487477e-11,
+   "max_error_unqualified_bins": null,
+   "bins_with_s_at_most_1e-6": 2049,
+   "max_error_on_bins_with_s_at_most_1e-6": 3.170708140487477e-11,
+   "max_ratio_error_over_s (observation)": 100.3695652173913,
+   "s_le_w_on_every_bin": true
+  },
+  "peaking 1 kHz Q 1.41, P 4096, float32-quantised stimulus and capture": {
+   "qualification": {
+    "status": "unqualified",
+    "bins_evaluated": 2049,
+    "bins_qualified": 0,
+    "bins_unqualified": 2049,
+    "max_wrap_bound_samples": 0.002851532959436939
+   },
+   "max_error_all_bins": 8.2168065081413e-05,
+   "max_error_qualified_bins": null,
+   "max_error_unqualified_bins": 8.2168065081413e-05,
+   "bins_with_s_at_most_1e-6": 17,
+   "max_error_on_bins_with_s_at_most_1e-6": 3.697596041263296e-05,
+   "max_ratio_error_over_s (observation)": 411.1880832904163,
+   "s_le_w_on_every_bin": true
+  },
+  "RBJ low-pass 2 kHz Q 10 (LAB-TF-010 device), P 4096": {
+   "qualification": {
+    "status": "unqualified",
+    "bins_evaluated": 2017,
+    "bins_qualified": 0,
+    "bins_unqualified": 2017,
+    "max_wrap_bound_samples": 8874.303170556825
+   },
+   "max_error_all_bins": 0.0001542417027663289,
+   "max_error_qualified_bins": null,
+   "max_error_unqualified_bins": 0.0001542417027663289,
+   "bins_with_s_at_most_1e-6": 0,
+   "max_error_on_bins_with_s_at_most_1e-6": null,
+   "max_ratio_error_over_s (observation)": 0.00013516822193660778,
+   "s_le_w_on_every_bin": true
+  },
+  "RBJ notch Q 2, zero at bin 85.001 (LAB-TF-039 device)": {
+   "qualification": {
+    "status": "partially_qualified",
+    "bins_evaluated": 2049,
+    "bins_qualified": 2048,
+    "bins_unqualified": 1,
+    "max_wrap_bound_samples": 1.2982510327025135e-05
+   },
+   "max_error_all_bins": 8.330866821637528e-05,
+   "max_error_qualified_bins": 3.816964522229682e-10,
+   "max_error_unqualified_bins": 8.330866821637528e-05,
+   "bins_with_s_at_most_1e-6": 2049,
+   "max_error_on_bins_with_s_at_most_1e-6": 8.330866821637528e-05,
+   "max_ratio_error_over_s (observation)": 168.29347826086956,
+   "s_le_w_on_every_bin": true
+  }
+ },
+ "fixtures": {
+  "LAB-TF-010": {
+   "verdict": "PASS",
+   "checks": 10,
+   "absolute_accuracy_checks": 0,
+   "max_absolute_error_samples": null,
+   "measurements": {
+    "Q = 10: phase_segments": 1,
+    "Q = 10: max_complex_error_rel": 2.8151457473232177e-14,
+    "Q = 10: gd_phase_difference_impl_error_samples": 3.814906029964149e-11,
+    "Q = 10: gd_phase_difference_discretisation_samples": 0.3524935347954852,
+    "Q = 10: gd_phase_difference_total_error_samples": 0.3524935348069391,
+    "Q = 10: gd_bins_evaluated": 1203,
+    "Q = 10: gd_ir_ramp_error_samples": 1.5832722720376946e-07,
+    "Q = 10: gd_ir_ramp_qualification": "unqualified",
+    "reference_gain_at_f0_db": 19.99999999999998
+   }
+  },
+  "LAB-TF-026": {
+   "verdict": "PASS",
+   "checks": 38,
+   "absolute_accuracy_checks": 12,
+   "max_absolute_error_samples": 2.1827872842550278e-11,
+   "measurements": {
+    "D=37 phase-difference": {
+     "method": "phase-difference",
+     "applicable": true,
+     "bins_reported": 2047,
+     "absolute": false,
+     "modulus_samples": 4096.0,
+     "representative_range_samples": [
+      -1024.0,
+      1024.0
+     ],
+     "min_samples": 36.999999999999694,
+     "max_samples": 37.000000000000284,
+     "bin_width_hz": 11.71875,
+     "bin_width_rad_per_sample": 0.0015339807878856412,
+     "resolution_note": "central difference over two bins; discretisation error (dw^2/6) x third derivative of the phase, and no value where an adjacent phase step exceeds max_phase_step_rad",
+     "capture_window_samples": null,
+     "basis": "periodic estimate: steady-state data determine delay only modulo 4096 samples (D, D + 4096, D + 8192 are indistinguishable); an absolute delay needs time-domain evidence from an aperiodic capture",
+     "error_budget": {
+      "implementation": {
+       "definition": "computed central difference minus the exact central difference of the phase of H on the same grid",
+       "phase_error_sensitivity_samples_per_rad": 651.8986469044033,
+       "note": "a phase error of d rad per bin moves tau by up to d N / (2 pi) samples, so a finer grid is more sensitive to the same phase error"
+      },
+      "discretisation": {
+       "definition": "exact central difference minus the true derivative: (dw^2 / 6) x (third derivative of the phase) + O(dw^4), dw = 2 pi / N",
+       "estimated": false
+      },
+      "total": {
+       "definition": "implementation + discretisation + measurement noise, bias and drift",
+       "estimated": false,
+       "note": "no measurement accuracy is claimed by the analyzer (uncertainty not_estimated; M2.10)"
+      }
+     },
+     "qualification": {
+      "status": "not_required",
+      "basis": "phase-difference values exist only where every adjacent phase step is resolved (|tau| < N/4); outside that range no value is reported"
+     }
+    },
+    "D=37 ir-ramp": {
+     "method": "ir-ramp",
+     "applicable": true,
+     "bins_reported": 2049,
+     "absolute": false,
+     "modulus_samples": 4096.0,
+     "representative_range_samples": [
+      -2048.0,
+      2048.0
+     ],
+     "min_samples": 36.99999999999904,
+     "max_samples": 37.000000000000846,
+     "bin_width_hz": 11.71875,
+     "bin_width_rad_per_sample": 0.0015339807878856412,
+     "resolution_note": "exact for a response inside the buffer; needs every bin valid; rounding error grows near response nulls (about 1/|H|^2), so a finer grid with a bin closer to a null shows a larger error there",
+     "capture_window_samples": null,
+     "basis": "periodic estimate: steady-state data determine delay only modulo 4096 samples (D, D + 4096, D + 8192 are indistinguishable); an absolute delay needs time-domain evidence from an aperiodic capture",
+     "midpoint_sample": {
+      "index": 2048,
+      "assigned_time": -2048,
+      "note": "for even N the sample at N/2 is equally +N/2 or -N/2",
+      "energy_fraction": 1.7071992016889426e-35
+     },
+     "error_budget": {
+      "implementation": {
+       "definition": "rounding of Re{DFT(t h) / DFT(h)}, of order eps sum|t h(t)| / |H| plus a 1/|H|^2 term; largest near response nulls"
+      },
+      "discretisation": {
+       "definition": "none for a response inside the buffer (exact logarithmic derivative)"
+      },
+      "time_aliasing": {
+       "definition": "periodic and Welch data: response beyond the buffer folds onto it; see the qualification (wrap sensitivity)"
+      },
+      "total": {
+       "definition": "implementation + discretisation + measurement noise, bias and drift",
+       "estimated": false,
+       "note": "no measurement accuracy is claimed by the analyzer (uncertainty not_estimated; M2.10)"
+      }
+     },
+     "wrap_sensitivity_samples": 2.3021584638627246e-12,
+     "wrap_sensitivity_note": "per bin |tau(centred) - tau(samples beyond N/4 moved by one period)| <= wrap bound N ||h(|t| > N/4)||_1 / |H_k|; qualification diagnostics, not error bounds",
+     "qualification": {
+      "status": "qualified",
+      "criterion": "wrap bound N ||h(|t| > N/4)||_1 / |H_k| <= max_ir_ramp_wrap_sensitivity_samples",
+      "limit_samples": 1e-06,
+      "bins_evaluated": 2049,
+      "bins_qualified": 2049,
+      "bins_unqualified": 0,
+      "max_wrap_bound_samples": 3.193206398777508e-11,
+      "statement": "qualification criterion, not an error bound: unqualified bins carry no group-delay value (raw values kept); qualified bins can still be wrong by a whole-period fold, which the data cannot reveal (absolute: false)"
+     }
+    },
+    "D=4133 phase-difference": {
+     "method": "phase-difference",
+     "applicable": true,
+     "bins_reported": 2047,
+     "absolute": false,
+     "modulus_samples": 4096.0,
+     "representative_range_samples": [
+      -1024.0,
+      1024.0
+     ],
+     "min_samples": 36.999999999999694,
+     "max_samples": 37.000000000000284,
+     "bin_width_hz": 11.71875,
+     "bin_width_rad_per_sample": 0.0015339807878856412,
+     "resolution_note": "central difference over two bins; discretisation error (dw^2/6) x third derivative of the phase, and no value where an adjacent phase step exceeds max_phase_step_rad",
+     "capture_window_samples": null,
+     "basis": "periodic estimate: steady-state data determine delay only modulo 4096 samples (D, D + 4096, D + 8192 are indistinguishable); an absolute delay needs time-domain evidence from an aperiodic capture",
+     "error_budget": {
+      "implementation": {
+       "definition": "computed central difference minus the exact central difference of the phase of H on the same grid",
+       "phase_error_sensitivity_samples_per_rad": 651.8986469044033,
+       "note": "a phase error of d rad per bin moves tau by up to d N / (2 pi) samples, so a finer grid is more sensitive to the same phase error"
+      },
+      "discretisation": {
+       "definition": "exact central difference minus the true derivative: (dw^2 / 6) x (third derivative of the phase) + O(dw^4), dw = 2 pi / N",
+       "estimated": false
+      },
+      "total": {
+       "definition": "implementation + discretisation + measurement noise, bias and drift",
+       "estimated": false,
+       "note": "no measurement accuracy is claimed by the analyzer (uncertainty not_estimated; M2.10)"
+      }
+     },
+     "qualification": {
+      "status": "not_required",
+      "basis": "phase-difference values exist only where every adjacent phase step is resolved (|tau| < N/4); outside that range no value is reported"
+     }
+    },
+    "D=4133 ir-ramp": {
+     "method": "ir-ramp",
+     "applicable": true,
+     "bins_reported": 2049,
+     "absolute": false,
+     "modulus_samples": 4096.0,
+     "representative_range_samples": [
+      -2048.0,
+      2048.0
+     ],
+     "min_samples": 36.99999999999904,
+     "max_samples": 37.000000000000846,
+     "bin_width_hz": 11.71875,
+     "bin_width_rad_per_sample": 0.0015339807878856412,
+     "resolution_note": "exact for a response inside the buffer; needs every bin valid; rounding error grows near response nulls (about 1/|H|^2), so a finer grid with a bin closer to a null shows a larger error there",
+     "capture_window_samples": null,
+     "basis": "periodic estimate: steady-state data determine delay only modulo 4096 samples (D, D + 4096, D + 8192 are indistinguishable); an absolute delay needs time-domain evidence from an aperiodic capture",
+     "midpoint_sample": {
+      "index": 2048,
+      "assigned_time": -2048,
+      "note": "for even N the sample at N/2 is equally +N/2 or -N/2",
+      "energy_fraction": 1.7071992016889426e-35
+     },
+     "error_budget": {
+      "implementation": {
+       "definition": "rounding of Re{DFT(t h) / DFT(h)}, of order eps sum|t h(t)| / |H| plus a 1/|H|^2 term; largest near response nulls"
+      },
+      "discretisation": {
+       "definition": "none for a response inside the buffer (exact logarithmic derivative)"
+      },
+      "time_aliasing": {
+       "definition": "periodic and Welch data: response beyond the buffer folds onto it; see the qualification (wrap sensitivity)"
+      },
+      "total": {
+       "definition": "implementation + discretisation + measurement noise, bias and drift",
+       "estimated": false,
+       "note": "no measurement accuracy is claimed by the analyzer (uncertainty not_estimated; M2.10)"
+      }
+     },
+     "wrap_sensitivity_samples": 2.3021584638627246e-12,
+     "wrap_sensitivity_note": "per bin |tau(centred) - tau(samples beyond N/4 moved by one period)| <= wrap bound N ||h(|t| > N/4)||_1 / |H_k|; qualification diagnostics, not error bounds",
+     "qualification": {
+      "status": "qualified",
+      "criterion": "wrap bound N ||h(|t| > N/4)||_1 / |H_k| <= max_ir_ramp_wrap_sensitivity_samples",
+      "limit_samples": 1e-06,
+      "bins_evaluated": 2049,
+      "bins_qualified": 2049,
+      "bins_unqualified": 0,
+      "max_wrap_bound_samples": 3.193206398777508e-11,
+      "statement": "qualification criterion, not an error bound: unqualified bins carry no group-delay value (raw values kept); qualified bins can still be wrong by a whole-period fold, which the data cannot reveal (absolute: false)"
+     }
+    },
+    "D=8229 phase-difference": {
+     "method": "phase-difference",
+     "applicable": true,
+     "bins_reported": 2047,
+     "absolute": false,
+     "modulus_samples": 4096.0,
+     "representative_range_samples": [
+      -1024.0,
+      1024.0
+     ],
+     "min_samples": 36.999999999999694,
+     "max_samples": 37.000000000000284,
+     "bin_width_hz": 11.71875,
+     "bin_width_rad_per_sample": 0.0015339807878856412,
+     "resolution_note": "central difference over two bins; discretisation error (dw^2/6) x third derivative of the phase, and no value where an adjacent phase step exceeds max_phase_step_rad",
+     "capture_window_samples": null,
+     "basis": "periodic estimate: steady-state data determine delay only modulo 4096 samples (D, D + 4096, D + 8192 are indistinguishable); an absolute delay needs time-domain evidence from an aperiodic capture",
+     "error_budget": {
+      "implementation": {
+       "definition": "computed central difference minus the exact central difference of the phase of H on the same grid",
+       "phase_error_sensitivity_samples_per_rad": 651.8986469044033,
+       "note": "a phase error of d rad per bin moves tau by up to d N / (2 pi) samples, so a finer grid is more sensitive to the same phase error"
+      },
+      "discretisation": {
+       "definition": "exact central difference minus the true derivative: (dw^2 / 6) x (third derivative of the phase) + O(dw^4), dw = 2 pi / N",
+       "estimated": false
+      },
+      "total": {
+       "definition": "implementation + discretisation + measurement noise, bias and drift",
+       "estimated": false,
+       "note": "no measurement accuracy is claimed by the analyzer (uncertainty not_estimated; M2.10)"
+      }
+     },
+     "qualification": {
+      "status": "not_required",
+      "basis": "phase-difference values exist only where every adjacent phase step is resolved (|tau| < N/4); outside that range no value is reported"
+     }
+    },
+    "D=8229 ir-ramp": {
+     "method": "ir-ramp",
+     "applicable": true,
+     "bins_reported": 2049,
+     "absolute": false,
+     "modulus_samples": 4096.0,
+     "representative_range_samples": [
+      -2048.0,
+      2048.0
+     ],
+     "min_samples": 36.99999999999904,
+     "max_samples": 37.000000000000846,
+     "bin_width_hz": 11.71875,
+     "bin_width_rad_per_sample": 0.0015339807878856412,
+     "resolution_note": "exact for a response inside the buffer; needs every bin valid; rounding error grows near response nulls (about 1/|H|^2), so a finer grid with a bin closer to a null shows a larger error there",
+     "capture_window_samples": null,
+     "basis": "periodic estimate: steady-state data determine delay only modulo 4096 samples (D, D + 4096, D + 8192 are indistinguishable); an absolute delay needs time-domain evidence from an aperiodic capture",
+     "midpoint_sample": {
+      "index": 2048,
+      "assigned_time": -2048,
+      "note": "for even N the sample at N/2 is equally +N/2 or -N/2",
+      "energy_fraction": 1.7071992016889426e-35
+     },
+     "error_budget": {
+      "implementation": {
+       "definition": "rounding of Re{DFT(t h) / DFT(h)}, of order eps sum|t h(t)| / |H| plus a 1/|H|^2 term; largest near response nulls"
+      },
+      "discretisation": {
+       "definition": "none for a response inside the buffer (exact logarithmic derivative)"
+      },
+      "time_aliasing": {
+       "definition": "periodic and Welch data: response beyond the buffer folds onto it; see the qualification (wrap sensitivity)"
+      },
+      "total": {
+       "definition": "implementation + discretisation + measurement noise, bias and drift",
+       "estimated": false,
+       "note": "no measurement accuracy is claimed by the analyzer (uncertainty not_estimated; M2.10)"
+      }
+     },
+     "wrap_sensitivity_samples": 2.3021584638627246e-12,
+     "wrap_sensitivity_note": "per bin |tau(centred) - tau(samples beyond N/4 moved by one period)| <= wrap bound N ||h(|t| > N/4)||_1 / |H_k|; qualification diagnostics, not error bounds",
+     "qualification": {
+      "status": "qualified",
+      "criterion": "wrap bound N ||h(|t| > N/4)||_1 / |H_k| <= max_ir_ramp_wrap_sensitivity_samples",
+      "limit_samples": 1e-06,
+      "bins_evaluated": 2049,
+      "bins_qualified": 2049,
+      "bins_unqualified": 0,
+      "max_wrap_bound_samples": 3.193206398777508e-11,
+      "statement": "qualification criterion, not an error bound: unqualified bins carry no group-delay value (raw values kept); qualified bins can still be wrong by a whole-period fold, which the data cannot reveal (absolute: false)"
+     }
+    }
+   }
+  },
+  "LAB-TF-027": {
+   "verdict": "PASS",
+   "checks": 9,
+   "absolute_accuracy_checks": 2,
+   "max_absolute_error_samples": 1.4551915228366852e-11,
+   "measurements": {
+    "revision1_grid": {
+     "method": "phase-difference",
+     "applicable": true,
+     "bins_reported": 32767,
+     "absolute": false,
+     "modulus_samples": 65536.0,
+     "representative_range_samples": [
+      -16384.0,
+      16384.0
+     ],
+     "min_samples": -15536.000000000004,
+     "max_samples": -15535.999999999998,
+     "bin_width_hz": 0.732421875,
+     "bin_width_rad_per_sample": 9.587379924285257e-05,
+     "resolution_note": "central difference over two bins; discretisation error (dw^2/6) x third derivative of the phase, and no value where an adjacent phase step exceeds max_phase_step_rad",
+     "capture_window_samples": [
+      -1024,
+      60000
+     ],
+     "basis": "the capture window extends beyond the representative range of this method at this DFT length: values are known only modulo N",
+     "error_budget": {
+      "implementation": {
+       "definition": "computed central difference minus the exact central difference of the phase of H on the same grid",
+       "phase_error_sensitivity_samples_per_rad": 10430.378350470453,
+       "note": "a phase error of d rad per bin moves tau by up to d N / (2 pi) samples, so a finer grid is more sensitive to the same phase error"
+      },
+      "discretisation": {
+       "definition": "exact central difference minus the true derivative: (dw^2 / 6) x (third derivative of the phase) + O(dw^4), dw = 2 pi / N",
+       "estimated": false
+      },
+      "total": {
+       "definition": "implementation + discretisation + measurement noise, bias and drift",
+       "estimated": false,
+       "note": "no measurement accuracy is claimed by the analyzer (uncertainty not_estimated; M2.10)"
+      }
+     },
+     "qualification": {
+      "status": "not_required",
+      "basis": "phase-difference values exist only where every adjacent phase step is resolved (|tau| < N/4); outside that range no value is reported"
+     }
+    },
+    "default_grid": {
+     "method": "phase-difference",
+     "applicable": true,
+     "bins_reported": 131071,
+     "absolute": true,
+     "modulus_samples": null,
+     "representative_range_samples": [
+      -65536.0,
+      65536.0
+     ],
+     "min_samples": 49999.999999999985,
+     "max_samples": 50000.000000000015,
+     "bin_width_hz": 0.18310546875,
+     "bin_width_rad_per_sample": 2.3968449810713143e-05,
+     "resolution_note": "central difference over two bins; discretisation error (dw^2/6) x third derivative of the phase, and no value where an adjacent phase step exceeds max_phase_step_rad",
+     "capture_window_samples": [
+      -1024,
+      60000
+     ],
+     "basis": "aperiodic linear deconvolution: every component of a complete capture lies in the window [-len x, len y), which lies inside the representative range",
+     "error_budget": {
+      "implementation": {
+       "definition": "computed central difference minus the exact central difference of the phase of H on the same grid",
+       "phase_error_sensitivity_samples_per_rad": 41721.51340188181,
+       "note": "a phase error of d rad per bin moves tau by up to d N / (2 pi) samples, so a finer grid is more sensitive to the same phase error"
+      },
+      "discretisation": {
+       "definition": "exact central difference minus the true derivative: (dw^2 / 6) x (third derivative of the phase) + O(dw^4), dw = 2 pi / N",
+       "estimated": false
+      },
+      "total": {
+       "definition": "implementation + discretisation + measurement noise, bias and drift",
+       "estimated": false,
+       "note": "no measurement accuracy is claimed by the analyzer (uncertainty not_estimated; M2.10)"
+      }
+     },
+     "qualification": {
+      "status": "not_required",
+      "basis": "phase-difference values exist only where every adjacent phase step is resolved (|tau| < N/4); outside that range no value is reported"
+     }
+    }
+   }
+  },
+  "LAB-TF-031": {
+   "verdict": "PASS",
+   "checks": 42,
+   "absolute_accuracy_checks": 0,
+   "max_absolute_error_samples": null,
+   "measurements": {
+    "P = 1001: phase_segments": 1,
+    "P = 1001: max_complex_error_rel": 3.6817264641325515e-14,
+    "P = 1001: gd_phase_difference_impl_error_samples": 2.2213342276700132e-12,
+    "P = 1001: gd_phase_difference_discretisation_samples": 0.3244403398616136,
+    "P = 1001: gd_phase_difference_total_error_samples": 0.32444033986284815,
+    "P = 1001: gd_bins_evaluated": 499,
+    "P = 1001: ir_ramp_qualification": {
+     "status": "unqualified",
+     "criterion": "wrap bound N ||h(|t| > N/4)||_1 / |H_k| <= max_ir_ramp_wrap_sensitivity_samples",
+     "limit_samples": 1e-06,
+     "bins_evaluated": 501,
+     "bins_qualified": 0,
+     "bins_unqualified": 501,
+     "max_wrap_bound_samples": 0.3318163766083925,
+     "statement": "qualification criterion, not an error bound: unqualified bins carry no group-delay value (raw values kept); qualified bins can still be wrong by a whole-period fold, which the data cannot reveal (absolute: false)"
+    },
+    "P = 1001: ir_ramp_actual_error_max_samples": 2.838247038550179e-05,
+    "P = 1001: ir_ramp_actual_error_max_on_qualified_bins": null,
+    "P = 1001: ir_ramp_actual_error_over_wrap_sensitivity_max (observation, not a bound)": 0.019598495631706396,
+    "P = 4095: phase_segments": 1,
+    "P = 4095: max_complex_error_rel": 3.356579659545743e-14,
+    "P = 4095: gd_phase_difference_impl_error_samples": 1.5443646361745778e-11,
+    "P = 4095: gd_phase_difference_discretisation_samples": 0.020106767761417288,
+    "P = 4095: gd_phase_difference_total_error_samples": 0.02010676776668774,
+    "P = 4095: gd_bins_evaluated": 2046,
+    "P = 4095: gd_ir_ramp_error_samples": 2.843947299879801e-11,
+    "P = 4095: gd_ir_ramp_qualification": "qualified",
+    "P = 4095: ir_ramp_qualification": {
+     "status": "qualified",
+     "criterion": "wrap bound N ||h(|t| > N/4)||_1 / |H_k| <= max_ir_ramp_wrap_sensitivity_samples",
+     "limit_samples": 1e-06,
+     "bins_evaluated": 2048,
+     "bins_qualified": 2048,
+     "bins_unqualified": 0,
+     "max_wrap_bound_samples": 4.619243260381744e-10,
+     "statement": "qualification criterion, not an error bound: unqualified bins carry no group-delay value (raw values kept); qualified bins can still be wrong by a whole-period fold, which the data cannot reveal (absolute: false)"
+    },
+    "P = 4095: ir_ramp_actual_error_max_samples": 2.843947299879801e-11,
+    "P = 4095: ir_ramp_actual_error_max_on_qualified_bins": 2.843947299879801e-11,
+    "P = 4095: ir_ramp_actual_error_over_wrap_sensitivity_max (observation, not a bound)": 193.1090909090909,
+    "P = 4800: phase_segments": 1,
+    "P = 4800: max_complex_error_rel": 2.3028388995798303e-14,
+    "P = 4800: gd_phase_difference_impl_error_samples": 1.403765992336048e-11,
+    "P = 4800: gd_phase_difference_discretisation_samples": 0.014644052481289194,
+    "P = 4800: gd_phase_difference_total_error_samples": 0.014644052472979396,
+    "P = 4800: gd_bins_evaluated": 2399,
+    "P = 4800: gd_ir_ramp_error_samples": 3.213340704633083e-11,
+    "P = 4800: gd_ir_ramp_qualification": "qualified",
+    "P = 4800: ir_ramp_qualification": {
+     "status": "qualified",
+     "criterion": "wrap bound N ||h(|t| > N/4)||_1 / |H_k| <= max_ir_ramp_wrap_sensitivity_samples",
+     "limit_samples": 1e-06,
+     "bins_evaluated": 2401,
+     "bins_qualified": 2401,
+     "bins_unqualified": 0,
+     "max_wrap_bound_samples": 5.849700820200577e-10,
+     "statement": "qualification criterion, not an error bound: unqualified bins carry no group-delay value (raw values kept); qualified bins can still be wrong by a whole-period fold, which the data cannot reveal (absolute: false)"
+    },
+    "P = 4800: ir_ramp_actual_error_max_samples": 3.213340704633083e-11,
+    "P = 4800: ir_ramp_actual_error_max_on_qualified_bins": 3.213340704633083e-11,
+    "P = 4800: ir_ramp_actual_error_over_wrap_sensitivity_max (observation, not a bound)": 603.126582278481,
+    "P = 3000: phase_segments": 1,
+    "P = 3000: max_complex_error_rel": 2.6756426334721742e-14,
+    "P = 3000: gd_phase_difference_impl_error_samples": 1.0041675824190577e-11,
+    "P = 3000: gd_phase_difference_discretisation_samples": 0.03733393370200844,
+    "P = 3000: gd_phase_difference_total_error_samples": 0.0373339336992089,
+    "P = 3000: gd_bins_evaluated": 1499,
+    "P = 3000: gd_ir_ramp_error_samples": 2.986411118399701e-11,
+    "P = 3000: gd_ir_ramp_qualification": "qualified",
+    "P = 3000: ir_ramp_qualification": {
+     "status": "qualified",
+     "criterion": "wrap bound N ||h(|t| > N/4)||_1 / |H_k| <= max_ir_ramp_wrap_sensitivity_samples",
+     "limit_samples": 1e-06,
+     "bins_evaluated": 1501,
+     "bins_qualified": 1501,
+     "bins_unqualified": 0,
+     "max_wrap_bound_samples": 7.493121499650268e-08,
+     "statement": "qualification criterion, not an error bound: unqualified bins carry no group-delay value (raw values kept); qualified bins can still be wrong by a whole-period fold, which the data cannot reveal (absolute: false)"
+    },
+    "P = 3000: ir_ramp_actual_error_max_samples": 2.986411118399701e-11,
+    "P = 3000: ir_ramp_actual_error_max_on_qualified_bins": 2.986411118399701e-11,
+    "P = 3000: ir_ramp_actual_error_over_wrap_sensitivity_max (observation, not a bound)": 0.1534132588415741
+   }
+  },
+  "LAB-TF-033": {
+   "verdict": "PASS",
+   "checks": 27,
+   "absolute_accuracy_checks": 0,
+   "max_absolute_error_samples": null,
+   "measurements": {
+    "peaking Q 30: phase_segments": 1,
+    "peaking Q 30: max_complex_error_rel": 1.1806576895212687e-13,
+    "peaking Q 30: gd_phase_difference_impl_error_samples": 3.90159016205871e-11,
+    "peaking Q 30: gd_phase_difference_discretisation_samples": 45.47995309833465,
+    "peaking Q 30: gd_phase_difference_total_error_samples": 45.479953098315036,
+    "peaking Q 30: gd_bins_evaluated": 2047,
+    "peaking Q 30: ir_ramp_qualification": {
+     "status": "unqualified",
+     "criterion": "wrap bound N ||h(|t| > N/4)||_1 / |H_k| <= max_ir_ramp_wrap_sensitivity_samples",
+     "limit_samples": 1e-06,
+     "bins_evaluated": 2049,
+     "bins_qualified": 0,
+     "bins_unqualified": 2049,
+     "max_wrap_bound_samples": 1664.1797197942315,
+     "statement": "qualification criterion, not an error bound: unqualified bins carry no group-delay value (raw values kept); qualified bins can still be wrong by a whole-period fold, which the data cannot reveal (absolute: false)"
+    },
+    "peaking Q 30: ir_ramp_actual_error_max_samples": 27.65789397423626,
+    "peaking Q 30: ir_ramp_actual_error_max_on_qualified_bins": null,
+    "peaking Q 30: ir_ramp_actual_error_over_wrap_sensitivity_max (observation, not a bound)": 98.48405695236767,
+    "peaking Q 30: bins_conditioned": 2049,
+    "all-pass r 0.999: phase_segments": 3,
+    "all-pass r 0.999: max_complex_error_rel": 2.933903953131199e-13,
+    "all-pass r 0.999: gd_phase_difference_impl_error_samples": 8.077449820120819e-11,
+    "all-pass r 0.999: gd_phase_difference_discretisation_samples": 45.043814457592504,
+    "all-pass r 0.999: gd_phase_difference_total_error_samples": 45.04381445767328,
+    "all-pass r 0.999: gd_bins_evaluated": 2044,
+    "all-pass r 0.999: ir_ramp_qualification": {
+     "status": "unqualified",
+     "criterion": "wrap bound N ||h(|t| > N/4)||_1 / |H_k| <= max_ir_ramp_wrap_sensitivity_samples",
+     "limit_samples": 1e-06,
+     "bins_evaluated": 2049,
+     "bins_qualified": 0,
+     "bins_unqualified": 2049,
+     "max_wrap_bound_samples": 3272.2598410327355,
+     "statement": "qualification criterion, not an error bound: unqualified bins carry no group-delay value (raw values kept); qualified bins can still be wrong by a whole-period fold, which the data cannot reveal (absolute: false)"
+    },
+    "all-pass r 0.999: ir_ramp_actual_error_max_samples": 1074.5235661853349,
+    "all-pass r 0.999: ir_ramp_actual_error_max_on_qualified_bins": null,
+    "all-pass r 0.999: ir_ramp_actual_error_over_wrap_sensitivity_max (observation, not a bound)": 196.47768489674502,
+    "all-pass r 0.999: bins_conditioned": 2049,
+    "notch Q 50: phase_segments": 2,
+    "notch Q 50: max_complex_error_rel": 2.8889326455440556e-14,
+    "notch Q 50: gd_phase_difference_impl_error_samples": 9.015366231324151e-11,
+    "notch Q 50: gd_phase_difference_discretisation_samples": 1.0377283535566022,
+    "notch Q 50: gd_phase_difference_total_error_samples": 1.0377283534664485,
+    "notch Q 50: gd_bins_evaluated": 2045,
+    "notch Q 50: ir_ramp_qualification": {
+     "status": "unqualified",
+     "criterion": "wrap bound N ||h(|t| > N/4)||_1 / |H_k| <= max_ir_ramp_wrap_sensitivity_samples",
+     "limit_samples": 1e-06,
+     "bins_evaluated": 2049,
+     "bins_qualified": 0,
+     "bins_unqualified": 2049,
+     "max_wrap_bound_samples": 23.985020703910397,
+     "statement": "qualification criterion, not an error bound: unqualified bins carry no group-delay value (raw values kept); qualified bins can still be wrong by a whole-period fold, which the data cannot reveal (absolute: false)"
+    },
+    "notch Q 50: ir_ramp_actual_error_max_samples": 0.0046880018196588935,
+    "notch Q 50: ir_ramp_actual_error_max_on_qualified_bins": null,
+    "notch Q 50: ir_ramp_actual_error_over_wrap_sensitivity_max (observation, not a bound)": 0.35111597005558853,
+    "notch Q 50: bins_conditioned": 2049
+   }
+  },
+  "LAB-TF-035": {
+   "verdict": "PASS",
+   "checks": 4,
+   "absolute_accuracy_checks": 0,
+   "max_absolute_error_samples": null,
+   "measurements": {
+    "documented grid N = 2^16": {
+     "n_fft": 65536,
+     "worst_error_samples": 1.0958039808883768e-07,
+     "worst_bin": 1365,
+     "worst_bin_hz": 999.755859375,
+     "worst_bin_from_zero_bins": -0.33333333333325754,
+     "abs_H_db_at_worst_bin": -52.22135133338032,
+     "max_error_away_from_the_two_bins_samples": 5.058069518781849e-09,
+     "error_at_1004.8828125_hz": 2.0509105524979532e-10,
+     "qualification": "not_required"
+    },
+    "default grid": {
+     "n_fft": 131072,
+     "worst_error_samples": 1.2836063945087517e-06,
+     "worst_bin": 2731,
+     "worst_bin_hz": 1000.1220703125,
+     "worst_bin_from_zero_bins": 0.3333333333334849,
+     "abs_H_db_at_worst_bin": -58.24351319994303,
+     "max_error_away_from_the_two_bins_samples": 5.433244609776011e-08,
+     "error_at_1004.8828125_hz": 2.049915792667889e-10,
+     "qualification": "not_required"
+    }
+   }
+  },
+  "LAB-TF-037": {
+   "verdict": "PASS",
+   "checks": 9,
+   "absolute_accuracy_checks": 0,
+   "max_absolute_error_samples": null,
+   "measurements": {
+    "echo 537": {
+     "qualification": {
+      "status": "qualified",
+      "criterion": "wrap bound N ||h(|t| > N/4)||_1 / |H_k| <= max_ir_ramp_wrap_sensitivity_samples",
+      "limit_samples": 1e-06,
+      "bins_evaluated": 2049,
+      "bins_qualified": 2049,
+      "bins_unqualified": 0,
+      "max_wrap_bound_samples": 8.608616266391114e-11,
+      "statement": "qualification criterion, not an error bound: unqualified bins carry no group-delay value (raw values kept); qualified bins can still be wrong by a whole-period fold, which the data cannot reveal (absolute: false)"
+     },
+     "raw_error_samples": 1.6643753042444587e-10
+    },
+    "echo 1537": {
+     "qualification": {
+      "status": "unqualified",
+      "criterion": "wrap bound N ||h(|t| > N/4)||_1 / |H_k| <= max_ir_ramp_wrap_sensitivity_samples",
+      "limit_samples": 1e-06,
+      "bins_evaluated": 2049,
+      "bins_qualified": 0,
+      "bins_unqualified": 2049,
+      "max_wrap_bound_samples": 4096.000000000086,
+      "statement": "qualification criterion, not an error bound: unqualified bins carry no group-delay value (raw values kept); qualified bins can still be wrong by a whole-period fold, which the data cannot reveal (absolute: false)"
+     },
+     "raw_error_samples": 1.752823663991876e-09
+    }
+   }
+  },
+  "LAB-TF-038": {
+   "verdict": "PASS",
+   "checks": 9,
+   "absolute_accuracy_checks": 0,
+   "max_absolute_error_samples": null,
+   "measurements": {
+    "fold": {
+     "qualification": {
+      "status": "qualified",
+      "criterion": "wrap bound N ||h(|t| > N/4)||_1 / |H_k| <= max_ir_ramp_wrap_sensitivity_samples",
+      "limit_samples": 1e-06,
+      "bins_evaluated": 2049,
+      "bins_qualified": 2049,
+      "bins_unqualified": 0,
+      "max_wrap_bound_samples": 7.78458110293307e-11,
+      "statement": "qualification criterion, not an error bound: unqualified bins carry no group-delay value (raw values kept); qualified bins can still be wrong by a whole-period fold, which the data cannot reveal (absolute: false)"
+     },
+     "max_deviation_from_absolute_device_samples": 4096.000000000001
+    },
+    "comb": {
+     "qualification": {
+      "status": "unqualified",
+      "criterion": "wrap bound N ||h(|t| > N/4)||_1 / |H_k| <= max_ir_ramp_wrap_sensitivity_samples",
+      "limit_samples": 1e-06,
+      "bins_evaluated": 2049,
+      "bins_qualified": 0,
+      "bins_unqualified": 2049,
+      "max_wrap_bound_samples": 14387.368280153509,
+      "statement": "qualification criterion, not an error bound: unqualified bins carry no group-delay value (raw values kept); qualified bins can still be wrong by a whole-period fold, which the data cannot reveal (absolute: false)"
+     },
+     "raw_error_samples": 3552.001763087077
+    }
+   }
+  },
+  "LAB-TF-039": {
+   "verdict": "PASS",
+   "checks": 4,
+   "absolute_accuracy_checks": 0,
+   "max_absolute_error_samples": null,
+   "measurements": {
+    "qualification": {
+     "status": "partially_qualified",
+     "criterion": "wrap bound N ||h(|t| > N/4)||_1 / |H_k| <= max_ir_ramp_wrap_sensitivity_samples",
+     "limit_samples": 1e-06,
+     "bins_evaluated": 2049,
+     "bins_qualified": 2048,
+     "bins_unqualified": 1,
+     "max_wrap_bound_samples": 1.2982510327025135e-05,
+     "statement": "qualification criterion, not an error bound: unqualified bins carry no group-delay value (raw values kept); qualified bins can still be wrong by a whole-period fold, which the data cannot reveal (absolute: false)"
+    },
+    "unqualified_bins": [
+     85
+    ],
+    "abs_H_db_at_unqualified_bins": [
+     -86.52260389278453
+    ],
+    "raw_error_at_unqualified_bins_samples": [
+     8.330866821637528e-05
+    ],
+    "max_error_qualified_bins_samples": 3.816964522229682e-10
+   }
+  }
+ }
+}
