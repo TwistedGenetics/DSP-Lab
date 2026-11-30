@@ -199,6 +199,31 @@ def cmd_latency(args: argparse.Namespace, argv: list[str]) -> int:
     return report["summary"]["exit_code"]
 
 
+def cmd_transfer(args: argparse.Namespace, argv: list[str]) -> int:
+    from dsp_lab.io import read_wav
+    from dsp_lab.reporting.report import build_report, utc_now
+    from dsp_lab.runner.transfer_cmd import analyse_transfer
+    started = utc_now()
+    stim, cap = read_wav(args.stimulus), read_wav(args.capture)
+    opt = {name: (read_wav(getattr(args, name)) if getattr(args, name) else None)
+           for name in ("noise", "repeat", "level_stimulus", "level_capture")}
+    if (opt["level_stimulus"] is None) != (opt["level_capture"] is None):
+        raise MeasurementError("BAD_ARGUMENT", "--level-stimulus and --level-capture must be given together")
+    out = Path(args.out_dir) if args.out_dir else (Path(args.json).parent if args.json else None)
+    stem = Path(args.json).stem if args.json else "transfer"
+    results = analyse_transfer(stim, cap, mode=args.mode, channel=args.channel, period=args.period,
+                               beta=args.beta, group_delay_method=args.group_delay_method,
+                               sweep_harmonics=args.sweep_harmonics, out_dir=out, stem=stem, **opt)
+    inputs = {"stimulus": _file_input(stim), "capture": _file_input(cap)}
+    inputs.update({k: _file_input(v) for k, v in opt.items() if v is not None})
+    report = build_report("analyse", results, argv=argv, started_utc=started, inputs=inputs)
+    _print_summary(report)
+    json_path = args.json or (str(out / "transfer.json") if out else None)
+    html_path = args.html or (str(out / "transfer.html") if out else None)
+    _write_outputs(report, json_path, html_path)
+    return report["summary"]["exit_code"]
+
+
 def cmd_report(args: argparse.Namespace, argv: list[str]) -> int:
     from dsp_lab.reporting import html as html_mod
     from dsp_lab.reporting.report import load_report
@@ -317,6 +342,31 @@ def build_parser() -> argparse.ArgumentParser:
     lt.add_argument("--json")
     lt.add_argument("--html")
     lt.set_defaults(func=cmd_latency)
+
+    tr = sub.add_parser("transfer", help="transfer function, phase, group delay and impulse response from a "
+                                         "stimulus WAV and a capture WAV (M2.1)")
+    tr.add_argument("stimulus")
+    tr.add_argument("capture")
+    tr.add_argument("--mode", choices=["aperiodic", "periodic", "cross-spectral", "impulse"], default="aperiodic",
+                    help="aperiodic: deterministic stimulus with silent tail (default); periodic: periodic stimulus, "
+                         "capture = warm-up + whole periods (needs --period); cross-spectral: Welch H1/H2 for noisy "
+                         "or random-stimulus captures; impulse: single-impulse stimulus, direct IR")
+    tr.add_argument("--period", type=int, help="period in samples (periodic mode)")
+    tr.add_argument("--channel", type=int, default=0)
+    tr.add_argument("--noise", help="noise-only capture (same length): SNR mask and noise-referenced truncation check")
+    tr.add_argument("--repeat", help="second capture of the same stimulus (time-variance test)")
+    tr.add_argument("--level-stimulus", help="the stimulus at a second level (level test; with --level-capture)")
+    tr.add_argument("--level-capture", help="the capture at the second level")
+    tr.add_argument("--sweep-harmonics", action="store_true",
+                    help="use negative-time energy of the sweep deconvolution as nonlinearity evidence "
+                         "(exponential sweep, high-SNR capture only)")
+    tr.add_argument("--beta", type=_nonneg_float,
+                    help="deconvolution regularisation (default: configuration method_defaults.transfer)")
+    tr.add_argument("--group-delay-method", choices=["phase-difference", "ir-ramp"])
+    tr.add_argument("--out-dir", help="write transfer.json, transfer.html and the .npy arrays here")
+    tr.add_argument("--json")
+    tr.add_argument("--html")
+    tr.set_defaults(func=cmd_transfer)
 
     r = sub.add_parser("report", help="re-render HTML from a JSON report")
     r.add_argument("input")

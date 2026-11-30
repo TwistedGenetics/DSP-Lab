@@ -284,6 +284,14 @@ def tf_integer_delay() -> CaseBody:
                      TK("abs", "exact_float_abs", "s", "D / Fs computed in float64"), "37 / 48000"),
                ir_check("direct impulse IR", d.causal, want),
                ir_check("deconvolved IR", dc.causal, want, dc.diagnostics["regularization_bias_max_valid"])]
+    # stimulus impulse at index 100: time zero is the stimulus, the pre-stimulus samples are kept
+    x2 = impulse_stimulus(L_IMP, 100)
+    d2 = impulse.direct_impulse(x2, P.delay(x2, D), FS)
+    checks += [exact("impulse at index 100: IR peak time re the stimulus", d2.diagnostics["peak_time_samples"], D,
+                     "samples"),
+               exact("impulse at index 100: pre-stimulus samples preserved", int(d2.acausal.size), 100, "samples"),
+               exact("impulse at index 100: raw capture kept whole with t = 0 at index 100",
+                     (int(d2.raw.size), d2.raw_t0_index, float(d2.raw[100 + D])) == (L_IMP, 100, 1.0), True)]
     return CaseBody({"device": f"y[n] = x[n - {D}]", "fs": FS}, checks, {"x": x}, measurements=meas)
 
 
@@ -740,6 +748,12 @@ def tf_wrong_rate() -> CaseBody:
 
 # ============================================================================ fixtures 24 - 25 (applicability)
 
+def _test(assessment: linearity.LinearityAssessment, name: str, key: str) -> Any:
+    """A test result of the assessment, or None when the evidence is missing
+    (a missing test is reported as a failed check, never as an exception)."""
+    return (assessment.tests.get(name) or {}).get(key)
+
+
 def _sweep_pair(device, levels=(1.0, 0.1)) -> tuple[transfer.TransferEstimate, ...]:
     x = _sweep(1 << 15, 50.0, 20000.0, 0.5, 1024, 4096)
     e_a = transfer.estimate_aperiodic(levels[0] * x, device(levels[0] * x, 0), FS)
@@ -761,13 +775,13 @@ def tf_nonlinear() -> CaseBody:
                                      sweep_ir=impulse.deconvolve(e_a))
     checks = [exact("biquad: classification", res["lti"].classification, linearity.LTI_CONSISTENT),
               exact("tanh: classification", res["tanh"].classification, linearity.LEVEL_DEPENDENT),
-              exact("tanh: level test exceeded", res["tanh"].tests["level"]["exceeded"], True),
+              exact("tanh: level test exceeded", _test(res["tanh"], "level", "exceeded"), True),
               exact("tanh: sweep harmonic (negative-time) energy above the limit",
-                    res["tanh"].tests["sweep_harmonics"]["exceeded"], True),
+                    _test(res["tanh"], "sweep_harmonics", "exceeded"), True),
               exact("tanh: statement names the best linear approximation",
                     "best linear approximation" in res["tanh"].statement, True),
               exact("biquad: sweep harmonic energy within the limit",
-                    res["lti"].tests["sweep_harmonics"]["exceeded"], False)]
+                    _test(res["lti"], "sweep_harmonics", "exceeded"), False)]
     return CaseBody({"devices": ["RBJ peaking (LTI control)", "tanh(x)/1 soft clipper"],
                      "stimulus": "faded sweep 50 Hz - 20 kHz at 0.5 and 0.05 peak", "fs": FS}, checks, {},
                     measurements={k: v.to_dict() for k, v in res.items()})
@@ -781,7 +795,7 @@ def tf_time_varying() -> CaseBody:
     res = linearity.assess(repeat_pair=(lfo[0], lfo[1]), level_pair=(lfo[0], lfo[2]), levels_db=(-6.02, -26.02))
     nores = linearity.assess(level_pair=(lfo[0], lfo[2]))
     checks = [exact("classification", res.classification, linearity.TIME_VARYING),
-              exact("repeat test exceeded", res.tests["repeat"]["exceeded"], True),
+              exact("repeat test exceeded", _test(res, "repeat", "exceeded"), True),
               exact("without a repeat pair the analyzer does not claim LTI", nores.classification,
                     linearity.NOT_EVALUATED)]
     return CaseBody({"device": "gain LFO 2 Hz, depth 0.2; repeat starts at a different LFO phase", "fs": FS},

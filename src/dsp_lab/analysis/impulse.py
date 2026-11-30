@@ -12,7 +12,7 @@ Method (revision 1); derivations in docs/MEASUREMENT_MATHEMATICS.md, "M2.1".
   stimulus and response spectra:
       H_reg[k] = Y[k] conj(X[k]) / (|X[k]|^2 + beta max|X|^2),   h = IDFT(H_reg).
   Tikhonov (zeroth-order) regularisation after Kirkeby & Nelson (JAES 1999).
-  beta = 0 is allowed only when every bin carries stimulus energy. The
+  beta = 0 is allowed only when every bin passes the validity masks. The
   regularisation bias max |beta max|X|^2 / (|X|^2 + beta max|X|^2)| over the
   valid bins is reported, so a regularised IR is never presented as unbiased.
   Aperiodic estimates use N >= len(x) + len(y), so the circular buffer splits
@@ -132,9 +132,12 @@ def deconvolve(est: transfer.TransferEstimate, *, beta: float | None = None,
     Y = est.response_spectrum
     p = np.abs(X) ** 2
     pmax = float(np.max(p))
-    if b == 0.0 and np.any(p == 0.0):
+    if b == 0.0 and not np.all(est.magnitude_valid):
+        # Not merely |X| == 0: a masked bin may hold rounding-level stimulus energy (~1e-14 of
+        # the maximum), and dividing by it would turn rounding noise into the IR (finding F1).
         raise MeasurementError(errors.INSUFFICIENT_EXCITATION,
-                               "unregularised deconvolution needs stimulus energy in every bin; use beta > 0")
+                               "unregularised deconvolution (beta = 0) needs every bin validly excited; "
+                               f"{int(np.count_nonzero(~est.magnitude_valid))} bins are masked; use beta > 0")
     denom = p + b * pmax
     Hreg = Y * np.conj(X) / denom
     valid = est.magnitude_valid

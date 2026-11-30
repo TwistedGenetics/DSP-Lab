@@ -9,6 +9,9 @@
 #   614ab90 (before the measurement configuration existed) on the same runner
 #   and requires every one of its checks to have an identical tolerance,
 #   expected value and verdict with the current code.
+# M2.1: the matrix also runs the M2.1 lab cases (LAB-TF-*) and tests through the
+#   same scripts, and re-runs every M1 case under configuration 1.0.0, requiring
+#   check-for-check identity with the default (2.0.0) run.
 #
 # Evidence (LAB-M1-008, growth and permission controls from the M1 acceptance
 # response): the `evidence` job commits the per-platform evidence to
@@ -103,6 +106,16 @@ jobs:
           PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
           "$PY" scripts/review/pre_config_equivalence.py "results/m1/${{ steps.tag.outputs.tag }}/validate-lab.json" \
             --commit "$PRE_CONFIG_COMMIT" --out "results/m1/${{ steps.tag.outputs.tag }}/config-equivalence.json"
+      - name: M1 cases identical under configurations 1.0.0 and the default 2.0.0 (M2.1)
+        shell: bash
+        run: |
+          PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
+          OUT="results/m1/${{ steps.tag.outputs.tag }}"
+          SEL=$("$PY" -c "from dsp_lab.runner import selftest; print(' '.join(c.case_id for c in selftest.select() if not c.case_id.startswith('LAB-TF-')))")
+          "$PY" -m dsp_lab --config 1.0.0 validate-lab --select $SEL --json "$OUT/validate-lab-m1-config-1.0.0.json" \
+            > "$OUT/validate-lab-m1-config-1.0.0.log" 2>&1
+          "$PY" scripts/review/compare_lab_checks.py "$OUT/validate-lab-m1-config-1.0.0.json" "$OUT/validate-lab.json" \
+            --out "$OUT/config-1.0.0-vs-default.json"
       - name: Record run metadata
         if: always()
         shell: bash

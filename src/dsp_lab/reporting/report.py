@@ -22,6 +22,7 @@ import numpy as np
 import scipy
 
 from dsp_lab import __version__, config
+from dsp_lab.errors import MeasurementError
 from dsp_lab.runner import policy
 
 SCHEMA_VERSION = "dsp-lab.report/2"
@@ -58,8 +59,11 @@ def limitations() -> list[str]:
         f"peak (secondary/main < {lat['max_secondary_ratio']:g}) and a pure-delay phase fit (weighted RMS residual <= "
         f"{lat['max_phase_residual_rad']:g} rad); otherwise ERROR. Weak echoes (below about -30 dB), delayed leakage, "
         "secondary paths and ringing below those thresholds pass undetected; band-pass stimuli without low-frequency "
-        "content are rejected as cycle-ambiguous. An independent impulse-response and residual-echo analyzer and group "
-        "delay versus frequency are M2 scope.",
+        "content are rejected as cycle-ambiguous. " + (
+            "An independent impulse-response and residual-echo analyzer and group delay versus frequency are M2 scope."
+            if not _transfer_limitations(cfg) else
+            "Impulse responses and group delay versus frequency are measured by the M2.1 transfer analyzer; "
+            "residual-echo detection is M2.2 scope."),
         f"Harmonic fits require N >= 2K+1, effective weighted observations >= {fit['min_effective_observation_factor']:g}"
         f"(2K+1), full numerical rank and condition number <= {fit['max_condition_number']:g}; violations are ERROR.",
         "Validity thresholds and method defaults are provisional engineering settings from the versioned measurement "
@@ -68,6 +72,39 @@ def limitations() -> list[str]:
         "a-priori numerical or statistical bounds documented per check.",
         "Thresholds labelled acceptance-draft-0.1 are proposals from docs/ACCEPTANCE_CRITERIA.md and are not owner-approved.",
         "Seeded noise uses NumPy's default_rng (PCG64); bit-identical streams are only guaranteed for the same NumPy version.",
+    ] + _transfer_limitations(cfg)
+
+
+def _transfer_limitations(cfg: config.MeasurementConfig) -> list[str]:
+    """M2.1 statements, present only when the configuration carries the
+    transfer settings (2.0.0 and later); 1.0.0 reports are unchanged."""
+    try:
+        tv = cfg.section_values("measurement_validity", "transfer")
+        tm = cfg.section_values("method_defaults", "transfer")
+    except MeasurementError:
+        return []
+    return [
+        "M2.1: transfer functions (DSP-001/002), group delay (DSP-004) and impulse responses (DSP-003) are measured "
+        "for linear time-invariant conditions only. H is reported only on bins that pass the validity masks "
+        f"(excitation >= {tv['excitation_threshold_db']:g} dB re max, response null < {tv['response_null_db']:g} dB "
+        f"re max for phase, coherence >= {tv['min_coherence']:g}, SNR >= {tv['min_snr_db']:g} dB with a noise "
+        "capture); masked bins carry no value. Phase is unwrapped only within contiguous valid runs and never across "
+        f"an unresolved step (> {tv['max_phase_step_rad']:.4g} rad).",
+        "M2.1: the phase-difference group delay has a discretisation error of (dw^2/6) times the third derivative of "
+        "the phase, which depends on the frequency resolution; the IR-ramp method is exact but needs a fully valid "
+        "spectrum. Echo detection with thresholds and false-positive rates is M2.2 scope; M2.1 shows echoes only in "
+        "the measured response.",
+        "M2.1: a transfer function of a nonlinear or time-varying device is labelled level_dependent (best linear "
+        "approximation at the stated level and stimulus) or time_varying; lti_consistent requires both a repeat and a "
+        "level test and is not a proof of linearity. Coherence is never used as linearity evidence. The sweep "
+        "negative-time test is noise-sensitive and opt-in.",
+        f"M2.1: deconvolution uses Tikhonov regularisation (beta = {tm['regularization_beta']:g} x max|X|^2 by "
+        "default); the resulting bias on valid bins is reported. Captures that end before the response decays are "
+        f"ERROR CAPTURE_TRUNCATED (tail <= {tv['capture_tail_max_db']:g} dB re peak, or <= noise + "
+        f"{tv['tail_above_noise_max_db']:g} dB with a noise capture); periodic captures whose periods differ by more "
+        f"than {tv['max_period_deviation_db']:g} dB are ERROR NON_STATIONARY; rate mismatches are never resampled.",
+        "M2.1 validity settings are provisional engineering judgement pending independent review; they are not "
+        "derived from an uncertainty budget (M2.10).",
     ]
 
 
