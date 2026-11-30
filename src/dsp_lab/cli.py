@@ -172,10 +172,11 @@ def cmd_analyse(args: argparse.Namespace, argv: list[str]) -> int:
     channels = None if args.channel == "all" else [int(args.channel)]
     contract = {k: v for k, v in (("length", args.expect_length), ("channels", args.expect_channels),
                                   ("rate", args.expect_rate)) if v is not None}
+    # --max-harmonic and --weighting are applied as recorded overrides of the
+    # active measurement configuration (see _apply_config), not passed here.
     results = analyse_audio(af, groups=groups, channels=channels, window=args.window,
                             band=tuple(args.band) if args.band else None, f0_hint=args.fundamental,
-                            max_harmonic=args.max_harmonic, weighting=args.weighting, a4_hz=args.a4, exp=exp,
-                            contract=contract or None)
+                            a4_hz=args.a4, exp=exp, contract=contract or None)
     report = build_report("analyse", results, argv=argv, started_utc=started, inputs={"file": _file_input(af)})
     _print_summary(report)
     _write_outputs(report, args.json, args.html)
@@ -189,9 +190,8 @@ def cmd_latency(args: argparse.Namespace, argv: list[str]) -> int:
     started = utc_now()
     exp = _expectations(args)
     stim, resp = read_wav(args.stimulus), read_wav(args.response)
-    results = analyse_latency(stim, resp, channel=args.channel, refine=not args.no_refine, exp=exp,
-                              max_phase_residual_rad=args.max_phase_residual,
-                              max_secondary_ratio=args.max_secondary_ratio)
+    # Threshold options are recorded overrides of the active configuration.
+    results = analyse_latency(stim, resp, channel=args.channel, refine=not args.no_refine, exp=exp)
     report = build_report("latency", results, argv=argv, started_utc=started,
                           inputs={"stimulus": _file_input(stim), "response": _file_input(resp)})
     _print_summary(report)
@@ -209,6 +209,30 @@ def cmd_report(args: argparse.Namespace, argv: list[str]) -> int:
     return int(report["summary"].get("exit_code", EXIT_ERROR))
 
 
+def cmd_config(args: argparse.Namespace, argv: list[str]) -> int:
+    from dsp_lab import config
+    from dsp_lab.reporting.report import sanitize
+    if args.action == "show":
+        print(json.dumps(sanitize(config.active().to_report()), indent=2, allow_nan=False))
+        return EXIT_PASS
+    if args.action == "list":
+        idx = config.read_index()
+        for e in idx["versions"]:
+            mark = "*" if e["version"] == idx["default"] else " "
+            print(f"{mark} {e['version']:<8} {e['sha256']}  {e['file']}  [{e.get('status', '')}]")
+        return EXIT_PASS
+    # verify: every released version loads and matches its recorded hash
+    rc = EXIT_PASS
+    for v in config.builtin_versions():
+        try:
+            c = config.load(v)
+            print(f"OK     {v}  {c.sha256}")
+        except MeasurementError as exc:
+            print(f"ERROR  {v}  {exc.code}: {exc.message}")
+            rc = EXIT_ERROR
+    return rc
+
+
 def cmd_env(args: argparse.Namespace, argv: list[str]) -> int:
     from dsp_lab.reporting.report import environment, sanitize
     print(json.dumps(sanitize(environment()), indent=2, allow_nan=False))
@@ -220,6 +244,9 @@ def cmd_env(args: argparse.Namespace, argv: list[str]) -> int:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="dsp-lab", description="Twisted Genetics DSP-Lab (M1 core).")
     p.add_argument("--version", action="version", version=f"dsp-lab {__version__}")
+    p.add_argument("--config", metavar="VERSION_OR_PATH",
+                   help="measurement configuration: a released version (e.g. 1.0.0; default: the index default) "
+                        "or a path to a configuration JSON file. Recorded in every report.")
     sub = p.add_subparsers(dest="command", required=True)
 
     v = sub.add_parser("validate-lab", help="run the lab self-validation suite (analytic + negative fixtures)")
@@ -253,11 +280,13 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--channel", default="all", help="channel index or 'all'")
     a.add_argument("--metrics", help="comma list of: integrity,levels,spectrum,frequency,distortion (default all)")
     a.add_argument("--window", default="hann", choices=["rectangular", "hann", "blackman-harris-4", "flattop"])
-    a.add_argument("--weighting", default="hann", choices=["hann", "none"], help="LS fit weights for frequency")
+    a.add_argument("--weighting", choices=["hann", "none"],
+                   help="LS fit weights (default: configuration method_defaults.harmonic_fit.weighting)")
     a.add_argument("--band", nargs=2, type=_nonneg_float, metavar=("LO_HZ", "HI_HZ"), help="THD/THD+N band (default 20 20000)")
     a.add_argument("--fundamental", type=_positive_float,
                    help="fundamental frequency hint (Hz): resolves an ambiguous or octave-uncertain fundamental")
-    a.add_argument("--max-harmonic", type=int, default=50)
+    a.add_argument("--max-harmonic", type=int,
+                   help="THD order cap (default: configuration method_defaults.distortion.max_harmonic)")
     a.add_argument("--a4", type=_positive_float, default=440.0, help="tuning reference for note names")
     a.add_argument("--expect-frequency", type=_positive_float)
     a.add_argument("--tolerance-cents", type=_nonneg_float)
@@ -277,10 +306,11 @@ def build_parser() -> argparse.ArgumentParser:
     lt.add_argument("--response", required=True)
     lt.add_argument("--channel", type=int, default=0)
     lt.add_argument("--no-refine", action="store_true", help="integer lag only (pure-delay checks still apply)")
-    lt.add_argument("--max-phase-residual", type=_positive_float, default=0.05,
-                    help="pure-delay model limit: weighted RMS phase residual in radians (default 0.05)")
-    lt.add_argument("--max-secondary-ratio", type=_positive_float, default=0.5,
-                    help="ambiguity limit: secondary/main correlation peak ratio (default 0.5)")
+    lt.add_argument("--max-phase-residual", type=_positive_float,
+                    help="pure-delay model limit: weighted RMS phase residual in radians "
+                         "(default: configuration, 0.05 in 1.0.0)")
+    lt.add_argument("--max-secondary-ratio", type=_positive_float,
+                    help="ambiguity limit: secondary/main correlation peak ratio (default: configuration, 0.5 in 1.0.0)")
     lt.add_argument("--declared-latency", type=_finite_float, help="declared latency in samples")
     lt.add_argument("--tolerance-samples", type=_nonneg_float)
     lt.add_argument("--json")
@@ -292,9 +322,40 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--html", required=True)
     r.set_defaults(func=cmd_report)
 
+    c = sub.add_parser("config", help="show, list or verify measurement configurations")
+    c.add_argument("action", choices=["show", "list", "verify"],
+                   help="show: active configuration (after --config); list: released versions; "
+                        "verify: check every released version against its recorded hash")
+    c.set_defaults(func=cmd_config)
+
     e = sub.add_parser("env", help="print environment / provenance JSON")
     e.set_defaults(func=cmd_env)
     return p
+
+
+# Command-line options that override a configuration setting (recorded in the
+# report's measurement_config.overrides).
+CONFIG_OVERRIDE_OPTIONS = {
+    "max_phase_residual": "measurement_validity.latency.max_phase_residual_rad",
+    "max_secondary_ratio": "measurement_validity.latency.max_secondary_ratio",
+    "max_harmonic": "method_defaults.distortion.max_harmonic",
+    "weighting": "method_defaults.harmonic_fit.weighting",
+}
+
+
+def _resolve_config(args: argparse.Namespace):
+    """Measurement configuration for this invocation: --config (or the index
+    default) plus any threshold options as recorded overrides."""
+    from dsp_lab import config, errors
+    cfg = config.load(getattr(args, "config", None))
+    overrides = {path: getattr(args, opt) for opt, path in CONFIG_OVERRIDE_OPTIONS.items()
+                 if getattr(args, opt, None) is not None}
+    if overrides:
+        try:
+            cfg = cfg.with_overrides(overrides)
+        except MeasurementError as exc:
+            raise MeasurementError(errors.BAD_THRESHOLD, exc.message) from None
+    return cfg
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -308,7 +369,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)  # usage errors exit 2 via argparse
     try:
-        return int(args.func(args, argv))
+        from dsp_lab import config
+        with config.use(_resolve_config(args)):  # restored afterwards (in-process callers, tests)
+            return int(args.func(args, argv))
     except MeasurementError as exc:
         print(f"ERROR {exc.code}: {exc.message}", file=sys.stderr)
         return EXIT_ERROR

@@ -1,0 +1,143 @@
+{
+  "schema": "dsp-lab.measurement-config/1",
+  "config_id": "dsp-lab-m1",
+  "version": "1.0.0",
+  "status": "provisional: engineering-judgement values accepted at source-review level (ChatGPT M1 acceptance response, 2026-11-30); product-owner approval pending",
+  "description": "Versioned measurement configuration for DSP-Lab M1. Every value that existed before configuration support is identical to the hard-coded default of commit 614ab90, so this version reproduces all earlier M1 results (verified in CI by re-running validate-lab with the 614ab90 code). New in this version, used only by the new checks LAB-FFT-008 and LAB-THD-008: analyzer_tolerances zero_power_abs, edge_rounding_ulps and numerical_contamination_max, and measurement_validity.thd_full_band_estimate (labelling of the full-band THD estimate; it changes no measured value). Changing any value requires a new version file and an entry in index.json (docs/MEASUREMENT_CONFIGURATION.md).",
+  "sections": {
+    "analyzer_tolerances": {
+      "purpose": "Mathematical tolerances used by the lab self-validation (validate-lab) to judge the analyzers against analytic references. They describe numerical accuracy of the lab, not products.",
+      "values": {
+        "frequency_cents": 0.0001,
+        "thd_floor_ratio": 1e-09,
+        "thd_relative": 1e-09,
+        "thdn_relative": 1e-08,
+        "harmonic_level_db": 1e-08,
+        "thd_db_abs": 1e-06,
+        "inharmonic_leakage_rel": 1e-05,
+        "direct_dft_abs": 1e-10,
+        "dirichlet_closed_form_abs": 1e-09,
+        "window_vs_scipy_abs": 1e-14,
+        "float64_sum_rel_tight": 1e-13,
+        "float64_sum_rel": 1e-12,
+        "phase_rounding_rel": 1e-10,
+        "exact_float_abs": 1e-15,
+        "bit_exact": 0.0,
+        "db_conversion_abs": 1e-12,
+        "level_error_db": 1e-09,
+        "float32_unit_roundoff": 5.960464477539063e-08,
+        "latency_integer_samples": 1e-09,
+        "latency_integer_ms": 1e-09,
+        "latency_fractional_samples": 1e-06,
+        "correlation_coefficient_abs": 1e-12,
+        "phase_residual_exact_rad": 1e-09,
+        "closed_form_metric_abs": 1e-09,
+        "broadband_secondary_ratio_max": 0.25,
+        "condition_number_abs": 0.001,
+        "band_edge_fraction_abs": 1e-12,
+        "peak_interpolation_bins": 0.25,
+        "statistical_k_sigma": 5.0,
+        "estimate_leakage_factor": 10.0,
+        "estimate_rel_floor": 1e-09,
+        "zero_power_abs": 1e-24,
+        "numerical_contamination_max": 1e-12,
+        "edge_rounding_ulps": 4.0
+      }
+    },
+    "measurement_validity": {
+      "purpose": "Thresholds that decide whether a measurement is valid at all; a violation is ERROR (or, for the full-band THD estimate, a NOT_VALID estimate status). Engineering judgement accepted as provisional defaults; they are not industry standards and not product acceptance criteria. The fundamental_inference group also holds the search parameters of the harmonic-comb inference so that the group can be reproduced as one unit.",
+      "latency": {
+        "max_secondary_ratio": 0.5,
+        "max_phase_residual_rad": 0.05,
+        "min_correlation": 0.5
+      },
+      "harmonic_fit": {
+        "max_condition_number": 1000000.0,
+        "min_effective_observation_factor": 2.0
+      },
+      "fundamental_inference": {
+        "tie_margin": 0.01,
+        "ambiguity_margin": 0.2,
+        "min_explained": 0.5,
+        "peak_threshold_db": -60.0,
+        "max_peaks": 40,
+        "max_divisor": 10,
+        "match_tol_bins": 0.25,
+        "hint_tolerance": 0.03,
+        "missing_level_db": -60.0,
+        "max_refine_orders": 20
+      },
+      "dominant_frequency": {
+        "min_power_fraction": 0.1
+      },
+      "thd_full_band_estimate": {
+        "max_noise_contamination": 0.1
+      }
+    },
+    "method_defaults": {
+      "purpose": "Default measurement-method parameters. They are not thresholds: they define what is measured (band, order cap, edge rule, fit weighting) and are recorded so that a result can be reproduced exactly.",
+      "harmonic_fit": {
+        "weighting": "hann"
+      },
+      "latency": {
+        "phase_fit_threshold_db": -20.0
+      },
+      "spectrum": {
+        "band_edge_mode": "fractional"
+      },
+      "distortion": {
+        "default_band_hz": [
+          20.0,
+          20000.0
+        ],
+        "max_harmonic": 50,
+        "excluded_order_half_width_bins": 3
+      }
+    },
+    "product_acceptance": {
+      "purpose": "Provisional engineering targets from docs/ACCEPTANCE_CRITERIA.md ('proposed transparent-mode target'). They are not universal release requirements and not industry certification standards. Character and vintage modes need their own approved targets; there is no blanket THD threshold. Owner approval is required before any profile or baseline is promoted.",
+      "status": "acceptance-draft-0.1 (provisional)",
+      "profiles": {
+        "transparent": {
+          "status": "draft targets (acceptance-draft-0.1), not owner-approved",
+          "gain_db": 0.01,
+          "tuning_cents": 0.1,
+          "latency_discrepancy_samples": 0.0,
+          "clean_oscillator_dbc": -90.0,
+          "invalid_samples": 0,
+          "targets_not_evaluated_in_m1": [
+            "MIDI timing: exact intended sample",
+            "transparent bypass: bit exact where contractual",
+            "deterministic null: investigate below -120 dBFS RMS",
+            "high-quality SRC: <0.01 dB passband ripple, >=100 dB stopband rejection",
+            "real-time allocations / blocking: zero",
+            "deadline misses: zero under defined workload",
+            "soak: 24 hours without crash"
+          ]
+        },
+        "modern": {
+          "status": "not defined; requires owner approval"
+        },
+        "character": {
+          "status": "not defined; requires owner approval"
+        },
+        "vintage": {
+          "status": "not defined; requires owner approval"
+        },
+        "hardware": {
+          "status": "not defined; requires owner approval"
+        }
+      }
+    },
+    "regression_comparison": {
+      "purpose": "Thresholds for comparing a run against an approved baseline (M5). No baselines exist in M1.",
+      "status": "not defined in M1",
+      "values": {}
+    },
+    "platform_numerical": {
+      "purpose": "Agreement required between platforms for the same lab commit (scripts/review/compare_platforms.py).",
+      "require_identical_verdicts": true,
+      "max_spread_fraction_of_tolerance": 0.1
+    }
+  }
+}

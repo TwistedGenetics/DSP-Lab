@@ -8,20 +8,33 @@ name = "dsp-lab"
 version = "0.2.0.dev0"
 description = "Twisted Genetics DSP-Lab: independent audio DSP measurement and regression laboratory (M1 core)."
 readme = "README.md"
-requires-python = ">=3.12"
-license = { text = "Proprietary - Twisted Genetics (licence to be confirmed by owner)" }
+# LAB-M1-009: Python 3.13 is the only supported series (reference patch in
+# .python-version). 3.12 is not claimed: it is not tested, and its dependency
+# closure differs (referencing needs typing-extensions below 3.13).
+requires-python = ">=3.13,<3.14"
+# LAB-M1-011: private and proprietary pending owner confirmation; no open-source
+# licence is granted. See LICENSE and docs/THIRD_PARTY_LICENSES.md.
+license = "LicenseRef-Proprietary-TwistedGenetics"
+license-files = ["LICENSE"]
 authors = [{ name = "Twisted Genetics" }]
-# Ranges here describe compatibility; the exact, reproducible environment is
-# requirements/runtime.lock.txt and requirements/dev.lock.txt.
+classifiers = [
+    "Private :: Do Not Upload",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+]
+# Exact pins: only these versions are validated. They must equal
+# requirements/runtime.in (enforced by tests/integration/test_dependency_locks.py);
+# the hashed, reproducible environment is requirements/*.lock.txt.
 dependencies = [
-    "numpy>=2.0,<3",
-    "scipy>=1.14,<2",
+    "numpy==2.5.3",
+    "scipy==1.18.1",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8",
-    "jsonschema>=4.20",
+    "pytest==9.1.1",
+    "jsonschema==4.26.0",
 ]
 
 [project.scripts]
@@ -29,6 +42,10 @@ dsp-lab = "dsp_lab.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+# Versioned measurement configurations (LAB-M1-012) ship with the package.
+dsp_lab = ["configs/*.json"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"

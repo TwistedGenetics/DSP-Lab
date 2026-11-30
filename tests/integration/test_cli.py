@@ -34,11 +34,18 @@ def test_validate_lab_records_provenance(full_validate_lab):
     _, report, _ = full_validate_lab
     env = report["environment"]
     assert env["packages"]["numpy"] and env["packages"]["scipy"]
-    assert report["invocation"]["reproduction_command"].startswith("python -m dsp_lab validate-lab")
+    # LAB-M1-012: the configuration version is pinned in the reproduction command
+    # and recorded with its hash and every setting.
+    mc = report["measurement_config"]
+    assert report["invocation"]["reproduction_command"].startswith(
+        f"python -m dsp_lab --config {mc['version']} validate-lab")
+    assert mc["source"].startswith("builtin:") and len(mc["sha256"]) == 64 and mc["overrides"] == []
+    assert mc["settings"]["measurement_validity"]["latency"]["max_phase_residual_rad"] == 0.05
     for r in report["results"]:
         assert r["provenance"]
         for c in r["checks"]:
             assert c["tolerance"]["justification"] and c["tolerance"]["profile"]
+            assert c["tolerance"]["category"] in ("analyzer_tolerance", "product_acceptance", "measurement_validity")
 
 
 def _write(path: Path, x: np.ndarray, fs: int = 48000) -> Path:

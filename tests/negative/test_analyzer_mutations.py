@@ -64,6 +64,29 @@ def _never_order_limited(*a, **k):
     return dataclasses.replace(ORIG_DIST(*a, **k), thd_is_order_limited=False)
 
 
+def _psd_odd_last_bin_not_doubled(x, fs, window_name="hann"):
+    s = ORIG_PSD(x, fs, window_name)
+    v = s.values.copy()
+    if s.length % 2 == 1:
+        v[-1] /= 2.0  # bug: odd-N last bin treated as a Nyquist bin
+    return spectrum.Spectrum(s.kind, s.frequencies_hz, v, s.sample_rate, s.length, s.window, s.bin_width_hz,
+                             s.coherent_gain, s.enbw_hz)
+
+
+def _band_power_unclipped_endpoints(psd, f_lo, f_hi, edge=None):
+    # bug: DC and Nyquist bins treated as full-width intervals (no clipping to [0, Fs/2])
+    f, df = psd.frequencies_hz, psd.bin_width_hz
+    overlap = np.clip(np.minimum(f + df / 2, f_hi) - np.maximum(f - df / 2, f_lo), 0.0, None)
+    return float(np.sum(psd.values * overlap / df) * df)
+
+
+def _estimate_never_invalid(*a, **k):
+    out = ORIG_EST_VALIDITY(*a, **k)
+    return {**out, "status": "exact" if out["status"] == "exact" else "estimate", "reasons": []}
+
+
+ORIG_EST_VALIDITY = distortion._full_band_estimate_validity
+
 MUTATIONS = [
     # (id, case that must catch it, list of (object, attribute, replacement))
     ("rms-as-mean-abs", "LAB-LVL-001",
@@ -108,14 +131,25 @@ MUTATIONS = [
      [(latency, "measure_latency", lambda *a, **k: ORIG_LAT(*a, **{**k, "max_phase_residual_rad": 1e9}))]),
     ("latency-ambiguity-check-disabled", "LAB-LAT-N05",
      [(latency, "measure_latency", lambda *a, **k: ORIG_LAT(*a, **{**k, "max_secondary_ratio": 1.0}))]),
+    # Since LAB-M1-012 the limits are read from the measurement configuration
+    # through these accessors; a valid configuration cannot disable them
+    # (tests/analytic/test_measurement_config.py), so the defect is injected
+    # into the accessor itself.
     ("fit-conditioning-check-disabled", "LAB-FIT-N02",
-     [(frequency, "COND_MAX", math.inf)]),
+     [(frequency, "cond_max", lambda: math.inf)]),
     ("fit-observation-check-disabled", "LAB-FIT-N01",
-     [(frequency, "MIN_EFFECTIVE_OBS_FACTOR", 0.0)]),
+     [(frequency, "min_effective_obs_factor", lambda: 0.0)]),
     ("band-power-always-inclusive", "LAB-FFT-007",
      [(spectrum, "band_power", lambda p, lo, hi, edge="fractional": ORIG_BAND(p, lo, hi, edge="inclusive"))]),
     ("order-limit-not-flagged", "LAB-THD-007",
      [(distortion, "measure_distortion", _never_order_limited)]),
+    # --- added for the M1 acceptance response ---
+    ("psd-odd-n-last-bin-as-nyquist", "LAB-FFT-008",
+     [(spectrum, "power_spectral_density", _psd_odd_last_bin_not_doubled)]),
+    ("band-power-endpoints-unclipped", "LAB-FFT-008",
+     [(spectrum, "band_power", _band_power_unclipped_endpoints)]),
+    ("full-band-estimate-never-not-valid", "LAB-THD-008",
+     [(distortion, "_full_band_estimate_validity", _estimate_never_invalid)]),
 ]
 
 

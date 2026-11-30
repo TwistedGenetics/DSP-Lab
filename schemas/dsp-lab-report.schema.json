@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TwistedGenetics/DSP-Lab/schemas/dsp-lab-report.schema.json",
-  "title": "DSP-Lab report (dsp-lab.report/1)",
-  "description": "Result schema shared by validate-lab, analyse and latency reports. Non-finite numbers are never emitted as JSON numbers; they appear as {value: null, value_status: '-inf' | '+inf' | 'nan' | 'unavailable'}.",
+  "title": "DSP-Lab report (dsp-lab.report/2)",
+  "description": "Result schema shared by validate-lab, analyse and latency reports. Version 2 (LAB-M1-012) adds measurement_config (versioned configuration identity, canonical SHA-256, overrides and all settings) and the category and config_key of every tolerance; version 1 is preserved unchanged in schemas/archive/dsp-lab-report-1.schema.json for historical reports. Non-finite numbers are never emitted as JSON numbers; they appear as {value: null, value_status: '-inf' | '+inf' | 'nan' | 'unavailable'}.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "report_type", "created_utc", "started_utc", "tool", "environment", "invocation",
-               "profiles", "inputs", "summary", "results", "limitations"],
+               "measurement_config", "profiles", "inputs", "summary", "results", "limitations"],
   "properties": {
-    "schema_version": {"const": "dsp-lab.report/1"},
+    "schema_version": {"const": "dsp-lab.report/2"},
     "report_type": {"enum": ["validate-lab", "analyse", "latency"]},
     "created_utc": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
     "started_utc": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
@@ -38,6 +38,7 @@
                      "reproduction_command": {"type": "string"},
                      "working_directory_name": {"type": "string"}}
     },
+    "measurement_config": {"$ref": "#/$defs/measurementConfig"},
     "profiles": {"type": "object", "required": ["lab", "draft_acceptance"]},
     "inputs": {"type": "object"},
     "summary": {
@@ -74,13 +75,46 @@
     },
     "tolerance": {
       "type": "object", "additionalProperties": false,
-      "required": ["kind", "value", "unit", "justification", "profile"],
+      "required": ["kind", "value", "unit", "justification", "profile", "category", "config_key"],
       "properties": {
         "kind": {"type": "string"},
         "value": {},
         "unit": {"type": "string"},
         "justification": {"type": "string", "minLength": 1},
-        "profile": {"type": "string", "minLength": 1}
+        "profile": {"type": "string", "minLength": 1},
+        "category": {"enum": ["analyzer_tolerance", "measurement_validity", "product_acceptance",
+                              "regression_comparison", "platform_numerical"]},
+        "config_key": {"type": ["string", "null"]}
+      }
+    },
+    "measurementConfig": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "config_id", "version", "status", "sha256", "source", "overrides", "settings"],
+      "properties": {
+        "schema": {"const": "dsp-lab.measurement-config/1"},
+        "config_id": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+        "status": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source": {"type": "string", "pattern": "^(builtin|file):"},
+        "overrides": {
+          "type": "array",
+          "items": {"type": "object", "additionalProperties": false, "required": ["setting", "value"],
+                    "properties": {"setting": {"type": "string"}, "value": {}}}
+        },
+        "settings": {
+          "type": "object", "additionalProperties": false,
+          "required": ["analyzer_tolerances", "measurement_validity", "method_defaults", "product_acceptance",
+                       "regression_comparison", "platform_numerical"],
+          "properties": {
+            "analyzer_tolerances": {"type": "object", "required": ["values"]},
+            "measurement_validity": {"type": "object"},
+            "method_defaults": {"type": "object"},
+            "product_acceptance": {"type": "object"},
+            "regression_comparison": {"type": "object"},
+            "platform_numerical": {"type": "object"}
+          }
+        }
       }
     },
     "check": {

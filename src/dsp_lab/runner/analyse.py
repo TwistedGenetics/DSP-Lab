@@ -19,7 +19,7 @@ from dsp_lab.errors import MeasurementError
 from dsp_lab.io import AudioFile
 from dsp_lab.runner import policy
 from dsp_lab.runner.framework import Check, check, number_record
-from dsp_lab.runner.policy import DRAFT_ACCEPTANCE_PROFILE, ERROR, Tolerance
+from dsp_lab.runner.policy import DRAFT_ACCEPTANCE_PROFILE, ERROR, Tolerance, draft_acceptance
 
 GROUPS = ("integrity", "levels", "spectrum", "frequency", "distortion")
 NOT_EVALUATED = "NOT_EVALUATED"
@@ -92,7 +92,7 @@ def _decimate_for_plot(freqs: np.ndarray, values_db: np.ndarray, max_points: int
 
 def analyse_audio(af: AudioFile, *, groups: tuple[str, ...] = GROUPS, channels: list[int] | None = None,
                   window: str = "hann", band: tuple[float, float] | None = None, f0_hint: float | None = None,
-                  max_harmonic: int = distortion.DEFAULT_MAX_HARMONIC, weighting: str = "hann", a4_hz: float = 440.0,
+                  max_harmonic: int | None = None, weighting: str | None = None, a4_hz: float = 440.0,
                   exp: Expectations | None = None, contract: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     exp = exp or Expectations()
     fs = float(af.sample_rate)
@@ -106,7 +106,8 @@ def analyse_audio(af: AudioFile, *, groups: tuple[str, ...] = GROUPS, channels: 
                 if contract.get(key) is not None:
                     want = float(contract[key]) if key == "rate" else int(contract[key])
                     cks.append(check(f"capture {key}", "", actual, want,
-                                     Tolerance("exact", None, "", "Render contract: no silent truncation.", USER), "contract"))
+                                     Tolerance("exact", None, "", "Render contract: no silent truncation.", USER,
+                                               "measurement_validity"), "contract"))
             return [], cks, {}
         results.append(_record("MEAS-CONTRACT", "Capture contract (length, channels, rate)", "INT", [], None, contract_fn))
 
@@ -124,8 +125,10 @@ def analyse_audio(af: AudioFile, *, groups: tuple[str, ...] = GROUPS, channels: 
                       for k, v in rep.items() if k.endswith("_count") or k == "samples"]
                 nonfinite = rep["nan_count"] + rep["inf_count"]
                 cks = [check("non-finite samples", "count", nonfinite, None,
-                             Tolerance("max", 0, "count", "ACCEPTANCE_CRITERIA.md: invalid samples zero in valid "
-                                       "operating conditions.", DRAFT_ACCEPTANCE_PROFILE), "0")]
+                             Tolerance("max", draft_acceptance()["invalid_samples"], "count",
+                                       "ACCEPTANCE_CRITERIA.md: invalid samples zero in valid operating conditions.",
+                                       DRAFT_ACCEPTANCE_PROFILE, "product_acceptance",
+                                       "product_acceptance.profiles.transparent.invalid_samples"), "0")]
                 return ms, cks, {}
             results.append(_record(f"MEAS-INT-{tag}", f"Sample integrity, channel {ch}", "INT", ["DSP-022"], ch, integ))
 
@@ -142,7 +145,7 @@ def analyse_audio(af: AudioFile, *, groups: tuple[str, ...] = GROUPS, channels: 
                 cks = []
                 if exp.rms_dbfs is not None:
                     cks.append(check("RMS level", "dBFS", r.rms_dbfs, exp.rms_dbfs,
-                                     Tolerance("abs", exp.tolerance_db, "dB", "user-supplied tolerance", USER),
+                                     Tolerance("abs", exp.tolerance_db, "dB", "user-supplied tolerance", USER, "product_acceptance"),
                                      f"{exp.rms_dbfs} dBFS"))
                 return ms, cks, {}
             results.append(_record(f"MEAS-LVL-{tag}", f"Levels, channel {ch}", "LVL", ["DSP-010"], ch, lv))
@@ -173,7 +176,7 @@ def analyse_audio(af: AudioFile, *, groups: tuple[str, ...] = GROUPS, channels: 
                 r = frequency.estimate_frequency(x, fs, weighting=weighting)
                 M, R = frequency.METHOD_ID, frequency.METHOD_REVISION
                 MF, RF = fundamental.METHOD_ID, fundamental.METHOD_REVISION
-                ms = [metric("dominant_frequency_hz", "Hz", r.frequency_hz, M, R, window=f"LS weights: {weighting}",
+                ms = [metric("dominant_frequency_hz", "Hz", r.frequency_hz, M, R, window=f"LS weights: {r.weighting}",
                              reference_level="largest spectral component; not necessarily the fundamental"),
                       metric("dominant_amplitude", "FS", r.amplitude, M, R),
                       metric("dominant_fit_snr_db", "dB", r.fit_snr_db, M, R),
@@ -209,7 +212,7 @@ def analyse_audio(af: AudioFile, *, groups: tuple[str, ...] = GROUPS, channels: 
                 if exp.frequency_hz is not None:
                     c = None if fund_hz is None else 1200.0 * math.log2(fund_hz / exp.frequency_hz)
                     cks.append(check("pitch error (inferred fundamental)", "cents", c, 0.0,
-                                     Tolerance("abs", exp.tolerance_cents, "cents", "user-supplied tolerance", USER),
+                                     Tolerance("abs", exp.tolerance_cents, "cents", "user-supplied tolerance", USER, "product_acceptance"),
                                      f"{exp.frequency_hz} Hz" + (f"; {fund_reason}" if fund_reason else "")))
                 return ms, cks, {"measurements": extra}
             results.append(_record(f"MEAS-FRQ-{tag}", f"Frequency and pitch, channel {ch}", "FRQ", ["DSP-012"], ch, fq))
@@ -235,17 +238,23 @@ def analyse_audio(af: AudioFile, *, groups: tuple[str, ...] = GROUPS, channels: 
                       metric("excluded_harmonics_power_ratio", "ratio", r.excluded_harmonics_power_ratio, M, R,
                              reference_level="fundamental power; spectral estimate"),
                       metric("thd_full_band_estimate_ratio", "ratio", r.thd_full_band_estimate_ratio, M, R,
-                             bandwidth_hz=bw, reference_level="fitted orders + spectral estimate of excluded orders"),
+                             bandwidth_hz=bw, reference_level="ESTIMATE: fitted orders + spectral estimate of excluded "
+                             f"orders; status {r.thd_full_band_estimate_status}"),
+                      metric("thd_full_band_estimate_status", "", r.thd_full_band_estimate_status, M, R,
+                             reference_level="; ".join(r.thd_full_band_estimate_reasons)),
+                      metric("excluded_harmonics_noise_contamination", "ratio",
+                             r.excluded_harmonics_noise_contamination, M, R,
+                             reference_level="estimated noise / excluded-order estimate"),
                       metric("fundamental_status", "", r.fundamental_status, M, R),
                       metric("fundamental_presence", "", r.fundamental_presence, M, R),
                       metric("fit_condition_number", "", r.fit_diagnostics.get("condition_number"), M, R)]
                 cks = []
                 if exp.max_thd_db is not None:
                     cks.append(check("THD", "dB", r.thd_db, None,
-                                     Tolerance("max", exp.max_thd_db, "dB", "user-supplied limit", USER), f"<= {exp.max_thd_db} dB"))
+                                     Tolerance("max", exp.max_thd_db, "dB", "user-supplied limit", USER, "product_acceptance"), f"<= {exp.max_thd_db} dB"))
                 if exp.max_thdn_db is not None:
                     cks.append(check("THD+N", "dB", r.thdn_db, None,
-                                     Tolerance("max", exp.max_thdn_db, "dB", "user-supplied limit", USER), f"<= {exp.max_thdn_db} dB"))
+                                     Tolerance("max", exp.max_thdn_db, "dB", "user-supplied limit", USER, "product_acceptance"), f"<= {exp.max_thdn_db} dB"))
                 return ms, cks, {"measurements": {"distortion": r.to_dict()}}
             results.append(_record(f"MEAS-THD-{tag}", f"Harmonic distortion and THD+N, channel {ch}", "THD",
                                    ["DSP-005", "DSP-006"], ch, ds))
@@ -254,8 +263,8 @@ def analyse_audio(af: AudioFile, *, groups: tuple[str, ...] = GROUPS, channels: 
 
 def analyse_latency(stim: AudioFile, resp: AudioFile, *, channel: int = 0, refine: bool = True,
                     exp: Expectations | None = None,
-                    max_phase_residual_rad: float = latency.DEFAULT_MAX_PHASE_RESIDUAL_RAD,
-                    max_secondary_ratio: float = latency.DEFAULT_MAX_SECONDARY_RATIO) -> list[dict[str, Any]]:
+                    max_phase_residual_rad: float | None = None,
+                    max_secondary_ratio: float | None = None) -> list[dict[str, Any]]:
     exp = exp or Expectations()
 
     def fn():
@@ -285,7 +294,7 @@ def analyse_latency(stim: AudioFile, resp: AudioFile, *, channel: int = 0, refin
         cks = []
         if exp.declared_latency is not None:
             cks.append(check("latency discrepancy vs declared", "samples", r.latency_samples - exp.declared_latency, 0.0,
-                             Tolerance("abs", exp.tolerance_samples, "samples", "user-supplied tolerance", USER),
+                             Tolerance("abs", exp.tolerance_samples, "samples", "user-supplied tolerance", USER, "product_acceptance"),
                              f"declared {exp.declared_latency} samples"))
         return ms, cks, {"measurements": {"latency": r.to_dict()}}
     return [_record("MEAS-LAT", f"Processing latency, channel {channel}", "LAT", ["DSP-015"], channel, fn)]

@@ -34,6 +34,23 @@ around each excluded k*f0, never overlapping the neighbouring order) and the
 derived ``thd_full_band_estimate_ratio``. THD+N is always full-order within
 the band: excluded harmonics remain in the remainder and are band-integrated.
 
+The full-band value is an ESTIMATE, never a measurement of the same standing
+as limited-order THD, and it is labelled (``thd_full_band_estimate_status``):
+* "exact"     - no in-band order is excluded; the value equals limited-order THD;
+* "estimate"  - orders were excluded, their integration windows are resolved
+                (harmonic spacing >= 2h+1 bins for half width h) and the
+                estimated noise power inside those windows is at most
+                ``max_noise_contamination`` (configuration; 0.1 in 1.0.0) of
+                the excluded-order estimate;
+* "not_valid" - harmonics are not resolved (windows shrunk to avoid overlap,
+                so main-lobe energy is lost) or the estimate is dominated by
+                noise / non-harmonic content (which it cannot separate from
+                harmonics). The number is still reported for diagnosis.
+Noise inside the windows is estimated as the mean remainder PSD over in-band
+inter-harmonic bins times the number of integrated bins; non-harmonic tones
+inflate that mean, so the contamination figure errs towards "not_valid".
+Aliased harmonics are not identified and are not part of the estimate.
+
 Harmonics above the band or Nyquist are not counted in THD; their aliases,
 if any, fall wherever they fold and are counted only in THD+N if in band.
 Alias identification is M2 scope.
@@ -45,21 +62,36 @@ import math
 from dataclasses import dataclass, asdict
 from typing import Any
 
-from dsp_lab import errors
-from dsp_lab.analysis.frequency import fit_at_frequency, fit_weights, refine_frequency
+import numpy as np
+
+from dsp_lab import config, errors
+from dsp_lab.analysis.frequency import default_weighting, fit_at_frequency, fit_weights, refine_frequency
 from dsp_lab.analysis.fundamental import infer_fundamental
-from dsp_lab.analysis.spectrum import DEFAULT_EDGE_MODE, band_power, power_spectral_density
+from dsp_lab.analysis.spectrum import band_power, default_edge_mode, power_spectral_density
 from dsp_lab.analysis.validation import as_mono_float64, require_sample_rate
 from dsp_lab.errors import MeasurementError
 
 METHOD_ID = "distortion.harmonic-ls"
 METHOD_REVISION = 1
-DEFAULT_BAND = (20.0, 20000.0)
-DEFAULT_MAX_HARMONIC = 50
 THDN_WINDOW = "hann"
-FIT_WEIGHTING = "hann"
 EDGE_REL_TOL = 1e-9
-EXCLUDED_ORDER_HALF_WIDTH_BINS = 3
+ESTIMATE_STATUSES = ("exact", "estimate", "not_valid")
+
+
+def method_defaults() -> dict[str, Any]:
+    """Distortion method defaults of the active measurement configuration
+    (1.0.0: band 20..20000 Hz, max_harmonic 50, excluded-order half width 3
+    bins, Hann fit weighting, fractional band edges)."""
+    cfg = config.active()
+    lo, hi = cfg.method("distortion", "default_band_hz")
+    return {
+        "band_hz": (float(lo), float(hi)),
+        "max_harmonic": int(cfg.method("distortion", "max_harmonic")),
+        "excluded_order_half_width_bins": int(cfg.method("distortion", "excluded_order_half_width_bins")),
+        "fit_weighting": default_weighting(),
+        "band_edge_mode": default_edge_mode(),
+        "max_noise_contamination": float(cfg.validity("thd_full_band_estimate", "max_noise_contamination")),
+    }
 
 
 @dataclass(frozen=True)
@@ -93,6 +125,11 @@ class DistortionResult:
     excluded_harmonics_estimate_method: str
     thd_full_band_estimate_ratio: float
     thd_full_band_estimate_db: float
+    thd_full_band_estimate_status: str
+    thd_full_band_estimate_reasons: list[str]
+    excluded_harmonics_noise_power_ratio: float | None
+    excluded_harmonics_noise_contamination: float | None
+    harmonic_spacing_bins: float
     fundamental_status: str
     fundamental_presence: str
     strongest_harmonic_order: int
@@ -117,6 +154,43 @@ def _ratio_db(r: float) -> float:
     return -math.inf if r == 0.0 else 20.0 * math.log10(r)
 
 
+def _full_band_estimate_validity(psd: np.ndarray, df: float, lo: float, hi: float, f0: float, half: int,
+                                 half_cfg: int, spacing: float, limited: bool, excluded_power: float,
+                                 integrated_bins: int, fund_rms: float, max_contamination: float) -> dict[str, Any]:
+    """Status of the full-band THD estimate (see module docstring)."""
+    if not limited:
+        return {"status": "exact", "noise_ratio": None, "contamination": None,
+                "reasons": ["no in-band order is excluded by the cap: the full-band value equals limited-order THD"]}
+    reasons = []
+    if half < half_cfg:
+        reasons.append(f"harmonics not resolved: spacing {spacing:.3g} bins < {2 * half_cfg + 1} bins, so the "
+                       f"integration windows were reduced to +/-{half} bins and main-lobe energy is lost")
+    # Noise estimate: mean remainder PSD over in-band bins outside +/-half_cfg of every harmonic order.
+    k_idx = np.arange(psd.size)
+    f = k_idx * df
+    mask = (f >= lo) & (f <= hi) & (k_idx > 0)
+    for k in range(1, int(math.floor(hi / f0)) + 2):
+        kc = int(round(k * f0 / df))
+        mask[max(kc - half_cfg, 0):kc + half_cfg + 1] = False
+    noise_bins = int(np.count_nonzero(mask))
+    if noise_bins == 0:
+        reasons.append("noise floor not estimable: no in-band inter-harmonic bins")
+        return {"status": "not_valid", "noise_ratio": None, "contamination": None, "reasons": reasons}
+    noise_power = float(np.mean(psd[mask])) * df * integrated_bins
+    noise_ratio = noise_power / (fund_rms * fund_rms)
+    if noise_power == 0.0:
+        contamination = 0.0
+    elif excluded_power > 0.0:
+        contamination = noise_power / excluded_power
+    else:
+        contamination = math.inf
+    if not contamination <= max_contamination:
+        reasons.append(f"noise contamination: estimated noise and non-harmonic power inside the integration windows "
+                       f"is {contamination:.3g} of the excluded-order estimate (limit {max_contamination:g})")
+    return {"status": "not_valid" if reasons else "estimate", "noise_ratio": noise_ratio,
+            "contamination": contamination if math.isfinite(contamination) else None, "reasons": reasons}
+
+
 def thd_from_amplitudes(amplitudes: tuple[float, ...]) -> float:
     """sqrt(sum_{k>=2} A_k^2) / A_1 (peak amplitudes; ratio of RMS values)."""
     return math.sqrt(math.fsum(v * v for v in amplitudes[1:])) / amplitudes[0]
@@ -134,19 +208,23 @@ def measure_distortion(
     *,
     band: tuple[float, float] | None = None,
     f0_hint: float | None = None,
-    max_harmonic: int = DEFAULT_MAX_HARMONIC,
-    edge_mode: str = DEFAULT_EDGE_MODE,
+    max_harmonic: int | None = None,
+    edge_mode: str | None = None,
 ) -> DistortionResult:
+    md = method_defaults()
+    max_harmonic = md["max_harmonic"] if max_harmonic is None else max_harmonic
+    edge_mode = md["band_edge_mode"] if edge_mode is None else edge_mode
+    fit_weighting = md["fit_weighting"]
     fs = require_sample_rate(fs)
     a = as_mono_float64(x, min_length=64)
-    lo, hi = band if band is not None else (DEFAULT_BAND[0], min(DEFAULT_BAND[1], fs / 2.0))
+    lo, hi = band if band is not None else (md["band_hz"][0], min(md["band_hz"][1], fs / 2.0))
     if not (math.isfinite(lo) and math.isfinite(hi) and 0.0 <= lo < hi <= fs / 2.0):
         raise MeasurementError(errors.BAD_ARGUMENT, f"band [{lo}, {hi}] Hz must satisfy 0 <= lo < hi <= Fs/2")
     if not (isinstance(max_harmonic, int) and max_harmonic >= 2):
         raise MeasurementError(errors.BAD_ARGUMENT, f"max_harmonic must be an integer >= 2, got {max_harmonic!r}")
 
     # Stage 1: infer the fundamental from the harmonic structure (not the dominant peak).
-    fund = infer_fundamental(a, fs, f0_hint=f0_hint, f_min=0.0, weighting=FIT_WEIGHTING)
+    fund = infer_fundamental(a, fs, f0_hint=f0_hint, f_min=0.0, weighting=fit_weighting)
     if fund.status == "ambiguous":
         raise MeasurementError(
             errors.AMBIGUOUS_FUNDAMENTAL,
@@ -173,7 +251,7 @@ def measure_distortion(
     while (k_band + 1) * f0 <= hi * (1.0 + EDGE_REL_TOL) and (k_band + 1) * f0 < (fs / 2.0) * (1.0 - EDGE_REL_TOL):
         k_band += 1
     k_used = min(k_band, max_harmonic)
-    w = fit_weights(FIT_WEIGHTING, a.size)
+    w = fit_weights(fit_weighting, a.size)
     # Stage 2: joint fundamental + counted harmonics fit (f0 is already accurate to
     # far better than the +/-0.25/K bin search window).
     if k_used > 1:
@@ -198,14 +276,20 @@ def measure_distortion(
     # Orders excluded by the cap: spectral estimate of their power (LAB-M1-005).
     excluded_power = 0.0
     df = fs / a.size
-    half = min(EXCLUDED_ORDER_HALF_WIDTH_BINS, max(0, int((f0 / df - 1.0) // 2)))
+    spacing = f0 / df
+    half_cfg = md["excluded_order_half_width_bins"]
+    half = min(half_cfg, max(0, int((spacing - 1.0) // 2)))
+    integrated_bins = 0
     for k in range(k_used + 1, k_band + 1):
         kc = int(round(k * f0 / df))
         lo_b, hi_b = max(kc - half, 0), min(kc + half, psd.values.size - 1)
         excluded_power += float(sum(psd.values[lo_b:hi_b + 1])) * df
+        integrated_bins += hi_b - lo_b + 1
     excluded_ratio = excluded_power / (fund_rms * fund_rms)
     thd_full = math.sqrt(thd * thd + excluded_ratio)
     limited = k_band > k_used
+    est = _full_band_estimate_validity(psd.values, df, lo, hi, f0, half, half_cfg, spacing, limited,
+                                       excluded_power, integrated_bins, fund_rms, md["max_noise_contamination"])
 
     return DistortionResult(
         fundamental_hz=f0,
@@ -231,6 +315,11 @@ def measure_distortion(
                                             f"each excluded order" if limited else "none excluded"),
         thd_full_band_estimate_ratio=thd_full,
         thd_full_band_estimate_db=_ratio_db(thd_full),
+        thd_full_band_estimate_status=est["status"],
+        thd_full_band_estimate_reasons=est["reasons"],
+        excluded_harmonics_noise_power_ratio=est["noise_ratio"],
+        excluded_harmonics_noise_contamination=est["contamination"],
+        harmonic_spacing_bins=spacing,
         fundamental_status=fund.status,
         fundamental_presence=fund.presence,
         strongest_harmonic_order=fund.strongest_harmonic_order,
@@ -238,7 +327,7 @@ def measure_distortion(
         fit_diagnostics=fit.diagnostics.to_dict() if fit.diagnostics else {},
         fundamental_inference={k: v for k, v in fund.to_dict().items() if k not in ("parameters",)},
         remainder_band_power=p_rest,
-        fit_weighting=FIT_WEIGHTING,
+        fit_weighting=fit_weighting,
         residual_window=THDN_WINDOW,
         sample_rate=fs,
         samples=int(a.size),

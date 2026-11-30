@@ -34,6 +34,18 @@ Method (revision 1):
 
 ``strict=False`` returns the result with ``reliable=False`` and the reasons
 instead of raising, for diagnostics; the CLI and lab cases use strict mode.
+
+Thresholds: ``min_correlation`` (0.5), ``max_secondary_ratio`` (0.5),
+``max_phase_residual_rad`` (0.05) and the phase-fit bin threshold (-20 dB)
+default to the active measurement configuration (dsp_lab.config,
+measurement-config 1.0.0 values shown); explicit arguments override them and
+the values used are recorded in every result.
+
+Scope (accepted M1 limitation): this is a bulk-latency estimator with
+validity checks, not an echo or impulse-response analyzer. Echoes, delayed
+leakage, secondary paths or ringing weaker than the thresholds above (about
+-30 dB for a single echo) are NOT detected. An independent impulse-response
+and residual-echo analyzer is an M2 requirement (docs/M2_BACKLOG.md, M2-REQ-001).
 """
 
 from __future__ import annotations
@@ -44,16 +56,23 @@ from typing import Any
 
 import numpy as np
 
-from dsp_lab import errors
+from dsp_lab import config, errors
 from dsp_lab.analysis.validation import as_mono_float64, require_sample_rate
 from dsp_lab.errors import MeasurementError
 
 METHOD_ID = "latency.xcorr-phase-slope"
 METHOD_REVISION = 1
-DEFAULT_MIN_CORRELATION = 0.5
-DEFAULT_REFINE_THRESHOLD_DB = -20.0
-DEFAULT_MAX_PHASE_RESIDUAL_RAD = 0.05
-DEFAULT_MAX_SECONDARY_RATIO = 0.5
+
+
+def validity_defaults() -> dict[str, float]:
+    """Latency thresholds of the active measurement configuration."""
+    cfg = config.active()
+    return {
+        "min_correlation": float(cfg.validity("latency", "min_correlation")),
+        "max_secondary_ratio": float(cfg.validity("latency", "max_secondary_ratio")),
+        "max_phase_residual_rad": float(cfg.validity("latency", "max_phase_residual_rad")),
+        "refine_threshold_db": float(cfg.method("latency", "phase_fit_threshold_db")),
+    }
 
 
 @dataclass(frozen=True)
@@ -77,6 +96,8 @@ class LatencyResult:
     stimulus_secondary_ratio: float
     main_lobe_lags: tuple[int, int]
     reliable: bool
+    min_correlation: float
+    refine_threshold_db: float
     validity_reasons: list[str] = field(default_factory=list)
     method: str = METHOD_ID
     method_revision: int = METHOD_REVISION
@@ -128,13 +149,19 @@ def measure_latency(
     fs: float,
     *,
     refine: bool = True,
-    min_correlation: float = DEFAULT_MIN_CORRELATION,
-    refine_threshold_db: float = DEFAULT_REFINE_THRESHOLD_DB,
+    min_correlation: float | None = None,
+    refine_threshold_db: float | None = None,
     max_lag: int | None = None,
-    max_phase_residual_rad: float = DEFAULT_MAX_PHASE_RESIDUAL_RAD,
-    max_secondary_ratio: float = DEFAULT_MAX_SECONDARY_RATIO,
+    max_phase_residual_rad: float | None = None,
+    max_secondary_ratio: float | None = None,
     strict: bool = True,
 ) -> LatencyResult:
+    defaults = validity_defaults()
+    min_correlation = defaults["min_correlation"] if min_correlation is None else min_correlation
+    refine_threshold_db = defaults["refine_threshold_db"] if refine_threshold_db is None else refine_threshold_db
+    max_phase_residual_rad = (defaults["max_phase_residual_rad"] if max_phase_residual_rad is None
+                              else max_phase_residual_rad)
+    max_secondary_ratio = defaults["max_secondary_ratio"] if max_secondary_ratio is None else max_secondary_ratio
     fs = require_sample_rate(fs)
     x = as_mono_float64(stimulus, name="stimulus")
     y = as_mono_float64(response, name="response")
@@ -232,6 +259,8 @@ def measure_latency(
         stimulus_secondary_ratio=stim_ratio,
         main_lobe_lags=(lobe_l, lobe_r),
         reliable=reliable,
+        min_correlation=float(min_correlation),
+        refine_threshold_db=float(refine_threshold_db),
         validity_reasons=reasons,
     )
     if strict and not reliable:

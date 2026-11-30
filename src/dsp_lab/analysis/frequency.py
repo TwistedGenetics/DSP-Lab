@@ -33,6 +33,9 @@ weighted observations N_eff = (sum w)^2 / sum w^2 >= 2p, the numerical rank
 (LAPACK gelsy) and, for the final fit, the 2-norm condition number of the
 weighted design matrix with columns scaled to their nominal norms (<= 1e6). Violations raise
 UNDERDETERMINED, INSUFFICIENT_OBSERVATIONS, RANK_DEFICIENT or ILL_CONDITIONED.
+The limits (2 and 1e6), the dominant-tone power gate (0.1) and the default
+fit weighting are read from the active measurement configuration
+(dsp_lab.config, LAB-M1-012) at call time.
 """
 
 from __future__ import annotations
@@ -45,7 +48,7 @@ import numpy as np
 import scipy.linalg
 import scipy.optimize
 
-from dsp_lab import errors
+from dsp_lab import config, errors
 from dsp_lab.analysis.spectrum import amplitude_spectrum
 from dsp_lab.analysis.validation import as_mono_float64, require_sample_rate
 from dsp_lab.errors import MeasurementError
@@ -55,15 +58,28 @@ METHOD_REVISION = 1
 WEIGHTINGS = ("hann", "none")
 
 MIN_SAMPLES = 64
-# Conditioning limit: with float64 the relative coefficient error is bounded by
-# roughly cond * eps (~2e-10 at 1e6), consistent with the lab's 1e-9 floors.
-COND_MAX = 1e6
-# Weighted observations must be at least this multiple of the coefficient count
-# (leaves at least as many residual degrees of freedom as parameters).
-MIN_EFFECTIVE_OBS_FACTOR = 2.0
 COARSE_WINDOW = "blackman-harris-4"
 COARSE_GUARD_BINS = 4  # BH4 main-lobe half width; DC lobe is excluded below this
-DEFAULT_MIN_POWER_FRACTION = 0.1
+
+
+def cond_max() -> float:
+    """Conditioning limit (measurement_validity.harmonic_fit.max_condition_number,
+    1e6 in configuration 1.0.0): with float64 the relative coefficient error is
+    bounded by roughly cond * eps (~2e-10 at 1e6), consistent with the lab's
+    1e-9 floors."""
+    return float(config.active().validity("harmonic_fit", "max_condition_number"))
+
+
+def min_effective_obs_factor() -> float:
+    """Weighted observations must be at least this multiple of the coefficient
+    count (measurement_validity.harmonic_fit.min_effective_observation_factor,
+    2 in configuration 1.0.0), leaving at least as many residual degrees of
+    freedom as parameters."""
+    return float(config.active().validity("harmonic_fit", "min_effective_observation_factor"))
+
+
+def default_weighting() -> str:
+    return str(config.active().method("harmonic_fit", "weighting"))
 
 NOTE_NAMES = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
 
@@ -167,8 +183,8 @@ class FitDiagnostics:
     parameters: int
     rank: int
     condition_number: float | None  # None when not evaluated (inner search iterations)
-    condition_limit: float = COND_MAX
-    min_effective_obs_factor: float = MIN_EFFECTIVE_OBS_FACTOR
+    condition_limit: float
+    min_effective_obs_factor: float
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -181,10 +197,12 @@ def check_observations(n: int, p: int, weights: np.ndarray | None) -> float:
                                f"{p} model coefficients but only {n} samples (needs N >= 2K+1)",
                                observations=n, parameters=p)
     n_eff = effective_observations(n, weights)
-    if n_eff < MIN_EFFECTIVE_OBS_FACTOR * p:
+    factor = min_effective_obs_factor()
+    if n_eff < factor * p:
         raise MeasurementError(errors.INSUFFICIENT_OBSERVATIONS,
-                               f"{n_eff:.1f} effective weighted observations < {MIN_EFFECTIVE_OBS_FACTOR:g} x {p} coefficients",
-                               observations=n, effective_observations=n_eff, parameters=p)
+                               f"{n_eff:.1f} effective weighted observations < {factor:g} x {p} coefficients",
+                               observations=n, effective_observations=n_eff, parameters=p,
+                               min_effective_obs_factor=factor)
     return n_eff
 
 
@@ -232,13 +250,15 @@ def _solve_checked(A: np.ndarray, x: np.ndarray, weights: np.ndarray | None, *, 
         raise MeasurementError(errors.RANK_DEFICIENT, f"design matrix rank {rank} < {p} coefficients",
                                rank=rank, parameters=p)
     cond = None
+    limit = cond_max()
     if full_check:
         cond = condition_number(A, weights)
-        if not cond <= COND_MAX:
+        if not cond <= limit:
             raise MeasurementError(errors.ILL_CONDITIONED,
-                                   f"design matrix condition number {cond:.3g} exceeds {COND_MAX:g}",
-                                   condition_number=cond if math.isfinite(cond) else None, parameters=p)
-    return coef, resid, wrss, FitDiagnostics(n, n_eff, p, rank, cond)
+                                   f"design matrix condition number {cond:.3g} exceeds {limit:g}",
+                                   condition_number=cond if math.isfinite(cond) else None, parameters=p,
+                                   condition_limit=limit)
+    return coef, resid, wrss, FitDiagnostics(n, n_eff, p, rank, cond, limit, min_effective_obs_factor())
 
 
 @dataclass(frozen=True)
@@ -356,17 +376,23 @@ def estimate_frequency(
     f_min: float | None = None,
     f_max: float | None = None,
     f0_hint: float | None = None,
-    min_power_fraction: float = DEFAULT_MIN_POWER_FRACTION,
+    min_power_fraction: float | None = None,
     refine: bool = True,
     n_harmonics: int = 1,
-    weighting: str = "hann",
+    weighting: str | None = None,
 ) -> FrequencyResult:
     """Frequency of the dominant sinusoid. Raises MeasurementError (-> ERROR)
     for silence, noise-only or out-of-band input.
 
     ``n_harmonics`` > 1 fits the fundamental jointly with its harmonics
     (needed for unweighted fits of harmonic-rich tones; optional with Hann
-    weighting). ``weighting`` selects the least-squares sample weights."""
+    weighting). ``weighting`` selects the least-squares sample weights.
+    ``min_power_fraction`` and ``weighting`` default to the active measurement
+    configuration."""
+    if min_power_fraction is None:
+        min_power_fraction = float(config.active().validity("dominant_frequency", "min_power_fraction"))
+    if weighting is None:
+        weighting = default_weighting()
     fs = require_sample_rate(fs)
     a = as_mono_float64(x, min_length=MIN_SAMPLES)
     n = a.size

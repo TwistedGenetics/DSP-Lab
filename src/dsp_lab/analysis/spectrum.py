@@ -33,7 +33,7 @@ from typing import Any
 
 import numpy as np
 
-from dsp_lab import errors
+from dsp_lab import config, errors
 from dsp_lab.analysis.validation import as_mono_float64, require_sample_rate
 from dsp_lab.errors import MeasurementError
 
@@ -52,7 +52,12 @@ COSINE_SUM_COEFFICIENTS: dict[str, tuple[float, ...]] = {
 
 WINDOW_NAMES = tuple(COSINE_SUM_COEFFICIENTS)
 EDGE_MODES = ("fractional", "inclusive")
-DEFAULT_EDGE_MODE = "fractional"
+
+
+def default_edge_mode() -> str:
+    """Band-edge rule of the active measurement configuration
+    (method_defaults.spectrum.band_edge_mode; "fractional" in 1.0.0)."""
+    return str(config.active().method("spectrum", "band_edge_mode"))
 
 
 def window(name: str, n: int) -> np.ndarray:
@@ -172,8 +177,19 @@ def power_spectral_density(x: Any, fs: float, window_name: str = "hann") -> Spec
     )
 
 
-def band_power(psd: Spectrum, f_lo: float, f_hi: float, edge: str = DEFAULT_EDGE_MODE) -> float:
-    """Integrate a one-sided PSD over [f_lo, f_hi] Hz with the stated edge rule."""
+def band_power(psd: Spectrum, f_lo: float, f_hi: float, edge: str | None = None) -> float:
+    """Integrate a one-sided PSD over [f_lo, f_hi] Hz with the stated edge rule
+    (default: the active measurement configuration).
+
+    fractional: bin k represents [f_k - df/2, f_k + df/2] clipped to [0, Fs/2],
+    so the DC bin and (even N) the Nyquist bin represent half-width intervals
+    and, for odd N, the last bin is a full-width interval ending below Fs/2.
+    Each bin contributes its PSD value times df times the fraction of its
+    interval inside the band; the full band [0, Fs/2] therefore weights every
+    bin by 1 and equals the Parseval total (LAB-FFT-008).
+    inclusive: bins with f_lo <= f_k <= f_hi count fully (legacy rule)."""
+    if edge is None:
+        edge = default_edge_mode()
     if psd.kind != "psd":
         raise MeasurementError(errors.BAD_ARGUMENT, "band_power requires a PSD, not an amplitude spectrum")
     if not (np.isfinite(f_lo) and np.isfinite(f_hi)) or f_lo < 0 or f_hi <= f_lo:

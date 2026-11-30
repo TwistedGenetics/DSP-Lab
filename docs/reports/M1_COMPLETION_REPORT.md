@@ -1,6 +1,8 @@
 # M1 completion report — DSP-Lab core
 
 > **Update 2026-11-30:** the independent review (LAB-M1-001..008) has been answered in [M1_INDEPENDENT_REVIEW_RESPONSE.md](M1_INDEPENDENT_REVIEW_RESPONSE.md). Code under test is now `614ab90` (63 lab cases, 311 tests, cross-platform evidence in `ci-evidence/`). This report is kept unchanged below as the record of the first submission.
+>
+> **Update 2026-11-30 (acceptance round):** the acceptance conditions LAB-M1-009..012 are answered in [M1_FINAL_ACCEPTANCE_REPORT.md](M1_FINAL_ACCEPTANCE_REPORT.md), which supersedes the limitations and reproduction commands below (Python 3.13 only, hashed locks, versioned measurement configuration).
 
 | | |
 |---|---|

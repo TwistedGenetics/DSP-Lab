@@ -1,5 +1,7 @@
 # M1 independent review response — LAB-M1-001 … LAB-M1-008
 
+> **Update 2026-11-30 (acceptance round):** the follow-up conditions LAB-M1-009..012 from the acceptance response are answered in [M1_FINAL_ACCEPTANCE_REPORT.md](M1_FINAL_ACCEPTANCE_REPORT.md). The validity thresholds discussed below now live in measurement configuration 1.0.0 with unchanged values.
+
 | | |
 |---|---|
 | Review | ChatGPT, "DSP-LAB — M1 independent engineering review", received 2026-11-30 |

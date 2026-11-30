@@ -179,8 +179,10 @@ def _checks_table(checks: list[dict[str, Any]]) -> str:
             f"<td class='num'>{esc(tol.get('kind'))} {fmt_value(tv) if tv is not None else ''} {esc(tol.get('unit'))}</td>"
             f"<td>{badge(c.get('verdict', 'ERROR'))}<br><span class='sub'>{esc(c.get('reason'))}</span></td>"
             "</tr>"
-            f"<tr><td colspan='6' class='sub'>Tolerance justification [{esc(tol.get('profile'))}]: "
-            f"{esc(tol.get('justification'))}</td></tr>")
+            f"<tr><td colspan='6' class='sub'>Tolerance justification [{esc(tol.get('profile'))}"
+            + (f"; {esc(tol.get('category'))}" if tol.get("category") else "")
+            + (f"; setting {esc(tol.get('config_key'))}" if tol.get("config_key") else "")
+            + f"]: {esc(tol.get('justification'))}</td></tr>")
     return ("<table><tr><th>Check</th><th>Measured</th><th>Expected</th><th>Deviation</th><th>Tolerance</th>"
             "<th>Verdict</th></tr>" + "".join(rows) + "</table>")
 
@@ -233,6 +235,22 @@ def render(report: dict[str, Any]) -> str:
         ("NumPy / SciPy", esc(f"{env.get('packages', {}).get('numpy')} / {env.get('packages', {}).get('scipy')}")),
         ("Profiles", esc(f"{report.get('profiles', {}).get('lab')}; {report.get('profiles', {}).get('draft_acceptance')}")),
     ]))
+    mc = report.get("measurement_config")
+    if mc:
+        out.append("<h3>Measurement configuration</h3>")
+        out.append(_kv([
+            ("Configuration", esc(f"{mc.get('config_id')} version {mc.get('version')}")),
+            ("Status", esc(mc.get("status"))),
+            ("SHA-256 (canonical JSON)", f"<code>{esc(mc.get('sha256'))}</code>"),
+            ("Source", esc(mc.get("source"))),
+            ("Overrides", esc(", ".join(f"{o.get('setting')} = {o.get('value')}" for o in mc.get("overrides", []))
+                              or "none")),
+        ]))
+        out.append("<details><summary>All settings</summary><pre>"
+                   + esc(json.dumps(mc.get("settings", {}), indent=2)) + "</pre></details>")
+    else:
+        out.append("<p class='sub'>No measurement configuration recorded (report schema "
+                   f"{esc(report.get('schema_version'))} predates versioned configurations).</p>")
     out.append("<h3>Reproduction command</h3>")
     out.append(f"<pre>{esc(report.get('invocation', {}).get('reproduction_command'))}</pre>")
     if report.get("inputs"):

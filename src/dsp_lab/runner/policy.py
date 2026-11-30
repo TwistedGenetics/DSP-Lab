@@ -11,6 +11,8 @@ import math
 from dataclasses import dataclass, asdict
 from typing import Any
 
+from dsp_lab import config
+
 PASS = "PASS"
 FAIL = "FAIL"
 SKIP = "SKIP"
@@ -24,13 +26,17 @@ TOLERANCE_KINDS = ("abs", "rel", "max", "min", "exact")
 # profile mirrors docs/ACCEPTANCE_CRITERIA.md and is NOT owner-approved.
 LAB_PROFILE = "lab-selftest-m1-v1"
 DRAFT_ACCEPTANCE_PROFILE = "acceptance-draft-0.1 (proposed; owner approval required)"
+DRAFT_ACCEPTANCE_KEYS = ("gain_db", "tuning_cents", "latency_discrepancy_samples", "clean_oscillator_dbc",
+                         "invalid_samples")
 
-DRAFT_ACCEPTANCE = {
-    "gain_db": 0.01,            # +/-0.01 dB
-    "tuning_cents": 0.1,        # +/-0.1 cent
-    "latency_discrepancy_samples": 0.0,
-    "clean_oscillator_dbc": -90.0,  # investigate above -90 dBc unwanted energy
-}
+
+def draft_acceptance() -> dict[str, Any]:
+    """Provisional transparent-mode targets of the active measurement
+    configuration (product_acceptance.profiles.transparent; 1.0.0: gain
+    +/-0.01 dB, tuning +/-0.1 cent, latency discrepancy 0 samples, clean
+    oscillator -90 dBc, invalid samples 0). Not owner-approved."""
+    prof = config.active().get("product_acceptance", "profiles", "transparent")
+    return {k: prof[k] for k in DRAFT_ACCEPTANCE_KEYS}
 
 
 @dataclass(frozen=True)
@@ -40,6 +46,10 @@ class Tolerance:
     unit: str
     justification: str
     profile: str = LAB_PROFILE
+    # LAB-M1-012: which kind of threshold this is (config.CATEGORIES) and, when
+    # the bound comes from the measurement configuration, which setting.
+    category: str = "analyzer_tolerance"
+    config_key: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -54,6 +64,8 @@ def evaluate(measured: Any, expected: Any, tol: Tolerance) -> tuple[str, float |
     abs/rel, measured - bound for max/min, None for exact."""
     if tol.kind not in TOLERANCE_KINDS:
         return ERROR, None, f"BAD_THRESHOLD: unknown tolerance kind {tol.kind!r}"
+    if tol.category not in config.CATEGORIES:
+        return ERROR, None, f"BAD_THRESHOLD: unknown tolerance category {tol.category!r}"
     if tol.kind == "exact":
         if measured is None:
             return ERROR, None, "missing measurement"

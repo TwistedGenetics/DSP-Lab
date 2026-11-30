@@ -247,6 +247,25 @@ def hann_energy_outside(half_width_bins: int, n: int = 512, steps: int = 21) -> 
     return worst
 
 
+def cosine_sum_window(coefficients: Sequence[float], n: int) -> np.ndarray:
+    """Periodic cosine-sum window w[m] = sum_j (-1)^j a_j cos(2 pi j m / N), from
+    the definition (exact integer phase reduction; independent of the analyzers)."""
+    m = np.arange(n)
+    w = np.zeros(n)
+    for j, a in enumerate(coefficients):
+        w += ((-1.0) ** j) * a * np.cos(2.0 * np.pi * ((j * m) % n) / n)
+    return w
+
+
+def windowed_mean_square(x: Sequence[float], coefficients: Sequence[float]) -> float:
+    """Time-domain Parseval value of the S2-normalised windowed periodogram:
+    sum(w^2 x^2) / sum(w^2). The one-sided PSD integrated over [0, Fs/2] must
+    equal this for any N (DC and, for even N, Nyquist not doubled)."""
+    xa = np.asarray(x, dtype=np.float64)
+    w = cosine_sum_window(coefficients, xa.size)
+    return math.fsum(w * w * xa * xa) / math.fsum(w * w)
+
+
 def band_edge_weights(n: int, fs: float, f_lo: float, f_hi: float, edge: str) -> np.ndarray:
     """Per-bin weights of the band-power estimator definition: 'inclusive' = 1 for
     f_lo <= f_k <= f_hi; 'fractional' = overlap of [f_k - df/2, f_k + df/2]
@@ -270,8 +289,9 @@ def white_noise_band_power_stats(n: int, fs: float, sigma: float, f_lo: float, f
     B = sum c_k |X_k|^2, E|X_k|^2 = sigma^2 S2 and
     cov(|X_k|^2, |X_k'|^2) = sigma^4 |W2(k - k')|^2 with W2(d) = sum_n w[n]^2 e^{-j 2 pi d n / N},
     which vanishes for |d| > 2J (J = number of cosine terms). Terms coupling k with
-    -k' are ignored (they vanish away from DC and Nyquist). The mean is exact for
-    any band; it does not depend on the window."""
+    -k' are ignored (they vanish away from DC and Nyquist), so the variance is
+    approximate for bands within 2J bins of DC or Nyquist. The mean is exact for
+    any band, odd or even N; it does not depend on the window."""
     m = np.arange(n)
     w = np.zeros(n)
     for j, a in enumerate(coefficients):
@@ -281,7 +301,12 @@ def white_noise_band_power_stats(n: int, fs: float, sigma: float, f_lo: float, f
     df = fs / n
     c = 2.0 * wt * df / (fs * s2)
     c[0] = wt[0] * df / (fs * s2)
-    c[-1] = wt[-1] * df / (fs * s2)
+    if n % 2 == 0:
+        # Only even N has a Nyquist bin. For odd N the last bin, (N-1)/2, is an
+        # ordinary doubled bin (development finding F9: until the M1 acceptance
+        # round this line ran for odd N too, halving the expected power of a
+        # band touching the last bin; no earlier test or case used such a band).
+        c[-1] = wt[-1] * df / (fs * s2)
     mean = math.fsum(c) * sigma * sigma * s2
     w2 = w * w
     span = 2 * (len(coefficients) - 1)

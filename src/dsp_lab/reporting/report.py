@@ -1,4 +1,4 @@
-"""Report assembly and JSON serialisation (schema dsp-lab.report/1).
+"""Report assembly and JSON serialisation (schema dsp-lab.report/2).
 
 The same report dict feeds the JSON file and the HTML renderer; the HTML
 never recomputes measurements. JSON is written with allow_nan=False:
@@ -21,34 +21,54 @@ from typing import Any
 import numpy as np
 import scipy
 
-from dsp_lab import __version__
+from dsp_lab import __version__, config
 from dsp_lab.runner import policy
 
-SCHEMA_VERSION = "dsp-lab.report/1"
+SCHEMA_VERSION = "dsp-lab.report/2"
+# Versions load_report() accepts (re-rendering historical evidence). Version 1
+# lacks measurement_config; its schema is kept in schemas/archive/.
+READABLE_SCHEMA_VERSIONS = ("dsp-lab.report/1", SCHEMA_VERSION)
 
-M1_LIMITATIONS = [
-    "M1 validates the laboratory's own analyzers against analytic fixtures; it makes no product, "
-    "listening, certification or real-time performance claims.",
-    "Sample peak only; true peak (DSP-023) and loudness (DSP-024) are not implemented.",
-    "Two frequency quantities are reported: the dominant frequency (largest sinusoid, weighted least-squares fit) and "
-    "the inferred fundamental (harmonic-comb inference with status resolved / resolved_by_hint / ambiguous). The "
-    "inference assumes harmonic partials; it is not a perceptual or polyphonic pitch model. Ambiguous results are "
-    "ERROR for pitch checks and THD unless a fundamental hint is given.",
-    "THD is limited-order THD (orders 2..K, default cap 50). When the cap excludes in-band orders the result is flagged "
-    "(thd_is_order_limited) and the excluded power is estimated spectrally; THD+N always includes every in-band order. "
-    "Aliased harmonics are not identified (M2).",
-    "Band power uses fractional edge-bin weighting (unbiased for broadband noise); a tone within the window main lobe "
-    "of a band edge (Hann about 2 bins, Blackman-Harris about 3, rectangular several bins) is counted partially.",
-    "Latency requires a unique correlation peak (secondary/main < 0.5) and a pure-delay phase fit (weighted RMS residual "
-    "<= 0.05 rad); otherwise ERROR. Echoes below about -30 dB pass undetected; band-pass stimuli without low-frequency "
-    "content are rejected as cycle-ambiguous. Group delay versus frequency is M2 scope.",
-    "Harmonic fits require N >= 2K+1, effective weighted observations >= 2(2K+1), full numerical rank and condition "
-    "number <= 1e6; violations are ERROR.",
-    "Uncertainty is not estimated per measurement in M1 (field reported as not_estimated); lab tolerances are "
-    "a-priori numerical or statistical bounds documented per check.",
-    "Thresholds labelled acceptance-draft-0.1 are proposals from docs/ACCEPTANCE_CRITERIA.md and are not owner-approved.",
-    "Seeded noise uses NumPy's default_rng (PCG64); bit-identical streams are only guaranteed for the same NumPy version.",
-]
+
+def limitations() -> list[str]:
+    """Report limitations; numeric thresholds are taken from the active
+    measurement configuration so the text always matches the settings used."""
+    cfg = config.active()
+    lat = cfg.section_values("measurement_validity", "latency")
+    fit = cfg.section_values("measurement_validity", "harmonic_fit")
+    est = cfg.section_values("measurement_validity", "thd_full_band_estimate")
+    cap = cfg.method("distortion", "max_harmonic")
+    return [
+        "M1 validates the laboratory's own analyzers against analytic fixtures; it makes no product, "
+        "listening, certification or real-time performance claims.",
+        "Sample peak only; true peak (DSP-023) and loudness (DSP-024) are not implemented.",
+        "Two frequency quantities are reported: the dominant frequency (largest sinusoid, weighted least-squares fit) and "
+        "the inferred fundamental (harmonic-comb inference with status resolved / resolved_by_hint / ambiguous). The "
+        "inference assumes harmonic partials; it is not a perceptual or polyphonic pitch model. Ambiguous results are "
+        "ERROR for pitch checks and THD unless a fundamental hint is given.",
+        f"THD is limited-order THD (orders 2..K, default cap {cap}). When the cap excludes in-band orders the result is "
+        "flagged (thd_is_order_limited) and the excluded power is estimated spectrally; thd_full_band_estimate is an "
+        "ESTIMATE labelled exact / estimate / not_valid (not_valid when harmonics are unresolved or estimated noise "
+        f"exceeds {est['max_noise_contamination']:g} of the excluded-order power); it cannot separate noise, "
+        "non-harmonic tones or unresolved harmonics from the excluded orders. THD+N always includes every in-band "
+        "order. Aliased harmonics are not identified (M2).",
+        "Band power uses fractional edge-bin weighting (unbiased for broadband noise); a tone within the window main lobe "
+        "of a band edge (Hann about 2 bins, Blackman-Harris about 3, rectangular several bins) is counted partially.",
+        f"Latency is a bulk-delay estimator, not an echo or impulse-response analyzer: it requires a unique correlation "
+        f"peak (secondary/main < {lat['max_secondary_ratio']:g}) and a pure-delay phase fit (weighted RMS residual <= "
+        f"{lat['max_phase_residual_rad']:g} rad); otherwise ERROR. Weak echoes (below about -30 dB), delayed leakage, "
+        "secondary paths and ringing below those thresholds pass undetected; band-pass stimuli without low-frequency "
+        "content are rejected as cycle-ambiguous. An independent impulse-response and residual-echo analyzer and group "
+        "delay versus frequency are M2 scope.",
+        f"Harmonic fits require N >= 2K+1, effective weighted observations >= {fit['min_effective_observation_factor']:g}"
+        f"(2K+1), full numerical rank and condition number <= {fit['max_condition_number']:g}; violations are ERROR.",
+        "Validity thresholds and method defaults are provisional engineering settings from the versioned measurement "
+        f"configuration ({cfg.label}, sha256 {cfg.sha256[:12]}); they are not product acceptance criteria.",
+        "Uncertainty is not estimated per measurement in M1 (field reported as not_estimated); lab tolerances are "
+        "a-priori numerical or statistical bounds documented per check.",
+        "Thresholds labelled acceptance-draft-0.1 are proposals from docs/ACCEPTANCE_CRITERIA.md and are not owner-approved.",
+        "Seeded noise uses NumPy's default_rng (PCG64); bit-identical streams are only guaranteed for the same NumPy version.",
+    ]
 
 
 def _git(*args: str) -> str | None:
@@ -65,7 +85,7 @@ def lab_revision() -> dict[str, Any]:
     if commit is None:
         return {"commit": None, "status": "unavailable (not a git checkout or git missing)"}
     # Only the lab's own code and configuration count; generated results/ do not.
-    dirty = _git("status", "--porcelain", "--untracked-files=all", "--", "src", "tests", "schemas",
+    dirty = _git("status", "--porcelain", "--untracked-files=all", "--", "src", "tests", "schemas", ".python-version",
                  "pyproject.toml", "requirements")
     return {
         "commit": commit,
@@ -75,7 +95,24 @@ def lab_revision() -> dict[str, Any]:
     }
 
 
+def _reference_python() -> str | None:
+    p = Path(__file__).resolve().parents[3] / ".python-version"
+    try:
+        return p.read_text(encoding="utf-8").strip()
+    except OSError:
+        return None
+
+
+def _dist_version(name: str) -> str | None:
+    from importlib import metadata
+    try:
+        return metadata.version(name)
+    except metadata.PackageNotFoundError:
+        return None
+
+
 def environment() -> dict[str, Any]:
+    ref_py = _reference_python()
     return {
         "lab_version": __version__,
         "lab_revision": lab_revision(),
@@ -83,6 +120,9 @@ def environment() -> dict[str, Any]:
             "version": platform.python_version(),
             "implementation": platform.python_implementation(),
             "executable_bits": 64 if sys.maxsize > 2 ** 32 else 32,
+            # LAB-M1-009: reference patch release from .python-version
+            "reference_version": ref_py,
+            "is_reference_version": ref_py is not None and platform.python_version() == ref_py,
         },
         "platform": {
             "system": platform.system(),
@@ -90,7 +130,8 @@ def environment() -> dict[str, Any]:
             "machine": platform.machine(),
             "platform_tag": f"{sys.platform}-{platform.machine().lower()}",
         },
-        "packages": {"numpy": np.__version__, "scipy": scipy.__version__},
+        "packages": {"numpy": np.__version__, "scipy": scipy.__version__,
+                     "pip": _dist_version("pip"), "setuptools": _dist_version("setuptools")},
         "float64_eps": float(np.finfo(np.float64).eps),
     }
 
@@ -129,7 +170,13 @@ def summarize(results: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def reproduction_command(argv: list[str] | None = None) -> str:
+    """Command that reproduces the run. The measurement configuration version is
+    made explicit (--config X.Y.Z) when it came from the built-in default, so
+    the command stays reproducible after the default moves to a later version."""
     args = list(sys.argv[1:] if argv is None else argv)
+    cfg = config.active()
+    if not any(a == "--config" or a.startswith("--config=") for a in args) and cfg.source.startswith("builtin:"):
+        args = ["--config", cfg.version] + args
     return "python -m dsp_lab " + " ".join(shlex.quote(a) for a in args)
 
 
@@ -148,15 +195,16 @@ def build_report(report_type: str, results: list[dict[str, Any]], *, argv: list[
             "reproduction_command": reproduction_command(argv),
             "working_directory_name": os.path.basename(os.getcwd()),
         },
+        "measurement_config": config.active().to_report(),
         "profiles": {
             "lab": policy.LAB_PROFILE,
             "draft_acceptance": policy.DRAFT_ACCEPTANCE_PROFILE,
-            "draft_acceptance_values": policy.DRAFT_ACCEPTANCE,
+            "draft_acceptance_values": policy.draft_acceptance(),
         },
         "inputs": inputs or {},
         "summary": summarize(results),
         "results": results,
-        "limitations": M1_LIMITATIONS + list(extra_limitations or []),
+        "limitations": limitations() + list(extra_limitations or []),
     })
 
 
@@ -189,7 +237,7 @@ def load_report(path: str | Path) -> dict[str, Any]:
     missing = [k for k in REQUIRED_TOP_LEVEL if k not in data]
     if missing:
         raise MeasurementError(errors.BAD_FILE, f"report missing required keys: {missing}")
-    if data["schema_version"] != SCHEMA_VERSION:
+    if data["schema_version"] not in READABLE_SCHEMA_VERSIONS:
         raise MeasurementError(errors.BAD_FILE, f"unsupported schema_version {data['schema_version']!r}")
     for i, r in enumerate(data["results"]):
         miss = [k for k in REQUIRED_RESULT if k not in r]

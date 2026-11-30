@@ -54,9 +54,9 @@ from typing import Any
 
 import numpy as np
 
-from dsp_lab import errors
-from dsp_lab.analysis.frequency import (COARSE_GUARD_BINS, COARSE_WINDOW, MIN_SAMPLES, fit_at_frequency,
-                                        fit_weights, refine_frequency)
+from dsp_lab import config, errors
+from dsp_lab.analysis.frequency import (COARSE_GUARD_BINS, COARSE_WINDOW, MIN_SAMPLES, default_weighting,
+                                        fit_at_frequency, fit_weights, refine_frequency)
 from dsp_lab.analysis.spectrum import amplitude_spectrum
 from dsp_lab.analysis.validation import as_mono_float64, require_sample_rate
 from dsp_lab.errors import MeasurementError
@@ -64,18 +64,18 @@ from dsp_lab.errors import MeasurementError
 METHOD_ID = "fundamental.harmonic-comb"
 METHOD_REVISION = 1
 
-DEFAULTS = {
-    "peak_threshold_db": -60.0,
-    "max_peaks": 40,
-    "max_divisor": 10,
-    "match_tol_bins": 0.25,
-    "tie_margin": 0.01,
-    "ambiguity_margin": 0.2,
-    "min_explained": 0.5,
-    "hint_tolerance": 0.03,
-    "missing_level_db": -60.0,
-    "max_refine_orders": 20,
-}
+PARAMETERS = ("peak_threshold_db", "max_peaks", "max_divisor", "match_tol_bins", "tie_margin", "ambiguity_margin",
+              "min_explained", "hint_tolerance", "missing_level_db", "max_refine_orders")
+
+
+def defaults() -> dict[str, Any]:
+    """Inference parameters of the active measurement configuration
+    (measurement_validity.fundamental_inference). Configuration 1.0.0:
+    peak_threshold_db -60, max_peaks 40, max_divisor 10, match_tol_bins 0.25,
+    tie_margin 0.01, ambiguity_margin 0.2, min_explained 0.5, hint_tolerance
+    0.03, missing_level_db -60, max_refine_orders 20."""
+    group = config.active().section_values("measurement_validity", "fundamental_inference")
+    return {k: group[k] for k in PARAMETERS}
 
 
 @dataclass(frozen=True)
@@ -185,9 +185,11 @@ class FundamentalResult:
 
 
 def infer_fundamental(x: Any, fs: float, *, f0_hint: float | None = None, f_min: float = 20.0,
-                      f_max: float | None = None, weighting: str = "hann", **params: Any) -> FundamentalResult:
-    cfg = {**DEFAULTS, **params}
-    unknown = set(params) - set(DEFAULTS)
+                      f_max: float | None = None, weighting: str | None = None, **params: Any) -> FundamentalResult:
+    cfg = {**defaults(), **params}
+    unknown = set(params) - set(PARAMETERS)
+    if weighting is None:
+        weighting = default_weighting()
     if unknown:
         raise MeasurementError(errors.BAD_ARGUMENT, f"unknown parameters {sorted(unknown)}")
     fs = require_sample_rate(fs)

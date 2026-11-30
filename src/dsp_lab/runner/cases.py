@@ -20,12 +20,13 @@ import numpy as np
 import scipy.signal as ssig
 import scipy.signal.windows as sw
 
+from dsp_lab import config as mconfig
 from dsp_lab import errors
 from dsp_lab.analysis import distortion, frequency, fundamental, latency, levels, spectrum, validation
 from dsp_lab.io import read_wav, write_wav_float32
 from dsp_lab.reference import analytic as ref
 from dsp_lab.runner.framework import CaseBody, case, check, expect_error
-from dsp_lab.runner.policy import (DRAFT_ACCEPTANCE, DRAFT_ACCEPTANCE_PROFILE, FAIL, PASS, Tolerance,
+from dsp_lab.runner.policy import (DRAFT_ACCEPTANCE_PROFILE, FAIL, LAB_PROFILE, PASS, Tolerance, draft_acceptance,
                                    evaluate)
 from dsp_lab.signals import defects
 from dsp_lab.signals import generators as gen
@@ -54,23 +55,39 @@ J_THDN = ("THD+N = fitted in-band harmonics plus Hann-PSD band integral of the r
 
 
 def thd_tol(expected: float) -> Tolerance:
-    return T("abs", 1e-9 + 1e-9 * expected, "ratio", J_THD)
+    return T("abs", K("thd_floor_ratio") + K("thd_relative") * expected, "ratio", J_THD,
+             key="thd_floor_ratio + thd_relative * expected")
 
 
 def thdn_tol(expected: float) -> Tolerance:
-    return T("abs", 1e-9 + 1e-8 * expected, "ratio", J_THDN)
+    return T("abs", K("thd_floor_ratio") + K("thdn_relative") * expected, "ratio", J_THDN,
+             key="thd_floor_ratio + thdn_relative * expected")
 J_LAT_INT = "Integer delay by construction; correlation peak is exact. Fractional part must be 0 to 1e-9."
 J_LAT_FRAC = ("Gaussian pulse tails truncated below exp(-40) and spectrum negligible at Fs/2, so the "
               "DTFT phase is an exact linear function of delay; bound 1e-6 sample (21 ps at 48 kHz).")
 J_EXACT = "Categorical or exactly representable result; must match exactly."
 
 
-def T(kind: str, value, unit: str, why: str, profile: str | None = None) -> Tolerance:
-    return Tolerance(kind, value, unit, why, profile or "lab-selftest-m1-v1")
+def K(key: str) -> float:
+    """Analyzer mathematical tolerance from the active measurement configuration
+    (analyzer_tolerances.values.<key>; LAB-M1-012)."""
+    return mconfig.active().analyzer_tolerance(key)
 
 
-def DRAFT(kind: str, value, unit: str, why: str) -> Tolerance:
-    return Tolerance(kind, value, unit, why, DRAFT_ACCEPTANCE_PROFILE)
+def T(kind: str, value, unit: str, why: str, profile: str | None = None, *, key: str | None = None) -> Tolerance:
+    return Tolerance(kind, value, unit, why, profile or LAB_PROFILE, "analyzer_tolerance",
+                     None if key is None else f"analyzer_tolerances.values: {key}")
+
+
+def TK(kind: str, key: str, unit: str, why: str) -> Tolerance:
+    """Tolerance whose bound is exactly the configured analyzer tolerance ``key``."""
+    return T(kind, K(key), unit, why, key=key)
+
+
+def DRAFT(kind: str, key: str, unit: str, why: str) -> Tolerance:
+    """Provisional product acceptance target (not owner-approved)."""
+    return Tolerance(kind, draft_acceptance()[key], unit, why, DRAFT_ACCEPTANCE_PROFILE, "product_acceptance",
+                     f"product_acceptance.profiles.transparent.{key}")
 
 
 def policy_check(metric: str, unit: str, measured: float, tol: Tolerance, expected_verdict: str,
@@ -80,7 +97,7 @@ def policy_check(metric: str, unit: str, measured: float, tol: Tolerance, expect
     verdict, _, reason = evaluate(measured, expected_value, tol)
     c = check(f"policy verdict: {metric}", "verdict", verdict, expected_verdict,
               T("exact", None, "verdict", "Draft policy must classify the injected defect correctly."),
-              f"{tol.profile}: {tol.kind} {tol.value} {tol.unit} ({reason})")
+              f"{tol.profile} [{tol.category}; {tol.config_key}]: {tol.kind} {tol.value} {tol.unit} ({reason})")
     return c
 
 
@@ -100,7 +117,7 @@ def fft_vs_direct() -> CaseBody:
         D = ref.direct_dft(x)[: X.size]
         err = float(np.max(np.abs(X - D)))
         checks.append(check(f"max |rfft - direct DFT|, N={n}", "signal units", err, None,
-                            T("max", 1e-10, "signal units", J_FFT), "direct DFT summation"))
+                            TK("max", "direct_dft_abs", "signal units", J_FFT), "direct DFT summation"))
     return CaseBody({"signal": "seeded white noise", "rms": 1.0, "lengths": [512, 511]}, checks, arrays)
 
 
@@ -115,7 +132,7 @@ def fft_vs_dirichlet() -> CaseBody:
     err = float(np.max(np.abs(X - D)))
     return CaseBody({"signal": "cos(2 pi nu m / N)", "N": n, "nu_bins": nu},
                     [check("max |rfft - closed form|", "signal units", err, None,
-                           T("max", 1e-9, "signal units", "Closed-form evaluation error ~N*eps*|sin(pi v)/sin(pi v/N)| "
+                           TK("max", "dirichlet_closed_form_abs", "signal units", "Closed-form evaluation error ~N*eps*|sin(pi v)/sin(pi v/N)| "
                              "(<1e-11); bound 1e-9."), "Dirichlet-kernel closed form")],
                     {"cosine": x})
 
@@ -129,15 +146,15 @@ def window_closed_forms() -> CaseBody:
                          ("blackman-harris-4", ref.BLACKMAN_HARRIS_4_HARRIS_1978)):
         p = spectrum.window_properties(name, N, FS)
         s1, s2 = ref.cosine_sum_window_sums(coeffs, N)
-        checks.append(check(f"{name} sum(w)", "", p.sum_w, s1, T("rel", 1e-13, "relative", J_SUM), "N*a0"))
-        checks.append(check(f"{name} sum(w^2)", "", p.sum_w2, s2, T("rel", 1e-13, "relative", J_SUM),
+        checks.append(check(f"{name} sum(w)", "", p.sum_w, s1, TK("rel", "float64_sum_rel_tight", "relative", J_SUM), "N*a0"))
+        checks.append(check(f"{name} sum(w^2)", "", p.sum_w2, s2, TK("rel", "float64_sum_rel_tight", "relative", J_SUM),
                             "N*(a0^2 + sum a_j^2/2)"))
         checks.append(check(f"{name} coherent gain", "", p.coherent_gain, coeffs[0],
-                            T("rel", 1e-13, "relative", J_SUM), "a0"))
+                            TK("rel", "float64_sum_rel_tight", "relative", J_SUM), "a0"))
         checks.append(check(f"{name} ENBW", "bins", p.enbw_bins, ref.enbw_bins(coeffs),
-                            T("rel", 1e-13, "relative", J_SUM), "(a0^2 + sum a_j^2/2)/a0^2"))
+                            TK("rel", "float64_sum_rel_tight", "relative", J_SUM), "(a0^2 + sum a_j^2/2)/a0^2"))
         checks.append(check(f"{name} ENBW", "Hz", p.enbw_hz, ref.enbw_bins(coeffs) * FS / N,
-                            T("rel", 1e-13, "relative", J_SUM), "ENBW_bins * Fs/N"))
+                            TK("rel", "float64_sum_rel_tight", "relative", J_SUM), "ENBW_bins * Fs/N"))
     return CaseBody({"N": N, "Fs": FS, "windows": ["rectangular", "hann", "blackman-harris-4"]}, checks)
 
 
@@ -150,7 +167,7 @@ def windows_vs_scipy() -> CaseBody:
                              ("flattop", sw.flattop(n, sym=False))):
             err = float(np.max(np.abs(spectrum.window(name, n) - theirs)))
             checks.append(check(f"max |{name} - scipy|, N={n}", "", err, None,
-                                T("max", 1e-14, "absolute", "Same cosine-sum definition; only cos() rounding "
+                                TK("max", "window_vs_scipy_abs", "absolute", "Same cosine-sum definition; only cos() rounding "
                                   "differs (few ulp)."), "scipy.signal.windows"))
     return CaseBody({"lengths": [4096, 4095]}, checks)
 
@@ -165,16 +182,16 @@ def amplitude_scaling() -> CaseBody:
     for w in ("rectangular", "hann", "blackman-harris-4", "flattop"):
         spec = spectrum.amplitude_spectrum(x, FS, w)
         checks.append(check(f"{w}: amplitude at bin 1000", "FS", float(spec.values[1000]), a,
-                            T("rel", 1e-12, "relative", J_SUM), "A (coherent tone)"))
+                            TK("rel", "float64_sum_rel", "relative", J_SUM), "A (coherent tone)"))
     dc = gen.dc_signal(N, 0.25)
     arrays["dc"] = dc
     checks.append(check("hann: DC bin amplitude", "FS", float(spectrum.amplitude_spectrum(dc, FS, "hann").values[0]),
-                        0.25, T("rel", 1e-12, "relative", J_SUM), "constant value"))
+                        0.25, TK("rel", "float64_sum_rel", "relative", J_SUM), "constant value"))
     nyq = 0.3 * np.where(np.arange(N) % 2 == 0, 1.0, -1.0)
     arrays["nyquist"] = nyq
     checks.append(check("rectangular: Nyquist bin amplitude", "FS",
                         float(spectrum.amplitude_spectrum(nyq, FS, "rectangular").values[-1]), 0.3,
-                        T("rel", 1e-12, "relative", J_SUM), "alternating +/-A sequence"))
+                        TK("rel", "float64_sum_rel", "relative", J_SUM), "alternating +/-A sequence"))
     return CaseBody({"N": N, "Fs": FS, "tone_bin": 1000, "tone_amplitude": a, "dc": 0.25, "nyquist_amplitude": 0.3},
                     checks, arrays)
 
@@ -192,11 +209,11 @@ def psd_normalisation() -> CaseBody:
     band = spectrum.band_power(p_hann, 3001 * FS / N - 10 * FS / N, 3001 * FS / N + 10 * FS / N)
     return CaseBody(
         {"noise": "seeded white noise rms 0.1, seed 7", "sine": "coherent bin 3001, A=0.8", "N": N, "Fs": FS},
-        [check("rectangular PSD integral vs mean(x^2)", "FS^2", total, ms, T("rel", 1e-12, "relative", J_SUM),
+        [check("rectangular PSD integral vs mean(x^2)", "FS^2", total, ms, TK("rel", "float64_sum_rel", "relative", J_SUM),
                "Parseval (independent mean of squares)"),
-         check("Hann PSD integral of sine", "FS^2", sine_p, 0.8 ** 2 / 2, T("rel", 1e-12, "relative", J_SUM), "A^2/2"),
+         check("Hann PSD integral of sine", "FS^2", sine_p, 0.8 ** 2 / 2, TK("rel", "float64_sum_rel", "relative", J_SUM), "A^2/2"),
          check("Hann band power +/-10 bins around sine", "FS^2", band, 0.8 ** 2 / 2,
-               T("rel", 1e-12, "relative", J_SUM), "A^2/2 (Hann leakage spans +/-1 bin)")],
+               TK("rel", "float64_sum_rel", "relative", J_SUM), "A^2/2 (Hann leakage spans +/-1 bin)")],
         {"noise": noise, "sine": x})
 
 
@@ -209,7 +226,7 @@ def psd_normalisation() -> CaseBody:
 def rms_coherent() -> CaseBody:
     x = gen.coherent_sine(48000, 1000, 0.5, 0.0)
     return CaseBody({"N": 48000, "cycles": 1000, "A": 0.5},
-                    [check("RMS", "FS", levels.rms(x), 0.5 / math.sqrt(2), T("rel", 1e-13, "relative", J_SUM),
+                    [check("RMS", "FS", levels.rms(x), 0.5 / math.sqrt(2), TK("rel", "float64_sum_rel_tight", "relative", J_SUM),
                            "A/sqrt(2)")], {"sine": x})
 
 
@@ -220,7 +237,7 @@ def rms_noncoherent() -> CaseBody:
     x = gen.sine(FS, N, f, a, ph, dc)
     expected = math.sqrt(ref.sine_mean_square(a, f, FS, N, ph, dc))
     return CaseBody({"Fs": FS, "N": N, "f_hz": f, "A": a, "phase_rad": ph, "dc": dc},
-                    [check("RMS", "FS", levels.rms(x), expected, T("rel", 1e-10, "relative", J_PHASE),
+                    [check("RMS", "FS", levels.rms(x), expected, TK("rel", "phase_rounding_rel", "relative", J_PHASE),
                            "sqrt(sine_mean_square)")], {"sine": x})
 
 
@@ -232,11 +249,11 @@ def sample_peak() -> CaseBody:
     p2 = levels.sample_peak(x2)
     return CaseBody(
         {"tone1": "Fs/4, A=0.8, phase pi/2", "tone2": "Fs/8, A=1, phase pi/8", "N": 4096},
-        [check("sample peak, Fs/4 tone", "FS", levels.sample_peak(x1), 0.8, T("abs", 1e-15, "FS", J_EXACT), "A"),
-         check("sample peak, Fs/8 tone", "FS", p2, math.cos(math.pi / 8), T("abs", 1e-15, "FS", J_EXACT),
+        [check("sample peak, Fs/4 tone", "FS", levels.sample_peak(x1), 0.8, TK("abs", "exact_float_abs", "FS", J_EXACT), "A"),
+         check("sample peak, Fs/8 tone", "FS", p2, math.cos(math.pi / 8), TK("abs", "exact_float_abs", "FS", J_EXACT),
                "A*cos(pi/8) (samples at pi/8 + k*pi/4)"),
          check("sample-peak deficit vs continuous peak", "dB", levels.amplitude_to_db(p2), 20 * math.log10(math.cos(math.pi / 8)),
-               T("abs", 1e-12, "dB", J_EXACT), "20*log10(cos(pi/8)) = -0.688 dB: sample peak is not true peak")],
+               TK("abs", "db_conversion_abs", "dB", J_EXACT), "20*log10(cos(pi/8)) = -0.688 dB: sample peak is not true peak")],
         {"tone1": x1, "tone2": x2},
         notes=["Sample peak is reported; true peak (DSP-023) is not implemented in M1."])
 
@@ -251,10 +268,10 @@ def dbfs_conventions() -> CaseBody:
     return CaseBody(
         {"full_scale_sine": "A=1, 1000 cycles in 48000", "dc": 0.125, "silence_samples": 1000},
         [check("full-scale sine RMS", "dBFS", r.rms_dbfs, 20 * math.log10(1 / math.sqrt(2)),
-               T("abs", 1e-12, "dB", J_SUM), "20*log10(1/sqrt(2)) = -3.0103 dBFS (not AES17)"),
-         check("full-scale sine sample peak", "dBFS", r.sample_peak_dbfs, 0.0, T("abs", 1e-12, "dB", J_SUM), "0 dBFS"),
-         check("DC mean", "FS", dc.dc_mean, 0.125, T("abs", 0.0, "FS", J_EXACT), "constant 0.125"),
-         check("DC RMS", "FS", dc.rms, 0.125, T("abs", 0.0, "FS", J_EXACT), "constant 0.125"),
+               TK("abs", "db_conversion_abs", "dB", J_SUM), "20*log10(1/sqrt(2)) = -3.0103 dBFS (not AES17)"),
+         check("full-scale sine sample peak", "dBFS", r.sample_peak_dbfs, 0.0, TK("abs", "db_conversion_abs", "dB", J_SUM), "0 dBFS"),
+         check("DC mean", "FS", dc.dc_mean, 0.125, TK("abs", "bit_exact", "FS", J_EXACT), "constant 0.125"),
+         check("DC RMS", "FS", dc.rms, 0.125, TK("abs", "bit_exact", "FS", J_EXACT), "constant 0.125"),
          check("silence RMS", "dBFS", sil.rms_dbfs, -math.inf, T("exact", None, "dBFS", J_EXACT), "-inf (explicit)"),
          check("silence crest factor defined", "bool", sil.crest_factor_db is not None, False,
                T("exact", None, "bool", J_EXACT), "0/0 is undefined; reported as unavailable")],
@@ -269,7 +286,8 @@ def rms_float32() -> CaseBody:
     q = x.astype(np.float32).astype(np.float64)
     return CaseBody({"N": 48000, "cycles": 1000, "A": a, "quantisation": "float32 round-to-nearest"},
                     [check("RMS of float32 samples", "FS", levels.rms(q), a / math.sqrt(2),
-                           T("abs", 2.0 ** -24 * a, "FS", "Triangle inequality bound 2^-24*A on RMS error."),
+                           T("abs", K("float32_unit_roundoff") * a, "FS", "Triangle inequality bound 2^-24*A on RMS error.",
+                             key="float32_unit_roundoff * A"),
                            "A/sqrt(2)")], {"float32_sine": q})
 
 
@@ -285,7 +303,7 @@ def freq_offbin() -> CaseBody:
         x = gen.sine(FS, N, f, 0.5, 1.0)
         arrays[f"tone_{f}"] = x
         m = frequency.estimate_frequency(x, FS).frequency_hz
-        checks.append(check(f"error at {f} Hz", "cents", ref.cents(m, f), 0.0, T("abs", 1e-4, "cents", J_FREQ),
+        checks.append(check(f"error at {f} Hz", "cents", ref.cents(m, f), 0.0, TK("abs", "frequency_cents", "cents", J_FREQ),
                             f"{f} Hz"))
     return CaseBody({"Fs": FS, "N": N, "A": 0.5, "phase_rad": 1.0}, checks, arrays)
 
@@ -298,7 +316,7 @@ def freq_rates() -> CaseBody:
     for fs in (44100.0, 48000.0, 88200.0, 96000.0, 176400.0, 192000.0):
         x = gen.sine(fs, N, f, 0.25, 0.2)
         m = frequency.estimate_frequency(x, fs).frequency_hz
-        checks.append(check(f"error at Fs={fs:g}", "cents", ref.cents(m, f), 0.0, T("abs", 1e-4, "cents", J_FREQ),
+        checks.append(check(f"error at Fs={fs:g}", "cents", ref.cents(m, f), 0.0, TK("abs", "frequency_cents", "cents", J_FREQ),
                             f"{f} Hz"))
     return CaseBody({"f_hz": f, "N": N, "A": 0.25, "rates": [44100, 48000, 88200, 96000, 176400, 192000]}, checks)
 
@@ -313,7 +331,7 @@ def pitch_names() -> CaseBody:
         x = gen.sine(FS, N, f, 0.5, 0.0)
         p = frequency.nearest_note(frequency.estimate_frequency(x, FS).frequency_hz)
         checks.append(check(f"note name for {f:.6f} Hz", "", p.note_name, name, T("exact", None, "", J_EXACT), name))
-        checks.append(check(f"cents for {f:.6f} Hz", "cents", p.cents_from_nearest, c, T("abs", 1e-4, "cents", J_FREQ),
+        checks.append(check(f"cents for {f:.6f} Hz", "cents", p.cents_from_nearest, c, TK("abs", "frequency_cents", "cents", J_FREQ),
                             f"{c} cents"))
     return CaseBody({"Fs": FS, "N": N, "A4_hz": 440.0}, checks)
 
@@ -333,11 +351,11 @@ def freq_noise() -> CaseBody:
     return CaseBody({"Fs": FS, "N": N, "f_hz": f, "A": a, "phase_rad": 0.7, "noise_sigma": sigma, "seed": 1234,
                      "snr_db": 60.0},
                     [check("frequency error, Hann-weighted fit (default)", "Hz", m_hann - f, 0.0,
-                           T("abs", 5 * std_hann, "Hz", f"5 x asymptotic std of the Hann-weighted LS estimator "
-                             f"({std_hann:.3e} Hz = {std_hann / crlb:.3f} x CRLB {crlb:.3e} Hz)."), f"{f} Hz"),
+                           T("abs", K("statistical_k_sigma") * std_hann, "Hz", f"5 x asymptotic std of the Hann-weighted LS estimator "
+                             f"({std_hann:.3e} Hz = {std_hann / crlb:.3f} x CRLB {crlb:.3e} Hz).", key="statistical_k_sigma * std"), f"{f} Hz"),
                      check("frequency error, unweighted fit", "Hz", m_none - f, 0.0,
-                           T("abs", 5 * std_none, "Hz", f"5 x asymptotic std of the unweighted LS estimator "
-                             f"({std_none:.3e} Hz; equals the 4-parameter CRLB)."), f"{f} Hz")],
+                           T("abs", K("statistical_k_sigma") * std_none, "Hz", f"5 x asymptotic std of the unweighted LS estimator "
+                             f"({std_none:.3e} Hz; equals the 4-parameter CRLB).", key="statistical_k_sigma * std"), f"{f} Hz")],
                     {"noisy_tone": x},
                     measurements={"crlb_std_hz": crlb, "hann_weighted_std_hz": std_hann, "unweighted_std_hz": std_none})
 
@@ -355,11 +373,11 @@ def freq_hard() -> CaseBody:
     ml = frequency.estimate_frequency(low, FS).frequency_hz
     return CaseBody({"harmonic_tone": "A_k = 1/k, k=1..10, f0=220.5 Hz", "low_tone": "20 Hz, 10 cycles (N=24000)"},
                     [check("harmonic-rich, default Hann-weighted one-tone fit", "cents", ref.cents(m1, f0), 0.0,
-                           T("abs", 1e-4, "cents", J_FREQ + " Hann-weighted leakage from H2 (301 bins away) < 1e-8."),
+                           TK("abs", "frequency_cents", "cents", J_FREQ + " Hann-weighted leakage from H2 (301 bins away) < 1e-8."),
                            f"{f0} Hz"),
                      check("harmonic-rich, joint 10-harmonic fit", "cents", ref.cents(m10, f0), 0.0,
-                           T("abs", 1e-4, "cents", J_FREQ), f"{f0} Hz"),
-                     check("20 Hz, 10 cycles", "cents", ref.cents(ml, 20.0), 0.0, T("abs", 1e-4, "cents", J_FREQ), "20 Hz")],
+                           TK("abs", "frequency_cents", "cents", J_FREQ), f"{f0} Hz"),
+                     check("20 Hz, 10 cycles", "cents", ref.cents(ml, 20.0), 0.0, TK("abs", "frequency_cents", "cents", J_FREQ), "20 Hz")],
                     {"harmonic_tone": saw, "low_tone": low},
                     measurements={"unweighted_one_tone_fit_error_cents": ref.cents(m_unweighted, f0)},
                     notes=["Unweighted one-tone fits are biased by strong harmonics (rectangular leakage); the "
@@ -381,7 +399,7 @@ def thd_mix() -> CaseBody:
                     [check("THD", "ratio", d.thd_ratio, e, thd_tol(e), "sqrt(sum A_k^2)/A_1"),
                      check("THD+N (no noise)", "ratio", d.thdn_ratio, e, thdn_tol(e),
                            "= THD when no other in-band content"),
-                     check("H2 level", "dBc", d.harmonics[1].level_dbc, 20 * math.log10(0.01), T("abs", 1e-8, "dB", J_THD), "-40 dBc")],
+                     check("H2 level", "dBc", d.harmonics[1].level_dbc, 20 * math.log10(0.01), TK("abs", "harmonic_level_db", "dB", J_THD), "-40 dBc")],
                     {"harmonic_mix": x}, measurements={"distortion": d.to_dict()})
 
 
@@ -391,8 +409,8 @@ def thd_pure() -> CaseBody:
     x = gen.coherent_sine(N, 1365, 0.5, 0.25)
     d = distortion.measure_distortion(x, FS)
     return CaseBody({"Fs": FS, "N": N, "cycles": 1365, "A": 0.5},
-                    [check("THD", "ratio", d.thd_ratio, None, T("max", 1e-9, "ratio", J_FLOOR), "0"),
-                     check("THD+N", "ratio", d.thdn_ratio, None, T("max", 1e-9, "ratio", J_FLOOR), "0")],
+                    [check("THD", "ratio", d.thd_ratio, None, TK("max", "thd_floor_ratio", "ratio", J_FLOOR), "0"),
+                     check("THD+N", "ratio", d.thdn_ratio, None, TK("max", "thd_floor_ratio", "ratio", J_FLOOR), "0")],
                     {"sine": x}, measurements={"thd_db": d.thd_db, "thdn_db": d.thdn_db})
 
 
@@ -409,12 +427,12 @@ def thdn_deterministic() -> CaseBody:
                      "inharmonic_in_band": {"1234.5": 0.001, "7777.7": 0.0005}, "out_of_band": {"21000": 0.01},
                      "band_hz": [20, 20000]},
                     [check("THD+N", "ratio", d.thdn_ratio, e,
-                           T("rel", 1e-5, "relative", "Hann-weighted fit: leakage of non-harmonic tones >= 230 Hz "
+                           TK("rel", "inharmonic_leakage_rel", "relative", "Hann-weighted fit: leakage of non-harmonic tones >= 230 Hz "
                              "(>= 320 bins) away into the fitted harmonics is < 1e-10 relative. Bound 1e-5 relative "
                              "(unchanged since the first run, where the unweighted fit exceeded it)."),
                            "in-band residual tones only; 21 kHz excluded by band"),
                      check("THD", "ratio", d.thd_ratio, ref.thd_ratio(harm),
-                           T("rel", 1e-5, "relative", "As above (same bound as first run)."), "harmonics only")],
+                           TK("rel", "inharmonic_leakage_rel", "relative", "As above (same bound as first run)."), "harmonics only")],
                     {"stimulus": x})
 
 
@@ -430,8 +448,9 @@ def thdn_noise() -> CaseBody:
     rel_amp_std = 0.5 * ref.hann_band_power_relative_std(N, (hi - lo) / (FS / 2))
     return CaseBody({"Fs": FS, "N": N, "f0_hz": 1000.37, "A": 1.0, "noise_sigma": sigma, "seed": 99, "band_hz": [lo, hi]},
                     [check("THD+N", "ratio", d.thdn_ratio, e,
-                           T("rel", 5 * rel_amp_std, "relative",
-                             f"5 sigma statistical bound; sigma_rel(amplitude) = {rel_amp_std:.3e} from Hann periodogram variance."),
+                           T("rel", K("statistical_k_sigma") * rel_amp_std, "relative",
+                             f"5 sigma statistical bound; sigma_rel(amplitude) = {rel_amp_std:.3e} from Hann periodogram variance.",
+                               key="statistical_k_sigma * std"),
                            "sqrt(sigma^2 (hi-lo)/(Fs/2)) / (A/sqrt(2))")],
                     {"stimulus": x}, measurements={"expected_noise_band_power": pn, "sigma_rel_amplitude": rel_amp_std})
 
@@ -483,7 +502,7 @@ def lat_impulse() -> CaseBody:
         y = defects.delay_integer(x, d)
         r = latency.measure_latency(x, y, FS)
         checks.append(check(f"xcorr latency, d={d}", "samples", r.latency_samples, float(d),
-                            T("abs", 1e-9, "samples", J_LAT_INT), f"{d}"))
+                            TK("abs", "latency_integer_samples", "samples", J_LAT_INT), f"{d}"))
         checks.append(check(f"impulse-peak latency, d={d}", "samples", latency.impulse_peak_latency(x, y), d,
                             T("exact", None, "samples", J_EXACT), f"{d}"))
     return CaseBody({"impulse_index": 10, "length": 2048, "delays": [0, 1, 64, 1023]}, checks, {"impulse": x})
@@ -496,10 +515,10 @@ def lat_noise() -> CaseBody:
     y = defects.delay_integer(x, 480, length=8192 + 480 + 16)
     r = latency.measure_latency(x, y, FS)
     return CaseBody({"stimulus": "white noise rms 0.3 seed 42, 8192 samples", "delay": 480},
-                    [check("latency", "samples", r.latency_samples, 480.0, T("abs", 1e-9, "samples", J_LAT_INT), "480"),
-                     check("latency", "ms", r.latency_seconds * 1e3, 10.0, T("abs", 1e-9, "ms", J_LAT_INT), "10 ms at 48 kHz"),
+                    [check("latency", "samples", r.latency_samples, 480.0, TK("abs", "latency_integer_samples", "samples", J_LAT_INT), "480"),
+                     check("latency", "ms", r.latency_seconds * 1e3, 10.0, TK("abs", "latency_integer_ms", "ms", J_LAT_INT), "10 ms at 48 kHz"),
                      check("correlation coefficient", "", r.correlation_coefficient, 1.0,
-                           T("abs", 1e-12, "", "Exact delayed copy: normalised correlation 1."), "1")],
+                           TK("abs", "correlation_coefficient_abs", "", "Exact delayed copy: normalised correlation 1."), "1")],
                     {"noise": x})
 
 
@@ -516,9 +535,9 @@ def lat_fractional() -> CaseBody:
     for D in (0.25, 0.5, 37.75, 100.125):
         y = gen.gaussian_burst(**kw, delay=D)
         r = latency.measure_latency(x, y, FS)
-        checks.append(check(f"latency D={D}", "samples", r.latency_samples, D, T("abs", 1e-6, "samples", J_LAT_FRAC), f"{D}"))
+        checks.append(check(f"latency D={D}", "samples", r.latency_samples, D, TK("abs", "latency_fractional_samples", "samples", J_LAT_FRAC), f"{D}"))
         checks.append(check(f"phase residual D={D}", "rad", r.phase_residual_rms_rad, None,
-                            T("max", 1e-9, "rad", "Exact delayed copy: residual at float64 floor (~1e-15)."), "0"))
+                            TK("max", "phase_residual_exact_rad", "rad", "Exact delayed copy: residual at float64 floor (~1e-15)."), "0"))
     return CaseBody({"pulse": "baseband Gaussian pulse, sigma 2.5 samples (spectrum < 1e-8 at Fs/2)",
                      "delays": [0.25, 0.5, 37.75, 100.125]}, checks, {"pulse": x})
 
@@ -534,7 +553,7 @@ def lat_fir() -> CaseBody:
         y = np.convolve(x, h)
         r = latency.measure_latency(x, y, FS)
         checks.append(check(f"latency, {taps}-tap linear-phase FIR", "samples", r.latency_samples, (taps - 1) / 2.0,
-                            T("abs", 1e-6, "samples", "Exact linear phase in the selected passband bins; "
+                            TK("abs", "latency_fractional_samples", "samples", "Exact linear phase in the selected passband bins; "
                               "only rounding error remains."), f"{(taps - 1) / 2}"))
     return CaseBody({"stimulus": "white noise rms 0.3 seed 5, 16384 samples",
                      "processor": "symmetric Hann-windowed sinc lowpass (cutoff Fs/4), 63 and 64 taps"}, checks, {"noise": x})
@@ -547,7 +566,7 @@ def lat_polarity() -> CaseBody:
     y = defects.invert_polarity(defects.delay_integer(x, 17))
     r = latency.measure_latency(x, y, FS)
     return CaseBody({"delay": 17, "polarity": -1},
-                    [check("latency", "samples", r.latency_samples, 17.0, T("abs", 1e-9, "samples", J_LAT_INT), "17"),
+                    [check("latency", "samples", r.latency_samples, 17.0, TK("abs", "latency_integer_samples", "samples", J_LAT_INT), "17"),
                      check("polarity", "", r.polarity, -1, T("exact", None, "", J_EXACT), "-1")], {"noise": x})
 
 
@@ -565,7 +584,7 @@ def io_roundtrip() -> CaseBody:
     x32 = x.astype(np.float32).astype(np.float64)
     return CaseBody({"Fs": FS, "N": 4800},
                     [check("max |read - float32(x)|", "FS", float(np.max(np.abs(af.samples[:, 0] - x32))), 0.0,
-                           T("abs", 0.0, "FS", J_EXACT), "bit exact"),
+                           TK("abs", "bit_exact", "FS", J_EXACT), "bit exact"),
                      check("sample rate", "Hz", af.sample_rate, 48000, T("exact", None, "Hz", J_EXACT), "48000"),
                      check("source dtype", "", af.source_dtype, "float32", T("exact", None, "", J_EXACT), "float32")],
                     {"sine": x})
@@ -705,9 +724,9 @@ def neg_gain() -> CaseBody:
         arrays[f"gain_{g_db}"] = x
         err = levels.measure_levels(x).rms_dbfs - ref_rms_db
         checks.append(check(f"measured gain error ({g_db:+} dB injected)", "dB", err, g_db,
-                            T("abs", 1e-9, "dB", J_SUM), f"{g_db} dB"))
+                            TK("abs", "level_error_db", "dB", J_SUM), f"{g_db} dB"))
         checks.append(policy_check(f"gain {g_db:+} dB", "dB", err,
-                                   DRAFT("abs", DRAFT_ACCEPTANCE["gain_db"], "dB", "ACCEPTANCE_CRITERIA.md gain target"),
+                                   DRAFT("abs", "gain_db", "dB", "ACCEPTANCE_CRITERIA.md gain target"),
                                    verdict, 0.0))
     return CaseBody({"reference_level_dbfs": ref_rms_db, "injected_gain_db": [0.05, 0.005, -0.05]}, checks, arrays)
 
@@ -720,9 +739,9 @@ def neg_scaling() -> CaseBody:
     err = lv.rms_dbfs - 20 * math.log10(0.5 / math.sqrt(2))
     over = validation.integrity_report(x)["channels"][0]["over_full_scale_count"]
     return CaseBody({"defect": "x * 32768"},
-                    [check("measured level error", "dB", err, 20 * math.log10(32768.0), T("abs", 1e-9, "dB", J_SUM), "+90.309 dB"),
+                    [check("measured level error", "dB", err, 20 * math.log10(32768.0), TK("abs", "level_error_db", "dB", J_SUM), "+90.309 dB"),
                      policy_check("level with scaling defect", "dB", err,
-                                  DRAFT("abs", DRAFT_ACCEPTANCE["gain_db"], "dB", "gain target"), FAIL, 0.0),
+                                  DRAFT("abs", "gain_db", "dB", "gain target"), FAIL, 0.0),
                      check("over-full-scale samples present", "bool", over > 0, True, T("exact", None, "", J_EXACT), "> 0")],
                     {"defective": x})
 
@@ -732,7 +751,7 @@ def neg_scaling() -> CaseBody:
 def neg_dc() -> CaseBody:
     x = defects.add_dc(gen.coherent_sine(48000, 1000, 0.5, 0.0), 0.001)
     return CaseBody({"defect": "DC +0.001 FS"},
-                    [check("DC mean", "FS", levels.dc_mean(x), 0.001, T("abs", 1e-15, "FS", J_SUM), "0.001")], {"defective": x})
+                    [check("DC mean", "FS", levels.dc_mean(x), 0.001, TK("abs", "exact_float_abs", "FS", J_SUM), "0.001")], {"defective": x})
 
 
 @case("LAB-FRQ-N01", "Detuning: +0.5 cent detected (FAIL), +0.05 cent within draft tolerance (PASS)", area="FRQ",
@@ -743,9 +762,9 @@ def neg_detune() -> CaseBody:
         f = 440.0 * 2 ** (c / 1200)
         x = gen.sine(FS, N, f, 0.5, 0.0)
         m = ref.cents(frequency.estimate_frequency(x, FS).frequency_hz, 440.0)
-        checks.append(check(f"measured detune ({c:+} cent injected)", "cents", m, c, T("abs", 1e-4, "cents", J_FREQ), f"{c}"))
+        checks.append(check(f"measured detune ({c:+} cent injected)", "cents", m, c, TK("abs", "frequency_cents", "cents", J_FREQ), f"{c}"))
         checks.append(policy_check(f"tuning {c:+} cent", "cents", m,
-                                   DRAFT("abs", DRAFT_ACCEPTANCE["tuning_cents"], "cents", "ACCEPTANCE_CRITERIA.md tuning target"),
+                                   DRAFT("abs", "tuning_cents", "cents", "ACCEPTANCE_CRITERIA.md tuning target"),
                                    verdict, 0.0))
     return CaseBody({"reference_hz": 440.0, "injected_cents": [0.5, 0.05, -0.2]}, checks)
 
@@ -758,9 +777,9 @@ def neg_wrong_rate() -> CaseBody:
     err = ref.cents(m, 1000.0)
     exp = ref.cents(44100.0 / 48000.0, 1.0)
     return CaseBody({"true_rate": 48000, "declared_rate": 44100, "tone_hz": 1000.0},
-                    [check("measured pitch error", "cents", err, exp, T("abs", 1e-4, "cents", J_FREQ), "1200*log2(44100/48000)"),
+                    [check("measured pitch error", "cents", err, exp, TK("abs", "frequency_cents", "cents", J_FREQ), "1200*log2(44100/48000)"),
                      policy_check("pitch with wrong rate", "cents", err,
-                                  DRAFT("abs", DRAFT_ACCEPTANCE["tuning_cents"], "cents", "tuning target"), FAIL, 0.0)],
+                                  DRAFT("abs", "tuning_cents", "cents", "tuning target"), FAIL, 0.0)],
                     {"tone": x})
 
 
@@ -782,9 +801,9 @@ def neg_h3() -> CaseBody:
     x = gen.harmonic_series(FS, N, 997.3, [0.5, 0.0, 0.0005], [0.0, 0.0, 0.7])
     d = distortion.measure_distortion(x, FS)
     return CaseBody({"defect": "H3 at -60 dBc on 997.3 Hz, A=0.5"},
-                    [check("THD", "dB", d.thd_db, -60.0, T("abs", 1e-6, "dB", J_THD), "-60 dBc"),
+                    [check("THD", "dB", d.thd_db, -60.0, TK("abs", "thd_db_abs", "dB", J_THD), "-60 dBc"),
                      policy_check("THD vs clean-oscillator target", "dBc", d.thd_db,
-                                  DRAFT("max", DRAFT_ACCEPTANCE["clean_oscillator_dbc"], "dBc", "investigate above -90 dBc"),
+                                  DRAFT("max", "clean_oscillator_dbc", "dBc", "investigate above -90 dBc"),
                                   FAIL)],
                     {"defective": x})
 
@@ -798,7 +817,7 @@ def neg_clip() -> CaseBody:
     return CaseBody({"defect": "full-scale 1 kHz sine clipped at 0.99"},
                     [check("THD", "ratio", d.thd_ratio, e, thd_tol(e), "direct projection"),
                      policy_check("THD vs clean-oscillator target", "dBc", d.thd_db,
-                                  DRAFT("max", DRAFT_ACCEPTANCE["clean_oscillator_dbc"], "dBc", "investigate above -90 dBc"),
+                                  DRAFT("max", "clean_oscillator_dbc", "dBc", "investigate above -90 dBc"),
                                   FAIL)],
                     {"defective": x}, measurements={"thd_db": d.thd_db})
 
@@ -823,9 +842,9 @@ def neg_latency_off_by_one() -> CaseBody:
     r = latency.measure_latency(x, y, FS)
     disc = r.latency_samples - 64.0
     return CaseBody({"declared_latency": 64, "actual_delay": 65},
-                    [check("discrepancy vs declared", "samples", disc, 1.0, T("abs", 1e-9, "samples", J_LAT_INT), "+1"),
+                    [check("discrepancy vs declared", "samples", disc, 1.0, TK("abs", "latency_integer_samples", "samples", J_LAT_INT), "+1"),
                      policy_check("latency discrepancy", "samples", disc,
-                                  DRAFT("abs", DRAFT_ACCEPTANCE["latency_discrepancy_samples"], "samples",
+                                  DRAFT("abs", "latency_discrepancy_samples", "samples",
                                         "ACCEPTANCE_CRITERIA.md: zero sample discrepancy"), FAIL, 0.0)],
                     {"stimulus": x})
 
@@ -883,9 +902,9 @@ def frq_weak_fundamental() -> CaseBody:
         fr = fundamental.infer_fundamental(x, FS)
         checks += [
             check(f"{tag}: dominant frequency", "cents", ref.cents(dom, strongest * 220.0), 0.0,
-                  T("abs", 1e-4, "cents", J_FREQ), f"{strongest * 220.0} Hz (harmonic {strongest})"),
+                  TK("abs", "frequency_cents", "cents", J_FREQ), f"{strongest * 220.0} Hz (harmonic {strongest})"),
             check(f"{tag}: inferred fundamental", "cents", ref.cents(fr.fundamental_hz, 220.0), 0.0,
-                  T("abs", 1e-4, "cents", J_FUND), "220 Hz"),
+                  TK("abs", "frequency_cents", "cents", J_FUND), "220 Hz"),
             check(f"{tag}: status", "", fr.status, "resolved", EXACT, "resolved"),
             check(f"{tag}: presence", "", fr.presence, "weak", EXACT, "weak (fundamental below the strongest harmonic)"),
             check(f"{tag}: strongest harmonic order", "", fr.strongest_harmonic_order, strongest, EXACT, str(strongest)),
@@ -907,7 +926,7 @@ def frq_oscillators() -> CaseBody:
         arrays[name] = x
         fr = fundamental.infer_fundamental(x, FS)
         checks += [check(f"{name}: fundamental", "cents", ref.cents(fr.fundamental_hz, f0), 0.0,
-                         T("abs", 1e-4, "cents", J_FUND), f"{f0} Hz"),
+                         TK("abs", "frequency_cents", "cents", J_FUND), f"{f0} Hz"),
                    check(f"{name}: status", "", fr.status, "resolved", EXACT, "resolved"),
                    check(f"{name}: presence", "", fr.presence, "dominant", EXACT, "dominant")]
     return CaseBody({"Fs": FS, "N": N}, checks, arrays)
@@ -921,11 +940,11 @@ def frq_missing_fundamental() -> CaseBody:
     dom = frequency.estimate_frequency(x, FS).frequency_hz
     return CaseBody({"f0_hz": 110.0, "amplitudes": [0.0, 1.0, 0.8, 0.6, 0.4, 0.3]},
                     [check("inferred fundamental", "cents", ref.cents(fr.fundamental_hz, 110.0), 0.0,
-                           T("abs", 1e-4, "cents", J_FUND), "110 Hz"),
+                           TK("abs", "frequency_cents", "cents", J_FUND), "110 Hz"),
                      check("presence", "", fr.presence, "missing", EXACT, "missing"),
                      check("status", "", fr.status, "resolved", EXACT, "resolved"),
                      check("dominant frequency is the 2nd harmonic", "cents", ref.cents(dom, 220.0), 0.0,
-                           T("abs", 1e-4, "cents", J_FREQ), "220 Hz")],
+                           TK("abs", "frequency_cents", "cents", J_FREQ), "220 Hz")],
                     {"stimulus": x})
 
 
@@ -939,10 +958,11 @@ def frq_interferer() -> CaseBody:
     nearest = min(unexplained, key=lambda f: abs(f - f_int)) if unexplained else None
     return CaseBody({"oscillator": "sawtooth 220 Hz, 20 harmonics", "interferer_hz": f_int, "interferer_amplitude": 0.3},
                     [check("fundamental", "cents", ref.cents(fr.fundamental_hz, 220.0), 0.0,
-                           T("abs", 1e-4, "cents", J_FUND), "220 Hz"),
+                           TK("abs", "frequency_cents", "cents", J_FUND), "220 Hz"),
                      check("status", "", fr.status, "resolved", EXACT, "resolved"),
                      check("interferer listed as unexplained peak", "Hz", nearest, f_int,
-                           T("abs", 0.25 * FS / N, "Hz", "Peak interpolation, within 1/4 bin."), f"{f_int} Hz")],
+                           T("abs", K("peak_interpolation_bins") * FS / N, "Hz", "Peak interpolation, within 1/4 bin.",
+                             key="peak_interpolation_bins * Fs/N"), f"{f_int} Hz")],
                     {"stimulus": x})
 
 
@@ -954,7 +974,7 @@ def frq_hint() -> CaseBody:
     for hint, expect, presence in ((200.0, 200.0, "dominant"), (100.0, 100.0, "missing")):
         fr = fundamental.infer_fundamental(x, FS, f0_hint=hint)
         checks += [check(f"hint {hint:g} Hz: fundamental", "cents", ref.cents(fr.fundamental_hz, expect), 0.0,
-                         T("abs", 1e-4, "cents", J_FUND), f"{expect} Hz"),
+                         TK("abs", "frequency_cents", "cents", J_FUND), f"{expect} Hz"),
                    check(f"hint {hint:g} Hz: status", "", fr.status, "resolved_by_hint", EXACT, "resolved_by_hint"),
                    check(f"hint {hint:g} Hz: presence", "", fr.presence, presence, EXACT, presence)]
     d = distortion.measure_distortion(x, FS, f0_hint=200.0)
@@ -1012,7 +1032,7 @@ def lat_allpass_metric() -> CaseBody:
     m = 8192
     om = 2.0 * np.pi * np.arange(m // 2 + 1) / m
     d_ref, res_ref = ref.pure_delay_fit_from_response(ref.allpass1_response(a, om), om, r.integer_lag_samples)
-    tol = T("abs", 1e-9, "", "Closed-form response vs FFT of the closed-form impulse response; float64 floor.")
+    tol = TK("abs", "closed_form_metric_abs", "", "Closed-form response vs FFT of the closed-form impulse response; float64 floor.")
     return CaseBody({"filter": "first-order all-pass a = 0.5", "stimulus": "unit impulse", "fft_length": m},
                     [check("integer lag", "samples", r.integer_lag_samples, 1, EXACT, "argmax |h| = 1 (h[1] = 0.75)"),
                      check("fitted fractional part", "samples", r.fractional_samples, d_ref, tol, "closed form"),
@@ -1029,11 +1049,11 @@ def lat_broadband() -> CaseBody:
                        ("exponential sweep 20 Hz-20 kHz", gen.exponential_sweep(FS, 16384, 20.0, 20000.0, 0.5), 123)):
         arrays[name] = x
         r = latency.measure_latency(x, defects.delay_integer(x, d), FS)
-        checks += [check(f"{name}: latency", "samples", r.latency_samples, float(d), T("abs", 1e-9, "samples", J_LAT_INT), str(d)),
+        checks += [check(f"{name}: latency", "samples", r.latency_samples, float(d), TK("abs", "latency_integer_samples", "samples", J_LAT_INT), str(d)),
                    check(f"{name}: secondary peak ratio", "", r.secondary_peak_ratio, None,
-                         T("max", 0.25, "", "Broadband stimulus: sidelobes far below the 0.5 ambiguity limit."), "< 0.25"),
+                         TK("max", "broadband_secondary_ratio_max", "", "Broadband stimulus: sidelobes far below the 0.5 ambiguity limit."), "< 0.25"),
                    check(f"{name}: phase residual", "rad", r.phase_residual_rms_rad, None,
-                         T("max", 1e-9, "rad", "Exact delayed copy."), "0")]
+                         TK("max", "phase_residual_exact_rad", "rad", "Exact delayed copy."), "0")]
     return CaseBody({"stimuli": list(arrays)}, checks, arrays)
 
 
@@ -1103,9 +1123,9 @@ def fit_diagnostics_ok() -> CaseBody:
                     [check("parameters", "", dg.parameters, 39, EXACT, "2K+1"),
                      check("rank", "", dg.rank, 39, EXACT, "full rank"),
                      check("effective observations", "", dg.effective_observations, 2 * N / 3,
-                           T("rel", 1e-12, "relative", J_SUM), "2N/3"),
+                           TK("rel", "float64_sum_rel", "relative", J_SUM), "2N/3"),
                      check("condition number", "", dg.condition_number, 1.0,
-                           T("abs", 1e-3, "", "Columns 1000 bins apart: near-orthogonal; measured ~1 + 1e-10."), "1")],
+                           TK("abs", "condition_number_abs", "", "Columns 1000 bins apart: near-orthogonal; measured ~1 + 1e-10."), "1")],
                     {"stimulus": x})
 
 
@@ -1165,11 +1185,13 @@ def thd_order_limited() -> CaseBody:
                      check("harmonics in band", "count", d.harmonics_in_band, k_band - 1, EXACT, f"floor(20000/55) - 1 = {k_band - 1}"),
                      check("harmonics excluded by cap", "count", d.harmonics_excluded_by_cap, k_band - 50, EXACT, str(k_band - 50)),
                      check("excluded harmonic power ratio", "ratio", d.excluded_harmonics_power_ratio, excl,
-                           T("rel", 10 * leak, "relative", f"Hann energy outside +/-3 bins <= {leak:.3g} (direct DFT); bound 10x."),
+                           T("rel", K("estimate_leakage_factor") * leak, "relative", f"Hann energy outside +/-3 bins <= {leak:.3g} (direct DFT); bound 10x.",
+                             key="estimate_leakage_factor * leakage"),
                            "sum_{51..300} 1/k^2"),
                      check("full-band THD estimate", "ratio", d.thd_full_band_estimate_ratio, e_full,
-                           T("rel", max(10 * rel_full, 1e-9), "relative",
-                             f"Excluded-order leakage {leak:.3g} of {excl:.4g} gives {rel_full:.2g} relative; bound 10x."),
+                           T("rel", max(K("estimate_leakage_factor") * rel_full, K("estimate_rel_floor")), "relative",
+                             f"Excluded-order leakage {leak:.3g} of {excl:.4g} gives {rel_full:.2g} relative; bound 10x.",
+                               key="max(estimate_leakage_factor * leakage, estimate_rel_floor)"),
                            "sqrt(sum_{2..300} 1/k^2)"),
                      check("THD+N (all orders, in band)", "ratio", d.thdn_ratio, e_full, thdn_tol(e_full),
                            "= full-order THD (no noise)")],
@@ -1194,24 +1216,164 @@ def fft_band_edges() -> CaseBody:
         se = math.sqrt(var / seeds)
         means[edge] = float(np.mean(vals))
         checks.append(check(f"{edge}: mean band power over {seeds} seeds", "FS^2", means[edge], mu,
-                            T("abs", 5 * se, "FS^2", f"5 standard errors from the exact estimator variance (se {se:.3g})."),
+                            T("abs", K("statistical_k_sigma") * se, "FS^2", f"5 standard errors from the exact estimator variance (se {se:.3g}).",
+                              key="statistical_k_sigma * standard_error"),
                             f"{mu:.6g}"))
     cont = (hi - lo) / (FS / 2)
     checks.append(check("fractional expectation equals sigma^2 (hi-lo)/(Fs/2)", "FS^2",
                         ref.hann_white_noise_band_power_stats(n, FS, 1.0, lo, hi, "fractional")[0], cont,
-                        T("rel", 1e-12, "relative", J_SUM), "unbiased"))
+                        TK("rel", "float64_sum_rel", "relative", J_SUM), "unbiased"))
     tone = gen.coherent_sine(n, 1010, 1.0)
     p = spectrum.power_spectral_density(tone, FS, "hann")
     checks += [check("tone on the upper edge, fractional", "fraction", spectrum.band_power(p, lo, hi, edge="fractional") / 0.5,
-                     0.5, T("abs", 1e-12, "", J_SUM), "1/6 + (4/6)/2 = 1/2"),
+                     0.5, TK("abs", "band_edge_fraction_abs", "", J_SUM), "1/6 + (4/6)/2 = 1/2"),
                check("tone on the upper edge, inclusive", "fraction", spectrum.band_power(p, lo, hi, edge="inclusive") / 0.5,
-                     5.0 / 6.0, T("abs", 1e-12, "", J_SUM), "1/6 + 4/6 = 5/6"),
+                     5.0 / 6.0, TK("abs", "band_edge_fraction_abs", "", J_SUM), "1/6 + 4/6 = 5/6"),
                check("tone 3 bins inside", "fraction",
                      spectrum.band_power(spectrum.power_spectral_density(gen.coherent_sine(n, 1007, 1.0), FS, "hann"), lo, hi) / 0.5,
-                     1.0, T("abs", 1e-12, "", J_SUM), "1"),
+                     1.0, TK("abs", "band_edge_fraction_abs", "", J_SUM), "1"),
                check("tone 3 bins outside", "fraction",
                      spectrum.band_power(spectrum.power_spectral_density(gen.coherent_sine(n, 1013, 1.0), FS, "hann"), lo, hi) / 0.5,
-                     0.0, T("abs", 1e-12, "", J_SUM), "0")]
+                     0.0, TK("abs", "band_edge_fraction_abs", "", J_SUM), "0")]
     return CaseBody({"N": n, "Fs": FS, "band_bins": [1000, 1010], "seeds": seeds, "window": "hann"}, checks,
                     measurements={"mean_ratio_fractional": means["fractional"] / cont,
                                   "mean_ratio_inclusive": means["inclusive"] / cont})
+
+
+# ---- M1 acceptance response: band power at DC and Nyquist ------------------------
+
+J_EDGE = ("A band edge on a bin boundary near Fs/2 is computed in float64 both as the band limit and as the bin "
+          "interval limit; they can differ by ~2 ulp(Fs/2), so the adjacent bin may be counted with a fraction up to "
+          "~2 ulp(Fs/2)/df (about 6e-13 at N = 4097). Bound 4 ulp(Fs/2)/df of that bin's power plus the zero floor.")
+J_ZERO = ("Off-bin leakage of a coherent unit-scale signal is FFT rounding, |X_k| ~ N*eps*|x| (power ~1e-26 at "
+          "N = 1025); bound 1e-24 FS^2 (-240 dBFS), far below any meaningful power.")
+
+
+@case("LAB-FFT-008", "Band power at DC and Nyquist (even and odd N): full-band conservation, additivity, narrow "
+      "endpoint bands, DC-only and Nyquist-only signals", area="FFT", kind="analytic", dsp_ids=(),
+      provenance="construction (mean square of constant, alternating and highest-bin cosine signals); "
+                 "reference.analytic.windowed_mean_square (time-domain Parseval, sum(w^2 x^2)/sum(w^2))")
+def fft_band_endpoints() -> CaseBody:
+    """Bin k represents [f_k - df/2, f_k + df/2] clipped to [0, Fs/2]: the DC bin
+    and (even N) the Nyquist bin are half-width, and for odd N the last bin is a
+    full-width interval ending at Fs/2. The checks pin that definition with
+    signals whose power lies entirely in an endpoint bin."""
+    checks = []
+    arrays = {}
+    nyq = FS / 2.0
+    for n in (1024, 1025):
+        df = FS / n
+        parity = "even" if n % 2 == 0 else "odd"
+        x = gen.white_noise(n, 1.0, seed=20261201 + n)
+        arrays[f"noise_N{n}"] = x
+        rect = spectrum.power_spectral_density(x, FS, "rectangular")
+        hann = spectrum.power_spectral_density(x, FS, "hann")
+        full = spectrum.band_power(hann, 0.0, nyq)
+        checks += [
+            check(f"N={n}: rectangular PSD over [0, Fs/2] vs mean(x^2)", "FS^2", spectrum.band_power(rect, 0.0, nyq),
+                  float(np.mean(x * x)), TK("rel", "float64_sum_rel", "relative", J_SUM), "Parseval"),
+            check(f"N={n}: Hann PSD over [0, Fs/2] vs sum(w^2 x^2)/sum(w^2)", "FS^2", full,
+                  ref.windowed_mean_square(x, ref.HANN), TK("rel", "float64_sum_rel", "relative", J_SUM),
+                  "windowed Parseval"),
+        ]
+        for label, f in (("inside the DC bin (df/4)", df / 4.0), ("at the DC bin edge (df/2)", df / 2.0),
+                         ("inside the last bin (Fs/2 - df/4)", nyq - df / 4.0)):
+            checks.append(check(f"N={n}: [0, f] + [f, Fs/2] with f {label}", "FS^2",
+                                spectrum.band_power(hann, 0.0, f) + spectrum.band_power(hann, f, nyq), full,
+                                TK("rel", "float64_sum_rel", "relative", J_SUM), "additivity"))
+        c = 0.25
+        dc = gen.dc_signal(n, c)
+        arrays[f"dc_N{n}"] = dc
+        p = spectrum.power_spectral_density(dc, FS, "rectangular")
+        checks += [
+            check(f"N={n}: DC signal, band [0, df/2] (whole DC bin)", "FS^2", spectrum.band_power(p, 0.0, df / 2.0),
+                  c * c, TK("rel", "float64_sum_rel", "relative", J_SUM), "c^2"),
+            check(f"N={n}: DC signal, band [0, df/4] (half the DC bin interval)", "FS^2",
+                  spectrum.band_power(p, 0.0, df / 4.0), c * c / 2.0, TK("rel", "float64_sum_rel", "relative", J_SUM),
+                  "c^2 / 2"),
+            check(f"N={n}: DC signal, band [df/2, Fs/2]", "FS^2", spectrum.band_power(p, df / 2.0, nyq), None,
+                  TK("max", "zero_power_abs", "FS^2", J_ZERO), "0"),
+        ]
+        a = 0.5
+        m = np.arange(n)
+        if n % 2 == 0:
+            top = a * np.where(m % 2 == 0, 1.0, -1.0)   # a (-1)^n: Nyquist bin only
+            power, width, what = a * a, df / 2.0, "Nyquist signal a(-1)^n; Nyquist bin is half-width"
+        else:
+            k = (n - 1) // 2                            # highest bin; full-width interval ending at Fs/2
+            top = a * np.cos(2.0 * np.pi * ((k * m) % n) / n)
+            power, width, what = a * a / 2.0, df, "highest-bin cosine; last bin is full-width (odd N)"
+        arrays[f"top_N{n}"] = top
+        p = spectrum.power_spectral_density(top, FS, "rectangular")
+        checks += [
+            check(f"N={n} ({parity}): {what}: whole last bin", "FS^2", spectrum.band_power(p, nyq - width, nyq),
+                  power, TK("rel", "float64_sum_rel", "relative", J_SUM), f"{power:g}"),
+            check(f"N={n} ({parity}): last bin, upper half of its interval", "FS^2",
+                  spectrum.band_power(p, nyq - width / 2.0, nyq), power / 2.0,
+                  TK("rel", "float64_sum_rel", "relative", J_SUM), f"{power / 2.0:g}"),
+            check(f"N={n} ({parity}): everything below the last bin", "FS^2", spectrum.band_power(p, 0.0, nyq - width),
+                  None, T("max", K("edge_rounding_ulps") * math.ulp(nyq) / df * power + K("zero_power_abs"), "FS^2",
+                          J_EDGE, key="edge_rounding_ulps * ulp(Fs/2) / df * P + zero_power_abs"), "0"),
+        ]
+    return CaseBody({"N": [1024, 1025], "Fs": FS, "edge": "fractional", "dc_value": 0.25, "top_amplitude": 0.5},
+                    checks, arrays)
+
+
+# ---- M1 acceptance response: full-band THD estimate labelling ---------------------
+
+@case("LAB-THD-008", "Full-band THD estimate is labelled: exact without excluded orders, estimate when resolved and "
+      "clean, not_valid when noise-dominated or unresolved", area="THD", kind="analytic", dsp_ids=("DSP-005",),
+      provenance="construction (order cap, harmonic spacing, injected noise); white-noise power per Hann bin "
+                 "2 sigma^2 / N and reference.analytic.hann_band_power_relative_std")
+def thd_full_band_estimate_labels() -> CaseBody:
+    n = 48000
+    f0 = 200.0                                         # 1 Hz bins: harmonic spacing 200 bins
+    amps = [1.0 / k for k in range(1, 101)]            # orders up to 20 kHz; cap 50 excludes 51..100
+    x = gen.harmonic_series(FS, n, f0, amps)
+    clean = distortion.measure_distortion(x, FS)
+    sigma_low, sigma_high = 0.01, 0.5
+    low = distortion.measure_distortion(x + gen.white_noise(n, sigma_low, seed=20261202), FS)
+    high = distortion.measure_distortion(x + gen.white_noise(n, sigma_high, seed=20261203), FS)
+    # Expected noise inside the 50 x 7 integrated bins, relative to the fundamental power 1/2:
+    # each Hann-PSD bin holds 2 sigma^2 / N on average.
+    integrated = 50 * 7
+    e_noise = integrated * 2.0 * sigma_low ** 2 / n / 0.5
+    df = FS / n
+    noise_bins = sum(1 for k in range(int(math.ceil(20.0 / df)), int(20000.0 / df) + 1)
+                     if min(abs(k - h * f0 / df) for h in range(1, 102)) > 3)
+    rel_std = ref.hann_band_power_relative_std(n, noise_bins / (n / 2))
+    # unresolved: 10 Hz bins and f0 = 50 Hz -> spacing 5 bins < 7
+    x_u = gen.harmonic_series(FS, 4800, 50.0, amps)
+    unres = distortion.measure_distortion(x_u, FS, f0_hint=50.0)
+    single = distortion.measure_distortion(gen.harmonic_series(FS, n, 1000.0, [1.0, 0.01, 0.005]), FS)
+    J_LAB = "Categorical label fixed by construction (order cap, spacing, injected noise level)."
+    lab = T("exact", None, "", J_LAB)
+    checks = [
+        check("no excluded orders: status", "", single.thd_full_band_estimate_status, "exact", lab, "exact"),
+        check("clean, resolved, orders 51..100 excluded: status", "", clean.thd_full_band_estimate_status, "estimate",
+              lab, "estimate"),
+        check("clean: noise contamination of the estimate", "ratio", clean.excluded_harmonics_noise_contamination, None,
+              TK("max", "numerical_contamination_max", "ratio",
+                 "Noiseless synthesis: remainder floor is float64 rounding (~1e-21 measured); bound 1e-12."), "0"),
+        check(f"sigma {sigma_low}: status", "", low.thd_full_band_estimate_status, "estimate", lab,
+              f"contamination ~{e_noise / low.excluded_harmonics_power_ratio:.2g} < 0.1"),
+        check(f"sigma {sigma_low}: noise power in the integration windows", "ratio",
+              low.excluded_harmonics_noise_power_ratio, e_noise,
+              T("rel", K("statistical_k_sigma") * rel_std, "relative",
+                f"5 x approximate relative std of the Hann noise-floor mean over {noise_bins} bins ({rel_std:.3g}).",
+                key="statistical_k_sigma * std"), "350 x 2 sigma^2 / N / (1/2)"),
+        check(f"sigma {sigma_high}: status", "", high.thd_full_band_estimate_status, "not_valid", lab, "not_valid"),
+        check(f"sigma {sigma_high}: reason names noise contamination", "", any(
+            r.startswith("noise contamination") for r in high.thd_full_band_estimate_reasons), True, lab, "True"),
+        check("spacing 5 bins: status", "", unres.thd_full_band_estimate_status, "not_valid", lab, "not_valid"),
+        check("spacing 5 bins: reason names unresolved harmonics", "", any(
+            r.startswith("harmonics not resolved") for r in unres.thd_full_band_estimate_reasons), True, lab, "True"),
+        check("labelling does not change limited-order THD", "ratio", clean.thd_ratio, ref.thd_ratio(amps[:50]),
+              thd_tol(ref.thd_ratio(amps[:50])), "sqrt(sum_{2..50} 1/k^2)"),
+    ]
+    return CaseBody({"f0_hz": f0, "N": n, "amplitudes": "1/k, k = 1..100", "max_harmonic": 50,
+                     "noise_sigma": [sigma_low, sigma_high], "unresolved": {"N": 4800, "f0_hz": 50.0}},
+                    checks, {"stimulus": x, "unresolved": x_u},
+                    measurements={"contamination_low": low.excluded_harmonics_noise_contamination,
+                                  "contamination_high": high.excluded_harmonics_noise_contamination,
+                                  "noise_ratio_low_over_expected": low.excluded_harmonics_noise_power_ratio / e_noise})

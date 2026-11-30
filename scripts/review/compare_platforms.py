@@ -101,6 +101,15 @@ def main() -> int:
     diffs.sort(key=lambda d: -(d["diff_over_tolerance"] if d["diff_over_tolerance"] is not None else math.inf))
     worst_frac = max((d["diff_over_tolerance"] for d in diffs if d["diff_over_tolerance"] is not None), default=0.0)
     case_verdicts = {p["tag"]: {r["test_id"]: r["verdict"] for r in p["report"]["results"]} for p in plats}
+    # LAB-M1-012: platform numerical tolerances come from the measurement configuration
+    # recorded in the reports (all platforms must have used the same configuration).
+    cfgs = {json.dumps(p["report"].get("measurement_config", {}).get("settings", {}).get("platform_numerical"),
+                       sort_keys=True) for p in plats}
+    pn = json.loads(next(iter(cfgs))) if len(cfgs) == 1 else None
+    if pn is None:
+        pn = {"require_identical_verdicts": True, "max_spread_fraction_of_tolerance": 0.1,
+              "source": "fallback (reports predate measurement_config or disagree)"}
+    within = worst_frac <= float(pn["max_spread_fraction_of_tolerance"])
     summary = {
         "platforms": tags,
         "lab_commits": {p["tag"]: p["report"]["environment"]["lab_revision"].get("commit") for p in plats},
@@ -125,6 +134,10 @@ def main() -> int:
         "verdict_mismatches": verdict_mismatch,
         "checks_missing_on_some_platform": missing,
         "case_verdicts_equal": len({json.dumps(v, sort_keys=True) for v in case_verdicts.values()}) == 1,
+        "measurement_configs": {p["tag"]: {k: p["report"].get("measurement_config", {}).get(k)
+                                           for k in ("version", "sha256")} for p in plats},
+        "platform_numerical_settings": pn,
+        "spread_within_platform_tolerance": within,
         "largest_differences": diffs[:25],
     }
     out = Path(args.out)
@@ -142,7 +155,9 @@ def main() -> int:
     md += ["", f"- Checks compared: {len(keys)}; bitwise identical measured values: {identical}; differing: {len(diffs)}.",
            f"- Case verdicts identical on all platforms: {summary['case_verdicts_equal']}; "
            f"check-level verdict mismatches: {len(verdict_mismatch)}; checks missing somewhere: {len(missing)}.", "",
-           f"- Largest spread of a measured value across platforms, as a fraction of that check's tolerance: {worst_frac:.3g}.", "",
+           f"- Largest spread of a measured value across platforms, as a fraction of that check's tolerance: {worst_frac:.3g} "
+           f"(platform_numerical limit {pn['max_spread_fraction_of_tolerance']}: "
+           f"{'within' if within else 'EXCEEDED'}).", "",
            "Measured values that differ between platforms, largest spread relative to the check's tolerance first "
            "(the relative column is relative to the largest magnitude, which is meaningless for values that are errors near 0):", "",
            "| Test ID | Check | max abs diff | diff / tolerance | max rel diff |", "|---|---|---|---|---|"]
@@ -154,7 +169,8 @@ def main() -> int:
     md += ["", "Evidence directories: " + ", ".join(f"`{p['dir']}`" for p in plats)]
     out.with_suffix(".md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md[:12]))
-    return 0 if summary["case_verdicts_equal"] and not verdict_mismatch and not missing else 1
+    ok = summary["case_verdicts_equal"] and not verdict_mismatch and not missing and within
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
