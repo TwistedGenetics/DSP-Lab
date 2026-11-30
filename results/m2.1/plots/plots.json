@@ -1,0 +1,24 @@
+{
+  "source_commit": "be219986c754090644a107734b0d1848c1d0a377",
+  "configuration": {
+    "version": "2.0.0",
+    "sha256": "b7d6184b223ce015fc95d062e39f4579a0c3d7b2e2816ff553e46a4c6a1d7a8d"
+  },
+  "display_decimation": "series longer than two points per pixel column keep the minimum and maximum of each column (plots and CSV tables alike); full arrays: rerun this script or `dsp-lab transfer` (.npy artifacts)",
+  "files": {
+    "01_magnitude.svg": "34033cba3c655c5a2731aee2a02720c84e45f6347ab49b7e52e90203b4dc0076",
+    "01_magnitude.csv": "1ad32bc4d320fba8b55f4b10ad65c2e9aa306e6a2529e23efc4aab1ca3560d69",
+    "02_phase_notch.svg": "c0e0b6787bba85dd559702c9007c57da17f2a9c54fbfbe7d37d5b53c510d773b",
+    "02_phase_notch.csv": "e39d820442d0e9a232661b0505f16a647f0d31b94deba252dac7547b5eb139b9",
+    "03_group_delay.svg": "77933dfc051041c04119604c71ed30317089b87c596caae0fc5bc4b48848f2cd",
+    "03_group_delay.csv": "45053f3b6557f81a5c97206c2f3b1f74a51b599cddb35bacb7b24a3bda753255",
+    "04_impulse_response_iir.svg": "31ce2bf52f8a76f93cb9b4d60059456ee1297d9ec2fe87eadd93abed7ce8b0fa",
+    "04_impulse_response_iir.csv": "33164e6697b569ffe63bc6631bdb33c16e5e80e6850256743712d26c6ceb99fd",
+    "05_impulse_response_echo.svg": "3941f0a885673bfbe51a064c78d787009ea86d24a29a193188c3e74652d6746b",
+    "05_impulse_response_echo.csv": "9ce43ac35e2236fd92e1e70464fb102ce3d598e2893f64cca903356453fcbc71",
+    "06_validity_mask.svg": "6c249ae747fa6768dfa13895eb90a6fd60b7c59c4b8f25142559b8c9ac620475",
+    "06_validity_mask.csv": "c408b217ee7d1c9818b177147a768defd9f7119a6a4a27d56e7c49744d79e003",
+    "07_accuracy.svg": "191afcf303adc1a277387e09586072d34d84aba5d7aad633ec88263dc2527f9e",
+    "07_accuracy.csv": "4540a7cc8914901c08890ba7a841a0efa5fa50c9579105729f533be67c1e82e2"
+  }
+}

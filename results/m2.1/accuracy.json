@@ -1,0 +1,3916 @@
+{
+  "reports": {
+    "m1-results-linux-x64": {
+      "commit": {
+        "commit": "eec62d40aea5db2a90006b8b028a0a83b40bcadb",
+        "branch": "development/m2-advanced",
+        "working_tree": "clean"
+      },
+      "configuration": "2.0.0",
+      "summary": {
+        "total": 95,
+        "counts": {
+          "PASS": 95,
+          "FAIL": 0,
+          "SKIP": 0,
+          "ERROR": 0,
+          "NOT_EVALUATED": 0
+        },
+        "overall": "PASS",
+        "exit_code": 0
+      }
+    },
+    "m1-results-macos-arm64": {
+      "commit": {
+        "commit": "eec62d40aea5db2a90006b8b028a0a83b40bcadb",
+        "branch": "development/m2-advanced",
+        "working_tree": "clean"
+      },
+      "configuration": "2.0.0",
+      "summary": {
+        "total": 95,
+        "counts": {
+          "PASS": 95,
+          "FAIL": 0,
+          "SKIP": 0,
+          "ERROR": 0,
+          "NOT_EVALUATED": 0
+        },
+        "overall": "PASS",
+        "exit_code": 0
+      }
+    },
+    "m1-results-windows-x64": {
+      "commit": {
+        "commit": "eec62d40aea5db2a90006b8b028a0a83b40bcadb",
+        "branch": "development/m2-advanced",
+        "working_tree": "clean"
+      },
+      "configuration": "2.0.0",
+      "summary": {
+        "total": 95,
+        "counts": {
+          "PASS": 95,
+          "FAIL": 0,
+          "SKIP": 0,
+          "ERROR": 0,
+          "NOT_EVALUATED": 0
+        },
+        "overall": "PASS",
+        "exit_code": 0
+      }
+    }
+  },
+  "checks": [
+    {
+      "case": "LAB-TF-001",
+      "check": "deconvolved IR: max |h - h_ref| over 64 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-001",
+      "check": "direct IR peak time",
+      "unit": "samples",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": 0,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-001",
+      "check": "direct impulse IR: max |h - h_ref| over 64 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-001",
+      "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-001",
+      "check": "group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-001",
+      "check": "group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.172995489681344e-07,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-001",
+      "check": "group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.010430378350470452,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-001",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-001",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-001",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-001",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-002",
+      "check": "direct IR peak value",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": 0.5,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-002",
+      "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-002",
+      "check": "group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-002",
+      "check": "group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.172995489681344e-07,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-002",
+      "check": "group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.010430378350470452,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-002",
+      "check": "magnitude at 1 kHz",
+      "unit": "dB",
+      "kind": "abs",
+      "bound": 1e-05,
+      "measured_max_abs": 6.020599913279624,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-002",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-002",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-002",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-002",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-003",
+      "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 1.5764132113279159e-18,
+      "ratio_to_bound": 7.566783414373996e-08,
+      "spread_across_reports": 2.9233448522529727e-19,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-003",
+      "check": "group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 7.566783414373997e-14,
+      "ratio_to_bound": 7.566783414373998e-08,
+      "spread_across_reports": 1.4032055290814274e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-003",
+      "check": "group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 1.35812218105084e-08,
+      "measured_max_abs": 6.660134008862574e-19,
+      "ratio_to_bound": 4.903928454882704e-11,
+      "spread_across_reports": 1.6654596315698676e-19,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-003",
+      "check": "group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.0006518986469044032,
+      "measured_max_abs": 3.196864324254035e-14,
+      "ratio_to_bound": 4.9039284548827034e-11,
+      "spread_across_reports": 7.994206231535364e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-003",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 9.643274665532871e-16,
+      "ratio_to_bound": 9.64327466553287e-11,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-003",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 4.966411490401735e-17,
+      "ratio_to_bound": 4.966411490401735e-11,
+      "spread_across_reports": 7.193194190645188e-18,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-003",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 1.215538211753672e-16,
+      "ratio_to_bound": 1.215538211753672e-07,
+      "spread_across_reports": 3.0152554479933578e-18,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-003",
+      "check": "periodic deconvolved IR: max |h - h_ref| over 64 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 1.0771431184011041e-17,
+      "ratio_to_bound": 1.0771431184011041e-05,
+      "spread_across_reports": 4.395128135448737e-18,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-003",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-003",
+      "check": "|wrapped phase| at bin nearest 1 kHz",
+      "unit": "deg",
+      "kind": "abs",
+      "bound": 5.729577951308232e-05,
+      "measured_max_abs": 180.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-004",
+      "check": "deconvolved IR peak time",
+      "unit": "samples",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": 37,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-004",
+      "check": "deconvolved IR: max |h - h_ref| over 128 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 1.718755175718319e-17,
+      "ratio_to_bound": 1.7187551757183193e-05,
+      "spread_across_reports": 5.8417977790379144e-18,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-004",
+      "check": "direct IR peak time (latency not discarded)",
+      "unit": "samples",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": 37,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-004",
+      "check": "direct IR peak time in seconds",
+      "unit": "s",
+      "kind": "abs",
+      "bound": 1e-15,
+      "measured_max_abs": 0.0007708333333333333,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-004",
+      "check": "direct impulse IR: max |h - h_ref| over 128 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-004",
+      "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 1.592692991381206e-16,
+      "ratio_to_bound": 7.644926358629789e-06,
+      "spread_across_reports": 2.2659825404947043e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-004",
+      "check": "group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 7.645439836778678e-12,
+      "ratio_to_bound": 7.645439836778678e-06,
+      "spread_across_reports": 1.0871303857129533e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-004",
+      "check": "group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.172995489681344e-07,
+      "measured_max_abs": 2.081776591389417e-15,
+      "ratio_to_bound": 9.580215887584269e-09,
+      "spread_across_reports": 8.998878031629687e-18,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-004",
+      "check": "group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.010430378350470452,
+      "measured_max_abs": 9.992362492994289e-11,
+      "ratio_to_bound": 9.580057556151444e-09,
+      "spread_across_reports": 4.334310688136611e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-004",
+      "check": "impulse at index 100: IR peak time re the stimulus",
+      "unit": "samples",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": 37,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-004",
+      "check": "impulse at index 100: pre-stimulus samples preserved",
+      "unit": "samples",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": 100,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-004",
+      "check": "impulse at index 100: raw capture kept whole with t = 0 at index 100",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-004",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 5.785964799319725e-15,
+      "ratio_to_bound": 5.785964799319724e-10,
+      "spread_across_reports": 3.944304526105059e-30,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-004",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 1.9632766216739873e-14,
+      "ratio_to_bound": 1.9632766216739872e-08,
+      "spread_across_reports": 5.551115123125783e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-004",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 1.9660667424029525e-14,
+      "ratio_to_bound": 1.9660667424029524e-05,
+      "spread_across_reports": 1.0529348852193888e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-004",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 1.439430172278655e-14,
+      "ratio_to_bound": 7.1971508613932755e-09,
+      "spread_across_reports": 3.122502256758253e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-005",
+      "check": "Nyquist bin not excited (a real signal cannot carry a fractional delay at Fs/2)",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-005",
+      "check": "group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 1.35812218105084e-08,
+      "measured_max_abs": 9.517722981272625e-15,
+      "ratio_to_bound": 7.008002014891132e-07,
+      "spread_across_reports": 7.792703114739563e-18,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-005",
+      "check": "group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.0006518986469044032,
+      "measured_max_abs": 4.568506684066165e-10,
+      "ratio_to_bound": 7.008001482684634e-07,
+      "spread_across_reports": 3.7403413699621524e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-005",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 6.493781159772263e-12,
+      "ratio_to_bound": 6.493781159772263e-07,
+      "spread_across_reports": 6.7502922658781535e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-005",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 1.1079129637445485e-12,
+      "ratio_to_bound": 1.1079129637445487e-06,
+      "spread_across_reports": 3.8730561619892853e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-005",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 1.1125165634956234e-12,
+      "ratio_to_bound": 0.0011125165634956232,
+      "spread_across_reports": 3.770107988900814e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-005",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 1.128434151675961e-12,
+      "ratio_to_bound": 5.642170758379805e-07,
+      "spread_across_reports": 7.771561172376096e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-006",
+      "check": "deconvolved IR: max |h - h_ref| over 400 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 2.0816681711721685e-17,
+      "ratio_to_bound": 2.0816681711721685e-05,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-006",
+      "check": "direct impulse IR: max |h - h_ref| over 400 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 1.3877787807814457e-17,
+      "ratio_to_bound": 1.3877787807814457e-05,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-006",
+      "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 1.3246121457729035e-15,
+      "ratio_to_bound": 6.358138299709937e-05,
+      "spread_across_reports": 2.8338503689929323e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-006",
+      "check": "group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 6.358136239725809e-11,
+      "ratio_to_bound": 6.358136239725809e-05,
+      "spread_across_reports": 1.3602452497707418e-11,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-006",
+      "check": "group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.172995489681344e-07,
+      "measured_max_abs": 4.0022645570944593e-16,
+      "ratio_to_bound": 1.8418190815855609e-09,
+      "spread_across_reports": 1.0185401784143511e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-006",
+      "check": "group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.010430378350470452,
+      "measured_max_abs": 1.921085512890386e-11,
+      "ratio_to_bound": 1.8418176679120536e-09,
+      "spread_across_reports": 4.888978111239339e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-006",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 3.278713386281182e-14,
+      "ratio_to_bound": 3.278713386281182e-09,
+      "spread_across_reports": 2.8929823996598687e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-006",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 1.9357597916273287e-15,
+      "ratio_to_bound": 1.9357597916273286e-09,
+      "spread_across_reports": 7.221132603382174e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-006",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 1.2994827337208943e-15,
+      "ratio_to_bound": 1.2994827337208942e-06,
+      "spread_across_reports": 5.82156570972577e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-006",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 2.6032507313006326e-15,
+      "ratio_to_bound": 1.3016253656503163e-09,
+      "spread_across_reports": 1.7558654183402744e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-007",
+      "check": "DC bin classified as response null (phase undefined)",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-007",
+      "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 8.304988641238964e-16,
+      "ratio_to_bound": 3.986394547794703e-05,
+      "spread_across_reports": 2.4904123901992037e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-007",
+      "check": "group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 3.986500018982042e-11,
+      "ratio_to_bound": 3.986500018982042e-05,
+      "spread_across_reports": 1.1954881529163686e-11,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-007",
+      "check": "group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 1.35812218105084e-08,
+      "measured_max_abs": 3.458604930228759e-16,
+      "ratio_to_bound": 2.5466080876115883e-08,
+      "spread_across_reports": 2.3218189523777077e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-007",
+      "check": "group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.0006518986469044032,
+      "measured_max_abs": 1.660183102103474e-11,
+      "ratio_to_bound": 2.5466889829991154e-08,
+      "spread_across_reports": 1.1144862810397171e-11,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-007",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 7.242099273815488e-13,
+      "ratio_to_bound": 7.242099273815488e-08,
+      "spread_across_reports": 2.468678314376585e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-007",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 4.551936984178334e-14,
+      "ratio_to_bound": 4.551936984178334e-08,
+      "spread_across_reports": 2.846595283787268e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-007",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 4.457859972920331e-15,
+      "ratio_to_bound": 4.45785997292033e-06,
+      "spread_across_reports": 3.548197793714417e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-007",
+      "check": "periodic deconvolved IR: max |h - h_ref| over 600 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 1.1102230246251565e-16,
+      "ratio_to_bound": 0.00011102230246251565,
+      "spread_across_reports": 9.020562075079397e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-007",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 8.18407841496338e-14,
+      "ratio_to_bound": 4.09203920748169e-08,
+      "spread_across_reports": 5.906386491005833e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-008",
+      "check": "direct impulse IR: max |h - h_ref| over 400 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 2.7755575615628914e-17,
+      "ratio_to_bound": 2.7755575615628914e-05,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-008",
+      "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 3.74236096755895e-16,
+      "ratio_to_bound": 1.796333264428296e-05,
+      "spread_across_reports": 6.017999683652353e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-008",
+      "check": "group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 1.7963408538435033e-11,
+      "ratio_to_bound": 1.7963408538435033e-05,
+      "spread_across_reports": 2.8888003100746573e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-008",
+      "check": "group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.172995489681344e-07,
+      "measured_max_abs": 1.0381913427906508e-16,
+      "ratio_to_bound": 4.777696721970164e-10,
+      "spread_across_reports": 1.1953328951652686e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-008",
+      "check": "group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.010430378350470452,
+      "measured_max_abs": 4.983347068332478e-12,
+      "ratio_to_bound": 4.777724163867659e-10,
+      "spread_across_reports": 5.737632591262809e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-008",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 7.714619732426294e-15,
+      "ratio_to_bound": 7.714619732426293e-10,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-008",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 6.623929552790667e-16,
+      "ratio_to_bound": 6.623929552790667e-10,
+      "spread_across_reports": 5.921766122455276e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-008",
+      "check": "max | |H| - 1 | (all-pass)",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 6.661338147750939e-16,
+      "ratio_to_bound": 6.661338147750939e-07,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-008",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 7.802476885071847e-16,
+      "ratio_to_bound": 7.802476885071846e-07,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-008",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 1.0279049746791946e-15,
+      "ratio_to_bound": 5.139524873395973e-10,
+      "spread_across_reports": 1.8037058392011973e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "bandpass: deconvolved IR vs partial fractions: max |h - h_ref| over 600 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 7.719519468096792e-17,
+      "ratio_to_bound": 7.719519468096792e-05,
+      "spread_across_reports": 2.168404344971009e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "bandpass: group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 2.969534882747704e-15,
+      "ratio_to_bound": 0.0001425376743718898,
+      "spread_across_reports": 1.7751235594290482e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "bandpass: group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 1.4253798141794505e-10,
+      "ratio_to_bound": 0.00014253798141794505,
+      "spread_across_reports": 8.520606442630196e-11,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "bandpass: group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 1.35812218105084e-08,
+      "measured_max_abs": 1.0266513659172583e-15,
+      "ratio_to_bound": 7.559344661633403e-08,
+      "spread_across_reports": 4.0078210932284475e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "bandpass: group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.0006518986469044032,
+      "measured_max_abs": 4.92792473494319e-11,
+      "ratio_to_bound": 7.559341867549295e-08,
+      "spread_across_reports": 1.9237722526099788e-11,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "bandpass: max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 1.2729122558504323e-12,
+      "ratio_to_bound": 1.2729122558504322e-07,
+      "spread_across_reports": 6.142765961945123e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "bandpass: max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 1.6390145748875575e-13,
+      "ratio_to_bound": 1.6390145748875574e-07,
+      "spread_across_reports": 8.223131018067821e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "bandpass: max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 9.327653458073855e-15,
+      "ratio_to_bound": 9.327653458073855e-06,
+      "spread_across_reports": 3.597175129902147e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "bandpass: reference self-check, pole-zero product vs coefficient summation",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 8.160204716393335e-15,
+      "ratio_to_bound": 8.160204716393334e-06,
+      "spread_across_reports": 2.7739531669242308e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "bandpass: unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 1.747452009481787e-13,
+      "ratio_to_bound": 8.737260047408935e-08,
+      "spread_across_reports": 7.949196856316121e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "highpass: deconvolved IR vs partial fractions: max |h - h_ref| over 600 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 1.734723475976807e-16,
+      "ratio_to_bound": 0.0001734723475976807,
+      "spread_across_reports": 6.071532165918825e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "highpass: group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 3.182456468492356e-13,
+      "ratio_to_bound": 0.01527579104876331,
+      "spread_across_reports": 2.191725262650629e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "highpass: group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 1.527579129856349e-08,
+      "ratio_to_bound": 0.01527579129856349,
+      "spread_across_reports": 1.0520281534809328e-08,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "highpass: group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 1.35812218105084e-08,
+      "measured_max_abs": 2.1032223814117235e-13,
+      "ratio_to_bound": 1.5486253083536018e-05,
+      "spread_across_reports": 1.4520201989561e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "highpass: group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.0006518986469044032,
+      "measured_max_abs": 1.0095467573023598e-08,
+      "ratio_to_bound": 1.548625330174068e-05,
+      "spread_across_reports": 6.969697707859268e-09,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "highpass: max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 1.038117804287741e-10,
+      "ratio_to_bound": 1.038117804287741e-05,
+      "spread_across_reports": 7.148752374996807e-11,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "highpass: max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 1.2095106888851704e-11,
+      "ratio_to_bound": 1.2095106888851704e-05,
+      "spread_across_reports": 4.821924600005747e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "highpass: max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 3.0804538079167703e-14,
+      "ratio_to_bound": 3.08045380791677e-05,
+      "spread_across_reports": 3.5300100708538488e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "highpass: reference self-check, pole-zero product vs coefficient summation",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 1.216385601686806e-14,
+      "ratio_to_bound": 1.216385601686806e-05,
+      "spread_across_reports": 5.560176836890642e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "highpass: unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 9.26189680505729e-12,
+      "ratio_to_bound": 4.630948402528645e-06,
+      "spread_across_reports": 3.005068416328527e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "lowpass: deconvolved IR vs partial fractions: max |h - h_ref| over 600 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 1.2836953722228372e-16,
+      "ratio_to_bound": 0.00012836953722228372,
+      "spread_across_reports": 6.391371806802049e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "lowpass: group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 2.204584510280029e-15,
+      "ratio_to_bound": 0.0001058200564934414,
+      "spread_across_reports": 3.5302893285548906e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "lowpass: group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 1.0582005410819662e-10,
+      "ratio_to_bound": 0.00010582005410819662,
+      "spread_across_reports": 1.6945389536004996e-11,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "lowpass: group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 1.35812218105084e-08,
+      "measured_max_abs": 6.832233397606599e-16,
+      "ratio_to_bound": 5.030647089733998e-08,
+      "spread_across_reports": 1.2871936182949975e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "lowpass: group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.0006518986469044032,
+      "measured_max_abs": 3.279472526873661e-11,
+      "ratio_to_bound": 5.0306478506229745e-08,
+      "spread_across_reports": 6.178529909917074e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "lowpass: max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 6.644216244552402e-13,
+      "ratio_to_bound": 6.644216244552402e-08,
+      "spread_across_reports": 2.285456095731654e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "lowpass: max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 8.026949915505421e-14,
+      "ratio_to_bound": 8.026949915505421e-08,
+      "spread_across_reports": 2.6436346887231583e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "lowpass: max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 1.4817214673626294e-14,
+      "ratio_to_bound": 1.4817214673626293e-05,
+      "spread_across_reports": 3.542573246716894e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "lowpass: reference self-check, pole-zero product vs coefficient summation",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 1.3804765060264436e-14,
+      "ratio_to_bound": 1.3804765060264435e-05,
+      "spread_across_reports": 2.893720854736761e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "lowpass: unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 9.702403268828375e-14,
+      "ratio_to_bound": 4.851201634414187e-08,
+      "spread_across_reports": 2.2621092282334998e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "peaking: deconvolved IR vs partial fractions: max |h - h_ref| over 600 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 2.3592239273284576e-16,
+      "ratio_to_bound": 0.00023592239273284576,
+      "spread_across_reports": 4.5868104643241245e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "peaking: group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 7.112095200961788e-16,
+      "ratio_to_bound": 3.413805696461658e-05,
+      "spread_across_reports": 1.4245061293743921e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "peaking: group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 3.4138025739594013e-11,
+      "ratio_to_bound": 3.4138025739594013e-05,
+      "spread_across_reports": 6.837641564061414e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "peaking: group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 1.35812218105084e-08,
+      "measured_max_abs": 4.2092794094034103e-16,
+      "ratio_to_bound": 3.099337797536376e-08,
+      "spread_across_reports": 1.348069876214164e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "peaking: group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.0006518986469044032,
+      "measured_max_abs": 2.020428269133845e-11,
+      "ratio_to_bound": 3.099298148152358e-08,
+      "spread_across_reports": 6.4712679659351124e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "peaking: max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 3.5197952529195695e-13,
+      "ratio_to_bound": 3.519795252919569e-08,
+      "spread_across_reports": 1.3789882771712983e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "peaking: max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 3.468388114091212e-14,
+      "ratio_to_bound": 3.468388114091212e-08,
+      "spread_across_reports": 6.756401301422889e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "peaking: max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 3.019235090740637e-14,
+      "ratio_to_bound": 3.0192350907406365e-05,
+      "spread_across_reports": 4.139180023376796e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "peaking: reference self-check, pole-zero product vs coefficient summation",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 1.9370324006817518e-14,
+      "ratio_to_bound": 1.9370324006817516e-05,
+      "spread_across_reports": 5.388923787968378e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-009",
+      "check": "peaking: unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 4.931645369854465e-14,
+      "ratio_to_bound": 2.4658226849272324e-08,
+      "spread_across_reports": 1.0475995071423938e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-010",
+      "check": "Q = 10: deconvolved IR vs partial fractions: max |h - h_ref| over 600 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 6.765421556309548e-16,
+      "ratio_to_bound": 0.0006765421556309548,
+      "spread_across_reports": 5.898059818321144e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-010",
+      "check": "Q = 10: group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 3.300117185744092e-12,
+      "ratio_to_bound": 0.15840562491571644,
+      "spread_across_reports": 1.633285668949829e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-010",
+      "check": "Q = 10: group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 1.5840562491570287e-07,
+      "ratio_to_bound": 0.15840562491570287,
+      "spread_across_reports": 7.839771193340894e-11,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-010",
+      "check": "Q = 10: group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 1.35812218105084e-08,
+      "measured_max_abs": 7.947720731998941e-16,
+      "ratio_to_bound": 5.851992436976055e-08,
+      "spread_across_reports": 2.3522168472722964e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-010",
+      "check": "Q = 10: group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.0006518986469044032,
+      "measured_max_abs": 3.814906029964149e-11,
+      "ratio_to_bound": 5.85199255755409e-08,
+      "spread_across_reports": 1.1290642032424358e-11,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-010",
+      "check": "Q = 10: max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 9.865069982840688e-13,
+      "ratio_to_bound": 9.865069982840687e-08,
+      "spread_across_reports": 6.142765961945081e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-010",
+      "check": "Q = 10: max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 7.430388376945662e-14,
+      "ratio_to_bound": 7.430388376945661e-08,
+      "spread_across_reports": 2.5083311638001205e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-010",
+      "check": "Q = 10: max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 2.8354299036338738e-14,
+      "ratio_to_bound": 2.8354299036338738e-05,
+      "spread_across_reports": 3.9408172306943803e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-010",
+      "check": "Q = 10: reference self-check, pole-zero product vs coefficient summation",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 3.199499806592425e-14,
+      "ratio_to_bound": 3.1994998065924245e-05,
+      "spread_across_reports": 8.629920572314903e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-010",
+      "check": "Q = 10: unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 9.053846742961523e-14,
+      "ratio_to_bound": 4.5269233714807615e-08,
+      "spread_across_reports": 1.1615200175372348e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-011",
+      "check": "a phase segment boundary lies within one bin of the unit-circle zero",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-011",
+      "check": "no group delay reported on the two bins straddling the zero",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-011",
+      "check": "notch: deconvolved IR vs partial fractions: max |h - h_ref| over 600 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 2.402592014227878e-16,
+      "ratio_to_bound": 0.00024025920142278778,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-011",
+      "check": "notch: group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 2.2829249341632663e-12,
+      "ratio_to_bound": 0.10958039683983678,
+      "spread_across_reports": 7.442679285374343e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-011",
+      "check": "notch: group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 1.0958039808883768e-07,
+      "ratio_to_bound": 0.10958039808883768,
+      "spread_across_reports": 3.572495188564062e-09,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-011",
+      "check": "notch: group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.172995489681344e-07,
+      "measured_max_abs": 4.2230628716222185e-13,
+      "ratio_to_bound": 1.943429193330495e-06,
+      "spread_across_reports": 2.4056277803108372e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-011",
+      "check": "notch: group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.010430378350470452,
+      "measured_max_abs": 2.0270704226277303e-08,
+      "ratio_to_bound": 1.9434294275013537e-06,
+      "spread_across_reports": 1.1547029998837388e-09,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-011",
+      "check": "notch: max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 7.512496695469215e-11,
+      "ratio_to_bound": 7.512496695469215e-06,
+      "spread_across_reports": 1.6779297918170913e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-011",
+      "check": "notch: max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 3.4447220703097666e-12,
+      "ratio_to_bound": 3.4447220703097668e-06,
+      "spread_across_reports": 4.5285397663797463e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-011",
+      "check": "notch: max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 8.500774777304793e-14,
+      "ratio_to_bound": 8.500774777304793e-05,
+      "spread_across_reports": 2.8311700393813965e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-011",
+      "check": "notch: reference self-check, pole-zero product vs coefficient summation",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 7.683091841796413e-14,
+      "ratio_to_bound": 7.683091841796412e-05,
+      "spread_across_reports": 5.03528711971707e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-011",
+      "check": "notch: unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 3.975582016368939e-12,
+      "ratio_to_bound": 1.9877910081844696e-06,
+      "spread_across_reports": 4.271114711906776e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-012",
+      "check": "direct impulse IR: max |h - h_ref| over 5000 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 2.7755575615628914e-17,
+      "ratio_to_bound": 2.7755575615628914e-05,
+      "spread_across_reports": 1.3877787807814457e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-012",
+      "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 5.307711735402787e-16,
+      "ratio_to_bound": 2.5477016329933377e-05,
+      "spread_across_reports": 4.130810277169772e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-012",
+      "check": "group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 2.5476509790678392e-11,
+      "ratio_to_bound": 2.5476509790678392e-05,
+      "spread_across_reports": 1.9824142327706795e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-012",
+      "check": "group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.172995489681344e-07,
+      "measured_max_abs": 7.575537419590717e-15,
+      "ratio_to_bound": 3.4862186578682776e-08,
+      "spread_across_reports": 1.3010426069826053e-18,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-012",
+      "check": "group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.010430378350470452,
+      "measured_max_abs": 3.6361313959787367e-10,
+      "ratio_to_bound": 3.4860973147869875e-08,
+      "spread_across_reports": 5.684341886080802e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-012",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 3.3462163089399707e-13,
+      "ratio_to_bound": 3.34621630893997e-08,
+      "spread_across_reports": 1.928654933106659e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-012",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 6.243489119082029e-14,
+      "ratio_to_bound": 6.24348911908203e-08,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-012",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 6.291908932439813e-14,
+      "ratio_to_bound": 6.291908932439812e-05,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-012",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 8.417745667177456e-14,
+      "ratio_to_bound": 4.208872833588728e-08,
+      "spread_across_reports": 1.0061396160665481e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-013",
+      "check": "direct impulse IR equals the taps: max |h - h_ref| over 63 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-013",
+      "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 1.2706589253008715e-13,
+      "ratio_to_bound": 0.006099162841444183,
+      "spread_across_reports": 3.613960259524207e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-013",
+      "check": "group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 6.099160287931227e-09,
+      "ratio_to_bound": 0.006099160287931227,
+      "spread_across_reports": 1.7346977188026358e-09,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-013",
+      "check": "group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.172995489681344e-07,
+      "measured_max_abs": 1.6005881516012455e-13,
+      "ratio_to_bound": 7.365814421621102e-07,
+      "spread_across_reports": 9.600827077793639e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-013",
+      "check": "group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.010430378350470452,
+      "measured_max_abs": 7.682825042820696e-09,
+      "ratio_to_bound": 7.365816257733517e-07,
+      "spread_across_reports": 4.60840254845607e-10,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-013",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 4.7097753466449775e-12,
+      "ratio_to_bound": 4.709775346644977e-07,
+      "spread_across_reports": 1.947941482436611e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-013",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 8.226866529944423e-13,
+      "ratio_to_bound": 8.226866529944424e-07,
+      "spread_across_reports": 6.959261850191974e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-013",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 3.454059566949666e-15,
+      "ratio_to_bound": 3.4540595669496656e-06,
+      "spread_across_reports": 1.646167234484089e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-013",
+      "check": "tap symmetry h[n] = h[62-n] (linear phase by construction)",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-15,
+      "measured_max_abs": 1.3877787807814457e-17,
+      "ratio_to_bound": 0.013877787807814455,
+      "spread_across_reports": 3.469446951953614e-18,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-013",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 1.0569518350822538e-12,
+      "ratio_to_bound": 5.284759175411269e-07,
+      "spread_across_reports": 1.39792691311591e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-014",
+      "check": "direct impulse IR vs expanded zeros: max |h - h_ref| over 8 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 1.1102230246251565e-16,
+      "ratio_to_bound": 0.00011102230246251565,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-014",
+      "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 1.7005914363342478e-15,
+      "ratio_to_bound": 8.16283889440439e-05,
+      "spread_across_reports": 9.367506770274758e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-014",
+      "check": "group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 8.162825970714493e-11,
+      "ratio_to_bound": 8.162825970714493e-05,
+      "spread_across_reports": 4.496403249731884e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-014",
+      "check": "group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.172995489681344e-07,
+      "measured_max_abs": 3.8502390837212574e-16,
+      "ratio_to_bound": 1.7718578349584473e-09,
+      "spread_across_reports": 5.953625179661026e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-014",
+      "check": "group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.010430378350470452,
+      "measured_max_abs": 1.8481216557120206e-11,
+      "ratio_to_bound": 1.7718644459610259e-09,
+      "spread_across_reports": 2.857936109990078e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-014",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 2.796549653004537e-14,
+      "ratio_to_bound": 2.796549653004537e-09,
+      "spread_across_reports": 3.857309866213157e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-014",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 2.37585755359346e-15,
+      "ratio_to_bound": 2.37585755359346e-09,
+      "spread_across_reports": 1.3550120409653744e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-014",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 7.858095253186363e-16,
+      "ratio_to_bound": 7.858095253186363e-07,
+      "spread_across_reports": 3.244903304092946e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-014",
+      "check": "min over n of E_min(n) - E_reversed(n) (minimum phase builds up energy fastest)",
+      "unit": "energy",
+      "kind": "min",
+      "bound": -1e-15,
+      "measured_max_abs": 8.881784197001252e-16,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-014",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 3.868406246373968e-15,
+      "ratio_to_bound": 1.934203123186984e-09,
+      "spread_across_reports": 6.097281967515356e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-015",
+      "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 4.2273432340365555e-15,
+      "ratio_to_bound": 0.00020291247523375466,
+      "spread_across_reports": 8.77945414664346e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-015",
+      "check": "group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 2.0291246460857337e-10,
+      "ratio_to_bound": 0.00020291246460857337,
+      "spread_across_reports": 4.214140147951184e-11,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-015",
+      "check": "group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 1.35812218105084e-08,
+      "measured_max_abs": 8.444147684143373e-16,
+      "ratio_to_bound": 6.217516952421583e-08,
+      "spread_across_reports": 4.004754833959387e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-015",
+      "check": "group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.0006518986469044032,
+      "measured_max_abs": 4.053191116071275e-11,
+      "ratio_to_bound": 6.217517301682097e-08,
+      "spread_across_reports": 1.922279002641858e-11,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-015",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 1.0916186921382523e-12,
+      "ratio_to_bound": 1.0916186921382522e-07,
+      "spread_across_reports": 5.824537897981018e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-015",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 1.0413217701500858e-13,
+      "ratio_to_bound": 1.0413217701500858e-07,
+      "spread_across_reports": 5.838047374883565e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-015",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 7.493607609950936e-15,
+      "ratio_to_bound": 7.493607609950936e-06,
+      "spread_across_reports": 2.546979530989679e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-015",
+      "check": "periodic deconvolved IR vs partial fractions: max |h - h_ref| over 1500 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 1.7763568394002505e-15,
+      "ratio_to_bound": 0.0017763568394002505,
+      "spread_across_reports": 4.440892098500626e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-015",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 1.6193177441309325e-13,
+      "ratio_to_bound": 8.096588720654663e-08,
+      "spread_across_reports": 7.977386112800744e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-016",
+      "check": "deconvolved IR: max |h - h_ref| over 400 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 3.469446951953614e-18,
+      "ratio_to_bound": 3.469446951953614e-06,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-016",
+      "check": "direct impulse IR (echo at 37 = 0.02): max |h - h_ref| over 400 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 0.0,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-016",
+      "check": "echo level in the direct IR",
+      "unit": "dB",
+      "kind": "abs",
+      "bound": 1e-05,
+      "measured_max_abs": 33.979400086720375,
+      "ratio_to_bound": 0.0,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-016",
+      "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 8.486423098540835e-18,
+      "ratio_to_bound": 4.073483087299601e-07,
+      "spread_across_reports": 8.899139902090493e-19,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-016",
+      "check": "group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 4.0734082773496993e-13,
+      "ratio_to_bound": 4.0734082773496993e-07,
+      "spread_across_reports": 4.270889197854899e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-016",
+      "check": "group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.172995489681344e-07,
+      "measured_max_abs": 4.2172076377897105e-17,
+      "ratio_to_bound": 1.9407346484682015e-10,
+      "spread_across_reports": 1.0164395367051604e-20,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-016",
+      "check": "group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.010430378350470452,
+      "measured_max_abs": 2.024269640799048e-12,
+      "ratio_to_bound": 1.9407442115536923e-10,
+      "spread_across_reports": 5.551115123125783e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-016",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 5.785964799319721e-15,
+      "ratio_to_bound": 5.78596479931972e-10,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-016",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 3.812172859400502e-16,
+      "ratio_to_bound": 3.812172859400502e-10,
+      "spread_across_reports": 4.514765729824013e-19,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-016",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 5.273871812586099e-16,
+      "ratio_to_bound": 5.273871812586099e-07,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-016",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 3.961674738262033e-16,
+      "ratio_to_bound": 1.9808373691310166e-10,
+      "spread_across_reports": 4.038653092508504e-18,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-017",
+      "check": "group delay (IR ramp) in seconds vs analytic tau / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.0833333333333332e-11,
+      "measured_max_abs": 2.0079424234431542e-16,
+      "ratio_to_bound": 9.63812363252714e-06,
+      "spread_across_reports": 5.594483210025203e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-017",
+      "check": "group delay (IR ramp, Smith) vs analytic group delay",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 9.634959496906959e-12,
+      "ratio_to_bound": 9.634959496906959e-06,
+      "spread_across_reports": 2.6858515411731787e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-017",
+      "check": "group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 1.35812218105084e-08,
+      "measured_max_abs": 5.022024462952857e-16,
+      "ratio_to_bound": 3.6977707403814664e-08,
+      "spread_across_reports": 1.0842021724855044e-17,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-017",
+      "check": "group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.0006518986469044032,
+      "measured_max_abs": 2.4101609596982598e-11,
+      "ratio_to_bound": 3.69714060788915e-08,
+      "spread_across_reports": 5.115907697472721e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-017",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 3.2401402876189843e-13,
+      "ratio_to_bound": 3.240140287618984e-08,
+      "spread_across_reports": 3.857309866213015e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-017",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 3.394183527324491e-14,
+      "ratio_to_bound": 3.394183527324491e-08,
+      "spread_across_reports": 1.3324464823412386e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-017",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 9.28294746614581e-15,
+      "ratio_to_bound": 9.28294746614581e-06,
+      "spread_across_reports": 1.2845914456997997e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-017",
+      "check": "periodic deconvolved IR: max |h - h_ref| over 350 samples",
+      "unit": "signal units",
+      "kind": "max",
+      "bound": 1e-12,
+      "measured_max_abs": 3.0599436633903927e-17,
+      "ratio_to_bound": 3.059943663390393e-05,
+      "spread_across_reports": 7.768541483540664e-18,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-017",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 6.003531005660534e-14,
+      "ratio_to_bound": 3.001765502830267e-08,
+      "spread_across_reports": 3.524958103184872e-15,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-018",
+      "check": "flagged bins are exactly k = m N/64, m = 0..32",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-018",
+      "check": "group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 2.172995489681344e-07,
+      "measured_max_abs": 1.7211709488207383e-15,
+      "ratio_to_bound": 7.920729504473739e-09,
+      "spread_across_reports": 1.8735013540549517e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-018",
+      "check": "group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.010430378350470452,
+      "measured_max_abs": 8.261480388682685e-11,
+      "ratio_to_bound": 7.920595122333275e-09,
+      "spread_across_reports": 8.991918321044068e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-018",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 2.6057092473775457e-11,
+      "ratio_to_bound": 2.6057092473775455e-06,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-018",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 1.7129476597038416e-14,
+      "ratio_to_bound": 1.7129476597038416e-08,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-018",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 1.1030004287711846e-14,
+      "ratio_to_bound": 1.1030004287711846e-05,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-018",
+      "check": "no group delay at any null or its neighbours",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-018",
+      "check": "no phase value at any null",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-018",
+      "check": "number of bins flagged response_null",
+      "unit": "bins",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": 33,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-018",
+      "check": "number of unwrapped-phase segments",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": 32,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-018",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 1.7987347722403513e-14,
+      "ratio_to_bound": 8.993673861201756e-09,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-019",
+      "check": "150 Hz - 9 kHz entirely valid",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-019",
+      "check": "every bin >= 12 kHz is not_excited",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-019",
+      "check": "group delay (phase difference) in seconds vs central difference / Fs",
+      "unit": "s",
+      "kind": "max",
+      "bound": 8.691981958725376e-07,
+      "measured_max_abs": 1.81152964536576e-12,
+      "ratio_to_bound": 2.084138754507274e-06,
+      "spread_across_reports": 2.751983753726539e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-019",
+      "check": "group delay (phase difference) vs central difference of the analytic phase",
+      "unit": "samples",
+      "kind": "max",
+      "bound": 0.04172151340188181,
+      "measured_max_abs": 8.695342312847743e-08,
+      "ratio_to_bound": 2.084138758124615e-06,
+      "spread_across_reports": 1.3209521920742873e-08,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-019",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 2.4812145714451515e-11,
+      "ratio_to_bound": 2.4812145714451515e-06,
+      "spread_across_reports": 5.154330308740512e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-019",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 3.5757388659561383e-12,
+      "ratio_to_bound": 3.5757388659561386e-06,
+      "spread_across_reports": 7.848593176364442e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-019",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 1.7940096526613255e-12,
+      "ratio_to_bound": 0.0017940096526613254,
+      "spread_across_reports": 3.451676370693841e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-019",
+      "check": "no H value reported on any not_excited bin",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-019",
+      "check": "regularised IR: in-band relative deviation <= reported regularisation bias",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 0.0001009049620681468,
+      "measured_max_abs": 9.990496211962401e-05,
+      "ratio_to_bound": 0.9900896851054022,
+      "spread_across_reports": 9.01367874653683e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-019",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 2.7397477055058836e-12,
+      "ratio_to_bound": 1.3698738527529418e-06,
+      "spread_across_reports": 6.896378270965925e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-020",
+      "check": "input noise: median |H1| (1 + Gnn/Gxx) / |H|",
+      "unit": "ratio",
+      "kind": "abs",
+      "bound": 0.01,
+      "measured_max_abs": 1.0003014620999133,
+      "ratio_to_bound": 0.030146209991332995,
+      "spread_across_reports": 2.220446049250313e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-020",
+      "check": "input noise: median |H2|/|H|",
+      "unit": "ratio",
+      "kind": "abs",
+      "bound": 0.01,
+      "measured_max_abs": 1.0002010249961424,
+      "ratio_to_bound": 0.02010249961423849,
+      "spread_across_reports": 4.440892098500626e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-020",
+      "check": "output noise: median coherence on valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 0.999,
+      "measured_max_abs": 0.7844667897219784,
+      "ratio_to_bound": 0.7852520417637421,
+      "spread_across_reports": 1.1102230246251565e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-020",
+      "check": "output noise: median |H1|/|H|",
+      "unit": "ratio",
+      "kind": "abs",
+      "bound": 0.01,
+      "measured_max_abs": 1.0006357348789632,
+      "ratio_to_bound": 0.06357348789631789,
+      "spread_across_reports": 6.661338147750939e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-020",
+      "check": "output noise: median |H2| / (|H| (1 + 1/SNR))",
+      "unit": "ratio",
+      "kind": "abs",
+      "bound": 0.01,
+      "measured_max_abs": 0.9982866585233809,
+      "ratio_to_bound": 0.1713341476619057,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-020",
+      "check": "output noise: some bins masked for low coherence (the low-pass output falls below the noise)",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-021",
+      "check": "every gap bin 300..599 is not_excited",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-021",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 1.1533356499976547e-12,
+      "ratio_to_bound": 1.1533356499976545e-07,
+      "spread_across_reports": 1.755075989126767e-13,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-021",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 1.1752632950402724e-13,
+      "ratio_to_bound": 1.1752632950402725e-07,
+      "spread_across_reports": 3.6552057117354616e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-021",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 2.2204460492503143e-15,
+      "ratio_to_bound": 2.220446049250314e-06,
+      "spread_across_reports": 7.60175651541195e-16,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-021",
+      "check": "no H value in the gap (no interpolation)",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-021",
+      "check": "silent stimulus",
+      "unit": "error code",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-021",
+      "check": "single tone (one excited bin)",
+      "unit": "error code",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-021",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 1.978283530913727e-13,
+      "ratio_to_bound": 9.891417654568635e-08,
+      "spread_across_reports": 8.791060869713097e-14,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-021",
+      "check": "valid frequency ranges exclude the gap",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-022",
+      "check": "aperiodic estimate, 2^14-sample capture",
+      "unit": "error code",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-022",
+      "check": "direct impulse IR, 2^14-sample capture",
+      "unit": "error code",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-022",
+      "check": "max magnitude error, conditioned bins",
+      "unit": "dB",
+      "kind": "max",
+      "bound": 1e-05,
+      "measured_max_abs": 6.35106069469673e-11,
+      "ratio_to_bound": 6.3510606946967295e-06,
+      "spread_across_reports": 9.292259467644497e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-022",
+      "check": "max wrapped-phase error |angle(H conj H_ref)|, conditioned bins",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 1e-06,
+      "measured_max_abs": 1.7559109064810917e-11,
+      "ratio_to_bound": 1.755910906481092e-05,
+      "spread_across_reports": 4.626301405476293e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-022",
+      "check": "max |H - H_ref| / max |H_ref| over valid bins",
+      "unit": "ratio",
+      "kind": "max",
+      "bound": 1e-09,
+      "measured_max_abs": 1.765277818269822e-11,
+      "ratio_to_bound": 0.01765277818269822,
+      "spread_across_reports": 4.5280639824760364e-12,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-022",
+      "check": "periodic estimate, response longer than the warm-up period",
+      "unit": "error code",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-022",
+      "check": "unwrapped-phase steps inside segments vs reference steps",
+      "unit": "rad",
+      "kind": "max",
+      "bound": 2e-06,
+      "measured_max_abs": 2.857451081306195e-11,
+      "ratio_to_bound": 1.4287255406530974e-05,
+      "spread_across_reports": 1.0556014395923796e-11,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-023",
+      "check": "aperiodic: capture declared at 44.1 kHz",
+      "unit": "error code",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-023",
+      "check": "direct impulse: capture declared at 44.1 kHz",
+      "unit": "error code",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-023",
+      "check": "periodic: capture declared at 96 kHz",
+      "unit": "error code",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-023",
+      "check": "periodic: clock ratio 1.00001",
+      "unit": "error code",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-023",
+      "check": "periodic: clock ratio 1.001",
+      "unit": "error code",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-024",
+      "check": "biquad: classification",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-024",
+      "check": "biquad: sweep harmonic energy within the limit",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-024",
+      "check": "tanh: classification",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-024",
+      "check": "tanh: level test exceeded",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-024",
+      "check": "tanh: statement names the best linear approximation",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-024",
+      "check": "tanh: sweep harmonic (negative-time) energy above the limit",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-025",
+      "check": "classification",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-025",
+      "check": "repeat test exceeded",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-025",
+      "check": "without a repeat pair the analyzer does not claim LTI",
+      "unit": "",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-N01",
+      "check": "policy verdict: declared H = 0.5, device 0.5 dB hot",
+      "unit": "verdict",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-N02",
+      "check": "policy verdict: declared H = -1, device H = +1",
+      "unit": "verdict",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-N03",
+      "check": "policy verdict: declared delay 37, device 38",
+      "unit": "verdict",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-N04",
+      "check": "policy verdict: declared RBJ peaking, a1 x 1.001",
+      "unit": "verdict",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    },
+    {
+      "case": "LAB-TF-N05",
+      "check": "policy verdict: declared a = 0.9, device a = -0.9",
+      "unit": "verdict",
+      "kind": "exact",
+      "bound": null,
+      "measured_max_abs": null,
+      "ratio_to_bound": null,
+      "spread_across_reports": 0.0,
+      "verdicts": [
+        "PASS"
+      ],
+      "present_in": 3
+    }
+  ],
+  "worst_per_case": {
+    "LAB-TF-001": {
+      "ir_abs": 0.0,
+      "gd_ramp_samples": 0.0,
+      "gd_pd_impl_samples": 0.0,
+      "complex_rel": 0.0
+    },
+    "LAB-TF-002": {
+      "gd_ramp_samples": 0.0,
+      "gd_pd_impl_samples": 0.0,
+      "complex_rel": 0.0
+    },
+    "LAB-TF-003": {
+      "gd_ramp_samples": 7.566783414373997e-14,
+      "gd_pd_impl_samples": 3.196864324254035e-14,
+      "complex_rel": 1.215538211753672e-16,
+      "ir_abs": 1.0771431184011041e-17
+    },
+    "LAB-TF-004": {
+      "ir_abs": 1.718755175718319e-17,
+      "gd_ramp_samples": 7.645439836778678e-12,
+      "gd_pd_impl_samples": 9.992362492994289e-11,
+      "complex_rel": 1.9660667424029525e-14
+    },
+    "LAB-TF-005": {
+      "gd_pd_impl_samples": 4.568506684066165e-10,
+      "complex_rel": 1.1125165634956234e-12
+    },
+    "LAB-TF-006": {
+      "ir_abs": 2.0816681711721685e-17,
+      "gd_ramp_samples": 6.358136239725809e-11,
+      "gd_pd_impl_samples": 1.921085512890386e-11,
+      "complex_rel": 1.2994827337208943e-15
+    },
+    "LAB-TF-007": {
+      "gd_ramp_samples": 3.986500018982042e-11,
+      "gd_pd_impl_samples": 1.660183102103474e-11,
+      "complex_rel": 4.457859972920331e-15,
+      "ir_abs": 1.1102230246251565e-16
+    },
+    "LAB-TF-008": {
+      "ir_abs": 2.7755575615628914e-17,
+      "gd_ramp_samples": 1.7963408538435033e-11,
+      "gd_pd_impl_samples": 4.983347068332478e-12,
+      "complex_rel": 7.802476885071847e-16
+    },
+    "LAB-TF-009": {
+      "ir_abs": 2.3592239273284576e-16,
+      "gd_ramp_samples": 1.527579129856349e-08,
+      "gd_pd_impl_samples": 1.0095467573023598e-08,
+      "complex_rel": 3.0804538079167703e-14
+    },
+    "LAB-TF-010": {
+      "ir_abs": 6.765421556309548e-16,
+      "gd_ramp_samples": 1.5840562491570287e-07,
+      "gd_pd_impl_samples": 3.814906029964149e-11,
+      "complex_rel": 2.8354299036338738e-14
+    },
+    "LAB-TF-011": {
+      "ir_abs": 2.402592014227878e-16,
+      "gd_ramp_samples": 1.0958039808883768e-07,
+      "gd_pd_impl_samples": 2.0270704226277303e-08,
+      "complex_rel": 8.500774777304793e-14
+    },
+    "LAB-TF-012": {
+      "ir_abs": 2.7755575615628914e-17,
+      "gd_ramp_samples": 2.5476509790678392e-11,
+      "gd_pd_impl_samples": 3.6361313959787367e-10,
+      "complex_rel": 6.291908932439813e-14
+    },
+    "LAB-TF-013": {
+      "ir_abs": 0.0,
+      "gd_ramp_samples": 6.099160287931227e-09,
+      "gd_pd_impl_samples": 7.682825042820696e-09,
+      "complex_rel": 3.454059566949666e-15
+    },
+    "LAB-TF-014": {
+      "ir_abs": 1.1102230246251565e-16,
+      "gd_ramp_samples": 8.162825970714493e-11,
+      "gd_pd_impl_samples": 1.8481216557120206e-11,
+      "complex_rel": 7.858095253186363e-16
+    },
+    "LAB-TF-015": {
+      "gd_ramp_samples": 2.0291246460857337e-10,
+      "gd_pd_impl_samples": 4.053191116071275e-11,
+      "complex_rel": 7.493607609950936e-15,
+      "ir_abs": 1.7763568394002505e-15
+    },
+    "LAB-TF-016": {
+      "ir_abs": 3.469446951953614e-18,
+      "gd_ramp_samples": 4.0734082773496993e-13,
+      "gd_pd_impl_samples": 2.024269640799048e-12,
+      "complex_rel": 5.273871812586099e-16
+    },
+    "LAB-TF-017": {
+      "gd_ramp_samples": 9.634959496906959e-12,
+      "gd_pd_impl_samples": 2.4101609596982598e-11,
+      "complex_rel": 9.28294746614581e-15,
+      "ir_abs": 3.0599436633903927e-17
+    },
+    "LAB-TF-018": {
+      "gd_pd_impl_samples": 8.261480388682685e-11,
+      "complex_rel": 1.1030004287711846e-14
+    },
+    "LAB-TF-019": {
+      "gd_pd_impl_samples": 8.695342312847743e-08,
+      "complex_rel": 1.7940096526613255e-12
+    },
+    "LAB-TF-020": {},
+    "LAB-TF-021": {
+      "complex_rel": 2.2204460492503143e-15
+    },
+    "LAB-TF-022": {
+      "complex_rel": 1.765277818269822e-11
+    },
+    "LAB-TF-023": {},
+    "LAB-TF-024": {},
+    "LAB-TF-025": {},
+    "LAB-TF-N01": {},
+    "LAB-TF-N02": {},
+    "LAB-TF-N03": {},
+    "LAB-TF-N04": {},
+    "LAB-TF-N05": {}
+  },
+  "max_ratio_to_bound": 0.9900896851054022,
+  "verdict_disagreements": []
+}

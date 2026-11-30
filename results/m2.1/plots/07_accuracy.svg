@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' role="img" aria-label="Measured accuracy: complex-response error of every LAB-TF fixture">
+<rect width="900" height="540" fill="#ffffff"/>
+<text x="86" y="32" font-size="19" font-weight="600" fill="#191919">Measured accuracy: complex-response error of every LAB-TF fixture</text>
+<text x="86" y="56" font-size="14" fill="#666666">max |H - H_ref| / max |H_ref| over valid bins; tolerance 1e-09; exact zeros drawn at 1e-17</text>
+<line x1="86.00" y1="92" x2="86.00" y2="470" stroke="#e7e7e7" stroke-width="1"/>
+<text x="86.00" y="492" text-anchor="middle" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">0</text>
+<line x1="237.15" y1="92" x2="237.15" y2="470" stroke="#e7e7e7" stroke-width="1"/>
+<text x="237.15" y="492" text-anchor="middle" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">5</text>
+<line x1="388.31" y1="92" x2="388.31" y2="470" stroke="#e7e7e7" stroke-width="1"/>
+<text x="388.31" y="492" text-anchor="middle" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">10</text>
+<line x1="539.46" y1="92" x2="539.46" y2="470" stroke="#e7e7e7" stroke-width="1"/>
+<text x="539.46" y="492" text-anchor="middle" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">15</text>
+<line x1="690.62" y1="92" x2="690.62" y2="470" stroke="#e7e7e7" stroke-width="1"/>
+<text x="690.62" y="492" text-anchor="middle" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">20</text>
+<line x1="841.77" y1="92" x2="841.77" y2="470" stroke="#e7e7e7" stroke-width="1"/>
+<text x="841.77" y="492" text-anchor="middle" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">25</text>
+<line x1="86" y1="459.93" x2="872" y2="459.93" stroke="#e7e7e7" stroke-width="1"/>
+<text x="78" y="464.93" text-anchor="end" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">1e-17</text>
+<line x1="86" y1="426.48" x2="872" y2="426.48" stroke="#e7e7e7" stroke-width="1"/>
+<text x="78" y="431.48" text-anchor="end" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">1e-16</text>
+<line x1="86" y1="393.03" x2="872" y2="393.03" stroke="#e7e7e7" stroke-width="1"/>
+<text x="78" y="398.03" text-anchor="end" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">1e-15</text>
+<line x1="86" y1="359.59" x2="872" y2="359.59" stroke="#e7e7e7" stroke-width="1"/>
+<text x="78" y="364.59" text-anchor="end" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">1e-14</text>
+<line x1="86" y1="326.14" x2="872" y2="326.14" stroke="#e7e7e7" stroke-width="1"/>
+<text x="78" y="331.14" text-anchor="end" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">1e-13</text>
+<line x1="86" y1="292.69" x2="872" y2="292.69" stroke="#e7e7e7" stroke-width="1"/>
+<text x="78" y="297.69" text-anchor="end" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">1e-12</text>
+<line x1="86" y1="259.24" x2="872" y2="259.24" stroke="#e7e7e7" stroke-width="1"/>
+<text x="78" y="264.24" text-anchor="end" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">1e-11</text>
+<line x1="86" y1="225.79" x2="872" y2="225.79" stroke="#e7e7e7" stroke-width="1"/>
+<text x="78" y="230.79" text-anchor="end" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">1e-10</text>
+<line x1="86" y1="192.34" x2="872" y2="192.34" stroke="#e7e7e7" stroke-width="1"/>
+<text x="78" y="197.34" text-anchor="end" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">1e-9</text>
+<line x1="86" y1="158.90" x2="872" y2="158.90" stroke="#e7e7e7" stroke-width="1"/>
+<text x="78" y="163.90" text-anchor="end" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">1e-8</text>
+<line x1="86" y1="125.45" x2="872" y2="125.45" stroke="#e7e7e7" stroke-width="1"/>
+<text x="78" y="130.45" text-anchor="end" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">1e-7</text>
+<line x1="86" y1="92.00" x2="872" y2="92.00" stroke="#e7e7e7" stroke-width="1"/>
+<text x="78" y="97.00" text-anchor="end" font-size="14" fill="#666666" style="font-variant-numeric: tabular-nums">1e-6</text>
+<line x1="86" y1="470" x2="872" y2="470" stroke="#c2c2c2" stroke-width="1"/>
+<clipPath id="plot"><rect x="86" y="92" width="786" height="378"/></clipPath>
+<g clip-path="url(#plot)"><line x1="86" y1="192.34" x2="872" y2="192.34" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/><text x="866" y="185.34" text-anchor="end" font-size="14" fill="#666666">tolerance 1e-09</text><line x1="116.23" y1="470.00" x2="116.23" y2="459.93" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="116.23" cy="459.93" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="146.46" y1="470.00" x2="146.46" y2="459.93" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="146.46" cy="459.93" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="176.69" y1="470.00" x2="176.69" y2="423.65" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="176.69" cy="423.65" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="206.92" y1="470.00" x2="206.92" y2="349.84" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="206.92" cy="349.84" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="237.15" y1="470.00" x2="237.15" y2="291.14" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="237.15" cy="291.14" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="267.38" y1="470.00" x2="267.38" y2="389.89" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="267.38" cy="389.89" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="297.62" y1="470.00" x2="297.62" y2="372.53" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="297.62" cy="372.53" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="327.85" y1="470.00" x2="327.85" y2="396.64" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="327.85" cy="396.64" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="358.08" y1="470.00" x2="358.08" y2="343.24" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="358.08" cy="343.24" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="388.31" y1="470.00" x2="388.31" y2="344.55" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="388.31" cy="344.55" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="418.54" y1="470.00" x2="418.54" y2="329.03" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="418.54" cy="329.03" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="448.77" y1="470.00" x2="448.77" y2="332.87" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="448.77" cy="332.87" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="479.00" y1="470.00" x2="479.00" y2="375.05" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="479.00" cy="375.05" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="509.23" y1="470.00" x2="509.23" y2="397.15" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="509.23" cy="397.15" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="539.46" y1="470.00" x2="539.46" y2="369.81" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="539.46" cy="369.81" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="569.69" y1="470.00" x2="569.69" y2="402.33" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="569.69" cy="402.33" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="599.92" y1="470.00" x2="599.92" y2="360.67" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="599.92" cy="360.67" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="630.15" y1="470.00" x2="630.15" y2="358.16" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="630.15" cy="358.16" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="660.38" y1="470.00" x2="660.38" y2="287.30" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="660.38" cy="287.30" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="720.85" y1="470.00" x2="720.85" y2="382.95" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="720.85" cy="382.95" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/><line x1="751.08" y1="470.00" x2="751.08" y2="250.99" stroke="#257de0" stroke-width="2" stroke-linecap="round"/><circle cx="751.08" cy="250.99" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="479.0" y="522" text-anchor="middle" font-size="15" fill="#666666">LAB-TF fixture number (fixtures 20, 23, 24, 25 have no complex-response check)</text>
+<text transform="translate(22 281.0) rotate(-90)" text-anchor="middle" font-size="15" fill="#666666">Relative error</text>
+<circle cx="97" cy="76" r="5" fill="#257de0"/>
+<text x="116" y="81" font-size="14" fill="#191919">max relative error (measured)</text>
+</svg>
