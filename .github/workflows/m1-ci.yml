@@ -1,11 +1,18 @@
 # M1 exit criterion: fresh install from the lock files and reproducible
 # self-tests on macOS Apple Silicon and Windows x64 (Linux x64 as portable
 # core CI). Failures are never masked: any FAIL/ERROR fails the job.
+#
+# LAB-M1-008: the `evidence` job commits the per-platform evidence (JSON
+# reports, JUnit XML, logs, environment, pip freeze, exit codes, run metadata)
+# back to the same development branch under ci-evidence/, so reviewers can read
+# it with plain git. Pushes made with GITHUB_TOKEN do not trigger new workflow
+# runs, so this cannot loop. It is raw evidence, not a baseline.
 name: m1-core
 
 on:
   push:
     branches: ["development/**", "main"]
+    paths-ignore: ["ci-evidence/**"]
   pull_request:
   workflow_dispatch:
 
@@ -39,6 +46,10 @@ jobs:
         shell: bash
         run: |
           python -c "import platform, sys; m = platform.machine(); print(sys.version, m); sys.exit(0 if m == '${{ matrix.expect_machine }}' else 1)"
+      - name: Platform tag
+        id: tag
+        shell: bash
+        run: echo "tag=$(python -c 'import sys, platform; print(f"{sys.platform}-{platform.machine().lower()}")')" >> "$GITHUB_OUTPUT"
       - name: Fresh install from lock (macOS / Linux)
         if: runner.os != 'Windows'
         run: PYTHON="$(command -v python)" scripts/bootstrap.sh
@@ -53,10 +64,72 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: .\scripts\run_m1_checks.ps1
+      - name: Record run metadata
+        if: always()
+        shell: bash
+        env:
+          OUT: results/m1/${{ steps.tag.outputs.tag }}
+        run: |
+          mkdir -p "$OUT"
+          python - <<'EOF'
+          import json, os
+          keys = ["GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_RUN_NUMBER", "GITHUB_JOB",
+                  "GITHUB_SHA", "GITHUB_REF", "GITHUB_WORKFLOW", "RUNNER_OS", "RUNNER_ARCH", "RUNNER_NAME",
+                  "ImageOS", "ImageVersion"]
+          meta = {k: os.environ.get(k) for k in keys}
+          meta["matrix_label"] = "${{ matrix.label }}"
+          meta["run_url"] = f"https://github.com/{meta['GITHUB_REPOSITORY']}/actions/runs/{meta['GITHUB_RUN_ID']}"
+          with open(os.path.join(os.environ["OUT"], "ci-run.json"), "w", encoding="utf-8") as fh:
+              json.dump(meta, fh, indent=2)
+          EOF
       - name: Upload evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: m1-results-${{ matrix.label }}
-          path: results/m1/
+          path: results/m1/${{ steps.tag.outputs.tag }}/
           if-no-files-found: error
+
+  evidence:
+    name: commit evidence to branch
+    needs: m1
+    if: always() && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/development/')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: m1-results-*
+          path: ci-evidence/run-${{ github.run_id }}-${{ github.sha }}
+      - name: Write manifest and commit
+        env:
+          RUN_DIR: ci-evidence/run-${{ github.run_id }}-${{ github.sha }}
+          MATRIX_RESULT: ${{ needs.m1.result }}
+        run: |
+          find "$RUN_DIR" -name '*.html' -delete   # HTML is reproducible from the JSON (dsp-lab report)
+          python3 - <<'EOF'
+          import json, os, pathlib
+          run_dir = pathlib.Path(os.environ["RUN_DIR"])
+          manifest = {"run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                      "sha": os.environ["GITHUB_SHA"], "ref": os.environ["GITHUB_REF"],
+                      "run_url": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+                      "matrix_result": os.environ["MATRIX_RESULT"],
+                      "platforms": sorted(p.name for p in run_dir.iterdir() if p.is_dir()),
+                      "files": sorted(str(p.relative_to(run_dir)) for p in run_dir.rglob("*") if p.is_file())}
+          (run_dir / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(manifest, indent=2))
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ci-evidence
+          git commit -m "CI evidence: run ${GITHUB_RUN_ID} for ${GITHUB_SHA::7} (${MATRIX_RESULT}) [skip ci]"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1
