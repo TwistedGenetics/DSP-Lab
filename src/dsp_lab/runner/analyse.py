@@ -14,7 +14,7 @@ from typing import Any, Callable
 
 import numpy as np
 
-from dsp_lab.analysis import distortion, frequency, latency, levels, spectrum, validation
+from dsp_lab.analysis import distortion, frequency, fundamental, latency, levels, spectrum, validation
 from dsp_lab.errors import MeasurementError
 from dsp_lab.io import AudioFile
 from dsp_lab.runner import policy
@@ -162,26 +162,56 @@ def analyse_audio(af: AudioFile, *, groups: tuple[str, ...] = GROUPS, channels: 
                       metric("enbw_hz", "Hz", s.enbw_hz, M, R, **common),
                       metric("coherent_gain", "", s.coherent_gain, M, R, **common)]
                 return ms, [], {"plot": _decimate_for_plot(s.frequencies_hz, db)}
-            results.append(_record(f"MEAS-FFT-{tag}", f"Amplitude spectrum, channel {ch}", "FFT", ["DSP-001"], ch, sp))
+            # No DSP-0xx mapping (LAB-M1-007): an output spectrum alone is not a measured
+            # input/output transfer function, so it is not DSP-001 (frequency response).
+            results.append(_record(f"MEAS-FFT-{tag}", f"Amplitude spectrum of the signal (not a transfer function), "
+                                   f"channel {ch}", "FFT", [], ch, sp))
 
         if "frequency" in groups:
             def fq(x=x):
-                r = frequency.estimate_frequency(x, fs, f0_hint=f0_hint, weighting=weighting)
-                p = frequency.nearest_note(r.frequency_hz, a4_hz)
+                # Dominant spectral component (largest sinusoid) - never hinted.
+                r = frequency.estimate_frequency(x, fs, weighting=weighting)
                 M, R = frequency.METHOD_ID, frequency.METHOD_REVISION
-                ms = [metric("frequency_hz", "Hz", r.frequency_hz, M, R, window=f"LS weights: {weighting}"),
-                      metric("amplitude", "FS", r.amplitude, M, R),
-                      metric("nearest_note", "", p.note_name, M, R, reference_level=f"A4 = {a4_hz} Hz, 12-TET"),
-                      metric("cents_from_nearest_note", "cents", p.cents_from_nearest, M, R),
-                      metric("fit_snr_db", "dB", r.fit_snr_db, M, R),
-                      metric("tone_power_fraction", "", r.power_fraction, M, R)]
+                MF, RF = fundamental.METHOD_ID, fundamental.METHOD_REVISION
+                ms = [metric("dominant_frequency_hz", "Hz", r.frequency_hz, M, R, window=f"LS weights: {weighting}",
+                             reference_level="largest spectral component; not necessarily the fundamental"),
+                      metric("dominant_amplitude", "FS", r.amplitude, M, R),
+                      metric("dominant_fit_snr_db", "dB", r.fit_snr_db, M, R),
+                      metric("dominant_power_fraction", "", r.power_fraction, M, R)]
+                extra: dict[str, Any] = {"frequency": r.to_dict()}
+                fund_hz = None
+                fund_reason = ""
+                try:
+                    fr = fundamental.infer_fundamental(x, fs, f0_hint=f0_hint, weighting=weighting)
+                    extra["fundamental"] = fr.to_dict()
+                    ms += [metric("fundamental_status", "", fr.status, MF, RF),
+                           metric("fundamental_reliable", "", fr.reliable, MF, RF),
+                           metric("fundamental_presence", "", fr.presence, MF, RF),
+                           metric("strongest_harmonic_order", "", fr.strongest_harmonic_order, MF, RF),
+                           metric("fundamental_alternatives", "count", len(fr.alternatives), MF, RF)]
+                    if fr.reliable:
+                        fund_hz = fr.fundamental_hz
+                        p = frequency.nearest_note(fund_hz, a4_hz)
+                        ms += [metric("fundamental_hz", "Hz", fund_hz, MF, RF),
+                               metric("nearest_note", "", p.note_name, MF, RF, reference_level=f"A4 = {a4_hz} Hz, 12-TET"),
+                               metric("cents_from_nearest_note", "cents", p.cents_from_nearest, MF, RF)]
+                    else:
+                        fund_reason = ("fundamental ambiguous: " + ", ".join(
+                            f"{a['frequency_hz']:.6g} Hz" for a in fr.alternatives) + f" vs {fr.fundamental_hz:.6g} Hz; "
+                            "use --fundamental to resolve")
+                        ms += [metric("fundamental_hz", "Hz", None, MF, RF, reference_level=fund_reason)]
+                except MeasurementError as exc:
+                    fund_reason = f"fundamental unavailable: {exc.code}: {exc.message}"
+                    extra["fundamental_error"] = exc.to_dict()
+                    ms += [metric("fundamental_status", "", f"error {exc.code}", MF, RF),
+                           metric("fundamental_hz", "Hz", None, MF, RF, reference_level=fund_reason)]
                 cks = []
                 if exp.frequency_hz is not None:
-                    c = 1200.0 * math.log2(r.frequency_hz / exp.frequency_hz)
-                    cks.append(check("pitch error", "cents", c, 0.0,
+                    c = None if fund_hz is None else 1200.0 * math.log2(fund_hz / exp.frequency_hz)
+                    cks.append(check("pitch error (inferred fundamental)", "cents", c, 0.0,
                                      Tolerance("abs", exp.tolerance_cents, "cents", "user-supplied tolerance", USER),
-                                     f"{exp.frequency_hz} Hz"))
-                return ms, cks, {"measurements": {"frequency": r.to_dict()}}
+                                     f"{exp.frequency_hz} Hz" + (f"; {fund_reason}" if fund_reason else "")))
+                return ms, cks, {"measurements": extra}
             results.append(_record(f"MEAS-FRQ-{tag}", f"Frequency and pitch, channel {ch}", "FRQ", ["DSP-012"], ch, fq))
 
         if "distortion" in groups:
@@ -198,7 +228,17 @@ def analyse_audio(af: AudioFile, *, groups: tuple[str, ...] = GROUPS, channels: 
                       metric("thdn_db", "dB", r.thdn_db, M, R, bandwidth_hz=bw, window=r.residual_window,
                              reference_level="fundamental RMS"),
                       metric("harmonics_counted", "count", r.harmonics_counted, M, R),
-                      metric("harmonics_excluded_by_cap", "count", r.harmonics_excluded_by_cap, M, R)]
+                      metric("harmonics_excluded_by_cap", "count", r.harmonics_excluded_by_cap, M, R),
+                      metric("harmonics_in_band", "count", r.harmonics_in_band, M, R),
+                      metric("thd_scope", "", r.thd_scope, M, R),
+                      metric("thd_is_order_limited", "", r.thd_is_order_limited, M, R),
+                      metric("excluded_harmonics_power_ratio", "ratio", r.excluded_harmonics_power_ratio, M, R,
+                             reference_level="fundamental power; spectral estimate"),
+                      metric("thd_full_band_estimate_ratio", "ratio", r.thd_full_band_estimate_ratio, M, R,
+                             bandwidth_hz=bw, reference_level="fitted orders + spectral estimate of excluded orders"),
+                      metric("fundamental_status", "", r.fundamental_status, M, R),
+                      metric("fundamental_presence", "", r.fundamental_presence, M, R),
+                      metric("fit_condition_number", "", r.fit_diagnostics.get("condition_number"), M, R)]
                 cks = []
                 if exp.max_thd_db is not None:
                     cks.append(check("THD", "dB", r.thd_db, None,
@@ -213,7 +253,9 @@ def analyse_audio(af: AudioFile, *, groups: tuple[str, ...] = GROUPS, channels: 
 
 
 def analyse_latency(stim: AudioFile, resp: AudioFile, *, channel: int = 0, refine: bool = True,
-                    exp: Expectations | None = None) -> list[dict[str, Any]]:
+                    exp: Expectations | None = None,
+                    max_phase_residual_rad: float = latency.DEFAULT_MAX_PHASE_RESIDUAL_RAD,
+                    max_secondary_ratio: float = latency.DEFAULT_MAX_SECONDARY_RATIO) -> list[dict[str, Any]]:
     exp = exp or Expectations()
 
     def fn():
@@ -225,14 +267,21 @@ def analyse_latency(stim: AudioFile, resp: AudioFile, *, channel: int = 0, refin
             if not (0 <= channel < af.channels):
                 raise MeasurementError(errors.BAD_ARGUMENT, f"{name} has no channel {channel}")
         r = latency.measure_latency(stim.samples[:, channel], resp.samples[:, channel], float(stim.sample_rate),
-                                    refine=refine)
+                                    refine=refine, max_phase_residual_rad=max_phase_residual_rad,
+                                    max_secondary_ratio=max_secondary_ratio)
         M, R = latency.METHOD_ID, latency.METHOD_REVISION
         ms = [metric("latency_samples", "samples", r.latency_samples, M, R),
               metric("latency_ms", "ms", r.latency_seconds * 1e3, M, R),
               metric("integer_lag_samples", "samples", r.integer_lag_samples, M, R),
               metric("fractional_samples", "samples", r.fractional_samples, M, R),
               metric("correlation_coefficient", "", r.correlation_coefficient, M, R),
-              metric("polarity", "", r.polarity, M, R)]
+              metric("polarity", "", r.polarity, M, R),
+              metric("secondary_peak_ratio", "", r.secondary_peak_ratio, M, R,
+                     reference_level=f"ambiguous at >= {r.max_secondary_ratio}"),
+              metric("stimulus_secondary_ratio", "", r.stimulus_secondary_ratio, M, R),
+              metric("phase_residual_rms_rad", "rad", r.phase_residual_rms_rad, M, R,
+                     reference_level=f"pure-delay model invalid above {r.max_phase_residual_rad} rad"),
+              metric("reliable", "", r.reliable, M, R)]
         cks = []
         if exp.declared_latency is not None:
             cks.append(check("latency discrepancy vs declared", "samples", r.latency_samples - exp.declared_latency, 0.0,

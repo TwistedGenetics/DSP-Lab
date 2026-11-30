@@ -30,11 +30,20 @@ M1_LIMITATIONS = [
     "M1 validates the laboratory's own analyzers against analytic fixtures; it makes no product, "
     "listening, certification or real-time performance claims.",
     "Sample peak only; true peak (DSP-023) and loudness (DSP-024) are not implemented.",
-    "Frequency is that of the dominant sinusoid (weighted least-squares fit); not a perceptual or polyphonic pitch tracker.",
-    "THD counts harmonics up to the band edge, Nyquist and a cap (default 50); aliased harmonics are not identified (M2).",
-    "THD+N band integration uses a Hann-window PSD; non-harmonic components within ~2 bins of a band edge are counted partially.",
-    "Latency assumes the response contains a (scaled, possibly inverted) delayed copy of the stimulus; "
-    "fractional refinement assumes an approximately pure-delay, linear-phase response in the selected bins.",
+    "Two frequency quantities are reported: the dominant frequency (largest sinusoid, weighted least-squares fit) and "
+    "the inferred fundamental (harmonic-comb inference with status resolved / resolved_by_hint / ambiguous). The "
+    "inference assumes harmonic partials; it is not a perceptual or polyphonic pitch model. Ambiguous results are "
+    "ERROR for pitch checks and THD unless a fundamental hint is given.",
+    "THD is limited-order THD (orders 2..K, default cap 50). When the cap excludes in-band orders the result is flagged "
+    "(thd_is_order_limited) and the excluded power is estimated spectrally; THD+N always includes every in-band order. "
+    "Aliased harmonics are not identified (M2).",
+    "Band power uses fractional edge-bin weighting (unbiased for broadband noise); a tone within the window main lobe "
+    "of a band edge (Hann about 2 bins, Blackman-Harris about 3, rectangular several bins) is counted partially.",
+    "Latency requires a unique correlation peak (secondary/main < 0.5) and a pure-delay phase fit (weighted RMS residual "
+    "<= 0.05 rad); otherwise ERROR. Echoes below about -30 dB pass undetected; band-pass stimuli without low-frequency "
+    "content are rejected as cycle-ambiguous. Group delay versus frequency is M2 scope.",
+    "Harmonic fits require N >= 2K+1, effective weighted observations >= 2(2K+1), full numerical rank and condition "
+    "number <= 1e6; violations are ERROR.",
     "Uncertainty is not estimated per measurement in M1 (field reported as not_estimated); lab tolerances are "
     "a-priori numerical or statistical bounds documented per check.",
     "Thresholds labelled acceptance-draft-0.1 are proposals from docs/ACCEPTANCE_CRITERIA.md and are not owner-approved.",

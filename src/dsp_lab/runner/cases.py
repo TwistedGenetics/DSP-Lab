@@ -17,10 +17,11 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
+import scipy.signal as ssig
 import scipy.signal.windows as sw
 
 from dsp_lab import errors
-from dsp_lab.analysis import distortion, frequency, latency, levels, spectrum, validation
+from dsp_lab.analysis import distortion, frequency, fundamental, latency, levels, spectrum, validation
 from dsp_lab.io import read_wav, write_wav_float32
 from dsp_lab.reference import analytic as ref
 from dsp_lab.runner.framework import CaseBody, case, check, expect_error
@@ -59,7 +60,7 @@ def thd_tol(expected: float) -> Tolerance:
 def thdn_tol(expected: float) -> Tolerance:
     return T("abs", 1e-9 + 1e-8 * expected, "ratio", J_THDN)
 J_LAT_INT = "Integer delay by construction; correlation peak is exact. Fractional part must be 0 to 1e-9."
-J_LAT_FRAC = ("Gaussian burst tails truncated below exp(-40) and spectrum negligible at Fs/2, so the "
+J_LAT_FRAC = ("Gaussian pulse tails truncated below exp(-40) and spectrum negligible at Fs/2, so the "
               "DTFT phase is an exact linear function of delay; bound 1e-6 sample (21 ps at 48 kHz).")
 J_EXACT = "Categorical or exactly representable result; must match exactly."
 
@@ -88,7 +89,7 @@ def policy_check(metric: str, unit: str, measured: float, tol: Tolerance, expect
 # ===========================================================================
 
 @case("LAB-FFT-001", "FFT equals independent direct DFT (even and odd N)", area="FFT", kind="analytic",
-      dsp_ids=("DSP-001",), provenance="reference.analytic.direct_dft (naive O(N^2) summation)")
+      dsp_ids=(), provenance="reference.analytic.direct_dft (naive O(N^2) summation)")
 def fft_vs_direct() -> CaseBody:
     checks = []
     arrays = {}
@@ -104,7 +105,7 @@ def fft_vs_direct() -> CaseBody:
 
 
 @case("LAB-FFT-002", "FFT of off-bin cosine equals closed-form Dirichlet kernel (all bins)", area="FFT",
-      kind="analytic", dsp_ids=("DSP-001",), provenance="reference.analytic.dft_of_cosine (closed form)")
+      kind="analytic", dsp_ids=(), provenance="reference.analytic.dft_of_cosine (closed form)")
 def fft_vs_dirichlet() -> CaseBody:
     n, nu = 1024, 37.3
     m = np.arange(n, dtype=np.int64)
@@ -120,7 +121,7 @@ def fft_vs_dirichlet() -> CaseBody:
 
 
 @case("LAB-FFT-003", "Window sums, coherent gain and ENBW equal cosine-sum closed forms", area="FFT",
-      kind="analytic", dsp_ids=("DSP-001",),
+      kind="analytic", dsp_ids=(),
       provenance="reference.analytic.cosine_sum_window_sums / enbw_bins; Harris (1978) BH4 coefficients")
 def window_closed_forms() -> CaseBody:
     checks = []
@@ -141,7 +142,7 @@ def window_closed_forms() -> CaseBody:
 
 
 @case("LAB-FFT-004", "Windows equal SciPy's independent periodic window implementations", area="FFT",
-      kind="analytic", dsp_ids=("DSP-001",), provenance="scipy.signal.windows (sym=False), independent implementation")
+      kind="analytic", dsp_ids=(), provenance="scipy.signal.windows (sym=False), independent implementation")
 def windows_vs_scipy() -> CaseBody:
     checks = []
     for n in (4096, 4095):
@@ -155,7 +156,7 @@ def windows_vs_scipy() -> CaseBody:
 
 
 @case("LAB-FFT-005", "Amplitude spectrum scaling: interior, DC and Nyquist bins", area="FFT", kind="analytic",
-      dsp_ids=("DSP-001",), provenance="construction: coherent sine amplitude, constant DC, alternating Nyquist sequence")
+      dsp_ids=(), provenance="construction: coherent sine amplitude, constant DC, alternating Nyquist sequence")
 def amplitude_scaling() -> CaseBody:
     checks, arrays = [], {}
     a = 0.5
@@ -179,7 +180,7 @@ def amplitude_scaling() -> CaseBody:
 
 
 @case("LAB-FFT-006", "PSD normalisation: Parseval (rectangular) and coherent sine power (Hann)", area="FFT",
-      kind="analytic", dsp_ids=("DSP-009",), provenance="Parseval's theorem; A^2/2 for a sine")
+      kind="analytic", dsp_ids=(), provenance="Parseval's theorem; A^2/2 for a sine")
 def psd_normalisation() -> CaseBody:
     noise = gen.white_noise(N, 0.1, seed=7)
     p_rect = spectrum.power_spectral_density(noise, FS, "rectangular")
@@ -289,7 +290,7 @@ def freq_offbin() -> CaseBody:
     return CaseBody({"Fs": FS, "N": N, "A": 0.5, "phase_rad": 1.0}, checks, arrays)
 
 
-@case("LAB-FRQ-002", "Frequency across sample rates 44.1-192 kHz", area="FRQ", kind="analytic", dsp_ids=("DSP-012", "DSP-019"),
+@case("LAB-FRQ-002", "Frequency across sample rates 44.1-192 kHz", area="FRQ", kind="analytic", dsp_ids=("DSP-012",),
       provenance="construction")
 def freq_rates() -> CaseBody:
     checks = []
@@ -418,7 +419,7 @@ def thdn_deterministic() -> CaseBody:
 
 
 @case("LAB-THD-004", "THD+N of sine plus seeded white noise within statistical bound", area="THD", kind="analytic",
-      dsp_ids=("DSP-006", "DSP-009"), provenance="reference.analytic.white_noise_band_power; Hann periodogram variance")
+      dsp_ids=("DSP-006",), provenance="reference.analytic.white_noise_band_power; Hann periodogram variance")
 def thdn_noise() -> CaseBody:
     sigma = 1e-4
     lo, hi = 20.0, 20000.0
@@ -453,7 +454,7 @@ def thd_clipped() -> CaseBody:
 
 
 @case("LAB-THD-006", "Band edge: harmonic at band edge counted, aliased harmonic excluded", area="THD", kind="analytic",
-      dsp_ids=("DSP-005", "DSP-008"), provenance="definition; alias frequency |((f + Fs/2) mod Fs) - Fs/2|")
+      dsp_ids=("DSP-005", "DSP-006"), provenance="definition; alias frequency |((f + Fs/2) mod Fs) - Fs/2|")
 def thd_band_edge() -> CaseBody:
     amps = [1.0, 0.003, 0.002, 0.001, 0.01]  # H5 = 25 kHz > Fs/2 folds to 23 kHz
     x = gen.harmonic_series(FS, 48000, 5000.0, amps)
@@ -502,23 +503,28 @@ def lat_noise() -> CaseBody:
                     {"noise": x})
 
 
-@case("LAB-LAT-003", "Fractional latency of band-limited bursts", area="LAT", kind="analytic", dsp_ids=("DSP-015",),
-      provenance="construction: same continuous-time Gaussian burst evaluated at t - D")
+@case("LAB-LAT-003", "Fractional latency of band-limited pulses", area="LAT", kind="analytic", dsp_ids=("DSP-015",),
+      provenance="construction: same continuous-time Gaussian pulse evaluated at t - D")
 def lat_fractional() -> CaseBody:
-    kw = dict(fs=FS, n=4096, center=1024.0, sigma=32.0, carriers_hz=[1000, 3000, 6000, 10000, 15000],
-              amplitudes=[1.0, 0.8, 0.6, 0.5, 0.4], phases=[0.0, 0.4, 0.8, 1.2, 1.6])
+    # Corrected for LAB-M1-004: the original stimulus (Gaussian burst with carriers at
+    # 1, 3, 6, 10, 15 kHz) has a 0.65 secondary autocorrelation peak and is now
+    # correctly rejected as ambiguous (LAB-LAT-N05). A baseband Gaussian pulse has a
+    # single-lobed autocorrelation and keeps this case about fractional precision.
+    kw = dict(fs=FS, n=4096, center=1024.0, sigma=2.5, carriers_hz=[0.0], amplitudes=[1.0])
     x = gen.gaussian_burst(**kw)
     checks = []
     for D in (0.25, 0.5, 37.75, 100.125):
         y = gen.gaussian_burst(**kw, delay=D)
         r = latency.measure_latency(x, y, FS)
         checks.append(check(f"latency D={D}", "samples", r.latency_samples, D, T("abs", 1e-6, "samples", J_LAT_FRAC), f"{D}"))
-    return CaseBody({"burst": "Gaussian envelope sigma 32 samples, carriers 1-15 kHz", "delays": [0.25, 0.5, 37.75, 100.125]},
-                    checks, {"burst": x})
+        checks.append(check(f"phase residual D={D}", "rad", r.phase_residual_rms_rad, None,
+                            T("max", 1e-9, "rad", "Exact delayed copy: residual at float64 floor (~1e-15)."), "0"))
+    return CaseBody({"pulse": "baseband Gaussian pulse, sigma 2.5 samples (spectrum < 1e-8 at Fs/2)",
+                     "delays": [0.25, 0.5, 37.75, 100.125]}, checks, {"pulse": x})
 
 
 @case("LAB-LAT-004", "Latency of linear-phase FIR processors equals (L-1)/2", area="LAT", kind="analytic",
-      dsp_ids=("DSP-015", "DSP-004"), provenance="symmetric FIR of length L has constant group delay (L-1)/2 samples")
+      dsp_ids=("DSP-015",), provenance="symmetric FIR of length L has constant group delay (L-1)/2 samples")
 def lat_fir() -> CaseBody:
     x = gen.white_noise(16384, 0.3, seed=5)
     checks = []
@@ -626,7 +632,7 @@ def neg_shape_rate() -> CaseBody:
 
 
 @case("LAB-INT-N04", "Render contract: truncated length, wrong channels, wrong rate are ERRORs", area="INT",
-      kind="negative", dsp_ids=("DSP-019",), provenance="MASTER_SPECIFICATION: no silent truncation")
+      kind="negative", dsp_ids=(), provenance="MASTER_SPECIFICATION: no silent truncation")
 def neg_contract() -> CaseBody:
     full = gen.sine(FS, 48000, 1000.0, 0.5)
     short = defects.truncate(full, 47999)
@@ -745,7 +751,7 @@ def neg_detune() -> CaseBody:
 
 
 @case("LAB-FRQ-N02", "Wrong declared sample rate (48 kHz audio analysed as 44.1 kHz) detected", area="FRQ",
-      kind="negative", dsp_ids=("DSP-012", "DSP-019"), provenance="measured f scales by Fs_declared/Fs_true")
+      kind="negative", dsp_ids=("DSP-012",), provenance="measured f scales by Fs_declared/Fs_true")
 def neg_wrong_rate() -> CaseBody:
     x = gen.sine(48000.0, N, 1000.0, 0.5, 0.0)
     m = frequency.estimate_frequency(x, 44100.0).frequency_hz
@@ -836,3 +842,376 @@ def neg_latency_uncorrelated() -> CaseBody:
                                   errors.NO_CORRELATION, "silence")],
                     {"stimulus": x, "other": other})
 
+
+
+# ===========================================================================
+# Cases added for the M1 independent review (LAB-M1-001 ... LAB-M1-006)
+# ===========================================================================
+
+J_FUND = ("Noiseless harmonic signal: the comb inference is refined by a Hann-weighted variable-projection "
+          "fit, numerical floor ~1e-10 cent. Bound 1e-4 cent (as LAB-FRQ-001).")
+EXACT = T("exact", None, "", J_EXACT)
+
+
+def _saw(f0: float, n_harm: int, n: int = N) -> np.ndarray:
+    return gen.harmonic_series(FS, n, f0, [1.0 / k for k in range(1, n_harm + 1)])
+
+
+def _square(f0: float, n_harm: int) -> np.ndarray:
+    return gen.harmonic_series(FS, N, f0, [1.0 / k if k % 2 else 0.0 for k in range(1, n_harm + 1)])
+
+
+def _triangle(f0: float, n_harm: int) -> np.ndarray:
+    amps = [1.0 / k ** 2 if k % 2 else 0.0 for k in range(1, n_harm + 1)]
+    phases = [math.pi if (k % 4 == 3) else 0.0 for k in range(1, n_harm + 1)]
+    return gen.harmonic_series(FS, N, f0, amps, phases)
+
+
+AMBIGUOUS_TONES = ([200.0, 400.0, 300.0], [1.0, 0.8, 0.15])
+
+
+@case("LAB-FRQ-006", "Weak fundamental: H2 or H3 strongest - dominant frequency and fundamental reported separately",
+      area="FRQ", kind="analytic", dsp_ids=("DSP-012", "DSP-005"),
+      provenance="construction: harmonic series with stated amplitudes; THD by definition")
+def frq_weak_fundamental() -> CaseBody:
+    checks, arrays = [], {}
+    for amps, strongest in (([0.3, 1.0, 0.5], 2), ([0.2, 0.3, 1.0, 0.4], 3)):
+        x = gen.harmonic_series(FS, N, 220.0, amps, [0.0, 0.4, 0.8, 1.2][: len(amps)])
+        tag = f"H{strongest} strongest"
+        arrays[tag] = x
+        dom = frequency.estimate_frequency(x, FS).frequency_hz
+        fr = fundamental.infer_fundamental(x, FS)
+        checks += [
+            check(f"{tag}: dominant frequency", "cents", ref.cents(dom, strongest * 220.0), 0.0,
+                  T("abs", 1e-4, "cents", J_FREQ), f"{strongest * 220.0} Hz (harmonic {strongest})"),
+            check(f"{tag}: inferred fundamental", "cents", ref.cents(fr.fundamental_hz, 220.0), 0.0,
+                  T("abs", 1e-4, "cents", J_FUND), "220 Hz"),
+            check(f"{tag}: status", "", fr.status, "resolved", EXACT, "resolved"),
+            check(f"{tag}: presence", "", fr.presence, "weak", EXACT, "weak (fundamental below the strongest harmonic)"),
+            check(f"{tag}: strongest harmonic order", "", fr.strongest_harmonic_order, strongest, EXACT, str(strongest)),
+        ]
+        e = ref.thd_ratio(amps)
+        checks.append(check(f"{tag}: THD relative to the true fundamental", "ratio",
+                            distortion.measure_distortion(x, FS).thd_ratio, e, thd_tol(e), f"{e:.6f} (> 1: harmonics exceed fundamental)"))
+    return CaseBody({"f0_hz": 220.0, "signals": {"H2 strongest": [0.3, 1.0, 0.5], "H3 strongest": [0.2, 0.3, 1.0, 0.4]}},
+                    checks, arrays)
+
+
+@case("LAB-FRQ-007", "Harmonic-rich oscillators: sawtooth, square and triangle fundamentals", area="FRQ",
+      kind="analytic", dsp_ids=("DSP-012",), provenance="construction: band-limited Fourier series")
+def frq_oscillators() -> CaseBody:
+    checks, arrays = [], {}
+    for name, f0, x in (("sawtooth 55 Hz (100 harmonics)", 55.0, _saw(55.0, 100)),
+                        ("square 110 Hz (odd harmonics to 59)", 110.0, _square(110.0, 59)),
+                        ("triangle 440 Hz (odd harmonics to 49)", 440.0, _triangle(440.0, 49))):
+        arrays[name] = x
+        fr = fundamental.infer_fundamental(x, FS)
+        checks += [check(f"{name}: fundamental", "cents", ref.cents(fr.fundamental_hz, f0), 0.0,
+                         T("abs", 1e-4, "cents", J_FUND), f"{f0} Hz"),
+                   check(f"{name}: status", "", fr.status, "resolved", EXACT, "resolved"),
+                   check(f"{name}: presence", "", fr.presence, "dominant", EXACT, "dominant")]
+    return CaseBody({"Fs": FS, "N": N}, checks, arrays)
+
+
+@case("LAB-FRQ-008", "Missing fundamental inferred from H2..H6 and reported as missing", area="FRQ",
+      kind="analytic", dsp_ids=("DSP-012",), provenance="construction: harmonics 2..6 of 110 Hz, no energy at 110 Hz")
+def frq_missing_fundamental() -> CaseBody:
+    x = gen.harmonic_series(FS, N, 110.0, [0.0, 1.0, 0.8, 0.6, 0.4, 0.3])
+    fr = fundamental.infer_fundamental(x, FS)
+    dom = frequency.estimate_frequency(x, FS).frequency_hz
+    return CaseBody({"f0_hz": 110.0, "amplitudes": [0.0, 1.0, 0.8, 0.6, 0.4, 0.3]},
+                    [check("inferred fundamental", "cents", ref.cents(fr.fundamental_hz, 110.0), 0.0,
+                           T("abs", 1e-4, "cents", J_FUND), "110 Hz"),
+                     check("presence", "", fr.presence, "missing", EXACT, "missing"),
+                     check("status", "", fr.status, "resolved", EXACT, "resolved"),
+                     check("dominant frequency is the 2nd harmonic", "cents", ref.cents(dom, 220.0), 0.0,
+                           T("abs", 1e-4, "cents", J_FREQ), "220 Hz")],
+                    {"stimulus": x})
+
+
+@case("LAB-FRQ-009", "Interfering inharmonic tone: fundamental unaffected, interferer reported as unexplained",
+      area="FRQ", kind="analytic", dsp_ids=("DSP-012",), provenance="construction")
+def frq_interferer() -> CaseBody:
+    f_int = 1234.5678
+    x = _saw(220.0, 20) + gen.sine(FS, N, f_int, 0.3, 0.4)
+    fr = fundamental.infer_fundamental(x, FS)
+    unexplained = [p["frequency_hz"] for p in fr.unexplained_peaks]
+    nearest = min(unexplained, key=lambda f: abs(f - f_int)) if unexplained else None
+    return CaseBody({"oscillator": "sawtooth 220 Hz, 20 harmonics", "interferer_hz": f_int, "interferer_amplitude": 0.3},
+                    [check("fundamental", "cents", ref.cents(fr.fundamental_hz, 220.0), 0.0,
+                           T("abs", 1e-4, "cents", J_FUND), "220 Hz"),
+                     check("status", "", fr.status, "resolved", EXACT, "resolved"),
+                     check("interferer listed as unexplained peak", "Hz", nearest, f_int,
+                           T("abs", 0.25 * FS / N, "Hz", "Peak interpolation, within 1/4 bin."), f"{f_int} Hz")],
+                    {"stimulus": x})
+
+
+@case("LAB-FRQ-010", "Explicit fundamental hint resolves an octave-ambiguous spectrum", area="FRQ", kind="analytic",
+      dsp_ids=("DSP-012",), provenance="construction: tones 200 Hz (1.0), 400 Hz (0.8), 300 Hz (0.15)")
+def frq_hint() -> CaseBody:
+    x = gen.multitone(FS, N, *AMBIGUOUS_TONES)
+    checks = []
+    for hint, expect, presence in ((200.0, 200.0, "dominant"), (100.0, 100.0, "missing")):
+        fr = fundamental.infer_fundamental(x, FS, f0_hint=hint)
+        checks += [check(f"hint {hint:g} Hz: fundamental", "cents", ref.cents(fr.fundamental_hz, expect), 0.0,
+                         T("abs", 1e-4, "cents", J_FUND), f"{expect} Hz"),
+                   check(f"hint {hint:g} Hz: status", "", fr.status, "resolved_by_hint", EXACT, "resolved_by_hint"),
+                   check(f"hint {hint:g} Hz: presence", "", fr.presence, presence, EXACT, presence)]
+    d = distortion.measure_distortion(x, FS, f0_hint=200.0)
+    checks.append(check("THD with hint 200 Hz", "ratio", d.thd_ratio, 0.8, thd_tol(0.8),
+                        "0.8 (400 Hz is H2; 300 Hz is not a harmonic of 200 Hz)"))
+    return CaseBody({"tones_hz": AMBIGUOUS_TONES[0], "amplitudes": AMBIGUOUS_TONES[1]}, checks, {"stimulus": x})
+
+
+@case("LAB-FRQ-N04", "Octave-ambiguous spectrum is reported as ambiguous, never silently resolved", area="FRQ",
+      kind="negative", dsp_ids=("DSP-012", "DSP-005"),
+      provenance="construction: 100 Hz (missing-fundamental reading) and 200 Hz both explain >= 98 % of peak power")
+def frq_ambiguous() -> CaseBody:
+    x = gen.multitone(FS, N, *AMBIGUOUS_TONES)
+    fr = fundamental.infer_fundamental(x, FS)
+    alts = [a["frequency_hz"] for a in fr.alternatives]
+    return CaseBody({"tones_hz": AMBIGUOUS_TONES[0], "amplitudes": AMBIGUOUS_TONES[1]},
+                    [check("status", "", fr.status, "ambiguous", EXACT, "ambiguous"),
+                     check("reliable", "", fr.reliable, False, EXACT, "False"),
+                     check("200 Hz listed as competing fundamental", "", any(abs(a - 200.0) < 0.01 for a in alts), True,
+                           EXACT, "True"),
+                     expect_error("THD without a hint", lambda: distortion.measure_distortion(x, FS),
+                                  errors.AMBIGUOUS_FUNDAMENTAL, "ambiguous fundamental")],
+                    {"stimulus": x})
+
+
+@case("LAB-FRQ-N05", "Missing fundamental makes THD an ERROR; an inconsistent hint is an ERROR", area="FRQ",
+      kind="negative", dsp_ids=("DSP-012", "DSP-005"), provenance="construction")
+def frq_fundamental_errors() -> CaseBody:
+    missing = gen.harmonic_series(FS, N, 110.0, [0.0, 1.0, 0.8, 0.6, 0.4, 0.3])
+    saw = _saw(220.0, 20)
+    return CaseBody({"missing": "harmonics 2..6 of 110 Hz", "hint_case": "sawtooth 220 Hz with hint 150 Hz"},
+                    [expect_error("THD of a missing-fundamental signal", lambda: distortion.measure_distortion(missing, FS),
+                                  errors.NO_FUNDAMENTAL, "THD undefined without a fundamental"),
+                     expect_error("hint 150 Hz on a 220 Hz sawtooth", lambda: fundamental.infer_fundamental(saw, FS, f0_hint=150.0),
+                                  errors.HINT_INCONSISTENT, "no harmonic series near the hint")],
+                    {"missing": missing})
+
+
+# ---- LAB-M1-002 / LAB-M1-004: latency validity and ambiguity -------------------
+
+def _echoes(x: np.ndarray, taps: list[tuple[int, float]]) -> np.ndarray:
+    y = np.zeros(x.size + max(d for d, _ in taps) + 1)
+    for d, g in taps:
+        y[d:d + x.size] += g * x
+    return y
+
+
+@case("LAB-LAT-006", "All-pass response: fitted delay and phase residual equal the closed-form values", area="LAT",
+      kind="analytic", dsp_ids=("DSP-015",),
+      provenance="reference.analytic.allpass1_impulse_response / allpass1_response / pure_delay_fit_from_response")
+def lat_allpass_metric() -> CaseBody:
+    a = 0.5
+    h = ref.allpass1_impulse_response(a, 4096)
+    r = latency.measure_latency(gen.impulse(4096, 0), h, FS, strict=False)
+    m = 8192
+    om = 2.0 * np.pi * np.arange(m // 2 + 1) / m
+    d_ref, res_ref = ref.pure_delay_fit_from_response(ref.allpass1_response(a, om), om, r.integer_lag_samples)
+    tol = T("abs", 1e-9, "", "Closed-form response vs FFT of the closed-form impulse response; float64 floor.")
+    return CaseBody({"filter": "first-order all-pass a = 0.5", "stimulus": "unit impulse", "fft_length": m},
+                    [check("integer lag", "samples", r.integer_lag_samples, 1, EXACT, "argmax |h| = 1 (h[1] = 0.75)"),
+                     check("fitted fractional part", "samples", r.fractional_samples, d_ref, tol, "closed form"),
+                     check("weighted RMS phase residual", "rad", r.phase_residual_rms_rad, res_ref, tol, "closed form"),
+                     check("reliable", "", r.reliable, False, EXACT, "False (residual far above 0.05 rad)")],
+                    {"impulse_response": h})
+
+
+@case("LAB-LAT-007", "Broadband stimuli give a unique, reliable latency (noise, exponential sweep)", area="LAT",
+      kind="analytic", dsp_ids=("DSP-015",), provenance="construction: exact integer delays")
+def lat_broadband() -> CaseBody:
+    checks, arrays = [], {}
+    for name, x, d in (("white noise", gen.white_noise(16384, 0.3, seed=77), 333),
+                       ("exponential sweep 20 Hz-20 kHz", gen.exponential_sweep(FS, 16384, 20.0, 20000.0, 0.5), 123)):
+        arrays[name] = x
+        r = latency.measure_latency(x, defects.delay_integer(x, d), FS)
+        checks += [check(f"{name}: latency", "samples", r.latency_samples, float(d), T("abs", 1e-9, "samples", J_LAT_INT), str(d)),
+                   check(f"{name}: secondary peak ratio", "", r.secondary_peak_ratio, None,
+                         T("max", 0.25, "", "Broadband stimulus: sidelobes far below the 0.5 ambiguity limit."), "< 0.25"),
+                   check(f"{name}: phase residual", "rad", r.phase_residual_rms_rad, None,
+                         T("max", 1e-9, "rad", "Exact delayed copy."), "0")]
+    return CaseBody({"stimuli": list(arrays)}, checks, arrays)
+
+
+@case("LAB-LAT-N03", "Dispersive responses (all-pass, Butterworth IIR) are ERROR LATENCY_MODEL_INVALID", area="LAT",
+      kind="negative", dsp_ids=("DSP-015",), provenance="non-linear phase by construction (group delay varies with frequency)")
+def lat_dispersive() -> CaseBody:
+    x = gen.white_noise(16384, 0.3, seed=5)
+    b, a = ssig.butter(4, 0.5)
+    return CaseBody({"stimulus": "white noise rms 0.3 seed 5", "filters": ["all-pass a=0.5", "Butterworth 4th order, Fs/4"]},
+                    [expect_error("first-order all-pass a = 0.5", lambda: latency.measure_latency(x, ssig.lfilter([0.5, 1.0], [1.0, 0.5], x), FS),
+                                  errors.LATENCY_MODEL_INVALID, "group delay 1/3 .. 3 samples"),
+                     expect_error("4th-order Butterworth low-pass", lambda: latency.measure_latency(x, ssig.lfilter(b, a, x), FS),
+                                  errors.LATENCY_MODEL_INVALID, "minimum-phase IIR")],
+                    {"stimulus": x})
+
+
+@case("LAB-LAT-N04", "Comb filtering and multiple delayed components are rejected", area="LAT", kind="negative",
+      dsp_ids=("DSP-015",), provenance="construction: y = sum g_i x[n - d_i]")
+def lat_multipath() -> CaseBody:
+    x = gen.white_noise(16384, 0.3, seed=5)
+    cases_ = [("comb g = 0.1 at 37", [(0, 1.0), (37, 0.1)], errors.LATENCY_MODEL_INVALID),
+              ("comb g = 0.3 at 37", [(0, 1.0), (37, 0.3)], errors.LATENCY_MODEL_INVALID),
+              ("comb g = 0.7 at 37", [(0, 1.0), (37, 0.7)], errors.LATENCY_AMBIGUOUS),
+              ("echoes 1.0 at 20, 0.95 at 83", [(20, 1.0), (83, 0.95)], errors.LATENCY_AMBIGUOUS),
+              ("echoes 1.0 at 20, 0.3 at 83", [(20, 1.0), (83, 0.3)], errors.LATENCY_MODEL_INVALID)]
+    checks = [expect_error(name, (lambda t=taps: latency.measure_latency(x, _echoes(x, t), FS)), code, name)
+              for name, taps, code in cases_]
+    return CaseBody({"stimulus": "white noise rms 0.3 seed 5", "responses": [c[0] for c in cases_]}, checks, {"stimulus": x})
+
+
+@case("LAB-LAT-N05", "Periodic and sparse-spectrum stimuli are ERROR LATENCY_AMBIGUOUS", area="LAT", kind="negative",
+      dsp_ids=("DSP-015",), provenance="construction: exact delays; stimulus autocorrelation has repeated peaks")
+def lat_ambiguous_stimuli() -> CaseBody:
+    sine = gen.sine(FS, 8192, 1000.0, 0.5)
+    train = np.zeros(800)
+    train[::100] = 1.0
+    kw = dict(fs=FS, n=4096, center=1024.0, sigma=32.0, carriers_hz=[1000, 3000, 6000, 10000, 15000],
+              amplitudes=[1.0, 0.8, 0.6, 0.5, 0.4], phases=[0.0, 0.4, 0.8, 1.2, 1.6])
+    burst = gen.gaussian_burst(**kw)
+    ck = dict(fs=FS, n=4096, center=1024.0, sigma=64.0, f_start=1000.0, f_end=15000.0)
+    chirp = gen.gaussian_chirp(**ck)
+    checks = [
+        expect_error("1 kHz sine delayed 10", lambda: latency.measure_latency(sine, defects.delay_integer(sine, 10), FS),
+                     errors.LATENCY_AMBIGUOUS, "period 48 samples"),
+        expect_error("impulse train (period 100) delayed 33", lambda: latency.measure_latency(train, defects.delay_integer(train, 33), FS),
+                     errors.LATENCY_AMBIGUOUS, "period 100 samples"),
+        expect_error("former LAB-LAT-003 multi-carrier burst delayed 37.75",
+                     lambda: latency.measure_latency(burst, gen.gaussian_burst(**kw, delay=37.75), FS),
+                     errors.LATENCY_AMBIGUOUS, "carriers at multiples of 1 kHz"),
+        expect_error("band-pass Gaussian chirp 1-15 kHz delayed 12.5",
+                     lambda: latency.measure_latency(chirp, gen.gaussian_chirp(**ck, delay=12.5), FS),
+                     errors.LATENCY_AMBIGUOUS, "carrier-cycle ambiguity (no energy below 1 kHz)"),
+    ]
+    return CaseBody({"stimuli": ["sine 1 kHz", "impulse train period 100", "5-carrier Gaussian burst", "Gaussian chirp 1-15 kHz"]},
+                    checks, {"sine": sine, "train": train, "burst": burst, "chirp": chirp})
+
+
+# ---- LAB-M1-003: harmonic model identifiability and conditioning ---------------
+
+@case("LAB-FIT-001", "Well-posed harmonic fits report rank, effective observations and condition number",
+      area="FIT", kind="analytic", provenance="Hann: (sum w)^2 / sum w^2 = 2N/3 exactly; orthogonal columns give cond = 1")
+def fit_diagnostics_ok() -> CaseBody:
+    x = gen.harmonic_series(FS, N, 1000.37, [1.0, 0.01, 0.005])
+    fit, _, _ = frequency.fit_at_frequency(x, FS, 1000.37, 19, frequency.fit_weights("hann", N))
+    dg = fit.diagnostics
+    return CaseBody({"f0_hz": 1000.37, "harmonics": 19, "N": N, "weights": "hann"},
+                    [check("parameters", "", dg.parameters, 39, EXACT, "2K+1"),
+                     check("rank", "", dg.rank, 39, EXACT, "full rank"),
+                     check("effective observations", "", dg.effective_observations, 2 * N / 3,
+                           T("rel", 1e-12, "relative", J_SUM), "2N/3"),
+                     check("condition number", "", dg.condition_number, 1.0,
+                           T("abs", 1e-3, "", "Columns 1000 bins apart: near-orthogonal; measured ~1 + 1e-10."), "1")],
+                    {"stimulus": x})
+
+
+@case("LAB-FIT-N01", "Underdetermined and observation-starved harmonic models are ERRORs", area="FIT",
+      kind="negative", provenance="identifiability: N >= p and N_eff >= 2p, p = 2K + 1")
+def fit_underdetermined() -> CaseBody:
+    s20 = gen.sine(FS, 20, 1000.0, 0.5)
+    s128 = gen.sine(FS, 128, 375.0, 0.5)
+    return CaseBody({"cases": ["K=15 on 20 samples", "K=40 on 128 samples (Hann and unweighted)"]},
+                    [expect_error("K=15 (31 coefficients) on 20 samples",
+                                  lambda: frequency.fit_at_frequency(s20, FS, 1000.0, 15), errors.UNDERDETERMINED, "31 > 20"),
+                     expect_error("K=40 on 128 samples, Hann (N_eff 85.3 < 162)",
+                                  lambda: frequency.fit_at_frequency(s128, FS, 375.0, 40, frequency.fit_weights("hann", 128)),
+                                  errors.INSUFFICIENT_OBSERVATIONS, "85.3 < 162"),
+                     expect_error("K=40 on 128 samples, unweighted (128 < 162)",
+                                  lambda: frequency.fit_at_frequency(s128, FS, 375.0, 40), errors.INSUFFICIENT_OBSERVATIONS,
+                                  "128 < 162")],
+                    {"s20": s20, "s128": s128})
+
+
+@case("LAB-FIT-N02", "Rank-deficient and ill-conditioned harmonic models are ERRORs", area="FIT", kind="negative",
+      provenance="f0 = 0 duplicates the DC column; sin(pi n) column at Nyquist is numerically null; "
+                 "0.001 Hz over 4096 samples makes cos nearly constant")
+def fit_ill_conditioned() -> CaseBody:
+    x = gen.sine(FS, 4096, 1000.0, 0.5)
+    return CaseBody({"cases": ["f0 = 0", "3rd harmonic of 8 kHz at Nyquist", "f0 = 0.001 Hz on 4096 samples",
+                               "2nd harmonic 2e-15 below Nyquist in a distortion measurement"]},
+                    [expect_error("f0 = 0 Hz (cos column equals DC column)",
+                                  lambda: frequency.fit_at_frequency(x, FS, 0.0, 1), errors.RANK_DEFICIENT, "rank 2 < 3"),
+                     expect_error("harmonic exactly at Nyquist (f0 = 8 kHz, K = 3)",
+                                  lambda: frequency.fit_at_frequency(x, FS, 8000.0, 3), errors.ILL_CONDITIONED, "null sine column"),
+                     expect_error("f0 = 0.001 Hz on 4096 samples (2.6e-4 cycle)",
+                                  lambda: frequency.fit_at_frequency(x, FS, 0.001, 1), errors.ILL_CONDITIONED,
+                                  "cos column ~ constant")],
+                    {"stimulus": x})
+
+
+# ---- LAB-M1-005: limited-order THD ------------------------------------------------
+
+@case("LAB-THD-007", "Low-frequency sawtooth with energy above harmonic 50: limited-order THD flagged, full-band "
+      "estimate and THD+N match analytic values", area="THD", kind="analytic", dsp_ids=("DSP-005", "DSP-006"),
+      provenance="reference.analytic.thd_ratio over orders 2..50 and 2..300; reference.analytic.hann_energy_outside")
+def thd_order_limited() -> CaseBody:
+    f0, n_harm = 55.0, 300
+    amps = [1.0 / k for k in range(1, n_harm + 1)]
+    x = gen.harmonic_series(FS, N, f0, amps)
+    d = distortion.measure_distortion(x, FS)
+    e_lim = ref.thd_ratio(amps[:50])
+    e_full = ref.thd_ratio(amps)
+    leak = ref.hann_energy_outside(3)
+    excl = math.fsum(a * a for a in amps[50:])
+    k_band = int(math.floor(20000.0 / f0))
+    rel_full = leak * excl / (2.0 * e_full * e_full)
+    return CaseBody({"f0_hz": f0, "harmonics": n_harm, "amplitudes": "1/k", "band_hz": [20, 20000], "max_harmonic": 50},
+                    [check("limited-order THD (orders 2..50)", "ratio", d.thd_ratio, e_lim, thd_tol(e_lim), "sqrt(sum_{2..50} 1/k^2)"),
+                     check("thd_is_order_limited", "", d.thd_is_order_limited, True, EXACT, "True"),
+                     check("harmonics in band", "count", d.harmonics_in_band, k_band - 1, EXACT, f"floor(20000/55) - 1 = {k_band - 1}"),
+                     check("harmonics excluded by cap", "count", d.harmonics_excluded_by_cap, k_band - 50, EXACT, str(k_band - 50)),
+                     check("excluded harmonic power ratio", "ratio", d.excluded_harmonics_power_ratio, excl,
+                           T("rel", 10 * leak, "relative", f"Hann energy outside +/-3 bins <= {leak:.3g} (direct DFT); bound 10x."),
+                           "sum_{51..300} 1/k^2"),
+                     check("full-band THD estimate", "ratio", d.thd_full_band_estimate_ratio, e_full,
+                           T("rel", max(10 * rel_full, 1e-9), "relative",
+                             f"Excluded-order leakage {leak:.3g} of {excl:.4g} gives {rel_full:.2g} relative; bound 10x."),
+                           "sqrt(sum_{2..300} 1/k^2)"),
+                     check("THD+N (all orders, in band)", "ratio", d.thdn_ratio, e_full, thdn_tol(e_full),
+                           "= full-order THD (no noise)")],
+                    {"stimulus": x}, measurements={"limited_minus_full_ratio": d.thd_ratio - e_full})
+
+
+# ---- LAB-M1-006: band power at band edges ----------------------------------------
+
+@case("LAB-FFT-007", "Band power edge rule: fractional weighting is unbiased for white noise; a tone on the edge "
+      "counts half", area="FFT", kind="analytic", dsp_ids=(),
+      provenance="reference.analytic.hann_white_noise_band_power_stats (exact mean and variance); Hann coherent leakage 1/6, 4/6, 1/6")
+def fft_band_edges() -> CaseBody:
+    n, seeds = 4096, 2000
+    df = FS / n
+    lo, hi = 1000 * df, 1010 * df
+    checks = []
+    means = {}
+    for edge in ("fractional", "inclusive"):
+        vals = [spectrum.band_power(spectrum.power_spectral_density(gen.white_noise(n, 1.0, seed=s), FS, "hann"),
+                                    lo, hi, edge=edge) for s in range(seeds)]
+        mu, var = ref.hann_white_noise_band_power_stats(n, FS, 1.0, lo, hi, edge)
+        se = math.sqrt(var / seeds)
+        means[edge] = float(np.mean(vals))
+        checks.append(check(f"{edge}: mean band power over {seeds} seeds", "FS^2", means[edge], mu,
+                            T("abs", 5 * se, "FS^2", f"5 standard errors from the exact estimator variance (se {se:.3g})."),
+                            f"{mu:.6g}"))
+    cont = (hi - lo) / (FS / 2)
+    checks.append(check("fractional expectation equals sigma^2 (hi-lo)/(Fs/2)", "FS^2",
+                        ref.hann_white_noise_band_power_stats(n, FS, 1.0, lo, hi, "fractional")[0], cont,
+                        T("rel", 1e-12, "relative", J_SUM), "unbiased"))
+    tone = gen.coherent_sine(n, 1010, 1.0)
+    p = spectrum.power_spectral_density(tone, FS, "hann")
+    checks += [check("tone on the upper edge, fractional", "fraction", spectrum.band_power(p, lo, hi, edge="fractional") / 0.5,
+                     0.5, T("abs", 1e-12, "", J_SUM), "1/6 + (4/6)/2 = 1/2"),
+               check("tone on the upper edge, inclusive", "fraction", spectrum.band_power(p, lo, hi, edge="inclusive") / 0.5,
+                     5.0 / 6.0, T("abs", 1e-12, "", J_SUM), "1/6 + 4/6 = 5/6"),
+               check("tone 3 bins inside", "fraction",
+                     spectrum.band_power(spectrum.power_spectral_density(gen.coherent_sine(n, 1007, 1.0), FS, "hann"), lo, hi) / 0.5,
+                     1.0, T("abs", 1e-12, "", J_SUM), "1"),
+               check("tone 3 bins outside", "fraction",
+                     spectrum.band_power(spectrum.power_spectral_density(gen.coherent_sine(n, 1013, 1.0), FS, "hann"), lo, hi) / 0.5,
+                     0.0, T("abs", 1e-12, "", J_SUM), "0")]
+    return CaseBody({"N": n, "Fs": FS, "band_bins": [1000, 1010], "seeds": seeds, "window": "hann"}, checks,
+                    measurements={"mean_ratio_fractional": means["fractional"] / cont,
+                                  "mean_ratio_inclusive": means["inclusive"] / cont})

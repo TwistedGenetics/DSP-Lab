@@ -189,7 +189,9 @@ def cmd_latency(args: argparse.Namespace, argv: list[str]) -> int:
     started = utc_now()
     exp = _expectations(args)
     stim, resp = read_wav(args.stimulus), read_wav(args.response)
-    results = analyse_latency(stim, resp, channel=args.channel, refine=not args.no_refine, exp=exp)
+    results = analyse_latency(stim, resp, channel=args.channel, refine=not args.no_refine, exp=exp,
+                              max_phase_residual_rad=args.max_phase_residual,
+                              max_secondary_ratio=args.max_secondary_ratio)
     report = build_report("latency", results, argv=argv, started_utc=started,
                           inputs={"stimulus": _file_input(stim), "response": _file_input(resp)})
     _print_summary(report)
@@ -253,7 +255,8 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--window", default="hann", choices=["rectangular", "hann", "blackman-harris-4", "flattop"])
     a.add_argument("--weighting", default="hann", choices=["hann", "none"], help="LS fit weights for frequency")
     a.add_argument("--band", nargs=2, type=_nonneg_float, metavar=("LO_HZ", "HI_HZ"), help="THD/THD+N band (default 20 20000)")
-    a.add_argument("--fundamental", type=_positive_float, help="fundamental frequency hint (Hz)")
+    a.add_argument("--fundamental", type=_positive_float,
+                   help="fundamental frequency hint (Hz): resolves an ambiguous or octave-uncertain fundamental")
     a.add_argument("--max-harmonic", type=int, default=50)
     a.add_argument("--a4", type=_positive_float, default=440.0, help="tuning reference for note names")
     a.add_argument("--expect-frequency", type=_positive_float)
@@ -273,7 +276,11 @@ def build_parser() -> argparse.ArgumentParser:
     lt.add_argument("--stimulus", required=True)
     lt.add_argument("--response", required=True)
     lt.add_argument("--channel", type=int, default=0)
-    lt.add_argument("--no-refine", action="store_true", help="integer lag only")
+    lt.add_argument("--no-refine", action="store_true", help="integer lag only (pure-delay checks still apply)")
+    lt.add_argument("--max-phase-residual", type=_positive_float, default=0.05,
+                    help="pure-delay model limit: weighted RMS phase residual in radians (default 0.05)")
+    lt.add_argument("--max-secondary-ratio", type=_positive_float, default=0.5,
+                    help="ambiguity limit: secondary/main correlation peak ratio (default 0.5)")
     lt.add_argument("--declared-latency", type=_finite_float, help="declared latency in samples")
     lt.add_argument("--tolerance-samples", type=_nonneg_float)
     lt.add_argument("--json")

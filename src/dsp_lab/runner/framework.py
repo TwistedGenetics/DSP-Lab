@@ -93,11 +93,29 @@ class CaseSpec:
 
 REGISTRY: list[CaseSpec] = []
 
+# DSP test IDs (docs/DSP_TESTING_STANDARDS.md) whose MEASUREMENT is implemented in
+# M1. A lab case or measurement record may only claim one of these (LAB-M1-007).
+# Analyzer primitives (FFT, windows, band power, file I/O, fit conditioning) carry no
+# DSP ID: e.g. an output spectrum alone is not DSP-001 (frequency response needs a
+# measured input/output transfer function, M2).
+IMPLEMENTED_DSP_IDS: dict[str, str] = {
+    "DSP-005": "THD: harmonic RMS ratio over counted orders (limited-order THD, reported as such)",
+    "DSP-006": "THD+N: residual after fundamental removal within the stated band",
+    "DSP-010": "DC offset: mean per channel",
+    "DSP-012": "Pitch: dominant frequency and inferred fundamental in Hz and cents",
+    "DSP-015": "Latency: pure-delay processing latency with validity and ambiguity checks",
+    "DSP-022": "Numerical stability: finite-sample detection only (recovery is not tested in M1)",
+}
+
 
 def case(case_id: str, title: str, *, area: str, kind: str, dsp_ids: tuple[str, ...] = (),
          provenance: str, mandatory: bool = True) -> Callable[[Callable[[], CaseBody]], Callable[[], CaseBody]]:
     if kind not in ("analytic", "negative"):
         raise ValueError(kind)
+
+    bad = [d for d in dsp_ids if d not in IMPLEMENTED_DSP_IDS]
+    if bad:
+        raise ValueError(f"{case_id}: DSP IDs {bad} are not implemented in M1")
 
     def deco(fn: Callable[[], CaseBody]) -> Callable[[], CaseBody]:
         if any(c.case_id == case_id for c in REGISTRY):
