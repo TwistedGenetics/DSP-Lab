@@ -4,8 +4,8 @@
 
 ## DSP-Lab's own status
 
-- The DSP-Lab repository remains **private and proprietary**, pending owner confirmation.
-- `LICENSE` holds an internal copyright and proprietary notice. `pyproject.toml` declares `license = "LicenseRef-Proprietary-TwistedGenetics"` and the classifier `Private :: Do Not Upload` (PyPI refuses uploads carrying it).
+- The DSP-Lab repository is **private and proprietary**, confirmed by the product owner (OWNER-001, OWNER-014, 2026-11-30). It is an internal engineering application and is not published or distributed.
+- `LICENSE` holds the confirmed internal copyright and proprietary notice. `pyproject.toml` declares `license = "LicenseRef-Proprietary-TwistedGenetics"` and the classifier `Private :: Do Not Upload` (PyPI refuses uploads carrying it).
 - **No open-source or permissive licence is granted.** None may be applied without the owner's explicit approval.
 
 ## How the inventory is produced
@@ -75,8 +75,8 @@ These are planned or likely components named in the roadmap (plugin hosting, plu
 
 | Component | Licence (as published) | Obligation if DSP-Lab uses it | Recommended boundary |
 |---|---|---|---|
-| Spotify **Pedalboard** (Python plugin hosting) | **GPL-3.0**. It statically includes JUCE 6 under GPLv3, the VST3 SDK under GPLv3 at the time, and Rubber Band (GPL-2.0-or-later or commercial). | Importing it into DSP-Lab's Python process and distributing the result would require the combined work to be GPL-compatible, which conflicts with a proprietary DSP-Lab. Purely internal, undistributed use creates no distribution obligation. | Run it only as a separate process (a subprocess or command-line boundary, exchanging audio files). Or keep it out of anything distributed. Or use a JUCE-licensed host instead. **Owner decision required before M4.** |
-| Tracktion **pluginval** | **GPL-3.0** | Invoking the binary as an external tool does not combine it with DSP-Lab. Redistributing pluginval binaries requires GPL compliance for pluginval itself (licence text and source offer). | External executable only. Do not link or vendor its source. |
+| Spotify **Pedalboard** (Python plugin hosting) | **GPL-3.0**. It statically includes JUCE 6 under GPLv3, the VST3 SDK under GPLv3 at the time, and Rubber Band (GPL-2.0-or-later or commercial). | Importing it into DSP-Lab's Python process and distributing the result would require the combined work to be GPL-compatible, which conflicts with a proprietary DSP-Lab. Purely internal, undistributed use creates no distribution obligation. | Not integrated. A separate process (subprocess or command-line boundary, exchanging audio files) is one candidate, but per OWNER-013 a process boundary is **not assumed** to resolve the obligations. Any use needs an approved licensing assessment before integration. A JUCE-licensed host is the alternative. |
+| Tracktion **pluginval** | **GPL-3.0** | Commonly treated as a separate program when invoked as an external tool. Per OWNER-013 that is **not assumed** to settle the question, and use needs an approved licensing assessment. Redistributing pluginval binaries requires GPL compliance for pluginval itself (licence text and source offer). | Not integrated. Never link or vendor its source into proprietary components (OWNER-013). |
 | **JUCE 8** (C++ plugin-hosting adapters) | Dual: **AGPLv3** or the commercial JUCE 8 licence (Starter: free up to $20k annual revenue or funding; Indie: up to $300k; Pro: no limit) | Under AGPLv3 a closed-source adapter is not possible. AGPL also applies to network use. Closed-source use needs a JUCE licence; under JUCE 8 the owning entity, not a contractor, must hold the seats. | Use a JUCE licence matching Twisted Genetics' revenue tier for any closed adapter. Note that the product repositories (for example Paula's Revenge) already depend on JUCE; their licence position is separate and out of DSP-Lab's scope. |
 | Steinberg **VST 3 SDK** | **MIT** from version 3.8.0 (2025-10-20); the earlier GPLv3 / proprietary dual licence no longer applies to 3.8+ | Keep the copyright and MIT notice. The VST name and logo are optional and subject to Steinberg's trademark guidelines. VST2 is not covered and needs a separate agreement. | Use SDK 3.8 or later only. |
 | **CLAP** (free-audio/clap) and **clap-validator** | **MIT** | Keep the notice | No restriction |
@@ -84,12 +84,12 @@ These are planned or likely components named in the roadmap (plugin hosting, plu
 | ARM **CMSIS-DSP** (embedded targets) | **Apache-2.0** | As above | No restriction |
 | KORG **logue SDK** (embedded targets) | **BSD-3-Clause** (repository). Submodules under `platform/ext` carry their own licences and must be checked individually. | Keep the notices. KORG's name may not be used for endorsement. | Check each submodule before vendoring |
 
-Open questions for the owner, which block nothing in M1:
+Owner decisions (2026-11-30, `docs/governance/OWNER_DECISIONS.md`):
 
-1. Confirm the proprietary status and final notice wording in `LICENSE`.
-2. Decide whether DSP-Lab will ever be distributed outside Twisted Genetics. That decision determines whether the obligations above become active.
-3. Choose Pedalboard as an out-of-process tool, avoid it, or use a JUCE-licensed host, before plugin hosting (M4).
-4. Choose the JUCE licence tier for C++ adapters.
+- **OWNER-001 / OWNER-014:** proprietary, internal only, not distributed. The distribution obligations above stay inactive until a separate commercialisation decision.
+- **OWNER-013:** every third-party component is reviewed before integration. No GPL or AGPL source goes into proprietary components without an approved licensing assessment. A separate process is not assumed to resolve obligations.
+
+Still open, and needed before the milestone that uses them: a licensing assessment for any plugin-hosting component (M4), and the JUCE licence tier for C++ adapters.
 
 ## Per-platform evidence
 

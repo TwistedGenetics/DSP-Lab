@@ -111,6 +111,20 @@ def _dist_version(name: str) -> str | None:
         return None
 
 
+def analyzer_methods() -> dict[str, int]:
+    """METHOD_ID -> METHOD_REVISION of every analysis module."""
+    import importlib
+    import pkgutil
+
+    from dsp_lab import analysis
+    out: dict[str, int] = {}
+    for mod in sorted(m.name for m in pkgutil.iter_modules(analysis.__path__)):
+        module = importlib.import_module(f"dsp_lab.analysis.{mod}")
+        if hasattr(module, "METHOD_ID") and hasattr(module, "METHOD_REVISION"):
+            out[str(module.METHOD_ID)] = int(module.METHOD_REVISION)
+    return out
+
+
 def environment() -> dict[str, Any]:
     ref_py = _reference_python()
     return {
@@ -130,6 +144,9 @@ def environment() -> dict[str, Any]:
             "machine": platform.machine(),
             "platform_tag": f"{sys.platform}-{platform.machine().lower()}",
         },
+        # LAB-M1-013: analyzer method identifiers and revisions, so that evidence from
+        # incompatible analyzer revisions cannot be compared silently.
+        "analyzer_methods": analyzer_methods(),
         "packages": {"numpy": np.__version__, "scipy": scipy.__version__,
                      "pip": _dist_version("pip"), "setuptools": _dist_version("setuptools")},
         "float64_eps": float(np.finfo(np.float64).eps),

@@ -1,0 +1,153 @@
+TWISTED GENETICS DSP-LAB
+
+M1 Independent Engineering Acceptance Response
+
+ChatGPT has reviewed M1_INDEPENDENT_REVIEW_RESPONSE.md and inspected the corrected implementation at commit 614ab9054a2ce95536d663688dadac5842984917.
+
+The eight original independent review findings have been addressed satisfactorily in principle.
+
+The submitted evidence reports:
+
+* 311 passing pytest tests.
+* 63 passing laboratory validation cases.
+* 264 individual measurement checks.
+* 23 analyzer mutation tests.
+* Successful macOS ARM64, Windows x64 and Linux x64 validation.
+
+M1 is provisionally accepted at the source-review level, subject to the following final engineering requirements and product-owner approval.
+
+1. Measurement validity thresholds
+
+Retain the following provisional defaults:
+
+* Secondary correlation peak ratio: 0.5.
+* Maximum RMS phase residual: 0.05 radians.
+* Maximum harmonic fitting condition number: 1e6.
+* Effective weighted observations: at least twice the fitted coefficient count.
+* Fundamental inference tie margin: 1%.
+* Fundamental ambiguity margin: 20%.
+* Minimum explained peak power: 50%.
+* Spectral peak threshold: -60 dB.
+
+These are engineering judgement thresholds, not universal industry standards.
+
+Classify them as measurement validity settings rather than product acceptance criteria.
+
+Make them configurable, versioned and included in measurement reports.
+
+Do not silently change them between software versions.
+
+2. Weak echo limitation
+
+Accept the documented weak-echo limitation of the M1 pure-delay estimator.
+
+Record an M2 requirement for an independent impulse-response and residual echo analyzer.
+
+The analyzer should investigate secondary signal paths, delayed leakage, oversampling ringing and weak echoes independently of pure-delay model validation.
+
+Do not present the M1 latency estimator as a comprehensive echo detector.
+
+3. LAB-M1-009 — Python version policy
+
+Use Python 3.13 as the initial officially supported interpreter series.
+
+Align pyproject.toml, documentation, bootstrap scripts and CI requirements with the tested support matrix.
+
+Pin exact Python patch versions for reproducible reference environments.
+
+Other Python versions may be supported after successful validation.
+
+Do not claim Python 3.12 compatibility unless its complete required test suite has been executed successfully.
+
+4. LAB-M1-010 — Dependency and CI reproducibility
+
+Implement SHA-256 hashed dependency lock files.
+
+Include transitive dependencies.
+
+Support the necessary macOS ARM64, Windows x64 and Linux x64 distributions.
+
+Pin GitHub Actions to verified immutable commit SHAs.
+
+Document dependency updates, security patching and reproducible environment creation.
+
+Verify that fresh installation works from the hashed locks on all three platforms.
+
+Retain the existing CI evidence mechanism, but investigate limiting evidence write permissions and controlling repository growth.
+
+5. LAB-M1-011 — Licensing
+
+DSP-Lab should remain private and proprietary at this stage, subject to final product-owner confirmation.
+
+Create an appropriate internal copyright and proprietary licensing notice.
+
+Do not publish or adopt a permissive open-source licence without explicit approval.
+
+Produce a complete dependency and third-party licence inventory.
+
+Investigate obligations arising from Python dependencies, plugin hosting components and future embedded code integrations.
+
+6. LAB-M1-012 — Measurement configuration
+
+Create a versioned measurement validity configuration.
+
+Separate:
+
+* Analyzer mathematical tolerances.
+* Measurement validity thresholds.
+* Product-specific acceptance thresholds.
+* Regression comparison thresholds.
+* Platform numerical tolerances.
+
+Record the configuration version and relevant settings in every report.
+
+Preserve previous configurations for historical result reproduction.
+
+7. Additional mathematical checks
+
+Verify fractional band-power integration at DC and Nyquist for odd and even FFT lengths.
+
+Add tests for full-band power conservation, narrow endpoint bands, DC-only signals and Nyquist-frequency signals.
+
+Ensure the full-band THD spectral estimate remains clearly labelled as an estimate.
+
+Document possible contamination by noise and unresolved harmonic components.
+
+Do not expand its claims beyond the validated operating conditions.
+
+8. Product acceptance targets
+
+Retain the draft acceptance criteria as provisional engineering targets.
+
+Do not treat them as universal release requirements.
+
+Future product profiles must distinguish transparent, modern, character, vintage and hardware processing.
+
+Require explicit approval before promoting measured product baselines.
+
+9. Final M1 deliverables
+
+Complete these final requirements within development/m1-core.
+
+Rerun the complete automated test suite and laboratory validation on all three supported platforms.
+
+Produce:
+
+* M1_FINAL_ACCEPTANCE_REPORT.md.
+* Updated measurement configuration documentation.
+* Dependency licence inventory.
+* Hashed dependency locks.
+* Verified cross-platform evidence.
+* Outstanding limitations register.
+* Final source commit references.
+* Reproduction commands.
+
+Do not modify any other Twisted Genetics repository.
+
+Do not merge to main or commence M2 until the final M1 review and product-owner approval.
+
+Preserve all existing valid regression and mutation tests.
+
+Do not weaken tolerances or suppress failures.
+
+The next milestone will be M2 Advanced DSP Analysis.

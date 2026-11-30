@@ -1,0 +1,15 @@
+{
+  "schema": "dsp-lab.measurement-config-approvals/1",
+  "description": "Append-only record of decisions about released measurement configurations. A decision never edits a configuration file or its index.json entry (both stay byte- and hash-identical); the loader reports the status of the latest decision that matches the configuration's SHA-256. A decision whose hash does not match the released content is rejected.",
+  "decisions": [
+    {
+      "version": "1.0.0",
+      "sha256": "f4b840f30eb935d1580dc7d1bd90724cff2f31b4ef96ea1a24c4227b9d0d32b5",
+      "decision": "OWNER-004",
+      "date": "2026-11-30",
+      "decided_by": "Product owner (Twisted Genetics)",
+      "status": "approved by the product owner as the provisional M1 reference configuration (OWNER-004, 2026-11-30); values remain provisional engineering settings, not standards",
+      "record": "docs/governance/OWNER_DECISIONS.md#owner-004--measurement-configuration"
+    }
+  ]
+}

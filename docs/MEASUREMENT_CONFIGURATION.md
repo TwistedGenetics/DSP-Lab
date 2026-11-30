@@ -77,6 +77,20 @@ These are provisional targets, not universal release requirements. The profiles 
 | `require_identical_verdicts` | true | Every case and check verdict must agree across platforms for one commit |
 | `max_spread_fraction_of_tolerance` | 0.1 | The spread of a measured value across platforms must stay within 10 % of that check's tolerance (`scripts/review/compare_platforms.py` exits 1 otherwise) |
 
+Since LAB-M1-013, `scripts/review/compare_platforms.py` refuses to compare incompatible evidence and exits 2. It reads these settings only from the reports themselves, and only after checking that every report recorded the same configuration hash, version, overrides and settings. There is no fallback to default tolerances. The rejection rules are:
+
+- invalid or incomplete reports, and missing mandatory evidence files;
+- inconsistent evidence within a directory;
+- mixed schema versions;
+- duplicate platforms;
+- different source commits, or modified working trees, unless `--mode version-regression` is chosen explicitly;
+- configuration mismatches;
+- analyzer method revision mismatches;
+- missing checks;
+- unit, tolerance, value-status or expected-value mismatches.
+
+One comparator rule is engineering judgement and is recorded in the script: run-time tolerance bounds may differ between machines by at most 1e-9 relative (`BOUND_REL_EQUALITY`). It was raised from 1e-12 after the accepted M1 evidence showed a 1.6e-12 macOS difference in LAB-THD-007. Schema-1 reports are compared only with `--allow-legacy-v1 --legacy-config VERSION`, and the output states that their configuration could not be verified. CI runs the comparison as the job `cross-platform comparison`.
+
 ### analyzer_tolerances
 
 These are the 34 mathematical tolerances of the lab self-tests. Each one's justification is recorded in every check that uses it (see `src/dsp_lab/runner/cases.py`).

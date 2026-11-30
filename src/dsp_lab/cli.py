@@ -219,7 +219,8 @@ def cmd_config(args: argparse.Namespace, argv: list[str]) -> int:
         idx = config.read_index()
         for e in idx["versions"]:
             mark = "*" if e["version"] == idx["default"] else " "
-            print(f"{mark} {e['version']:<8} {e['sha256']}  {e['file']}  [{e.get('status', '')}]")
+            status = config.load(e["version"]).status  # includes recorded approvals (approvals.json)
+            print(f"{mark} {e['version']:<8} {e['sha256']}  {e['file']}  [{status}]")
         return EXIT_PASS
     # verify: every released version loads and matches its recorded hash
     rc = EXIT_PASS

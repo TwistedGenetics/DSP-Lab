@@ -1,0 +1,786 @@
+TWISTED GENETICS DSP-LAB
+
+Formal M1 Acceptance, Product-Owner Authorisation and M2 Development Specification
+
+Repository: https://github.com/TwistedGenetics/DSP-Lab
+
+Independently reviewed M1 source commit: fc6cf25e823c71c442b27934051f2e9a8fc2b979
+
+Engineering reviewer: ChatGPT
+
+Software implementation: Claude
+
+Product owner: Twisted Genetics
+
+⸻
+
+1. Formal M1 engineering acceptance
+
+ChatGPT has completed its independent engineering review of the M1 core measurement laboratory.
+
+The engineering review included selected source-code inspection, mathematical methodology assessment, configuration review and independent comparison of raw cross-platform JSON measurement reports.
+
+The accepted evidence includes:
+
+* 451 passing automated tests.
+* 65 passing laboratory validation cases.
+* 296 individual measurement checks.
+* 26 analyzer mutation tests.
+* Successful macOS ARM64, Windows x64 and Linux x64 validation.
+* Identical source commits across the three CI environments.
+* Identical measurement configuration hashes.
+* Zero missing measurement checks.
+* Zero measurement verdict disagreements.
+* 228 bit-identical recorded measurement values.
+* Maximum numerical variation equivalent to approximately 1.11% of the applicable test tolerance.
+
+M1 is formally accepted within its documented engineering scope.
+
+This acceptance does not constitute universal DSP certification or approval of individual Twisted Genetics audio products.
+
+2. Formal product-owner decisions
+
+The product owner has explicitly approved all fourteen outstanding decisions.
+
+OWNER-001 — Proprietary licensing
+
+DSP-Lab shall remain private and proprietary.
+
+Finalise the internal copyright and proprietary licensing notice.
+
+Do not apply an open-source licence to DSP-Lab without further explicit owner approval.
+
+Preserve all applicable third-party licensing obligations.
+
+OWNER-002 — Python reference environment
+
+Python 3.13 is approved as the initially supported interpreter series.
+
+Retain Python 3.13.17 as the current validated reference environment.
+
+New interpreter versions require regression validation before becoming reference environments.
+
+Security updates must be evaluated through the controlled dependency update procedure.
+
+OWNER-003 — Dependency security
+
+SHA-256 hashed dependency locks and immutable SHA-pinned GitHub Actions are approved.
+
+Maintain complete transitive dependency locks and platform compatibility.
+
+Do not introduce unverified dependencies.
+
+OWNER-004 — Measurement configuration
+
+Measurement configuration 1.0.0 is approved as the provisional M1 reference configuration.
+
+Preserve its original contents and SHA-256 hash.
+
+Record this approval separately rather than modifying the released configuration in place.
+
+All subsequent configuration changes require a new version and documented justification.
+
+OWNER-005 — Product acceptance thresholds
+
+The draft acceptance thresholds are approved as provisional engineering targets.
+
+They are not universal industry standards or mandatory targets for every processor.
+
+Maintain separate profiles for:
+
+* Transparent processing.
+* Modern high-quality DSP.
+* Character processing.
+* Vintage emulation.
+* Embedded DSP.
+* Physical hardware.
+
+Do not penalise intentional distortion, noise, quantisation or aliasing where these form part of an explicitly approved design objective.
+
+OWNER-006 — M1 completion
+
+M1 completion and a controlled merge into main are authorised.
+
+Complete the remaining closure requirements and verify CI before merging.
+
+OWNER-007 — M2 development
+
+Advanced DSP analysis development is authorised following controlled M1 closure.
+
+Implement M2 incrementally using independently reviewable stages.
+
+OWNER-008 — Main branch protection
+
+Protect main against unreviewed changes.
+
+Where supported by the GitHub repository plan and permissions, configure:
+
+* Pull requests for production changes.
+* Required CI status checks.
+* Prevention of force pushes.
+* Prevention of accidental branch deletion.
+* Review requirements.
+* Resolution of review conversations before merging.
+
+Do not configure approval requirements that permanently prevent a single-owner repository from merging legitimate changes.
+
+If administrative permissions or subscription restrictions prevent configuration, provide exact instructions for the product owner.
+
+OWNER-009 — Evidence retention
+
+Permanently retain milestone and release-validation evidence.
+
+Preserve:
+
+* Measurement reports.
+* Automated test results.
+* Dependency versions.
+* Environment metadata.
+* Source commit references.
+* Configuration hashes.
+* Independent review reports.
+* Known limitations.
+* Relevant failed-test evidence.
+
+Use controlled artifact storage to prevent unnecessary repository growth.
+
+OWNER-010 — Dependency security monitoring
+
+Enable available GitHub dependency vulnerability monitoring and Dependabot alerts.
+
+Configure appropriate security and dependency update procedures.
+
+Do not automatically merge dependency updates without regression validation.
+
+Document any features unavailable under the current GitHub plan.
+
+OWNER-011 — Product baseline approval
+
+Explicit product-owner approval is required before promoting any product measurement baseline.
+
+Never automatically approve a baseline because a test currently passes.
+
+Preserve historical baselines and their associated measurement configurations.
+
+OWNER-012 — Polyphonic pitch detection
+
+Defer polyphonic and perceptual pitch detection.
+
+Prioritise deterministic engineering measurements and monophonic harmonic analysis.
+
+Reconsider advanced pitch detection after the core DSP analysis framework is established.
+
+OWNER-013 — Third-party licensing
+
+Review every proposed third-party component before integration.
+
+Pay particular attention to:
+
+* GPL and AGPL components.
+* JUCE licensing.
+* Pedalboard.
+* Pluginval.
+* Rubber Band.
+* Embedded firmware libraries.
+* Native libraries bundled with Python wheels.
+* Plugin SDK licensing.
+* Redistribution requirements.
+
+Do not incorporate GPL or AGPL source directly into proprietary components without an approved licensing assessment.
+
+Separate-process integration must not be assumed to automatically resolve licensing obligations.
+
+OWNER-014 — Internal use
+
+DSP-Lab is currently an internal Twisted Genetics engineering application.
+
+Do not publish, commercially distribute or release its source code or binaries.
+
+Future commercialisation remains a separate product-owner decision.
+
+⸻
+
+3. Complete LAB-M1-013
+
+Before relying on automated cross-platform regression comparisons, strengthen:
+
+scripts/review/compare_platforms.py
+
+The independent engineering review identified that incompatible measurement configurations could trigger a fallback to default platform tolerances.
+
+Implement explicit rejection of:
+
+* Mismatched measurement configuration hashes.
+* Incompatible measurement configurations.
+* Mismatched source commits in same-revision comparison mode.
+* Duplicate platform identifiers.
+* Missing measurement checks.
+* Inconsistent measurement value statuses.
+* Incompatible expected values.
+* Incompatible tolerance definitions.
+* Missing mandatory evidence.
+* Inconsistent measurement units.
+* Incompatible analyzer method revisions.
+* Invalid or incomplete reports.
+
+Different source commits are permitted only in an explicitly selected version-regression comparison mode.
+
+Do not silently substitute fallback tolerances when contemporary reports disagree.
+
+Retain explicit legacy-report compatibility where justified and document its limitations.
+
+Add positive, negative and mutation tests.
+
+Ensure incompatible comparisons return nonzero exit status.
+
+Rerun the complete M1 validation suite after implementing these safeguards.
+
+4. Formally close M1
+
+Create the following documentation:
+
+* docs/governance/OWNER_DECISIONS.md
+* docs/governance/ENGINEERING_APPROVALS.md
+* docs/reports/M1_CLOSURE_REPORT.md
+
+Record:
+
+* All fourteen product-owner decisions.
+* The independent engineering acceptance.
+* The originally reviewed source commit.
+* The final closure commit.
+* LAB-M1-013 implementation and validation.
+* Final CI results.
+* Measurement configuration version and hash.
+* Dependency lock versions.
+* Outstanding limitations.
+* M2 deferred requirements.
+
+Preserve existing review documents and evidence.
+
+Create an annotated M1 checkpoint tag, using a consistent version such as v0.2.0-m1.
+
+Prepare a pull request from development/m1-core into main.
+
+Verify all mandatory checks.
+
+Perform the authorised controlled merge once the review and CI requirements are satisfied.
+
+Preserve complete commit history.
+
+Do not bypass required branch protection.
+
+If a human review or administrative action is necessary, identify the exact action required.
+
+5. Establish M2 development
+
+Create a new development branch from the approved M1 foundation:
+
+development/m2-advanced
+
+Read the following documents before implementation:
+
+* CLAUDE.md
+* AGENTS.md
+* docs/MASTER_SPECIFICATION.md
+* docs/DSP_TESTING_STANDARDS.md
+* docs/MEASUREMENT_MATHEMATICS.md
+* docs/MEASUREMENT_CONFIGURATION.md
+* docs/VALIDATION_PROTOCOL.md
+* docs/ACCEPTANCE_CRITERIA.md
+* docs/RESEARCH_LIBRARY.md
+* docs/M2_BACKLOG.md
+* docs/LIMITATIONS_REGISTER.md
+* All M1 independent engineering reports.
+
+Create:
+
+docs/M2_IMPLEMENTATION_PLAN.md
+
+The plan must define architecture, mathematical methods, dependencies, test fixtures, acceptance criteria, implementation stages and review gates.
+
+Do not treat this milestone as permission to rewrite the accepted M1 measurement engine.
+
+⸻
+
+6. M2 advanced DSP analysis roadmap
+
+M2.1 — Transfer functions and impulse response
+
+Implement:
+
+* Complex input/output transfer-function estimation.
+* Frequency response.
+* Magnitude response.
+* Phase response.
+* Phase unwrapping.
+* Group delay versus frequency.
+* Impulse-response estimation.
+* Deconvolution.
+* Valid frequency-bin masks.
+* Excitation and conditioning diagnostics.
+* Measurement reliability reporting.
+
+M2.2 — Secondary paths and residual echoes
+
+Implement:
+
+* Weak echo detection.
+* Secondary arrival detection.
+* Delayed signal leakage.
+* Parallel-path alignment.
+* Impulse-response residual analysis.
+* Pre-ringing and post-ringing measurements.
+* Noise-dependent detection thresholds.
+* False-positive and false-negative characterisation.
+
+Address M2-REQ-001 and the documented M1 weak-echo limitation.
+
+M2.3 — Aliasing and reference convergence
+
+Implement:
+
+* Analytical alias-frequency prediction.
+* Bandlimited oscillator references.
+* Independent high-rate reference rendering contracts.
+* Reference convergence analysis.
+* Independently verified downsampling filters.
+* Spectral residual analysis.
+* Classification of identifiable alias components.
+* Integrated unwanted spectral energy.
+* Modulation-sideband discrimination.
+
+M2.4 — Oversampling and resampling analysis
+
+Implement:
+
+* Passband magnitude response.
+* Passband ripple.
+* Stopband attenuation.
+* Transition bandwidth.
+* Reconstruction images.
+* Decimation aliasing.
+* DC gain.
+* Impulse response.
+* Integer and fractional processing latency.
+* Filter ringing.
+* Dry/wet alignment.
+
+M2.5 — Nonlinear DSP analysis
+
+Implement:
+
+* Static nonlinear transfer curves.
+* Harmonic distortion versus signal level.
+* Intermodulation distortion.
+* Two-tone and multitone analysis.
+* Nonlinear residual analysis.
+* Saturation and clipping characterisation.
+* DC offset caused by asymmetric processing.
+* Alias measurements for nonlinear processors.
+
+M2.6 — Oscillator and wavetable analysis
+
+Implement:
+
+* Fundamental tuning accuracy.
+* Harmonic amplitude and phase accuracy.
+* Spectral purity.
+* Wavetable interpolation error.
+* Mipmap transition analysis.
+* Frame-scanning discontinuities.
+* Hard-sync spectral analysis.
+* FM and PM sideband analysis.
+* Wavefolding and phase-warping analysis.
+* Unison and detune measurements.
+
+These measurements must support future validation of Helix, Crafty, ReeseSynth, AcidSynth, TG101 and other Twisted Genetics instruments.
+
+M2.7 — Stereo and multichannel analysis
+
+Implement:
+
+* Stereo correlation.
+* Inter-channel phase.
+* Channel gain mismatch.
+* Channel isolation.
+* Crosstalk.
+* Mid/side energy.
+* Mono compatibility.
+* Frequency-dependent stereo width.
+* Low-frequency stereo coherence.
+
+M2.8 — Dynamics and envelope analysis
+
+Implement:
+
+* Compressor static transfer curves.
+* Threshold accuracy.
+* Ratio accuracy.
+* Knee characteristics.
+* Attack and release timing.
+* Envelope measurements.
+* Gain reduction.
+* Makeup gain.
+* Stereo-linked dynamics.
+* Transient distortion.
+* Low-frequency gain modulation.
+* Limiter behaviour within the defined measurement scope.
+
+M2.9 — Reverb and delay analysis
+
+Implement:
+
+* Energy decay curves.
+* Schroeder backward integration.
+* EDT, T20 and T30.
+* Estimated RT60.
+* Frequency-dependent decay.
+* Early reflections.
+* Echo density.
+* Feedback stability.
+* Delay-time accuracy.
+* Modulated delay artefacts.
+* Long-tail behaviour.
+* Stereo decay characteristics.
+
+M2.10 — Measurement uncertainty
+
+Develop a formal measurement uncertainty framework.
+
+Include:
+
+* Numerical uncertainty.
+* Reference-model uncertainty.
+* FFT resolution limitations.
+* Window leakage.
+* Noise-dependent uncertainty.
+* Capture duration limitations.
+* Frequency estimation uncertainty.
+* Transfer-function conditioning.
+* Confidence intervals where statistically justified.
+* Detection limits.
+* Repeatability.
+* Cross-platform numerical variation.
+
+Investigate whether existing provisional measurement validity thresholds can be supported by uncertainty budgets.
+
+Do not manufacture uncertainty figures or confidence intervals.
+
+M2.11 — Numerical recovery and advanced integrity tests
+
+Extend DSP-022 beyond finite-sample detection.
+
+Investigate:
+
+* Recovery following NaN and infinity.
+* Persistent state contamination.
+* Numerical overflow.
+* Denormal behaviour.
+* Extreme valid parameters.
+* Feedback instability.
+* Recovery following reset.
+
+Where an actual processor is required, develop analytical and mock-processor fixtures first. Production product integration remains a later milestone.
+
+M2.12 — Final independent validation
+
+Validate the complete M2 measurement suite using:
+
+* Independent analytical references.
+* Known-correct processors.
+* Deliberately defective processors.
+* Boundary-condition tests.
+* Mutation tests.
+* Cross-platform numerical comparisons.
+* Reproducible dependency environments.
+* Complete measurement documentation.
+
+Obtain independent engineering review before progressing to M3.
+
+⸻
+
+7. Immediate implementation authorisation: M2.1 only
+
+Although the complete M2 roadmap is approved, begin implementation with M2.1 only.
+
+Do not implement the remaining M2 stages simultaneously.
+
+7.1 Transfer-function mathematics
+
+For suitable linear time-invariant systems, calculate:
+
+H(f) = Y(f) / X(f)
+
+Do not perform uncontrolled division through spectral nulls or inadequately excited frequency bins.
+
+Implement explicit excitation thresholds and validity masks.
+
+For noisy measurements, investigate appropriate cross-spectral transfer-function estimators, including H1 and H2, and document their noise assumptions.
+
+Coherence may supplement measurement validity, but must not be treated as proof of linearity or correctness.
+
+7.2 Magnitude and phase
+
+Calculate magnitude in decibels using:
+
+Magnitude = 20 log10(|H(f)|)
+
+Report phase in radians and degrees.
+
+Preserve wrapped and unwrapped phase where applicable.
+
+Do not unwrap phase across invalid or disconnected frequency regions without an explicitly justified method.
+
+7.3 Group delay
+
+Calculate group delay from:
+
+Group delay = -dφ/dω
+
+Clearly distinguish seconds from samples.
+
+Account for numerical differentiation, phase discontinuities, spectral nulls and unreliable frequency bins.
+
+Validate against analytically known group-delay responses.
+
+7.4 Impulse response
+
+Implement direct impulse-response capture and suitable deconvolution methods.
+
+Investigate:
+
+* Direct impulse excitation.
+* Exponential sine sweeps.
+* Deterministic broadband excitation.
+* Regularised deconvolution.
+* Zero-padding requirements.
+* Circular-convolution avoidance.
+* Capture duration.
+* Tail truncation.
+* Noise-floor effects.
+
+Do not silently discard processing latency or alter time alignment.
+
+Preserve raw and processed impulse responses.
+
+7.5 Linear and nonlinear measurement distinction
+
+Transfer-function measurements must identify their applicable assumptions.
+
+For nonlinear or time-varying processors, explicitly distinguish:
+
+* Small-signal response.
+* Operating-point-dependent response.
+* Best linear approximation.
+* Harmonic distortion.
+* Time-varying response.
+
+Do not report a nonlinear processor’s response as an exact universal linear transfer function.
+
+8. Mandatory M2.1 reference fixtures
+
+Create independently calculated reference fixtures for:
+
+1. Unity gain.
+2. Fixed attenuation.
+3. Polarity inversion.
+4. Integer sample delay.
+5. Fractional sample delay.
+6. First-order low-pass filter.
+7. First-order high-pass filter.
+8. First-order all-pass filter.
+9. Second-order biquad filters.
+10. Resonant low-pass filter.
+11. Notch filter.
+12. Comb filter.
+13. Linear-phase FIR filter.
+14. Minimum-phase FIR filter.
+15. Known IIR filter.
+16. Single delayed echo.
+17. Multiple delayed echoes.
+18. Spectral nulls.
+19. Bandlimited excitation.
+20. Noisy capture.
+21. Inadequate excitation.
+22. Truncated impulse response.
+23. Incorrect capture sample rate.
+24. Nonlinear distortion.
+25. Time-varying processing.
+
+Use independently evaluated closed-form transfer functions wherever possible.
+
+Do not rely solely on SciPy results as both the measurement implementation and its correctness reference.
+
+Include known-correct and intentionally defective implementations.
+
+9. Mandatory engineering principles
+
+The laboratory must never silently convert an invalid measurement into a passing result.
+
+Maintain separate statuses for:
+
+* PASS.
+* FAIL.
+* ERROR.
+* SKIP.
+* NOT_EVALUATED.
+
+Maintain separate categories for:
+
+* Analyzer mathematical tolerances.
+* Measurement validity.
+* Product acceptance.
+* Regression thresholds.
+* Platform numerical tolerances.
+
+Do not classify output spectral analysis as a completed transfer-function measurement.
+
+Do not classify spectral residual energy as proven aliasing without supporting evidence.
+
+Do not assume a higher sample-rate render is automatically alias-free.
+
+Do not treat all harmonic distortion as undesirable.
+
+Do not automatically replace existing product algorithms with supposedly higher-quality alternatives.
+
+10. Research requirements
+
+Consult authoritative references for each implemented measurement algorithm.
+
+Include relevant literature covering:
+
+* Julius O. Smith — Spectral Audio Signal Processing.
+* Julius O. Smith — Introduction to Digital Filters.
+* Julius O. Smith — Physical Audio Signal Processing.
+* Farina — swept-sine impulse-response measurement.
+* Müller and Massarani — transfer-function measurement with sweeps.
+* Bendat and Piersol — random data and spectral measurement.
+* Welch — averaged spectral estimation.
+* Vadim Zavalishin — The Art of VA Filter Design.
+* DAFx research publications.
+* Relevant AES measurement standards.
+* SciPy and NumPy technical documentation.
+
+Verify exact publication details and relevance.
+
+Distinguish published standards, mathematical results and engineering judgement.
+
+Record citations, DOI or source links, algorithm applicability and licensing considerations.
+
+11. M2 configuration management
+
+Preserve M1 measurement configuration 1.0.0 unchanged.
+
+Introduce a new configuration version for new measurement requirements.
+
+Document:
+
+* New analyzer settings.
+* Measurement validity thresholds.
+* Method defaults.
+* Numerical tolerances.
+* Uncertainty models.
+* Supported operating conditions.
+* Changes in report schemas.
+
+Maintain historical report compatibility.
+
+Do not alter old configurations to make new tests pass.
+
+12. Continuous integration
+
+Retain validation across:
+
+* macOS ARM64.
+* Windows x64.
+* Linux x64.
+
+Preserve all valid M1 regression and mutation tests.
+
+Add M2.1 tests to the CI matrix.
+
+Use SHA-pinned actions and hashed dependency locks.
+
+Keep milestone evidence reproducible and traceable.
+
+Prevent incompatible platform evidence from passing comparison.
+
+Mandatory test failures and measurement errors must propagate nonzero exit status.
+
+13. M2.1 completion deliverables
+
+Produce:
+
+* docs/M2_IMPLEMENTATION_PLAN.md
+* docs/reports/M2_1_COMPLETION_REPORT.md
+* Updated mathematical measurement specifications.
+* Updated research library.
+* Updated test inventory.
+* Updated limitations register.
+* Versioned M2 measurement configuration.
+* Actual cross-platform JSON measurement reports.
+* Automated test logs.
+* Mutation-test results.
+* Representative magnitude and phase plots.
+* Group-delay plots.
+* Impulse-response plots.
+* Reproduction commands.
+* Source commit references.
+
+The completion report must state:
+
+1. What was implemented.
+2. Why the mathematical methods were chosen.
+3. Which independent references were used.
+4. Actual measured numerical accuracy.
+5. Test conditions and operating limits.
+6. Known failure modes.
+7. Uncertainty and limitations.
+8. Remaining engineering decisions.
+9. Actual test results.
+10. Changes to existing M1 behaviour.
+
+14. Independent engineering review gate
+
+After completing M2.1, stop further M2 implementation.
+
+Submit the repository and M2.1 completion report for independent review by ChatGPT.
+
+Do not commence M2.2 until the review findings have been addressed and the next stage is authorised.
+
+Maintain the established division of responsibilities:
+
+* Claude: software implementation and test execution.
+* ChatGPT: engineering specifications, mathematical review and independent verification.
+* Product owner: product direction, licensing, listening tests and final approval.
+
+15. Repository scope
+
+All work authorised by this instruction is restricted to:
+
+TwistedGenetics/DSP-Lab
+
+Do not modify Paula’s Revenge, Helix, Crafty, Choppage, Sonic-Vault, Mutator or any other Twisted Genetics repository.
+
+Product-specific integration requires separate authorisation.
+
+The objective is to develop a scientifically defensible, professional and reusable audio DSP engineering laboratory that will eventually validate all Twisted Genetics software and hardware products.
+
+16. Begin work
+
+Proceed in the following order:
+
+1. Record all product-owner approvals.
+2. Complete LAB-M1-013.
+3. Rerun M1 validation.
+4. Complete formal M1 closure.
+5. Establish branch protection and dependency security monitoring where available.
+6. Create the approved M1 checkpoint.
+7. Complete the controlled merge into main.
+8. Create development/m2-advanced.
+9. Produce the comprehensive M2 implementation plan.
+10. Implement and validate M2.1 only.
+11. Submit the results for independent engineering review.
+
+Development is authorised.

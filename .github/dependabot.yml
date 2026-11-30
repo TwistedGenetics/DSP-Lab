@@ -1,0 +1,28 @@
+# OWNER-010: dependency monitoring. Dependabot reads this file from the default
+# branch (main). Every update arrives as a pull request that must pass the full
+# m1-core CI matrix and owner review; auto-merge is not enabled and must not be.
+#
+# pip: the exact pins in requirements/*.in feed SHA-256 hashed locks that are
+# regenerated only by the controlled procedure (docs/DEPENDENCY_MANAGEMENT.md).
+# Routine version-update pull requests for pip are therefore disabled (limit 0).
+# Security alerts still appear when the owner enables Dependabot alerts; a
+# security update pull request, if enabled, will fail the lock-consistency check
+# until the locks are regenerated through that procedure, which is intended.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps(actions)"
+    labels: ["dependencies"]
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "deps(pip)"
+    labels: ["dependencies"]

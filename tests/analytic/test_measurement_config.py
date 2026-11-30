@@ -333,3 +333,35 @@ def test_committed_reports_stay_valid_under_their_own_schema_version(tmp_path, s
     out = tmp_path / "old.html"
     assert main(["report", str(by_version["dsp-lab.report/1"][0]), "--html", str(out)]) == 0
     assert "predates versioned configurations" in out.read_text(encoding="utf-8")
+
+
+# --------------------------------------------------------------------------- approvals (OWNER-004)
+
+INDEX_1_0_0_STATUS = ("provisional: engineering-judgement values accepted at source-review level (ChatGPT M1 "
+                      "acceptance response, 2026-11-30); product-owner approval pending")
+
+
+def test_owner_approval_is_recorded_without_touching_the_released_configuration():
+    entry = next(e for e in config.read_index()["versions"] if e["version"] == "1.0.0")
+    assert entry["sha256"] == RELEASED["1.0.0"] and entry["status"] == INDEX_1_0_0_STATUS  # index unchanged
+    raw = json.loads((config.CONFIG_DIR / entry["file"]).read_text(encoding="utf-8"))
+    assert config.canonical_sha256(raw) == RELEASED["1.0.0"]                              # file unchanged
+    decision = next(d for d in config.read_approvals() if d["version"] == "1.0.0")
+    assert decision["decision"] == "OWNER-004" and decision["sha256"] == RELEASED["1.0.0"]
+    cfg = config.load("1.0.0")
+    assert cfg.status == decision["status"] and "OWNER-004" in cfg.status
+    assert cfg.sha256 == RELEASED["1.0.0"]
+
+
+def test_approval_for_different_content_is_rejected(tmp_path, monkeypatch):
+    d = tmp_path / "configs"
+    shutil.copytree(config.CONFIG_DIR, d)
+    data = json.loads((d / "approvals.json").read_text(encoding="utf-8"))
+    data["decisions"][0]["sha256"] = "0" * 64
+    (d / "approvals.json").write_text(json.dumps(data), encoding="utf-8")
+    monkeypatch.setattr(config, "CONFIG_DIR", d)
+    monkeypatch.setattr(config, "INDEX_PATH", d / "index.json")
+    monkeypatch.setattr(config, "APPROVALS_PATH", d / "approvals.json")
+    with pytest.raises(MeasurementError) as ei:
+        config.load("1.0.0")
+    assert ei.value.code == errors.CONFIG_INVALID and "OWNER-004" in ei.value.message

@@ -39,6 +39,9 @@ from dsp_lab.errors import MeasurementError
 CONFIG_SCHEMA = "dsp-lab.measurement-config/1"
 CONFIG_DIR = Path(__file__).resolve().parent / "configs"
 INDEX_PATH = CONFIG_DIR / "index.json"
+# Owner and review decisions about released versions (OWNER-004): kept apart from
+# the immutable configuration files and their index entries.
+APPROVALS_PATH = CONFIG_DIR / "approvals.json"
 
 SECTIONS = ("analyzer_tolerances", "measurement_validity", "method_defaults", "product_acceptance",
             "regression_comparison", "platform_numerical")
@@ -237,6 +240,26 @@ def read_index() -> dict[str, Any]:
         raise MeasurementError(errors.CONFIG_INVALID, f"cannot read configuration index: {exc}") from None
 
 
+def read_approvals() -> list[dict[str, Any]]:
+    try:
+        data = json.loads(APPROVALS_PATH.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return []
+    except (OSError, json.JSONDecodeError) as exc:
+        raise MeasurementError(errors.CONFIG_INVALID, f"cannot read configuration approvals: {exc}") from None
+    return list(data.get("decisions", []))
+
+
+def _approved_status(version: str, digest: str, source: str) -> str | None:
+    decisions = [d for d in read_approvals() if d.get("version") == version]
+    for d in decisions:
+        if d.get("sha256") != digest:
+            raise MeasurementError(errors.CONFIG_INVALID,
+                                   f"{source}: approval {d.get('decision')} refers to content {d.get('sha256')}, "
+                                   f"not the released content {digest}")
+    return str(decisions[-1]["status"]) if decisions else None
+
+
 def builtin_versions() -> list[str]:
     return [e["version"] for e in read_index()["versions"]]
 
@@ -276,7 +299,7 @@ def load(spec: str | Path | None = None) -> MeasurementConfig:
                                    "create a new version instead of editing this one")
         if data["version"] != spec_s:
             raise MeasurementError(errors.CONFIG_INVALID, f"{source}: file declares version {data['version']}")
-        status = entry.get("status", data["status"])
+        status = _approved_status(spec_s, digest, source) or entry.get("status", data["status"])
     else:
         path = Path(spec_s)
         source = f"file:{path.name}"

@@ -1,10 +1,60 @@
-"""LAB-M1-008: compare validate-lab reports and JUnit results across platforms.
+"""Cross-platform comparison of DSP-Lab evidence (LAB-M1-008, hardened by LAB-M1-013).
 
 Usage:
-  python scripts/review/compare_platforms.py DIR [DIR ...] --out results/m1/review/cross_platform_comparison
-Each DIR holds one platform's evidence (validate-lab.json, pytest-junit.xml,
-environment.json, exit-codes.txt, pip-freeze.txt, ci-run.json if from CI).
-Writes <out>.json and <out>.md. Every number comes from the input files.
+  python scripts/review/compare_platforms.py DIR DIR [DIR ...] --out OUT_STEM
+         [--mode same-revision|version-regression] [--allow-legacy-v1 --legacy-config VERSION]
+
+Each DIR holds one platform's evidence as written by scripts/run_m1_checks.*
+(validate-lab.json, pytest-junit.xml, environment.json, exit-codes.txt,
+pip-freeze.txt; ci-run.json when produced by CI). Writes OUT_STEM.json and
+OUT_STEM.md. Every number comes from the input files.
+
+Before any numerical comparison the evidence must be COMPATIBLE. Each rule
+below rejects the comparison explicitly (exit code 2, problem code in the
+output); nothing is substituted silently:
+
+  INVALID_REPORT          report missing, unparsable, not valid against the JSON
+                          schema of its own version, or internally inconsistent
+  MISSING_EVIDENCE        a mandatory evidence file is missing or unreadable
+  INCONSISTENT_EVIDENCE   files in one directory come from different runs/commits
+  TOO_FEW_PLATFORMS       fewer than two evidence directories
+  SCHEMA_MISMATCH         reports of different schema versions
+  LEGACY_NOT_ALLOWED      schema-1 reports without --allow-legacy-v1 --legacy-config
+  DUPLICATE_PLATFORM      two directories with the same platform identifier
+  COMMIT_MISMATCH         different source commits in same-revision mode
+  WORKING_TREE_MODIFIED   a report from a modified working tree (commit does not
+                          identify the code)
+  CONFIG_HASH_MISMATCH    different measurement-configuration hashes or versions
+  CONFIG_INCOMPATIBLE     same hash but different overrides, settings or source
+  METHOD_REVISION_MISMATCH  different analyzer method identifiers/revisions
+  MISSING_CHECKS          a check of the reference report is absent elsewhere
+  UNIT_MISMATCH           a check's unit differs
+  TOLERANCE_MISMATCH      a check's tolerance definition differs (kind, unit,
+                          profile, category, setting, or bound beyond floating-
+                          point rounding: relative 1e-9)
+  VALUE_STATUS_MISMATCH   measured or expected value status differs (finite / nan ...)
+  EXPECTED_MISMATCH       expected values differ by more than the platform
+                          numerical tolerance (non-numeric: must be equal)
+
+Compatible evidence is then compared: verdict mismatches, or a measured-value
+spread above platform_numerical.max_spread_fraction_of_tolerance of the
+check's tolerance, give exit code 1 (FAIL). Exit 0 only when everything is
+compatible, verdicts agree and spreads are within the limit.
+
+Modes: "same-revision" (default) requires one source commit and clean working
+trees. "version-regression" (explicitly selected) allows different commits;
+the FIRST directory is the reference: every one of its checks must exist in
+the others (checks only present in newer evidence are listed, not compared).
+The measurement configuration must match in both modes.
+
+Legacy: schema-1 reports (before LAB-M1-012) carry no measurement_config.
+They are compared only with --allow-legacy-v1 and an explicit
+--legacy-config VERSION whose platform_numerical settings are used and
+reported; configuration identity cannot be verified for them, which the
+output states. Reports written before LAB-M1-013 carry no analyzer method
+registry (environment.analyzer_methods); for those the method check falls back
+to the tool version and the method fields embedded in results, and the
+output says so. Mixed presence is incompatible.
 """
 
 from __future__ import annotations
@@ -13,165 +63,553 @@ import argparse
 import itertools
 import json
 import math
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from typing import Any, Callable
+
+ROOT = Path(__file__).resolve().parents[2]
+SCHEMAS = {"dsp-lab.report/1": ROOT / "schemas" / "archive" / "dsp-lab-report-1.schema.json",
+           "dsp-lab.report/2": ROOT / "schemas" / "dsp-lab-report.schema.json"}
+MANDATORY_FILES = ("validate-lab.json", "pytest-junit.xml", "environment.json", "exit-codes.txt", "pip-freeze.txt")
+MODES = ("same-revision", "version-regression")
+# Comparator rule (engineering judgement, LAB-M1-013): tolerance bounds computed at
+# run time from references (e.g. 10 x the Hann leakage outside +/-3 bins, 5 x a
+# statistical std) differ between machines by floating-point rounding only. Observed
+# on the accepted M1 evidence: 3.5e-15 relative (LAB-FRQ-004) and 1.6e-12 relative
+# (LAB-THD-007 on macOS, where 1 - inside/total cancels). An initial limit of 1e-12
+# rejected that accepted evidence and was raised to 1e-9 after observation: still
+# three orders of magnitude below any intentional change of a tolerance, which is
+# specified to one or two significant figures. Configuration-level changes are
+# caught separately by the configuration hash.
+BOUND_REL_EQUALITY = 1e-9
 
 
-def load(d: Path) -> dict:
-    rep = json.loads((d / "validate-lab.json").read_text(encoding="utf-8"))
-    junit = ET.parse(d / "pytest-junit.xml").getroot()
-    suite = junit if junit.tag == "testsuite" else junit.find("testsuite")
-    ci = json.loads((d / "ci-run.json").read_text()) if (d / "ci-run.json").is_file() else {}
+class Problem(dict):
+    def __init__(self, code: str, message: str, **details: Any) -> None:
+        super().__init__(code=code, message=message, **details)
+
+
+# ------------------------------------------------------------------ loading
+
+def _json(path: Path) -> Any:
+    def bad_constant(name: str) -> None:
+        raise ValueError(f"non-standard JSON constant {name}")
+    return json.loads(path.read_text(encoding="utf-8"), parse_constant=bad_constant)
+
+
+def load(d: Path) -> tuple[dict | None, list[Problem]]:
+    """Load one evidence directory. Returns (platform record or None, problems)."""
+    problems: list[Problem] = []
+    d = Path(d)
+    if not d.is_dir():
+        return None, [Problem("MISSING_EVIDENCE", f"{d}: not a directory", dir=str(d))]
+    for name in MANDATORY_FILES:
+        if not (d / name).is_file():
+            problems.append(Problem("MISSING_EVIDENCE", f"{d}: mandatory file {name} is missing", dir=str(d)))
+    if problems:
+        return None, problems
+    try:
+        rep = _json(d / "validate-lab.json")
+    except (OSError, ValueError) as exc:
+        return None, [Problem("INVALID_REPORT", f"{d}/validate-lab.json: {exc}", dir=str(d))]
+    try:
+        env = _json(d / "environment.json")
+    except (OSError, ValueError) as exc:
+        return None, [Problem("MISSING_EVIDENCE", f"{d}/environment.json unreadable: {exc}", dir=str(d))]
+    try:
+        junit = ET.parse(d / "pytest-junit.xml").getroot()
+        suite = junit if junit.tag == "testsuite" else junit.find("testsuite")
+        if suite is None:
+            raise ValueError("no testsuite element")
+        junit_summary = {k: suite.get(k) for k in ("tests", "failures", "errors", "skipped", "time")}
+    except (OSError, ET.ParseError, ValueError) as exc:
+        return None, [Problem("MISSING_EVIDENCE", f"{d}/pytest-junit.xml unreadable: {exc}", dir=str(d))]
+    ci = {}
+    if (d / "ci-run.json").is_file():
+        try:
+            ci = _json(d / "ci-run.json")
+        except (OSError, ValueError) as exc:
+            problems.append(Problem("MISSING_EVIDENCE", f"{d}/ci-run.json unreadable: {exc}", dir=str(d)))
     freeze = {}
-    if (d / "pip-freeze.txt").is_file():
-        for line in (d / "pip-freeze.txt").read_text(encoding="utf-8", errors="replace").splitlines():
-            if "==" in line:
-                k, v = line.split("==", 1)
-                freeze[k.strip().lower()] = v.strip()
-    tag = rep["environment"]["platform"]["platform_tag"] + (" (CI)" if ci else " (local)")
+    for line in (d / "pip-freeze.txt").read_text(encoding="utf-8", errors="replace").splitlines():
+        if "==" in line:
+            k, v = line.split("==", 1)
+            freeze[k.strip().lower()] = v.strip()
     return {
         "dir": str(d),
-        "tag": tag,
         "report": rep,
-        "junit": {k: suite.get(k) for k in ("tests", "failures", "errors", "skipped", "time")},
-        "exit_codes": (d / "exit-codes.txt").read_text().strip() if (d / "exit-codes.txt").is_file() else None,
+        "environment_file": env,
+        "junit": junit_summary,
+        "exit_codes": (d / "exit-codes.txt").read_text(encoding="utf-8", errors="replace").strip(),
         "ci": ci,
         "freeze": freeze,
-    }
+    }, problems
 
+
+def _tag(p: dict, mode: str) -> str:
+    env = p["report"].get("environment", {})
+    tag = env.get("platform", {}).get("platform_tag", "?") + (" (CI)" if p["ci"] else " (local)")
+    if mode == "version-regression":
+        tag += f" @{(env.get('lab_revision', {}).get('commit') or 'unknown')[:10]}"
+    return tag
+
+
+# ------------------------------------------------------------------ check records
 
 def _bound(c: dict) -> float | None:
-    t = c["tolerance"]
+    t = c.get("tolerance") or {}
     v = t.get("value")
     if not isinstance(v, (int, float)) or isinstance(v, bool):
         return None
-    if t["kind"] == "rel":
-        e = c["expected"]["value"]
-        return v * abs(e) if isinstance(e, (int, float)) else None
-    return float(v) if t["kind"] in ("abs", "max") else None
+    if t.get("kind") == "rel":
+        e = (c.get("expected") or {}).get("value")
+        return v * abs(e) if isinstance(e, (int, float)) and not isinstance(e, bool) else None
+    return float(v) if t.get("kind") in ("abs", "max", "min") else None
 
 
-def values(rep: dict) -> dict[tuple[str, str], tuple]:
+def checks(rep: dict) -> dict[tuple[str, str, int], dict]:
+    """(test_id, metric, occurrence) -> check record. The unit is NOT part of the key,
+    so a changed unit is reported as UNIT_MISMATCH rather than as a missing check."""
     out = {}
-    for r in rep["results"]:
+    for r in rep.get("results", []):
         seen: dict[str, int] = {}
-        for c in r["checks"]:
-            label = f"{c['metric']} [{c['unit']}]" if c["unit"] else c["metric"]
-            seen[label] = seen.get(label, 0) + 1
-            if seen[label] > 1:
-                label = f"{label} #{seen[label]}"
-            out[(r["test_id"], label)] = (c["measured"]["value"], c["measured"]["value_status"], c["verdict"], _bound(c))
+        for c in r.get("checks", []):
+            n = seen.get(c["metric"], 0)
+            seen[c["metric"]] = n + 1
+            out[(r["test_id"], c["metric"], n)] = c
     return out
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("dirs", nargs="+")
-    ap.add_argument("--out", required=True)
-    args = ap.parse_args()
-    plats = [load(Path(d)) for d in args.dirs]
-    tags = [p["tag"] for p in plats]
-    vals = {p["tag"]: values(p["report"]) for p in plats}
-    keys = sorted(set().union(*[set(v) for v in vals.values()]))
-    verdict_mismatch, missing, diffs = [], [], []
+def _methods_embedded(rep: dict) -> dict[str, set]:
+    """Method identifiers/revisions embedded anywhere in each result."""
+    out: dict[str, set] = {}
+
+    def walk(o: Any, acc: set) -> None:
+        if isinstance(o, dict):
+            if "method" in o and "method_revision" in o:
+                acc.add((str(o["method"]), o["method_revision"]))
+            for v in o.values():
+                walk(v, acc)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, acc)
+
+    for r in rep.get("results", []):
+        acc: set = set()
+        walk(r, acc)
+        out[r["test_id"]] = acc
+    return out
+
+
+def _num(v: Any) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+# ------------------------------------------------------------------ guards
+
+def guard_report_validity(plats: list[dict], ctx: dict) -> list[Problem]:
+    problems = []
+    try:
+        import jsonschema
+    except ImportError:
+        return [Problem("INVALID_REPORT", "jsonschema (pinned dev dependency) is required to validate reports")]
+    for p in plats:
+        rep = p["report"]
+        sv = rep.get("schema_version") if isinstance(rep, dict) else None
+        if sv not in SCHEMAS:
+            problems.append(Problem("INVALID_REPORT", f"{p['dir']}: unknown schema_version {sv!r}", dir=p["dir"]))
+            continue
+        validator = jsonschema.Draft202012Validator(_json(SCHEMAS[sv]))
+        errs = sorted(validator.iter_errors(rep), key=lambda e: list(e.path))
+        if errs:
+            problems.append(Problem("INVALID_REPORT", f"{p['dir']}: not valid against {sv}: {errs[0].message}",
+                                    dir=p["dir"], errors=len(errs)))
+            continue
+        results, summ = rep["results"], rep["summary"]
+        if not results:
+            problems.append(Problem("INVALID_REPORT", f"{p['dir']}: report has no results", dir=p["dir"]))
+        if summ["total"] != len(results) or sum(summ["counts"].values()) != len(results):
+            problems.append(Problem("INVALID_REPORT", f"{p['dir']}: summary counts do not match the results",
+                                    dir=p["dir"]))
+        ids = [r["test_id"] for r in results]
+        if len(ids) != len(set(ids)):
+            problems.append(Problem("INVALID_REPORT", f"{p['dir']}: duplicate test IDs", dir=p["dir"]))
+    return problems
+
+
+def guard_evidence_consistency(plats: list[dict], ctx: dict) -> list[Problem]:
+    problems = []
+    for p in plats:
+        rev_r = p["report"]["environment"]["lab_revision"].get("commit")
+        rev_e = (p["environment_file"].get("lab_revision") or {}).get("commit")
+        if rev_r != rev_e:
+            problems.append(Problem("INCONSISTENT_EVIDENCE",
+                                    f"{p['dir']}: environment.json commit {rev_e} != report commit {rev_r}",
+                                    dir=p["dir"]))
+        sha = p["ci"].get("GITHUB_SHA")
+        if sha and rev_r and sha != rev_r:
+            problems.append(Problem("INCONSISTENT_EVIDENCE",
+                                    f"{p['dir']}: ci-run.json SHA {sha} != report commit {rev_r}", dir=p["dir"]))
+        for pkg in ("numpy", "scipy"):
+            fv, rv = p["freeze"].get(pkg), p["report"]["environment"]["packages"].get(pkg)
+            if fv is not None and fv != rv:
+                problems.append(Problem("INCONSISTENT_EVIDENCE",
+                                        f"{p['dir']}: pip-freeze {pkg}=={fv} but the report ran with {rv}",
+                                        dir=p["dir"]))
+    return problems
+
+
+def guard_platform_count(plats: list[dict], ctx: dict) -> list[Problem]:
+    return [] if len(plats) >= 2 else [Problem("TOO_FEW_PLATFORMS", "a comparison needs at least two evidence directories")]
+
+
+def guard_schema(plats: list[dict], ctx: dict) -> list[Problem]:
+    versions = {p["report"]["schema_version"] for p in plats}
+    if len(versions) > 1:
+        return [Problem("SCHEMA_MISMATCH", f"reports use different schema versions: {sorted(versions)}")]
+    if versions == {"dsp-lab.report/1"} and not ctx["allow_legacy"]:
+        return [Problem("LEGACY_NOT_ALLOWED", "schema-1 reports carry no measurement configuration; compare them only "
+                                              "with --allow-legacy-v1 --legacy-config VERSION")]
+    return []
+
+
+def guard_duplicates(plats: list[dict], ctx: dict) -> list[Problem]:
+    tags = [_tag(p, ctx["mode"]) for p in plats]
+    dups = sorted({t for t in tags if tags.count(t) > 1})
+    return [Problem("DUPLICATE_PLATFORM", f"duplicate platform identifier {t!r}") for t in dups]
+
+
+def guard_commits(plats: list[dict], ctx: dict) -> list[Problem]:
+    problems = []
+    revs = [p["report"]["environment"]["lab_revision"] for p in plats]
+    for p, rv in zip(plats, revs):
+        if not rv.get("commit"):
+            problems.append(Problem("COMMIT_MISMATCH", f"{p['dir']}: report records no source commit", dir=p["dir"]))
+        wt = rv.get("working_tree")
+        if wt != "clean":
+            problems.append(Problem("WORKING_TREE_MODIFIED",
+                                    f"{p['dir']}: working tree {wt!r}; the commit does not identify the code",
+                                    dir=p["dir"]))
+    commits = {rv.get("commit") for rv in revs}
+    if ctx["mode"] == "same-revision" and len(commits) > 1:
+        problems.append(Problem("COMMIT_MISMATCH", f"same-revision comparison of different commits {sorted(map(str, commits))}; "
+                                                   "use --mode version-regression to compare versions"))
+    return problems
+
+
+def guard_config(plats: list[dict], ctx: dict) -> list[Problem]:
+    if ctx["legacy"]:
+        return []
+    problems = []
+    mcs = [p["report"]["measurement_config"] for p in plats]
+    ident = {(m["config_id"], m["version"], m["sha256"]) for m in mcs}
+    if len(ident) > 1:
+        problems.append(Problem("CONFIG_HASH_MISMATCH", f"different measurement configurations: {sorted(ident)}"))
+        return problems
+    for field in ("overrides", "settings", "source"):
+        vals = {json.dumps(m[field], sort_keys=True) for m in mcs}
+        if len(vals) > 1:
+            problems.append(Problem("CONFIG_INCOMPATIBLE",
+                                    f"same configuration hash but different {field} between reports"))
+    return problems
+
+
+def guard_methods(plats: list[dict], ctx: dict) -> list[Problem]:
+    problems = []
+    registries = [p["report"]["environment"].get("analyzer_methods") for p in plats]
+    present = [r is not None for r in registries]
+    if any(present) and not all(present):
+        return [Problem("METHOD_REVISION_MISMATCH", "some reports record environment.analyzer_methods and others do not")]
+    if all(present):
+        if len({json.dumps(r, sort_keys=True) for r in registries}) > 1:
+            problems.append(Problem("METHOD_REVISION_MISMATCH", "analyzer method registries differ",
+                                    registries={p["dir"]: r for p, r in zip(plats, registries)}))
+    else:
+        ctx["notes"].append("Reports predate the analyzer method registry (LAB-M1-013); method compatibility was "
+                            "checked from the tool version and the method fields embedded in results only.")
+        if ctx["mode"] == "same-revision":
+            tv = {p["report"]["tool"]["version"] for p in plats}
+            if len(tv) > 1:
+                problems.append(Problem("METHOD_REVISION_MISMATCH", f"different tool versions {sorted(tv)}"))
+    emb = [_methods_embedded(p["report"]) for p in plats]
+    ref = emb[0]
+    for p, e in zip(plats[1:], emb[1:]):
+        for tid, methods in ref.items():
+            if tid in e and e[tid] != methods:
+                problems.append(Problem("METHOD_REVISION_MISMATCH",
+                                        f"{tid}: embedded methods {sorted(methods)} vs {sorted(e[tid])} in {p['dir']}",
+                                        dir=p["dir"]))
+    return problems
+
+
+def guard_checks(plats: list[dict], ctx: dict) -> list[Problem]:
+    """Per-check compatibility: presence, unit, tolerance definition, value statuses, expected values."""
+    problems = []
+    limit = float(ctx["platform"]["max_spread_fraction_of_tolerance"])
+    tables = [checks(p["report"]) for p in plats]
+    ref = tables[0]
+    if ctx["mode"] == "same-revision":
+        keys = set().union(*tables)
+    else:
+        keys = set(ref)
+        ctx["added_checks"] = sorted({k for t in tables[1:] for k in t if k not in ref})
+    for k in sorted(keys):
+        rows = [t.get(k) for t in tables]
+        if any(r is None for r in rows):
+            problems.append(Problem("MISSING_CHECKS", f"{k[0]} / {k[1]} is missing in "
+                                    + ", ".join(p["dir"] for p, r in zip(plats, rows) if r is None), check=list(k)))
+            continue
+        units = {r["unit"] for r in rows}
+        if len(units) > 1:
+            problems.append(Problem("UNIT_MISMATCH", f"{k[0]} / {k[1]}: units {sorted(units)}", check=list(k)))
+        tols = [r.get("tolerance") or {} for r in rows]
+        for field in ("kind", "unit", "profile", "category", "config_key"):
+            vals = {json.dumps(t.get(field)) for t in tols}
+            if len(vals) > 1:
+                problems.append(Problem("TOLERANCE_MISMATCH", f"{k[0]} / {k[1]}: tolerance {field} differs "
+                                        f"({sorted(vals)})", check=list(k)))
+        tv = [t.get("value") for t in tols]
+        if all(_num(v) for v in tv):
+            scale = max(abs(float(v)) for v in tv)
+            if max(abs(float(a) - float(b)) for a, b in itertools.combinations(tv, 2)) > BOUND_REL_EQUALITY * scale:
+                problems.append(Problem("TOLERANCE_MISMATCH", f"{k[0]} / {k[1]}: tolerance bounds {tv} differ beyond "
+                                        f"float64 rounding", check=list(k)))
+        elif len({json.dumps(v) for v in tv}) > 1:
+            problems.append(Problem("TOLERANCE_MISMATCH", f"{k[0]} / {k[1]}: tolerance bounds {tv}", check=list(k)))
+        for which in ("measured", "expected"):
+            st = {(r.get(which) or {}).get("value_status") for r in rows}
+            if len(st) > 1:
+                problems.append(Problem("VALUE_STATUS_MISMATCH", f"{k[0]} / {k[1]}: {which} value status {sorted(map(str, st))}",
+                                        check=list(k)))
+        ev = [(r.get("expected") or {}).get("value") for r in rows]
+        if all(_num(v) for v in ev):
+            spread = max(abs(float(a) - float(b)) for a, b in itertools.combinations(ev, 2))
+            bound = _bound(rows[0])
+            allowed = limit * bound if bound else 0.0
+            if spread > allowed:
+                problems.append(Problem("EXPECTED_MISMATCH", f"{k[0]} / {k[1]}: expected values {ev} differ by "
+                                        f"{spread:.3g} (allowed {allowed:.3g})", check=list(k)))
+        elif len({json.dumps(v) for v in ev}) > 1:
+            problems.append(Problem("EXPECTED_MISMATCH", f"{k[0]} / {k[1]}: expected values {ev}", check=list(k)))
+    return problems
+
+
+# Order matters: later guards assume the earlier ones passed. Tests mutate entries of
+# this list to prove each guard is what rejects its fixture.
+GUARDS: list[tuple[str, Callable[[list[dict], dict], list[Problem]]]] = [
+    ("report_validity", guard_report_validity),
+    ("evidence_consistency", guard_evidence_consistency),
+    ("platform_count", guard_platform_count),
+    ("schema", guard_schema),
+    ("duplicates", guard_duplicates),
+    ("commits", guard_commits),
+    ("config", guard_config),
+    ("methods", guard_methods),
+    ("checks", guard_checks),
+]
+STRUCTURAL = {"report_validity", "evidence_consistency", "platform_count", "schema"}
+
+
+def platform_settings(plats: list[dict], ctx: dict) -> dict:
+    if ctx["legacy"]:
+        sys.path.insert(0, str(ROOT / "src"))
+        from dsp_lab import config
+        cfg = config.load(ctx["legacy_config"])
+        pn = cfg.get("platform_numerical")
+        pn.pop("purpose", None)
+        return {**pn, "source": f"--legacy-config {cfg.version} (sha256 {cfg.sha256[:12]}); schema-1 reports "
+                                 "record no configuration, so its identity could not be verified"}
+    pn = dict(plats[0]["report"]["measurement_config"]["settings"]["platform_numerical"])
+    return {**pn, "source": "measurement_config recorded in the reports (identical on all platforms)"}
+
+
+def check_compatibility(plats: list[dict], mode: str, allow_legacy: bool = False,
+                        legacy_config: str | None = None) -> tuple[list[Problem], dict]:
+    ctx: dict[str, Any] = {"mode": mode, "allow_legacy": allow_legacy and bool(legacy_config),
+                           "legacy_config": legacy_config, "legacy": False, "notes": [], "added_checks": []}
+    problems: list[Problem] = []
+    for name, guard in GUARDS:
+        if name not in STRUCTURAL and problems and any(pr["code"] in ("INVALID_REPORT", "SCHEMA_MISMATCH",
+                                                                       "LEGACY_NOT_ALLOWED", "TOO_FEW_PLATFORMS")
+                                                     for pr in problems):
+            break
+        if name == "config":
+            ctx["legacy"] = plats[0]["report"]["schema_version"] == "dsp-lab.report/1"
+        if name == "checks":
+            if any(pr["code"].startswith("CONFIG") for pr in problems):
+                break  # no trusted platform tolerance without a matching configuration
+            ctx["platform"] = platform_settings(plats, ctx)
+        problems += guard(plats, ctx)
+    return problems, ctx
+
+
+# ------------------------------------------------------------------ comparison
+
+def compare(plats: list[dict], ctx: dict) -> dict:
+    mode = ctx["mode"]
+    tags = [_tag(p, mode) for p in plats]
+    tables = [checks(p["report"]) for p in plats]
+    # guard_checks has already rejected any missing check; the intersection keeps this
+    # function total if that guard is ever disabled (mutation tests).
+    keys = sorted(set(tables[0]).intersection(*tables[1:]))
+    limit = float(ctx["platform"]["max_spread_fraction_of_tolerance"])
+    verdict_mismatch, diffs = [], []
     identical = 0
     for k in keys:
-        rows = [vals[t].get(k) for t in tags]
-        if any(r is None for r in rows):
-            missing.append({"check": list(k), "present_on": [t for t, r in zip(tags, rows) if r is not None]})
-            continue
-        if len({r[2] for r in rows}) > 1:
-            verdict_mismatch.append({"check": list(k), "verdicts": {t: r[2] for t, r in zip(tags, rows)}})
-        nums = [r[0] for r in rows]
-        if all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in nums):
+        rows = [t[k] for t in tables]
+        verdicts = [r["verdict"] for r in rows]
+        if len(set(verdicts)) > 1:
+            verdict_mismatch.append({"check": list(k), "verdicts": dict(zip(tags, verdicts))})
+        nums = [r["measured"]["value"] for r in rows]
+        if all(_num(v) for v in nums):
             if len(set(nums)) == 1:
                 identical += 1
-            else:
-                a = max(abs(x - y) for x, y in itertools.combinations(nums, 2))
-                scale = max(abs(v) for v in nums)
-                bound = rows[0][3]
-                diffs.append({"check": list(k), "max_abs_diff": a, "max_rel_diff": a / scale if scale else math.inf,
-                              "diff_over_tolerance": (a / bound) if bound else None,
-                              "values": dict(zip(tags, nums))})
-        elif len({repr(v) for v in nums}) == 1:
+                continue
+            a = max(abs(x - y) for x, y in itertools.combinations(nums, 2))
+            scale = max(abs(v) for v in nums)
+            bound = _bound(rows[0])
+            diffs.append({"check": list(k), "max_abs_diff": a, "max_rel_diff": a / scale if scale else math.inf,
+                          "diff_over_tolerance": (a / bound) if bound else None, "values": dict(zip(tags, nums))})
+        elif len({json.dumps(v) for v in nums}) == 1:
             identical += 1
         else:
             diffs.append({"check": list(k), "max_abs_diff": None, "max_rel_diff": None, "diff_over_tolerance": None,
                           "values": dict(zip(tags, nums))})
+    unbounded = [d for d in diffs if d["diff_over_tolerance"] is None]
     diffs.sort(key=lambda d: -(d["diff_over_tolerance"] if d["diff_over_tolerance"] is not None else math.inf))
-    worst_frac = max((d["diff_over_tolerance"] for d in diffs if d["diff_over_tolerance"] is not None), default=0.0)
-    case_verdicts = {p["tag"]: {r["test_id"]: r["verdict"] for r in p["report"]["results"]} for p in plats}
-    # LAB-M1-012: platform numerical tolerances come from the measurement configuration
-    # recorded in the reports (all platforms must have used the same configuration).
-    cfgs = {json.dumps(p["report"].get("measurement_config", {}).get("settings", {}).get("platform_numerical"),
-                       sort_keys=True) for p in plats}
-    pn = json.loads(next(iter(cfgs))) if len(cfgs) == 1 else None
-    if pn is None:
-        pn = {"require_identical_verdicts": True, "max_spread_fraction_of_tolerance": 0.1,
-              "source": "fallback (reports predate measurement_config or disagree)"}
-    within = worst_frac <= float(pn["max_spread_fraction_of_tolerance"])
-    summary = {
+    worst = max((d["diff_over_tolerance"] for d in diffs if d["diff_over_tolerance"] is not None), default=0.0)
+    case_verdicts = [{r["test_id"]: r["verdict"] for r in p["report"]["results"]} for p in plats]
+    if mode == "version-regression":
+        ref_ids = set(case_verdicts[0])
+        case_verdicts = [{k: v for k, v in cv.items() if k in ref_ids} for cv in case_verdicts]
+    within = worst <= limit and not unbounded
+    return {
         "platforms": tags,
-        "lab_commits": {p["tag"]: p["report"]["environment"]["lab_revision"].get("commit") for p in plats},
-        "working_trees": {p["tag"]: p["report"]["environment"]["lab_revision"].get("working_tree") for p in plats},
-        "environments": {p["tag"]: {"python": p["report"]["environment"]["python"]["version"],
-                                    "numpy": p["report"]["environment"]["packages"]["numpy"],
-                                    "scipy": p["report"]["environment"]["packages"]["scipy"],
-                                    "os": f"{p['report']['environment']['platform']['system']} "
-                                          f"{p['report']['environment']['platform']['release']}",
-                                    "runner_image": (f"{p['ci'].get('ImageOS')} {p['ci'].get('ImageVersion')}"
-                                                     if p["ci"] else "not CI"),
-                                    "run_url": p["ci"].get("run_url")} for p in plats},
-        "dependency_versions": {p["tag"]: {k: p["freeze"].get(k) for k in ("numpy", "scipy", "pytest", "jsonschema")}
-                                for p in plats},
-        "validate_lab_summary": {p["tag"]: p["report"]["summary"] for p in plats},
-        "junit": {p["tag"]: p["junit"] for p in plats},
-        "exit_codes": {p["tag"]: p["exit_codes"] for p in plats},
         "checks_compared": len(keys),
         "checks_bitwise_identical": identical,
         "checks_differing": len(diffs),
-        "largest_cross_platform_difference_over_tolerance": worst_frac,
-        "verdict_mismatches": verdict_mismatch,
-        "checks_missing_on_some_platform": missing,
-        "case_verdicts_equal": len({json.dumps(v, sort_keys=True) for v in case_verdicts.values()}) == 1,
-        "measurement_configs": {p["tag"]: {k: p["report"].get("measurement_config", {}).get(k)
-                                           for k in ("version", "sha256")} for p in plats},
-        "platform_numerical_settings": pn,
+        "differing_without_numeric_tolerance": [d["check"] for d in unbounded],
+        "largest_cross_platform_difference_over_tolerance": worst,
         "spread_within_platform_tolerance": within,
+        "verdict_mismatches": verdict_mismatch,
+        "case_verdicts_equal": len({json.dumps(v, sort_keys=True) for v in case_verdicts}) == 1,
         "largest_differences": diffs[:25],
     }
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.with_suffix(".json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    md = ["# Cross-platform comparison (LAB-M1-008)", "",
-          f"Platforms: {', '.join(tags)}. Generated by `scripts/review/compare_platforms.py` from the evidence files listed below.", "",
-          "| Platform | lab commit | Python | NumPy | SciPy | OS / runner image | validate-lab | pytest (tests/fail/err/skip) | exit codes |",
-          "|---|---|---|---|---|---|---|---|---|"]
-    for p in plats:
-        e, s, j = summary["environments"][p["tag"]], p["report"]["summary"], p["junit"]
-        md.append(f"| {p['tag']} | `{(summary['lab_commits'][p['tag']] or '')[:10]}` | {e['python']} | {e['numpy']} | {e['scipy']} | "
+
+
+def describe(plats: list[dict], mode: str) -> dict:
+    return {
+        "lab_commits": {_tag(p, mode): p["report"]["environment"]["lab_revision"].get("commit") for p in plats},
+        "working_trees": {_tag(p, mode): p["report"]["environment"]["lab_revision"].get("working_tree") for p in plats},
+        "environments": {_tag(p, mode): {
+            "python": p["report"]["environment"]["python"]["version"],
+            "numpy": p["report"]["environment"]["packages"]["numpy"],
+            "scipy": p["report"]["environment"]["packages"]["scipy"],
+            "os": f"{p['report']['environment']['platform']['system']} {p['report']['environment']['platform']['release']}",
+            "runner_image": (f"{p['ci'].get('ImageOS')} {p['ci'].get('ImageVersion')}" if p["ci"] else "not CI"),
+            "run_url": p["ci"].get("run_url")} for p in plats},
+        "measurement_configs": {_tag(p, mode): {k: p["report"].get("measurement_config", {}).get(k)
+                                                for k in ("version", "sha256")} for p in plats},
+        "validate_lab_summary": {_tag(p, mode): p["report"]["summary"] for p in plats},
+        "junit": {_tag(p, mode): p["junit"] for p in plats},
+        "exit_codes": {_tag(p, mode): p["exit_codes"] for p in plats},
+    }
+
+
+def run(dirs: list[str], mode: str = "same-revision", allow_legacy: bool = False,
+        legacy_config: str | None = None) -> tuple[int, dict]:
+    if mode not in MODES:
+        return 2, {"status": "incompatible", "problems": [Problem("INVALID_REPORT", f"unknown mode {mode!r}")]}
+    plats, problems = [], []
+    for d in dirs:
+        p, pr = load(Path(d))
+        problems += pr
+        if p is not None:
+            plats.append(p)
+    out: dict[str, Any] = {"mode": mode, "inputs": [str(d) for d in dirs]}
+    if problems:
+        out.update(status="incompatible", problems=problems)
+        return 2, out
+    problems, ctx = check_compatibility(plats, mode, allow_legacy, legacy_config)
+    out["notes"] = ctx["notes"]
+    if problems:
+        out.update(status="incompatible", problems=problems)
+        return 2, out
+    summary = compare(plats, ctx)
+    out.update(describe(plats, mode))
+    out.update(summary)
+    out["platform_numerical_settings"] = ctx["platform"]
+    out["checks_only_in_newer_evidence"] = [list(k) for k in ctx.get("added_checks", [])]
+    ok = summary["case_verdicts_equal"] and not summary["verdict_mismatches"] and summary["spread_within_platform_tolerance"]
+    out["status"] = "compatible; " + ("agreement within platform tolerance" if ok else "DISAGREEMENT")
+    out["problems"] = []
+    return (0 if ok else 1), out
+
+
+def markdown(out: dict, code: int) -> str:
+    md = ["# Cross-platform comparison (LAB-M1-008, LAB-M1-013)", "",
+          f"Mode: `{out['mode']}`. Status: **{out['status']}** (exit code {code}).", ""]
+    if out.get("problems"):
+        md += ["Comparison rejected; no numerical comparison was made.", "", "| Code | Problem |", "|---|---|"]
+        md += [f"| {p['code']} | {p['message']} |" for p in out["problems"][:50]]
+        if len(out["problems"]) > 50:
+            md.append(f"| ... | {len(out['problems']) - 50} more in the JSON output |")
+        return "\n".join(md) + "\n"
+    md += ["| Platform | lab commit | Python | NumPy | SciPy | OS / runner image | validate-lab | pytest (tests/fail/err/skip) | exit codes |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    for t in out["platforms"]:
+        e, s, j = out["environments"][t], out["validate_lab_summary"][t], out["junit"][t]
+        md.append(f"| {t} | `{(out['lab_commits'][t] or '')[:10]}` | {e['python']} | {e['numpy']} | {e['scipy']} | "
                   f"{e['os']} / {e['runner_image']} | {s['counts']['PASS']}/{s['total']} PASS, exit {s['exit_code']} | "
-                  f"{j['tests']}/{j['failures']}/{j['errors']}/{j['skipped']} | {p['exit_codes']} |")
-    md += ["", f"- Checks compared: {len(keys)}; bitwise identical measured values: {identical}; differing: {len(diffs)}.",
-           f"- Case verdicts identical on all platforms: {summary['case_verdicts_equal']}; "
-           f"check-level verdict mismatches: {len(verdict_mismatch)}; checks missing somewhere: {len(missing)}.", "",
-           f"- Largest spread of a measured value across platforms, as a fraction of that check's tolerance: {worst_frac:.3g} "
-           f"(platform_numerical limit {pn['max_spread_fraction_of_tolerance']}: "
-           f"{'within' if within else 'EXCEEDED'}).", "",
-           "Measured values that differ between platforms, largest spread relative to the check's tolerance first "
-           "(the relative column is relative to the largest magnitude, which is meaningless for values that are errors near 0):", "",
-           "| Test ID | Check | max abs diff | diff / tolerance | max rel diff |", "|---|---|---|---|---|"]
-    for d in diffs[:25]:
+                  f"{j['tests']}/{j['failures']}/{j['errors']}/{j['skipped']} | {out['exit_codes'][t]} |")
+    pn = out["platform_numerical_settings"]
+    md += ["", f"- Measurement configuration: {json.dumps(out['measurement_configs'][out['platforms'][0]])} "
+               f"(identical on all platforms)." if out["measurement_configs"][out["platforms"][0]]["sha256"] else
+           "- Measurement configuration: not recorded (schema-1 legacy evidence).",
+           f"- Platform tolerance source: {pn['source']}.",
+           f"- Checks compared: {out['checks_compared']}; bitwise identical measured values: "
+           f"{out['checks_bitwise_identical']}; differing: {out['checks_differing']}.",
+           f"- Case verdicts identical: {out['case_verdicts_equal']}; check-level verdict mismatches: "
+           f"{len(out['verdict_mismatches'])}.",
+           f"- Largest spread of a measured value as a fraction of that check's tolerance: "
+           f"{out['largest_cross_platform_difference_over_tolerance']:.3g} (limit "
+           f"{pn['max_spread_fraction_of_tolerance']}: {'within' if out['spread_within_platform_tolerance'] else 'EXCEEDED'})."]
+    if out["differing_without_numeric_tolerance"]:
+        md.append(f"- Differing values without a numeric tolerance (count as exceeding): "
+                  f"{out['differing_without_numeric_tolerance']}")
+    for n in out.get("notes", []):
+        md.append(f"- Note: {n}")
+    if out.get("checks_only_in_newer_evidence"):
+        md.append(f"- Checks only in newer evidence (not compared): {len(out['checks_only_in_newer_evidence'])}")
+    md += ["", "| Test ID | Check | max abs diff | diff / tolerance | max rel diff |", "|---|---|---|---|---|"]
+    for d in out["largest_differences"]:
         a = "n/a" if d["max_abs_diff"] is None else f"{d['max_abs_diff']:.3g}"
         r = "n/a" if d["max_rel_diff"] is None else f"{d['max_rel_diff']:.3g}"
         f = "n/a" if d["diff_over_tolerance"] is None else f"{d['diff_over_tolerance']:.3g}"
         md.append(f"| `{d['check'][0]}` | {d['check'][1]} | {a} | {f} | {r} |")
-    md += ["", "Evidence directories: " + ", ".join(f"`{p['dir']}`" for p in plats)]
-    out.with_suffix(".md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print("\n".join(md[:12]))
-    ok = summary["case_verdicts_equal"] and not verdict_mismatch and not missing and within
-    return 0 if ok else 1
+    md += ["", "Evidence directories: " + ", ".join(f"`{d}`" for d in out["inputs"])]
+    return "\n".join(md) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Compare DSP-Lab evidence across platforms (exit 0 agree, 1 disagree, 2 incompatible)")
+    ap.add_argument("dirs", nargs="+")
+    ap.add_argument("--out", required=True, help="output stem: writes <stem>.json and <stem>.md")
+    ap.add_argument("--mode", choices=MODES, default="same-revision")
+    ap.add_argument("--allow-legacy-v1", action="store_true", help="allow schema-1 (pre-configuration) reports")
+    ap.add_argument("--legacy-config", metavar="VERSION",
+                    help="built-in configuration whose platform_numerical settings apply to schema-1 reports")
+    a = ap.parse_args(argv)
+    code, out = run(a.dirs, a.mode, a.allow_legacy_v1, a.legacy_config)
+    stem = Path(a.out)
+    stem.parent.mkdir(parents=True, exist_ok=True)
+    stem.with_suffix(".json").write_text(json.dumps(out, indent=2, default=str) + "\n", encoding="utf-8")
+    text = markdown(out, code)
+    stem.with_suffix(".md").write_text(text, encoding="utf-8")
+    print("\n".join(text.splitlines()[:14]))
+    return code
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

@@ -131,9 +131,44 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+  compare:
+    # LAB-M1-013: the three platforms' evidence must be compatible (same commit,
+    # configuration, checks, units, tolerances, expected values, analyzer methods)
+    # and agree within the configured platform tolerance; otherwise this job fails.
+    name: cross-platform comparison
+    needs: m1
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version-file: .python-version
+      - name: Fresh install from hashed locks
+        run: PYTHON="$(command -v python)" scripts/bootstrap.sh > bootstrap-compare.log 2>&1 || { cat bootstrap-compare.log; exit 1; }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          pattern: m1-results-*
+          path: platform-evidence
+      - name: Compare platforms (exit 0 agree, 1 disagree, 2 incompatible)
+        run: |
+          mkdir -p comparison
+          .venv/bin/python scripts/review/compare_platforms.py platform-evidence/m1-results-* --out comparison/cross_platform_comparison
+      - name: Upload comparison
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: m1-comparison
+          path: comparison/
+          if-no-files-found: error
+          retention-days: 90
+
   evidence:
     name: commit evidence to branch
-    needs: m1
+    needs: [m1, compare]
     if: >-
       always() && startsWith(github.ref, 'refs/heads/development/') &&
       ((github.event_name == 'push' && contains(github.event.head_commit.message, '[evidence]')) ||
@@ -155,10 +190,14 @@ jobs:
         with:
           pattern: m1-results-*
           path: ci-evidence/run-${{ github.run_id }}-${{ github.sha }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: m1-comparison
+          path: ci-evidence/run-${{ github.run_id }}-${{ github.sha }}/comparison
       - name: Write manifest
         env:
           RUN_DIR: ci-evidence/run-${{ github.run_id }}-${{ github.sha }}
-          MATRIX_RESULT: ${{ needs.m1.result }}
+          MATRIX_RESULT: ${{ needs.m1.result }}/${{ needs.compare.result }}
         run: |
           find "$RUN_DIR" -name '*.html' -delete   # HTML is reproducible from the JSON (dsp-lab report)
           python3 - <<'EOF'
@@ -169,7 +208,7 @@ jobs:
                       "sha": os.environ["GITHUB_SHA"], "ref": os.environ["GITHUB_REF"],
                       "run_url": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
                       "matrix_result": os.environ["MATRIX_RESULT"],
-                      "platforms": sorted(p.name for p in run_dir.iterdir() if p.is_dir()),
+                      "platforms": sorted(p.name for p in run_dir.iterdir() if p.is_dir() and p.name.startswith("m1-results-")),
                       "total_bytes": sum(p.stat().st_size for p in files),
                       "files": [{"path": str(p.relative_to(run_dir)), "bytes": p.stat().st_size,
                                  "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]}
@@ -179,7 +218,7 @@ jobs:
       - name: Commit and push (ci-evidence/ only)
         env:
           GH_TOKEN: ${{ github.token }}
-          MATRIX_RESULT: ${{ needs.m1.result }}
+          MATRIX_RESULT: ${{ needs.m1.result }}/${{ needs.compare.result }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
