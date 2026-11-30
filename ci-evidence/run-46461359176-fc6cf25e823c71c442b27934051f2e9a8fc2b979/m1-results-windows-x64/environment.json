@@ -1,0 +1,28 @@
+{
+  "lab_version": "0.2.0.dev0",
+  "lab_revision": {
+    "commit": "fc6cf25e823c71c442b27934051f2e9a8fc2b979",
+    "branch": "development/m1-core",
+    "working_tree": "clean"
+  },
+  "python": {
+    "version": "3.13.17",
+    "implementation": "CPython",
+    "executable_bits": 64,
+    "reference_version": "3.13.17",
+    "is_reference_version": true
+  },
+  "platform": {
+    "system": "Windows",
+    "release": "2022Server",
+    "machine": "AMD64",
+    "platform_tag": "win32-amd64"
+  },
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pip": "26.2.2",
+    "setuptools": "84.2.1"
+  },
+  "float64_eps": 2.220446049250313e-16
+}

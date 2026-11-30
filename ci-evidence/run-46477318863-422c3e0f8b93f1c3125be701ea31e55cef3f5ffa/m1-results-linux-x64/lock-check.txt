@@ -1,0 +1,1 @@
+Hashed locks consistent: exact pins, SHA-256 hashes, transitive closure and wheel coverage for macos-arm64, windows-x64, linux-x64 (CPython 3.13.17).

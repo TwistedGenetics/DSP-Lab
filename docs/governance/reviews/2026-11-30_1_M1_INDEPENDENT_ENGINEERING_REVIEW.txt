@@ -1,0 +1,149 @@
+DSP-LAB — M1 INDEPENDENT ENGINEERING REVIEW
+
+ChatGPT has inspected the DSP-Lab development/m1-core branch and your M1 completion report.
+
+The implementation is promising, and the submitted Linux evidence reports 152 passing pytest tests, 46 passing laboratory cases and 174 individual checks.
+
+However, M1 is not yet approved.
+
+Address the following independent engineering review items before proceeding to M2.
+
+LAB-M1-001 — Fundamental frequency identification
+
+Investigate frequency estimation when the second or third harmonic is stronger than the fundamental.
+
+Test weak fundamentals, missing fundamentals, harmonic-rich oscillators, octave ambiguity and interfering tones.
+
+Distinguish dominant spectral frequency from inferred musical fundamental.
+
+Support explicit fundamental hints and document estimator limitations.
+
+Do not silently report the wrong octave.
+
+LAB-M1-002 — Fractional latency validity
+
+Inspect analysis/latency.py.
+
+Add a quantitative phase-fit residual or equivalent validity metric for fractional-delay refinement.
+
+Test pure delays, fractional delays, all-pass filters, dispersive filters, comb filtering and multiple delayed components.
+
+Do not report a reliable pure-delay estimate when the model assumptions are invalid.
+
+LAB-M1-003 — Harmonic model rank and conditioning
+
+Inspect analysis/frequency.py and analysis/distortion.py.
+
+Investigate short captures and large harmonic models.
+
+A model containing K harmonics requires 2K+1 coefficients.
+
+Validate observation count, effective weighted observations, numerical rank and matrix conditioning.
+
+Add tests that deliberately create underdetermined and ill-conditioned fitting problems.
+
+Reject unreliable measurements explicitly.
+
+LAB-M1-004 — Ambiguous latency peaks
+
+Investigate cross-correlation peak ambiguity.
+
+Add appropriate secondary-peak or ambiguity assessment.
+
+Test periodic sine waves, repeated impulses, multiple echoes and broadband reference signals.
+
+Differentiate a high correlation coefficient from a unique and reliable latency estimate.
+
+LAB-M1-005 — Limited harmonic-order THD
+
+Investigate the default maximum harmonic count of 50.
+
+Clearly distinguish limited-order THD from full-band THD and THD+N.
+
+Test low-frequency, harmonic-rich signals with significant energy above harmonic 50.
+
+Report limitations and excluded harmonic information in machine-readable results.
+
+LAB-M1-006 — Band-power accuracy
+
+Inspect analysis/spectrum.py, band_power().
+
+Characterise measurement errors at FFT bin and measurement-band boundaries.
+
+Test multiple FFT lengths, sample rates and windows.
+
+Document expected uncertainty and limitations.
+
+Implement improvements only if supported by analytical and numerical evidence.
+
+LAB-M1-007 — Test identifier correction
+
+Inspect runner/analyse.py.
+
+The amplitude spectrum measurement currently references DSP-001, which is defined as frequency response in the engineering specification.
+
+Correct the mapping.
+
+An output spectrum alone must not be classified as a measured input/output transfer function.
+
+Audit the remaining DSP identifiers for consistency.
+
+LAB-M1-008 — Cross-platform evidence
+
+Retrieve or regenerate complete macOS arm64, Windows x64 and Linux x64 measurement reports.
+
+Provide:
+
+* JSON measurement reports.
+* JUnit results.
+* Environment metadata.
+* Dependency versions.
+* Exit codes.
+* GitHub Actions run references.
+* Numerical comparisons across platforms.
+
+If evidence cannot be retrieved, document the blocker and provide instructions for obtaining it.
+
+Do not claim independently verified cross-platform numerical equivalence without evidence.
+
+General requirements
+
+Preserve the existing 152 tests and 46 laboratory validation cases unless a justified correction is necessary.
+
+Add new regression and negative tests for every applicable review item.
+
+Retain independent mathematical references.
+
+Do not weaken tolerances to manufacture passing tests.
+
+Do not automatically approve baselines.
+
+Keep all changes within development/m1-core.
+
+Do not modify Paula’s Revenge or any other product repository.
+
+Do not begin M2.
+
+Deliverables
+
+Create:
+
+docs/reports/M1_INDEPENDENT_REVIEW_RESPONSE.md
+
+For each review identifier, document:
+
+1. Whether the finding is confirmed, conditional or not applicable.
+2. Original source location.
+3. Reproduction procedure.
+4. Mathematical explanation.
+5. Proposed or implemented correction.
+6. New automated tests.
+7. Actual test results.
+8. Commit reference.
+9. Remaining limitations.
+
+Rerun the complete test suite and laboratory validation.
+
+Commit the updated implementation and evidence to GitHub.
+
+Return the repository to ChatGPT for independent M1 acceptance review.

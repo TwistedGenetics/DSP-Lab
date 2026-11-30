@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/runner/work/DSP-Lab/DSP-Lab
+configfile: pyproject.toml
+testpaths: tests
+collected 311 items
+
+tests/analytic/test_band_power_edges.py ................................ [ 10%]
+..                                                                       [ 10%]
+tests/analytic/test_fundamental_inference.py ........................... [ 19%]
+......................                                                   [ 26%]
+tests/analytic/test_lab_registry_analytic.py ........................... [ 35%]
+............                                                             [ 39%]
+tests/analytic/test_reference_independence.py .                          [ 39%]
+tests/analytic/test_reference_selfcheck.py ............                  [ 43%]
+tests/analytic/test_thd_order_limit.py ....                              [ 44%]
+tests/integration/test_cli.py ..............                             [ 49%]
+tests/integration/test_dsp_id_audit.py ...                               [ 50%]
+tests/integration/test_exit_codes.py .............................       [ 59%]
+tests/integration/test_io_and_signals.py .......                         [ 61%]
+tests/negative/test_analyzer_mutations.py .......................        [ 69%]
+tests/negative/test_defective_signals.py ..........................      [ 77%]
+tests/negative/test_fit_conditioning.py ..............                   [ 81%]
+tests/negative/test_lab_registry_negative.py ..........................  [ 90%]
+tests/negative/test_latency_validity.py ..............................   [100%]
+
+- generated xml file: /home/runner/work/DSP-Lab/DSP-Lab/results/m1/linux-x86_64/pytest-junit.xml -
+======================== 311 passed in 89.74s (0:01:29) ========================

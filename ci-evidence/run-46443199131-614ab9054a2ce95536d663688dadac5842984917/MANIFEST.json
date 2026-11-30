@@ -1,0 +1,39 @@
+{
+  "run_id": "46443199131",
+  "run_attempt": "1",
+  "sha": "614ab9054a2ce95536d663688dadac5842984917",
+  "ref": "refs/heads/development/m1-core",
+  "run_url": "https://github.com/TwistedGenetics/DSP-Lab/actions/runs/46443199131",
+  "matrix_result": "success",
+  "platforms": [
+    "m1-results-linux-x64",
+    "m1-results-macos-arm64",
+    "m1-results-windows-x64"
+  ],
+  "files": [
+    "m1-results-linux-x64/ci-run.json",
+    "m1-results-linux-x64/environment.json",
+    "m1-results-linux-x64/exit-codes.txt",
+    "m1-results-linux-x64/pip-freeze.txt",
+    "m1-results-linux-x64/pytest-junit.xml",
+    "m1-results-linux-x64/pytest.log",
+    "m1-results-linux-x64/validate-lab.json",
+    "m1-results-linux-x64/validate-lab.log",
+    "m1-results-macos-arm64/ci-run.json",
+    "m1-results-macos-arm64/environment.json",
+    "m1-results-macos-arm64/exit-codes.txt",
+    "m1-results-macos-arm64/pip-freeze.txt",
+    "m1-results-macos-arm64/pytest-junit.xml",
+    "m1-results-macos-arm64/pytest.log",
+    "m1-results-macos-arm64/validate-lab.json",
+    "m1-results-macos-arm64/validate-lab.log",
+    "m1-results-windows-x64/ci-run.json",
+    "m1-results-windows-x64/environment.json",
+    "m1-results-windows-x64/exit-codes.txt",
+    "m1-results-windows-x64/pip-freeze.txt",
+    "m1-results-windows-x64/pytest-junit.xml",
+    "m1-results-windows-x64/pytest.log",
+    "m1-results-windows-x64/validate-lab.json",
+    "m1-results-windows-x64/validate-lab.log"
+  ]
+}

@@ -1,0 +1,22 @@
+Copyright (c) 2026 Twisted Genetics. All rights reserved.
+
+PROPRIETARY AND CONFIDENTIAL
+
+Twisted Genetics DSP-Lab, including its source code, measurement
+configurations, documentation, test fixtures and generated evidence, is the
+proprietary property of Twisted Genetics. It is an internal engineering
+application.
+
+No licence or right to use, copy, modify, merge, publish, distribute,
+sublicense or sell any part of it is granted, whether expressly, by
+implication or otherwise, except by prior written permission of Twisted
+Genetics. It may not be published, commercially distributed or released in
+source or binary form.
+
+This notice was confirmed by the product owner on 2026-11-30 (decisions
+OWNER-001 and OWNER-014, docs/governance/OWNER_DECISIONS.md). No open-source
+or other permissive licence applies, and none may be applied without the
+product owner's further explicit approval.
+
+Third-party components used by this repository remain under their own
+licences, whose obligations are preserved; see docs/THIRD_PARTY_LICENSES.md.

@@ -1,0 +1,49 @@
+# LAB-M1-010: regenerate SHA-256 hashed lock files whenever the exact pins or the
+# generator change, and commit them back to the same development branch.
+# The build sandbox has no access to pypi.org, so hashes are produced here.
+# Pushes made with GITHUB_TOKEN do not trigger workflows; the next human push
+# runs m1-ci, which installs from the committed hashed locks on all platforms.
+name: hashed-locks
+
+on:
+  push:
+    branches: ["development/**"]
+    paths: ["requirements/*.in", "scripts/deps/generate_hashed_locks.py", ".github/workflows/locks.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  lock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false   # the token is used by the push command only
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version-file: .python-version
+      - name: Generate hashed locks
+        run: python scripts/deps/generate_hashed_locks.py requirements/runtime.in requirements/dev.in
+      - name: Commit if changed (requirements/ lock outputs only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add requirements/runtime.lock.txt requirements/dev.lock.txt requirements/lock-metadata.json
+          if git diff --cached --quiet; then echo "locks unchanged"; exit 0; fi
+          if git diff --cached --name-only | grep -vE '^requirements/(runtime\.lock\.txt|dev\.lock\.txt|lock-metadata\.json)$'; then
+            echo "refusing to commit files other than the lock outputs"; exit 1
+          fi
+          git commit -m "Hashed locks regenerated from requirements/*.in (run ${GITHUB_RUN_ID}) [skip ci]"
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for attempt in 1 2 3; do
+            git pull --rebase "$REMOTE" "${GITHUB_REF_NAME}" && git push "$REMOTE" "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1

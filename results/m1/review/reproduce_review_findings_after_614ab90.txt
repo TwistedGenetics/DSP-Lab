@@ -1,0 +1,20 @@
+LAB-M1-001  fundamental identification
+  H2-dominant (f0 = 220 Hz): estimate_frequency: 440.0
+  H2-dominant: measure_distortion fundamental_hz / THD %: (220.0, 372.678)
+  missing fundamental (110 Hz, H2..H6): estimate_frequency: 220.0
+  missing fundamental: measure_distortion fundamental_hz: MeasurementError NO_FUNDAMENTAL: fundamental 110 Hz is absent (missing-fundamental signal, level -330.6415456463375 dB re strongest harmonic); THD is undefined
+LAB-M1-002  fractional latency validity
+  first-order all-pass (a=0.5), impulse stimulus: MeasurementError LATENCY_MODEL_INVALID: not a pure delay: weighted RMS phase residual 0.3507 rad > 0.05 rad (dispersive or multi-path response)
+  comb y = x + 0.5 x[n-37]: MeasurementError LATENCY_MODEL_INVALID: not a pure delay: weighted RMS phase residual 0.3327 rad > 0.05 rad (dispersive or multi-path response)
+LAB-M1-003  harmonic model rank / conditioning
+  fit 15 harmonics (31 coefficients) to 20 samples: MeasurementError UNDERDETERMINED: 31 model coefficients but only 20 samples (needs N >= 2K+1)
+  fit at f0 = 4 Hz on 4096 samples (0.34 cycle) - DC/fundamental collinear: (0.49999999999999983,)
+  fit with a harmonic exactly at Nyquist (f0 = 8 kHz, K = 3): MeasurementError ILL_CONDITIONED: design matrix condition number inf exceeds 1e+06
+LAB-M1-004  ambiguous latency peaks
+  1 kHz sine delayed 10 samples: MeasurementError LATENCY_AMBIGUOUS: ambiguous: secondary correlation peak at lag -14 is 0.997 of the main peak (limit 0.5); stimulus autocorrelation ratio 0.997
+  noise with echoes at 20 (1.0) and 83 (0.95) samples: MeasurementError LATENCY_AMBIGUOUS: ambiguous: secondary correlation peak at lag 83 is 0.952 of the main peak (limit 0.5); stimulus autocorrelation ratio 0.028; not a pure dela
+LAB-M1-005  limited harmonic order
+  55 Hz saw with 300 harmonics: (thd, thdn, counted, excluded) vs analytic full-order THD 0.801003: (0.790653, 0.801003, 49, 313)
+LAB-M1-006  band power at band edges
+  white noise, 10-bin band, default band_power edge rule: mean/expected = 1.0016 (+/- 0.0096)
+  coherent tone exactly on the upper band edge: captured fraction = 0.5000

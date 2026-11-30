@@ -1,0 +1,24 @@
+{
+  "lab_version": "0.2.0.dev0",
+  "lab_revision": {
+    "commit": "d0600004e3e8afba2315b9794a6b4f3f6bc99b68",
+    "branch": "development/m1-core",
+    "working_tree": "clean"
+  },
+  "python": {
+    "version": "3.13.17",
+    "implementation": "CPython",
+    "executable_bits": 64
+  },
+  "platform": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64",
+    "platform_tag": "darwin-arm64"
+  },
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "float64_eps": 2.220446049250313e-16
+}

@@ -1,0 +1,68 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.17, pytest-9.1.1, pluggy-1.6.0
+rootdir: D:\a\DSP-Lab\DSP-Lab
+configfile: pyproject.toml
+testpaths: tests
+collected 451 items
+
+tests\analytic\test_band_power_edges.py ................................ [  7%]
+..                                                                       [  7%]
+tests\analytic\test_band_power_endpoints.py ............................ [ 13%]
+...............................                                          [ 20%]
+tests\analytic\test_fundamental_inference.py ........................... [ 26%]
+......................                                                   [ 31%]
+tests\analytic\test_lab_registry_analytic.py ........................... [ 37%]
+..............                                                           [ 40%]
+tests\analytic\test_measurement_config.py .............................. [ 47%]
+..........................                                               [ 52%]
+tests\analytic\test_reference_independence.py .                          [ 53%]
+tests\analytic\test_reference_selfcheck.py ............                  [ 55%]
+tests\analytic\test_thd_order_limit.py ...........                       [ 58%]
+tests\integration\test_cli.py ..............                             [ 61%]
+tests\integration\test_config_cli.py ....F                               [ 62%]
+tests\integration\test_dependency_locks.py ........                      [ 64%]
+tests\integration\test_dsp_id_audit.py ...                               [ 64%]
+tests\integration\test_exit_codes.py .............................       [ 71%]
+tests\integration\test_io_and_signals.py .......                         [ 72%]
+tests\negative\test_analyzer_mutations.py ..........................     [ 78%]
+tests\negative\test_defective_signals.py ..........................      [ 84%]
+tests\negative\test_fit_conditioning.py ..............                   [ 87%]
+tests\negative\test_lab_registry_negative.py ..........................  [ 93%]
+tests\negative\test_latency_validity.py ..............................   [100%]
+
+================================== FAILURES ===================================
+___________________ test_config_file_is_used_and_identified ___________________
+
+tmp_path = WindowsPath('C:/Users/runneradmin/AppData/Local/Temp/pytest-of-runneradmin/pytest-0/test_config_file_is_used_and_i0')
+
+    def test_config_file_is_used_and_identified(tmp_path):
+        data = json.loads((config.CONFIG_DIR / "measurement-config-1.0.0.json").read_text(encoding="utf-8"))
+        data["version"] = "1.0.1"
+        data["status"] = "candidate (test)"
+        data["sections"]["method_defaults"]["distortion"]["max_harmonic"] = 5
+        cfg_path = tmp_path / "candidate.json"
+        cfg_path.write_text(json.dumps(data), encoding="utf-8")
+        wav = _wav(tmp_path / "saw.wav", gen.harmonic_series(48000.0, 48000, 200.0, [1.0 / k for k in range(1, 21)]))
+        out = tmp_path / "a.json"
+        assert main(["--config", str(cfg_path), "analyse", wav, "--metrics", "distortion", "--json", str(out)]) == 0
+        rep = json.loads(out.read_text(encoding="utf-8"))
+        assert rep["measurement_config"]["source"] == "file:candidate.json"
+        assert rep["measurement_config"]["version"] == "1.0.1"
+        assert rep["results"][0]["measurements"]["distortion"]["harmonics_counted"] == 4
+>       assert rep["invocation"]["reproduction_command"].startswith(f"python -m dsp_lab --config {cfg_path}")
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x0000027156A3C510>('python -m dsp_lab --config C:\\Users\\runneradmin\\AppData\\Local\\Temp\\pytest-of-runneradmin\\pytest-0\\test_config_file_is_used_and_i0\\candidate.json')
+E        +    where <built-in method startswith of str object at 0x0000027156A3C510> = "python -m dsp_lab --config 'C:\\Users\\runneradmin\\AppData\\Local\\Temp\\pytest-of-runneradmin\\pytest-0\\test_confi...:\\Users\\runneradmin\\AppData\\Local\\Temp\\pytest-of-runneradmin\\pytest-0\\test_config_file_is_used_and_i0\\a.json'".startswith
+
+tests\integration\test_config_cli.py:75: AssertionError
+---------------------------- Captured stdout call -----------------------------
+NOT_EVALUATED MEAS-THD-ch0     Harmonic distortion and THD+N, channel 0
+
+Overall: PASS (NOT_EVALUATED=1; total=1) exit=0
+JSON report: C:\Users\runneradmin\AppData\Local\Temp\pytest-of-runneradmin\pytest-0\test_config_file_is_used_and_i0\a.json
+- generated xml file: D:\a\DSP-Lab\DSP-Lab\results\m1\win32-amd64\pytest-junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/integration/test_config_cli.py::test_config_file_is_used_and_identified - assert False
+ +  where False = <built-in method startswith of str object at 0x0000027156A3C510>('python -m dsp_lab --config C:\\Users\\runneradmin\\AppData\\Local\\Temp\\pytest-of-runneradmin\\pytest-0\\test_config_file_is_used_and_i0\\candidate.json')
+ +    where <built-in method startswith of str object at 0x0000027156A3C510> = "python -m dsp_lab --config 'C:\\Users\\runneradmin\\AppData\\Local\\Temp\\pytest-of-runneradmin\\pytest-0\\test_confi...:\\Users\\runneradmin\\AppData\\Local\\Temp\\pytest-of-runneradmin\\pytest-0\\test_config_file_is_used_and_i0\\a.json'".startswith
+================== 1 failed, 450 passed in 115.85s (0:01:55) ==================

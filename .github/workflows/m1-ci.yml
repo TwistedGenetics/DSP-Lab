@@ -1,0 +1,235 @@
+# M1 exit criterion: fresh install from the SHA-256 hashed lock files and
+# reproducible self-tests on macOS Apple Silicon and Windows x64 (Linux x64 as
+# portable core CI). Failures are never masked: any FAIL/ERROR fails the job.
+#
+# LAB-M1-009: the interpreter is the reference patch release in .python-version.
+# LAB-M1-010: every action is pinned to a verified commit SHA (tag in the
+#   comment); installs use --require-hashes --only-binary=:all: (bootstrap).
+# LAB-M1-012: each platform also re-runs validate-lab with the code of commit
+#   614ab90 (before the measurement configuration existed) on the same runner
+#   and requires every one of its checks to have an identical tolerance,
+#   expected value and verdict with the current code.
+#
+# Evidence (LAB-M1-008, growth and permission controls from the M1 acceptance
+# response): the `evidence` job commits the per-platform evidence to
+# ci-evidence/run-<id>-<sha>/ on the same development branch ONLY when the head
+# commit message contains "[evidence]" or a manual run asks for it, so routine
+# pushes do not grow the repository (artifacts are kept 90 days either way).
+# It is the only job with write access; the token is not persisted in the
+# checkout and is used by the push command alone; the commit is refused unless
+# it touches ci-evidence/ only. Pushes made with GITHUB_TOKEN do not trigger
+# workflows, so this cannot loop. It is raw evidence, not a baseline.
+name: m1-core
+
+on:
+  push:
+    branches: ["development/**", "main"]
+    # Evidence, results and documentation-only pushes do not re-run CI.
+    paths-ignore: ["ci-evidence/**", "results/**", "docs/**", "*.md"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      commit_evidence:
+        description: "Commit the evidence of this run to ci-evidence/ on the branch"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  # Commit whose code predates the versioned measurement configuration.
+  PRE_CONFIG_COMMIT: 614ab9054a2ce95536d663688dadac5842984917
+
+jobs:
+  m1:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest      # Apple Silicon (arm64); macos-14 image rejected by GitHub on 2026-11-30
+            label: macos-arm64
+            expect_machine: arm64
+          - os: windows-2022      # x64
+            label: windows-x64
+            expect_machine: AMD64
+          - os: ubuntu-24.04      # x64, portable core
+            label: linux-x64
+            expect_machine: x86_64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0          # the configuration-equivalence step needs PRE_CONFIG_COMMIT
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version-file: .python-version
+      - name: Verify interpreter (architecture and reference patch release)
+        shell: bash
+        run: |
+          python -c "import platform, sys; m = platform.machine(); print(sys.version, m); sys.exit(0 if m == '${{ matrix.expect_machine }}' else 1)"
+          python -c "import platform, sys; ref = open('.python-version').read().strip(); v = platform.python_version(); print('python', v, 'reference', ref); sys.exit(0 if v == ref else 1)"
+      - name: Platform tag
+        id: tag
+        shell: bash
+        run: echo "tag=$(python -c 'import sys, platform; print(f"{sys.platform}-{platform.machine().lower()}")')" >> "$GITHUB_OUTPUT"
+      - name: Fresh install from hashed locks (macOS / Linux)
+        if: runner.os != 'Windows'
+        run: PYTHON="$(command -v python)" scripts/bootstrap.sh 2>&1 | tee bootstrap.log; exit "${PIPESTATUS[0]}"
+      - name: Fresh install from hashed locks (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Start-Transcript -Path bootstrap.log
+          try { .\scripts\bootstrap.ps1 -Python python } finally { Stop-Transcript }
+      - name: Lock consistency (offline closure check)
+        shell: bash
+        run: |
+          PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
+          "$PY" scripts/deps/check_locks.py
+      - name: M1 checks (macOS / Linux)
+        if: runner.os != 'Windows'
+        run: scripts/run_m1_checks.sh
+      - name: M1 checks (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\scripts\run_m1_checks.ps1
+      - name: Configuration equivalence with pre-configuration code (LAB-M1-012)
+        shell: bash
+        run: |
+          PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
+          "$PY" scripts/review/pre_config_equivalence.py "results/m1/${{ steps.tag.outputs.tag }}/validate-lab.json" \
+            --commit "$PRE_CONFIG_COMMIT" --out "results/m1/${{ steps.tag.outputs.tag }}/config-equivalence.json"
+      - name: Record run metadata
+        if: always()
+        shell: bash
+        env:
+          OUT: results/m1/${{ steps.tag.outputs.tag }}
+        run: |
+          mkdir -p "$OUT"
+          [ -f bootstrap.log ] && cp bootstrap.log "$OUT/bootstrap.log"
+          python - <<'EOF'
+          import json, os
+          keys = ["GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_RUN_NUMBER", "GITHUB_JOB",
+                  "GITHUB_SHA", "GITHUB_REF", "GITHUB_WORKFLOW", "RUNNER_OS", "RUNNER_ARCH", "RUNNER_NAME",
+                  "ImageOS", "ImageVersion"]
+          meta = {k: os.environ.get(k) for k in keys}
+          meta["matrix_label"] = "${{ matrix.label }}"
+          meta["run_url"] = f"https://github.com/{meta['GITHUB_REPOSITORY']}/actions/runs/{meta['GITHUB_RUN_ID']}"
+          with open(os.path.join(os.environ["OUT"], "ci-run.json"), "w", encoding="utf-8") as fh:
+              json.dump(meta, fh, indent=2)
+          EOF
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: m1-results-${{ matrix.label }}
+          path: results/m1/${{ steps.tag.outputs.tag }}/
+          if-no-files-found: error
+          retention-days: 90
+
+  compare:
+    # LAB-M1-013: the three platforms' evidence must be compatible (same commit,
+    # configuration, checks, units, tolerances, expected values, analyzer methods)
+    # and agree within the configured platform tolerance; otherwise this job fails.
+    name: cross-platform comparison
+    needs: m1
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version-file: .python-version
+      - name: Fresh install from hashed locks
+        run: PYTHON="$(command -v python)" scripts/bootstrap.sh > bootstrap-compare.log 2>&1 || { cat bootstrap-compare.log; exit 1; }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          pattern: m1-results-*
+          path: platform-evidence
+      - name: Compare platforms (exit 0 agree, 1 disagree, 2 incompatible)
+        run: |
+          mkdir -p comparison
+          .venv/bin/python scripts/review/compare_platforms.py platform-evidence/m1-results-* --out comparison/cross_platform_comparison
+      - name: Upload comparison
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: m1-comparison
+          path: comparison/
+          if-no-files-found: error
+          retention-days: 90
+
+  evidence:
+    name: commit evidence to branch
+    needs: [m1, compare]
+    if: >-
+      always() && startsWith(github.ref, 'refs/heads/development/') &&
+      ((github.event_name == 'push' && contains(github.event.head_commit.message, '[evidence]')) ||
+       (github.event_name == 'workflow_dispatch' && inputs.commit_evidence))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: evidence-${{ github.ref }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          pattern: m1-results-*
+          path: ci-evidence/run-${{ github.run_id }}-${{ github.sha }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: m1-comparison
+          path: ci-evidence/run-${{ github.run_id }}-${{ github.sha }}/comparison
+      - name: Write manifest
+        env:
+          RUN_DIR: ci-evidence/run-${{ github.run_id }}-${{ github.sha }}
+          MATRIX_RESULT: ${{ needs.m1.result }}/${{ needs.compare.result }}
+        run: |
+          find "$RUN_DIR" -name '*.html' -delete   # HTML is reproducible from the JSON (dsp-lab report)
+          python3 - <<'EOF'
+          import hashlib, json, os, pathlib
+          run_dir = pathlib.Path(os.environ["RUN_DIR"])
+          files = sorted(p for p in run_dir.rglob("*") if p.is_file())
+          manifest = {"run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                      "sha": os.environ["GITHUB_SHA"], "ref": os.environ["GITHUB_REF"],
+                      "run_url": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+                      "matrix_result": os.environ["MATRIX_RESULT"],
+                      "platforms": sorted(p.name for p in run_dir.iterdir() if p.is_dir() and p.name.startswith("m1-results-")),
+                      "total_bytes": sum(p.stat().st_size for p in files),
+                      "files": [{"path": str(p.relative_to(run_dir)), "bytes": p.stat().st_size,
+                                 "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]}
+          (run_dir / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps({k: v for k, v in manifest.items() if k != "files"}, indent=2))
+          EOF
+      - name: Commit and push (ci-evidence/ only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MATRIX_RESULT: ${{ needs.m1.result }}/${{ needs.compare.result }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ci-evidence
+          if git diff --cached --name-only | grep -v '^ci-evidence/'; then
+            echo "refusing to commit files outside ci-evidence/"; exit 1
+          fi
+          git commit -m "CI evidence: run ${GITHUB_RUN_ID} for ${GITHUB_SHA::7} (${MATRIX_RESULT}) [skip ci]"
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for attempt in 1 2 3; do
+            git pull --rebase "$REMOTE" "${GITHUB_REF_NAME}" && git push "$REMOTE" "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1

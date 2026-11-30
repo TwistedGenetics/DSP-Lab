@@ -1,0 +1,20 @@
+LAB-M1-001  fundamental identification
+  H2-dominant (f0 = 220 Hz): estimate_frequency: 440.0
+  H2-dominant: measure_distortion fundamental_hz / THD %: (440.0, 0.0)
+  missing fundamental (110 Hz, H2..H6): estimate_frequency: 220.0
+  missing fundamental: measure_distortion fundamental_hz: 220.0
+LAB-M1-002  fractional latency validity
+  first-order all-pass (a=0.5), impulse stimulus: LatencyResult(latency_samples=0.6459105730981891, latency_seconds=1.345647027287894e-05, integer_lag_samples=1, fractional_samples=-0.35408942690181083, refined=True, refine_bins_used=4095, correlation_coefficient=0.75, polarity=1, sample_rate=48000.0, stimulus_samples=4096, response_samples=4096, method='latency.xcorr-phase-slope', method_revision=1)
+  comb y = x + 0.5 x[n-37]: LatencyResult(latency_samples=0.004657106936500467, latency_seconds=9.702306117709306e-08, integer_lag_samples=0, fractional_samples=0.004657106936500467, refined=True, refine_bins_used=4239, correlation_coefficient=0.8942523921547308, polarity=1, sample_rate=48000.0, stimulus_samples=16384, response_samples=16384, method='latency.xcorr-phase-slope', method_revision=1)
+LAB-M1-003  harmonic model rank / conditioning
+  fit 15 harmonics (31 coefficients) to 20 samples: (0.19309147917154984, 0.12108691842859462, 0.022172255149828207)
+  fit at f0 = 4 Hz on 4096 samples (0.34 cycle) - DC/fundamental collinear: (0.49999999999999983,)
+  fit with a harmonic exactly at Nyquist (f0 = 8 kHz, K = 3): (0.4999999999999994, 2.6710434071884868e-17, 2.5929208841150525e-05)
+LAB-M1-004  ambiguous latency peaks
+  1 kHz sine delayed 10 samples: LatencyResult(latency_samples=10.0, latency_seconds=0.00020833333333333335, integer_lag_samples=10, fractional_samples=5.922846795041007e-16, refined=True, refine_bins_used=6, correlation_coefficient=1.0, polarity=1, sample_rate=48000.0, stimulus_samples=8192, response_samples=8202, method='latency.xcorr-phase-slope', method_revision=1)
+  noise with echoes at 20 (1.0) and 83 (0.95) samples: LatencyResult(latency_samples=20.000470676335524, latency_seconds=0.0004166764724236568, integer_lag_samples=20, fractional_samples=0.0004706763355254955, refined=True, refine_bins_used=6662, correlation_coefficient=0.7306126111407306, polarity=1, sample_rate=48000.0, stimulus_samples=16384, response_samples=16484, method='latency.xcorr-phase-slope', method_revision=1)
+LAB-M1-005  limited harmonic order
+  55 Hz saw with 300 harmonics: (thd, thdn, counted, excluded) vs analytic full-order THD 0.801003: (0.790653, 0.801003, 49, 313)
+LAB-M1-006  band power at band edges
+  white noise, 10-bin band, default band_power edge rule: mean/expected = 1.0997 (+/- 0.0102)
+  coherent tone exactly on the upper band edge: captured fraction = 0.8333
