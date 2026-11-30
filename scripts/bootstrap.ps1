@@ -6,7 +6,8 @@
 param([string]$Python = "")
 $ErrorActionPreference = "Stop"
 Set-Location (Join-Path $PSScriptRoot "..")
-function Invoke-Checked { param([scriptblock]$Cmd) & $Cmd; if ($LASTEXITCODE -ne 0) { throw "Command failed with exit code $LASTEXITCODE" } }
+# Echo each command and route native output through the host so transcripts (CI bootstrap.log) capture it.
+function Invoke-Checked { param([scriptblock]$Cmd) Write-Host "+ $($Cmd.ToString().Trim())"; & $Cmd | Out-Host; if ($LASTEXITCODE -ne 0) { throw "Command failed with exit code $LASTEXITCODE" } }
 if ($Python -eq "") { Invoke-Checked { py -3.13 -m venv .venv } } else { Invoke-Checked { & $Python -m venv .venv } }
 $py = Join-Path (Get-Location) ".venv\Scripts\python.exe"
 Invoke-Checked { & $py scripts\check_python.py }

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shlex
 from pathlib import Path
 
 import numpy as np
@@ -72,4 +73,6 @@ def test_config_file_is_used_and_identified(tmp_path):
     assert rep["measurement_config"]["source"] == "file:candidate.json"
     assert rep["measurement_config"]["version"] == "1.0.1"
     assert rep["results"][0]["measurements"]["distortion"]["harmonics_counted"] == 4
-    assert rep["invocation"]["reproduction_command"].startswith(f"python -m dsp_lab --config {cfg_path}")
+    # paths are shell-quoted in the reproduction command (Windows paths contain backslashes)
+    assert rep["invocation"]["reproduction_command"].startswith(
+        f"python -m dsp_lab --config {shlex.quote(str(cfg_path))} analyse")

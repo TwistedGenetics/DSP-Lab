@@ -12,6 +12,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PYTHON="${PYTHON:-$(command -v python3.13 || command -v python3)}"
+set -x   # echo every command (CI keeps this output as bootstrap.log)
 "$PYTHON" scripts/check_python.py
 "$PYTHON" -m venv .venv
 .venv/bin/python -m pip install --require-hashes --only-binary=:all: --no-input -r requirements/dev.lock.txt
