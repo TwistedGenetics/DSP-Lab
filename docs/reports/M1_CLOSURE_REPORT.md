@@ -125,7 +125,7 @@ The result of the pull request (number, checks, merge commit) is recorded in `do
 
 - Pull request **#1** was opened through the REST API. Run 46478886786 passed `macos-arm64`, `windows-x64`, `linux-x64` and `cross-platform comparison`; the evidence job is skipped on pull requests by design.
 - #1 was **merged with a merge commit**: `0195b443905586cc323fb379f30aa9e3769931aa`, parents `beaf816` (old `main`) and `e21e937`. Its tree is identical to `e21e937`, and the history is preserved.
-- The annotated tag `v0.2.0-m1` exists in the implementer's clone. The **push was refused by the API proxy (HTTP 403)** and was not retried. Owner action 3 in `docs/governance/REPOSITORY_SETTINGS.md` gives the exact commands.
+- The implementer's push of the annotated tag was **refused by the API proxy (HTTP 403)** and not retried. The product owner then created and pushed **`v0.2.0-m1`**: tag object `fd5469fb5d09463542bececcfecb7e174bfa3963`, target `e21e9371058c98e7eb890de8a19975cc04f925c0`. ChatGPT verified the remote annotated tag independently, and the implementer confirmed it with `git ls-remote`. Owner action 3 is complete. The tag is fixed: it is not to be recreated, deleted or moved.
 - `development/m2-advanced` was created from `0195b44`.
 
 ## 8. Outstanding limitations

@@ -74,10 +74,11 @@ Feature availability on the current plan was not visible through the proxy. If t
 | 2026-11-30 | Annotated tag `v0.2.0-m1` | Created locally on `e21e937`; **push refused by the proxy (HTTP 403)**, not retried; owner action 3 pending | Implementer (blocked by proxy) |
 | 2026-11-30 | Pull request #1 `development/m1-core` → `main` | Opened through the REST API; checks `macos-arm64`, `windows-x64`, `linux-x64`, `cross-platform comparison` green in run 46478886786 (evidence job skipped by design on pull requests) | Implementer |
 | 2026-11-30 | Controlled merge of #1 | **Merged with a merge commit** `0195b443905586cc323fb379f30aa9e3769931aa` (parents `beaf816` and `e21e937`, tree identical to `e21e937`). No protection existed to bypass; the protected-branch procedure was followed manually | Implementer (OWNER-006) |
+| 2026-11-30 | Annotated tag `v0.2.0-m1` (owner action 3) | **Done by the product owner.** Remote tag object `fd5469fb5d09463542bececcfecb7e174bfa3963` → commit `e21e9371058c98e7eb890de8a19975cc04f925c0`. Verified independently by ChatGPT and by the implementer (`git ls-remote`, read-only). The implementer's unpublished local tag object (`2433ac4`, same target) is superseded and is never pushed. The remote tag must not be recreated, deleted or moved | Product owner; verified by ChatGPT and the implementer |
 
-## Owner action 3: push the M1 checkpoint tag
+## Owner action 3: push the M1 checkpoint tag (completed 2026-11-30)
 
-The implementer's proxy refuses tag pushes (`git push origin refs/tags/v0.2.0-m1` → `RPC failed; HTTP 403`). The tag should mark commit `e21e9371058c98e7eb890de8a19975cc04f925c0` (the closure-report commit, the second parent of the merge commit on `main`). From your own clone:
+**Completed by the product owner on 2026-11-30** (tag object `fd5469f`, target `e21e937`; see the status log). The instructions below are kept for the record. The implementer's proxy refused tag pushes (`git push origin refs/tags/v0.2.0-m1` → `RPC failed; HTTP 403`). The tag should mark commit `e21e9371058c98e7eb890de8a19975cc04f925c0` (the closure-report commit, the second parent of the merge commit on `main`). From your own clone:
 
 ```bash
 git fetch origin
