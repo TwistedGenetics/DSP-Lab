@@ -1,0 +1,64 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.17, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/runner/work/DSP-Lab/DSP-Lab
+configfile: pyproject.toml
+testpaths: tests
+collected 451 items
+
+tests/analytic/test_band_power_edges.py ................................ [  7%]
+..                                                                       [  7%]
+tests/analytic/test_band_power_endpoints.py ............................ [ 13%]
+...............................                                          [ 20%]
+tests/analytic/test_fundamental_inference.py ........................... [ 26%]
+......................                                                   [ 31%]
+tests/analytic/test_lab_registry_analytic.py ........................... [ 37%]
+..............                                                           [ 40%]
+tests/analytic/test_measurement_config.py .............................. [ 47%]
+.........................F                                               [ 52%]
+tests/analytic/test_reference_independence.py .                          [ 53%]
+tests/analytic/test_reference_selfcheck.py ............                  [ 55%]
+tests/analytic/test_thd_order_limit.py ...........                       [ 58%]
+tests/integration/test_cli.py ..............                             [ 61%]
+tests/integration/test_config_cli.py .....                               [ 62%]
+tests/integration/test_dependency_locks.py ........                      [ 64%]
+tests/integration/test_dsp_id_audit.py ...                               [ 64%]
+tests/integration/test_exit_codes.py .............................       [ 71%]
+tests/integration/test_io_and_signals.py .......                         [ 72%]
+tests/negative/test_analyzer_mutations.py ..........................     [ 78%]
+tests/negative/test_defective_signals.py ..........................      [ 84%]
+tests/negative/test_fit_conditioning.py ..............                   [ 87%]
+tests/negative/test_lab_registry_negative.py ..........................  [ 93%]
+tests/negative/test_latency_validity.py ..............................   [100%]
+
+=================================== FAILURES ===================================
+____________ test_historical_v1_reports_remain_valid_and_renderable ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_historical_v1_reports_rem0')
+
+    def test_historical_v1_reports_remain_valid_and_renderable(tmp_path):
+        jsonschema = pytest.importorskip("jsonschema")
+        from dsp_lab.cli import main
+        v1 = jsonschema.Draft202012Validator(json.loads(
+            (REPO / "schemas" / "archive" / "dsp-lab-report-1.schema.json").read_text(encoding="utf-8")))
+        reports = sorted((REPO / "ci-evidence").glob("run-*/*/validate-lab.json"))
+        assert reports, "committed CI evidence reports expected"
+        for p in reports:
+            data = json.loads(p.read_text(encoding="utf-8"))
+>           assert data["schema_version"] == "dsp-lab.report/1"
+E           AssertionError: assert 'dsp-lab.report/2' == 'dsp-lab.report/1'
+E             
+E             - dsp-lab.report/1
+E             ?                ^
+E             + dsp-lab.report/2
+E             ?                ^
+
+tests/analytic/test_measurement_config.py:325: AssertionError
+- generated xml file: /home/runner/work/DSP-Lab/DSP-Lab/results/m1/linux-x86_64/pytest-junit.xml -
+=========================== short test summary info ============================
+FAILED tests/analytic/test_measurement_config.py::test_historical_v1_reports_remain_valid_and_renderable - AssertionError: assert 'dsp-lab.report/2' == 'dsp-lab.report/1'
+  
+  - dsp-lab.report/1
+  ?                ^
+  + dsp-lab.report/2
+  ?                ^
+================== 1 failed, 450 passed in 134.61s (0:02:14) ===================

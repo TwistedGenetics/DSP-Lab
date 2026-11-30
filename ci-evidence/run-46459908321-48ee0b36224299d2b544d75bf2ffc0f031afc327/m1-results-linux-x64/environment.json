@@ -1,0 +1,28 @@
+{
+  "lab_version": "0.2.0.dev0",
+  "lab_revision": {
+    "commit": "48ee0b36224299d2b544d75bf2ffc0f031afc327",
+    "branch": "development/m1-core",
+    "working_tree": "clean"
+  },
+  "python": {
+    "version": "3.13.17",
+    "implementation": "CPython",
+    "executable_bits": 64,
+    "reference_version": "3.13.17",
+    "is_reference_version": true
+  },
+  "platform": {
+    "system": "Linux",
+    "release": "7.0.0-1020-azure",
+    "machine": "x86_64",
+    "platform_tag": "linux-x86_64"
+  },
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pip": "26.2.2",
+    "setuptools": "84.2.1"
+  },
+  "float64_eps": 2.220446049250313e-16
+}
