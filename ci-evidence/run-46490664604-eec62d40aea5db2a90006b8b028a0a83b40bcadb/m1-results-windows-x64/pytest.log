@@ -1,0 +1,41 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.17, pytest-9.1.1, pluggy-1.6.0
+rootdir: D:\a\DSP-Lab\DSP-Lab
+configfile: pyproject.toml
+testpaths: tests
+collected 602 items
+
+tests\analytic\test_band_power_edges.py ................................ [  5%]
+..                                                                       [  5%]
+tests\analytic\test_band_power_endpoints.py ............................ [ 10%]
+...............................                                          [ 15%]
+tests\analytic\test_fundamental_inference.py ........................... [ 19%]
+......................                                                   [ 23%]
+tests\analytic\test_lab_registry_analytic.py ........................... [ 28%]
+..................................                                       [ 33%]
+tests\analytic\test_measurement_config.py .............................. [ 38%]
+.....................................                                    [ 44%]
+tests\analytic\test_reference_independence.py .                          [ 45%]
+tests\analytic\test_reference_selfcheck.py ............                  [ 47%]
+tests\analytic\test_thd_order_limit.py ...........                       [ 48%]
+tests\analytic\test_transfer_reference.py .............................. [ 53%]
+.                                                                        [ 53%]
+tests\integration\test_cli.py ..............                             [ 56%]
+tests\integration\test_compare_platforms.py ............................ [ 60%]
+...................                                                      [ 64%]
+tests\integration\test_config_cli.py .....                               [ 64%]
+tests\integration\test_dependency_locks.py ........                      [ 66%]
+tests\integration\test_dsp_id_audit.py ...                               [ 66%]
+tests\integration\test_exit_codes.py .............................       [ 71%]
+tests\integration\test_io_and_signals.py .......                         [ 72%]
+tests\integration\test_transfer_cli.py ......                            [ 73%]
+tests\negative\test_analyzer_mutations.py ..........................     [ 78%]
+tests\negative\test_defective_signals.py ..........................      [ 82%]
+tests\negative\test_fit_conditioning.py ..............                   [ 84%]
+tests\negative\test_lab_registry_negative.py ........................... [ 89%]
+.........                                                                [ 90%]
+tests\negative\test_latency_validity.py ..............................   [ 95%]
+tests\negative\test_transfer_mutations.py ..........................     [100%]
+
+- generated xml file: D:\a\DSP-Lab\DSP-Lab\results\m1\win32-amd64\pytest-junit.xml -
+======================= 602 passed in 182.74s (0:03:02) =======================
