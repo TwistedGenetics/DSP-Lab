@@ -22,13 +22,16 @@ def _wav(path: Path, x: np.ndarray, fs: int = 48000) -> str:
 def test_config_list_show_verify(capsys):
     assert main(["config", "list"]) == 0
     out = capsys.readouterr().out
-    assert "* 1.0.0" in out and config.load("1.0.0").sha256 in out
+    # 1.0.0 is still listed with its released hash; since M2.1 the index default (marked *) is 2.0.0.
+    assert "  1.0.0" in out and config.load("1.0.0").sha256 in out
+    assert "* 2.0.0" in out and config.load("2.0.0").sha256 in out
     assert main(["--config", "1.0.0", "config", "show"]) == 0
     shown = json.loads(capsys.readouterr().out)
     assert shown["version"] == "1.0.0" and shown["settings"]["measurement_validity"]["harmonic_fit"][
         "max_condition_number"] == 1e6
     assert main(["config", "verify"]) == 0
-    assert "OK     1.0.0" in capsys.readouterr().out
+    verified = capsys.readouterr().out
+    assert "OK     1.0.0" in verified and "OK     2.0.0" in verified
 
 
 def test_unknown_version_and_missing_file_are_errors(tmp_path, capsys):

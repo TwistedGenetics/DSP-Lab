@@ -93,12 +93,17 @@ class CaseSpec:
 
 REGISTRY: list[CaseSpec] = []
 
-# DSP test IDs (docs/DSP_TESTING_STANDARDS.md) whose MEASUREMENT is implemented in
-# M1. A lab case or measurement record may only claim one of these (LAB-M1-007).
-# Analyzer primitives (FFT, windows, band power, file I/O, fit conditioning) carry no
-# DSP ID: e.g. an output spectrum alone is not DSP-001 (frequency response needs a
-# measured input/output transfer function, M2).
+# DSP test IDs (docs/DSP_TESTING_STANDARDS.md) whose MEASUREMENT is implemented
+# (M1, and M2.1 for DSP-001..004). A lab case or measurement record may only claim
+# one of these (LAB-M1-007). Analyzer primitives (FFT, windows, band power, file I/O,
+# fit conditioning) carry no DSP ID: an output spectrum alone is not DSP-001; the
+# frequency response needs a measured input/output transfer function
+# (dsp_lab.analysis.transfer, M2.1).
 IMPLEMENTED_DSP_IDS: dict[str, str] = {
+    "DSP-001": "Frequency response: input/output transfer function with validity masks (M2.1)",
+    "DSP-002": "Phase response: wrapped and segment-wise unwrapped phase of the transfer function (M2.1)",
+    "DSP-003": "Impulse response: direct impulse capture and regularised deconvolution, raw and processed (M2.1)",
+    "DSP-004": "Group delay: -dphi/dw in samples and seconds, phase-difference and IR-ramp methods (M2.1)",
     "DSP-005": "THD: harmonic RMS ratio over counted orders (limited-order THD, reported as such)",
     "DSP-006": "THD+N: residual after fundamental removal within the stated band",
     "DSP-010": "DC offset: mean per channel",
@@ -115,7 +120,7 @@ def case(case_id: str, title: str, *, area: str, kind: str, dsp_ids: tuple[str, 
 
     bad = [d for d in dsp_ids if d not in IMPLEMENTED_DSP_IDS]
     if bad:
-        raise ValueError(f"{case_id}: DSP IDs {bad} are not implemented in M1")
+        raise ValueError(f"{case_id}: DSP IDs {bad} are not implemented")
 
     def deco(fn: Callable[[], CaseBody]) -> Callable[[], CaseBody]:
         if any(c.case_id == case_id for c in REGISTRY):

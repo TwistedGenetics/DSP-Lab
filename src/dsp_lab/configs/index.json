@@ -1,7 +1,7 @@
 {
   "schema": "dsp-lab.measurement-config-index/1",
   "description": "Released measurement configurations. Entries are append-only and each file is immutable: its canonical-JSON SHA-256 must match the value recorded here (checked at load time and by tests/analytic/test_measurement_config.py). To change a value, add a new version file and entry; never edit or delete an existing one.",
-  "default": "1.0.0",
+  "default": "2.0.0",
   "versions": [
     {
       "version": "1.0.0",
@@ -9,6 +9,13 @@
       "sha256": "f4b840f30eb935d1580dc7d1bd90724cff2f31b4ef96ea1a24c4227b9d0d32b5",
       "status": "provisional: engineering-judgement values accepted at source-review level (ChatGPT M1 acceptance response, 2026-11-30); product-owner approval pending",
       "summary": "Initial versioned configuration (LAB-M1-012): every pre-existing value identical to the hard-coded defaults of commit 614ab90; adds three lab tolerances and the full-band THD estimate labelling threshold used only by the new checks LAB-FFT-008 and LAB-THD-008."
+    },
+    {
+      "version": "2.0.0",
+      "file": "measurement-config-2.0.0.json",
+      "sha256": "b7d6184b223ce015fc95d062e39f4579a0c3d7b2e2816ff553e46a4c6a1d7a8d",
+      "status": "provisional: every 1.0.0 setting carried over unchanged (1.0.0 approved by the product owner as the provisional M1 reference, OWNER-004); settings added for M2.1 are engineering-judgement values pending independent review and product-owner approval",
+      "summary": "M2.1 (transfer functions and impulse responses). Superset of 1.0.0 with every 1.0.0 value unchanged; adds measurement_validity.transfer, method_defaults.transfer, the LAB-TF analyzer tolerances, the embedded profile placeholder and the OWNER-005 intentional-characteristics rule. Made the default on development/m2-advanced (decision flagged for independent review)."
     }
   ]
 }

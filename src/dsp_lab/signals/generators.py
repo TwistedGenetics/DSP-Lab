@@ -150,3 +150,59 @@ def dc_signal(n: int, value: float) -> np.ndarray:
 
 def db_to_amplitude(db: float) -> float:
     return 10.0 ** (db / 20.0)
+
+
+# --------------------------------------------------------------------------- M2.1 stimuli
+
+def multisine_components(period: int, k_lo: int = 1, k_hi: int | None = None, *, rms: float = 0.25,
+                         include_dc: bool = False, gap: tuple[int, int] | None = None
+                         ) -> tuple[list[float], list[float]]:
+    """Amplitudes A_k and Schroeder phases phi_k = -pi k (k-1) / K for a
+    flat-spectrum periodic multisine over bins k_lo..k_hi (k_hi defaults to
+    period // 2, the Nyquist bin, which is included as cos(pi n + phi)).
+    ``gap`` = (g_lo, g_hi) leaves bins g_lo..g_hi-1 unexcited. The common
+    amplitude gives the requested RMS. Index k of the returned lists is the bin."""
+    p = int(period)
+    k_hi = p // 2 if k_hi is None else int(k_hi)
+    if not (0 <= k_lo <= k_hi <= p // 2):
+        raise ValueError("bad bin range")
+    ks = [k for k in range(k_lo, k_hi + 1) if not (gap and gap[0] <= k < gap[1])]
+    if include_dc and 0 not in ks:
+        ks = [0] + ks
+    count = len(ks)
+    # mean square: interior bins contribute A^2/2, DC and Nyquist (real, cos phi) contribute A^2 cos^2(phi)
+    amp = [0.0] * (p // 2 + 1)
+    ph = [0.0] * (p // 2 + 1)
+    for k in ks:
+        ph[k] = -math.pi * k * (k - 1) / count if k not in (0, p // 2) else 0.0
+    ms_unit = sum(0.5 if k not in (0, p // 2) else 1.0 for k in ks)
+    a = float(rms) / math.sqrt(ms_unit)
+    for k in ks:
+        amp[k] = a
+    return amp, ph
+
+
+def multisine(n: int, period: int, amplitudes: Sequence[float], phases: Sequence[float], *,
+              delay: float = 0.0, frequency_scale: float = 1.0) -> np.ndarray:
+    """x[m] = sum_k A_k cos(2 pi k s (m - d) / P + phi_k), m = 0..n-1, by direct
+    time-domain summation (no inverse FFT). d is a (fractional) delay in
+    samples; s != 1 models a clock offset."""
+    m = np.arange(_check_n(n), dtype=np.float64) - float(delay)
+    p = float(period)
+    out = np.zeros(m.size)
+    for k, (amp, ph) in enumerate(zip(amplitudes, phases)):
+        if amp != 0.0:
+            out += float(amp) * np.cos(2.0 * math.pi * k * frequency_scale * m / p + float(ph))
+    return out
+
+
+def faded_exponential_sweep(fs: float, n: int, f_start: float, f_end: float, amplitude: float = 1.0,
+                            fade: int = 0) -> np.ndarray:
+    """Exponential sweep with half-Hann fade-in and fade-out of ``fade`` samples
+    (limits the spectral splatter at the band edges)."""
+    x = exponential_sweep(fs, n, f_start, f_end, amplitude)
+    if fade > 0:
+        r = 0.5 - 0.5 * np.cos(math.pi * np.arange(fade, dtype=np.float64) / fade)
+        x[:fade] *= r
+        x[-fade:] *= r[::-1]
+    return x

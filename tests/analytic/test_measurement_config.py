@@ -33,6 +33,7 @@ REPO = Path(__file__).resolve().parents[2]
 # if one of these hashes stops matching, a released configuration was edited.
 RELEASED = {
     "1.0.0": "f4b840f30eb935d1580dc7d1bd90724cff2f31b4ef96ea1a24c4227b9d0d32b5",
+    "2.0.0": "b7d6184b223ce015fc95d062e39f4579a0c3d7b2e2816ff553e46a4c6a1d7a8d",
 }
 
 # Hard-coded defaults of commit 614ab90 (before configuration support), i.e. the
@@ -125,8 +126,18 @@ def test_sections_separate_the_five_threshold_categories():
         assert "requires owner approval" in cfg.get("product_acceptance", "profiles", name, "status")
 
 
-def _used_tolerance_keys() -> set[str]:
-    tree = ast.parse((REPO / "src" / "dsp_lab" / "runner" / "cases.py").read_text(encoding="utf-8"))
+CASE_MODULES = ("cases.py", "cases_m2_1.py")
+
+
+def _used_tolerance_keys(modules=("cases.py",)) -> set[str]:
+    keys = set()
+    for name in modules:
+        keys |= _keys_in(REPO / "src" / "dsp_lab" / "runner" / name)
+    return keys
+
+
+def _keys_in(path: Path) -> set[str]:
+    tree = ast.parse(path.read_text(encoding="utf-8"))
     keys = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
@@ -138,24 +149,32 @@ def _used_tolerance_keys() -> set[str]:
 
 
 def test_analyzer_tolerance_keys_match_the_lab_cases():
+    """1.0.0 holds exactly the tolerances of the M1 cases; the default (2.0.0)
+    holds exactly those of the M1 and M2.1 cases."""
     configured = set(config.load("1.0.0").get("analyzer_tolerances", "values"))
     used = _used_tolerance_keys()
     assert used - configured == set(), "lab cases use tolerances missing from the configuration"
     assert configured - used == set(), "configuration holds analyzer tolerances no case uses"
+    configured2 = set(config.load(None).get("analyzer_tolerances", "values"))
+    used2 = _used_tolerance_keys(CASE_MODULES)
+    assert used2 - configured2 == set(), "lab cases use tolerances missing from the default configuration"
+    assert configured2 - used2 == set(), "default configuration holds analyzer tolerances no case uses"
 
 
 def test_no_numeric_tolerance_literals_remain_in_lab_cases():
     """Every non-exact lab tolerance bound must come from the configuration
     (fixtures that test the policy engine with defective thresholds excepted)."""
-    tree = ast.parse((REPO / "src" / "dsp_lab" / "runner" / "cases.py").read_text(encoding="utf-8"))
     offenders = []
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "T" and len(node.args) > 1:
-            kind, bound = node.args[0], node.args[1]
-            if isinstance(kind, ast.Constant) and kind.value != "exact":
-                if any(isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) for n in ast.walk(bound)):
-                    offenders.append(node.lineno)
-    assert offenders == [], f"literal tolerance bounds at cases.py lines {offenders}"
+    for name in CASE_MODULES:
+        tree = ast.parse((REPO / "src" / "dsp_lab" / "runner" / name).read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "T" \
+                    and len(node.args) > 1:
+                kind, bound = node.args[0], node.args[1]
+                if isinstance(kind, ast.Constant) and kind.value != "exact":
+                    if any(isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) for n in ast.walk(bound)):
+                        offenders.append(f"{name}:{node.lineno}")
+    assert offenders == [], f"literal tolerance bounds at {offenders}"
 
 
 # --------------------------------------------------------------------------- validation
@@ -301,8 +320,11 @@ def test_distortion_and_band_edge_defaults_are_read_at_call_time():
 # --------------------------------------------------------------------------- reports
 
 def test_report_records_the_active_configuration_and_overrides(schema_validator):
+    # M1 regression test, kept unchanged in substance: run under 1.0.0 explicitly
+    # now that the index default is 2.0.0 (M2.1).
     from dsp_lab.reporting.report import build_report
-    with config.overridden({"measurement_validity.latency.max_secondary_ratio": 0.4}):
+    with config.use(config.load("1.0.0")), \
+            config.overridden({"measurement_validity.latency.max_secondary_ratio": 0.4}):
         rep = build_report("latency", [], argv=["latency"], started_utc="2026-11-30T00:00:00Z")
     mc = rep["measurement_config"]
     assert mc["version"] == "1.0.0" and mc["sha256"] == RELEASED["1.0.0"]
@@ -365,3 +387,64 @@ def test_approval_for_different_content_is_rejected(tmp_path, monkeypatch):
     with pytest.raises(MeasurementError) as ei:
         config.load("1.0.0")
     assert ei.value.code == errors.CONFIG_INVALID and "OWNER-004" in ei.value.message
+
+
+# --------------------------------------------------------------------------- 2.0.0 (M2.1)
+
+def _leaves(d, path=()):
+    for k, v in d.items():
+        if isinstance(v, dict):
+            yield from _leaves(v, path + (k,))
+        else:
+            yield path + (k,), v
+
+
+def test_config_2_0_0_is_a_strict_superset_of_1_0_0():
+    """Every 1.0.0 setting exists in 2.0.0 with an identical value, so the M1
+    cases behave identically under both (CI also compares them check by check)."""
+    s1 = dict(_leaves(config.load("1.0.0").data["sections"]))
+    s2 = dict(_leaves(config.load("2.0.0").data["sections"]))
+    assert [k for k, v in s1.items() if k not in s2 or s2[k] != v] == []
+    added = {k for k in s2 if k not in s1}
+    assert any(k[:2] == ("measurement_validity", "transfer") for k in added)
+    assert any(k[:2] == ("method_defaults", "transfer") for k in added)
+
+
+def test_default_configuration_is_2_0_0_and_1_0_0_still_loads():
+    assert config.default_version() == "2.0.0"
+    assert config.load(None).sha256 == RELEASED["2.0.0"]
+    assert config.load("1.0.0").sha256 == RELEASED["1.0.0"]
+
+
+def test_transfer_keys_are_required_from_major_version_2_only(tmp_path):
+    data = json.loads((config.CONFIG_DIR / "measurement-config-2.0.0.json").read_text(encoding="utf-8"))
+    del data["sections"]["measurement_validity"]["transfer"]["min_coherence"]
+    p = tmp_path / "v2.json"
+    p.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(MeasurementError) as ei:
+        config.load(p)
+    assert ei.value.code == errors.CONFIG_INVALID and "min_coherence" in ei.value.message
+    data["version"] = "1.9.0"          # a 1.x file does not need the M2.1 keys
+    p.write_text(json.dumps(data), encoding="utf-8")
+    assert config.load(p).version == "1.9.0"
+
+
+@pytest.mark.parametrize("key,value", [
+    ("excitation_threshold_db", 0.0), ("min_coherence", 1.0), ("max_phase_step_rad", 4.0),
+    ("max_acausal_energy_ratio", 0.0), ("min_valid_bins", 0)])
+def test_out_of_range_transfer_validity_is_rejected(tmp_path, key, value):
+    data = json.loads((config.CONFIG_DIR / "measurement-config-2.0.0.json").read_text(encoding="utf-8"))
+    data["sections"]["measurement_validity"]["transfer"][key] = value
+    p = tmp_path / "v2.json"
+    p.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(MeasurementError) as ei:
+        config.load(p)
+    assert ei.value.code == errors.CONFIG_INVALID
+
+
+def test_2_0_0_carries_all_owner_005_profiles_without_new_targets():
+    pa = config.load("2.0.0").get("product_acceptance")
+    assert set(pa["profiles"]) == {"transparent", "modern", "character", "vintage", "embedded", "hardware"}
+    for name in ("modern", "character", "vintage", "embedded", "hardware"):
+        assert set(pa["profiles"][name]) == {"status"}, "no unapproved targets"
+    assert "not penalised" in pa["intentional_characteristics"]["rule"]

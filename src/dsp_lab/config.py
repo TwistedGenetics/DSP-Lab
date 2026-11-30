@@ -99,6 +99,48 @@ REQUIRED: dict[tuple[str, ...], Any] = {
 }
 
 
+def _in_choices(*choices: str):
+    return lambda v: v in choices
+
+
+# Keys required from a given MAJOR version on (M2.1 added them in 2.0.0). Older
+# released versions are validated against the keys they were released with, so
+# 1.0.0 keeps loading unchanged.
+REQUIRED_FROM_MAJOR: dict[int, dict[tuple[str, ...], Any]] = {
+    2: {
+        ("measurement_validity", "transfer", "excitation_threshold_db"): _in(-300.0, 0.0, hi_open=True),
+        ("measurement_validity", "transfer", "response_null_db"): _in(-400.0, 0.0, hi_open=True),
+        ("measurement_validity", "transfer", "min_valid_bins"): _int_in(1, 10 ** 9),
+        ("measurement_validity", "transfer", "min_snr_db"): _in(-100.0, 300.0),
+        ("measurement_validity", "transfer", "min_coherence"): _in(0.0, 1.0, lo_open=True, hi_open=True),
+        ("measurement_validity", "transfer", "max_period_deviation_db"): _in(-400.0, 0.0),
+        ("measurement_validity", "transfer", "capture_tail_max_db"): _in(-400.0, 0.0),
+        ("measurement_validity", "transfer", "tail_above_noise_max_db"): _in(0.0, 100.0),
+        ("measurement_validity", "transfer", "max_acausal_energy_ratio"): _in(0.0, 1.0, lo_open=True),
+        ("measurement_validity", "transfer", "max_level_deviation"): _in(0.0, 1e3, lo_open=True),
+        ("measurement_validity", "transfer", "max_repeat_deviation"): _in(0.0, 1e3, lo_open=True),
+        ("measurement_validity", "transfer", "max_phase_step_rad"): _in(0.0, math.pi, lo_open=True, hi_open=True),
+        ("method_defaults", "transfer", "group_delay_method"): _in_choices("phase-difference", "ir-ramp"),
+        ("method_defaults", "transfer", "regularization_beta"): _in(0.0, 1.0),
+        ("method_defaults", "transfer", "tail_fraction"): _in(0.0, 0.5, lo_open=True),
+        ("method_defaults", "transfer", "acausal_guard_ms"): _in(0.0, 1000.0),
+        ("method_defaults", "transfer", "warmup_periods"): _int_in(1, 100),
+        ("method_defaults", "transfer", "welch_segment"): _int_in(8, 1 << 24),
+        ("method_defaults", "transfer", "welch_overlap"): _in(0.0, 1.0, hi_open=True),
+    },
+}
+
+
+def required_keys(version: str) -> dict[tuple[str, ...], Any]:
+    """All keys (with range checks) that a configuration of ``version`` must hold."""
+    major = int(version.split(".")[0])
+    out = dict(REQUIRED)
+    for m, keys in sorted(REQUIRED_FROM_MAJOR.items()):
+        if major >= m:
+            out.update(keys)
+    return out
+
+
 def canonical_sha256(data: Any) -> str:
     """SHA-256 of the canonical JSON form (sorted keys, compact separators,
     UTF-8). Independent of whitespace and line endings (git autocrlf)."""
@@ -218,7 +260,7 @@ def _validate(data: Any, source: str) -> None:
     missing = [s for s in SECTIONS if s not in sections]
     if missing:
         raise bad(f"missing sections {missing}")
-    for path, ok in REQUIRED.items():
+    for path, ok in required_keys(data["version"]).items():
         try:
             v = _get(sections, path)
         except KeyError:

@@ -1377,3 +1377,7 @@ def thd_full_band_estimate_labels() -> CaseBody:
                     measurements={"contamination_low": low.excluded_harmonics_noise_contamination,
                                   "contamination_high": high.excluded_harmonics_noise_contamination,
                                   "noise_ratio_low_over_expected": low.excluded_harmonics_noise_power_ratio / e_noise})
+
+
+# M2.1 cases (transfer functions and impulse responses) register into the same registry.
+from dsp_lab.runner import cases_m2_1 as _cases_m2_1  # noqa: E402,F401
