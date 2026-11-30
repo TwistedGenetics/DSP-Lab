@@ -1,0 +1,33 @@
+{
+  "before": {
+    "file": "/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/dsp-lab-pre-config-tw17_nvg/validate-lab-pre-config.json",
+    "commit": "614ab9054a2ce95536d663688dadac5842984917",
+    "platform": "darwin-arm64",
+    "schema_version": "dsp-lab.report/1"
+  },
+  "after": {
+    "file": "results/m1/darwin-arm64/validate-lab.json",
+    "commit": "422c3e0f8b93f1c3125be701ea31e55cef3f5ffa",
+    "platform": "darwin-arm64",
+    "schema_version": "dsp-lab.report/2",
+    "measurement_config": {
+      "config_id": "dsp-lab-m1",
+      "version": "1.0.0",
+      "sha256": "f4b840f30eb935d1580dc7d1bd90724cff2f31b4ef96ea1a24c4227b9d0d32b5"
+    }
+  },
+  "checks_before": 264,
+  "checks_after": 296,
+  "checks_compared": 264,
+  "checks_with_changed_tolerance_expected_or_verdict": 0,
+  "missing_in_after": [],
+  "changed": [],
+  "cases_added_in_after": [
+    "LAB-FFT-008",
+    "LAB-THD-008"
+  ],
+  "numeric_measurements_compared": 165,
+  "max_abs_measured_difference": 0.0,
+  "method": "validate-lab of commit 614ab9054a2ce95536d663688dadac5842984917 (temporary git worktree, PYTHONPATH) and of the current code, same interpreter and dependencies, same machine",
+  "old_code_imported_from": "worktree of 614ab9054a2ce95536d663688dadac5842984917"
+}
