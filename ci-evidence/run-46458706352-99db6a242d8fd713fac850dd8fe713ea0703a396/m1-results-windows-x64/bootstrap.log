@@ -1,0 +1,30 @@
+**********************
+PowerShell transcript start
+Start time: 20261130161021
+Username: runnervmmklod\runneradmin
+RunAs User: runnervmmklod\runneradmin
+Configuration Name: 
+Machine: runnervmmklod (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\effe7a0d-0b90-4134-98c3-1282191197bb.ps1'
+Process ID: 1564
+PSVersion: 7.6.10
+PSEdition: Core
+GitCommitId: 7.6.10
+OS: Microsoft Windows 10.0.20348
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is bootstrap.log
+
+
+
+
+
+
+**********************
+PowerShell transcript end
+End time: 20261130161041
+**********************
