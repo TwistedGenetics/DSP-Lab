@@ -106,6 +106,33 @@ def gaussian_burst(fs: float, n: int, center: float, sigma: float, carriers_hz: 
     return env * s
 
 
+def gaussian_chirp(fs: float, n: int, center: float, sigma: float, f_start: float, f_end: float,
+                   amplitude: float = 1.0, delay: float = 0.0) -> np.ndarray:
+    """Broadband band-limited pulse: Gaussian envelope exp(-t^2/(2 sigma^2)) times a
+    linear chirp whose instantaneous frequency moves from f_start (t = -3 sigma) to
+    f_end (t = +3 sigma); t = n - center - delay in samples. Like gaussian_burst,
+    a different ``delay`` gives an exactly (fractionally) delayed copy, provided the
+    spectrum is negligible at Fs/2. Its autocorrelation has a single narrow peak
+    (pulse compression), unlike a sparse multi-carrier burst."""
+    fs = _check_fs(fs)
+    t = np.arange(_check_n(n), dtype=np.float64) - float(center) - float(delay)
+    fc = 0.5 * (f_start + f_end)
+    k = (f_end - f_start) / (6.0 * float(sigma))  # Hz per sample
+    phase = 2.0 * np.pi * (fc * t + 0.5 * k * t * t) / fs
+    return amplitude * np.exp(-0.5 * (t / float(sigma)) ** 2) * np.cos(phase)
+
+
+def exponential_sweep(fs: float, n: int, f_start: float, f_end: float, amplitude: float = 1.0) -> np.ndarray:
+    """Exponential (log) sine sweep over n samples (Farina form):
+    x = A sin(2 pi f1 T / ln(f2/f1) * (exp(t ln(f2/f1) / T) - 1)), t = k/Fs, T = n/Fs."""
+    fs = _check_fs(fs)
+    n = _check_n(n)
+    t = np.arange(n, dtype=np.float64) / fs
+    T = n / fs
+    r = math.log(f_end / f_start)
+    return amplitude * np.sin(2.0 * np.pi * f_start * T / r * (np.exp(t * r / T) - 1.0))
+
+
 def white_noise(n: int, rms: float, seed: int) -> np.ndarray:
     """Seeded Gaussian white noise (NumPy PCG64 via default_rng). Deterministic
     for a given NumPy version; the expected value of its power is rms^2."""
