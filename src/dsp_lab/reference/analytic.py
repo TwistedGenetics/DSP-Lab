@@ -193,3 +193,112 @@ def weighted_sine_fit_frequency_std_hz(amplitude: float, frequency: float, phase
     Minv = np.linalg.inv(M)
     cov = Minv @ S @ Minv * sigma * sigma
     return math.sqrt(cov[3, 3]) * fs / (2.0 * math.pi)
+
+
+# --- references added for the M1 independent review (LAB-M1-002, -005, -006) ---
+
+def allpass1_impulse_response(a: float, n: int) -> np.ndarray:
+    """First-order all-pass H(z) = (a + z^-1) / (1 + a z^-1): h[0] = a,
+    h[k] = (1 - a^2) (-a)^(k-1) for k >= 1 (closed form, |a| < 1)."""
+    h = np.empty(n, dtype=np.float64)
+    h[0] = a
+    if n > 1:
+        h[1:] = (1.0 - a * a) * (-a) ** np.arange(0, n - 1, dtype=np.float64)
+    return h
+
+
+def allpass1_response(a: float, omega: np.ndarray) -> np.ndarray:
+    """H(e^{jw}) = (a + e^{-jw}) / (1 + a e^{-jw}); |H| = 1, group delay
+    (1 - a^2) / (1 + 2 a cos w + a^2) samples (dispersive)."""
+    z = np.exp(-1j * np.asarray(omega, dtype=np.float64))
+    return (a + z) / (1.0 + a * z)
+
+
+def pure_delay_fit_from_response(H: np.ndarray, omega: np.ndarray, lag: int, threshold_db: float = -20.0
+                                 ) -> tuple[float, float]:
+    """Definition of the latency pure-delay fit applied to a closed-form response:
+    phi = angle(H e^{j w lag}) over bins with |H| >= max|H| 10^(thr/20) (excluding the
+    first and last), weights |H|; d = -sum w omega phi / sum w omega^2;
+    residual = sqrt(sum w (phi + omega d)^2 / sum w). Returns (d, residual)."""
+    Hs = np.asarray(H)[1:-1] * np.exp(1j * np.asarray(omega)[1:-1] * lag)
+    om = np.asarray(omega)[1:-1]
+    mag = np.abs(Hs)
+    sel = mag >= mag.max() * 10.0 ** (threshold_db / 20.0)
+    phi, om, wt = np.angle(Hs[sel]), om[sel], mag[sel]
+    d = -math.fsum(wt * om * phi) / math.fsum(wt * om * om)
+    res = math.sqrt(math.fsum(wt * (phi + om * d) ** 2) / math.fsum(wt))
+    return d, res
+
+
+def hann_energy_outside(half_width_bins: int, n: int = 512, steps: int = 21) -> float:
+    """Largest fraction of a tone's Hann-windowed energy that falls outside
+    +/-half_width bins of the nearest bin, over fractional tone positions 0..0.5,
+    by direct DFT (independent of the analyzers' FFT)."""
+    m = np.arange(n)
+    w = 0.5 - 0.5 * np.cos(2.0 * np.pi * m / n)
+    k0 = n // 4
+    worst = 0.0
+    for d in np.linspace(0.0, 0.5, steps):
+        x = np.cos(2.0 * np.pi * (k0 + d) * m / n) * w
+        X = np.abs(direct_dft(x)[1: n // 2]) ** 2
+        c = int(round(k0 + d)) - 1
+        inside = math.fsum(X[c - half_width_bins: c + half_width_bins + 1])
+        worst = max(worst, 1.0 - inside / math.fsum(X))
+    return worst
+
+
+def band_edge_weights(n: int, fs: float, f_lo: float, f_hi: float, edge: str) -> np.ndarray:
+    """Per-bin weights of the band-power estimator definition: 'inclusive' = 1 for
+    f_lo <= f_k <= f_hi; 'fractional' = overlap of [f_k - df/2, f_k + df/2]
+    (clipped to [0, Fs/2]) with the band, divided by the clipped interval width."""
+    df = fs / n
+    f = np.arange(n // 2 + 1) * df
+    if edge == "inclusive":
+        return ((f >= f_lo) & (f <= f_hi)).astype(np.float64)
+    lo = np.maximum(f - df / 2, 0.0)
+    hi = np.minimum(f + df / 2, fs / 2)
+    ov = np.clip(np.minimum(hi, f_hi) - np.maximum(lo, f_lo), 0.0, None)
+    return ov / (hi - lo)
+
+
+def white_noise_band_power_stats(n: int, fs: float, sigma: float, f_lo: float, f_hi: float, edge: str,
+                                 coefficients: Sequence[float] = HANN) -> tuple[float, float]:
+    """Exact mean and (interior-bin) variance of the windowed-PSD band-power
+    estimator for white Gaussian noise of variance sigma^2, for a periodic
+    cosine-sum window with the given coefficients. With
+    c_k = 2 * weight_k * df / (Fs S2) on interior bins (no doubling at DC/Nyquist),
+    B = sum c_k |X_k|^2, E|X_k|^2 = sigma^2 S2 and
+    cov(|X_k|^2, |X_k'|^2) = sigma^4 |W2(k - k')|^2 with W2(d) = sum_n w[n]^2 e^{-j 2 pi d n / N},
+    which vanishes for |d| > 2J (J = number of cosine terms). Terms coupling k with
+    -k' are ignored (they vanish away from DC and Nyquist). The mean is exact for
+    any band; it does not depend on the window."""
+    m = np.arange(n)
+    w = np.zeros(n)
+    for j, a in enumerate(coefficients):
+        w += ((-1.0) ** j) * a * np.cos(2.0 * np.pi * ((j * m) % n) / n)
+    s2 = math.fsum(w * w)
+    wt = band_edge_weights(n, fs, f_lo, f_hi, edge)
+    df = fs / n
+    c = 2.0 * wt * df / (fs * s2)
+    c[0] = wt[0] * df / (fs * s2)
+    c[-1] = wt[-1] * df / (fs * s2)
+    mean = math.fsum(c) * sigma * sigma * s2
+    w2 = w * w
+    span = 2 * (len(coefficients) - 1)
+    lags = np.arange(-span, span + 1)
+    W2 = np.array([abs(complex(math.fsum(w2 * np.cos(2 * np.pi * d * m / n)),
+                               -math.fsum(w2 * np.sin(2 * np.pi * d * m / n)))) for d in lags])
+    idx = np.flatnonzero(c)
+    var = 0.0
+    for k in idx:
+        for d, v in zip(lags, W2):
+            k2 = k + d
+            if 0 <= k2 < c.size:
+                var += c[k] * c[k2] * v * v
+    return mean, var * sigma ** 4
+
+
+def hann_white_noise_band_power_stats(n: int, fs: float, sigma: float, f_lo: float, f_hi: float, edge: str
+                                      ) -> tuple[float, float]:
+    """Hann case of :func:`white_noise_band_power_stats`."""
+    return white_noise_band_power_stats(n, fs, sigma, f_lo, f_hi, edge, HANN)
