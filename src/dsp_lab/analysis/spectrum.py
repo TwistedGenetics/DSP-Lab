@@ -6,7 +6,19 @@ Definitions implemented exactly as specified:
 * one-sided peak amplitude = 2|X[k]|/sum(w), except DC and Nyquist: |X[k]|/sum(w)
 * ENBW = Fs * sum(w^2) / sum(w)^2  (Hz);  in bins: N * sum(w^2) / sum(w)^2
 * PSD = |X[k]|^2 / (Fs * sum(w^2)), interior bins doubled (one-sided);
-  band power = sum(PSD over band) * bin width.
+  band power = sum(PSD over band) * bin width, with an explicit band-edge rule
+  (LAB-M1-006):
+  - edge="fractional" (default): bin k represents [f_k - df/2, f_k + df/2]
+    (clipped to [0, Fs/2]); it contributes PSD_k * df * (overlap with the band /
+    bin interval width). For white noise E[PSD_k] = 2 sigma^2 / Fs for every
+    window, so the expected band power is exactly sigma^2 (f_hi - f_lo) / (Fs/2)
+    (unbiased). A tone exactly on an edge is counted half (Hann: 1/6 + 4/6*1/2).
+  - edge="inclusive" (M1 behaviour): sum of bins with f_lo <= f_k <= f_hi.
+    Bias for white noise = n_bins * df / (f_hi - f_lo) - 1, up to +/- 1 bin of the
+    band width (e.g. +10 % for a 10-bin band whose edges fall on bin centres).
+  Neither rule can resolve a tone within the window main lobe of an edge
+  (rectangular +/-1 bin plus 1/d^2 leakage, Hann +/-2, Blackman-Harris +/-4);
+  see results/m1/review/band_power_characterization.md.
 
 Windows are periodic (DFT-even) cosine sums, w[n] = sum_j (-1)^j a_j cos(2 pi j n / N),
 with the cosine argument reduced exactly with integer arithmetic.
@@ -39,6 +51,8 @@ COSINE_SUM_COEFFICIENTS: dict[str, tuple[float, ...]] = {
 }
 
 WINDOW_NAMES = tuple(COSINE_SUM_COEFFICIENTS)
+EDGE_MODES = ("fractional", "inclusive")
+DEFAULT_EDGE_MODE = "fractional"
 
 
 def window(name: str, n: int) -> np.ndarray:
@@ -158,15 +172,26 @@ def power_spectral_density(x: Any, fs: float, window_name: str = "hann") -> Spec
     )
 
 
-def band_power(psd: Spectrum, f_lo: float, f_hi: float) -> float:
-    """Integrate a one-sided PSD over bins with f_lo <= f <= f_hi (inclusive)."""
+def band_power(psd: Spectrum, f_lo: float, f_hi: float, edge: str = DEFAULT_EDGE_MODE) -> float:
+    """Integrate a one-sided PSD over [f_lo, f_hi] Hz with the stated edge rule."""
     if psd.kind != "psd":
         raise MeasurementError(errors.BAD_ARGUMENT, "band_power requires a PSD, not an amplitude spectrum")
     if not (np.isfinite(f_lo) and np.isfinite(f_hi)) or f_lo < 0 or f_hi <= f_lo:
         raise MeasurementError(errors.BAD_ARGUMENT, f"invalid band [{f_lo}, {f_hi}] Hz")
+    if edge not in EDGE_MODES:
+        raise MeasurementError(errors.BAD_ARGUMENT, f"unknown band edge mode {edge!r}; choose from {EDGE_MODES}")
     f = psd.frequencies_hz
-    mask = (f >= f_lo) & (f <= f_hi)
-    return float(np.sum(psd.values[mask]) * psd.bin_width_hz)
+    df = psd.bin_width_hz
+    if edge == "inclusive":
+        mask = (f >= f_lo) & (f <= f_hi)
+        return float(np.sum(psd.values[mask]) * df)
+    nyq = psd.sample_rate / 2.0
+    b_lo = np.maximum(f - df / 2.0, 0.0)
+    b_hi = np.minimum(f + df / 2.0, nyq)
+    width = b_hi - b_lo
+    overlap = np.clip(np.minimum(b_hi, f_hi) - np.maximum(b_lo, f_lo), 0.0, None)
+    frac = np.where(width > 0, overlap / np.where(width > 0, width, 1.0), 0.0)
+    return float(np.sum(psd.values * frac) * df)
 
 
 def peak(spec: Spectrum, f_min: float | None = None, f_max: float | None = None) -> tuple[int, float, float]:
