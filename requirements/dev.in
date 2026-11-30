@@ -1,0 +1,19 @@
+# DSP-Lab development/test pins (exact), including every transitive dependency
+# for CPython 3.13 on macOS arm64, Windows x64 and Linux x64. Input to
+# scripts/deps/generate_hashed_locks.py -> requirements/dev.lock.txt.
+-r runtime.in
+# test runner
+pytest==9.1.1
+iniconfig==2.3.0
+packaging==26.3
+pluggy==1.6.0
+pygments==2.21.0
+colorama==0.4.6 ; sys_platform == "win32"
+# JSON schema validation of reports (tests only)
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.6.3
+attrs==26.1.0
+# build backend used with --no-build-isolation for the editable install
+setuptools==84.2.1

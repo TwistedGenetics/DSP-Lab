@@ -1,0 +1,4 @@
+# DSP-Lab runtime pins (exact). Input to scripts/deps/generate_hashed_locks.py,
+# which writes requirements/runtime.lock.txt with SHA-256 hashes from PyPI.
+numpy==2.5.3
+scipy==1.18.1
