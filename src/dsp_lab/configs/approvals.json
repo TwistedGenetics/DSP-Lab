@@ -10,6 +10,15 @@
       "decided_by": "Product owner (Twisted Genetics)",
       "status": "approved by the product owner as the provisional M1 reference configuration (OWNER-004, 2026-11-30); values remain provisional engineering settings, not standards",
       "record": "docs/governance/OWNER_DECISIONS.md#owner-004--measurement-configuration"
+    },
+    {
+      "version": "2.0.0",
+      "sha256": "b7d6184b223ce015fc95d062e39f4579a0c3d7b2e2816ff553e46a4c6a1d7a8d",
+      "decision": "OWNER-015, OWNER-016",
+      "date": "2026-11-30",
+      "decided_by": "Product owner (Twisted Genetics)",
+      "status": "approved by the product owner as the M2 development default configuration (OWNER-015, 2026-11-30); M2.1 validity thresholds accepted provisionally pending measurement uncertainty analysis (OWNER-016); values remain provisional engineering settings, not standards",
+      "record": "docs/governance/OWNER_DECISIONS.md#decisions-owner-015-to-owner-020-m21-engineering-decisions-d1-to-d6"
     }
   ]
 }

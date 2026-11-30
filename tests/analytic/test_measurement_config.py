@@ -448,3 +448,16 @@ def test_2_0_0_carries_all_owner_005_profiles_without_new_targets():
     for name in ("modern", "character", "vintage", "embedded", "hardware"):
         assert set(pa["profiles"][name]) == {"status"}, "no unapproved targets"
     assert "not penalised" in pa["intentional_characteristics"]["rule"]
+
+
+def test_owner_approval_of_2_0_0_is_recorded_without_touching_the_released_configuration():
+    """OWNER-015/016: 2.0.0 approved as the M2 development default (thresholds provisional),
+    recorded in approvals.json; the file and its index entry keep the released hash."""
+    entry = next(e for e in config.read_index()["versions"] if e["version"] == "2.0.0")
+    assert entry["sha256"] == RELEASED["2.0.0"]
+    raw = json.loads((config.CONFIG_DIR / "measurement-config-2.0.0.json").read_text(encoding="utf-8"))
+    assert config.canonical_sha256(raw) == RELEASED["2.0.0"]
+    decision = next(d for d in config.read_approvals() if d["version"] == "2.0.0")
+    assert decision["sha256"] == RELEASED["2.0.0"] and "OWNER-015" in decision["decision"]
+    cfg = config.load("2.0.0")
+    assert "OWNER-015" in cfg.status and "provisionally" in cfg.status and cfg.sha256 == RELEASED["2.0.0"]

@@ -4,7 +4,7 @@ Every number that decides a DSP-Lab result lives in one **versioned measurement 
 
 Status:
 - **1.0.0** (M1): approved by the product owner as the provisional M1 reference (OWNER-004; recorded in `approvals.json`; file and hash unchanged). Its values are engineering settings, not industry standards.
-- **2.0.0** (M2.1, on `development/m2-advanced`): a strict superset of 1.0.0. It is provisional, pending independent review and owner approval. It is the index default **on the development branch only**; see "Version 2.0.0" below for that pending decision.
+- **2.0.0** (M2.1, on `development/m2-advanced`): a strict superset of 1.0.0. **Approved by the product owner as the M2 development default (OWNER-015)**; its M2.1 validity thresholds are accepted provisionally, pending measurement uncertainty analysis (OWNER-016). The approval is recorded in `approvals.json`; the file and its hash are unchanged.
 
 ## Files
 
@@ -150,7 +150,7 @@ File `measurement-config-2.0.0.json`, SHA-256 `b7d6184b223ce015fc95d062e39f4579a
 
 Unchanged from 1.0.0: `regression_comparison` (no baselines exist), `platform_numerical`, and every M1 value. Report schema `dsp-lab.report/2` is unchanged. The `transfer` command emits an `analyse`-type report, with array artifacts listed in `measurements.artifacts`.
 
-**Default version — pending owner decision.** Step 5 below says the index default changes only with owner approval. On `development/m2-advanced` the default was moved to 2.0.0 so that `validate-lab` runs the M1 and M2.1 cases together without extra arguments. That departs from step 5 until the owner decides. The change is confined to the development branch and reaches `main` only through an owner-approved merge. The alternative is to keep 1.0.0 as the default and run M2.1 with `--config 2.0.0` (CI scripts and the pytest harness would pass it explicitly). The M2.1 completion report lists this as decision D1.
+**Default version — decided.** On `development/m2-advanced` the default was moved to 2.0.0 so that `validate-lab` runs the M1 and M2.1 cases together. This departed from step 5 below until the product owner approved it as the M2 development default on 2026-11-30 (OWNER-015, decision D1). The approval is recorded in `approvals.json`.
 
 ## Using a configuration
 

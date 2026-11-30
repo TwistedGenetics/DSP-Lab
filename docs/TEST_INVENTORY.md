@@ -131,7 +131,7 @@ Analytic: 60; negative (defective input, device or threshold): 35.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 23 (187 test functions)
+## pytest modules: 23 (188 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -139,7 +139,7 @@ Analytic: 60; negative (defective input, device or threshold): 35.
 | `tests/analytic/test_band_power_endpoints.py` | 8 | Band power at the spectrum endpoints (M1 acceptance response, additional |
 | `tests/analytic/test_fundamental_inference.py` | 10 | LAB-M1-001: dominant frequency vs inferred musical fundamental. |
 | `tests/analytic/test_lab_registry_analytic.py` | 2 | Every analytic lab case (LAB-*-NNN) must PASS against its independent reference. |
-| `tests/analytic/test_measurement_config.py` | 26 | LAB-M1-012: versioned measurement configuration. |
+| `tests/analytic/test_measurement_config.py` | 27 | LAB-M1-012: versioned measurement configuration. |
 | `tests/analytic/test_reference_independence.py` | 1 | dsp_lab.reference must not depend on the analyzers it is used to check. |
 | `tests/analytic/test_reference_selfcheck.py` | 8 | Check the closed-form references themselves against brute-force summation |
 | `tests/analytic/test_thd_order_limit.py` | 9 | LAB-M1-005: limited-order THD is labelled as such and the excluded orders are reported. |

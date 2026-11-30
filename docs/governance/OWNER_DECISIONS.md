@@ -21,6 +21,19 @@ The product owner (Twisted Genetics) decides product direction, licensing, liste
 | OWNER-013 | Review every third-party component before integration (GPL/AGPL, JUCE, Pedalboard, pluginval, Rubber Band, embedded libraries, wheel-bundled native libraries, plugin SDKs, redistribution). No GPL/AGPL source in proprietary components without an approved licensing assessment. **Separate-process integration must not be assumed to resolve licensing obligations automatically.** | `docs/THIRD_PARTY_LICENSES.md` revised: the Pedalboard and pluginval rows now state that a process boundary is not assumed to resolve obligations and that each case needs an approved assessment. The M2 plan carries a licence gate per stage. | Implemented at M1 closure |
 | OWNER-014 | DSP-Lab is an internal engineering application. Do not publish, commercially distribute or release its source or binaries. Commercialisation is a separate decision. | Repository stays private. No package uploads (`Private :: Do Not Upload`). Tags are internal checkpoints in the private repository; no GitHub Release, package or binary is published. | In force |
 
+## Decisions OWNER-015 to OWNER-020: M2.1 engineering decisions D1 to D6
+
+**Source:** product-owner message of 2026-11-30, 19:56 UTC: "As product owner, I approve ChatGPT's recommendations for engineering decisions D1 through D6". The decisions are those listed in `docs/reports/M2_1_COMPLETION_REPORT.md` §8 (source `eec62d4`). ChatGPT's recommendation document itself had not been received by the implementer when these entries were made; the wording below is the owner's.
+
+| ID | Decision (owner's wording) | Implementation | Status |
+|---|---|---|---|
+| OWNER-015 (D1) | Configuration 2.0.0 approved as the M2 development default. | `index.json` default 2.0.0 (unchanged since `f1cd461`). Approval recorded in `src/dsp_lab/configs/approvals.json`, apart from the file and its index entry, which are unchanged (as OWNER-004). The departure from procedure step 5 noted as LIM-50 is resolved. | Implemented |
+| OWNER-016 (D2) | Accept the validity thresholds provisionally, pending measurement uncertainty analysis. | The M2.1 `measurement_validity.transfer` settings of 2.0.0 stay as released. LIM-40 remains open until M2.10 (uncertainty budget). The status is recorded with the 2.0.0 approval. | In force (provisional) |
+| OWNER-017 (D3) | Retain existing test identifiers. | LAB-TF-001…025 and LAB-TF-N01…N05 unchanged; LIM-51 closed as a documented convention. | In force |
+| OWNER-018 (D4) | Keep sweep harmonic detection opt-in. | `dsp-lab transfer --sweep-harmonics` stays opt-in; LIM-41 remains open (noise-sensitive test). | In force |
+| OWNER-019 (D5) | Retain report schema 2 unless a documented technical requirement demands a revision. | `dsp-lab.report/2` unchanged; the `transfer` command keeps the `analyse` report type. | In force |
+| OWNER-020 (D6) | Report both group-delay methods where applicable, with explicit validity limitations. | Requires a change to the `transfer` command and records (today one method per run). Implemented with the corrective actions that follow the M2.1 review. | Pending implementation |
+
 ## Decisions recorded before OWNER-001
 
 | Date | Decision | Source |
