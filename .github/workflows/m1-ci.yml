@@ -1,0 +1,62 @@
+# M1 exit criterion: fresh install from the lock files and reproducible
+# self-tests on macOS Apple Silicon and Windows x64 (Linux x64 as portable
+# core CI). Failures are never masked: any FAIL/ERROR fails the job.
+name: m1-core
+
+on:
+  push:
+    branches: ["development/**", "main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  m1:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14          # Apple Silicon (arm64)
+            label: macos-arm64
+            expect_machine: arm64
+          - os: windows-2022      # x64
+            label: windows-x64
+            expect_machine: AMD64
+          - os: ubuntu-24.04      # x64, portable core
+            label: linux-x64
+            expect_machine: x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Verify interpreter architecture
+        shell: bash
+        run: |
+          python -c "import platform, sys; m = platform.machine(); print(sys.version, m); sys.exit(0 if m == '${{ matrix.expect_machine }}' else 1)"
+      - name: Fresh install from lock (macOS / Linux)
+        if: runner.os != 'Windows'
+        run: PYTHON="$(command -v python)" scripts/bootstrap.sh
+      - name: Fresh install from lock (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\scripts\bootstrap.ps1 -Python python
+      - name: M1 checks (macOS / Linux)
+        if: runner.os != 'Windows'
+        run: scripts/run_m1_checks.sh
+      - name: M1 checks (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\scripts\run_m1_checks.ps1
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m1-results-${{ matrix.label }}
+          path: results/m1/
+          if-no-files-found: error
