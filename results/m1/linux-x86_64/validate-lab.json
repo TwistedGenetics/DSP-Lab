@@ -1,8 +1,8 @@
 {
   "schema_version": "dsp-lab.report/1",
   "report_type": "validate-lab",
-  "created_utc": "2026-11-30T13:40:14Z",
-  "started_utc": "2026-11-30T13:40:02Z",
+  "created_utc": "2026-11-30T14:51:14Z",
+  "started_utc": "2026-11-30T14:50:54Z",
   "tool": {
     "name": "dsp-lab",
     "version": "0.2.0.dev0"
@@ -10,7 +10,7 @@
   "environment": {
     "lab_version": "0.2.0.dev0",
     "lab_revision": {
-      "commit": "670814c88291fb6a5e0adb617ed82d3402c51173",
+      "commit": "614ab9054a2ce95536d663688dadac5842984917",
       "branch": "development/m1-core",
       "working_tree": "clean"
     },
@@ -56,9 +56,9 @@
     ]
   },
   "summary": {
-    "total": 46,
+    "total": 63,
     "counts": {
-      "PASS": 46,
+      "PASS": 63,
       "FAIL": 0,
       "SKIP": 0,
       "ERROR": 0,
@@ -73,9 +73,7 @@
       "title": "FFT equals independent direct DFT (even and odd N)",
       "area": "FFT",
       "kind": "analytic",
-      "dsp_ids": [
-        "DSP-001"
-      ],
+      "dsp_ids": [],
       "provenance": "reference.analytic.direct_dft (naive O(N^2) summation)",
       "mandatory": true,
       "verdict": "PASS",
@@ -156,16 +154,14 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.012715
+      "duration_s": 0.013988
     },
     {
       "test_id": "LAB-FFT-002",
       "title": "FFT of off-bin cosine equals closed-form Dirichlet kernel (all bins)",
       "area": "FFT",
       "kind": "analytic",
-      "dsp_ids": [
-        "DSP-001"
-      ],
+      "dsp_ids": [],
       "provenance": "reference.analytic.dft_of_cosine (closed form)",
       "mandatory": true,
       "verdict": "PASS",
@@ -212,16 +208,14 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.000572
+      "duration_s": 0.000604
     },
     {
       "test_id": "LAB-FFT-003",
       "title": "Window sums, coherent gain and ENBW equal cosine-sum closed forms",
       "area": "FFT",
       "kind": "analytic",
-      "dsp_ids": [
-        "DSP-001"
-      ],
+      "dsp_ids": [],
       "provenance": "reference.analytic.cosine_sum_window_sums / enbw_bins; Harris (1978) BH4 coefficients",
       "mandatory": true,
       "verdict": "PASS",
@@ -630,16 +624,14 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.003538
+      "duration_s": 0.003818
     },
     {
       "test_id": "LAB-FFT-004",
       "title": "Windows equal SciPy's independent periodic window implementations",
       "area": "FFT",
       "kind": "analytic",
-      "dsp_ids": [
-        "DSP-001"
-      ],
+      "dsp_ids": [],
       "provenance": "scipy.signal.windows (sym=False), independent implementation",
       "mandatory": true,
       "verdict": "PASS",
@@ -811,16 +803,14 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.001625
+      "duration_s": 0.001749
     },
     {
       "test_id": "LAB-FFT-005",
       "title": "Amplitude spectrum scaling: interior, DC and Nyquist bins",
       "area": "FFT",
       "kind": "analytic",
-      "dsp_ids": [
-        "DSP-001"
-      ],
+      "dsp_ids": [],
       "provenance": "construction: coherent sine amplitude, constant DC, alternating Nyquist sequence",
       "mandatory": true,
       "verdict": "PASS",
@@ -1010,16 +1000,14 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.014083
+      "duration_s": 0.015992
     },
     {
       "test_id": "LAB-FFT-006",
       "title": "PSD normalisation: Parseval (rectangular) and coherent sine power (Hann)",
       "area": "FFT",
       "kind": "analytic",
-      "dsp_ids": [
-        "DSP-009"
-      ],
+      "dsp_ids": [],
       "provenance": "Parseval's theorem; A^2/2 for a sine",
       "mandatory": true,
       "verdict": "PASS",
@@ -1124,7 +1112,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.004717
+      "duration_s": 0.005946
     },
     {
       "test_id": "LAB-LVL-001",
@@ -1178,7 +1166,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.000916
+      "duration_s": 0.000978
     },
     {
       "test_id": "LAB-LVL-002",
@@ -1235,7 +1223,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.000964
+      "duration_s": 0.001025
     },
     {
       "test_id": "LAB-LVL-003",
@@ -1348,7 +1336,7 @@
         "Sample peak is reported; true peak (DSP-023) is not implemented in M1."
       ],
       "error": null,
-      "duration_s": 0.00018
+      "duration_s": 0.000259
     },
     {
       "test_id": "LAB-LVL-004",
@@ -1534,7 +1522,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.001041
+      "duration_s": 0.001161
     },
     {
       "test_id": "LAB-LVL-005",
@@ -1589,7 +1577,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.000898
+      "duration_s": 0.001006
     },
     {
       "test_id": "LAB-FRQ-001",
@@ -1801,7 +1789,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.21472
+      "duration_s": 0.26443
     },
     {
       "test_id": "LAB-FRQ-002",
@@ -1809,8 +1797,7 @@
       "area": "FRQ",
       "kind": "analytic",
       "dsp_ids": [
-        "DSP-012",
-        "DSP-019"
+        "DSP-012"
       ],
       "provenance": "construction",
       "mandatory": true,
@@ -1990,7 +1977,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.214711
+      "duration_s": 0.267188
     },
     {
       "test_id": "LAB-FRQ-003",
@@ -2326,7 +2313,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.212583
+      "duration_s": 0.263927
     },
     {
       "test_id": "LAB-FRQ-004",
@@ -2417,7 +2404,7 @@
       },
       "notes": [],
       "error": null,
-      "duration_s": 0.106284
+      "duration_s": 0.119443
     },
     {
       "test_id": "LAB-FRQ-005",
@@ -2451,7 +2438,7 @@
           "metric": "harmonic-rich, default Hann-weighted one-tone fit",
           "unit": "cents",
           "measured": {
-            "value": 8.871441222377579e-08,
+            "value": 8.960393969530931e-08,
             "value_status": "finite"
           },
           "expected": {
@@ -2459,7 +2446,7 @@
             "value_status": "finite"
           },
           "deviation": {
-            "value": 8.871441222377579e-08,
+            "value": 8.960393969530931e-08,
             "value_status": "finite"
           },
           "tolerance": {
@@ -2471,7 +2458,7 @@
           },
           "reference": "220.5 Hz",
           "verdict": "PASS",
-          "reason": "|8.87144e-08| <= 0.0001 cents"
+          "reason": "|8.96039e-08| <= 0.0001 cents"
         },
         {
           "metric": "harmonic-rich, joint 10-harmonic fit",
@@ -2527,13 +2514,13 @@
         }
       ],
       "measurements": {
-        "unweighted_one_tone_fit_error_cents": -0.005612452086387084
+        "unweighted_one_tone_fit_error_cents": -0.005612441424324018
       },
       "notes": [
         "Unweighted one-tone fits are biased by strong harmonics (rectangular leakage); the measured bias is recorded under measurements and is why Hann weighting is the default."
       ],
       "error": null,
-      "duration_s": 0.678963
+      "duration_s": 0.507678
     },
     {
       "test_id": "LAB-THD-001",
@@ -2782,7 +2769,69 @@
             20.0,
             20000.0
           ],
-          "remainder_band_power": 1.4594353956283417e-29,
+          "thd_scope": "orders 2..19 of 19 in-band orders (all in-band orders)",
+          "thd_order_limit": 19,
+          "harmonics_in_band": 18,
+          "thd_is_order_limited": false,
+          "excluded_harmonics_power_ratio": 0.0,
+          "excluded_harmonics_estimate_method": "none excluded",
+          "thd_full_band_estimate_ratio": 0.011224972160321828,
+          "thd_full_band_estimate_db": -38.996294548824366,
+          "fundamental_status": "resolved",
+          "fundamental_presence": "dominant",
+          "strongest_harmonic_order": 1,
+          "band_edge_mode": "fractional",
+          "fit_diagnostics": {
+            "observations": 65536,
+            "effective_observations": 43690.666666666664,
+            "parameters": 39,
+            "rank": 39,
+            "condition_number": 1.0000000001305314,
+            "condition_limit": 1000000.0,
+            "min_effective_obs_factor": 2.0
+          },
+          "fundamental_inference": {
+            "fundamental_hz": 1000.3700000000505,
+            "status": "resolved",
+            "reliable": true,
+            "presence": "dominant",
+            "fundamental_amplitude": 1.0000000000000047,
+            "strongest_harmonic_order": 1,
+            "strongest_harmonic_amplitude": 1.0000000000000047,
+            "fundamental_level_db_re_strongest": 0.0,
+            "strongest_peak_hz": 1000.3682413686269,
+            "explained_power_fraction": 1.0,
+            "matched_orders": [
+              1,
+              2,
+              3
+            ],
+            "unexplained_peaks": [],
+            "alternatives": [],
+            "hint_hz": null,
+            "peaks_considered": 3,
+            "refinement_orders": [
+              1,
+              2,
+              3
+            ],
+            "search_iterations": 9,
+            "fit_diagnostics": {
+              "observations": 65536,
+              "effective_observations": 43690.666666666664,
+              "parameters": 7,
+              "rank": 7,
+              "condition_number": 1.0000000001173093,
+              "condition_limit": 1000000.0,
+              "min_effective_obs_factor": 2.0
+            },
+            "sample_rate": 48000.0,
+            "samples": 65536,
+            "method": "fundamental.harmonic-comb",
+            "method_revision": 1,
+            "notes": []
+          },
+          "remainder_band_power": 1.4594361527175544e-29,
           "fit_weighting": "hann",
           "residual_window": "hann",
           "sample_rate": 48000.0,
@@ -2793,7 +2842,7 @@
       },
       "notes": [],
       "error": null,
-      "duration_s": 1.271709
+      "duration_s": 0.557611
     },
     {
       "test_id": "LAB-THD-002",
@@ -2825,7 +2874,7 @@
           "metric": "THD",
           "unit": "ratio",
           "measured": {
-            "value": 3.106891977439621e-16,
+            "value": 1.095684068126071e-17,
             "value_status": "finite"
           },
           "expected": {
@@ -2833,7 +2882,7 @@
             "value_status": "unavailable"
           },
           "deviation": {
-            "value": -9.999996893108023e-10,
+            "value": -9.999999890431595e-10,
             "value_status": "finite"
           },
           "tolerance": {
@@ -2845,13 +2894,13 @@
           },
           "reference": "0",
           "verdict": "PASS",
-          "reason": "3.10689e-16 <= 1e-09 ratio"
+          "reason": "1.09568e-17 <= 1e-09 ratio"
         },
         {
           "metric": "THD+N",
           "unit": "ratio",
           "measured": {
-            "value": 2.4305537965424215e-12,
+            "value": 5.334075586760939e-16,
             "value_status": "finite"
           },
           "expected": {
@@ -2859,7 +2908,7 @@
             "value_status": "unavailable"
           },
           "deviation": {
-            "value": -9.975694462034576e-10,
+            "value": -9.999994665924414e-10,
             "value_status": "finite"
           },
           "tolerance": {
@@ -2871,16 +2920,16 @@
           },
           "reference": "0",
           "verdict": "PASS",
-          "reason": "2.43055e-12 <= 1e-09 ratio"
+          "reason": "5.33408e-16 <= 1e-09 ratio"
         }
       ],
       "measurements": {
-        "thd_db": -310.15347692664466,
-        "thdn_db": -232.28589524095185
+        "thd_db": -339.20629306391163,
+        "thdn_db": -305.4588166882562
       },
       "notes": [],
       "error": null,
-      "duration_s": 0.847445
+      "duration_s": 0.516409
     },
     {
       "test_id": "LAB-THD-003",
@@ -2926,7 +2975,7 @@
           "metric": "THD+N",
           "unit": "ratio",
           "measured": {
-            "value": 0.002499999999903497,
+            "value": 0.002499999999903167,
             "value_status": "finite"
           },
           "expected": {
@@ -2934,7 +2983,7 @@
             "value_status": "finite"
           },
           "deviation": {
-            "value": -9.650310064945877e-14,
+            "value": -9.683313179076336e-14,
             "value_status": "finite"
           },
           "tolerance": {
@@ -2946,13 +2995,13 @@
           },
           "reference": "in-band residual tones only; 21 kHz excluded by band",
           "verdict": "PASS",
-          "reason": "|-9.65031e-14| <= 2.5e-08 relative"
+          "reason": "|-9.68331e-14| <= 2.5e-08 relative"
         },
         {
           "metric": "THD",
           "unit": "ratio",
           "measured": {
-            "value": 0.002236067977394714,
+            "value": 0.0022360679773945407,
             "value_status": "finite"
           },
           "expected": {
@@ -2960,7 +3009,7 @@
             "value_status": "finite"
           },
           "deviation": {
-            "value": -1.0507523670599817e-13,
+            "value": -1.0524870905359585e-13,
             "value_status": "finite"
           },
           "tolerance": {
@@ -2972,13 +3021,13 @@
           },
           "reference": "harmonics only",
           "verdict": "PASS",
-          "reason": "|-1.05075e-13| <= 2.23607e-08 relative"
+          "reason": "|-1.05249e-13| <= 2.23607e-08 relative"
         }
       ],
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 1.956768
+      "duration_s": 0.722811
     },
     {
       "test_id": "LAB-THD-004",
@@ -2986,8 +3035,7 @@
       "area": "THD",
       "kind": "analytic",
       "dsp_ids": [
-        "DSP-006",
-        "DSP-009"
+        "DSP-006"
       ],
       "provenance": "reference.analytic.white_noise_band_power; Hann periodogram variance",
       "mandatory": true,
@@ -3016,7 +3064,7 @@
           "metric": "THD+N",
           "unit": "ratio",
           "measured": {
-            "value": 0.00012770428944816178,
+            "value": 0.00012770501759303083,
             "value_status": "finite"
           },
           "expected": {
@@ -3024,7 +3072,7 @@
             "value_status": "finite"
           },
           "deviation": {
-            "value": -1.3305895574776416e-06,
+            "value": -1.329861412608589e-06,
             "value_status": "finite"
           },
           "tolerance": {
@@ -3036,7 +3084,7 @@
           },
           "reference": "sqrt(sigma^2 (hi-lo)/(Fs/2)) / (A/sqrt(2))",
           "verdict": "PASS",
-          "reason": "|-1.33059e-06| <= 2.7235e-06 relative"
+          "reason": "|-1.32986e-06| <= 2.7235e-06 relative"
         }
       ],
       "measurements": {
@@ -3045,7 +3093,7 @@
       },
       "notes": [],
       "error": null,
-      "duration_s": 1.497561
+      "duration_s": 0.490534
     },
     {
       "test_id": "LAB-THD-005",
@@ -3082,7 +3130,7 @@
           "metric": "THD",
           "unit": "ratio",
           "measured": {
-            "value": 0.13845075217717978,
+            "value": 0.1384507521771784,
             "value_status": "finite"
           },
           "expected": {
@@ -3090,7 +3138,7 @@
             "value_status": "finite"
           },
           "deviation": {
-            "value": 1.4710455076283324e-15,
+            "value": 8.326672684688674e-17,
             "value_status": "finite"
           },
           "tolerance": {
@@ -3102,13 +3150,13 @@
           },
           "reference": "direct projection",
           "verdict": "PASS",
-          "reason": "|1.47105e-15| <= 1.13845e-09 ratio"
+          "reason": "|8.32667e-17| <= 1.13845e-09 ratio"
         },
         {
           "metric": "THD+N",
           "unit": "ratio",
           "measured": {
-            "value": 0.1384507521771798,
+            "value": 0.13845075217717842,
             "value_status": "finite"
           },
           "expected": {
@@ -3116,7 +3164,7 @@
             "value_status": "finite"
           },
           "deviation": {
-            "value": 1.4988010832439613e-15,
+            "value": 1.1102230246251565e-16,
             "value_status": "finite"
           },
           "tolerance": {
@@ -3128,7 +3176,7 @@
           },
           "reference": "= THD (all residual in band is harmonic)",
           "verdict": "PASS",
-          "reason": "|1.4988e-15| <= 2.38451e-09 ratio"
+          "reason": "|1.11022e-16| <= 2.38451e-09 ratio"
         },
         {
           "metric": "harmonics counted",
@@ -3183,7 +3231,7 @@
       },
       "notes": [],
       "error": null,
-      "duration_s": 1.633664
+      "duration_s": 0.593164
     },
     {
       "test_id": "LAB-THD-006",
@@ -3192,7 +3240,7 @@
       "kind": "analytic",
       "dsp_ids": [
         "DSP-005",
-        "DSP-008"
+        "DSP-006"
       ],
       "provenance": "definition; alias frequency |((f + Fs/2) mod Fs) - Fs/2|",
       "mandatory": true,
@@ -3252,7 +3300,7 @@
           "metric": "THD",
           "unit": "ratio",
           "measured": {
-            "value": 0.003741657386776948,
+            "value": 0.0037416573867748108,
             "value_status": "finite"
           },
           "expected": {
@@ -3260,7 +3308,7 @@
             "value_status": "finite"
           },
           "deviation": {
-            "value": 3.006709464736801e-15,
+            "value": 8.695301423333746e-16,
             "value_status": "finite"
           },
           "tolerance": {
@@ -3272,13 +3320,13 @@
           },
           "reference": "H2..H4 only",
           "verdict": "PASS",
-          "reason": "|3.00671e-15| <= 1.00374e-09 ratio"
+          "reason": "|8.6953e-16| <= 1.00374e-09 ratio"
         },
         {
           "metric": "THD+N",
           "unit": "ratio",
           "measured": {
-            "value": 0.0037416573867800917,
+            "value": 0.0037416573867750727,
             "value_status": "finite"
           },
           "expected": {
@@ -3286,7 +3334,7 @@
             "value_status": "finite"
           },
           "deviation": {
-            "value": 6.1504620840757696e-15,
+            "value": 1.1314733872058724e-15,
             "value_status": "finite"
           },
           "tolerance": {
@@ -3298,13 +3346,13 @@
           },
           "reference": "20 kHz harmonic fully counted; 23 kHz alias outside 20 kHz band",
           "verdict": "PASS",
-          "reason": "|6.15046e-15| <= 1.03742e-09 ratio"
+          "reason": "|1.13147e-15| <= 1.03742e-09 ratio"
         }
       ],
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.284246
+      "duration_s": 0.200049
     },
     {
       "test_id": "LAB-LAT-001",
@@ -3547,7 +3595,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.001511
+      "duration_s": 0.00714
     },
     {
       "test_id": "LAB-LAT-002",
@@ -3654,21 +3702,21 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.00189
+      "duration_s": 0.001752
     },
     {
       "test_id": "LAB-LAT-003",
-      "title": "Fractional latency of band-limited bursts",
+      "title": "Fractional latency of band-limited pulses",
       "area": "LAT",
       "kind": "analytic",
       "dsp_ids": [
         "DSP-015"
       ],
-      "provenance": "construction: same continuous-time Gaussian burst evaluated at t - D",
+      "provenance": "construction: same continuous-time Gaussian pulse evaluated at t - D",
       "mandatory": true,
       "verdict": "PASS",
       "stimulus": {
-        "burst": "Gaussian envelope sigma 32 samples, carriers 1-15 kHz",
+        "pulse": "baseband Gaussian pulse, sigma 2.5 samples (spectrum < 1e-8 at Fs/2)",
         "delays": [
           0.25,
           0.5,
@@ -3677,8 +3725,8 @@
         ]
       },
       "stimulus_artifacts": {
-        "burst": {
-          "sha256_float64_le": "ba4dbe241beb9e9166ea87e448939a264d0acf23b8d00f530951657f23708c57",
+        "pulse": {
+          "sha256_float64_le": "7f9a985a520b011cb1a0786cf95925087988be295fccc11c255b4c7d47903833",
           "samples": 4096,
           "all_finite": true
         }
@@ -3688,37 +3736,11 @@
           "metric": "latency D=0.25",
           "unit": "samples",
           "measured": {
-            "value": 0.24999999999999986,
+            "value": 0.25,
             "value_status": "finite"
           },
           "expected": {
             "value": 0.25,
-            "value_status": "finite"
-          },
-          "deviation": {
-            "value": -1.3877787807814457e-16,
-            "value_status": "finite"
-          },
-          "tolerance": {
-            "kind": "abs",
-            "value": 1e-06,
-            "unit": "samples",
-            "justification": "Gaussian burst tails truncated below exp(-40) and spectrum negligible at Fs/2, so the DTFT phase is an exact linear function of delay; bound 1e-6 sample (21 ps at 48 kHz).",
-            "profile": "lab-selftest-m1-v1"
-          },
-          "reference": "0.25",
-          "verdict": "PASS",
-          "reason": "|-1.38778e-16| <= 1e-06 samples"
-        },
-        {
-          "metric": "latency D=0.5",
-          "unit": "samples",
-          "measured": {
-            "value": 0.5,
-            "value_status": "finite"
-          },
-          "expected": {
-            "value": 0.5,
             "value_status": "finite"
           },
           "deviation": {
@@ -3729,12 +3751,90 @@
             "kind": "abs",
             "value": 1e-06,
             "unit": "samples",
-            "justification": "Gaussian burst tails truncated below exp(-40) and spectrum negligible at Fs/2, so the DTFT phase is an exact linear function of delay; bound 1e-6 sample (21 ps at 48 kHz).",
+            "justification": "Gaussian pulse tails truncated below exp(-40) and spectrum negligible at Fs/2, so the DTFT phase is an exact linear function of delay; bound 1e-6 sample (21 ps at 48 kHz).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "0.25",
+          "verdict": "PASS",
+          "reason": "|0| <= 1e-06 samples"
+        },
+        {
+          "metric": "phase residual D=0.25",
+          "unit": "rad",
+          "measured": {
+            "value": 7.616163751567321e-17,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "deviation": {
+            "value": -9.999999238383626e-10,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "max",
+            "value": 1e-09,
+            "unit": "rad",
+            "justification": "Exact delayed copy: residual at float64 floor (~1e-15).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "0",
+          "verdict": "PASS",
+          "reason": "7.61616e-17 <= 1e-09 rad"
+        },
+        {
+          "metric": "latency D=0.5",
+          "unit": "samples",
+          "measured": {
+            "value": 0.5000000000000001,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.5,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 1.1102230246251565e-16,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 1e-06,
+            "unit": "samples",
+            "justification": "Gaussian pulse tails truncated below exp(-40) and spectrum negligible at Fs/2, so the DTFT phase is an exact linear function of delay; bound 1e-6 sample (21 ps at 48 kHz).",
             "profile": "lab-selftest-m1-v1"
           },
           "reference": "0.5",
           "verdict": "PASS",
-          "reason": "|0| <= 1e-06 samples"
+          "reason": "|1.11022e-16| <= 1e-06 samples"
+        },
+        {
+          "metric": "phase residual D=0.5",
+          "unit": "rad",
+          "measured": {
+            "value": 7.924927042452154e-17,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "deviation": {
+            "value": -9.999999207507296e-10,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "max",
+            "value": 1e-09,
+            "unit": "rad",
+            "justification": "Exact delayed copy: residual at float64 floor (~1e-15).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "0",
+          "verdict": "PASS",
+          "reason": "7.92493e-17 <= 1e-09 rad"
         },
         {
           "metric": "latency D=37.75",
@@ -3755,12 +3855,38 @@
             "kind": "abs",
             "value": 1e-06,
             "unit": "samples",
-            "justification": "Gaussian burst tails truncated below exp(-40) and spectrum negligible at Fs/2, so the DTFT phase is an exact linear function of delay; bound 1e-6 sample (21 ps at 48 kHz).",
+            "justification": "Gaussian pulse tails truncated below exp(-40) and spectrum negligible at Fs/2, so the DTFT phase is an exact linear function of delay; bound 1e-6 sample (21 ps at 48 kHz).",
             "profile": "lab-selftest-m1-v1"
           },
           "reference": "37.75",
           "verdict": "PASS",
           "reason": "|0| <= 1e-06 samples"
+        },
+        {
+          "metric": "phase residual D=37.75",
+          "unit": "rad",
+          "measured": {
+            "value": 6.60278634008561e-16,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "deviation": {
+            "value": -9.99999339721366e-10,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "max",
+            "value": 1e-09,
+            "unit": "rad",
+            "justification": "Exact delayed copy: residual at float64 floor (~1e-15).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "0",
+          "verdict": "PASS",
+          "reason": "6.60279e-16 <= 1e-09 rad"
         },
         {
           "metric": "latency D=100.125",
@@ -3781,18 +3907,44 @@
             "kind": "abs",
             "value": 1e-06,
             "unit": "samples",
-            "justification": "Gaussian burst tails truncated below exp(-40) and spectrum negligible at Fs/2, so the DTFT phase is an exact linear function of delay; bound 1e-6 sample (21 ps at 48 kHz).",
+            "justification": "Gaussian pulse tails truncated below exp(-40) and spectrum negligible at Fs/2, so the DTFT phase is an exact linear function of delay; bound 1e-6 sample (21 ps at 48 kHz).",
             "profile": "lab-selftest-m1-v1"
           },
           "reference": "100.125",
           "verdict": "PASS",
           "reason": "|0| <= 1e-06 samples"
+        },
+        {
+          "metric": "phase residual D=100.125",
+          "unit": "rad",
+          "measured": {
+            "value": 1.7081501170388717e-15,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "deviation": {
+            "value": -9.99998291849883e-10,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "max",
+            "value": 1e-09,
+            "unit": "rad",
+            "justification": "Exact delayed copy: residual at float64 floor (~1e-15).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "0",
+          "verdict": "PASS",
+          "reason": "1.70815e-15 <= 1e-09 rad"
         }
       ],
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.002681
+      "duration_s": 0.012093
     },
     {
       "test_id": "LAB-LAT-004",
@@ -3800,8 +3952,7 @@
       "area": "LAT",
       "kind": "analytic",
       "dsp_ids": [
-        "DSP-015",
-        "DSP-004"
+        "DSP-015"
       ],
       "provenance": "symmetric FIR of length L has constant group delay (L-1)/2 samples",
       "mandatory": true,
@@ -3874,7 +4025,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.006466
+      "duration_s": 0.00688
     },
     {
       "test_id": "LAB-LAT-005",
@@ -3955,7 +4106,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.00105
+      "duration_s": 0.000985
     },
     {
       "test_id": "LAB-IO-001",
@@ -4060,7 +4211,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.001588
+      "duration_s": 0.001322
     },
     {
       "test_id": "LAB-IO-N01",
@@ -4103,7 +4254,7 @@
           },
           "reference": "file absent",
           "verdict": "PASS",
-          "reason": "equal (audio file not found: /tmp/tmp3t4qdsrg/does-not-exist.wav)"
+          "reason": "equal (audio file not found: /tmp/tmp4eqh9lm4/does-not-exist.wav)"
         },
         {
           "metric": "malformed file",
@@ -4129,13 +4280,13 @@
           },
           "reference": "invalid RIFF/WAVE header",
           "verdict": "PASS",
-          "reason": "equal (cannot read WAV /tmp/tmp3t4qdsrg/garbage.wav: Not a WAV file. RIFF form type is b'NOTA'.)"
+          "reason": "equal (cannot read WAV /tmp/tmp4eqh9lm4/garbage.wav: Not a WAV file. RIFF form type is b'NOTA'.)"
         }
       ],
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.000565
+      "duration_s": 0.000419
     },
     {
       "test_id": "LAB-INT-N01",
@@ -4293,7 +4444,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.000389
+      "duration_s": 0.000315
     },
     {
       "test_id": "LAB-INT-N02",
@@ -4451,7 +4602,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.000266
+      "duration_s": 0.000231
     },
     {
       "test_id": "LAB-INT-N03",
@@ -4634,16 +4785,14 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.000106
+      "duration_s": 9.7e-05
     },
     {
       "test_id": "LAB-INT-N04",
       "title": "Render contract: truncated length, wrong channels, wrong rate are ERRORs",
       "area": "INT",
       "kind": "negative",
-      "dsp_ids": [
-        "DSP-019"
-      ],
+      "dsp_ids": [],
       "provenance": "MASTER_SPECIFICATION: no silent truncation",
       "mandatory": true,
       "verdict": "PASS",
@@ -4744,7 +4893,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.000851
+      "duration_s": 0.000727
     },
     {
       "test_id": "LAB-INT-N05",
@@ -4981,7 +5130,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 6.4e-05
+      "duration_s": 5.9e-05
     },
     {
       "test_id": "LAB-INT-N06",
@@ -5118,7 +5267,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.000288
+      "duration_s": 0.000176
     },
     {
       "test_id": "LAB-LVL-N01",
@@ -5315,7 +5464,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.003614
+      "duration_s": 0.002914
     },
     {
       "test_id": "LAB-LVL-N02",
@@ -5419,7 +5568,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.001329
+      "duration_s": 0.00114
     },
     {
       "test_id": "LAB-LVL-N03",
@@ -5473,7 +5622,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.001042
+      "duration_s": 0.00085
     },
     {
       "test_id": "LAB-FRQ-N01",
@@ -5656,7 +5805,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.143526
+      "duration_s": 0.101635
     },
     {
       "test_id": "LAB-FRQ-N02",
@@ -5664,8 +5813,7 @@
       "area": "FRQ",
       "kind": "negative",
       "dsp_ids": [
-        "DSP-012",
-        "DSP-019"
+        "DSP-012"
       ],
       "provenance": "measured f scales by Fs_declared/Fs_true",
       "mandatory": true,
@@ -5739,7 +5887,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.046686
+      "duration_s": 0.034006
     },
     {
       "test_id": "LAB-FRQ-N03",
@@ -5849,7 +5997,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.023796
+      "duration_s": 0.018363
     },
     {
       "test_id": "LAB-THD-N01",
@@ -5877,7 +6025,7 @@
           "metric": "THD",
           "unit": "dB",
           "measured": {
-            "value": -59.999999999994955,
+            "value": -60.0,
             "value_status": "finite"
           },
           "expected": {
@@ -5885,7 +6033,7 @@
             "value_status": "finite"
           },
           "deviation": {
-            "value": 5.044853423896711e-12,
+            "value": 0.0,
             "value_status": "finite"
           },
           "tolerance": {
@@ -5897,7 +6045,7 @@
           },
           "reference": "-60 dBc",
           "verdict": "PASS",
-          "reason": "|5.04485e-12| <= 1e-06 dB"
+          "reason": "|0| <= 1e-06 dB"
         },
         {
           "metric": "policy verdict: THD vs clean-oscillator target",
@@ -5929,7 +6077,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 1.68194
+      "duration_s": 0.369815
     },
     {
       "test_id": "LAB-THD-N02",
@@ -5957,7 +6105,7 @@
           "metric": "THD",
           "unit": "ratio",
           "measured": {
-            "value": 0.0026114845365455895,
+            "value": 0.0026114845365455596,
             "value_status": "finite"
           },
           "expected": {
@@ -5965,7 +6113,7 @@
             "value_status": "finite"
           },
           "deviation": {
-            "value": 8.326672684688674e-17,
+            "value": 5.334274688628682e-17,
             "value_status": "finite"
           },
           "tolerance": {
@@ -5977,7 +6125,7 @@
           },
           "reference": "direct projection",
           "verdict": "PASS",
-          "reason": "|8.32667e-17| <= 1.00261e-09 ratio"
+          "reason": "|5.33427e-17| <= 1.00261e-09 ratio"
         },
         {
           "metric": "policy verdict: THD vs clean-oscillator target",
@@ -6007,11 +6155,11 @@
         }
       ],
       "measurements": {
-        "thd_db": -51.66225082838202
+        "thd_db": -51.66225082838211
       },
       "notes": [],
       "error": null,
-      "duration_s": 1.077501
+      "duration_s": 0.463417
     },
     {
       "test_id": "LAB-THD-N03",
@@ -6068,7 +6216,7 @@
           },
           "reference": "noise",
           "verdict": "PASS",
-          "reason": "equal (strongest spectral component carries 0.000475 of AC power (< 0.1); no reliable tone)"
+          "reason": "equal (best harmonic series explains only 0.037 of the peak power (< 0.5); no harmonic structure)"
         },
         {
           "metric": "THD of 21 kHz tone, band 20-20k",
@@ -6100,7 +6248,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.041091
+      "duration_s": 0.032624
     },
     {
       "test_id": "LAB-LAT-N01",
@@ -6181,7 +6329,7 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.001813
+      "duration_s": 0.001828
     },
     {
       "test_id": "LAB-LAT-N02",
@@ -6270,16 +6418,2853 @@
       "measurements": {},
       "notes": [],
       "error": null,
-      "duration_s": 0.000894
+      "duration_s": 0.000768
+    },
+    {
+      "test_id": "LAB-FRQ-006",
+      "title": "Weak fundamental: H2 or H3 strongest - dominant frequency and fundamental reported separately",
+      "area": "FRQ",
+      "kind": "analytic",
+      "dsp_ids": [
+        "DSP-012",
+        "DSP-005"
+      ],
+      "provenance": "construction: harmonic series with stated amplitudes; THD by definition",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "f0_hz": 220.0,
+        "signals": {
+          "H2 strongest": [
+            0.3,
+            1.0,
+            0.5
+          ],
+          "H3 strongest": [
+            0.2,
+            0.3,
+            1.0,
+            0.4
+          ]
+        }
+      },
+      "stimulus_artifacts": {
+        "H2 strongest": {
+          "sha256_float64_le": "0366220bac906a5783c9d21d66073d5a585b98dd5337e37347fb3c92961e4459",
+          "samples": 65536,
+          "all_finite": true
+        },
+        "H3 strongest": {
+          "sha256_float64_le": "e504e1217999304a56fdf9899f3efe2fc2a684c1f80d1f70f6977db9e36574c6",
+          "samples": 65536,
+          "all_finite": true
+        }
+      },
+      "checks": [
+        {
+          "metric": "H2 strongest: dominant frequency",
+          "unit": "cents",
+          "measured": {
+            "value": -7.442777070449502e-09,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": -7.442777070449502e-09,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 0.0001,
+            "unit": "cents",
+            "justification": "Noiseless least-squares fit: numerical floor ~1e-10 relative (~2e-7 cent). Bound 1e-4 cent is 1000x tighter than the draft +/-0.1 cent tuning target.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "440.0 Hz (harmonic 2)",
+          "verdict": "PASS",
+          "reason": "|-7.44278e-09| <= 0.0001 cents"
+        },
+        {
+          "metric": "H2 strongest: inferred fundamental",
+          "unit": "cents",
+          "measured": {
+            "value": -1.9220559022889507e-13,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": -1.9220559022889507e-13,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 0.0001,
+            "unit": "cents",
+            "justification": "Noiseless harmonic signal: the comb inference is refined by a Hann-weighted variable-projection fit, numerical floor ~1e-10 cent. Bound 1e-4 cent (as LAB-FRQ-001).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "220 Hz",
+          "verdict": "PASS",
+          "reason": "|-1.92206e-13| <= 0.0001 cents"
+        },
+        {
+          "metric": "H2 strongest: status",
+          "unit": "",
+          "measured": {
+            "value": "resolved",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "resolved",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "resolved",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "H2 strongest: presence",
+          "unit": "",
+          "measured": {
+            "value": "weak",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "weak",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "weak (fundamental below the strongest harmonic)",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "H2 strongest: strongest harmonic order",
+          "unit": "",
+          "measured": {
+            "value": 2,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 2,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "2",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "H2 strongest: THD relative to the true fundamental",
+          "unit": "ratio",
+          "measured": {
+            "value": 3.7267799624996485,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 3.72677996249965,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": -1.3322676295501878e-15,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 4.7267799624996496e-09,
+            "unit": "ratio",
+            "justification": "Noiseless Hann-weighted joint harmonic fit. Absolute floor set by the frequency search tolerance (xatol = 1e-10 bin): worst-case f0 error 1e-10*Fs/N leaves a centred phase-ramp residual of 2*pi*df*T/sqrt(12) ~ 2e-10 of the fundamental RMS; floor 1e-9 (5x). Bound 1e-9 + 1e-9 x THD (ratio).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "3.726780 (> 1: harmonics exceed fundamental)",
+          "verdict": "PASS",
+          "reason": "|-1.33227e-15| <= 4.72678e-09 ratio"
+        },
+        {
+          "metric": "H3 strongest: dominant frequency",
+          "unit": "cents",
+          "measured": {
+            "value": -6.50615922924932e-10,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": -6.50615922924932e-10,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 0.0001,
+            "unit": "cents",
+            "justification": "Noiseless least-squares fit: numerical floor ~1e-10 relative (~2e-7 cent). Bound 1e-4 cent is 1000x tighter than the draft +/-0.1 cent tuning target.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "660.0 Hz (harmonic 3)",
+          "verdict": "PASS",
+          "reason": "|-6.50616e-10| <= 0.0001 cents"
+        },
+        {
+          "metric": "H3 strongest: inferred fundamental",
+          "unit": "cents",
+          "measured": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 0.0001,
+            "unit": "cents",
+            "justification": "Noiseless harmonic signal: the comb inference is refined by a Hann-weighted variable-projection fit, numerical floor ~1e-10 cent. Bound 1e-4 cent (as LAB-FRQ-001).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "220 Hz",
+          "verdict": "PASS",
+          "reason": "|0| <= 0.0001 cents"
+        },
+        {
+          "metric": "H3 strongest: status",
+          "unit": "",
+          "measured": {
+            "value": "resolved",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "resolved",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "resolved",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "H3 strongest: presence",
+          "unit": "",
+          "measured": {
+            "value": "weak",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "weak",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "weak (fundamental below the strongest harmonic)",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "H3 strongest: strongest harmonic order",
+          "unit": "",
+          "measured": {
+            "value": 3,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 3,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "3",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "H3 strongest: THD relative to the true fundamental",
+          "unit": "ratio",
+          "measured": {
+            "value": 5.590169943749474,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 5.5901699437494745,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": -8.881784197001252e-16,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 6.5901699437494744e-09,
+            "unit": "ratio",
+            "justification": "Noiseless Hann-weighted joint harmonic fit. Absolute floor set by the frequency search tolerance (xatol = 1e-10 bin): worst-case f0 error 1e-10*Fs/N leaves a centred phase-ramp residual of 2*pi*df*T/sqrt(12) ~ 2e-10 of the fundamental RMS; floor 1e-9 (5x). Bound 1e-9 + 1e-9 x THD (ratio).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "5.590170 (> 1: harmonics exceed fundamental)",
+          "verdict": "PASS",
+          "reason": "|-8.88178e-16| <= 6.59017e-09 ratio"
+        }
+      ],
+      "measurements": {},
+      "notes": [],
+      "error": null,
+      "duration_s": 2.814967
+    },
+    {
+      "test_id": "LAB-FRQ-007",
+      "title": "Harmonic-rich oscillators: sawtooth, square and triangle fundamentals",
+      "area": "FRQ",
+      "kind": "analytic",
+      "dsp_ids": [
+        "DSP-012"
+      ],
+      "provenance": "construction: band-limited Fourier series",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "Fs": 48000.0,
+        "N": 65536
+      },
+      "stimulus_artifacts": {
+        "sawtooth 55 Hz (100 harmonics)": {
+          "sha256_float64_le": "a667df7938dbf6ba0bf39e580e27acaab0df543033bde13437fba4bcb68d17f5",
+          "samples": 65536,
+          "all_finite": true
+        },
+        "square 110 Hz (odd harmonics to 59)": {
+          "sha256_float64_le": "ad687d4010a73cde9238f54f3eaaeb45f0fb53eea55c354c5c5006b05aad557d",
+          "samples": 65536,
+          "all_finite": true
+        },
+        "triangle 440 Hz (odd harmonics to 49)": {
+          "sha256_float64_le": "011b6a964053d67c99946e54c8ca9b5a928a942047ee0c7acf3cd84d3bfb8bef",
+          "samples": 65536,
+          "all_finite": true
+        }
+      },
+      "checks": [
+        {
+          "metric": "sawtooth 55 Hz (100 harmonics): fundamental",
+          "unit": "cents",
+          "measured": {
+            "value": 1.3810279186339644e-07,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 1.3810279186339644e-07,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 0.0001,
+            "unit": "cents",
+            "justification": "Noiseless harmonic signal: the comb inference is refined by a Hann-weighted variable-projection fit, numerical floor ~1e-10 cent. Bound 1e-4 cent (as LAB-FRQ-001).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "55.0 Hz",
+          "verdict": "PASS",
+          "reason": "|1.38103e-07| <= 0.0001 cents"
+        },
+        {
+          "metric": "sawtooth 55 Hz (100 harmonics): status",
+          "unit": "",
+          "measured": {
+            "value": "resolved",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "resolved",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "resolved",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "sawtooth 55 Hz (100 harmonics): presence",
+          "unit": "",
+          "measured": {
+            "value": "dominant",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "dominant",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "dominant",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "square 110 Hz (odd harmonics to 59): fundamental",
+          "unit": "cents",
+          "measured": {
+            "value": 1.6375916287501086e-10,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 1.6375916287501086e-10,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 0.0001,
+            "unit": "cents",
+            "justification": "Noiseless harmonic signal: the comb inference is refined by a Hann-weighted variable-projection fit, numerical floor ~1e-10 cent. Bound 1e-4 cent (as LAB-FRQ-001).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "110.0 Hz",
+          "verdict": "PASS",
+          "reason": "|1.63759e-10| <= 0.0001 cents"
+        },
+        {
+          "metric": "square 110 Hz (odd harmonics to 59): status",
+          "unit": "",
+          "measured": {
+            "value": "resolved",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "resolved",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "resolved",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "square 110 Hz (odd harmonics to 59): presence",
+          "unit": "",
+          "measured": {
+            "value": "dominant",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "dominant",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "dominant",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "triangle 440 Hz (odd harmonics to 49): fundamental",
+          "unit": "cents",
+          "measured": {
+            "value": 1.5376447218311597e-12,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 1.5376447218311597e-12,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 0.0001,
+            "unit": "cents",
+            "justification": "Noiseless harmonic signal: the comb inference is refined by a Hann-weighted variable-projection fit, numerical floor ~1e-10 cent. Bound 1e-4 cent (as LAB-FRQ-001).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "440.0 Hz",
+          "verdict": "PASS",
+          "reason": "|1.53764e-12| <= 0.0001 cents"
+        },
+        {
+          "metric": "triangle 440 Hz (odd harmonics to 49): status",
+          "unit": "",
+          "measured": {
+            "value": "resolved",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "resolved",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "resolved",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "triangle 440 Hz (odd harmonics to 49): presence",
+          "unit": "",
+          "measured": {
+            "value": "dominant",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "dominant",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "dominant",
+          "verdict": "PASS",
+          "reason": "equal"
+        }
+      ],
+      "measurements": {},
+      "notes": [],
+      "error": null,
+      "duration_s": 2.056762
+    },
+    {
+      "test_id": "LAB-FRQ-008",
+      "title": "Missing fundamental inferred from H2..H6 and reported as missing",
+      "area": "FRQ",
+      "kind": "analytic",
+      "dsp_ids": [
+        "DSP-012"
+      ],
+      "provenance": "construction: harmonics 2..6 of 110 Hz, no energy at 110 Hz",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "f0_hz": 110.0,
+        "amplitudes": [
+          0.0,
+          1.0,
+          0.8,
+          0.6,
+          0.4,
+          0.3
+        ]
+      },
+      "stimulus_artifacts": {
+        "stimulus": {
+          "sha256_float64_le": "06b6f8bc766fcf4fe505679bd4ef488bd0e6e744836bb5a1aab7446f425811b2",
+          "samples": 65536,
+          "all_finite": true
+        }
+      },
+      "checks": [
+        {
+          "metric": "inferred fundamental",
+          "unit": "cents",
+          "measured": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 0.0001,
+            "unit": "cents",
+            "justification": "Noiseless harmonic signal: the comb inference is refined by a Hann-weighted variable-projection fit, numerical floor ~1e-10 cent. Bound 1e-4 cent (as LAB-FRQ-001).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "110 Hz",
+          "verdict": "PASS",
+          "reason": "|0| <= 0.0001 cents"
+        },
+        {
+          "metric": "presence",
+          "unit": "",
+          "measured": {
+            "value": "missing",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "missing",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "missing",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "status",
+          "unit": "",
+          "measured": {
+            "value": "resolved",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "resolved",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "resolved",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "dominant frequency is the 2nd harmonic",
+          "unit": "cents",
+          "measured": {
+            "value": 7.744232316416409e-07,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 7.744232316416409e-07,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 0.0001,
+            "unit": "cents",
+            "justification": "Noiseless least-squares fit: numerical floor ~1e-10 relative (~2e-7 cent). Bound 1e-4 cent is 1000x tighter than the draft +/-0.1 cent tuning target.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "220 Hz",
+          "verdict": "PASS",
+          "reason": "|7.74423e-07| <= 0.0001 cents"
+        }
+      ],
+      "measurements": {},
+      "notes": [],
+      "error": null,
+      "duration_s": 0.194822
+    },
+    {
+      "test_id": "LAB-FRQ-009",
+      "title": "Interfering inharmonic tone: fundamental unaffected, interferer reported as unexplained",
+      "area": "FRQ",
+      "kind": "analytic",
+      "dsp_ids": [
+        "DSP-012"
+      ],
+      "provenance": "construction",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "oscillator": "sawtooth 220 Hz, 20 harmonics",
+        "interferer_hz": 1234.5678,
+        "interferer_amplitude": 0.3
+      },
+      "stimulus_artifacts": {
+        "stimulus": {
+          "sha256_float64_le": "0f073921fe7cc32b41fca0d99627d752e54d622db4174c98916deb975be34547",
+          "samples": 65536,
+          "all_finite": true
+        }
+      },
+      "checks": [
+        {
+          "metric": "fundamental",
+          "unit": "cents",
+          "measured": {
+            "value": 2.1796113931955327e-10,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 2.1796113931955327e-10,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 0.0001,
+            "unit": "cents",
+            "justification": "Noiseless harmonic signal: the comb inference is refined by a Hann-weighted variable-projection fit, numerical floor ~1e-10 cent. Bound 1e-4 cent (as LAB-FRQ-001).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "220 Hz",
+          "verdict": "PASS",
+          "reason": "|2.17961e-10| <= 0.0001 cents"
+        },
+        {
+          "metric": "status",
+          "unit": "",
+          "measured": {
+            "value": "resolved",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "resolved",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "resolved",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "interferer listed as unexplained peak",
+          "unit": "Hz",
+          "measured": {
+            "value": 1234.5660872906415,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 1234.5678,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": -0.0017127093585713737,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 0.18310546875,
+            "unit": "Hz",
+            "justification": "Peak interpolation, within 1/4 bin.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "1234.5678 Hz",
+          "verdict": "PASS",
+          "reason": "|-0.00171271| <= 0.183105 Hz"
+        }
+      ],
+      "measurements": {},
+      "notes": [],
+      "error": null,
+      "duration_s": 0.737257
+    },
+    {
+      "test_id": "LAB-FRQ-010",
+      "title": "Explicit fundamental hint resolves an octave-ambiguous spectrum",
+      "area": "FRQ",
+      "kind": "analytic",
+      "dsp_ids": [
+        "DSP-012"
+      ],
+      "provenance": "construction: tones 200 Hz (1.0), 400 Hz (0.8), 300 Hz (0.15)",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "tones_hz": [
+          200.0,
+          400.0,
+          300.0
+        ],
+        "amplitudes": [
+          1.0,
+          0.8,
+          0.15
+        ]
+      },
+      "stimulus_artifacts": {
+        "stimulus": {
+          "sha256_float64_le": "70d86ca5317fc4df1473838af56fd7397854d149a30b0254292fcb9172bf1a7e",
+          "samples": 65536,
+          "all_finite": true
+        }
+      },
+      "checks": [
+        {
+          "metric": "hint 200 Hz: fundamental",
+          "unit": "cents",
+          "measured": {
+            "value": 3.925222563650045e-09,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 3.925222563650045e-09,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 0.0001,
+            "unit": "cents",
+            "justification": "Noiseless harmonic signal: the comb inference is refined by a Hann-weighted variable-projection fit, numerical floor ~1e-10 cent. Bound 1e-4 cent (as LAB-FRQ-001).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "200.0 Hz",
+          "verdict": "PASS",
+          "reason": "|3.92522e-09| <= 0.0001 cents"
+        },
+        {
+          "metric": "hint 200 Hz: status",
+          "unit": "",
+          "measured": {
+            "value": "resolved_by_hint",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "resolved_by_hint",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "resolved_by_hint",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "hint 200 Hz: presence",
+          "unit": "",
+          "measured": {
+            "value": "dominant",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "dominant",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "dominant",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "hint 100 Hz: fundamental",
+          "unit": "cents",
+          "measured": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 0.0001,
+            "unit": "cents",
+            "justification": "Noiseless harmonic signal: the comb inference is refined by a Hann-weighted variable-projection fit, numerical floor ~1e-10 cent. Bound 1e-4 cent (as LAB-FRQ-001).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "100.0 Hz",
+          "verdict": "PASS",
+          "reason": "|0| <= 0.0001 cents"
+        },
+        {
+          "metric": "hint 100 Hz: status",
+          "unit": "",
+          "measured": {
+            "value": "resolved_by_hint",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "resolved_by_hint",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "resolved_by_hint",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "hint 100 Hz: presence",
+          "unit": "",
+          "measured": {
+            "value": "missing",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "missing",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "missing",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "THD with hint 200 Hz",
+          "unit": "ratio",
+          "measured": {
+            "value": 0.8000000004148481,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.8,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 4.148480448051828e-10,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 1.8000000000000002e-09,
+            "unit": "ratio",
+            "justification": "Noiseless Hann-weighted joint harmonic fit. Absolute floor set by the frequency search tolerance (xatol = 1e-10 bin): worst-case f0 error 1e-10*Fs/N leaves a centred phase-ramp residual of 2*pi*df*T/sqrt(12) ~ 2e-10 of the fundamental RMS; floor 1e-9 (5x). Bound 1e-9 + 1e-9 x THD (ratio).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "0.8 (400 Hz is H2; 300 Hz is not a harmonic of 200 Hz)",
+          "verdict": "PASS",
+          "reason": "|4.14848e-10| <= 1.8e-09 ratio"
+        }
+      ],
+      "measurements": {},
+      "notes": [],
+      "error": null,
+      "duration_s": 3.998008
+    },
+    {
+      "test_id": "LAB-FRQ-N04",
+      "title": "Octave-ambiguous spectrum is reported as ambiguous, never silently resolved",
+      "area": "FRQ",
+      "kind": "negative",
+      "dsp_ids": [
+        "DSP-012",
+        "DSP-005"
+      ],
+      "provenance": "construction: 100 Hz (missing-fundamental reading) and 200 Hz both explain >= 98 % of peak power",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "tones_hz": [
+          200.0,
+          400.0,
+          300.0
+        ],
+        "amplitudes": [
+          1.0,
+          0.8,
+          0.15
+        ]
+      },
+      "stimulus_artifacts": {
+        "stimulus": {
+          "sha256_float64_le": "70d86ca5317fc4df1473838af56fd7397854d149a30b0254292fcb9172bf1a7e",
+          "samples": 65536,
+          "all_finite": true
+        }
+      },
+      "checks": [
+        {
+          "metric": "status",
+          "unit": "",
+          "measured": {
+            "value": "ambiguous",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "ambiguous",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "ambiguous",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "reliable",
+          "unit": "",
+          "measured": {
+            "value": false,
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": false,
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "False",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "200 Hz listed as competing fundamental",
+          "unit": "",
+          "measured": {
+            "value": true,
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": true,
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "True",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "THD without a hint",
+          "unit": "error code",
+          "measured": {
+            "value": "AMBIGUOUS_FUNDAMENTAL",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "AMBIGUOUS_FUNDAMENTAL",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "ambiguous fundamental",
+          "verdict": "PASS",
+          "reason": "equal (fundamental is ambiguous: 100 Hz vs 200.001 Hz; supply a fundamental hint)"
+        }
+      ],
+      "measurements": {},
+      "notes": [],
+      "error": null,
+      "duration_s": 0.272215
+    },
+    {
+      "test_id": "LAB-FRQ-N05",
+      "title": "Missing fundamental makes THD an ERROR; an inconsistent hint is an ERROR",
+      "area": "FRQ",
+      "kind": "negative",
+      "dsp_ids": [
+        "DSP-012",
+        "DSP-005"
+      ],
+      "provenance": "construction",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "missing": "harmonics 2..6 of 110 Hz",
+        "hint_case": "sawtooth 220 Hz with hint 150 Hz"
+      },
+      "stimulus_artifacts": {
+        "missing": {
+          "sha256_float64_le": "06b6f8bc766fcf4fe505679bd4ef488bd0e6e744836bb5a1aab7446f425811b2",
+          "samples": 65536,
+          "all_finite": true
+        }
+      },
+      "checks": [
+        {
+          "metric": "THD of a missing-fundamental signal",
+          "unit": "error code",
+          "measured": {
+            "value": "NO_FUNDAMENTAL",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "NO_FUNDAMENTAL",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "THD undefined without a fundamental",
+          "verdict": "PASS",
+          "reason": "equal (fundamental 110 Hz is absent (missing-fundamental signal, level -330.6415456463375 dB re strongest harmonic); THD is undefined)"
+        },
+        {
+          "metric": "hint 150 Hz on a 220 Hz sawtooth",
+          "unit": "error code",
+          "measured": {
+            "value": "HINT_INCONSISTENT",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "HINT_INCONSISTENT",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "no harmonic series near the hint",
+          "verdict": "PASS",
+          "reason": "equal (no harmonic series near the 150 Hz hint explains >= 0.5 of the peak power)"
+        }
+      ],
+      "measurements": {},
+      "notes": [],
+      "error": null,
+      "duration_s": 0.252409
+    },
+    {
+      "test_id": "LAB-LAT-006",
+      "title": "All-pass response: fitted delay and phase residual equal the closed-form values",
+      "area": "LAT",
+      "kind": "analytic",
+      "dsp_ids": [
+        "DSP-015"
+      ],
+      "provenance": "reference.analytic.allpass1_impulse_response / allpass1_response / pure_delay_fit_from_response",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "filter": "first-order all-pass a = 0.5",
+        "stimulus": "unit impulse",
+        "fft_length": 8192
+      },
+      "stimulus_artifacts": {
+        "impulse_response": {
+          "sha256_float64_le": "b4991181dd3f844730be724f16b59d7df304ac78fca9afe63e1b6361e6f66534",
+          "samples": 4096,
+          "all_finite": true
+        }
+      },
+      "checks": [
+        {
+          "metric": "integer lag",
+          "unit": "samples",
+          "measured": {
+            "value": 1,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 1,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "argmax |h| = 1 (h[1] = 0.75)",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "fitted fractional part",
+          "unit": "samples",
+          "measured": {
+            "value": -0.35408942690181083,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": -0.3540894269018109,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 5.551115123125783e-17,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 1e-09,
+            "unit": "",
+            "justification": "Closed-form response vs FFT of the closed-form impulse response; float64 floor.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "closed form",
+          "verdict": "PASS",
+          "reason": "|5.55112e-17| <= 1e-09 "
+        },
+        {
+          "metric": "weighted RMS phase residual",
+          "unit": "rad",
+          "measured": {
+            "value": 0.350720564993218,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.35072056499321796,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 5.551115123125783e-17,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 1e-09,
+            "unit": "",
+            "justification": "Closed-form response vs FFT of the closed-form impulse response; float64 floor.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "closed form",
+          "verdict": "PASS",
+          "reason": "|5.55112e-17| <= 1e-09 "
+        },
+        {
+          "metric": "reliable",
+          "unit": "",
+          "measured": {
+            "value": false,
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": false,
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "False (residual far above 0.05 rad)",
+          "verdict": "PASS",
+          "reason": "equal"
+        }
+      ],
+      "measurements": {},
+      "notes": [],
+      "error": null,
+      "duration_s": 0.007684
+    },
+    {
+      "test_id": "LAB-LAT-007",
+      "title": "Broadband stimuli give a unique, reliable latency (noise, exponential sweep)",
+      "area": "LAT",
+      "kind": "analytic",
+      "dsp_ids": [
+        "DSP-015"
+      ],
+      "provenance": "construction: exact integer delays",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "stimuli": [
+          "white noise",
+          "exponential sweep 20 Hz-20 kHz"
+        ]
+      },
+      "stimulus_artifacts": {
+        "white noise": {
+          "sha256_float64_le": "ff11fd6b36955a9e01d34b45889093ae89ea4f4652b9404f7d8ae3c598db49ba",
+          "samples": 16384,
+          "all_finite": true
+        },
+        "exponential sweep 20 Hz-20 kHz": {
+          "sha256_float64_le": "bcd3993ec02d7f11ad58cca03eb70c68d66d357a8f851a1dc0f9ff469628aaff",
+          "samples": 16384,
+          "all_finite": true
+        }
+      },
+      "checks": [
+        {
+          "metric": "white noise: latency",
+          "unit": "samples",
+          "measured": {
+            "value": 333.0,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 333.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 1e-09,
+            "unit": "samples",
+            "justification": "Integer delay by construction; correlation peak is exact. Fractional part must be 0 to 1e-9.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "333",
+          "verdict": "PASS",
+          "reason": "|0| <= 1e-09 samples"
+        },
+        {
+          "metric": "white noise: secondary peak ratio",
+          "unit": "",
+          "measured": {
+            "value": 0.027554777607515,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "deviation": {
+            "value": -0.222445222392485,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "max",
+            "value": 0.25,
+            "unit": "",
+            "justification": "Broadband stimulus: sidelobes far below the 0.5 ambiguity limit.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "< 0.25",
+          "verdict": "PASS",
+          "reason": "0.0275548 <= 0.25 "
+        },
+        {
+          "metric": "white noise: phase residual",
+          "unit": "rad",
+          "measured": {
+            "value": 3.898980732842582e-14,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "deviation": {
+            "value": -9.999610101926715e-10,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "max",
+            "value": 1e-09,
+            "unit": "rad",
+            "justification": "Exact delayed copy.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "0",
+          "verdict": "PASS",
+          "reason": "3.89898e-14 <= 1e-09 rad"
+        },
+        {
+          "metric": "exponential sweep 20 Hz-20 kHz: latency",
+          "unit": "samples",
+          "measured": {
+            "value": 123.0,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 123.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 1e-09,
+            "unit": "samples",
+            "justification": "Integer delay by construction; correlation peak is exact. Fractional part must be 0 to 1e-9.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "123",
+          "verdict": "PASS",
+          "reason": "|0| <= 1e-09 samples"
+        },
+        {
+          "metric": "exponential sweep 20 Hz-20 kHz: secondary peak ratio",
+          "unit": "",
+          "measured": {
+            "value": 0.05827280527084879,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "deviation": {
+            "value": -0.1917271947291512,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "max",
+            "value": 0.25,
+            "unit": "",
+            "justification": "Broadband stimulus: sidelobes far below the 0.5 ambiguity limit.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "< 0.25",
+          "verdict": "PASS",
+          "reason": "0.0582728 <= 0.25 "
+        },
+        {
+          "metric": "exponential sweep 20 Hz-20 kHz: phase residual",
+          "unit": "rad",
+          "measured": {
+            "value": 1.5971307653119208e-16,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "deviation": {
+            "value": -9.999998402869235e-10,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "max",
+            "value": 1e-09,
+            "unit": "rad",
+            "justification": "Exact delayed copy.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "0",
+          "verdict": "PASS",
+          "reason": "1.59713e-16 <= 1e-09 rad"
+        }
+      ],
+      "measurements": {},
+      "notes": [],
+      "error": null,
+      "duration_s": 0.014516
+    },
+    {
+      "test_id": "LAB-LAT-N03",
+      "title": "Dispersive responses (all-pass, Butterworth IIR) are ERROR LATENCY_MODEL_INVALID",
+      "area": "LAT",
+      "kind": "negative",
+      "dsp_ids": [
+        "DSP-015"
+      ],
+      "provenance": "non-linear phase by construction (group delay varies with frequency)",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "stimulus": "white noise rms 0.3 seed 5",
+        "filters": [
+          "all-pass a=0.5",
+          "Butterworth 4th order, Fs/4"
+        ]
+      },
+      "stimulus_artifacts": {
+        "stimulus": {
+          "sha256_float64_le": "453798e6ea442f4e2cd51f41644539bec536ad64c613390dbdc61f2bac55e5d9",
+          "samples": 16384,
+          "all_finite": true
+        }
+      },
+      "checks": [
+        {
+          "metric": "first-order all-pass a = 0.5",
+          "unit": "error code",
+          "measured": {
+            "value": "LATENCY_MODEL_INVALID",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "LATENCY_MODEL_INVALID",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "group delay 1/3 .. 3 samples",
+          "verdict": "PASS",
+          "reason": "equal (not a pure delay: weighted RMS phase residual 0.3455 rad > 0.05 rad (dispersive or multi-path response))"
+        },
+        {
+          "metric": "4th-order Butterworth low-pass",
+          "unit": "error code",
+          "measured": {
+            "value": "LATENCY_MODEL_INVALID",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "LATENCY_MODEL_INVALID",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "minimum-phase IIR",
+          "verdict": "PASS",
+          "reason": "equal (not a pure delay: weighted RMS phase residual 0.2348 rad > 0.05 rad (dispersive or multi-path response))"
+        }
+      ],
+      "measurements": {},
+      "notes": [],
+      "error": null,
+      "duration_s": 0.008967
+    },
+    {
+      "test_id": "LAB-LAT-N04",
+      "title": "Comb filtering and multiple delayed components are rejected",
+      "area": "LAT",
+      "kind": "negative",
+      "dsp_ids": [
+        "DSP-015"
+      ],
+      "provenance": "construction: y = sum g_i x[n - d_i]",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "stimulus": "white noise rms 0.3 seed 5",
+        "responses": [
+          "comb g = 0.1 at 37",
+          "comb g = 0.3 at 37",
+          "comb g = 0.7 at 37",
+          "echoes 1.0 at 20, 0.95 at 83",
+          "echoes 1.0 at 20, 0.3 at 83"
+        ]
+      },
+      "stimulus_artifacts": {
+        "stimulus": {
+          "sha256_float64_le": "453798e6ea442f4e2cd51f41644539bec536ad64c613390dbdc61f2bac55e5d9",
+          "samples": 16384,
+          "all_finite": true
+        }
+      },
+      "checks": [
+        {
+          "metric": "comb g = 0.1 at 37",
+          "unit": "error code",
+          "measured": {
+            "value": "LATENCY_MODEL_INVALID",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "LATENCY_MODEL_INVALID",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "comb g = 0.1 at 37",
+          "verdict": "PASS",
+          "reason": "equal (not a pure delay: weighted RMS phase residual 0.07085 rad > 0.05 rad (dispersive or multi-path response))"
+        },
+        {
+          "metric": "comb g = 0.3 at 37",
+          "unit": "error code",
+          "measured": {
+            "value": "LATENCY_MODEL_INVALID",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "LATENCY_MODEL_INVALID",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "comb g = 0.3 at 37",
+          "verdict": "PASS",
+          "reason": "equal (not a pure delay: weighted RMS phase residual 0.209 rad > 0.05 rad (dispersive or multi-path response))"
+        },
+        {
+          "metric": "comb g = 0.7 at 37",
+          "unit": "error code",
+          "measured": {
+            "value": "LATENCY_AMBIGUOUS",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "LATENCY_AMBIGUOUS",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "comb g = 0.7 at 37",
+          "verdict": "PASS",
+          "reason": "equal (ambiguous: secondary correlation peak at lag 37 is 0.704 of the main peak (limit 0.5); stimulus autocorrelation ratio 0.031; not a pure delay: weighted RMS phase residual 0.4449 rad > 0.05 rad (dispersive or multi-path response))"
+        },
+        {
+          "metric": "echoes 1.0 at 20, 0.95 at 83",
+          "unit": "error code",
+          "measured": {
+            "value": "LATENCY_AMBIGUOUS",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "LATENCY_AMBIGUOUS",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "echoes 1.0 at 20, 0.95 at 83",
+          "verdict": "PASS",
+          "reason": "equal (ambiguous: secondary correlation peak at lag 83 is 0.951 of the main peak (limit 0.5); stimulus autocorrelation ratio 0.031; not a pure delay: weighted RMS phase residual 0.5512 rad > 0.05 rad (dispersive or multi-path response))"
+        },
+        {
+          "metric": "echoes 1.0 at 20, 0.3 at 83",
+          "unit": "error code",
+          "measured": {
+            "value": "LATENCY_MODEL_INVALID",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "LATENCY_MODEL_INVALID",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "echoes 1.0 at 20, 0.3 at 83",
+          "verdict": "PASS",
+          "reason": "equal (not a pure delay: weighted RMS phase residual 0.2078 rad > 0.05 rad (dispersive or multi-path response))"
+        }
+      ],
+      "measurements": {},
+      "notes": [],
+      "error": null,
+      "duration_s": 0.028215
+    },
+    {
+      "test_id": "LAB-LAT-N05",
+      "title": "Periodic and sparse-spectrum stimuli are ERROR LATENCY_AMBIGUOUS",
+      "area": "LAT",
+      "kind": "negative",
+      "dsp_ids": [
+        "DSP-015"
+      ],
+      "provenance": "construction: exact delays; stimulus autocorrelation has repeated peaks",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "stimuli": [
+          "sine 1 kHz",
+          "impulse train period 100",
+          "5-carrier Gaussian burst",
+          "Gaussian chirp 1-15 kHz"
+        ]
+      },
+      "stimulus_artifacts": {
+        "sine": {
+          "sha256_float64_le": "1961eee00a4161d136ec28608d51db458274a0fb6ebd6e6b66bedbc3ddb61e3c",
+          "samples": 8192,
+          "all_finite": true
+        },
+        "train": {
+          "sha256_float64_le": "9f006bd46751a8ab409820d50bb3e845bc3f37cac4916f9a51a9b952c116f38a",
+          "samples": 800,
+          "all_finite": true
+        },
+        "burst": {
+          "sha256_float64_le": "ba4dbe241beb9e9166ea87e448939a264d0acf23b8d00f530951657f23708c57",
+          "samples": 4096,
+          "all_finite": true
+        },
+        "chirp": {
+          "sha256_float64_le": "e3ed2c96aed543921a32cae7661258c838f8f15a4cdc2e2cbc4a09fdaac50bd4",
+          "samples": 4096,
+          "all_finite": true
+        }
+      },
+      "checks": [
+        {
+          "metric": "1 kHz sine delayed 10",
+          "unit": "error code",
+          "measured": {
+            "value": "LATENCY_AMBIGUOUS",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "LATENCY_AMBIGUOUS",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "period 48 samples",
+          "verdict": "PASS",
+          "reason": "equal (ambiguous: secondary correlation peak at lag -14 is 0.997 of the main peak (limit 0.5); stimulus autocorrelation ratio 0.997)"
+        },
+        {
+          "metric": "impulse train (period 100) delayed 33",
+          "unit": "error code",
+          "measured": {
+            "value": "LATENCY_AMBIGUOUS",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "LATENCY_AMBIGUOUS",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "period 100 samples",
+          "verdict": "PASS",
+          "reason": "equal (ambiguous: secondary correlation peak at lag -67 is 0.875 of the main peak (limit 0.5); stimulus autocorrelation ratio 0.875)"
+        },
+        {
+          "metric": "former LAB-LAT-003 multi-carrier burst delayed 37.75",
+          "unit": "error code",
+          "measured": {
+            "value": "LATENCY_AMBIGUOUS",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "LATENCY_AMBIGUOUS",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "carriers at multiples of 1 kHz",
+          "verdict": "PASS",
+          "reason": "equal (ambiguous: secondary correlation peak at lag 59 is 0.667 of the main peak (limit 0.5); stimulus autocorrelation ratio 0.651)"
+        },
+        {
+          "metric": "band-pass Gaussian chirp 1-15 kHz delayed 12.5",
+          "unit": "error code",
+          "measured": {
+            "value": "LATENCY_AMBIGUOUS",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "LATENCY_AMBIGUOUS",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "carrier-cycle ambiguity (no energy below 1 kHz)",
+          "verdict": "PASS",
+          "reason": "equal (ambiguous: secondary correlation peak at lag 10 is 0.869 of the main peak (limit 0.5); stimulus autocorrelation ratio 0.810)"
+        }
+      ],
+      "measurements": {},
+      "notes": [],
+      "error": null,
+      "duration_s": 0.007854
+    },
+    {
+      "test_id": "LAB-FIT-001",
+      "title": "Well-posed harmonic fits report rank, effective observations and condition number",
+      "area": "FIT",
+      "kind": "analytic",
+      "dsp_ids": [],
+      "provenance": "Hann: (sum w)^2 / sum w^2 = 2N/3 exactly; orthogonal columns give cond = 1",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "f0_hz": 1000.37,
+        "harmonics": 19,
+        "N": 65536,
+        "weights": "hann"
+      },
+      "stimulus_artifacts": {
+        "stimulus": {
+          "sha256_float64_le": "39a339b4f24dfe300e9297d6e2d628426afde13ed2ef8664b60cf9da6df9e59f",
+          "samples": 65536,
+          "all_finite": true
+        }
+      },
+      "checks": [
+        {
+          "metric": "parameters",
+          "unit": "",
+          "measured": {
+            "value": 39,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 39,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "2K+1",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "rank",
+          "unit": "",
+          "measured": {
+            "value": 39,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 39,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "full rank",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "effective observations",
+          "unit": "",
+          "measured": {
+            "value": 43690.666666666664,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 43690.666666666664,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "rel",
+            "value": 1e-12,
+            "unit": "relative",
+            "justification": "float64 summation of N terms with pairwise summation: error ~ log2(N)*eps*|sum| (~4e-15 for N=65536); bound set ~25x above that.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "2N/3",
+          "verdict": "PASS",
+          "reason": "|0| <= 4.36907e-08 relative"
+        },
+        {
+          "metric": "condition number",
+          "unit": "",
+          "measured": {
+            "value": 1.0000000001305314,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 1.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 1.3053136349583383e-10,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 0.001,
+            "unit": "",
+            "justification": "Columns 1000 bins apart: near-orthogonal; measured ~1 + 1e-10.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "1",
+          "verdict": "PASS",
+          "reason": "|1.30531e-10| <= 0.001 "
+        }
+      ],
+      "measurements": {},
+      "notes": [],
+      "error": null,
+      "duration_s": 0.135288
+    },
+    {
+      "test_id": "LAB-FIT-N01",
+      "title": "Underdetermined and observation-starved harmonic models are ERRORs",
+      "area": "FIT",
+      "kind": "negative",
+      "dsp_ids": [],
+      "provenance": "identifiability: N >= p and N_eff >= 2p, p = 2K + 1",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "cases": [
+          "K=15 on 20 samples",
+          "K=40 on 128 samples (Hann and unweighted)"
+        ]
+      },
+      "stimulus_artifacts": {
+        "s20": {
+          "sha256_float64_le": "dfd6bd7d00dfd6933b45fe63bba81f8352eaa7df734dc4ad3707302066a4397d",
+          "samples": 20,
+          "all_finite": true
+        },
+        "s128": {
+          "sha256_float64_le": "a04f815baca0e5e9d125a0c614344725ccc1b170bb5216741e177b9d945c25fa",
+          "samples": 128,
+          "all_finite": true
+        }
+      },
+      "checks": [
+        {
+          "metric": "K=15 (31 coefficients) on 20 samples",
+          "unit": "error code",
+          "measured": {
+            "value": "UNDERDETERMINED",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "UNDERDETERMINED",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "31 > 20",
+          "verdict": "PASS",
+          "reason": "equal (31 model coefficients but only 20 samples (needs N >= 2K+1))"
+        },
+        {
+          "metric": "K=40 on 128 samples, Hann (N_eff 85.3 < 162)",
+          "unit": "error code",
+          "measured": {
+            "value": "INSUFFICIENT_OBSERVATIONS",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "INSUFFICIENT_OBSERVATIONS",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "85.3 < 162",
+          "verdict": "PASS",
+          "reason": "equal (85.3 effective weighted observations < 2 x 81 coefficients)"
+        },
+        {
+          "metric": "K=40 on 128 samples, unweighted (128 < 162)",
+          "unit": "error code",
+          "measured": {
+            "value": "INSUFFICIENT_OBSERVATIONS",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "INSUFFICIENT_OBSERVATIONS",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "128 < 162",
+          "verdict": "PASS",
+          "reason": "equal (128.0 effective weighted observations < 2 x 81 coefficients)"
+        }
+      ],
+      "measurements": {},
+      "notes": [],
+      "error": null,
+      "duration_s": 0.000833
+    },
+    {
+      "test_id": "LAB-FIT-N02",
+      "title": "Rank-deficient and ill-conditioned harmonic models are ERRORs",
+      "area": "FIT",
+      "kind": "negative",
+      "dsp_ids": [],
+      "provenance": "f0 = 0 duplicates the DC column; sin(pi n) column at Nyquist is numerically null; 0.001 Hz over 4096 samples makes cos nearly constant",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "cases": [
+          "f0 = 0",
+          "3rd harmonic of 8 kHz at Nyquist",
+          "f0 = 0.001 Hz on 4096 samples",
+          "2nd harmonic 2e-15 below Nyquist in a distortion measurement"
+        ]
+      },
+      "stimulus_artifacts": {
+        "stimulus": {
+          "sha256_float64_le": "21a8bcd1024aa4ed764ee04ae2be05a97cc7755a121974ab59f7681ad15d72dc",
+          "samples": 4096,
+          "all_finite": true
+        }
+      },
+      "checks": [
+        {
+          "metric": "f0 = 0 Hz (cos column equals DC column)",
+          "unit": "error code",
+          "measured": {
+            "value": "RANK_DEFICIENT",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "RANK_DEFICIENT",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "rank 2 < 3",
+          "verdict": "PASS",
+          "reason": "equal (design matrix rank 2 < 3 coefficients)"
+        },
+        {
+          "metric": "harmonic exactly at Nyquist (f0 = 8 kHz, K = 3)",
+          "unit": "error code",
+          "measured": {
+            "value": "ILL_CONDITIONED",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "ILL_CONDITIONED",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "null sine column",
+          "verdict": "PASS",
+          "reason": "equal (design matrix condition number inf exceeds 1e+06)"
+        },
+        {
+          "metric": "f0 = 0.001 Hz on 4096 samples (8.5e-5 cycle)",
+          "unit": "error code",
+          "measured": {
+            "value": "ILL_CONDITIONED",
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": "ILL_CONDITIONED",
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "error code",
+            "justification": "Analyzer must reject the defective input with this exact error code.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "cos column ~ constant",
+          "verdict": "PASS",
+          "reason": "equal (design matrix condition number inf exceeds 1e+06)"
+        }
+      ],
+      "measurements": {},
+      "notes": [],
+      "error": null,
+      "duration_s": 0.001328
+    },
+    {
+      "test_id": "LAB-THD-007",
+      "title": "Low-frequency sawtooth with energy above harmonic 50: limited-order THD flagged, full-band estimate and THD+N match analytic values",
+      "area": "THD",
+      "kind": "analytic",
+      "dsp_ids": [
+        "DSP-005",
+        "DSP-006"
+      ],
+      "provenance": "reference.analytic.thd_ratio over orders 2..50 and 2..300; reference.analytic.hann_energy_outside",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "f0_hz": 55.0,
+        "harmonics": 300,
+        "amplitudes": "1/k",
+        "band_hz": [
+          20,
+          20000
+        ],
+        "max_harmonic": 50
+      },
+      "stimulus_artifacts": {
+        "stimulus": {
+          "sha256_float64_le": "3f2ab6cb604e8639cbb85b8244b60761c02d3c03178dce4b67aa272a418f8905",
+          "samples": 65536,
+          "all_finite": true
+        }
+      },
+      "checks": [
+        {
+          "metric": "limited-order THD (orders 2..50)",
+          "unit": "ratio",
+          "measured": {
+            "value": 0.7906533585305354,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.7906533586986964,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": -1.681609296255715e-10,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 1.7906533586986965e-09,
+            "unit": "ratio",
+            "justification": "Noiseless Hann-weighted joint harmonic fit. Absolute floor set by the frequency search tolerance (xatol = 1e-10 bin): worst-case f0 error 1e-10*Fs/N leaves a centred phase-ramp residual of 2*pi*df*T/sqrt(12) ~ 2e-10 of the fundamental RMS; floor 1e-9 (5x). Bound 1e-9 + 1e-9 x THD (ratio).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "sqrt(sum_{2..50} 1/k^2)",
+          "verdict": "PASS",
+          "reason": "|-1.68161e-10| <= 1.79065e-09 ratio"
+        },
+        {
+          "metric": "thd_is_order_limited",
+          "unit": "",
+          "measured": {
+            "value": true,
+            "value_status": "categorical"
+          },
+          "expected": {
+            "value": true,
+            "value_status": "categorical"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "True",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "harmonics in band",
+          "unit": "count",
+          "measured": {
+            "value": 362,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 362,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "floor(20000/55) - 1 = 362",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "harmonics excluded by cap",
+          "unit": "count",
+          "measured": {
+            "value": 313,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 313,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": null,
+            "value_status": "unavailable"
+          },
+          "tolerance": {
+            "kind": "exact",
+            "value": null,
+            "unit": "",
+            "justification": "Categorical or exactly representable result; must match exactly.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "313",
+          "verdict": "PASS",
+          "reason": "equal"
+        },
+        {
+          "metric": "excluded harmonic power ratio",
+          "unit": "ratio",
+          "measured": {
+            "value": 0.016473063432539972,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.016473549276093558,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": -4.858435535860794e-07,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "rel",
+            "value": 0.0007028397761077443,
+            "unit": "relative",
+            "justification": "Hann energy outside +/-3 bins <= 7.03e-05 (direct DFT); bound 10x.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "sum_{51..300} 1/k^2",
+          "verdict": "PASS",
+          "reason": "|-4.85844e-07| <= 1.15783e-05 relative"
+        },
+        {
+          "metric": "full-band THD estimate",
+          "unit": "ratio",
+          "measured": {
+            "value": 0.8010029942441884,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.801003297682115,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": -3.0343792656317703e-07,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "rel",
+            "value": 9.022874302773123e-06,
+            "unit": "relative",
+            "justification": "Excluded-order leakage 7.03e-05 of 0.01647 gives 9e-07 relative; bound 10x.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "sqrt(sum_{2..300} 1/k^2)",
+          "verdict": "PASS",
+          "reason": "|-3.03438e-07| <= 7.22735e-06 relative"
+        },
+        {
+          "metric": "THD+N (all orders, in band)",
+          "unit": "ratio",
+          "measured": {
+            "value": 0.8010032975193037,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.801003297682115,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": -1.6281131998141518e-10,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 9.01003297682115e-09,
+            "unit": "ratio",
+            "justification": "THD+N = fitted in-band harmonics plus Hann-PSD band integral of the remainder. Absolute floor set by the frequency search tolerance (xatol = 1e-10 bin): worst-case f0 error 1e-10*Fs/N leaves a centred phase-ramp residual of 2*pi*df*T/sqrt(12) ~ 2e-10 of the fundamental RMS; floor 1e-9 (5x). Bound 1e-9 + 1e-8 x THD+N (ratio).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "= full-order THD (no noise)",
+          "verdict": "PASS",
+          "reason": "|-1.62811e-10| <= 9.01003e-09 ratio"
+        }
+      ],
+      "measurements": {
+        "limited_minus_full_ratio": -0.010349939151579557
+      },
+      "notes": [],
+      "error": null,
+      "duration_s": 2.986425
+    },
+    {
+      "test_id": "LAB-FFT-007",
+      "title": "Band power edge rule: fractional weighting is unbiased for white noise; a tone on the edge counts half",
+      "area": "FFT",
+      "kind": "analytic",
+      "dsp_ids": [],
+      "provenance": "reference.analytic.hann_white_noise_band_power_stats (exact mean and variance); Hann coherent leakage 1/6, 4/6, 1/6",
+      "mandatory": true,
+      "verdict": "PASS",
+      "stimulus": {
+        "N": 4096,
+        "Fs": 48000.0,
+        "band_bins": [
+          1000,
+          1010
+        ],
+        "seeds": 2000,
+        "window": "hann"
+      },
+      "stimulus_artifacts": {},
+      "checks": [
+        {
+          "metric": "fractional: mean band power over 2000 seeds",
+          "unit": "FS^2",
+          "measured": {
+            "value": 0.0048908148650339215,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.0048828125,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 8.002365033921502e-06,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 0.0002312544309632621,
+            "unit": "FS^2",
+            "justification": "5 standard errors from the exact estimator variance (se 4.63e-05).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "0.00488281",
+          "verdict": "PASS",
+          "reason": "|8.00237e-06| <= 0.000231254 FS^2"
+        },
+        {
+          "metric": "inclusive: mean band power over 2000 seeds",
+          "unit": "FS^2",
+          "measured": {
+            "value": 0.00536941162537629,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.00537109375,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": -1.6821246237100351e-06,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 0.00024650278696062764,
+            "unit": "FS^2",
+            "justification": "5 standard errors from the exact estimator variance (se 4.93e-05).",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "0.00537109",
+          "verdict": "PASS",
+          "reason": "|-1.68212e-06| <= 0.000246503 FS^2"
+        },
+        {
+          "metric": "fractional expectation equals sigma^2 (hi-lo)/(Fs/2)",
+          "unit": "FS^2",
+          "measured": {
+            "value": 0.0048828125,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.0048828125,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "rel",
+            "value": 1e-12,
+            "unit": "relative",
+            "justification": "float64 summation of N terms with pairwise summation: error ~ log2(N)*eps*|sum| (~4e-15 for N=65536); bound set ~25x above that.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "unbiased",
+          "verdict": "PASS",
+          "reason": "|0| <= 4.88281e-15 relative"
+        },
+        {
+          "metric": "tone on the upper edge, fractional",
+          "unit": "fraction",
+          "measured": {
+            "value": 0.5000000000000001,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.5,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 1.1102230246251565e-16,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 1e-12,
+            "unit": "",
+            "justification": "float64 summation of N terms with pairwise summation: error ~ log2(N)*eps*|sum| (~4e-15 for N=65536); bound set ~25x above that.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "1/6 + (4/6)/2 = 1/2",
+          "verdict": "PASS",
+          "reason": "|1.11022e-16| <= 1e-12 "
+        },
+        {
+          "metric": "tone on the upper edge, inclusive",
+          "unit": "fraction",
+          "measured": {
+            "value": 0.8333333333333334,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.8333333333333334,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 1e-12,
+            "unit": "",
+            "justification": "float64 summation of N terms with pairwise summation: error ~ log2(N)*eps*|sum| (~4e-15 for N=65536); bound set ~25x above that.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "1/6 + 4/6 = 5/6",
+          "verdict": "PASS",
+          "reason": "|0| <= 1e-12 "
+        },
+        {
+          "metric": "tone 3 bins inside",
+          "unit": "fraction",
+          "measured": {
+            "value": 1.0,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 1.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 1e-12,
+            "unit": "",
+            "justification": "float64 summation of N terms with pairwise summation: error ~ log2(N)*eps*|sum| (~4e-15 for N=65536); bound set ~25x above that.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "1",
+          "verdict": "PASS",
+          "reason": "|0| <= 1e-12 "
+        },
+        {
+          "metric": "tone 3 bins outside",
+          "unit": "fraction",
+          "measured": {
+            "value": 1.8952776700533635e-33,
+            "value_status": "finite"
+          },
+          "expected": {
+            "value": 0.0,
+            "value_status": "finite"
+          },
+          "deviation": {
+            "value": 1.8952776700533635e-33,
+            "value_status": "finite"
+          },
+          "tolerance": {
+            "kind": "abs",
+            "value": 1e-12,
+            "unit": "",
+            "justification": "float64 summation of N terms with pairwise summation: error ~ log2(N)*eps*|sum| (~4e-15 for N=65536); bound set ~25x above that.",
+            "profile": "lab-selftest-m1-v1"
+          },
+          "reference": "0",
+          "verdict": "PASS",
+          "reason": "|1.89528e-33| <= 1e-12 "
+        }
+      ],
+      "measurements": {
+        "mean_ratio_fractional": 1.0016388843589472,
+        "mean_ratio_inclusive": 1.099655500877064
+      },
+      "notes": [],
+      "error": null,
+      "duration_s": 0.825496
     }
   ],
   "limitations": [
     "M1 validates the laboratory's own analyzers against analytic fixtures; it makes no product, listening, certification or real-time performance claims.",
     "Sample peak only; true peak (DSP-023) and loudness (DSP-024) are not implemented.",
-    "Frequency is that of the dominant sinusoid (weighted least-squares fit); not a perceptual or polyphonic pitch tracker.",
-    "THD counts harmonics up to the band edge, Nyquist and a cap (default 50); aliased harmonics are not identified (M2).",
-    "THD+N band integration uses a Hann-window PSD; non-harmonic components within ~2 bins of a band edge are counted partially.",
-    "Latency assumes the response contains a (scaled, possibly inverted) delayed copy of the stimulus; fractional refinement assumes an approximately pure-delay, linear-phase response in the selected bins.",
+    "Two frequency quantities are reported: the dominant frequency (largest sinusoid, weighted least-squares fit) and the inferred fundamental (harmonic-comb inference with status resolved / resolved_by_hint / ambiguous). The inference assumes harmonic partials; it is not a perceptual or polyphonic pitch model. Ambiguous results are ERROR for pitch checks and THD unless a fundamental hint is given.",
+    "THD is limited-order THD (orders 2..K, default cap 50). When the cap excludes in-band orders the result is flagged (thd_is_order_limited) and the excluded power is estimated spectrally; THD+N always includes every in-band order. Aliased harmonics are not identified (M2).",
+    "Band power uses fractional edge-bin weighting (unbiased for broadband noise); a tone within the window main lobe of a band edge (Hann about 2 bins, Blackman-Harris about 3, rectangular several bins) is counted partially.",
+    "Latency requires a unique correlation peak (secondary/main < 0.5) and a pure-delay phase fit (weighted RMS residual <= 0.05 rad); otherwise ERROR. Echoes below about -30 dB pass undetected; band-pass stimuli without low-frequency content are rejected as cycle-ambiguous. Group delay versus frequency is M2 scope.",
+    "Harmonic fits require N >= 2K+1, effective weighted observations >= 2(2K+1), full numerical rank and condition number <= 1e6; violations are ERROR.",
     "Uncertainty is not estimated per measurement in M1 (field reported as not_estimated); lab tolerances are a-priori numerical or statistical bounds documented per check.",
     "Thresholds labelled acceptance-draft-0.1 are proposals from docs/ACCEPTANCE_CRITERIA.md and are not owner-approved.",
     "Seeded noise uses NumPy's default_rng (PCG64); bit-identical streams are only guaranteed for the same NumPy version."

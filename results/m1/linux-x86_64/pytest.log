@@ -4,18 +4,26 @@ rootdir: /home/claude/dsp-lab
 configfile: pyproject.toml
 testpaths: tests
 plugins: platformdirs-4.13.5, anyio-4.15.1
-collected 152 items
+collected 311 items
 
-tests/analytic/test_lab_registry_analytic.py ........................... [ 17%]
-..                                                                       [ 19%]
-tests/analytic/test_reference_independence.py .                          [ 19%]
-tests/analytic/test_reference_selfcheck.py ............                  [ 27%]
-tests/integration/test_cli.py ..............                             [ 36%]
-tests/integration/test_exit_codes.py .............................       [ 55%]
-tests/integration/test_io_and_signals.py .......                         [ 60%]
-tests/negative/test_analyzer_mutations.py ...............                [ 70%]
-tests/negative/test_defective_signals.py ..........................      [ 87%]
-tests/negative/test_lab_registry_negative.py ...................         [100%]
+tests/analytic/test_band_power_edges.py ................................ [ 10%]
+..                                                                       [ 10%]
+tests/analytic/test_fundamental_inference.py ........................... [ 19%]
+......................                                                   [ 26%]
+tests/analytic/test_lab_registry_analytic.py ........................... [ 35%]
+............                                                             [ 39%]
+tests/analytic/test_reference_independence.py .                          [ 39%]
+tests/analytic/test_reference_selfcheck.py ............                  [ 43%]
+tests/analytic/test_thd_order_limit.py ....                              [ 44%]
+tests/integration/test_cli.py ..............                             [ 49%]
+tests/integration/test_dsp_id_audit.py ...                               [ 50%]
+tests/integration/test_exit_codes.py .............................       [ 59%]
+tests/integration/test_io_and_signals.py .......                         [ 61%]
+tests/negative/test_analyzer_mutations.py .......................        [ 69%]
+tests/negative/test_defective_signals.py ..........................      [ 77%]
+tests/negative/test_fit_conditioning.py ..............                   [ 81%]
+tests/negative/test_lab_registry_negative.py ..........................  [ 90%]
+tests/negative/test_latency_validity.py ..............................   [100%]
 
 - generated xml file: /home/claude/dsp-lab/results/m1/linux-x86_64/pytest-junit.xml -
-============================= 152 passed in 38.77s =============================
+======================= 311 passed in 100.13s (0:01:40) ========================

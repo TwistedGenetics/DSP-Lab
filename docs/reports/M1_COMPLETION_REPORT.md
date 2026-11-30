@@ -1,5 +1,7 @@
 # M1 completion report — DSP-Lab core
 
+> **Update 2026-11-30:** the independent review (LAB-M1-001..008) has been answered in [M1_INDEPENDENT_REVIEW_RESPONSE.md](M1_INDEPENDENT_REVIEW_RESPONSE.md). Code under test is now `614ab90` (63 lab cases, 311 tests, cross-platform evidence in `ci-evidence/`). This report is kept unchanged below as the record of the first submission.
+
 | | |
 |---|---|
 | Repository / branch | `TwistedGenetics/DSP-Lab`, branch `development/m1-core` (not merged; no pull request opened) |

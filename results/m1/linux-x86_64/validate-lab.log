@@ -22,7 +22,7 @@ PASS          LAB-THD-005      THD of a hard-clipped coherent sine equals direct
 PASS          LAB-THD-006      Band edge: harmonic at band edge counted, aliased harmonic excluded
 PASS          LAB-LAT-001      Integer latency of delayed Kronecker impulses (two independent methods)
 PASS          LAB-LAT-002      Integer latency of delayed seeded white noise
-PASS          LAB-LAT-003      Fractional latency of band-limited bursts
+PASS          LAB-LAT-003      Fractional latency of band-limited pulses
 PASS          LAB-LAT-004      Latency of linear-phase FIR processors equals (L-1)/2
 PASS          LAB-LAT-005      Inverted-polarity response: latency and polarity reported
 PASS          LAB-IO-001       float32 WAV round trip is bit-exact
@@ -44,7 +44,24 @@ PASS          LAB-THD-N02      Slight clipping (0.99 FS) quantified and fails -9
 PASS          LAB-THD-N03      THD without a valid fundamental is ERROR (noise only, out-of-band tone)
 PASS          LAB-LAT-N01      Off-by-one latency vs declared latency fails zero-discrepancy draft target
 PASS          LAB-LAT-N02      Response without the stimulus is ERROR NO_CORRELATION
+PASS          LAB-FRQ-006      Weak fundamental: H2 or H3 strongest - dominant frequency and fundamental reported separately
+PASS          LAB-FRQ-007      Harmonic-rich oscillators: sawtooth, square and triangle fundamentals
+PASS          LAB-FRQ-008      Missing fundamental inferred from H2..H6 and reported as missing
+PASS          LAB-FRQ-009      Interfering inharmonic tone: fundamental unaffected, interferer reported as unexplained
+PASS          LAB-FRQ-010      Explicit fundamental hint resolves an octave-ambiguous spectrum
+PASS          LAB-FRQ-N04      Octave-ambiguous spectrum is reported as ambiguous, never silently resolved
+PASS          LAB-FRQ-N05      Missing fundamental makes THD an ERROR; an inconsistent hint is an ERROR
+PASS          LAB-LAT-006      All-pass response: fitted delay and phase residual equal the closed-form values
+PASS          LAB-LAT-007      Broadband stimuli give a unique, reliable latency (noise, exponential sweep)
+PASS          LAB-LAT-N03      Dispersive responses (all-pass, Butterworth IIR) are ERROR LATENCY_MODEL_INVALID
+PASS          LAB-LAT-N04      Comb filtering and multiple delayed components are rejected
+PASS          LAB-LAT-N05      Periodic and sparse-spectrum stimuli are ERROR LATENCY_AMBIGUOUS
+PASS          LAB-FIT-001      Well-posed harmonic fits report rank, effective observations and condition number
+PASS          LAB-FIT-N01      Underdetermined and observation-starved harmonic models are ERRORs
+PASS          LAB-FIT-N02      Rank-deficient and ill-conditioned harmonic models are ERRORs
+PASS          LAB-THD-007      Low-frequency sawtooth with energy above harmonic 50: limited-order THD flagged, full-band estimate and THD+N match analytic values
+PASS          LAB-FFT-007      Band power edge rule: fractional weighting is unbiased for white noise; a tone on the edge counts half
 
-Overall: PASS (PASS=46; total=46) exit=0
+Overall: PASS (PASS=63; total=63) exit=0
 JSON report: results/m1/linux-x86_64/validate-lab.json
 HTML report: results/m1/linux-x86_64/validate-lab.html

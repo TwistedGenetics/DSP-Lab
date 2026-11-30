@@ -1,7 +1,7 @@
 {
   "lab_version": "0.2.0.dev0",
   "lab_revision": {
-    "commit": "670814c88291fb6a5e0adb617ed82d3402c51173",
+    "commit": "614ab9054a2ce95536d663688dadac5842984917",
     "branch": "development/m1-core",
     "working_tree": "clean"
   },
