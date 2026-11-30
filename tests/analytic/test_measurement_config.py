@@ -313,17 +313,23 @@ def test_report_records_the_active_configuration_and_overrides(schema_validator)
     assert not list(schema_validator.iter_errors(rep))
 
 
-def test_historical_v1_reports_remain_valid_and_renderable(tmp_path):
+def test_committed_reports_stay_valid_under_their_own_schema_version(tmp_path, schema_validator):
+    """Every committed CI evidence report validates against the schema of its own
+    version: version 1 (before LAB-M1-012) against the archived schema, version 2
+    against the current one. Version 1 reports must still render."""
     jsonschema = pytest.importorskip("jsonschema")
     from dsp_lab.cli import main
     v1 = jsonschema.Draft202012Validator(json.loads(
         (REPO / "schemas" / "archive" / "dsp-lab-report-1.schema.json").read_text(encoding="utf-8")))
+    validators = {"dsp-lab.report/1": v1, "dsp-lab.report/2": schema_validator}
     reports = sorted((REPO / "ci-evidence").glob("run-*/*/validate-lab.json"))
-    assert reports, "committed CI evidence reports expected"
+    by_version: dict[str, list[Path]] = {}
     for p in reports:
         data = json.loads(p.read_text(encoding="utf-8"))
-        assert data["schema_version"] == "dsp-lab.report/1"
-        assert not list(v1.iter_errors(data)), p
+        assert data["schema_version"] in validators, p
+        assert not list(validators[data["schema_version"]].iter_errors(data)), p
+        by_version.setdefault(data["schema_version"], []).append(p)
+    assert by_version.get("dsp-lab.report/1"), "historical (version 1) CI evidence expected"
     out = tmp_path / "old.html"
-    assert main(["report", str(reports[0]), "--html", str(out)]) == 0
+    assert main(["report", str(by_version["dsp-lab.report/1"][0]), "--html", str(out)]) == 0
     assert "predates versioned configurations" in out.read_text(encoding="utf-8")
