@@ -1,0 +1,108 @@
+"""Mutation tests: deliberately defective ANALYZERS must be caught by the
+analytic reference cases (AGENTS.md rule 6: test the analyzers with known
+defects). Each mutation reproduces a classic measurement bug; the named lab
+case must stop passing. If a mutation survived, the reference suite would be
+too weak to trust."""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import pytest
+
+from dsp_lab.analysis import distortion, frequency, latency, levels, spectrum, validation
+from dsp_lab.runner import cases
+from dsp_lab.runner.framework import REGISTRY, run_case
+
+
+def _run(case_id: str) -> dict:
+    spec = next(c for c in REGISTRY if c.case_id == case_id)
+    return run_case(spec)
+
+
+def _amplitude_spectrum_missing_one_sided_factor(x, fs, window_name="hann"):
+    s = ORIG_AMP(x, fs, window_name)
+    v = s.values.copy()
+    v[1:] /= 2.0  # bug: forgot the factor 2 on interior bins
+    return spectrum.Spectrum(s.kind, s.frequencies_hz, v, s.sample_rate, s.length, s.window, s.bin_width_hz,
+                             s.coherent_gain, s.enbw_hz)
+
+
+def _psd_without_doubling(x, fs, window_name="hann"):
+    s = ORIG_PSD(x, fs, window_name)
+    v = s.values.copy()
+    v[1:-1] /= 2.0  # bug: two-sided density reported as one-sided
+    return spectrum.Spectrum(s.kind, s.frequencies_hz, v, s.sample_rate, s.length, s.window, s.bin_width_hz,
+                             s.coherent_gain, s.enbw_hz)
+
+
+def _symmetric_hann(name, n):
+    if name == "hann":  # bug: symmetric (N-1) Hann used for spectral analysis
+        k = np.arange(n)
+        return 0.5 - 0.5 * np.cos(2 * np.pi * k / (n - 1))
+    return ORIG_WINDOW(name, n)
+
+
+ORIG_AMP = spectrum.amplitude_spectrum
+ORIG_PSD = spectrum.power_spectral_density
+ORIG_WINDOW = spectrum.window
+ORIG_EST = frequency.estimate_frequency
+ORIG_LAT = latency.measure_latency
+
+
+MUTATIONS = [
+    # (id, case that must catch it, list of (object, attribute, replacement))
+    ("rms-as-mean-abs", "LAB-LVL-001",
+     [(levels, "_rms_float64", lambda a: float(np.mean(np.abs(a))))]),
+    ("peak-as-rms", "LAB-LVL-003",
+     [(levels, "sample_peak", lambda x: levels.rms(x))]),
+    ("amplitude-missing-factor-2", "LAB-FFT-005",
+     [(spectrum, "amplitude_spectrum", _amplitude_spectrum_missing_one_sided_factor)]),
+    ("psd-missing-one-sided-doubling", "LAB-FFT-006",
+     [(spectrum, "power_spectral_density", _psd_without_doubling)]),
+    ("psd-missing-doubling-breaks-thdn", "LAB-THD-004",
+     [(distortion, "power_spectral_density", _psd_without_doubling)]),
+    ("symmetric-hann", "LAB-FFT-004",
+     [(spectrum, "window", _symmetric_hann)]),
+    ("frequency-without-refinement", "LAB-FRQ-001",
+     [(cases.frequency, "estimate_frequency", lambda x, fs, **kw: ORIG_EST(x, fs, **{**kw, "refine": False}))]),
+    ("cents-sign-flip", "LAB-FRQ-N01",
+     [(cases.ref, "cents", lambda f, r: -1200.0 * math.log2(f / r))]),
+    ("thd-sum-of-amplitudes", "LAB-THD-001",
+     [(distortion, "thd_from_amplitudes", lambda a: sum(a[1:]) / a[0])]),
+    ("thdn-peak-denominator", "LAB-THD-001",
+     [(distortion, "thdn_from_parts",
+       lambda a, p: math.sqrt(math.fsum(v * v for v in a[1:]) / 2 + p) / a[0])]),
+    ("latency-off-by-one", "LAB-LAT-002",
+     [(cases.latency, "measure_latency",
+       lambda *a, **k: _shift(ORIG_LAT(*a, **k), 1))]),
+    ("fractional-sign-flip", "LAB-LAT-003",
+     [(latency, "fractional_from_phase",
+       lambda w, p, wt: float(np.sum(wt * w * p) / np.sum(wt * w * w)))]),
+    ("no-finite-check-in-spectrum", "LAB-INT-N01",
+     [(spectrum, "as_mono_float64", lambda x, **k: np.asarray(x, dtype=np.float64))]),
+    ("policy-passes-bad-threshold", "LAB-INT-N05",
+     [(cases, "evaluate", lambda m, e, t: ("PASS", None, "mutated"))]),
+    ("capture-check-ignores-length", "LAB-INT-N04",
+     [(validation, "check_capture", lambda *a, **k: None)]),
+]
+
+
+def _shift(res, d):
+    import dataclasses
+    return dataclasses.replace(res, latency_samples=res.latency_samples + d,
+                               latency_seconds=(res.latency_samples + d) / res.sample_rate)
+
+
+@pytest.mark.parametrize("name,case_id,patches", MUTATIONS, ids=[m[0] for m in MUTATIONS])
+def test_mutation_is_caught(monkeypatch, name, case_id, patches):
+    baseline = _run(case_id)
+    assert baseline["verdict"] == "PASS", f"{case_id} must pass unmutated"
+    for obj, attr, repl in patches:
+        assert hasattr(obj, attr), f"mutation target {obj.__name__}.{attr} missing"
+        monkeypatch.setattr(obj, attr, repl)
+    mutated = _run(case_id)
+    # FAIL (not merely ERROR) proves the reference comparison itself caught the bug.
+    assert mutated["verdict"] == "FAIL", (f"mutation {name}: {case_id} gave {mutated['verdict']} "
+                                          f"{(mutated.get('error') or {}).get('message', '')}")
