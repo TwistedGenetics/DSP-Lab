@@ -1,0 +1,69 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.17, pytest-9.1.1, pluggy-1.6.0
+rootdir: D:\a\DSP-Lab\DSP-Lab
+configfile: pyproject.toml
+testpaths: tests
+collected 1005 items
+
+tests\analytic\test_band_power_edges.py ................................ [  3%]
+..                                                                       [  3%]
+tests\analytic\test_band_power_endpoints.py ............................ [  6%]
+...............................                                          [  9%]
+tests\analytic\test_fundamental_inference.py ........................... [ 11%]
+......................                                                   [ 14%]
+tests\analytic\test_lab_registry_analytic.py ........................... [ 16%]
+........................................................................ [ 23%]
+..                                                                       [ 24%]
+tests\analytic\test_measurement_config.py .............................. [ 27%]
+.................................................                        [ 32%]
+tests\analytic\test_reference_independence.py .                          [ 32%]
+tests\analytic\test_reference_selfcheck.py ............                  [ 33%]
+tests\analytic\test_thd_order_limit.py ...........                       [ 34%]
+tests\analytic\test_transfer_reference.py .............................. [ 37%]
+.                                                                        [ 37%]
+tests\integration\test_cli.py ..............                             [ 38%]
+tests\integration\test_compare_platforms.py ............................ [ 41%]
+...................                                                      [ 43%]
+tests\integration\test_compare_platforms_method_metadata.py ............ [ 44%]
+............                                                             [ 45%]
+tests\integration\test_config_cli.py .....                               [ 46%]
+tests\integration\test_dependency_locks.py .........                     [ 47%]
+tests\integration\test_dsp_id_audit.py ...                               [ 47%]
+tests\integration\test_exit_codes.py .............................       [ 50%]
+tests\integration\test_io_and_signals.py .......                         [ 51%]
+tests\integration\test_m2_1_baseline.py ......                           [ 51%]
+tests\integration\test_m2_1_closure_addendum.py ......xxx                [ 52%]
+tests\integration\test_m2_1_maintenance_verification.py .....            [ 53%]
+tests\integration\test_measurement_gate.py ...........                   [ 54%]
+tests\integration\test_retained_fixtures.py ............................ [ 57%]
+...................                                                      [ 59%]
+tests\integration\test_runtime_guard.py ....                             [ 59%]
+tests\integration\test_transfer_cli.py ......                            [ 60%]
+tests\integration\test_transfer_cli_corrective.py ...................... [ 62%]
+....                                                                     [ 62%]
+tests\negative\test_analyzer_mutations.py ..........................     [ 65%]
+tests\negative\test_corrective_mutations.py ...............              [ 66%]
+tests\negative\test_defective_signals.py ..........................      [ 69%]
+tests\negative\test_e2_e3_thresholds.py ...................              [ 71%]
+tests\negative\test_final_corrections.py ..............................  [ 74%]
+tests\negative\test_fit_conditioning.py ..............                   [ 75%]
+tests\negative\test_kernel_model_mutation_fixtures.py ........           [ 76%]
+tests\negative\test_lab_registry_negative.py ........................... [ 79%]
+....................                                                     [ 80%]
+tests\negative\test_latency_validity.py ..............................   [ 83%]
+tests\negative\test_m2_1_maintenance.py ...............                  [ 85%]
+tests\negative\test_mismatch_contract_mutations.py ..................... [ 87%]
+....................................                                     [ 91%]
+tests\negative\test_narrowband_finding.py .......x                       [ 91%]
+tests\negative\test_secondary_paths.py ................................  [ 95%]
+tests\negative\test_secondary_paths_rev2.py .........                    [ 96%]
+tests\negative\test_secondary_paths_rev3.py ..............               [ 97%]
+tests\negative\test_transfer_mutations.py ..........................     [100%]
+
+- generated xml file: D:\a\DSP-Lab\DSP-Lab\results\m1\win32-amd64\pytest-junit.xml -
+=========================== short test summary info ===========================
+XFAIL tests/integration/test_m2_1_closure_addendum.py::test_f_m2_1_a1_duplicate_key_with_conflicting_first_value_without_manifest[environment.json-lab_revision] - F-M2.1-A1: duplicate keys outside the method registry are not rejected in evidence without a manifest; decision requested (closure report)
+XFAIL tests/integration/test_m2_1_closure_addendum.py::test_f_m2_1_a1_duplicate_key_with_conflicting_first_value_without_manifest[validate-lab.json-schema_version] - F-M2.1-A1: duplicate keys outside the method registry are not rejected in evidence without a manifest; decision requested (closure report)
+XFAIL tests/integration/test_m2_1_closure_addendum.py::test_f_m2_1_a2_wrong_typed_field_is_a_coded_rejection - F-M2.1-A2: a wrong-typed evidence field raises an uncaught exception instead of a coded rejection; decision requested (closure report)
+XFAIL tests/negative/test_narrowband_finding.py::test_f_m2_2_c1_strong_echo_in_narrow_band - F-M2.2-C1: narrow-band self-masking in the frozen analyser (configuration 7.0.0); owner decision requested in M2_2_TARGETED_CLOSURE_REPORT.md
+================= 1001 passed, 4 xfailed in 616.72s (0:10:16) =================
