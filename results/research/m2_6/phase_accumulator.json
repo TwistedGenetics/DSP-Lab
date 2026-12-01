@@ -1,0 +1,2281 @@
+{
+  "claims": [
+    "V-ACC-1",
+    "V-ACC-2",
+    "V-ACC-3"
+  ],
+  "integer_periodicity": {
+    "cases": [
+      {
+        "bits": 8,
+        "increment": 1,
+        "gcd": 1,
+        "period_samples": 256,
+        "first_return_sample": 256,
+        "wraps": 1,
+        "realised_cycles_per_sample": {
+          "num": 1,
+          "den": 256,
+          "float": 0.00390625
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 8,
+        "increment": 3,
+        "gcd": 1,
+        "period_samples": 256,
+        "first_return_sample": 256,
+        "wraps": 3,
+        "realised_cycles_per_sample": {
+          "num": 3,
+          "den": 256,
+          "float": 0.01171875
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 8,
+        "increment": 6,
+        "gcd": 2,
+        "period_samples": 128,
+        "first_return_sample": 128,
+        "wraps": 3,
+        "realised_cycles_per_sample": {
+          "num": 3,
+          "den": 128,
+          "float": 0.0234375
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 8,
+        "increment": 40,
+        "gcd": 8,
+        "period_samples": 32,
+        "first_return_sample": 32,
+        "wraps": 5,
+        "realised_cycles_per_sample": {
+          "num": 5,
+          "den": 32,
+          "float": 0.15625
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 8,
+        "increment": 64,
+        "gcd": 64,
+        "period_samples": 4,
+        "first_return_sample": 4,
+        "wraps": 1,
+        "realised_cycles_per_sample": {
+          "num": 1,
+          "den": 4,
+          "float": 0.25
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 8,
+        "increment": 127,
+        "gcd": 1,
+        "period_samples": 256,
+        "first_return_sample": 256,
+        "wraps": 127,
+        "realised_cycles_per_sample": {
+          "num": 127,
+          "den": 256,
+          "float": 0.49609375
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 8,
+        "increment": 232,
+        "gcd": 8,
+        "period_samples": 32,
+        "first_return_sample": 32,
+        "wraps": 29,
+        "realised_cycles_per_sample": {
+          "num": 29,
+          "den": 32,
+          "float": 0.90625
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 8,
+        "increment": 57,
+        "gcd": 1,
+        "period_samples": 256,
+        "first_return_sample": 256,
+        "wraps": 57,
+        "realised_cycles_per_sample": {
+          "num": 57,
+          "den": 256,
+          "float": 0.22265625
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 12,
+        "increment": 1,
+        "gcd": 1,
+        "period_samples": 4096,
+        "first_return_sample": 4096,
+        "wraps": 1,
+        "realised_cycles_per_sample": {
+          "num": 1,
+          "den": 4096,
+          "float": 0.000244140625
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 12,
+        "increment": 3,
+        "gcd": 1,
+        "period_samples": 4096,
+        "first_return_sample": 4096,
+        "wraps": 3,
+        "realised_cycles_per_sample": {
+          "num": 3,
+          "den": 4096,
+          "float": 0.000732421875
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 12,
+        "increment": 6,
+        "gcd": 2,
+        "period_samples": 2048,
+        "first_return_sample": 2048,
+        "wraps": 3,
+        "realised_cycles_per_sample": {
+          "num": 3,
+          "den": 2048,
+          "float": 0.00146484375
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 12,
+        "increment": 40,
+        "gcd": 8,
+        "period_samples": 512,
+        "first_return_sample": 512,
+        "wraps": 5,
+        "realised_cycles_per_sample": {
+          "num": 5,
+          "den": 512,
+          "float": 0.009765625
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 12,
+        "increment": 1024,
+        "gcd": 1024,
+        "period_samples": 4,
+        "first_return_sample": 4,
+        "wraps": 1,
+        "realised_cycles_per_sample": {
+          "num": 1,
+          "den": 4,
+          "float": 0.25
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 12,
+        "increment": 2047,
+        "gcd": 1,
+        "period_samples": 4096,
+        "first_return_sample": 4096,
+        "wraps": 2047,
+        "realised_cycles_per_sample": {
+          "num": 2047,
+          "den": 4096,
+          "float": 0.499755859375
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 12,
+        "increment": 1000,
+        "gcd": 8,
+        "period_samples": 512,
+        "first_return_sample": 512,
+        "wraps": 125,
+        "realised_cycles_per_sample": {
+          "num": 125,
+          "den": 512,
+          "float": 0.244140625
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 12,
+        "increment": 57,
+        "gcd": 1,
+        "period_samples": 4096,
+        "first_return_sample": 4096,
+        "wraps": 57,
+        "realised_cycles_per_sample": {
+          "num": 57,
+          "den": 4096,
+          "float": 0.013916015625
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 16,
+        "increment": 1,
+        "gcd": 1,
+        "period_samples": 65536,
+        "first_return_sample": 65536,
+        "wraps": 1,
+        "realised_cycles_per_sample": {
+          "num": 1,
+          "den": 65536,
+          "float": 1.52587890625e-05
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 16,
+        "increment": 3,
+        "gcd": 1,
+        "period_samples": 65536,
+        "first_return_sample": 65536,
+        "wraps": 3,
+        "realised_cycles_per_sample": {
+          "num": 3,
+          "den": 65536,
+          "float": 4.57763671875e-05
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 16,
+        "increment": 6,
+        "gcd": 2,
+        "period_samples": 32768,
+        "first_return_sample": 32768,
+        "wraps": 3,
+        "realised_cycles_per_sample": {
+          "num": 3,
+          "den": 32768,
+          "float": 9.1552734375e-05
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 16,
+        "increment": 40,
+        "gcd": 8,
+        "period_samples": 8192,
+        "first_return_sample": 8192,
+        "wraps": 5,
+        "realised_cycles_per_sample": {
+          "num": 5,
+          "den": 8192,
+          "float": 0.0006103515625
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 16,
+        "increment": 16384,
+        "gcd": 16384,
+        "period_samples": 4,
+        "first_return_sample": 4,
+        "wraps": 1,
+        "realised_cycles_per_sample": {
+          "num": 1,
+          "den": 4,
+          "float": 0.25
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 16,
+        "increment": 32767,
+        "gcd": 1,
+        "period_samples": 65536,
+        "first_return_sample": 65536,
+        "wraps": 32767,
+        "realised_cycles_per_sample": {
+          "num": 32767,
+          "den": 65536,
+          "float": 0.4999847412109375
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 16,
+        "increment": 1000,
+        "gcd": 8,
+        "period_samples": 8192,
+        "first_return_sample": 8192,
+        "wraps": 125,
+        "realised_cycles_per_sample": {
+          "num": 125,
+          "den": 8192,
+          "float": 0.0152587890625
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      },
+      {
+        "bits": 16,
+        "increment": 12345,
+        "gcd": 1,
+        "period_samples": 65536,
+        "first_return_sample": 65536,
+        "wraps": 12345,
+        "realised_cycles_per_sample": {
+          "num": 12345,
+          "den": 65536,
+          "float": 0.1883697509765625
+        },
+        "equals_I_over_2^N": true,
+        "ok": true
+      }
+    ],
+    "n32_sequential_vs_closed_form": {
+      "increment": 39370534,
+      "samples": 1048576,
+      "checkpoint_mismatches": 0,
+      "final_state_ok": true,
+      "wraps": 9611
+    },
+    "all_ok": true
+  },
+  "tuning_resolution": {
+    "rule": "increment = round_half_even(f * 2^N / fs); f = 440 * 2^((m - 69)/12), 60-digit decimal",
+    "tables": [
+      {
+        "fs_hz": 48000,
+        "bits": 16,
+        "resolution_hz": {
+          "num": 375,
+          "den": 512,
+          "float": 0.732421875
+        },
+        "max_abs_error_cents_midi_0_127": 63.79214799961094,
+        "at_midi": 2,
+        "max_abs_error_cents_midi_21_108": 20.777502362602938,
+        "at_midi_piano": 21,
+        "half_step_bound_cents_at_midi_0": 77.54555251200685,
+        "bound_violations": 0,
+        "selected_notes": [
+          {
+            "midi": 0,
+            "f_hz": 8.175798915643707,
+            "increment": 11,
+            "realised_hz": {
+              "num": 4125,
+              "den": 512,
+              "float": 8.056640625
+            },
+            "error_cents": -25.417571404942947
+          },
+          {
+            "midi": 21,
+            "f_hz": 27.5,
+            "increment": 38,
+            "realised_hz": {
+              "num": 7125,
+              "den": 256,
+              "float": 27.83203125
+            },
+            "error_cents": 20.777502362602938
+          },
+          {
+            "midi": 33,
+            "f_hz": 55.0,
+            "increment": 75,
+            "realised_hz": {
+              "num": 28125,
+              "den": 512,
+              "float": 54.931640625
+            },
+            "error_cents": -2.153085174642602
+          },
+          {
+            "midi": 45,
+            "f_hz": 110.0,
+            "increment": 150,
+            "realised_hz": {
+              "num": 28125,
+              "den": 256,
+              "float": 109.86328125
+            },
+            "error_cents": -2.153085174642602
+          },
+          {
+            "midi": 57,
+            "f_hz": 220.0,
+            "increment": 300,
+            "realised_hz": {
+              "num": 28125,
+              "den": 128,
+              "float": 219.7265625
+            },
+            "error_cents": -2.153085174642602
+          },
+          {
+            "midi": 69,
+            "f_hz": 440.0,
+            "increment": 601,
+            "realised_hz": {
+              "num": 225375,
+              "den": 512,
+              "float": 440.185546875
+            },
+            "error_cents": 0.7299030837228676
+          },
+          {
+            "midi": 81,
+            "f_hz": 880.0,
+            "increment": 1201,
+            "realised_hz": {
+              "num": 450375,
+              "den": 512,
+              "float": 879.638671875
+            },
+            "error_cents": -0.7109909229387413
+          },
+          {
+            "midi": 93,
+            "f_hz": 1760.0,
+            "increment": 2403,
+            "realised_hz": {
+              "num": 901125,
+              "den": 512,
+              "float": 1760.009765625
+            },
+            "error_cents": 0.009605986139904385
+          },
+          {
+            "midi": 105,
+            "f_hz": 3520.0,
+            "increment": 4806,
+            "realised_hz": {
+              "num": 901125,
+              "den": 256,
+              "float": 3520.01953125
+            },
+            "error_cents": 0.009605986139904385
+          },
+          {
+            "midi": 117,
+            "f_hz": 7040.0,
+            "increment": 9612,
+            "realised_hz": {
+              "num": 901125,
+              "den": 128,
+              "float": 7040.0390625
+            },
+            "error_cents": 0.009605986139904385
+          },
+          {
+            "midi": 127,
+            "f_hz": 12543.853951415977,
+            "increment": 17127,
+            "realised_hz": {
+              "num": 6422625,
+              "den": 512,
+              "float": 12544.189453125
+            },
+            "error_cents": 0.046303489901447385
+          }
+        ]
+      },
+      {
+        "fs_hz": 48000,
+        "bits": 24,
+        "resolution_hz": {
+          "num": 375,
+          "den": 131072,
+          "float": 0.00286102294921875
+        },
+        "max_abs_error_cents_midi_0_127": 0.24387421317832064,
+        "at_midi": 1,
+        "max_abs_error_cents_midi_21_108": 0.08453091192985726,
+        "at_midi_piano": 22,
+        "half_step_bound_cents_at_midi_0": 0.30291231450002676,
+        "bound_violations": 0,
+        "selected_notes": [
+          {
+            "midi": 0,
+            "f_hz": 8.175798915643707,
+            "increment": 2858,
+            "realised_hz": {
+              "num": 535875,
+              "den": 65536,
+              "float": 8.176803588867188
+            },
+            "error_cents": 0.2127275452801064
+          },
+          {
+            "midi": 21,
+            "f_hz": 27.5,
+            "increment": 9612,
+            "realised_hz": {
+              "num": 901125,
+              "den": 32768,
+              "float": 27.500152587890625
+            },
+            "error_cents": 0.009605986139904385
+          },
+          {
+            "midi": 33,
+            "f_hz": 55.0,
+            "increment": 19224,
+            "realised_hz": {
+              "num": 901125,
+              "den": 16384,
+              "float": 55.00030517578125
+            },
+            "error_cents": 0.009605986139904385
+          },
+          {
+            "midi": 45,
+            "f_hz": 110.0,
+            "increment": 38448,
+            "realised_hz": {
+              "num": 901125,
+              "den": 8192,
+              "float": 110.0006103515625
+            },
+            "error_cents": 0.009605986139904385
+          },
+          {
+            "midi": 57,
+            "f_hz": 220.0,
+            "increment": 76896,
+            "realised_hz": {
+              "num": 901125,
+              "den": 4096,
+              "float": 220.001220703125
+            },
+            "error_cents": 0.009605986139904385
+          },
+          {
+            "midi": 69,
+            "f_hz": 440.0,
+            "increment": 153791,
+            "realised_hz": {
+              "num": 57671625,
+              "den": 131072,
+              "float": 439.9995803833008
+            },
+            "error_cents": -0.001651034235557561
+          },
+          {
+            "midi": 81,
+            "f_hz": 880.0,
+            "increment": 307582,
+            "realised_hz": {
+              "num": 57671625,
+              "den": 65536,
+              "float": 879.9991607666016
+            },
+            "error_cents": -0.001651034235557561
+          },
+          {
+            "midi": 93,
+            "f_hz": 1760.0,
+            "increment": 615165,
+            "realised_hz": {
+              "num": 230686875,
+              "den": 131072,
+              "float": 1760.0011825561523
+            },
+            "error_cents": 0.0011632277204999444
+          },
+          {
+            "midi": 105,
+            "f_hz": 3520.0,
+            "increment": 1230329,
+            "realised_hz": {
+              "num": 461373375,
+              "den": 131072,
+              "float": 3519.9995040893555
+            },
+            "error_cents": -0.0002439026856773043
+          },
+          {
+            "midi": 117,
+            "f_hz": 7040.0,
+            "increment": 2460658,
+            "realised_hz": {
+              "num": 461373375,
+              "den": 65536,
+              "float": 7039.999008178711
+            },
+            "error_cents": -0.0002439026856773043
+          },
+          {
+            "midi": 127,
+            "f_hz": 12543.853951415977,
+            "increment": 4384395,
+            "realised_hz": {
+              "num": 1644148125,
+              "den": 131072,
+              "float": 12543.854713439941
+            },
+            "error_cents": 0.00010517037249574738
+          }
+        ]
+      },
+      {
+        "fs_hz": 48000,
+        "bits": 32,
+        "resolution_hz": {
+          "num": 375,
+          "den": 33554432,
+          "float": 1.1175870895385742e-05
+        },
+        "max_abs_error_cents_midi_0_127": 0.0008520819801317525,
+        "at_midi": 4,
+        "max_abs_error_cents_midi_21_108": 0.00024571462128996393,
+        "at_midi_piano": 23,
+        "half_step_bound_cents_at_midi_0": 0.0011832512285157295,
+        "bound_violations": 0,
+        "selected_notes": [
+          {
+            "midi": 0,
+            "f_hz": 8.175798915643707,
+            "increment": 731558,
+            "realised_hz": {
+              "num": 137167125,
+              "den": 16777216,
+              "float": 8.175797760486603
+            },
+            "error_cents": -0.00024460575331319075
+          },
+          {
+            "midi": 21,
+            "f_hz": 27.5,
+            "increment": 2460658,
+            "realised_hz": {
+              "num": 461373375,
+              "den": 16777216,
+              "float": 27.49999612569809
+            },
+            "error_cents": -0.0002439026856773043
+          },
+          {
+            "midi": 33,
+            "f_hz": 55.0,
+            "increment": 4921317,
+            "realised_hz": {
+              "num": 1845493875,
+              "den": 33554432,
+              "float": 55.000003427267075
+            },
+            "error_cents": 0.00010788002308909226
+          },
+          {
+            "midi": 45,
+            "f_hz": 110.0,
+            "increment": 9842633,
+            "realised_hz": {
+              "num": 3690987375,
+              "den": 33554432,
+              "float": 109.99999567866325
+            },
+            "error_cents": -6.80113223589281e-05
+          },
+          {
+            "midi": 57,
+            "f_hz": 220.0,
+            "increment": 19685267,
+            "realised_hz": {
+              "num": 7381975125,
+              "den": 33554432,
+              "float": 220.0000025331974
+            },
+            "error_cents": 1.993435259887634e-05
+          },
+          {
+            "midi": 69,
+            "f_hz": 440.0,
+            "increment": 39370534,
+            "realised_hz": {
+              "num": 7381975125,
+              "den": 16777216,
+              "float": 440.0000050663948
+            },
+            "error_cents": 1.993435259887634e-05
+          },
+          {
+            "midi": 81,
+            "f_hz": 880.0,
+            "increment": 78741067,
+            "realised_hz": {
+              "num": 29527900125,
+              "den": 33554432,
+              "float": 879.9999989569187
+            },
+            "error_cents": -2.0520657217383254e-06
+          },
+          {
+            "midi": 93,
+            "f_hz": 1760.0,
+            "increment": 157482134,
+            "realised_hz": {
+              "num": 29527900125,
+              "den": 16777216,
+              "float": 1759.9999979138374
+            },
+            "error_cents": -2.0520657217383254e-06
+          },
+          {
+            "midi": 105,
+            "f_hz": 3520.0,
+            "increment": 314964268,
+            "realised_hz": {
+              "num": 29527900125,
+              "den": 8388608,
+              "float": 3519.999995827675
+            },
+            "error_cents": -2.0520657217383254e-06
+          },
+          {
+            "midi": 117,
+            "f_hz": 7040.0,
+            "increment": 629928537,
+            "realised_hz": {
+              "num": 236223201375,
+              "den": 33554432,
+              "float": 7040.000002831221
+            },
+            "error_cents": 6.962365836085861e-07
+          },
+          {
+            "midi": 127,
+            "f_hz": 12543.853951415977,
+            "increment": 1122405052,
+            "realised_hz": {
+              "num": 105225473625,
+              "den": 8388608,
+              "float": 12543.85395348072
+            },
+            "error_cents": 2.849645401570436e-07
+          }
+        ]
+      },
+      {
+        "fs_hz": 48000,
+        "bits": 48,
+        "resolution_hz": {
+          "num": 375,
+          "den": 2199023255552,
+          "float": 1.7053025658242404e-10
+        },
+        "max_abs_error_cents_midi_0_127": 1.3652809050884325e-08,
+        "at_midi": 3,
+        "max_abs_error_cents_midi_21_108": 3.4933049546637724e-09,
+        "at_midi_piano": 25,
+        "half_step_bound_cents_at_midi_0": 1.8054980903865502e-08,
+        "bound_violations": 0,
+        "selected_notes": [
+          {
+            "midi": 0,
+            "f_hz": 8.175798915643707,
+            "increment": 47943391862,
+            "realised_hz": {
+              "num": 8989385974125,
+              "den": 1099511627776,
+              "float": 8.17579891565856
+            },
+            "error_cents": 3.1452525300873833e-09
+          },
+          {
+            "midi": 21,
+            "f_hz": 27.5,
+            "increment": 161261705407,
+            "realised_hz": {
+              "num": 60473139527625,
+              "den": 2199023255552,
+              "float": 27.49999999997499
+            },
+            "error_cents": -1.5745481951558243e-09
+          },
+          {
+            "midi": 33,
+            "f_hz": 55.0,
+            "increment": 322523410814,
+            "realised_hz": {
+              "num": 60473139527625,
+              "den": 1099511627776,
+              "float": 54.99999999994998
+            },
+            "error_cents": -1.5745481951558243e-09
+          },
+          {
+            "midi": 45,
+            "f_hz": 110.0,
+            "increment": 645046821629,
+            "realised_hz": {
+              "num": 241892558110875,
+              "den": 2199023255552,
+              "float": 110.00000000007049
+            },
+            "error_cents": 1.1093407738589255e-09
+          },
+          {
+            "midi": 57,
+            "f_hz": 220.0,
+            "increment": 1290093643257,
+            "realised_hz": {
+              "num": 483785116221375,
+              "den": 2199023255552,
+              "float": 219.99999999997044
+            },
+            "error_cents": -2.3260371064792935e-10
+          },
+          {
+            "midi": 69,
+            "f_hz": 440.0,
+            "increment": 2580187286514,
+            "realised_hz": {
+              "num": 483785116221375,
+              "den": 1099511627776,
+              "float": 439.9999999999409
+            },
+            "error_cents": -2.3260371064792935e-10
+          },
+          {
+            "midi": 81,
+            "f_hz": 880.0,
+            "increment": 5160374573029,
+            "realised_hz": {
+              "num": 1935140464885875,
+              "den": 2199023255552,
+              "float": 880.0000000000523
+            },
+            "error_cents": 1.0288241047888186e-10
+          },
+          {
+            "midi": 93,
+            "f_hz": 1760.0,
+            "increment": 10320749146057,
+            "realised_hz": {
+              "num": 3870280929771375,
+              "den": 2199023255552,
+              "float": 1759.999999999934
+            },
+            "error_cents": -6.486065008451562e-11
+          },
+          {
+            "midi": 105,
+            "f_hz": 3520.0,
+            "increment": 20641498292115,
+            "realised_hz": {
+              "num": 7740561859543125,
+              "den": 2199023255552,
+              "float": 3520.0000000000387
+            },
+            "error_cents": 1.901088019718515e-11
+          },
+          {
+            "midi": 117,
+            "f_hz": 7040.0,
+            "increment": 41282996584230,
+            "realised_hz": {
+              "num": 7740561859543125,
+              "den": 1099511627776,
+              "float": 7040.000000000077
+            },
+            "error_cents": 1.901088019718515e-11
+          },
+          {
+            "midi": 127,
+            "f_hz": 12543.853951415977,
+            "increment": 73557937475764,
+            "realised_hz": {
+              "num": 6896056638352875,
+              "den": 549755813888,
+              "float": 12543.85395141594
+            },
+            "error_cents": -5.139305238789901e-12
+          }
+        ]
+      },
+      {
+        "fs_hz": 44100,
+        "bits": 16,
+        "resolution_hz": {
+          "num": 11025,
+          "den": 16384,
+          "float": 0.67291259765625
+        },
+        "max_abs_error_cents_midi_0_127": 54.61650736177227,
+        "at_midi": 3,
+        "max_abs_error_cents_midi_21_108": 16.532003465102488,
+        "at_midi_piano": 25,
+        "half_step_bound_cents_at_midi_0": 71.24497637040629,
+        "bound_violations": 0,
+        "selected_notes": [
+          {
+            "midi": 0,
+            "f_hz": 8.175798915643707,
+            "increment": 12,
+            "realised_hz": {
+              "num": 33075,
+              "den": 4096,
+              "float": 8.074951171875
+            },
+            "error_cents": -21.48741296550978
+          },
+          {
+            "midi": 21,
+            "f_hz": 27.5,
+            "increment": 41,
+            "realised_hz": {
+              "num": 452025,
+              "den": 16384,
+              "float": 27.58941650390625
+            },
+            "error_cents": 5.619991710803236
+          },
+          {
+            "midi": 33,
+            "f_hz": 55.0,
+            "increment": 82,
+            "realised_hz": {
+              "num": 452025,
+              "den": 8192,
+              "float": 55.1788330078125
+            },
+            "error_cents": 5.619991710803236
+          },
+          {
+            "midi": 45,
+            "f_hz": 110.0,
+            "increment": 163,
+            "realised_hz": {
+              "num": 1797075,
+              "den": 16384,
+              "float": 109.68475341796875
+            },
+            "error_cents": -4.968628753604134
+          },
+          {
+            "midi": 57,
+            "f_hz": 220.0,
+            "increment": 327,
+            "realised_hz": {
+              "num": 3605175,
+              "den": 16384,
+              "float": 220.04241943359375
+            },
+            "error_cents": 0.33377676680185125
+          },
+          {
+            "midi": 69,
+            "f_hz": 440.0,
+            "increment": 654,
+            "realised_hz": {
+              "num": 3605175,
+              "den": 8192,
+              "float": 440.0848388671875
+            },
+            "error_cents": 0.33377676680185125
+          },
+          {
+            "midi": 81,
+            "f_hz": 880.0,
+            "increment": 1308,
+            "realised_hz": {
+              "num": 3605175,
+              "den": 4096,
+              "float": 880.169677734375
+            },
+            "error_cents": 0.33377676680185125
+          },
+          {
+            "midi": 93,
+            "f_hz": 1760.0,
+            "increment": 2615,
+            "realised_hz": {
+              "num": 28830375,
+              "den": 16384,
+              "float": 1759.6664428710938
+            },
+            "error_cents": -0.3281364697327305
+          },
+          {
+            "midi": 105,
+            "f_hz": 3520.0,
+            "increment": 5231,
+            "realised_hz": {
+              "num": 57671775,
+              "den": 16384,
+              "float": 3520.0057983398438
+            },
+            "error_cents": 0.0028517826982272904
+          },
+          {
+            "midi": 117,
+            "f_hz": 7040.0,
+            "increment": 10462,
+            "realised_hz": {
+              "num": 57671775,
+              "den": 8192,
+              "float": 7040.0115966796875
+            },
+            "error_cents": 0.0028517826982272904
+          },
+          {
+            "midi": 127,
+            "f_hz": 12543.853951415977,
+            "increment": 18641,
+            "realised_hz": {
+              "num": 205517025,
+              "den": 16384,
+              "float": 12543.763732910156
+            },
+            "error_cents": -0.012451509035214272
+          }
+        ]
+      },
+      {
+        "fs_hz": 44100,
+        "bits": 24,
+        "resolution_hz": {
+          "num": 11025,
+          "den": 4194304,
+          "float": 0.0026285648345947266
+        },
+        "max_abs_error_cents_midi_0_127": 0.20377580933932982,
+        "at_midi": 0,
+        "max_abs_error_cents_midi_21_108": 0.06461467835593412,
+        "at_midi_piano": 24,
+        "half_step_bound_cents_at_midi_0": 0.2783006889468996,
+        "bound_violations": 0,
+        "selected_notes": [
+          {
+            "midi": 0,
+            "f_hz": 8.175798915643707,
+            "increment": 3110,
+            "realised_hz": {
+              "num": 17143875,
+              "den": 2097152,
+              "float": 8.1748366355896
+            },
+            "error_cents": -0.20377580933932982
+          },
+          {
+            "midi": 21,
+            "f_hz": 27.5,
+            "increment": 10462,
+            "realised_hz": {
+              "num": 57671775,
+              "den": 2097152,
+              "float": 27.50004529953003
+            },
+            "error_cents": 0.0028517826982272904
+          },
+          {
+            "midi": 33,
+            "f_hz": 55.0,
+            "increment": 20924,
+            "realised_hz": {
+              "num": 57671775,
+              "den": 1048576,
+              "float": 55.00009059906006
+            },
+            "error_cents": 0.0028517826982272904
+          },
+          {
+            "midi": 45,
+            "f_hz": 110.0,
+            "increment": 41848,
+            "realised_hz": {
+              "num": 57671775,
+              "den": 524288,
+              "float": 110.00018119812012
+            },
+            "error_cents": 0.0028517826982272904
+          },
+          {
+            "midi": 57,
+            "f_hz": 220.0,
+            "increment": 83696,
+            "realised_hz": {
+              "num": 57671775,
+              "den": 262144,
+              "float": 220.00036239624023
+            },
+            "error_cents": 0.0028517826982272904
+          },
+          {
+            "midi": 69,
+            "f_hz": 440.0,
+            "increment": 167392,
+            "realised_hz": {
+              "num": 57671775,
+              "den": 131072,
+              "float": 440.00072479248047
+            },
+            "error_cents": 0.0028517826982272904
+          },
+          {
+            "midi": 81,
+            "f_hz": 880.0,
+            "increment": 334783,
+            "realised_hz": {
+              "num": 3690982575,
+              "den": 4194304,
+              "float": 879.9988210201263
+            },
+            "error_cents": -0.0023194221224046804
+          },
+          {
+            "midi": 93,
+            "f_hz": 1760.0,
+            "increment": 669567,
+            "realised_hz": {
+              "num": 7381976175,
+              "den": 4194304,
+              "float": 1760.0002706050873
+            },
+            "error_cents": 0.0002661822187131593
+          },
+          {
+            "midi": 105,
+            "f_hz": 3520.0,
+            "increment": 1339134,
+            "realised_hz": {
+              "num": 7381976175,
+              "den": 2097152,
+              "float": 3520.0005412101746
+            },
+            "error_cents": 0.0002661822187131593
+          },
+          {
+            "midi": 117,
+            "f_hz": 7040.0,
+            "increment": 2678268,
+            "realised_hz": {
+              "num": 7381976175,
+              "den": 1048576,
+              "float": 7040.001082420349
+            },
+            "error_cents": 0.0002661822187131593
+          },
+          {
+            "midi": 127,
+            "f_hz": 12543.853951415977,
+            "increment": 4772130,
+            "realised_hz": {
+              "num": 26306366625,
+              "den": 2097152,
+              "float": 12543.853104114532
+            },
+            "error_cents": -0.00011693991069465149
+          }
+        ]
+      },
+      {
+        "fs_hz": 44100,
+        "bits": 32,
+        "resolution_hz": {
+          "num": 11025,
+          "den": 1073741824,
+          "float": 1.026783138513565e-05
+        },
+        "max_abs_error_cents_midi_0_127": 0.0008781522319423486,
+        "at_midi": 1,
+        "max_abs_error_cents_midi_21_108": 0.0002661822187131593,
+        "at_midi_piano": 21,
+        "half_step_bound_cents_at_midi_0": 0.0010871120661988265,
+        "bound_violations": 0,
+        "selected_notes": [
+          {
+            "midi": 0,
+            "f_hz": 8.175798915643707,
+            "increment": 796254,
+            "realised_hz": {
+              "num": 4389350175,
+              "den": 536870912,
+              "float": 8.175801811739802
+            },
+            "error_cents": 0.0006132512960255106
+          },
+          {
+            "midi": 21,
+            "f_hz": 27.5,
+            "increment": 2678268,
+            "realised_hz": {
+              "num": 7381976175,
+              "den": 268435456,
+              "float": 27.50000422820449
+            },
+            "error_cents": 0.0002661822187131593
+          },
+          {
+            "midi": 33,
+            "f_hz": 55.0,
+            "increment": 5356535,
+            "realised_hz": {
+              "num": 59055798375,
+              "den": 1073741824,
+              "float": 54.99999818857759
+            },
+            "error_cents": -5.701811274488127e-05
+          },
+          {
+            "midi": 45,
+            "f_hz": 110.0,
+            "increment": 10713070,
+            "realised_hz": {
+              "num": 59055798375,
+              "den": 536870912,
+              "float": 109.99999637715518
+            },
+            "error_cents": -5.701811274488127e-05
+          },
+          {
+            "midi": 57,
+            "f_hz": 220.0,
+            "increment": 21426141,
+            "realised_hz": {
+              "num": 236223204525,
+              "den": 1073741824,
+              "float": 220.00000302214175
+            },
+            "error_cents": 2.378197577627616e-05
+          },
+          {
+            "midi": 69,
+            "f_hz": 440.0,
+            "increment": 42852281,
+            "realised_hz": {
+              "num": 472446398025,
+              "den": 1073741824,
+              "float": 439.9999957764521
+            },
+            "error_cents": -1.661806801291523e-05
+          },
+          {
+            "midi": 81,
+            "f_hz": 880.0,
+            "increment": 85704563,
+            "realised_hz": {
+              "num": 944892807075,
+              "den": 1073741824,
+              "float": 880.0000018207356
+            },
+            "error_cents": 3.581953999527294e-06
+          },
+          {
+            "midi": 93,
+            "f_hz": 1760.0,
+            "increment": 171409126,
+            "realised_hz": {
+              "num": 944892807075,
+              "den": 536870912,
+              "float": 1760.0000036414713
+            },
+            "error_cents": 3.581953999527294e-06
+          },
+          {
+            "midi": 105,
+            "f_hz": 3520.0,
+            "increment": 342818251,
+            "realised_hz": {
+              "num": 3779571217275,
+              "den": 1073741824,
+              "float": 3519.999997015111
+            },
+            "error_cents": -1.4680514814870563e-06
+          },
+          {
+            "midi": 117,
+            "f_hz": 7040.0,
+            "increment": 685636503,
+            "realised_hz": {
+              "num": 7559142445575,
+              "den": 1073741824,
+              "float": 7040.000004298054
+            },
+            "error_cents": 1.0569512608614755e-06
+          },
+          {
+            "midi": 127,
+            "f_hz": 12543.853951415977,
+            "increment": 1221665363,
+            "realised_hz": {
+              "num": 13468860627075,
+              "den": 1073741824,
+              "float": 12543.853956344537
+            },
+            "error_cents": 6.802128725057072e-07
+          }
+        ]
+      },
+      {
+        "fs_hz": 44100,
+        "bits": 48,
+        "resolution_hz": {
+          "num": 11025,
+          "den": 70368744177664,
+          "float": 1.566746732351021e-10
+        },
+        "max_abs_error_cents_midi_0_127": 1.350526416074425e-08,
+        "at_midi": 1,
+        "max_abs_error_cents_midi_21_108": 3.991944860408976e-09,
+        "at_midi_piano": 22,
+        "half_step_bound_cents_at_midi_0": 1.658801370542643e-08,
+        "bound_violations": 0,
+        "selected_notes": [
+          {
+            "midi": 0,
+            "f_hz": 8.175798915643707,
+            "increment": 52183283659,
+            "realised_hz": {
+              "num": 575320702340475,
+              "den": 70368744177664,
+              "float": 8.175798915608468
+            },
+            "error_cents": -7.462048750946823e-09
+          },
+          {
+            "midi": 21,
+            "f_hz": 27.5,
+            "increment": 175522944661,
+            "realised_hz": {
+              "num": 1935140464887525,
+              "den": 70368744177664,
+              "float": 27.500000000025082
+            },
+            "error_cents": 1.5790213434360789e-09
+          },
+          {
+            "midi": 33,
+            "f_hz": 55.0,
+            "increment": 351045889322,
+            "realised_hz": {
+              "num": 1935140464887525,
+              "den": 35184372088832,
+              "float": 55.000000000050164
+            },
+            "error_cents": 1.5790213434360789e-09
+          },
+          {
+            "midi": 45,
+            "f_hz": 110.0,
+            "increment": 702091778643,
+            "realised_hz": {
+              "num": 7740561859539075,
+              "den": 70368744177664,
+              "float": 109.99999999994365
+            },
+            "error_cents": -8.868016468453982e-10
+          },
+          {
+            "midi": 57,
+            "f_hz": 220.0,
+            "increment": 1404183557287,
+            "realised_hz": {
+              "num": 15481123719089175,
+              "den": 70368744177664,
+              "float": 220.000000000044
+            },
+            "error_cents": 3.4610984829577934e-10
+          },
+          {
+            "midi": 69,
+            "f_hz": 440.0,
+            "increment": 2808367114573,
+            "realised_hz": {
+              "num": 30962247438167325,
+              "den": 70368744177664,
+              "float": 439.9999999999313
+            },
+            "error_cents": -2.703458992746997e-10
+          },
+          {
+            "midi": 81,
+            "f_hz": 880.0,
+            "increment": 5616734229147,
+            "realised_hz": {
+              "num": 61924494876345675,
+              "den": 70368744177664,
+              "float": 880.0000000000192
+            },
+            "error_cents": 3.7881974510567266e-11
+          },
+          {
+            "midi": 93,
+            "f_hz": 1760.0,
+            "increment": 11233468458294,
+            "realised_hz": {
+              "num": 61924494876345675,
+              "den": 35184372088832,
+              "float": 1760.0000000000384
+            },
+            "error_cents": 3.7881974510567266e-11
+          },
+          {
+            "midi": 105,
+            "f_hz": 3520.0,
+            "increment": 22466936916588,
+            "realised_hz": {
+              "num": 61924494876345675,
+              "den": 17592186044416,
+              "float": 3520.000000000077
+            },
+            "error_cents": 3.7881974510567266e-11
+          },
+          {
+            "midi": 117,
+            "f_hz": 7040.0,
+            "increment": 44933873833175,
+            "realised_hz": {
+              "num": 495395959010754375,
+              "den": 70368744177664,
+              "float": 7039.999999999997
+            },
+            "error_cents": -6.465097125881017e-13
+          },
+          {
+            "midi": 127,
+            "f_hz": 12543.853951415977,
+            "increment": 80063061198111,
+            "realised_hz": {
+              "num": 882695249709173775,
+              "den": 70368744177664,
+              "float": 12543.853951416022
+            },
+            "error_cents": 6.187227487714066e-12
+          }
+        ]
+      }
+    ]
+  },
+  "float_accumulators": {
+    "fs_hz": 48000,
+    "samples": 1048576,
+    "duration_s": 21.845333333333333,
+    "model": "inc64 = float64(f)/float64(fs); inc32 = float32(inc64); wrapped: phi += inc; phi -= (phi >= 1); unwrapped: phi += inc (float32, never reduced)",
+    "rows": [
+      {
+        "label": "MIDI 0",
+        "f_true_hz": 8.175798915643707,
+        "samples": 1048576,
+        "inc_float32": 0.00017032914911396801,
+        "inc_float64": 0.00017032914407591056,
+        "float32_increment_quantisation_cents": 5.120707033858197e-05,
+        "float32_wrapped_realised_vs_true_cents": 0.0898771705517371,
+        "float32_wrapped_accumulation_only_cents": 0.08982596348139853,
+        "float64_increment_quantisation_cents": -9.837596799369448e-14,
+        "float64_wrapped_realised_vs_true_cents": -1.725186947178785e-10,
+        "float64_wrapped_accumulation_only_cents": -1.724203187498848e-10,
+        "float32_unwrapped_mean_freq_vs_exact_increment_cents": -14.256518595494917,
+        "checkpoints": [
+          {
+            "n": 1024,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 1.0281801223754883e-06,
+            "float32_wrapped_phase_error_cycles_vs_true": 1.03333909319944e-06,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 2.3037127760972e-15,
+            "float64_wrapped_phase_error_cycles_vs_true": 2.2938016693340914e-15,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 1.0281801223754883e-06
+          },
+          {
+            "n": 4096,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 1.4960765838623047e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": 1.4981401721918854e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -5.784261958297066e-14,
+            "float64_wrapped_phase_error_cycles_vs_true": -5.788226401002309e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 1.4960765838623047e-05
+          },
+          {
+            "n": 16384,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.00013047456741333008,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.00013055711094651332,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -2.7000623958883807e-13,
+            "float64_wrapped_phase_error_cycles_vs_true": -2.701648172970478e-13,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -0.0002815723419189453
+          },
+          {
+            "n": 65536,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.0005730539560317993,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.0005733841301645323,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -1.0939860128900136e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": -1.0946203237228525e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.0037326812744140625
+          },
+          {
+            "n": 262144,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.0022991299629211426,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.0023004506594520744,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -4.4353409833775e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": -4.437878226708856e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.058879852294921875
+          },
+          {
+            "n": 1048576,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.009267151355743408,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.009272434141867136,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -1.7787771255939333e-11,
+            "float64_wrapped_phase_error_cycles_vs_true": -1.7797920229264756e-11,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -1.4647369384765625
+          }
+        ]
+      },
+      {
+        "label": "MIDI 21",
+        "f_true_hz": 27.5,
+        "samples": 1048576,
+        "inc_float32": 0.0005729166441597044,
+        "inc_float64": 0.0005729166666666667,
+        "float32_increment_quantisation_cents": -6.80113223589281e-05,
+        "float32_wrapped_realised_vs_true_cents": 0.008780297450921466,
+        "float32_wrapped_accumulation_only_cents": 0.008848308773280394,
+        "float64_increment_quantisation_cents": 8.736617737677048e-15,
+        "float64_wrapped_realised_vs_true_cents": 3.8554049921447294e-11,
+        "float64_wrapped_accumulation_only_cents": 3.854531330370962e-11,
+        "float32_unwrapped_mean_freq_vs_exact_increment_cents": 1.7415035457617933,
+        "checkpoints": [
+          {
+            "n": 1024,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 2.86102294921875e-06,
+            "float32_wrapped_phase_error_cycles_vs_true": 2.837975819905599e-06,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -2.220446049250313e-15,
+            "float64_wrapped_phase_error_cycles_vs_true": -2.2174854545179793e-15,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 2.86102294921875e-06
+          },
+          {
+            "n": 4096,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 1.1771917343139648e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": 1.1679728825887045e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 4.296563105299356e-14,
+            "float64_wrapped_phase_error_cycles_vs_true": 4.2977473431922895e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 1.2636184692382812e-05
+          },
+          {
+            "n": 16384,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 4.7773122787475586e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": 4.740436871846517e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 1.9750867608081535e-13,
+            "float64_wrapped_phase_error_cycles_vs_true": 1.975560455965327e-13,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -0.0010366439819335938
+          },
+          {
+            "n": 65536,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.00019174814224243164,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.00019027312596639,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 8.197886813832156e-13,
+            "float64_wrapped_phase_error_cycles_vs_true": 8.19978159446085e-13,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -0.025028228759765625
+          },
+          {
+            "n": 262144,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.0007673203945159912,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.0007614203294118246,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 3.343436638658659e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": 3.3441945509101365e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.12860107421875
+          },
+          {
+            "n": 1048576,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.0030704140663146973,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.003046813805898031,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 1.3375411889171573e-11,
+            "float64_wrapped_phase_error_cycles_vs_true": 1.3378443538177484e-11,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.6046142578125
+          }
+        ]
+      },
+      {
+        "label": "MIDI 45",
+        "f_true_hz": 110.0,
+        "samples": 1048576,
+        "inc_float32": 0.002291666576638818,
+        "inc_float64": 0.0022916666666666667,
+        "float32_increment_quantisation_cents": -6.80113223589281e-05,
+        "float32_wrapped_realised_vs_true_cents": 0.006923054707546758,
+        "float32_wrapped_accumulation_only_cents": 0.006991066029905686,
+        "float64_increment_quantisation_cents": 8.736617737677048e-15,
+        "float64_wrapped_realised_vs_true_cents": 1.3699081668058661e-11,
+        "float64_wrapped_accumulation_only_cents": 1.3690345050320984e-11,
+        "float32_unwrapped_mean_freq_vs_exact_increment_cents": 1.7415035457617933,
+        "checkpoints": [
+          {
+            "n": 1024,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 8.463859558105469e-06,
+            "float32_wrapped_phase_error_cycles_vs_true": 8.371671040852865e-06,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 1.6708856520608606e-14,
+            "float64_wrapped_phase_error_cycles_vs_true": 1.672069889953794e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 1.1444091796875e-05
+          },
+          {
+            "n": 4096,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 3.695487976074219e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": 3.6586125691731774e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 7.255307465925398e-14,
+            "float64_wrapped_phase_error_cycles_vs_true": 7.260044417497131e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 5.054473876953125e-05
+          },
+          {
+            "n": 16384,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.00015091896057128906,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.0001494439442952474,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 2.956523914576792e-13,
+            "float64_wrapped_phase_error_cycles_vs_true": 2.9584186952054853e-13,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -0.004146575927734375
+          },
+          {
+            "n": 65536,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.0006056427955627441,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.0005997427304585775,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 1.1860790127826704e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": 1.1868369250341477e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -0.1001129150390625
+          },
+          {
+            "n": 262144,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.002425551414489746,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.0024019511540730796,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 4.74997818855627e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": 4.753009837562179e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.514404296875
+          },
+          {
+            "n": 1048576,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.009703755378723145,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.009609354337056479,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 1.9002466267181717e-11,
+            "float64_wrapped_phase_error_cycles_vs_true": 1.9014592863205355e-11,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 2.41845703125
+          }
+        ]
+      },
+      {
+        "label": "MIDI 60",
+        "f_true_hz": 261.6255653005986,
+        "samples": 1048576,
+        "inc_float32": 0.0054505327716469765,
+        "inc_float64": 0.005450532610429138,
+        "float32_increment_quantisation_cents": 5.120707033858197e-05,
+        "float32_wrapped_realised_vs_true_cents": 0.003304873970345849,
+        "float32_wrapped_accumulation_only_cents": 0.003253666900007267,
+        "float64_increment_quantisation_cents": -9.837596799369448e-14,
+        "float64_wrapped_realised_vs_true_cents": 4.584520604005737e-12,
+        "float64_wrapped_accumulation_only_cents": 4.682896571999431e-12,
+        "float32_unwrapped_mean_freq_vs_exact_increment_cents": -14.256518595494917,
+        "checkpoints": [
+          {
+            "n": 1024,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 1.0192394256591797e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": 1.0357481322958252e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 1.454392162258955e-14,
+            "float64_wrapped_phase_error_cycles_vs_true": 1.4226766206170077e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 3.2901763916015625e-05
+          },
+          {
+            "n": 4096,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 4.1484832763671875e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": 4.2145181029137695e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 5.956346527113965e-14,
+            "float64_wrapped_phase_error_cycles_vs_true": 5.829484360546175e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.0004787445068359375
+          },
+          {
+            "n": 16384,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.00016736984252929688,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.00017001123559116016,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 2.407518628899652e-13,
+            "float64_wrapped_phase_error_cycles_vs_true": 2.356773762272536e-13,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -0.00901031494140625
+          },
+          {
+            "n": 65536,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.0006709098815917969,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.00068147545383925,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 9.655054533652674e-13,
+            "float64_wrapped_phase_error_cycles_vs_true": 9.45207506714421e-13,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.11944580078125
+          },
+          {
+            "n": 262144,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.0026853084564208984,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.002727570745410711,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 3.864908393325095e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": 3.78371660672171e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 1.8841552734375
+          },
+          {
+            "n": 1048576,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.01074129343032837,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.010910342586287619,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 1.545957806214915e-11,
+            "float64_wrapped_phase_error_cycles_vs_true": 1.5134810915735607e-11,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -46.87158203125
+          }
+        ]
+      },
+      {
+        "label": "MIDI 69",
+        "f_true_hz": 440.0,
+        "samples": 1048576,
+        "inc_float32": 0.009166666306555271,
+        "inc_float64": 0.009166666666666667,
+        "float32_increment_quantisation_cents": -6.80113223589281e-05,
+        "float32_wrapped_realised_vs_true_cents": -0.0010881793312484537,
+        "float32_wrapped_accumulation_only_cents": -0.0010201680088895255,
+        "float64_increment_quantisation_cents": 8.736617737677048e-15,
+        "float64_wrapped_realised_vs_true_cents": -1.3978793678002338e-12,
+        "float64_wrapped_accumulation_only_cents": -1.4066159855379108e-12,
+        "float32_unwrapped_mean_freq_vs_exact_increment_cents": 1.7415035457617933,
+        "checkpoints": [
+          {
+            "n": 1024,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -5.3942203521728516e-06,
+            "float32_wrapped_phase_error_cycles_vs_true": -5.762974421183268e-06,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -7.605027718682322e-15,
+            "float64_wrapped_phase_error_cycles_vs_true": -7.557658202964983e-15,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 4.57763671875e-05
+          },
+          {
+            "n": 4096,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -2.205371856689453e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": -2.3528734842936198e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -3.0531133177191805e-14,
+            "float64_wrapped_phase_error_cycles_vs_true": -3.0341655114322447e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.000202178955078125
+          },
+          {
+            "n": 16384,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -8.848309516906738e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": -9.438316027323405e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -1.2195799925507345e-13,
+            "float64_wrapped_phase_error_cycles_vs_true": -1.2120008700359601e-13,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -0.0165863037109375
+          },
+          {
+            "n": 65536,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -0.0003540515899658203,
+            "float32_wrapped_phase_error_cycles_vs_true": -0.000377651850382487,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -4.881650639276813e-13,
+            "float64_wrapped_phase_error_cycles_vs_true": -4.851334149217716e-13,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -0.40045166015625
+          },
+          {
+            "n": 262144,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -0.0014160871505737305,
+            "float32_wrapped_phase_error_cycles_vs_true": -0.0015104881922403971,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -1.952549233408263e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": -1.940422637384624e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 2.0576171875
+          },
+          {
+            "n": 1048576,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -0.005664050579071045,
+            "float32_wrapped_phase_error_cycles_vs_true": -0.006041654745737712,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -7.809641822120739e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": -7.761135438026183e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 9.673828125
+          }
+        ]
+      },
+      {
+        "label": "MIDI 76",
+        "f_true_hz": 659.2551138257398,
+        "samples": 1048576,
+        "inc_float32": 0.013734481297433376,
+        "inc_float64": 0.013734481538036247,
+        "float32_increment_quantisation_cents": -3.03280385690559e-05,
+        "float32_wrapped_realised_vs_true_cents": -0.0012021414820523174,
+        "float32_wrapped_accumulation_only_cents": -0.0011718134434832615,
+        "float64_increment_quantisation_cents": 2.520873009382452e-14,
+        "float64_wrapped_realised_vs_true_cents": 2.520873009382452e-14,
+        "float64_wrapped_accumulation_only_cents": 0.0,
+        "float32_unwrapped_mean_freq_vs_exact_increment_cents": -6.265928152346597,
+        "checkpoints": [
+          {
+            "n": 1024,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -9.328126907348633e-06,
+            "float32_wrapped_phase_error_cycles_vs_true": -9.574504247006946e-06,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 0.0,
+            "float64_wrapped_phase_error_cycles_vs_true": 2.04789369973282e-16,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.00011920928955078125
+          },
+          {
+            "n": 4096,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -3.769993782043457e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": -3.868544717906782e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 0.0,
+            "float64_wrapped_phase_error_cycles_vs_true": 8.19157479893128e-16,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -0.002216339111328125
+          },
+          {
+            "n": 16384,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -0.00015161186456680298,
+            "float32_wrapped_phase_error_cycles_vs_true": -0.000155553902001336,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 0.0,
+            "float64_wrapped_phase_error_cycles_vs_true": 3.276629919572512e-15,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -0.021514892578125
+          },
+          {
+            "n": 65536,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -0.0006064996123313904,
+            "float32_wrapped_phase_error_cycles_vs_true": -0.0006222677620695224,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 0.0,
+            "float64_wrapped_phase_error_cycles_vs_true": 1.3106519678290048e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -0.09869384765625
+          },
+          {
+            "n": 262144,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -0.002436697483062744,
+            "float32_wrapped_phase_error_cycles_vs_true": -0.0024997700820152723,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 0.0,
+            "float64_wrapped_phase_error_cycles_vs_true": 5.2426078713160194e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -2.794677734375
+          },
+          {
+            "n": 1048576,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -0.009747982025146484,
+            "float32_wrapped_phase_error_cycles_vs_true": -0.010000272420956597,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 0.0,
+            "float64_wrapped_phase_error_cycles_vs_true": 2.0970431485264077e-13,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -52.0302734375
+          }
+        ]
+      },
+      {
+        "label": "MIDI 93",
+        "f_true_hz": 1760.0,
+        "samples": 1048576,
+        "inc_float32": 0.036666665226221085,
+        "inc_float64": 0.03666666666666667,
+        "float32_increment_quantisation_cents": -6.80113223589281e-05,
+        "float32_wrapped_realised_vs_true_cents": 0.00046904284980482414,
+        "float32_wrapped_accumulation_only_cents": 0.0005370541721637522,
+        "float64_increment_quantisation_cents": 8.736617737677048e-15,
+        "float64_wrapped_realised_vs_true_cents": -8.03762432976344e-13,
+        "float64_wrapped_accumulation_only_cents": -8.124990507140211e-13,
+        "float32_unwrapped_mean_freq_vs_exact_increment_cents": 1.7415035457617933,
+        "checkpoints": [
+          {
+            "n": 1024,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 1.1563301086425781e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": 1.0088284810384114e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -1.7319479184152442e-14,
+            "float64_wrapped_phase_error_cycles_vs_true": -1.713000112128308e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.00018310546875
+          },
+          {
+            "n": 4096,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 4.653632640838623e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": 4.063626130421956e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -7.038813976123492e-14,
+            "float64_wrapped_phase_error_cycles_vs_true": -6.963022750975748e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.0008087158203125
+          },
+          {
+            "n": 16384,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.0001863241195678711,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.00016272385915120442,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -2.8177460364986473e-13,
+            "float64_wrapped_phase_error_cycles_vs_true": -2.7874295464395495e-13,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -0.06634521484375
+          },
+          {
+            "n": 65536,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.0007455348968505859,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.0006511338551839193,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -1.127764548414234e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": -1.1156379523905949e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -1.601806640625
+          },
+          {
+            "n": 262144,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.002981841564178467,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.0026042373975118,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -4.511058193656936e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": -4.4625518095623796e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 8.23046875
+          },
+          {
+            "n": 1048576,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.01192706823348999,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.010416651566823323,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -1.8044232774627744e-11,
+            "float64_wrapped_phase_error_cycles_vs_true": -1.7850207238249518e-11,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 38.6953125
+          }
+        ]
+      },
+      {
+        "label": "MIDI 117",
+        "f_true_hz": 7040.0,
+        "samples": 1048576,
+        "inc_float32": 0.14666666090488434,
+        "inc_float64": 0.14666666666666667,
+        "float32_increment_quantisation_cents": -6.80113223589281e-05,
+        "float32_wrapped_realised_vs_true_cents": -0.00010006232598270402,
+        "float32_wrapped_accumulation_only_cents": -3.205100362377594e-05,
+        "float64_increment_quantisation_cents": 8.736617737677048e-15,
+        "float64_wrapped_realised_vs_true_cents": 2.795715093171391e-13,
+        "float64_wrapped_accumulation_only_cents": 2.708348915794621e-13,
+        "float32_unwrapped_mean_freq_vs_exact_increment_cents": 1.7415035457617933,
+        "checkpoints": [
+          {
+            "n": 1024,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -3.7997961044311523e-06,
+            "float32_wrapped_phase_error_cycles_vs_true": -9.69986120859782e-06,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 2.348121697082206e-14,
+            "float64_wrapped_phase_error_cycles_vs_true": 2.42391292222995e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.000732421875
+          },
+          {
+            "n": 4096,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -1.5437602996826172e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": -3.903786341349284e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 9.392486788328824e-14,
+            "float64_wrapped_phase_error_cycles_vs_true": 9.6956516889198e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.00323486328125
+          },
+          {
+            "n": 16384,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -6.175041198730469e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": -0.00015615145365397137,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 3.75921516138078e-13,
+            "float64_wrapped_phase_error_cycles_vs_true": 3.88048112161717e-13,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -0.265380859375
+          },
+          {
+            "n": 65536,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -0.0002472996711730957,
+            "float32_wrapped_phase_error_cycles_vs_true": -0.0006249038378397624,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 1.503686064552312e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": 1.552192448646868e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -6.4072265625
+          },
+          {
+            "n": 262144,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -0.0009894967079162598,
+            "float32_wrapped_phase_error_cycles_vs_true": -0.0024999133745829266,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 6.014744258209248e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": 6.208769794587472e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 32.921875
+          },
+          {
+            "n": 1048576,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -0.0028471946716308594,
+            "float32_wrapped_phase_error_cycles_vs_true": -0.008888861338297527,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 2.4059143566290686e-11,
+            "float64_wrapped_phase_error_cycles_vs_true": 2.4835245711803583e-11,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 154.78125
+          }
+        ]
+      },
+      {
+        "label": "MIDI 127",
+        "f_true_hz": 12543.853951415977,
+        "samples": 1048576,
+        "inc_float32": 0.2613302767276764,
+        "inc_float64": 0.26133029065449953,
+        "float32_increment_quantisation_cents": -9.226098893296043e-05,
+        "float32_wrapped_realised_vs_true_cents": -0.00010120792648593754,
+        "float32_wrapped_accumulation_only_cents": -8.946937552977117e-06,
+        "float64_increment_quantisation_cents": 9.118727802820396e-15,
+        "float64_wrapped_realised_vs_true_cents": -2.4214015670289663e-14,
+        "float64_wrapped_accumulation_only_cents": -3.333274347311006e-14,
+        "float32_unwrapped_mean_freq_vs_exact_increment_cents": 4.644260991750393,
+        "checkpoints": [
+          {
+            "n": 1024,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -1.3709068298339844e-06,
+            "float32_wrapped_phase_error_cycles_vs_true": -1.5631973722929822e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -5.10702591327572e-15,
+            "float64_wrapped_phase_error_cycles_vs_true": -3.697515868509454e-15,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.0028076171875
+          },
+          {
+            "n": 4096,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -5.334615707397461e-06,
+            "float32_wrapped_phase_error_cycles_vs_true": -6.237888327978081e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -2.0539125955565396e-14,
+            "float64_wrapped_phase_error_cycles_vs_true": -1.490108577650033e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.0426025390625
+          },
+          {
+            "n": 16384,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -2.199411392211914e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": -0.00025017118421165254,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -8.237854842718662e-14,
+            "float64_wrapped_phase_error_cycles_vs_true": -5.982638771092635e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -0.72705078125
+          },
+          {
+            "n": 65536,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -8.83936882019043e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": -0.0010011019693600379,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -3.297362383136715e-13,
+            "float64_wrapped_phase_error_cycles_vs_true": -2.3952759544863045e-13,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 11.056640625
+          },
+          {
+            "n": 262144,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -0.0003540515899658203,
+            "float32_wrapped_phase_error_cycles_vs_true": -0.004004884714598355,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -1.318944953254686e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": -9.581103817945218e-13,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 41.796875
+          },
+          {
+            "n": 1048576,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -0.0014161467552185059,
+            "float32_wrapped_phase_error_cycles_vs_true": -0.016019479253748643,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -5.276001857623669e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": -3.832663571783012e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 736.09375
+          }
+        ]
+      },
+      {
+        "label": "LFO 1 Hz",
+        "f_true_hz": 1.0,
+        "samples": 1048576,
+        "inc_float32": 2.0833333110203966e-05,
+        "inc_float64": 2.0833333333333333e-05,
+        "float32_increment_quantisation_cents": -1.8541879645440263e-05,
+        "float32_wrapped_realised_vs_true_cents": 1.1082471505849651,
+        "float32_wrapped_accumulation_only_cents": 1.1082656924646106,
+        "float64_increment_quantisation_cents": -5.781183768603484e-14,
+        "float64_wrapped_realised_vs_true_cents": 1.5420770643909876e-09,
+        "float64_wrapped_accumulation_only_cents": 1.5421348762286736e-09,
+        "float32_unwrapped_mean_freq_vs_exact_increment_cents": 9.44701252598794,
+        "checkpoints": [
+          {
+            "n": 1024,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 1.9744038581848145e-07,
+            "float32_wrapped_phase_error_cycles_vs_true": 1.9721190134684246e-07,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 1.5959455978986625e-16,
+            "float64_wrapped_phase_error_cycles_vs_true": 1.5888216668239844e-16,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 1.9744038581848145e-07
+          },
+          {
+            "n": 4096,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -3.553926944732666e-06,
+            "float32_wrapped_phase_error_cycles_vs_true": -3.554840882619222e-06,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -5.23192600354605e-15,
+            "float64_wrapped_phase_error_cycles_vs_true": -5.234775575975921e-15,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -3.553926944732666e-06
+          },
+          {
+            "n": 16384,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -2.2083520889282227e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": -2.208717664082845e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 8.826273045769994e-14,
+            "float64_wrapped_phase_error_cycles_vs_true": 8.825133216798046e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -2.2083520889282227e-05
+          },
+          {
+            "n": 65536,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.0006206929683685303,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.0006206783453623453,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 1.0106915304675113e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": 1.0106459373086333e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.0011415481567382812
+          },
+          {
+            "n": 262144,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.0031916797161102295,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.0031916212240854897,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 4.7004067305067565e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": 4.700224357871245e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.003532886505126953
+          },
+          {
+            "n": 1048576,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.013988971710205078,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.013988737742106119,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 1.9459212019512506e-11,
+            "float64_wrapped_phase_error_cycles_vs_true": 1.945848252897046e-11,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.11953163146972656
+          }
+        ]
+      },
+      {
+        "label": "LFO 0.1 Hz",
+        "f_true_hz": 0.1,
+        "samples": 1048576,
+        "inc_float32": 2.0833333564951317e-06,
+        "inc_float64": 2.0833333333333334e-06,
+        "float32_increment_quantisation_cents": 1.924727703058367e-05,
+        "float32_wrapped_realised_vs_true_cents": 2.10049470464414,
+        "float32_wrapped_accumulation_only_cents": 2.100475457367109,
+        "float64_increment_quantisation_cents": 8.296374109489416e-14,
+        "float64_wrapped_realised_vs_true_cents": -1.1752918169771609e-08,
+        "float64_wrapped_accumulation_only_cents": -1.1753001133512704e-08,
+        "float32_unwrapped_mean_freq_vs_exact_increment_cents": -17.552179553158222,
+        "checkpoints": [
+          {
+            "n": 1024,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 1.5133991837501526e-08,
+            "float32_wrapped_phase_error_cycles_vs_true": 1.51577095190684e-08,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 6.5052130349130266e-18,
+            "float64_wrapped_phase_error_cycles_vs_true": 6.607446071763927e-18,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 1.5133991837501526e-08
+          },
+          {
+            "n": 4096,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 1.2293457984924316e-07,
+            "float32_wrapped_phase_error_cycles_vs_true": 1.2302945057551066e-07,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -3.2959746043559335e-16,
+            "float64_wrapped_phase_error_cycles_vs_true": -3.2918852828818973e-16,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 1.2293457984924316e-07
+          },
+          {
+            "n": 16384,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -7.718801498413086e-06,
+            "float32_wrapped_phase_error_cycles_vs_true": -7.718422015508015e-06,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -3.1502578323738817e-15,
+            "float64_wrapped_phase_error_cycles_vs_true": -3.1486221037842674e-15,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -7.718801498413086e-06
+          },
+          {
+            "n": 65536,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 8.058547973632812e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": 8.058699766794841e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 6.23945339839338e-14,
+            "float64_wrapped_phase_error_cycles_vs_true": 6.240107689829226e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 8.058547973632812e-05
+          },
+          {
+            "n": 262144,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.0006368160247802734,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.0006368220965067545,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 1.5164536293355013e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": 1.5164798009929351e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.0006368160247802734
+          },
+          {
+            "n": 1048576,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.0026520639657974243,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.0026520882527033486,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -1.483035916294284e-11,
+            "float64_wrapped_phase_error_cycles_vs_true": -1.4830254476313105e-11,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -0.022036075592041016
+          }
+        ]
+      },
+      {
+        "label": "LFO 0.01 Hz",
+        "f_true_hz": 0.01,
+        "samples": 1048576,
+        "inc_float32": 2.0833333280734223e-07,
+        "inc_float64": 2.0833333333333333e-07,
+        "float32_increment_quantisation_cents": -4.370945795268369e-06,
+        "float32_wrapped_realised_vs_true_cents": 2.2436893550274193,
+        "float32_wrapped_accumulation_only_cents": 2.243693725973215,
+        "float64_increment_quantisation_cents": -5.020995643186467e-15,
+        "float64_wrapped_realised_vs_true_cents": 1.0371855707500077e-08,
+        "float64_wrapped_accumulation_only_cents": 1.037186072849572e-08,
+        "float32_unwrapped_mean_freq_vs_exact_increment_cents": 2.243693725973215,
+        "checkpoints": [
+          {
+            "n": 1024,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 2.4010660126805305e-09,
+            "float32_wrapped_phase_error_cycles_vs_true": 2.4005273977915446e-09,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 3.3881317890172014e-18,
+            "float64_wrapped_phase_error_cycles_vs_true": 3.3875130709774365e-18,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 2.4010660126805305e-09
+          },
+          {
+            "n": 4096,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": -2.0372681319713593e-08,
+            "float32_wrapped_phase_error_cycles_vs_true": -2.0374835779269536e-08,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -6.223320470066795e-17,
+            "float64_wrapped_phase_error_cycles_vs_true": -6.223567957282702e-17,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": -2.0372681319713593e-08
+          },
+          {
+            "n": 16384,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 5.606561899185181e-07,
+            "float32_wrapped_phase_error_cycles_vs_true": 5.606475720802943e-07,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 6.574601973952099e-16,
+            "float64_wrapped_phase_error_cycles_vs_true": 6.574502979065737e-16,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 5.606561899185181e-07
+          },
+          {
+            "n": 65536,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 5.1781535148620605e-06,
+            "float32_wrapped_phase_error_cycles_vs_true": 5.178119043509165e-06,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": -1.6497220256539435e-14,
+            "float64_wrapped_phase_error_cycles_vs_true": -1.649725985449398e-14,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 5.1781535148620605e-06
+          },
+          {
+            "n": 262144,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 6.08004629611969e-05,
+            "float32_wrapped_phase_error_cycles_vs_true": 6.080032507578532e-05,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 2.3542279237176444e-13,
+            "float64_wrapped_phase_error_cycles_vs_true": 2.3542263397994626e-13,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 6.08004629611969e-05
+          },
+          {
+            "n": 1048576,
+            "float32_wrapped_phase_error_cycles_vs_exact_float32_increment": 0.00028330087661743164,
+            "float32_wrapped_phase_error_cycles_vs_true": 0.0002833003250757853,
+            "float64_wrapped_phase_error_cycles_vs_exact_float64_increment": 1.3087586570037502e-12,
+            "float64_wrapped_phase_error_cycles_vs_true": 1.3087580234364774e-12,
+            "float32_unwrapped_phase_error_cycles_vs_exact_float32_increment": 0.00028330087661743164
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "script": "scripts/research/m2_6/phase_accumulator.py",
+    "script_sha256": "30d3d98400f3527093e00143f80a23a170463e0543bc46b9176d6f674fd14404",
+    "common_sha256": "508ef5c7c74a4ec11fc32f570ddcfc906a3a32fadc3850a8a84630b9997cb662",
+    "command": "python scripts/research/m2_6/phase_accumulator.py",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-x86_64",
+    "git_head": "4d9e57a7787079c3f34e0a41c2918996e79626b1",
+    "git_branch": "research/m2.6-oscillator",
+    "worktree_clean": false,
+    "omp_num_threads": "1",
+    "utc_finished": "2026-12-01T22:59:52+00:00",
+    "wall_time_s": 4.287,
+    "note": "research verification evidence only; not a lab case, not calibration or held-out data"
+  }
+}

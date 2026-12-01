@@ -1,0 +1,445 @@
+{
+  "claims": [
+    "V-WT-1",
+    "V-WT-2",
+    "V-WT-3",
+    "V-WT-4"
+  ],
+  "table": {
+    "L": 64,
+    "K": 20,
+    "coefficients": "T^_k = (0.5/k) exp(j 0.37 k^2), T^_{-k} = conj"
+  },
+  "kernel_definitions": {
+    "drop_sample": [
+      [
+        0.0,
+        1.0,
+        [
+          1.0
+        ]
+      ]
+    ],
+    "nearest": [
+      [
+        -0.5,
+        0.5,
+        [
+          1.0
+        ]
+      ]
+    ],
+    "linear": [
+      [
+        -1.0,
+        0.0,
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        0.0,
+        1.0,
+        [
+          1.0,
+          -1.0
+        ]
+      ]
+    ],
+    "keys_cubic_a_-0.5": [
+      [
+        -2.0,
+        -1.0,
+        [
+          2.0,
+          4.0,
+          2.5,
+          0.5
+        ]
+      ],
+      [
+        -1.0,
+        0.0,
+        [
+          1.0,
+          0.0,
+          -2.5,
+          -1.5
+        ]
+      ],
+      [
+        0.0,
+        1.0,
+        [
+          1.0,
+          0.0,
+          -2.5,
+          1.5
+        ]
+      ],
+      [
+        1.0,
+        2.0,
+        [
+          2.0,
+          -4.0,
+          2.5,
+          -0.5
+        ]
+      ]
+    ],
+    "lagrange_4pt": [
+      [
+        -2.0,
+        -1.0,
+        [
+          1.0,
+          1.8333333333333333,
+          1.0,
+          0.16666666666666666
+        ]
+      ],
+      [
+        -1.0,
+        0.0,
+        [
+          1.0,
+          0.5,
+          -1.0,
+          -0.5
+        ]
+      ],
+      [
+        0.0,
+        1.0,
+        [
+          1.0,
+          -0.5,
+          -1.0,
+          0.5
+        ]
+      ],
+      [
+        1.0,
+        2.0,
+        [
+          1.0,
+          -1.8333333333333333,
+          1.0,
+          -0.16666666666666666
+        ]
+      ]
+    ]
+  },
+  "continuous": [
+    {
+      "kernel": "drop_sample",
+      "harmonic_range": "|p| <= 4L",
+      "g_quadrature_convergence_max_abs": 7.698759231629242e-17,
+      "max_abs_G_minus_That_H": 1.2412670766236366e-16,
+      "max_abs_G_minus_That_H_jump_formula_only": 1.5700924586837752e-16,
+      "max_abs_H_jump_minus_H_quadrature": 4.965068306494546e-16,
+      "max_abs_H_jump_minus_H_quadrature_for_abs_nu_ge_1": 2.1942709178604383e-16,
+      "max_abs_G": 0.49979922657483955,
+      "max_abs_H_closed_form_minus_H_jump": 1.942890293094024e-16,
+      "max_abs_H_closed_form_minus_H_quadrature": 5.551115123125783e-16,
+      "passband_gain_db_at_k": {
+        "1": -0.0034884920697845316,
+        "5": -0.08738107535452061,
+        "10": -0.3516665370136254,
+        "20": -1.4430702535470605
+      },
+      "passband_phase_rad_at_k": {
+        "1": -0.049087385212340545,
+        "5": -0.24543692606170253,
+        "10": -0.4908738521234052,
+        "20": -0.9817477042468103
+      },
+      "image_k_minus_L_level_db_re_source_at_k": {
+        "1": -35.98681098907164,
+        "5": -21.4376401461225,
+        "10": -14.647875196459363,
+        "20": -6.8484536164441225
+      }
+    },
+    {
+      "kernel": "nearest",
+      "harmonic_range": "|p| <= 4L",
+      "g_quadrature_convergence_max_abs": 8.353341513888344e-17,
+      "max_abs_G_minus_That_H": 1.2412670766236366e-16,
+      "max_abs_G_minus_That_H_jump_formula_only": 1.2412670766236366e-16,
+      "max_abs_H_jump_minus_H_quadrature": 4.441434166503682e-16,
+      "max_abs_H_jump_minus_H_quadrature_for_abs_nu_ge_1": 1.1179212753924265e-16,
+      "max_abs_G": 0.49979922657483955,
+      "max_abs_H_closed_form_minus_H_jump": 1.1102230246251565e-16,
+      "max_abs_H_closed_form_minus_H_quadrature": 4.444278938805073e-16,
+      "passband_gain_db_at_k": {
+        "1": -0.0034884920697845316,
+        "5": -0.08738107535452161,
+        "10": -0.3516665370136244,
+        "20": -1.4430702535470605
+      },
+      "passband_phase_rad_at_k": {
+        "1": 0.0,
+        "5": 0.0,
+        "10": 0.0,
+        "20": 0.0
+      },
+      "image_k_minus_L_level_db_re_source_at_k": {
+        "1": -35.98681098907164,
+        "5": -21.4376401461225,
+        "10": -14.647875196459365,
+        "20": -6.848453616444122
+      }
+    },
+    {
+      "kernel": "linear",
+      "harmonic_range": "|p| <= 4L",
+      "g_quadrature_convergence_max_abs": 6.657080799658034e-17,
+      "max_abs_G_minus_That_H": 1.7554167342883506e-16,
+      "max_abs_G_minus_That_H_jump_formula_only": 1.4655364458042816e-15,
+      "max_abs_H_jump_minus_H_quadrature": 3.1086255665173663e-15,
+      "max_abs_H_jump_minus_H_quadrature_for_abs_nu_ge_1": 8.468546531262854e-17,
+      "max_abs_G": 0.4995985337696155,
+      "max_abs_H_closed_form_minus_H_jump": 3.1086244689504383e-15,
+      "max_abs_H_closed_form_minus_H_quadrature": 5.559573456505143e-16,
+      "passband_gain_db_at_k": {
+        "1": -0.006976984139596032,
+        "5": -0.1747621507090462,
+        "10": -0.7033330740272509,
+        "20": -2.8861405070941193
+      },
+      "passband_phase_rad_at_k": {
+        "1": 0.0,
+        "5": 0.0,
+        "10": 0.0,
+        "20": 0.0
+      },
+      "image_k_minus_L_level_db_re_source_at_k": {
+        "1": -71.97362197814327,
+        "5": -42.875280292244994,
+        "10": -29.29575039291873,
+        "20": -13.696907232888245
+      }
+    },
+    {
+      "kernel": "keys_cubic_a_-0.5",
+      "harmonic_range": "|p| <= 4L",
+      "g_quadrature_convergence_max_abs": 1.1102230246251565e-16,
+      "max_abs_G_minus_That_H": 3.1031676915590914e-16,
+      "max_abs_G_minus_That_H_jump_formula_only": 4.595129844854225e-12,
+      "max_abs_H_jump_minus_H_quadrature": 9.18969061263987e-12,
+      "max_abs_H_jump_minus_H_quadrature_for_abs_nu_ge_1": 1.0952022933270457e-16,
+      "max_abs_G": 0.4999994198996978,
+      "max_abs_H_closed_form_minus_H_jump": 9.19543547184725e-12,
+      "max_abs_H_closed_form_minus_H_quadrature": 2.575717588668948e-14,
+      "passband_gain_db_at_k": {
+        "1": -1.0077300820726343e-05,
+        "5": -0.006170878183397161,
+        "10": -0.09298665547087594,
+        "20": -1.224655609971045
+      },
+      "passband_phase_rad_at_k": {
+        "1": -9.094957569621378e-13,
+        "5": 0.0,
+        "10": 0.0,
+        "20": -3.1958252148246164e-17
+      },
+      "image_k_minus_L_level_db_re_source_at_k": {
+        "1": -101.75621159260967,
+        "5": -57.75305282720118,
+        "10": -37.68107823984116,
+        "20": -16.544555848916904
+      }
+    },
+    {
+      "kernel": "lagrange_4pt",
+      "harmonic_range": "|p| <= 4L",
+      "g_quadrature_convergence_max_abs": 1.1295700899707568e-16,
+      "max_abs_G_minus_That_H": 6.597425008528065e-16,
+      "max_abs_G_minus_That_H_jump_formula_only": 4.466968741585783e-12,
+      "max_abs_H_jump_minus_H_quadrature": 8.932632411529102e-12,
+      "max_abs_H_jump_minus_H_quadrature_for_abs_nu_ge_1": 1.0796420978893362e-16,
+      "max_abs_G": 0.49999929105425645,
+      "passband_gain_db_at_k": {
+        "1": -1.231573530646505e-05,
+        "5": -0.007525309742653741,
+        "10": -0.11272974548751771,
+        "20": -1.4618965109855295
+      },
+      "passband_phase_rad_at_k": {
+        "1": 0.0,
+        "5": 0.0,
+        "10": 0.0,
+        "20": -1.6421584839582878e-17
+      },
+      "image_k_minus_L_level_db_re_source_at_k": {
+        "1": -126.60509024303238,
+        "5": -69.71246332410675,
+        "10": -44.7920398280253,
+        "20": -19.427460866144088
+      }
+    }
+  ],
+  "end_to_end": [
+    {
+      "kernel": "linear",
+      "N": 4096,
+      "periods_P": 37,
+      "increment_table_samples_per_output_sample": 0.578125,
+      "prediction": "exact closed-form sum over all images",
+      "max_abs_dft_minus_prediction": 9.545903168054356e-13,
+      "max_abs_dft": 2046.3559955931703,
+      "mutant_no_kernel_no_images_max_abs_error": 28.944047240544116,
+      "mutant_droop_without_images_max_abs_error": 15.181421854507821,
+      "rms_error_time_domain": 0.031617349578359,
+      "rms_error_spectral_prediction": 0.031617349578359044,
+      "rms_error_relative_difference": 1.316788534733474e-15,
+      "rms_ideal": 0.893354141399989
+    },
+    {
+      "kernel": "drop_sample",
+      "N": 4096,
+      "periods_P": 37,
+      "increment_table_samples_per_output_sample": 0.578125,
+      "prediction": "exact closed-form sum over all images + half-jump correction",
+      "samples_on_table_boundaries": 64,
+      "max_abs_dft_minus_prediction": 9.814595086835418e-13,
+      "max_abs_dft": 2047.177832767543,
+      "mutant_no_kernel_no_images_max_abs_error": 98.93409392763594,
+      "mutant_droop_without_images_max_abs_error": 39.42813206203919,
+      "rms_error_time_domain": 0.17134604678250348,
+      "rms_error_spectral_prediction": 0.17134604678250354,
+      "rms_error_relative_difference": 3.239710064727691e-16,
+      "rms_ideal": 0.893354141399989
+    },
+    {
+      "kernel": "keys_cubic_a_-0.5",
+      "N": 4096,
+      "periods_P": 37,
+      "increment_table_samples_per_output_sample": 0.578125,
+      "prediction": "image sum truncated at |s| <= 400",
+      "image_tail_bound_abs": 1.181123734886166e-09,
+      "max_abs_dft_minus_prediction": 1.3830600733622801e-12,
+      "max_abs_dft": 2047.9976239093035,
+      "mutant_no_kernel_no_images_max_abs_error": 13.466132646187717,
+      "mutant_droop_without_images_max_abs_error": 13.238518042512288,
+      "rms_error_time_domain": 0.013076567265373458,
+      "rms_error_spectral_prediction": 0.013076567265373533,
+      "rms_error_relative_difference": 5.704334169145757e-15,
+      "rms_ideal": 0.893354141399989
+    },
+    {
+      "kernel": "linear",
+      "N": 4096,
+      "periods_P": 173,
+      "increment_table_samples_per_output_sample": 2.703125,
+      "prediction": "exact closed-form sum over all images",
+      "max_abs_dft_minus_prediction": 7.389644451905042e-13,
+      "max_abs_dft": 2046.35599559317,
+      "mutant_no_kernel_no_images_max_abs_error": 28.94404724054411,
+      "mutant_droop_without_images_max_abs_error": 15.181421854507821,
+      "rms_error_time_domain": 0.031617349578359,
+      "rms_error_spectral_prediction": 0.03161734957835905,
+      "rms_error_relative_difference": 1.5362532905223863e-15,
+      "rms_ideal": 0.893354141399989
+    },
+    {
+      "kernel": "drop_sample",
+      "N": 4096,
+      "periods_P": 173,
+      "increment_table_samples_per_output_sample": 2.703125,
+      "prediction": "exact closed-form sum over all images + half-jump correction",
+      "samples_on_table_boundaries": 64,
+      "max_abs_dft_minus_prediction": 9.713407672867936e-13,
+      "max_abs_dft": 2047.1778327675431,
+      "mutant_no_kernel_no_images_max_abs_error": 98.93409392763617,
+      "mutant_droop_without_images_max_abs_error": 39.42813206203918,
+      "rms_error_time_domain": 0.1713460467825035,
+      "rms_error_spectral_prediction": 0.17134604678250356,
+      "rms_error_relative_difference": 3.2397100647276903e-16,
+      "rms_ideal": 0.893354141399989
+    },
+    {
+      "kernel": "keys_cubic_a_-0.5",
+      "N": 4096,
+      "periods_P": 173,
+      "increment_table_samples_per_output_sample": 2.703125,
+      "prediction": "image sum truncated at |s| <= 400",
+      "image_tail_bound_abs": 1.181123734886166e-09,
+      "max_abs_dft_minus_prediction": 9.487275594025571e-13,
+      "max_abs_dft": 2047.997623909304,
+      "mutant_no_kernel_no_images_max_abs_error": 13.466132646187734,
+      "mutant_droop_without_images_max_abs_error": 13.238518042512283,
+      "rms_error_time_domain": 0.013076567265373458,
+      "rms_error_spectral_prediction": 0.013076567265373535,
+      "rms_error_relative_difference": 5.836993103311937e-15,
+      "rms_ideal": 0.893354141399989
+    },
+    {
+      "kernel": "linear",
+      "N": 4096,
+      "periods_P": 1001,
+      "increment_table_samples_per_output_sample": 15.640625,
+      "prediction": "exact closed-form sum over all images",
+      "max_abs_dft_minus_prediction": 7.279509460923746e-13,
+      "max_abs_dft": 2046.3559955931696,
+      "mutant_no_kernel_no_images_max_abs_error": 28.944047240544137,
+      "mutant_droop_without_images_max_abs_error": 15.181421854507898,
+      "rms_error_time_domain": 0.031617349578359,
+      "rms_error_spectral_prediction": 0.03161734957835904,
+      "rms_error_relative_difference": 1.0973237789445617e-15,
+      "rms_ideal": 0.893354141399989
+    },
+    {
+      "kernel": "drop_sample",
+      "N": 4096,
+      "periods_P": 1001,
+      "increment_table_samples_per_output_sample": 15.640625,
+      "prediction": "exact closed-form sum over all images + half-jump correction",
+      "samples_on_table_boundaries": 64,
+      "max_abs_dft_minus_prediction": 7.299730272929889e-13,
+      "max_abs_dft": 2047.1778327675431,
+      "mutant_no_kernel_no_images_max_abs_error": 98.93409392763627,
+      "mutant_droop_without_images_max_abs_error": 39.428132062039204,
+      "rms_error_time_domain": 0.1713460467825035,
+      "rms_error_spectral_prediction": 0.17134604678250354,
+      "rms_error_relative_difference": 1.6198550323638451e-16,
+      "rms_ideal": 0.893354141399989
+    },
+    {
+      "kernel": "keys_cubic_a_-0.5",
+      "N": 4096,
+      "periods_P": 1001,
+      "increment_table_samples_per_output_sample": 15.640625,
+      "prediction": "image sum truncated at |s| <= 400",
+      "image_tail_bound_abs": 1.181123734886166e-09,
+      "max_abs_dft_minus_prediction": 1.5956708065935119e-12,
+      "max_abs_dft": 2047.9976239093035,
+      "mutant_no_kernel_no_images_max_abs_error": 13.466132646187724,
+      "mutant_droop_without_images_max_abs_error": 13.238518042512315,
+      "rms_error_time_domain": 0.013076567265373458,
+      "rms_error_spectral_prediction": 0.013076567265373526,
+      "rms_error_relative_difference": 5.173698432481035e-15,
+      "rms_ideal": 0.893354141399989
+    }
+  ],
+  "provenance": {
+    "script": "scripts/research/m2_6/wavetable_interpolation.py",
+    "script_sha256": "fb924834efa6614145ca600737eb6889a5fd7edb0c37baadfd95a795269fb4bd",
+    "common_sha256": "508ef5c7c74a4ec11fc32f570ddcfc906a3a32fadc3850a8a84630b9997cb662",
+    "command": "python scripts/research/m2_6/wavetable_interpolation.py",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-x86_64",
+    "git_head": "4d9e57a7787079c3f34e0a41c2918996e79626b1",
+    "git_branch": "research/m2.6-oscillator",
+    "worktree_clean": false,
+    "omp_num_threads": "1",
+    "utc_finished": "2026-12-01T23:00:22+00:00",
+    "wall_time_s": 17.844,
+    "note": "research verification evidence only; not a lab case, not calibration or held-out data"
+  }
+}

@@ -1,0 +1,725 @@
+# M2.6 implementation plan: oscillator and wavetable analysis (specification only)
+
+Status: **specification and research only** (Workstream E of the owner directive "Accelerated Parallel Research and
+Development Programme", `docs/governance/reviews/2026-12-01_15_OWNER_ACCELERATED_PARALLEL_PROGRAMME.txt`, §3 and §11).
+No M2.6 source code, lab case, configuration or production fixture generator exists or may be written until M2.6 is
+separately authorised. M2.3 is not authorised for production either; M3 is not authorised. This plan adds no
+production code. It adds research verification scripts (`scripts/research/m2_6/`) and their results
+(`results/research/m2_6/`), which nothing in `src/` or `tests/` imports.
+
+Revision 1 (2026-12-01), branch `research/m2.6-oscillator` from commit `4d9e57a`. Structure follows
+`docs/M2_3_IMPLEMENTATION_PLAN.md` Part B. It uses the shared conventions of `docs/MATHEMATICAL_CONTRACTS.md` (C1–C13)
+without changing them; the changes it needs are proposals in R19.
+
+**Labels.**
+- **Established**: a standard result, with a cited source re-verified in R22.
+- **Proposed**: an engineering choice of this plan that needs validation before it is relied on.
+- **Verified here**: checked numerically in this cycle by a script in `scripts/research/m2_6/`, with the result
+  recorded in `results/research/m2_6/` (R21 lists every claim with its number).
+
+"Exact" marks analytic ground truth; "converged" marks a numerical reference whose own error is characterised by a
+convergence record (C10).
+
+**Notation.** fs sample rate; N analysis length; f0 fundamental; k harmonic order; c_k complex amplitude of harmonic k
+in the cosine-phase convention of C3 (x(t) = Σ_k Re{c_k e^{j2πk f0 t}}, peak amplitude |c_k|); for exponential Fourier
+series of a waveform of period 1, x(t) = Σ_k a_k e^{j2πkt} with a_{−k} = a_k* and c_k = 2a_k (k ≥ 1). L table length;
+T̂_k table Fourier coefficients; H(ν) continuous Fourier transform of an interpolation kernel; β FM/PM index; J_n Bessel
+function of the first kind; cents = 1200 log₂(f/f_ref) (C12).
+
+## R1. Final scope and boundaries
+
+M2.6 measures the **quality of oscillators other than aliasing**: how closely an oscillator realises its declared
+frequency, phase, harmonic content and modulation behaviour, and how that changes with pitch, time and arithmetic.
+
+| ID | Capability | In M2.6 | Boundary |
+|---|---|---|---|
+| O1 | Frequency accuracy | fundamental frequency of a steady oscillator; tuning error in cents against the declared intended frequency (A4, temperament, note, pitch bend) and, if declared, against the device's quantised frequency; confidence interval from the covariance of the estimator used; efficiency against the Cramér–Rao bound (CRB) | perceptual and polyphonic pitch deferred (OWNER-012); the clock offset between device and capture is a declared uncertainty, not measured (R18) |
+| O2 | Phase accuracy and phase reset | per-harmonic phase against the ideal after a declared alignment (gain, delay); shape phase; initial phase and timing at a reset or note-on event; phase distribution over repeated note-ons | phase of folded components: M2.3 |
+| O3 | Harmonic amplitude and phase preservation | complex amplitude of every in-band harmonic against the ideal waveform: magnitude error (dB), phase error, error-vector ratio, harmonic error ratio | lines identified as aliases: M2.3 |
+| O4 | Band-limitation quality other than aliasing | passband droop versus harmonic frequency; roll-off near fs/2; Gibbs overshoot relative to the ideal band-limited waveform's own; DC offset; missing and unexpected in-band harmonics | residual aliasing of BLIT, PolyBLEP, minBLEP and DPW: M2.3 A |
+| O5 | Wavetable interpolation error | kernel droop and phase H(k/L); in-band interpolation images (spurious harmonics p = k + rL with p f0 < fs/2); time-domain error RMS and peak; conformance to the declared kernel | folded images: M2.3 B; a sample-rate converter characterised as a system: M2.4 |
+| O6 | Mipmap and table transitions | switch pitches; discontinuity at a switch; spectral change across it; crossfade law; mis-indexed tables | aliasing caused by a late switch: M2.3 |
+| O7 | Frame scanning and morphing | measured frame-weight trajectory against the declared one; control-rate (zipper) sidebands; morph-law conformance; frame-step discontinuities | aliasing of morph sidebands: M2.3 B |
+| O8 | Hard sync | reset timing per master period (sub-sample) and jitter; synced waveform against its closed form; band-limited sync against the truncated ideal series | sync aliasing: M2.3 A |
+| O9 | FM / PM accuracy | index, ratio, carrier and modulator frequencies; sideband complex amplitudes against J_n(β); reflection below 0 Hz; time-varying index (operator envelopes, M2.3 R1 D); feedback FM against the declared recursion and its continuous limit | sideband folding at fs/2 and FM collisions: M2.3 D |
+| O10 | Modulation discontinuities | time-localised steps, slope changes and phase jumps (clicks) at parameter changes; location, size and confidence; expected (declared event) or unexpected | harshness mechanisms as a whole: M2.3 R14; no perceptual claims |
+| O11 | Pitch-dependent artifacts | O1–O6 metrics over a declared pitch grid; jumps and trends | alias level versus pitch: M2.3 |
+| O12 | Unison and detune | per-voice frequency and detune (cents) with confidence; spread law; amplitude balance; start-phase distribution; resolvability | stereo spread and width: M2.7 |
+| O13 | Numerical stability | exact emulation of the declared phase-accumulator arithmetic (integer N-bit, float32, float64): frequency resolution, periodicity, drift; float32 against float64 builds; long-run drift; subnormal values in captured output or exposed state | NaN/Inf recovery, fault behaviour and denormal CPU cost: M2.11 and runtime policy (no performance claims) |
+
+**Boundaries with other milestones.**
+- **M2.3 (aliasing).** Every statement that a line is an alias, fold identification (k, m, sign r), alias-to-signal
+  ratios and collision analysis belong to M2.3. M2.6 consumes M2.3's predicted folds: it excludes predicted folded
+  lines from its harmonic tables, and marks an intended harmonic that a fold lands on as `collision_unresolved`. M2.6
+  never classifies a line as aliasing.
+- **M2.4 (resampling).** The characterisation of a resampler as a system (passband, stopband, images, decimation
+  aliasing) belongs to M2.4. M2.6 treats table read-out interpolation as part of an oscillator and uses kernel spectra
+  only to predict the oscillator's harmonics. For a sample-playback oscillator whose read-out is a resampler, M2.4
+  characterises the converter and M2.6 the oscillator-level result.
+- **M2.5 (nonlinear).** Static or dynamic nonlinearities after the oscillator (drive, waveshaping) belong to M2.5.
+  Oscillators with internal nonlinear feedback (feedback FM) are M2.6 for the intended spectrum, M2.3 for its folds.
+- **M2.8 (dynamics and envelopes).** Amplitude-envelope timing belongs to M2.8 (open question Q5); M2.6 measures an
+  envelope only as a time-varying oscillator parameter (FM index trajectory, morph position).
+- **M2.10 (uncertainty).** M2.6 reports per-measurement statistical intervals only (`uncertainty.status =
+  statistical_only`, C8); no uncertainty budget.
+- **M2.11 (numerical recovery).** Fault behaviour, NaN/Inf and denormal recovery belong to M2.11. M2.6 characterises
+  arithmetic accuracy and reports subnormal values as a status.
+
+**Characterisation first.** Every M2.6 result is an objective characterisation (values, uncertainty, validity,
+trust). Profile-specific evaluation (R14) is applied afterwards and never changes a measured value (C9; Heritage DSP
+Protection Policy). A deviation from an ideal is never a defect by itself.
+
+## R2. Module boundaries and shared-primitive dependencies
+
+| Module (planned) | Responsibility | May import | Must not import |
+|---|---|---|---|
+| `dsp_lab/reference/oscillator.py` | Exact phase-accumulator arithmetic (integer; emulated float32/float64 with rational tracking); the continuous-limit feedback-FM series; unison and morph references; expected statistics of declared drift models; step-plus-ramp series of piecewise-linear waveforms (hard sync, PWM) **unless** M2.3's Fourier tables provide it (Q7) | NumPy, standard library, `dsp_lab.reference.aliasing` (M2.3: Fourier tables, Bessel J_n, kernel spectra, folds, convergence records) | `dsp_lab.analysis`, `dsp_lab.runner`, `dsp_lab.signals`, SciPy (C10 import rule) |
+| `dsp_lab/analysis/oscillator.py` | Tuning with confidence (O1); harmonic table against a declared ideal with an alignment model (O2–O5); FM index and ratio fit (O9); unison (O12) | `lines` (M2.3), `frequency`, `fundamental` (M1), `spectrum`, `config`, `errors` | `dsp_lab.reference` |
+| `dsp_lab/analysis/oscillator_events.py` | Time-localised discontinuity detection (step, ramp, phase jump; O10); sync reset timing (O8); mipmap switch events (O6) | as above | `dsp_lab.reference` |
+| `dsp_lab/analysis/oscillator_tracking.py` | Segment-wise tracking: drift and Allan deviation (O13), morph and scan trajectories (O7), index trajectories (O9), pitch sweeps (O11) | `oscillator`, `lines`, `config`, `errors` | `dsp_lab.reference` |
+| `dsp_lab/signals/oscillators.py` | Mock oscillators, correct, defective and heritage, computed sample by sample with declared arithmetic (never from the reference formulas) | NumPy | analysis, reference |
+| `dsp_lab/runner/cases_m2_6.py` | Lab cases: fixture → analysis → verdict | analysis, reference (expected values), policy | — |
+| `dsp_lab/runner/measurement_gate.py` (extension) | Oscillator validity conditions; the profile layer shared with M2.3 R13 | analysis results | analysis internals |
+| `scripts/m2_6/` | Statistics archives, convergence records, mutation fixtures, performance | all | — |
+| `scripts/research/m2_6/` (this cycle) | Research verification only | NumPy, SciPy, standard library | `dsp_lab` (in particular `dsp_lab.analysis`) |
+
+**Interfaces.** The analyser takes a capture, a stimulus or control plan (note, event times, morph or index
+trajectory) and an optional **declared oscillator model**: waveform or harmonic table, accumulator arithmetic, table
+length and kernel, mipmap rule, FM operator graph, unison spread, drift model. Without a declared model it reports
+characterisation only (frequency, harmonic table, events as black-box anomalies). Expected values in tests come from
+`reference` or from converged independent simulations, never from the analyser.
+
+**Shared primitives.** M2.6 re-implements none of these (C13). Where M2.6 research needed one before it exists, the
+research scripts contain an explicitly labelled stand-in, never to be promoted.
+
+| Primitive | Owner | M2.6 use | Exists now | Provisional research stand-in (research only) |
+|---|---|---|---|---|
+| Fold calculator, exact rational plans (C2) | M2.3 `reference/aliasing.py` | exclude folded lines; collision flags; FM folds; coherent frequency selection (M2.3 §4.2) | no | exact integer bin rule in `fm_bessel_sidebands.py::predict` |
+| Line estimator with covariance (C3, C8) | M2.3 `analysis/lines.py` | harmonic complex amplitudes, FM sidebands, unison voices, images | no | direct DFT bins on coherent fixtures; the harmonic NLS in `frequency_crb.py` |
+| Detection statistics (Rayleigh, Rice, χ², union bound) | M2.3 R5.3 | missing and unexpected harmonics, in-band images, sideband presence | no | not needed for research |
+| Fourier tables, Bessel J_n, interpolation-kernel spectra | M2.3 `reference/aliasing.py` | ideal harmonic tables, sideband references, droop and images | no | the research scripts' own implementations |
+| Convergence records (C10) | Workstream F | feedback-FM and windowed-sinc references | no | convergence rows in the result JSON files |
+| FFT and window conventions (C1, C5) | `analysis/spectrum.py` | all | yes | — |
+| Frequency estimation | M1 `frequency.py`, `fundamental.py` | O1; seeds for harmonic fits | yes | — |
+| Validity gate; profiles and finding classes | `runner/measurement_gate.py`; M2.3 R13 profile layer | evaluation | gate yes; profiles no | — |
+| Seed registry, archives, digests | M2.2 workflow; Workstream F | statistics | M2.2 scripts | — |
+
+## R3. Independent references, exact or converged
+
+| Ref | Reference | Type | Status | Applicability and limits |
+|---|---|---|---|---|
+| REF-OSC-1 | Fourier series of trivial waveforms (period 1, exponential form): saw 2t − 1 on [0, 1): a_k = j/(πk); square (+1 on (0, ½), −1 on (½, 1)): a_k = −2j/(πk), k odd; triangle 1 − 4\|t\| on [−½, ½): a_k = 4/(π²k²), k odd; centred unipolar pulse of duty D: a_k = sin(πkD)/(πk), a_0 = D | exact | **Verified here** (V-TW-1) | standard Fourier analysis; the phase convention (cosine, time zero at the stated point) must be declared with every table |
+| REF-OSC-2 | Step-plus-ramp formula for any piecewise-linear periodic waveform: a_k = Σ_i [ΔJ_i/(j2πk) + ΔS_i/(j2πk)²] e^{−j2πk t_i}, k ≠ 0 (ΔJ jump, ΔS slope change at breakpoint t_i) | exact | **Verified here** (V-TW-2, including a hard-synced saw and an asymmetric triangle) | the basis of BLEP and BLAMP corrections (Brandt 2001; Esqueda et al. 2016, cited in M2.3). Higher derivative jumps add terms Δx^{(q)}/(j2πk)^{q+1} (verified for cubic kernels, V-WT-1) |
+| REF-OSC-3 | Sampling convention: the M-point DFT of a waveform sampled with the **half-jump value** at a sample exactly on a discontinuity equals the folded series Σ_r a_{k+rM} (saw: (j/M) cot(πk/M); triangle: 4/(M² sin²(πk/M)), k odd); the one-sided value adds exactly the half-jump impulse (ΔJ/2)/M · e^{−j2πk m/M} | exact | **Verified here** (V-TW-3) | fine-grid convergence is O(M⁻²) only when every jump lies on a grid point; off-grid jumps converge as O(M⁻¹) under either convention (measured) |
+| REF-OSC-4 | Coherent naive saw, P periods in N samples, gcd(P, N) = 1: X[b] = j cot(π k₀/N), k₀ = b P⁻¹ mod N (every alias included) | exact | **Verified here** (V-TW-4) | the exact truth for heritage trivial-oscillator fixtures (R14); evaluate cot with k₀ reduced to (−N/2, N/2] (near π the unreduced argument loses accuracy: measured 1.2 × 10⁻¹⁰ against 9 × 10⁻¹³) |
+| REF-OSC-5 | Band-limited additive synthesis (the ideal of every band-limited oscillator): harmonics strictly below fs/2 with the REF-OSC-1 coefficients | exact ideal | **Proposed** (definition) | a harmonic exactly at fs/2 is degenerate (M2.3 §2.3) and is declared included or excluded; float64 evaluation error bounded by about K ε Σ\|c_k\| |
+| REF-OSC-6 | Gibbs overshoot of the ideal band-limited square: tends to (Si(π)/π − ½) = 0.0894899 of the jump | exact limit | **Established** (Hewitt and Hewitt 1979) and **Verified here** (V-TW-5) | a property of the ideal, so a device is compared with the ideal's overshoot at the same harmonic count, never with zero |
+| REF-OSC-7 | Jacobi–Anger expansion: e^{jβ sin θ} = Σ_n J_n(β) e^{jnθ} (DLMF 10.12.1 with t = e^{jθ}); for cos(θ_c + φ_c + β sin(θ_m + φ_m)) sideband n has complex amplitude J_n(β) e^{j(φ_c + nφ_m)} at the signed frequency f_c + n f_m | exact | **Established** (DLMF 10.12; Chowning 1973) and **Verified here** (V-FM-1) | sinusoidal carrier and modulator; other operator graphs need their own expansion or a converged reference |
+| REF-OSC-8 | J_{−n}(β) = (−1)ⁿ J_n(β); a sideband with f_c + n f_m < 0 **reflects** onto \|f_c + n f_m\| with its complex amplitude **conjugated**; colliding contributions add coherently | exact | **Verified here** (V-FM-2, V-FM-3); the identity is also stated by Fungrim entry 54bce2 | reflection is continuous-time theory, not aliasing (M2.3 R3 D). The general bin rule X[b]/N = Σ_i s_i/2 [f_i ≡ b] + s_i*/2 [−f_i ≡ b] (mod N) covers reflection, DC, Nyquist and folds uniformly |
+| REF-OSC-9 | J_n(β) by its power series in exact rational arithmetic with an alternating-tail bound; cross-checked with SciPy; \|J_n(x)\| ≤ (x/2)ⁿ/n! (DLMF 10.14.4, ν ≥ −½, real x) for sideband truncation; J_0² + 2Σ J_k² = 1 | exact | **Established** (DLMF 10.14.4) and **Verified here** (V-FM-4) | rational β; the production Bessel routine is M2.3's (series and backward recurrence, R2); SciPy is a test-only cross-check |
+| REF-OSC-10 | Continuous-time feedback FM y = sin(θ + βy), 0 ≤ β < 1: with u = θ + βy, θ = u − β sin u (Kepler's equation), and y(θ) = Σ_{n≥1} (2/(nβ)) J_n(nβ) sin(nθ) | exact (β < 1) | **Verified here** (V-FM-5): against a Newton solution of Kepler's equation; the discrete recursions converge to it at first order | the classical Kepler–Bessel series; a primary source was not re-verified (R22). For β ≥ 1 the continuous problem is not single-valued: only the declared discrete recursion is a reference (converged) |
+| REF-OSC-11 | Interpolated table g(φ) = Σ_m T[m mod L] h(φ − m) has harmonics G_p = T̂_{p mod L} H(p/L) for every integer p: in-band droop H(k/L) and images at p = k + rL. Kernels: drop-sample H = sinc(ν) e^{−jπν}; nearest sinc(ν); linear sinc²(ν); Keys (1981) cubic, a = −½, closed form of Park and Schowengerdt (1983); 4-point Lagrange; derivative-jump formula for any piecewise-polynomial kernel | exact (closed-form kernels); converged (windowed sinc, by quadrature) | **Verified here** (V-WT-1, V-WT-2); Keys kernel **Established** (Keys 1981) | constant phase increment; band-limited table (K < L/2). M2.3 owns the kernel-spectrum primitive (PC-7). The jump formula's 1/ν^{q+1} terms cancel at small ν (measured error 9.2 × 10⁻¹² at ν = ±1/64 for the cubic kernels, ≤ 1.1 × 10⁻¹⁶ for \|ν\| ≥ 1); the scripts use quadrature below \|ν\| = 4 (conservative) |
+| REF-OSC-12 | End-to-end coherent read-out (P periods in N samples, gcd(P, N) = 1, L \| N): linear X[b] = T̂_{p₀} L² sin²(πp₀/L)/(N sin²(πp₀/N)); drop-sample X[b] = T̂_{p₀} L sin(πp₀/L) e^{−jπp₀/L} cot(πp₀/N) plus the half-jump correction at samples on table boundaries; p₀ = b P⁻¹ mod N | exact | **Verified here** (V-WT-3, V-WT-4) | sums every image and its fold in closed form; the drop-sample formula needs N/L even. Cubic kernels: truncated image sum with an explicit tail bound (converged) |
+| REF-OSC-13 | N-bit integer phase accumulator with increment I: realised frequency f_q = I fs/2^N exactly; period 2^N/gcd(I, 2^N) samples; phase (φ₀ + nI) mod 2^N, no drift; rounded increments give \|f_q − f\| ≤ fs/2^{N+1} | exact | **Established** (Tierney, Rader and Gold 1971, the direct digital synthesiser) and **Verified here** (V-ACC-1, V-ACC-2) | the declared arithmetic (bit width, increment rounding rule, wrap) must be known |
+| REF-OSC-14 | Floating-point accumulators (φ ← φ + inc; wrap at 1) emulated in IEEE 754 binary32 and binary64, with the realised cycles tracked exactly as rationals | exact given the declared arithmetic | **Verified here** (V-ACC-3): measured, not modelled | assumes round-to-nearest-even addition without extended precision or fused operations (IEEE 754-2019); other arithmetic (fixed-point DSPs) needs its own declared emulation |
+| REF-OSC-15 | Designs under test: BLIT (Stilson and Smith 1996), PolyBLEP (Välimäki and Huovilainen 2007), minBLEP (Brandt 2001), DPW (Välimäki, Nam, Smith and Abel 2010) | converged (fixture implementations); ideal from REF-OSC-5 | designs **Established** (cited); their passband behaviour **Proposed** for measurement, never assumed | M2.6 measures droop, phase and Gibbs against the ideal; M2.3 measures their residual aliasing. Fixture implementations are written independently from the papers and checked against the ideal at high oversampling |
+| REF-OSC-16 | Frequency CRB: single tone var(ω̂) ≥ 12/(η N(N² − 1)), η = A²/(2σ²) (Rife and Boorstyn 1974; Kay 1993); harmonic model: exact Fisher information JᵀJ/σ² over all 2K + 2 parameters, asymptotically var(ω̂₀) = 24σ²/(N(N² − 1) Σ k² A_k²) | exact (FIM) | **Established** (single tone); harmonic form **Verified here** (V-CRB-1); harmonic-signal CRB context Nehorai and Porat 1986 | white Gaussian noise, above the threshold SNR; coloured noise uses the per-frequency noise level (M2.3 §5.2) |
+| REF-OSC-17 | Covariance of a weighted least-squares frequency fit (sandwich) (JᵀWJ)⁻¹(JᵀW²J)(JᵀWJ)⁻¹σ² | asymptotic | **Verified here** (V-CRB-3) | already the M1 reference `reference/analytic.weighted_sine_fit_frequency_std_hz` for one tone; M2.6 extends it to harmonic fits |
+| REF-OSC-18 | Unison: superposition of V voices at f0 · 2^{δ_v/1200} with declared amplitudes and phases | exact | **Proposed** (linear superposition) | separation limit R5.11 |
+| REF-OSC-19 | Drift: deterministic laws (offset, linear, exponential settling, periodic); random-walk frequency; Allan deviation σ_y(τ) as the drift statistic | exact statistics of declared models | Allan deviation **Established** (Allan 1966); model family **Proposed** | declared models only; an undeclared drift is characterised, never attributed |
+| REF-OSC-20 | Linear morph (crossfade with weights a_j) of frames with harmonic tables C_j gives Σ_j a_j C_j | exact | **Proposed** (linearity) | spectral or phase-aligned morph laws need a declared law |
+| REF-OSC-21 | Table-lookup noise and table size (context for O5, O13) | context | **Established** (Moore 1977; Dannenberg, record R22) | context only; M2.6 uses REF-OSC-11/12 for predictions |
+
+### R3.1 Consequences used by the algorithms
+
+- **Interpolation images are harmonics.** With a constant increment Δ = L f0/fs table samples per output sample, the
+  images of REF-OSC-11 lie on the harmonic grid p f0. They are in band (not aliases) when |p| < L/(2Δ). Example
+  (V-WT-3 fixture, L = 64, K = 20, Δ = 0.578): harmonics 44–55 are images inside the band. At Δ = 2.70 none are
+  in band and every image folds (M2.3).
+- **Droop and first image at k/L = 20/64** (V-WT-1, exact): drop-sample −1.443 dB and image p = k − L at −6.8 dB re
+  the source harmonic (plus a half-sample delay, −π k/L rad); linear −2.886 dB and −13.7 dB; Keys cubic −1.225 dB and
+  −16.5 dB; 4-point Lagrange −1.462 dB and −19.4 dB.
+- **Accumulator resolution** (V-ACC-2, fs = 48 kHz, 12-TET over MIDI 0–127, rounded increments): N = 16:
+  Δf = 0.732 Hz, worst error 63.8 cents (20.8 cents over MIDI 21–108); N = 24: 0.244 cents (0.0845); N = 32:
+  8.5 × 10⁻⁴ cents (2.5 × 10⁻⁴); N = 48: 1.4 × 10⁻⁸ cents. At 44.1 kHz the figures are of the same order (R21).
+- **Float accumulators** (V-ACC-3, exact tracking over 2^20 samples at 48 kHz): a wrapped float32 accumulator has a
+  deterministic, pitch-dependent mean frequency error: −1.1 × 10⁻³ cents at MIDI 69, +0.090 cents at MIDI 0,
+  +1.11 cents at a 1 Hz LFO, +2.10 cents at 0.1 Hz, +2.24 cents at 0.01 Hz. The float32 increment quantisation alone
+  stays below 1 × 10⁻⁴ cents, so accumulation rounding dominates. Float64 stays below 1.2 × 10⁻⁸ cents. An unwrapped
+  float32 phase reaches phase errors of +9.7 cycles (MIDI 69) and −52 cycles (MIDI 76) after 21.8 s.
+
+## R4. Fixtures
+
+Every fixture's ground truth is exact or a converged independent reference; production DSP is never its own reference.
+Identifiers are planned (OSC-F-xx), not implemented. "Defective" fixtures carry one declared, documented defect.
+
+| Group | Fixture | Ground truth | Purpose |
+|---|---|---|---|
+| Tuning (correct) | sine and harmonic oscillators, coherent and non-coherent f0, white and coloured noise, SNR grid | exact f0; CRB (REF-OSC-16) | O1 coverage and efficiency |
+| Tuning (defective) | detuned by +0.5 cent; increment truncated instead of rounded; wrong sample rate assumed (48 kHz device at 44.1 kHz) | exact | O1 detection |
+| Accumulators | integer N = 16, 24, 32; float32 and float64 wrapped; float32 unwrapped; LFO-rate and audio-rate | REF-OSC-13/14 (exact emulation) | O13; `design_quantisation_explained` |
+| Harmonic preservation | additive band-limited saw, square, triangle, pulse (D = ¼, 1/10) | REF-OSC-1/5 | O3, O4 |
+| Band-limited designs | BLIT, PolyBLEP, minBLEP, DPW at f0 across the band | REF-OSC-5 ideal; REF-OSC-15 | droop, phase, Gibbs (O4) |
+| Defective harmonics | one harmonic scaled by −1 dB; one phase rotated by 0.1 rad; polarity of even harmonics flipped; DC offset 10⁻³ | exact | O3 detection, alignment model |
+| Wavetables | L = 64, 256, 2048 band-limited tables; drop-sample, linear, Keys, Lagrange-4, windowed-sinc kernels; increments 0.37, 0.578, 1, 2.70, 15.6 | REF-OSC-11/12 | O5 |
+| Defective wavetables | table mis-indexed by one sample; neighbour off by one in the interpolation; missing wrap (last sample not joined to the first); wrong declared L; kernel declared linear but drop-sample implemented | exact | O5 conformance |
+| Mipmaps | octave mip levels with declared switch pitches; correct switch; late switch; early switch; mis-indexed level; hard switch versus crossfade | per-level tables (exact); switch rule | O6, O11 |
+| Frame morph and scan | linear crossfade at constant and swept speed; control-rate stepping (zipper) at 1 kHz; frame step at a non-zero sample | REF-OSC-20; step-plus-ramp (REF-OSC-2) | O7, O10 |
+| Hard sync | trivial slave saw at ratios 17/10, 2.5, 3.33; band-limited sync; defective: reset one sample late; reset jitter | REF-OSC-2 (exact); truncated series | O8 |
+| FM / PM | sine–sine, β = 1, 2.5, 5, 10, coherent ratios; carriers with reflected sidebands (f_c = 3 f_m, sine carrier); index envelope (linear ramp); PM and FM declared forms | REF-OSC-7/8/9 | O9; reflection is not aliasing |
+| Feedback FM | one-sample-delay and two-sample-average recursions, β = 0.3, 0.7, 0.9 | the declared recursion (exact definition, float64); continuous limit REF-OSC-10 | O9 implementation conformance and design character |
+| Discontinuities | amplitude step; slope change; phase jump Δφ = 0.05–1 rad at declared and undeclared times; parameter change with smoothing (no step) | step-plus-ramp, gated-sinusoid templates (exact) | O10 detection and location |
+| Unison | V = 2, 3, 7 voices, detune 1–50 cents, random and reset start phases | REF-OSC-18 | O12, resolvability |
+| Drift | declared linear drift, exponential settling (τ = 1 s), sinusoidal (0.2 Hz), random-walk frequency of declared diffusion | REF-OSC-19 | O13 drift and model adequacy |
+| Numerical | float32 and float64 builds of one oscillator; long run (10 min at 48 kHz); a decaying state that enters the subnormal range | exact emulation | O13 |
+| Negative controls | stationary oscillators with no events (trivial, band-limited, wavetable, FM, unison); white and coloured noise only; a correct oscillator through a linear filter with ripple; leakage only (non-coherent f0) | no defect, no event, no drift may be reported | false-positive rates |
+| Heritage and character | trivial 8-bit-era oscillators: naive saw and pulse with 8-bit output quantisation, integer 16-bit accumulators, 32-sample 4-bit tables with drop-sample read-out; deliberately detuned and drifting analogue models with declared drift and detune parameters; one capture evaluated under P1 and P2 | REF-OSC-4 (folded trivial series), REF-OSC-13, the declared models | R14: identical characterisation, profile-dependent verdict |
+
+Product links (planning only; from M2.3 R17 and the owner's descriptions; no product repository is read): HELIX and
+MUTATOR (wavetable morphing, FM/PM, hybrid oscillators), CRAFTY (wavetable behaviour, interpolation), Paula's Revenge
+(built-in and acid oscillators; heritage engines under P2/P3 only).
+
+## R5. Numerical algorithms
+
+### R5.1 Frequency and tuning with CRB-referenced confidence (O1; extends M1)
+
+1. **Model.** y[n] = c₀ + Σ_{k∈𝒦} Re{c_k e^{j2πk f n/fs}} + e[n], 𝒦 the declared or inferred harmonic orders below fs/2,
+   folded lines (M2.3) excluded from 𝒦.
+2. **Estimator.** The M1 variable-projection fit (`frequency.refine_frequency`, `fit_at_frequency`, with the
+   fundamental from `fundamental.infer_fundamental` when the strongest line is not order 1, LIM-04). M2.6 adds no
+   second estimator. The weighting is a configuration choice (Q2).
+3. **Uncertainty.** σ_f from the covariance of the estimator actually used: the Fisher information for an unweighted
+   fit, the sandwich form (REF-OSC-17) for a weighted fit, with σ̂ from the residual on N − p degrees of freedom, or
+   the per-frequency noise level from a noise reference (C6). The CRB is reported beside it as an efficiency ratio,
+   never used as the interval when the estimator is not efficient. Verified here (V-CRB-2, V-CRB-3): the unweighted
+   harmonic fit attains the exact CRB (variance ratio 0.97 and 1.06, 95 % intervals containing 1); the Hann-weighted
+   fit has 2.3–2.6 times the CRB variance and matches the sandwich prediction. An interval built from the CRB around a
+   Hann-weighted estimate would cover about 78–80 % instead of 95 % (derived from the measured ratios).
+4. **Cents.** The interval endpoints are transformed exactly: [1200 log₂(f_lo/f_ref), 1200 log₂(f_hi/f_ref)]. The
+   delta-method σ_c = (1200/ln 2) σ_f/f is reported as asymptotic (C8).
+5. **Design quantisation.** With a declared integer accumulator, also f_q = I fs/2^N (exact, REF-OSC-13). Status
+   `design_quantisation_explained` when f_q lies inside the interval and f_intended does not.
+6. **Validity.** Threshold regime: if the fundamental's per-bin SNR is below the M2.3 detection threshold, the result
+   carries `threshold_regime` and no interval (outliers are not modelled). A clock offset ε between device and capture
+   shifts every result by 1200 log₂(1 + ε) cents (0.0017 cents per ppm); it is reported as a declared, separate
+   uncertainty, never folded into the statistical interval.
+
+### R5.2 Phase accuracy and phase reset (O2)
+
+- **Alignment model** (Proposed; PC-1). ĉ_k ≈ g e^{−j2πk f0 τ} c_k^ref with real gain g and delay τ (meaningful modulo
+  one period), fitted by weighted least squares over harmonics, starting from k = 1 to avoid phase-unwrapping
+  ambiguity. The **shape phase** ψ_k = arg c_k − k arg c_1 (mod 2π) is invariant to time shifts and is the quantity
+  compared with the ideal. Phase errors carry intervals from the line covariance (delta method at high SNR; Rice
+  inversion at low SNR, M2.3 §5.3). Phases are `null` where C3 says they are not meaningful.
+- **Reset.** At a declared reset sample n_r, a fit over whole periods after n_r gives the initial phase of every
+  harmonic. The pattern over k separates three cases: reset to a wrong phase (an offset common to all shape phases);
+  reset at a wrong time (a delay linear in k, estimated as τ̂_r with sub-sample resolution); no reset (initial phases
+  uniformly distributed over repeated triggers, Rayleigh test of uniformity).
+
+### R5.3 Harmonic amplitude and phase preservation; band-limitation metrics (O3, O4)
+
+Line estimates come from the M2.3 estimator on an M2.3 coherent frequency plan; predicted folds are excluded or marked.
+For each in-band harmonic: magnitude error 20 log₁₀|ĉ_k/(g c_k^ref)|, shape-phase error, error-vector ratio
+|ĉ_k − aligned c_k^ref|/|c_k^ref|. Aggregates: the harmonic error ratio Σ|ĉ_k − aligned c_k^ref|²/Σ|c_k^ref|² in dB;
+the droop profile (magnitude error against k f0/fs, reported raw plus a low-order fit in (f/fs)², Proposed); the
+highest harmonic within a declared droop; **missing harmonics** (ideal harmonics below the M2.3 detection threshold);
+**unexpected harmonics** (harmonic-grid lines absent from the ideal but detected, for example interpolation images or
+even harmonics of a square); DC offset. **Gibbs:** the peak overshoot of the synchronously averaged, aligned period
+against the ideal band-limited waveform's overshoot at the same harmonic count (REF-OSC-6). The averaging reduces
+noise by √P over P periods.
+
+### R5.4 Wavetable interpolation error (O5)
+
+With the table declared (file or harmonic list), two comparisons are made:
+1. against the **ideal** (T̂_k for |k| ≤ K, zero elsewhere): the interpolation error, as droop and phase per harmonic,
+   in-band images per order r, and time-domain error RMS and peak;
+2. against the **kernel prediction** G_p = T̂_{p mod L} H(p/L): implementation conformance (mis-indexing, wrong kernel,
+   missing wrap).
+
+The time-domain RMS error and the spectral prediction agree by Parseval (V-WT-4, relative difference ≤ 6 × 10⁻¹⁵),
+so either may be reported. A drop-sample read-out at an exact integer phase takes the value after the table boundary;
+the reference adds the half-jump correction explicitly (V-WT-3). Kernel identification (fitting measured H(p/L)
+samples to candidate kernels, model selection by residual) is Proposed.
+
+### R5.5 Mipmap and table transitions (O6)
+
+A stepped pitch sweep (one coherent plan per note) gives, per note, the number of detected harmonics, the highest
+harmonic frequency as a fraction of fs/2, and the harmonic error ratio. Switch pitches are where these jump. They are
+compared with the declared switch rule. A glide across a switch point is analysed by R5.6 (discontinuity at the
+switch) and R5.8 (crossfade weights between the two levels). Defects reported: late switch (pitch reported here; the
+aliasing it causes is M2.3), early switch (missing harmonics), wrong level, click at the switch.
+
+### R5.6 Time-localised discontinuity detection (O10)
+
+1. **Residual.** r[n] = y[n] − ŷ[n], with ŷ the steady-state model fitted per segment (or the aligned declared
+   reference). The noise level comes from a noise reference or a robust scale (C6).
+2. **Templates** (Proposed). The band-limited step s_J (½ + Si(π(n − t₀))/π for an ideal fs/2 band limit, or the
+   declared reconstruction), the band-limited ramp s_S (its integral), and for phase jumps the gated pair
+   (cos, sin)(2πf n/fs)·u(n − t₀), all at sub-sample t₀ on a declared grid.
+3. **Statistic.** For each candidate t₀, the generalised likelihood ratio with a two-column design, which is χ²₂
+   under H0 for known σ and white noise. The maximum over the scan is thresholded with a union bound over the
+   independent positions (conservative). The false-alarm rate is calibrated by simulation (R6, ST-5).
+4. **Estimates.** ΔĴ, ΔŜ (or Δφ̂ = atan2 of the gated-pair coefficients) with covariance from the linear fit at t̂₀;
+   t̂₀ with its Fisher-information standard deviation.
+5. **Classification.** An event within tolerance of a declared parameter-change time gets
+   `discontinuity_at_declared_event`, with its size; whether that size is acceptable is a profile decision. Any other
+   event is a `black_box_anomaly` (the M2.3 §7 level), with no cause claimed. Model mismatch in ŷ can create or mask
+   events, so a stationarity check of the residual precedes detection (`NON_STATIONARY`).
+
+### R5.7 Drift over long captures (O13)
+
+Segment the capture into S segments of whole periods. In each segment, take the fundamental's complex amplitude at a
+common nominal f_nom, unwrap its phase across segments (valid only while the phase change between segments stays below
+¼ cycle relative to f_nom, which is checked), and give the phase-deviation track φ(t). It is far more precise for slow
+drift than independent per-segment frequencies. Fit the declared drift models (offset, linear, exponential settling,
+periodic) by weighted least squares, with a χ² goodness of fit against the per-segment variances; overdispersion gives
+`drift_model_inadequate`. Report the Allan deviation σ_y(τ) of the fractional frequency for τ = 2^m segment lengths,
+against the white-phase τ⁻¹ slope implied by the estimator noise alone (Allan 1966). Declared accumulator arithmetic is
+emulated (REF-OSC-14), and its predicted offset (for example +2.10 cents for a float32 0.1 Hz LFO) is compared with the
+measurement.
+
+### R5.8 Morph and scan trajectories (O7)
+
+Per analysis window w (whole periods), estimate ĉ(w). For declared frames C_j and a linear morph, fit
+ĉ(w) ≈ g(w) Σ_j a_j(w) C_j by least squares, constrained (non-negative, summing to one) when the morph law says so,
+with covariance. Report the trajectory error â(w) − a_declared(t_w): RMS, maximum, lag (control latency, by
+cross-correlation) and monotonicity. Control-rate stepping appears as lines at k f0 ± m f_ctrl, detected with the M2.3
+estimator. A nonlinear morph law needs a declared law ĉ = M(C, m); the morph position m̂(w) is then fitted by a 1-D
+search. If the declared weights change by more than a configured fraction within one window, the result is
+`time_variance_exceeds_frame` (M2.3 status).
+
+### R5.9 Hard sync (O8)
+
+The reference is the piecewise-linear closed form (REF-OSC-2). The band-limited ideal is that series truncated below
+fs/2 (Proposed). Reset instants are detected per master period with R5.6. They give the timing error against i/f_m
+(plus a declared latency), the jitter, and the jump size against the predicted ΔJ. The harmonic table on the master's
+harmonics is compared with the reference by R5.3.
+
+### R5.10 FM and PM (O9)
+
+Sideband complex amplitudes are estimated at |f_c + n f_m|, with reflection by conjugation (REF-OSC-8) and folds
+marked from M2.3. (β, g, φ_c, φ_m), and f_c and f_m if not declared, are fitted by nonlinear weighted least squares to
+the Jacobi–Anger model with the bin rule, giving β̂ with an interval from the Fisher information. A profile-likelihood
+scan over β detects multimodality: index values with similar |J_n| patterns, near zeros of J_n, give `index_ambiguous`.
+Per-sideband errors are reported in dB, with the sign pattern (−1)ⁿ. The ratio comes from the declared rational plan
+or from line-frequency estimates. An index envelope is a β̂(t) trajectory (R5.8 machinery).
+
+**Feedback FM** is compared with two references, reported separately:
+- **the declared discrete recursion** (one-sample delay, two-sample average or other), computed independently in
+  float64: the implementation error;
+- **the continuous limit** (REF-OSC-10, β < 1): design character, never an M2.6 defect by itself. Measured here at
+  64 samples per period: maximum harmonic error 1.7 × 10⁻² (β = 0.3) to 1.3 × 10⁻¹ (β = 0.9), halving with each doubling
+  of the oversampling (first order, V-FM-5).
+
+### R5.11 Unison and detune (O12)
+
+Voices at harmonic k are separated by k f0 (2^{Δδ/1200} − 1). They are resolvable when that separation is at least the
+configured Δ bins (M2.3 §4.2), so the capture length follows from the smallest declared detune; higher harmonics
+separate further but meet folds and collisions sooner. Per-voice frequencies come from a joint multi-line fit, with
+intervals from the joint covariance; |ρ| > the configured limit gives `voices_not_resolvable` (M2.3 §5.3 rule). Report
+the detune in cents with intervals, spread symmetry, amplitude balance, and start-phase statistics over repeated
+note-ons (Rayleigh uniformity test, against the declared random or reset behaviour). A joint estimator for unknown
+close frequencies is an extension of the M2.3 line estimator (dependency, R15).
+
+### R5.12 Pitch-dependent artifacts (O11)
+
+On a declared note grid with one coherent plan per note (M2.3 §4.2 chooses N per f0), compute the O1–O6 metrics. The
+result is curves against f0. Jumps at declared switch points are expected; undeclared jumps and trends are reported.
+No smoothing across switch points.
+
+### R5.13 Numerical stability (O13)
+
+(a) The REF-OSC-13/14 emulation of the declared arithmetic predicts f_q, the period and the drift; R5.1 and R5.7 then
+measure them. (b) With float32 and float64 builds of one device, the difference signal is characterised by RMS, peak
+and growth over time (linear phase growth means a frequency offset). (c) Long runs (declared duration) use R5.7.
+(d) Subnormals: count nonzero captured or exposed values below the smallest normal (2⁻¹²⁶ in binary32, 2⁻¹⁰²² in
+binary64); status `subnormal_values_present`. These are characterisations only: no performance statement is made.
+
+## R6. Statistical validity criteria (pre-registered before calibration)
+
+- **Roots.** New calibration and held-out roots, derived from the freeze commit as in M2.2 cycle 3. Refused roots: the
+  spent M2.2 roots (2026120101, 2026120199, 2026120201, 8621589100574668733, 202612039001, 6811335227627918038), every
+  M2.3 root, and the research root of this cycle, 8688658170942165211 (`frequency_crb.py`, exploratory).
+- **Workflow.** As in M2.2 cycle 3: capture generation separated from analysis; archives with per-array SHA-256; the
+  stimulus stored; per-family worker processes with one BLAS thread each; deterministic seed spawning per capture; the
+  held-out population run once and never reused for tuning (directive §6).
+- **Criteria** (thresholds Proposed; sample sizes from the stated power):
+
+| ID | Criterion | Rule |
+|---|---|---|
+| ST-1 | Tuning interval coverage per family (single tone, harmonic; weighted and unweighted; white and coloured noise) | Clopper–Pearson 95 % interval of the coverage contains 0.95; n ≥ 1000 per family (half-width about ±1.4 %) |
+| ST-2 | Estimator variance against its predicted covariance | the χ² 95 % interval of the ratio contains 1 (n = 1000 gives [0.914, 1.090]) |
+| ST-3 | Bias | \|mean error\| below z·σ/√n with the union bound over families |
+| ST-4 | Harmonic magnitude and shape-phase interval coverage | as ST-1 per harmonic class |
+| ST-5 | Discontinuity false alarms in event-free controls | one-sided Clopper–Pearson upper bound < 1 % per control family (zero events need n ≥ 299) |
+| ST-6 | Discontinuity detection power | Pd at each pre-registered ΔJ/σ inside the binomial interval around the non-central χ²₂ prediction |
+| ST-7 | Drift: false drift claims in stationary controls; drift-slope interval coverage | CP upper < 1 %; coverage as ST-1 |
+| ST-8 | FM index interval coverage; `index_ambiguous` rate on a pre-registered β grid | coverage as ST-1; ambiguity rate reported, not thresholded |
+| ST-9 | Unison voice-frequency coverage; resolvability classification below and above the separation limit | coverage as ST-1; misclassification CP upper < 1 % |
+| ST-10 | Morph-trajectory interval coverage | as ST-1 |
+| ST-11 | Cross-platform | 0 outcome differences on one identical archive analysed on three platforms |
+
+The research Monte Carlo of this cycle (300 trials per family) supports the design of ST-1 to ST-3. It is not
+acceptance evidence.
+
+## R7. Error codes and statuses (proposed; stable literal strings)
+
+No proposed code collides with `src/dsp_lab/errors.py`, with M2.3 R7 (`ALIAS_PLAN_INFEASIBLE`,
+`ALIAS_REFERENCE_NOT_CONVERGED`, `ALIAS_RESOLUTION_INSUFFICIENT`, `PROFILE_UNDEFINED`), or with the gate rules
+(`PURSUIT_LIMIT`, `ANALYSIS_UNTRUSTED`, `OUTSIDE_VALIDATED_BANDWIDTH`, `RESTRICTED_SENSITIVITY`,
+`AMBIGUOUS_OR_UNTRUSTED_ARRIVALS`, `PRE_MAIN_TRUSTED_ARRIVAL`, `ILL_CONDITIONED_PAIR`).
+
+**Exceptions** (the measurement cannot be made):
+- `OSC_MODEL_UNDECLARED`: a comparison against an ideal, a kernel prediction, an FM model, a drift model or a morph
+  law was requested without the declared model. Characterisation-only results remain available.
+- `OSC_MODEL_INCONSISTENT`: the declared model contradicts itself (for example accumulator width and increment,
+  table harmonics K ≥ L/2, or an FM ratio inconsistent with the declared frequencies).
+- `OSC_EVENT_TIMES_INVALID`: declared event times outside the capture or inside the settling interval.
+- `OSC_REFERENCE_NOT_CONVERGED` and `OSC_RESOLUTION_INSUFFICIENT`: interim names. PC-5 proposes shared codes
+  `REFERENCE_NOT_CONVERGED` and `RESOLUTION_INSUFFICIENT` in place of milestone-prefixed duplicates.
+
+Reused: `NON_FINITE`, `TOO_SHORT`, `BAD_ARGUMENT`, `NO_FUNDAMENTAL`, `AMBIGUOUS_FUNDAMENTAL`, `HINT_INCONSISTENT`,
+`REFINEMENT_FAILED`, `RANK_DEFICIENT`, `ILL_CONDITIONED`, `INSUFFICIENT_OBSERVATIONS`, `NON_STATIONARY`,
+`CONFIG_INVALID`, `PROFILE_UNDEFINED` (M2.3).
+
+**Statuses** (the measurement is made; content carries a status):
+- New: `threshold_regime`, `design_quantisation_explained`, `phase_not_meaningful`, `harmonic_missing`,
+  `harmonic_unexpected`, `image_in_band`, `discontinuity_at_declared_event`, `voices_not_resolvable`,
+  `index_ambiguous`, `drift_model_inadequate`, `subnormal_values_present`.
+- Reused from M2.3: `collision_unresolved`, `below_noise_floor`, `time_variance_exceeds_frame`, `reference_limited`,
+  `black_box_anomaly`.
+
+**Precedence:** input validity > configuration > declared model > plan (M2.3) > reference > resolution > statistics.
+
+## R8. Configuration keys (proposed for a later candidate version)
+
+The candidate is the next major version after the then-current candidate (M2.3 proposes 8.0.0; no number is fixed
+here). Every earlier version stays byte-identical; the candidate is not the default and needs owner approval (C11).
+
+- **`measurement_validity.oscillator`:**
+  - `tuning_confidence_level`
+  - `min_fundamental_snr_db` (threshold-regime guard)
+  - `min_harmonic_snr_db_for_phase`
+  - `discontinuity_false_alarm_probability`
+  - `discontinuity_min_separation_samples`
+  - `drift_min_segments`
+  - `drift_max_phase_step_cycles` (unwrapping guard, ¼)
+  - `morph_max_weight_change_per_window`
+  - `unison_min_separation_bins`
+  - `fm_index_profile_likelihood_margin`
+  - `reference_margin_db` and `reference_tolerance_ratio`: the same values as the aliasing block (20 dB, 10×; C10).
+    Whether the key is shared or duplicated is open (Q4).
+- **`method_defaults.oscillator`:**
+  - `weighting` (Q2)
+  - `settle_samples`
+  - `max_harmonic_order`
+  - `analysis_periods`
+  - `drift_segment_periods`
+  - `discontinuity_templates` (step, ramp, phase)
+  - `discontinuity_subsample_grid`
+  - `pitch_grid_midi`
+  - `accumulator_emulation`
+  - `feedback_fm_reference_oversampling_start` (64) and `_max`
+- **`product_acceptance.profiles`:** oscillator criteria per P1–P4 as owner-approvable placeholders (no values
+  proposed), read only by the evaluation layer.
+
+## R9. Test architecture
+
+| Layer | Content |
+|---|---|
+| `tests/analytic` | Every "Verified here" claim as a test at its demonstrated precision: accumulator exactness (V-ACC-1/2), step-plus-ramp against quadrature (V-TW-2), the sampling convention (V-TW-3/4), kernel spectra and end-to-end read-out (V-WT-1…4), Jacobi–Anger with reflection (V-FM-1…3), Bessel series (V-FM-4), the Kepler–Bessel series (V-FM-5). SciPy and DLMF only as test-side cross-checks |
+| `tests/negative` | Defective fixtures (R4); mutation counterexamples (R10); contract-level tests where classification cannot expose a mutation |
+| `tests/integration` | Lab cases end to end; profile layer (identical values, profile-dependent verdicts); gate conditions; identical-input cross-platform comparison |
+| Independence | Import-graph tests: `reference` uses NumPy and the standard library only; `analysis` does not import `reference`; mock oscillators do not call reference formulas |
+| Statistics | `scripts/m2_6/`: generate once, analyse on three platforms, per R6 |
+
+## R10. Mutation strategy
+
+Each mutation needs a targeted deterministic counterexample, or a contract-level test with an independent expected
+value and a material violation. An unexposed mutation is reported, never claimed as exposed. Where this cycle already
+measured the counterexample, the size is given (absolute DFT error, normalised as in the script).
+
+| ID | Mutation | Counterexample (this cycle where measured) |
+|---|---|---|
+| MU-1 | J_{−n} = +J_n (sign omitted) | V-FM-2: error 0.29–0.59 against ≤ 3 × 10⁻¹⁶ |
+| MU-2 | reflection below 0 Hz without conjugation | V-FM-3, sine carrier: 0.39 (invisible with zero phases: the fixture needs a sine-phase carrier) |
+| MU-3 | power sum instead of coherent sum at collisions | V-FM-3: 0.26 |
+| MU-4 | kernel response omitted (ideal read-out assumed) | V-WT-3: 13–99 in \|X\| units against ≤ 1.6 × 10⁻¹² |
+| MU-5 | droop applied, images omitted | V-WT-3: 13–39 |
+| MU-6 | one-sided value at an on-grid jump in a reference | V-TW-3: convergence order 1 instead of 2; exact half-jump impulse |
+| MU-7 | CRB used as the interval for a Hann-weighted estimate | V-CRB-3: about 78–80 % coverage expected (derived) |
+| MU-8 | wrong cents conversion (log₁₀ or wrong factor) | contract test against `reference/analytic.cents` |
+| MU-9 | alignment delay not removed (phase errors linear in k) | delayed copy of a correct oscillator |
+| MU-10 | absolute phase compared instead of shape phase | time-shifted correct oscillator |
+| MU-11 | accumulator emulated in float64 when float32 is declared | V-ACC-3: misses +2.10 cents at a 0.1 Hz LFO |
+| MU-12 | increment truncated instead of rounded | integer accumulator fixtures: bias up to fs/2^N |
+| MU-13 | declared event times ignored (expected and unexpected classes swapped) | discontinuity fixtures |
+| MU-14 | phase unwrapped across segments with more than ½ cycle of change | drift fixture with segment length too long |
+| MU-15 | morph lag ignored or constraints dropped | swept morph with control latency |
+| MU-16 | unison resolvability check disabled | two voices 1 cent apart in a short capture |
+| MU-17 | FM index fit without the ambiguity scan | β near a zero of J_0 |
+| MU-18 | profile changes a measured value | dual-profile capture (R14) |
+| MU-19 | folded lines (M2.3 predictions) included in the harmonic table | trivial saw near fs/2 |
+| MU-20 | feedback FM compared with the continuous limit as if it were the declared recursion | V-FM-5: 1.7 × 10⁻²–1.3 × 10⁻¹ design difference reported as a defect |
+| MU-21 | evaluating cot or sin² near π without argument reduction in a reference | V-TW-4: 1.2 × 10⁻¹⁰ instead of 9 × 10⁻¹³ |
+
+## R11. Reporting fields
+
+Per condition: declared model and its source; intended and (if declared) quantised frequency as exact rationals;
+measured frequency with interval, estimator, weighting, efficiency ratio and cents; harmonic table (complex amplitudes,
+intervals, shape phases, errors, statuses); alignment g and τ; droop profile and band-limitation metrics; images in
+band; events (time, type, size, interval, class); drift fit and Allan deviation; morph or index trajectories with
+errors; unison voices; arithmetic emulation results; noise and leakage floors; reference convergence records;
+validity and trust; then, in a separate evaluation block, profile, finding class and verdict (R14).
+
+## R12. Computational complexity
+
+| Step | Cost | Measured here (single thread, this container) |
+|---|---|---|
+| Harmonic NLS frequency fit | O(E N p²) for E objective evaluations, p = 2K + 1 (QR per evaluation) | 1200 fits (N = 4096, K ≤ 8, about 45 evaluations each) plus three Fisher matrices each: 33 s in total |
+| Coherent line estimates | O(N log N) | — |
+| Discontinuity scan | O(G N log N) for G sub-sample offsets (FFT correlation) | — |
+| Drift | S × (one fit) | — |
+| Morph trajectory | O(W (N_w log N_w + K J²)) | — |
+| Accumulator emulation | O(n), sequential per oscillator, vectorised across oscillators | 2^20 steps × 12 oscillators × 3 formats, with the integer checks: about 4 s |
+| Exact-rational Bessel series | O(terms) with growing integers | all β ≤ 20, n ≤ 45, plus 7 FM cases and feedback-FM recursions: about 2 s |
+| Kernel image sums | closed form O(N) (drop-sample, linear); truncated O(N S) (cubic) | read-out and all checks: 19 s |
+
+## R13. Cross-platform validation
+
+As M2.3 R12 (archive with per-array SHA-256; analysis on macOS ARM64, Windows x64 and Linux x64; stimuli stored, so
+LIM-94 does not apply). Exact rationals (frequency plans, accumulator periods, Bessel series) are identical on every
+platform by construction. The float32/float64 accumulator emulations should be bit-identical: IEEE 754 addition is
+correctly rounded and NumPy element-wise addition uses no extended precision or contraction. This is **to be
+verified** by comparing emulation digests on the three platforms (Proposed test), not assumed. Transcendental results
+(sin, exp) may differ by rounding across platforms (LIM-94, LIM-98), so reference arrays that use them are archived
+with digests.
+
+## R14. Heritage profile application
+
+The Heritage DSP Protection Policy and M2.3 R13 apply unchanged. Profiles P1–P4 are proposed, not approved.
+
+| Capability | Characterisation (identical under every profile) | Evaluation differs |
+|---|---|---|
+| Trivial oscillators (8-bit era) | spectrum against the band-limited ideal **and** against the folded trivial series (REF-OSC-4) | P1: deviation from the band-limited ideal is evaluated. P2: conformance to the trivial model; aliasing and missing band-limiting are characteristics |
+| Integer accumulators of documented width | f_q, tuning error, `design_quantisation_explained` | P2/P3: intentional when documented. P1: evaluated against tuning tolerances |
+| Small tables, drop-sample read-out, quantised samples | droop, images, quantisation lines | P2/P3: characteristics. P1: evaluated |
+| Detuned or drifting analogue models | measured drift and detune against the declared model's parameters | P4 (or P3): conformance to the declared model. Finding class "unverified emulation characteristic" unless historical evidence exists. P1: not applicable unless declared |
+| Feedback FM | implementation error (declared recursion) and design difference (continuous limit), reported separately | the design difference is never a defect by itself |
+
+- **No automatic fix recommendations.** M2.6 reports never recommend band-limiting, a better interpolator, wider
+  accumulators or float64 arithmetic for an engine under P2 or P3. Such options appear only as "optional
+  improvement", flagged as protected changes that need justification and owner approval.
+- **Dual-profile fixture.** One capture of a trivial saw evaluated under P1 and P2 gives identical characterisation
+  records and different verdicts (MU-18).
+
+## R15. Dependencies and critical path
+
+| Needs | For | Status |
+|---|---|---|
+| M2.3 fold calculator and frequency plans | O3–O5, O8, O9, O11 (excluding folded lines, collision flags, coherent plans) | specified (M2.3 R2), not implemented |
+| M2.3 line estimator with covariance, detection statistics | O2–O5, O9, O12 | specified, not implemented |
+| M2.3 reference module (Fourier tables, Bessel J_n, kernel spectra) | ideal tables, sideband and kernel references | specified, not implemented |
+| M2.3 classification levels and profile layer | black-box anomalies, evaluation | specified |
+| M2.3 line-estimator extension for close unknown frequencies | O12 | **new requirement** on M2.3 (Q-list) |
+| M2.4 resampler characterisation | sample-playback oscillators; oversampled oscillators' decimation filters | M2.4 research in progress (Workstream C) |
+| Workstream F | convergence-record format, seed registry, archive tooling | in progress |
+| M1 `frequency`, `fundamental`, `spectrum` | O1 and everything else | implemented, accepted |
+
+**Independent now** (research and reference preparation, no production code): exact accumulator arithmetic and float
+emulation; step-plus-ramp and Kepler–Bessel references; CRB and estimator-covariance interval design (O1 can be built
+on the M1 estimator without M2.3); discontinuity GLRT statistics on synthetic residuals; drift-model fitting and Allan
+deviation; morph-trajectory estimation; unison resolvability analysis; fixture definitions.
+
+**Critical path:** M2.3 implementation steps 1–2 (reference module, line estimator) → M2.6 O3–O5, O9, O12. O1, O13
+and the event detector depend only on M1 and could be implemented first once M2.6 is authorised.
+
+## R16. Implementation sequence (each step a reviewable checkpoint, after authorisation)
+
+1. `reference/oscillator.py` (accumulator arithmetic, feedback-FM limit, piecewise-linear series if not in M2.3), with
+   analytic tests converted from the research scripts.
+2. `signals/oscillators.py`: correct, defective and heritage mock oscillators.
+3. O1 tuning with intervals on the M1 estimator.
+4. O13 arithmetic emulation and drift.
+5. O10 discontinuity detector; O8 hard sync.
+6. O3 and O4 harmonic tables (needs the M2.3 line estimator and folds).
+7. O5 and O6 wavetables and mipmaps.
+8. O9 FM and PM (with M2.3 D).
+9. O7 morph and scan; O12 unison; O11 pitch sweeps; O2 phase reset.
+10. Profile layer integration and finding classes.
+11. Mutation suite.
+12. Configuration candidate.
+13. Pre-registration, calibration, freeze, held-out run, cross-platform run.
+14. Completion report and independent review.
+
+## R17. Proposed acceptance criteria (to be pre-registered before calibration)
+
+1. Every "Verified here" reference reproduced as an analytic test at its demonstrated precision (R21).
+2. Every exact-truth fixture measured within its interval with the correct statuses. Defective fixtures detected with
+   the correct status and location.
+3. Negative controls: one-sided CP upper bound of trusted false defect, event or drift claims < 1 % per family.
+   Intended characteristics (folded trivial series under P2, design quantisation, reflection, in-band images explained
+   by the declared kernel) are never reported as unexplained.
+4. ST-1 to ST-10 pass on the held-out set.
+5. Converged references meet the C10 margins, with convergence records.
+6. Profile separation: identical characterisation under P1–P4; verdicts follow only the profile.
+7. Every R10 mutation exposed, or justified at contract level.
+8. Cross-platform: 0 outcome differences on identical archived inputs; emulation digests identical.
+9. M1–M2.3 results and the default configuration unchanged; runtime within the provisional budgets.
+
+## R18. Expected limitations
+
+- Intervals are statistical only (no uncertainty budget until M2.10). The device–capture clock offset is not
+  measured, so tuning is relative to the capture clock (0.0017 cents per ppm).
+- O1–O5 assume a periodic steady state. Inharmonic or chaotic oscillators (feedback FM with β ≥ 1, noise sources) are
+  characterised at the black-box level only.
+- The event detector needs a model of the steady signal. Strongly time-varying content can mask or create events.
+- Morph and wavetable conformance need declared frames, tables, kernels and laws. Without them only black-box
+  trajectories are reported.
+- Unison resolution is limited by capture length. Fast detune modulation is not resolvable.
+- Float emulation assumes IEEE 754 binary32/binary64 round-to-nearest without extended precision or fused operations.
+  Other arithmetic needs its own declared emulation.
+- No perceptual claims (audibility of clicks, detune or droop).
+- Research evidence in this cycle is limited:
+  - the CRB Monte Carlo used 300 trials per family (about ±15 % resolution on variance ratios), so it is not
+    acceptance evidence;
+  - the Kepler–Bessel series and the Park–Schowengerdt Keys formula were verified numerically, but their primary
+    sources were not read.
+
+## R19. Proposed contract changes (for coordinated review; `docs/MATHEMATICAL_CONTRACTS.md` not edited)
+
+| ID | Contract | Proposal | Evidence |
+|---|---|---|---|
+| PC-1 | C3 | Define the **shape phase** ψ_k = arg c_k − k arg c_1 (mod 2π) and the **alignment model** ĉ_k ≈ g e^{−j2πk f0 τ} c_k^ref (g, τ reported) as shared definitions for any comparison of a harmonic table with a reference | needed by O2–O5, O8 and by M2.4/M2.5 harmonic comparisons |
+| PC-2 | new C14 | **Discontinuity sampling convention:** a reference sample exactly on a discontinuity takes the half-jump value. A device's own convention (for example a drop-sample read-out taking the value after a table boundary) is a declared device property, modelled explicitly in the reference | V-TW-3 (order 2 against 1), V-WT-3 (half-jump correction) |
+| PC-3 | C2 | Frequency plans carry both the intended frequency and the device-realised rational frequency (for example I fs/2^N); coherent selection uses the realised one | V-ACC-1/2 |
+| PC-4 | C8, C12 | Cents intervals by exact endpoint transformation; the delta-method σ_c = (1200/ln 2) σ_f/f labelled asymptotic; field suffix `_cents` | R5.1 |
+| PC-5 | C9 | Shared codes `REFERENCE_NOT_CONVERGED` and `RESOLUTION_INSUFFICIENT` instead of milestone-prefixed duplicates (`ALIAS_…`, `OSC_…`) | R7 |
+| PC-6 | C8 | An interval uses the covariance of the estimator actually used (the sandwich form for weighted fits), not the CRB. The CRB is reported as an efficiency ratio | V-CRB-2/3 |
+| PC-7 | C13 | Interpolation-kernel spectra stay one shared primitive (M2.3 reference module), used by M2.4 and M2.6. Numerical rule: derivative-jump formula only away from ν = 0 (\|ν\| ≥ 1 sufficed here; 4 is used), quadrature or a series below | V-WT-1 (cancellation 9.2 × 10⁻¹² at ν = ±1/64; ≤ 1.1 × 10⁻¹⁶ for \|ν\| ≥ 1) |
+| PC-8 | C3 | Record the DFT-bin identity for real components, X[b]/N = Σ_i s_i/2 [f_i ≡ b] + s_i*/2 [−f_i ≡ b] (mod N), as the single rule for reflection at 0 Hz, DC, Nyquist and folding (equivalent to M2.3 §3.1) | V-FM-1…3 |
+| PC-9 | C10 | Trigonometric references with arguments near π (cot, sin²) reduce the argument exactly in integers first | MU-21, V-TW-4 |
+
+## R20. Open questions
+
+| ID | Question | For |
+|---|---|---|
+| Q1 | Which oscillator models (accumulator formats, table sizes, kernels, mipmap rules, FM graphs, drift models) can the owner declare for HELIX, MUTATOR, CRAFTY and Paula? Planning only; no product code is read | owner |
+| Q2 | Default tuning weighting: unweighted (efficient, CRB-attaining, sensitive to interferers through rectangular leakage) or Hann (robust; 2.3–2.6× the variance) with sandwich intervals | owner, reviewer |
+| Q3 | Ownership of kernel spectra between M2.3 and M2.4 (PC-7) | integration authority |
+| Q4 | Shared or milestone-prefixed codes and configuration keys (PC-5, R8) | integration authority |
+| Q5 | Operator and amplitude envelopes: M2.6 (as oscillator parameters) or M2.8 (envelope timing) | owner |
+| Q6 | Denormals: M2.6 characterisation only, with recovery in M2.11; agreed? | owner |
+| Q7 | Should the generic piecewise-linear (step-plus-ramp) series live in M2.3's Fourier tables (shared) or in `reference/oscillator.py`? | integration authority |
+| Q8 | Feedback FM: confirm both references (declared recursion for conformance, continuous limit for design character) | reviewer |
+| Q9 | Pitch-grid and capture-duration defaults (cost against coverage) | owner |
+| Q10 | Require a shared clock (digital loop) for tuning claims below a declared cents level? | owner |
+| Q11 | The joint estimator for close unknown frequencies (O12) as an M2.3 line-estimator extension | integration authority |
+
+## R21. Verification record (this cycle)
+
+Platform: Linux x86-64, CPython 3.13.18, NumPy 2.5.3, SciPy 1.18.1, `OMP_NUM_THREADS=1`, worktree base `4d9e57a`.
+Command form: `OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_6/<script>.py`. Each result
+file records its script's SHA-256, the shared-helper SHA-256, versions and wall time. The results were produced in
+the worktree before the commit that adds them (provenance: `git_head` 4d9e57a, `worktree_clean` false); they are bound
+to the committed scripts by those digests, and all five scripts are deterministic (fixed seeds, exact arithmetic), so a
+rerun reproduces them. No script imports `dsp_lab`.
+DFTs are direct sums with exact integer reduction of k·n mod N.
+
+| Claim | Script → result | Result |
+|---|---|---|
+| V-FM-1 Jacobi–Anger against direct DFT (7 cases: β = 1, 2.5, 5, 10; reflection; fold; reflection and multiple wraps at β = 10) | `fm_bessel_sidebands.py` → `fm_bessel_sidebands.json` | max \|X/N − prediction\| ≤ 3.0 × 10⁻¹⁶ in every case |
+| V-FM-2 J_{−n} = (−1)ⁿ J_n | same | sign-omitted prediction errs by 0.29–0.59 in every case |
+| V-FM-3 reflection with conjugation; coherent collisions | same, case B (sine carrier, f_c = 3 f_m, 18 collision bins) | correct ≤ 2.6 × 10⁻¹⁶; no-conjugation 0.39; power sum 0.26 |
+| V-FM-4 exact rational Bessel series | same | against SciPy ≤ 1.6 × 10⁻¹⁶ (β ∈ {0.1, 1, 2.5, 5, 10, 20}, 0 ≤ n ≤ 45, both signs of n); tail bounds < 10⁻³⁰; DLMF 10.14.4 violations 0; J_0² + 2Σ J_k² − 1 = 0 to double rounding |
+| V-FM-5 feedback FM, Kepler–Bessel | same | Newton DFT against the series ≤ 5.1 × 10⁻¹⁶ (β = 0.3, 0.7, 0.9); one-sample-delay recursion error 1.7 × 10⁻², 7.3 × 10⁻², 1.3 × 10⁻¹ at 64 samples per period, 6.8 × 10⁻⁵, 3.3 × 10⁻⁴, 9.9 × 10⁻⁴ at ×256; ratio per doubling → 2.00 (two-sample average likewise) |
+| V-ACC-1 integer accumulator exactness | `phase_accumulator.py` → `phase_accumulator.json` | 24 full-period cases (N = 8, 12, 16): first return at 2^N/gcd, wraps I/gcd, frequency I/2^N exactly; N = 32 over 2^20 samples: 0 mismatches |
+| V-ACC-2 tuning resolution | same | 0 bound violations; figures in R3.1 (48 kHz) and at 44.1 kHz: N = 16 54.6 cents, N = 24 0.204, N = 32 8.8 × 10⁻⁴, N = 48 1.35 × 10⁻⁸ (worst over MIDI 0–127) |
+| V-ACC-3 float accumulators | same | figures in R3.1; octave-related notes share identical unwrapped float32 errors (binary scale invariance, observed for the A notes and for MIDI 0/60) |
+| V-TW-1 trivial-waveform closed forms | `trivial_waveform_series.py` → `trivial_waveform_series.json` | against quadrature ≤ 7.2 × 10⁻¹⁶ (k ≤ 64); quadrature convergence ≤ 2.8 × 10⁻¹⁵ |
+| V-TW-2 step-plus-ramp formula | same | against quadrature ≤ 9.7 × 10⁻¹⁶ for seven waveforms including hard sync 17/10 |
+| V-TW-3 sampling convention | same | DFT against the folded closed form (saw, triangle) ≤ 1.6 × 10⁻¹⁵; one-sided minus half-jump identity ≤ 4.4 × 10⁻¹⁷; observed order 2.00 (half-jump, on-grid jumps) against 1.00 (one-sided); off-grid jumps order ≈ 1 under either convention |
+| V-TW-4 coherent naive saw | same | \|X − j cot(πk₀/N)\| ≤ 8.9 × 10⁻¹³ with \|X\| up to 1304 (P = 93, 1001, 2047) |
+| V-TW-5 Gibbs | same | overshoot 0.0901421 (8 odd harmonics) to 0.0894899 (2048); limit 0.0894899 |
+| V-WT-1 kernel images G_p = T̂ H(p/L) | `wavetable_interpolation.py` → `wavetable_interpolation.json` | ≤ 6.6 × 10⁻¹⁶ for drop-sample, nearest, linear, Keys, Lagrange-4 (\|p\| ≤ 256); closed forms against quadrature ≤ 5.6 × 10⁻¹⁶ |
+| V-WT-2 Park–Schowengerdt Keys formula | same | against quadrature 2.6 × 10⁻¹⁴ (agrees; cancellation-limited at small ν) |
+| V-WT-3 end-to-end read-out | same | linear ≤ 9.5 × 10⁻¹³, drop-sample (64 boundary samples corrected) ≤ 9.8 × 10⁻¹³, Keys ≤ 1.6 × 10⁻¹² (image sum to \|s\| ≤ 400, tail bound 1.2 × 10⁻⁹), with \|X\| up to 2048, at increments 0.578, 2.70 and 15.6; mutants 13–99 |
+| V-WT-4 Parseval consistency | same | time-domain against spectral RMS error: relative difference ≤ 5.8 × 10⁻¹⁵ |
+| V-CRB-1 exact against asymptotic harmonic CRB | `frequency_crb.py` → `frequency_crb.json` (seed root 8688658170942165211) | ratio 0.9998–1.0001 |
+| V-CRB-2 unweighted fit attains the CRB | same | variance ratio 0.970 [0.831, 1.146] (one tone), 1.063 [0.911, 1.256] (8 harmonics); 0.0390 and 0.0144 cents standard deviation at 441.3 Hz |
+| V-CRB-3 Hann fit follows the sandwich covariance | same | variance against CRB 2.585 and 2.306; against the sandwich prediction 1.103 and 0.984 (intervals contain 1) |
+| V-CRB-4 plug-in interval coverage | same | 286, 281, 283, 284 of 300; every CP 95 % interval contains 0.95 |
+
+Corrections made during the cycle (kept for traceability):
+- The first saw reference evaluated cot near π without argument reduction, giving 1.2 × 10⁻¹⁰. The DFT was right and
+  the reference wrong; it was fixed by reducing k₀ (MU-21, PC-9).
+- The first Keys end-to-end prediction used the jump formula at small ν, giving 1.9 × 10⁻⁸ through cancellation. It
+  was fixed by the quadrature switch (PC-7).
+
+## R22. Bibliography (re-verified 2026-12-01 by web search; DOI or publisher links)
+
+Where a record page did not show a field, the field is marked "not confirmed". Full texts were not read unless stated.
+
+Oscillator algorithms:
+- T. Stilson and J. O. Smith, "Alias-Free Digital Synthesis of Classic Analog Waveforms", *Proc. International
+  Computer Music Conference (ICMC)*, 1996, pp. 332–335 (pages from a citing reference list).
+  https://quod.lib.umich.edu/i/icmc/bbp2372.1996.101 (the record page itself returned an error to the fetch tool; the
+  title and URL appeared in search results)
+- V. Välimäki and A. Huovilainen, "Antialiasing Oscillators in Subtractive Synthesis", *IEEE Signal Processing
+  Magazine* 24(2):116–125, March 2007. https://doi.org/10.1109/MSP.2007.323276
+- E. Brandt, "Hard Sync Without Aliasing", *Proc. ICMC*, September 2001 (pages not confirmed).
+  https://www.cs.cmu.edu/~eli/papers/icmc01-hardsync.pdf (author's copy; the fetch was not permitted in this session,
+  and the record was confirmed from a citing reference list)
+- V. Välimäki, J. Nam, J. O. Smith III and J. S. Abel, "Alias-Suppressed Oscillators Based on Differentiated
+  Polynomial Waveforms", *IEEE Trans. Audio, Speech, and Language Processing* 18(4):786 ff., May 2010.
+  https://doi.org/10.1109/TASL.2009.2026507
+- J. M. Chowning, "The Synthesis of Complex Audio Spectra by Means of Frequency Modulation", *J. Audio Eng. Soc.*
+  21(7):526–534, September 1973. https://www.aes.org/e-lib/browse.cfm?elib=1954
+- J. Tierney, C. M. Rader and B. Gold, "A Digital Frequency Synthesizer", *IEEE Trans. Audio and Electroacoustics*
+  19(1):48–57, March 1971. https://doi.org/10.1109/TAU.1971.1162151
+- F. R. Moore, "Table Lookup Noise for Sinusoidal Digital Oscillators", *Computer Music Journal* 1(2):26–29, April 1977
+  (record from the author's publication list; no DOI shown).
+- R. B. Dannenberg, "Interpolation Error in Waveform Table Lookup", Carnegie Mellon University (KiltHub record
+  6606596; venue and DOI not confirmed). https://kilthub.cmu.edu/articles/journal_contribution/Interpolation_Error_in_Waveform_Table_Lookup/6606596
+
+Interpolation kernels:
+- R. G. Keys, "Cubic Convolution Interpolation for Digital Image Processing", *IEEE Trans. Acoustics, Speech, and
+  Signal Processing* 29(6):1153–1160, December 1981. https://doi.org/10.1109/TASSP.1981.1163711
+- S. K. Park and R. A. Schowengerdt, "Image Reconstruction by Parametric Cubic Convolution", *Computer Vision,
+  Graphics, and Image Processing* 23, September 1983 (pages not confirmed). https://doi.org/10.1016/0734-189X(83)90026-9
+  (the closed form used here was verified numerically, V-WT-2; the paper was not read)
+
+Special functions:
+- NIST Digital Library of Mathematical Functions, §10.12 (generating function 10.12.1; Jacobi–Anger expansions
+  10.12.2–10.12.3). https://dlmf.nist.gov/10.12
+- NIST DLMF §10.14 (inequality 10.14.4, ν ≥ −½). https://dlmf.nist.gov/10.14
+- Fungrim entry 54bce2 (J_{−n}(z) = (−1)ⁿ J_n(z), n integer). https://fungrim.org/entry/54bce2/ (the DLMF equation
+  number for this identity and for the sum J_0² + 2Σ J_k² = 1 was not re-verified; both are verified numerically,
+  V-FM-2, V-FM-4)
+- The Kepler–Bessel series E = M + Σ (2/n) J_n(ne) sin(nM): confirmed only in a secondary source (J. D. Cook, "From
+  Kepler to Bessel", 2026, https://www.johndcook.com/blog/2026/06/06/from-kepler-to-bessel/). A primary source was not
+  verified (the Wikipedia page fetch was not permitted); verified numerically, V-FM-5.
+- E. Hewitt and R. E. Hewitt, "The Gibbs–Wilbraham Phenomenon: An Episode in Fourier Analysis", *Archive for History
+  of Exact Sciences* 21:129–160, 1979. https://doi.org/10.1007/BF00330404
+
+Estimation and statistics:
+- D. C. Rife and R. R. Boorstyn, "Single Tone Parameter Estimation from Discrete-Time Observations", *IEEE Trans.
+  Information Theory* 20(5):591–598, September 1974. https://doi.org/10.1109/TIT.1974.1055282
+- S. M. Kay, *Fundamentals of Statistical Signal Processing, Volume I: Estimation Theory*, Prentice Hall, 1993,
+  ISBN 978-0-13-345711-7 (publisher record).
+- A. Nehorai and B. Porat, "Adaptive Comb Filtering for Harmonic Signal Enhancement", *IEEE Trans. Acoustics, Speech,
+  and Signal Processing* 34(5):1124–1138, October 1986. https://doi.org/10.1109/TASSP.1986.1164952 (context for
+  harmonic-signal bounds; the harmonic CRB used here is computed from the Fisher information directly)
+- D. W. Allan, "Statistics of Atomic Frequency Standards", *Proc. IEEE* 54(2):221–230, 1966.
+  https://doi.org/10.1109/PROC.1966.4634
+
+Arithmetic:
+- IEEE Std 754-2019, *IEEE Standard for Floating-Point Arithmetic*, approved 13 June 2019, published July 2019 (DOI
+  not confirmed). https://grouper.ieee.org/groups/msc/ANSI_IEEE-Std-754-2019/background
+- D. Goldberg, "What Every Computer Scientist Should Know About Floating-Point Arithmetic", *ACM Computing Surveys*,
+  March 1991 (volume, pages and the Sterbenz theorem number not confirmed on the reprint page).
+  https://docs.oracle.com/cd/E19957-01/816-2464/ncg_goldberg.html
+
+Already re-verified in `docs/M2_3_IMPLEMENTATION_PLAN.md` §15 and used here without change: Shannon 1949; Rice 1944;
+Harris 1978; Welch 1967; Clopper and Pearson 1934; Golub and Van Loan 2013; Tomisawa (US 4,249,447); Esqueda,
+Bilbao and Välimäki 2016.
