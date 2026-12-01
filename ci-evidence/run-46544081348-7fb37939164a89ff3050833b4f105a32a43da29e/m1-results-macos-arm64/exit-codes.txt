@@ -1,0 +1,1 @@
+pytest exit=1 validate-lab exit=1 config-verify exit=0 lock-check exit=0 license-inventory exit=0
