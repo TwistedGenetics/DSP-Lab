@@ -1,0 +1,105 @@
+{
+  "configuration": {
+    "version": "5.0.0",
+    "sha256": "199dcff0b42fc6e561c65090a0aee332a75b24509ccf8dc990df435ebe8c41f4"
+  },
+  "thresholds": {
+    "false_alarm_probability": 0.01,
+    "kernel_model_margin_db": -40.0,
+    "numerical_floor_rel": 1e-10,
+    "ringing_regrowth_margin_db": 6.0,
+    "ringing_continuation_margin_db": 6.0,
+    "min_arrival_shape_similarity": 0.8,
+    "min_quiet_fraction": 0.05,
+    "noise_scale_upper_k": 3.0
+  },
+  "method_defaults": {
+    "max_components": 64,
+    "cluster_gap_samples": 1,
+    "declared_path_tolerance_samples": 2.0,
+    "max_noise_passes": 4
+  },
+  "heldout_seed_root": 2026120199,
+  "source_sha256_lf": {
+    "src/dsp_lab/analysis/secondary.py": "5ff0a2b1223d43c8abd7da449d79e4f263d2172e90f8d7e4f99a3346ac594750",
+    "scripts/m2_2/detection_statistics.py": "493d720eb0e2ab8e692cc551befb0f740340c0f00b52707952ac921b43e0d511"
+  },
+  "provenance": {
+    "commit": "ece4cb79017cd4406262c424708533e884a1e431",
+    "working_tree_modified": false,
+    "configuration": {
+      "version": "5.0.0",
+      "sha256": "199dcff0b42fc6e561c65090a0aee332a75b24509ccf8dc990df435ebe8c41f4"
+    },
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "platform": "linux-x86_64",
+    "method": {
+      "id": "impulse.secondary-paths",
+      "revision": 1
+    }
+  },
+  "rule": "the held-out phase runs only with this configuration hash and these source hashes",
+  "frozen_definitions": {
+    "source_commit": "ece4cb79017cd4406262c424708533e884a1e431",
+    "src_tree": "aa59095f9cc39e6f0838244f1f99def16591eec9",
+    "fixture_module_sha256_lf": {
+      "src/dsp_lab/runner/cases_m2_2.py": "5c9c93263fd19ba4c1652387c27455bc4c9fc2c2bb37e38c6b8133f3bf7ee593"
+    },
+    "method": {
+      "id": "impulse.secondary-paths",
+      "revision": 1
+    },
+    "seed_roots": {
+      "calibration": 2026120101,
+      "heldout": 2026120199
+    },
+    "acceptance_criteria": {
+      "FP-1": "false secondary arrivals in echo-free responses (all): count <= binomial (1 - alpha) quantile at P_FA",
+      "FP-2": "the same test for each capture mode (direct, sweep)",
+      "FP-3": "the same test for each noise kind (white, coloured, hum, quantisation)",
+      "FP-4": "no analysis error in the echo-free family",
+      "PD-1": "direct (full band): detected count at every a/sigma within the two-sided 99.9 % binomial interval of the closed-form single-sample detection probability",
+      "PD-2": "sweep (100 Hz - 10 kHz): pooled detection as secondary_arrival at a/sigma >= 8 has a Clopper-Pearson 95 % lower bound >= 0.95",
+      "EST-1": "level error rms at every a/sigma >= 8 <= 1.5 x (20/ln 10) / (a/sigma) dB (1.5 x the first-order noise limit), direct and sweep",
+      "EST-2": "delay error rms at every a/sigma >= 8 <= 0.5 samples, direct and sweep",
+      "RES-1": "resolution family: no secondary_arrival whose amplitude is more than 1 % wrong (unresolved arrivals must be ambiguous, never a confident wrong estimate)",
+      "MUT-1": "every mutation in MUTATIONS_REQUIRED is exposed: on the same responses it adds false secondary arrivals (one-sided exact McNemar test on the discordant pairs, p <= 0.01)"
+    },
+    "mutations_required": [
+      "noise reference biased low"
+    ],
+    "calibration_evidence": {
+      "path": "results/m2.2/statistics/calibration.json",
+      "sha256_lf": "dfaabf82ab0bd8f025a05ce3351ca49a0a30f9925933e80dec70182d0ad78bd8",
+      "provenance": {
+        "commit": "1bd7993274808f98c863543f69eafaa5339fd3c6",
+        "working_tree_modified": false,
+        "configuration": {
+          "version": "5.0.0",
+          "sha256": "199dcff0b42fc6e561c65090a0aee332a75b24509ccf8dc990df435ebe8c41f4"
+        },
+        "python": "3.13.18",
+        "numpy": "2.5.3",
+        "platform": "linux-x86_64",
+        "method": {
+          "id": "impulse.secondary-paths",
+          "revision": 1
+        }
+      },
+      "verdicts": {
+        "FP-1": "PASS",
+        "FP-2": "PASS",
+        "FP-3": "PASS",
+        "FP-4": "PASS",
+        "PD-1": "PASS",
+        "PD-2": "PASS",
+        "EST-1": "PASS",
+        "EST-2": "PASS",
+        "RES-1": "PASS",
+        "MUT-1": "PASS"
+      }
+    },
+    "note": "src_tree is the git tree of src/ at the freeze; a held-out result is valid only if produced at a commit with the same src/ tree and a clean working tree (freeze_record.py verify)"
+  }
+}

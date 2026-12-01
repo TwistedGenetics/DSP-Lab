@@ -36,6 +36,9 @@ RELEASED = {
     "2.0.0": "b7d6184b223ce015fc95d062e39f4579a0c3d7b2e2816ff553e46a4c6a1d7a8d",
     "3.0.0": "4d73289714cd22e62bfa89199d944d91afbf4a509e7dc66020042d91f5e5f0cd",
     "4.0.0": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14",
+    # 5.0.0: candidate, frozen for the M2.2 held-out validation (results/m2.2/statistics/FROZEN_THRESHOLDS.json);
+    # not the default and not approved - owner approval of its final values is outstanding.
+    "5.0.0": "199dcff0b42fc6e561c65090a0aee332a75b24509ccf8dc990df435ebe8c41f4",
 }
 
 # Hard-coded defaults of commit 614ab90 (before configuration support), i.e. the
