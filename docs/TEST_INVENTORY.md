@@ -183,7 +183,7 @@ Analytic: 100; negative (defective input, device or threshold): 46.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 41 (366 test functions)
+## pytest modules: 42 (370 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -207,6 +207,7 @@ Analytic: 100; negative (defective input, device or threshold): 46.
 | `tests/integration/test_m2_1_baseline.py` | 6 | The accepted M2.1 baseline is immutable and its evidence is preserved |
 | `tests/integration/test_m2_1_closure_addendum.py` | 4 | M2.1 maintenance addendum (review document 13, section 5): duplicate-key rejection of the evidence comparator. |
 | `tests/integration/test_m2_1_maintenance_verification.py` | 5 | M2.1 maintenance: remaining targeted verification of V-1 and V-2 (review document 12, section 13). |
+| `tests/integration/test_m2_2_proposed_baseline.py` | 4 | The PROPOSED M2.2 baseline manifest (review document 13 section 11; not accepted, tag not created). |
 | `tests/integration/test_measurement_gate.py` | 9 | Enforceable limitation handling at the orchestration layer (review document 13 section 6). |
 | `tests/integration/test_retained_fixtures.py` | 5 | Retained compact lossless fixtures (review document 13 section 9; docs/governance/EVIDENCE_RETENTION_POLICY.md). |
 | `tests/integration/test_runtime_guard.py` | 4 | Orchestration-layer runtime guard (review document 13 section 8): the complete result (same outcome as a direct |
