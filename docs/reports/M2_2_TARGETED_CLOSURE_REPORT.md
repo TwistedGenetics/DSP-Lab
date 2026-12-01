@@ -2,7 +2,7 @@
 
 **Submitted for independent verification and owner decision. This report is not an acceptance, approval or certification.**
 - Configuration 7.0.0 is unchanged: a candidate, not approved, not the default, not promoted.
-- The frozen implementation (`adfe0c2`; `results/m2.2/cycle3/FROZEN.json`) is unchanged: the frozen-source hashes were re-verified at `b6038c5`.
+- The frozen implementation (`adfe0c2`; `results/m2.2/cycle3/FROZEN.json`) is unchanged: the frozen-source hashes were re-verified at `b6038c5` and `9d40d29`.
 - Nothing is merged into `main`. No tag was created.
 - No M2.3 production code or M3 work exists.
 - No product repository was accessed.
@@ -11,7 +11,7 @@
 |---|---|
 | Repository / branch | TwistedGenetics/DSP-Lab, `development/m2-advanced` |
 | Baseline at receipt of review document 13 | `abed788` (= remote; `main` `0195b44`) |
-| Closure implementation commit | `b6038c5` (`[evidence]` run, §11) |
+| Closure implementation commit | `9d40d29`. Its `[evidence]` run 46751431354 passed on three platforms, evidence commit `0c57c52`. See §9 for the run on `b6038c5`. |
 | Review document 13 | `docs/governance/reviews/2026-12-01_13_M2_2_FINAL_CLOSURE_M2_3_TRANSITION.txt` (register row 13) |
 | Owner policy received during the closure | Heritage DSP Protection Policy (register row 14) |
 
@@ -91,8 +91,8 @@ Statistical claims hold for the tested generator population only. The population
 | Echo-free responses (FP) | 4000: 2000 direct, 2000 sweep. Ten device kinds (identity, delay, all-pass, composite, peaking, high-Q, linear-phase FIR, minimum-phase FIR, oversampling round trip, resampler); five noise kinds (white, coloured, quantisation, hum, misestimated reference); sweeps to 2.5, 5, 10, 20 kHz |
 | Single echoes, bandwidth family | 60 per band at 1.25, 2.5, 5, 10, 20 kHz; a/σ = 10; delays 30–1000 samples |
 | Multi-arrival family | 2–3 echoes, a/σ 10–20, at 2.5–20 kHz |
-| Detection (fn family) | 200 direct, 40 sweep at a/σ = 3…20 |
-| Resolution | 20 per separation |
+| Detection (fn family) | per level a/σ = 3…20: 200 direct, 40 sweep |
+| Resolution | per separation 1–12 samples: 20 direct, 20 sweep |
 | Detector mutation | 150 |
 
 **Results with intervals.**
@@ -187,7 +187,14 @@ The manifest follows the M2.1 methodology and is produced by `scripts/review/m2_
 - mutation, performance and compatibility evidence;
 - open findings.
 
-It is written to `docs/governance/baselines/M2_2_BASELINE_MANIFEST.proposed.json` with `"status": "proposed"` and `"accepted_by": null`. It is committed after the baseline commit, because it cannot contain itself.
+It is written to `docs/governance/baselines/M2_2_BASELINE_MANIFEST.proposed.json` with `"status": "proposed"` and `"accepted_by": null`.
+
+The proposed baseline commit is the commit that contains this version of the report. A commit cannot name its own hash, so the manifest records it. The manifest itself is committed immediately after. Its other references:
+- implementation `9d40d29`;
+- evidence commit `0c57c52`;
+- CI run 46751431354.
+
+`tests/integration/test_m2_2_proposed_baseline.py` checks every listed file and fixture against the manifest, and checks that the manifest claims no acceptance.
 
 **Proposed tag:** `m2.2-baseline` on the baseline commit. **Not created.** It is an owner action after acceptance (`OWNER_REPOSITORY_PROTECTION.md`). The M1 and M2.1 manifests are unchanged (`tests/integration/test_m2_1_baseline.py`).
 
@@ -233,11 +240,27 @@ A concise owner checklist was added to `docs/governance/OWNER_REPOSITORY_PROTECT
 
 ## 9. Final CI results
 
-To be completed from the `[evidence]` run on `b6038c5` (§11).
+**Binding run: m1-core 46751431354 on `9d40d29`, matrix result success/success.** Evidence committed by CI in `ci-evidence/run-46751431354-9d40d293744c5b318197ed6b5bbeb5aab3f806d9/` (commit `0c57c52`).
 
-Local full suite at `7a4e29e`: **999 passed, 4 strict expected failures** (F-M2.1-A1 ×2, F-M2.1-A2, F-M2.2-C1), 397 s; `results/m2.2/closure/full_test_run_7a4e29e.txt`. CPython 3.13.18, NumPy 2.5.3, SciPy 1.18.1.
+| Platform | pytest | validate-lab (default 4.0.0) | Time |
+|---|---|---|---|
+| Linux x64 | 1001 passed, 4 strict expected failures | 146/146 cases PASS | 385 s |
+| macOS ARM64 | 1001 passed, 4 strict expected failures | 146/146 | 343 s |
+| Windows x64 | 1001 passed, 4 strict expected failures | 146/146 | 617 s |
 
-m1-core CI also passed on macOS ARM64, Windows x64 and Linux x64 for `b4ea68b` (run 46746182663), which contains the contract tests and the narrow-band finding tests.
+The 4 strict expected failures are F-M2.1-A1 ×2, F-M2.1-A2 and F-M2.2-C1.
+
+- **Cross-platform comparison:** compatible; 1291 checks agree within platform tolerance; case verdicts equal.
+- **Further CI steps:** M2.1 baseline regression, configuration equivalence and the 5.0.0 superset steps passed.
+
+**Failure recorded (not suppressed).** The preceding `[evidence]` run 46750900630 on `b6038c5` (evidence commit `08d5759`) failed on Windows x64 only: 1 failed, 1000 passed.
+- *What failed:* the retained-fixture regression of the calibration capture `fp-02004`.
+- *What was found:* Windows reproduced the classes and trust flags exactly, but estimated the delay of an ill-conditioned opposite-sign pair as 2.441 samples against 2.565 recorded.
+- *Interpretation:* this is LIM-93 behaviour, larger than the 0.05 previously observed. The measurement gate already withholds these estimates.
+- *Correction:* the test (`9d40d29`) no longer compares estimates the gate withholds. It still requires identical classes and trust, and it requires the recorded LIM-93 cases to be flagged.
+- *Record:* the observation is added to LIM-93. Earlier m1-core runs of this closure are 46746182663 on `b4ea68b` (success) and 46748691516 on `7a4e29e` (the same Windows failure).
+
+**Local full suite** at `7a4e29e`: 999 passed, 4 strict expected failures; `results/m2.2/closure/full_test_run_7a4e29e.txt`; CPython 3.13.18, NumPy 2.5.3, SciPy 1.18.1, Linux x86-64.
 
 ## 10. Reproduction
 
@@ -248,8 +271,8 @@ python scripts/m2_2/mutation_closure_matrix.py --out results/m2.2/closure/mutati
 PYTHONPATH=src python scripts/m2_2/narrowband_finding.py --out results/m2.2/closure/narrowband_finding.json
 PYTHONPATH=src python scripts/review/comparator_m2_1.py --base . --out results/m2.1/maintenance/comparator_closure_<commit>.json
 PYTHONPATH=src python scripts/m2_2/retain_fixtures.py --heldout <held-out archive> --calibration <calibration archive>
-python scripts/review/m2_2_baseline_manifest.py --commit <baseline> --implementation b6038c5 \
-    --evidence-commit <evidence> --ci-run <run> --out docs/governance/baselines/M2_2_BASELINE_MANIFEST.proposed.json
+python scripts/review/m2_2_baseline_manifest.py --commit <baseline> --implementation 9d40d29 \
+    --evidence-commit 0c57c52 --ci-run 46751431354 --out docs/governance/baselines/M2_2_BASELINE_MANIFEST.proposed.json
 PYTHONPATH=src python -m pytest -q -rxX tests
 ```
 

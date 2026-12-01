@@ -458,7 +458,7 @@ Candidate **8.0.0** = 7.0.0 plus three blocks. Every earlier version stays byte-
   - `max_harmonic_order`
   - `reference_oversampling_start` (64)
   - `reference_oversampling_max`
-- **`product_acceptance.profiles`:** P1–P4 (R13) as owner-approvable data. Profiles are read only by the evaluation layer and never by the measurement.
+- **`product_acceptance.profiles`:** P1–P4 (R13) as owner-approvable data, mapped onto the existing OWNER-005 profiles (`transparent`/`modern` = P1, `vintage` split into heritage 8-bit and vintage sampler = P2/P3, `character` = P4; `embedded` and `hardware` unchanged; see the policy document). Profiles are read only by the evaluation layer and never by the measurement.
 
 ### R9. Test architecture
 

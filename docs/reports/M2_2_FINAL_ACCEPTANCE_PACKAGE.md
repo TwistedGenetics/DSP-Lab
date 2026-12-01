@@ -5,6 +5,18 @@ or a certification.** M2.2 is not finally accepted; configuration 7.0.0 is a can
 not promoted); nothing has been merged into `main`; no M2.3 production code or M3 work exists; no product repository
 was touched.
 
+> **Targeted closure (review document 13).** This package is updated by `docs/reports/M2_2_TARGETED_CLOSURE_REPORT.md`, which is the current source of truth where the two differ.
+>
+> - **Mutations:** 10 of 10 are now exposed, three of them at contract level.
+> - **M2.1:** maintenance addendum delivered.
+> - **Limitations:** enforced by the measurement-validity gate.
+> - **Runtime budgets:** provisional budgets adopted.
+> - **Evidence retention:** policy written.
+> - **New finding F-M2.2-C1:** narrow-band self-masking, scope-restricted, decision requested.
+> - **Baseline:** proposed M2.2 baseline manifest; the tag is proposed, not created.
+>
+> Rows of §3 and §7 changed by the closure are marked *(closure)*. The text of cycle 3 is otherwise kept as submitted.
+
 ## 1. Identification
 
 | Item | Value |
@@ -36,8 +48,8 @@ was touched.
 | LOC-1 passed under a defensible statistical model, or a reviewed bounded limitation | Criterion unchanged; held-out p95 \|z\| 1.61–2.08 ≤ 3 (calibration 1.56–2.26); CRB verified with nuisance parameters; weighted estimator attains the bound | **Passed** on fresh held-out data |
 | Intended false-positive claims supported | FP-5 pre-registered (one-sided, n = 4000, power 0.978 at 0.5 %): held-out 2/4000, upper bound 0.157 % < 1 %; FP-1…3 kept as consistency tests | **Supported** for the generator population (LIM-74) |
 | Filter ringing and genuine arrivals distinguished | Ringing fixtures (11 families, 528 analyses): trusted false arrivals 4 → 2; genuine echoes detected 162 → 167 of 396; cycle-2 FIR end-tap false positives removed | **Improved, with bounded limitations** LIM-86, LIM-88 |
-| Required mutation defects exposed or individually justified | 7 of 10 exposed by deterministic counterexample tests; 3 not exposed, with evidence and a decision request; MUT-1 passes | **Decision requested** for 3 mutations |
-| Worst-case performance investigated and improved | Profiled (convergence cycling); 77 s → 21.3 s worst case; identical-output optimisations verified bitwise; budget proposal | **Improved**; budget is an owner decision |
+| Required mutation defects exposed or individually justified | 7 of 10 exposed by deterministic counterexample tests; 3 not exposed, with evidence and a decision request; MUT-1 passes. *(closure)* The remaining 3 are exposed at contract level (`ignore_M` also end to end): 10 of 10 (`results/m2.2/closure/mutation_closure_matrix.json`) | **Exposed** *(closure)* |
+| Worst-case performance investigated and improved | Profiled (convergence cycling); 77 s → 21.3 s worst case; identical-output optimisations verified bitwise; budget proposal. *(closure)* Provisional budgets adopted and met; orchestration-layer guard (`docs/governance/RUNTIME_POLICY.md`) | **Improved**; provisional budgets adopted *(closure)* |
 | Identical-input cross-platform comparisons established | Archive + hash verification + generate-once workflow; routine: 0 outcome differences on 3 platforms; full held-out: 0 outcome differences in 7174 captures on 3 platforms, identical verdicts (all PASS) | **Established**; generation across machine types is not bit-identical for sweeps (LIM-94) |
 | Fresh held-out evidence preserved | Root from the freeze commit, run once, archive digests committed, result committed | **Preserved** |
 | Existing accepted measurements unchanged | 5.0.0 / 6.0.0 outputs bitwise identical before and after cycle 3 (14/14); M2.1 valid estimates bitwise identical to revision 4 (16/16); 28/28 injected evidence defects rejected; M1–M2.1 test suites pass | **Unchanged** |
@@ -78,10 +90,11 @@ m1-core CI on macOS ARM64, Windows x64 and Linux x64 passed on `0616867`).
 
 1. Accept or reject 7.0.0 / revision 3 as the M2.2 candidate for final acceptance; approval and any promotion of the
    default remain owner decisions.
-2. Specification decision for `ignore_amplitude`, `ignore_delay`, `ignore_M`.
-3. Runtime budget.
+2. Specification decision for `ignore_amplitude`, `ignore_delay`, `ignore_M`. *(closure: resolved by the contract-level tests.)*
+3. Runtime budget. *(closure: provisional budgets adopted by review document 13.)*
 4. Whether LIM-86 (sensitivity next to dispersive main paths) and LIM-88 (truncated FIR with a mirror-side echo) are
-   acceptable bounded limitations for M2.2, or require further corrective work.
+   acceptable bounded limitations for M2.2, or require further corrective work. *(closure: accepted as bounded by
+   review document 13; now enforced by the measurement gate. New: F-M2.2-C1 / LIM-95, decision requested.)*
 5. Artifact storage policy for full-size archives (LIM-92), and whether generation must be made bit-reproducible
    across CPU types (LIM-94: e.g. a stored stimulus instead of regenerating it).
 6. Owner repository actions of §17 (`docs/governance/OWNER_REPOSITORY_PROTECTION.md`): `m2.1-baseline` tag, `main`

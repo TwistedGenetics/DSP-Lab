@@ -35,6 +35,20 @@ A heritage engine may show substantial intentional aliasing and still pass its p
 
 **Characterisation and evaluation are separate.** Every measurement is reported as an objective characterisation first: values, uncertainty, validity and trust, under any profile. The profile is applied afterwards to produce a verdict. The same capture therefore gives the same measured values whichever profile is selected. Only the verdict and the classification of findings depend on the profile.
 
+### Relation to OWNER-005 (one source of truth)
+
+The configurations from 2.0.0 onwards already carry the OWNER-005 profiles as placeholders without targets: transparent (draft targets only), modern high-quality, character, vintage, embedded DSP and physical hardware. They also carry the rule that intentional distortion, noise, quantisation and aliasing are not penalised by non-transparent profiles (`docs/governance/OWNER_DECISIONS.md`, OWNER-005). This policy is consistent with that rule and refines it. The proposed mapping, for owner decision, is:
+
+| Policy profile | OWNER-005 profile |
+|---|---|
+| P1 Reference / High Fidelity | `transparent` and `modern` |
+| P2 Heritage / 8-bit | `vintage`, split as `vintage.heritage_8bit` |
+| P3 Heritage / Vintage Sampler | `vintage`, split as `vintage.heritage_vintage_sampler` |
+| P4 Creative / Character DSP | `character` |
+| not covered by this policy | `embedded` and `hardware` (unchanged) |
+
+No existing configuration is changed. The split and its targets would enter a new configuration version only after approval.
+
 ## 3. Finding classification
 
 Every relevant DSP finding carries exactly one of these classes. The class is reported next to the measurement and never replaces it.
