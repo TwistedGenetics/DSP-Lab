@@ -183,7 +183,16 @@ PYTHONPATH=src python scripts/review/baseline_manifest.py verify docs/governance
 
 ## 8. Platform evidence
 
-Pending the branch CI run of the pushed commits. When the run completes, its run ID, cross-platform comparison and the M2.1-baseline regression step are recorded in `ci-evidence/` and in `docs/reports/M2_2_CORRECTIVE_ACTION_REPORT.md`.
+CI run 46672475909 at `0dbf7f0`, success on macOS ARM64, Windows x64 and Linux x64; evidence in `ci-evidence/run-46672475909-0dbf7f0…/` (commit `5cd699a`):
+- pytest: 838 passed on every platform.
+- validate-lab: 146/146 PASS on every platform.
+- Cross-platform comparison: compatible; 1291 checks, 889 bitwise identical; largest spread 0.0111 of tolerance.
+- Same-runner regression against M2.1 (7349a3c): 884 checks and 599 values, 0 differences, on every platform.
+- M1 and M2.1 cases under 5.0.0 versus the default: 893 checks, 0 differences.
+
+Earlier runs are preserved:
+- 46640883585 at `6d29a67` failed on Windows (CRLF manifest-hash bug, fixed in `af2e0a9`).
+- 46671852363 at the merge `ba4df54` failed the same way, before the fix.
 
 ## 9. Decision requests
 

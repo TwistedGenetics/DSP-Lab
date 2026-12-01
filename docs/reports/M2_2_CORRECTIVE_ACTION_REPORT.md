@@ -123,9 +123,23 @@ This is a **performance limitation** (LIM-83) to resolve before any product use:
 
 ## 9. Platforms
 
-- **m1-core CI.** Runs on macOS ARM64, Windows x64 and Linux x64 for this push (`[evidence]`). Its run ID and comparison are recorded in `ci-evidence/` when it completes.
-- **m2-statistics.** The routine cross-platform profile is triggered by `[statistics]`. Its comparison (inputs versus analyser) is an artifact of that run.
-- **Held-out.** Single platform (LIM-75 carries over).
+CI run 46672475909 at `0dbf7f0`, success on macOS ARM64, Windows x64 and Linux x64; evidence in `ci-evidence/run-46672475909-0dbf7f0…/` (commit `5cd699a`):
+- pytest: 838 passed on every platform.
+- validate-lab: 146/146 PASS on every platform.
+- Cross-platform comparison: compatible; 1291 checks, 889 bitwise identical; largest spread 0.0111 of tolerance.
+- Same-runner regression against M2.1 (7349a3c): 884 checks and 599 values, 0 differences, on every platform.
+- M1 and M2.1 cases under 5.0.0 versus the default: 893 checks, 0 differences.
+
+Earlier runs are preserved:
+- 46640883585 at `6d29a67` failed on Windows (CRLF manifest-hash bug, fixed in `af2e0a9`).
+- 46671852363 at the merge `ba4df54` failed the same way, before the fix.
+
+**m2-statistics** run 46672475749 (routine profile, scale 0.05, at `0dbf7f0`) succeeded on all three platforms. The comparison job (log; the artifact download is blocked by the session proxy) found **no verdict differences**.
+
+- **Analyser outcome differences: 0** among trials with identical inputs.
+- **Input digests differed** in 110 of 160 echo-free trial comparisons, and in all bandwidth (30) and multi-arrival (16) comparisons. The seeded draws are the same, but the generated captures differ in low-order bits between platforms (floating-point signal generation). Outcomes of those trials are therefore not attributed to the analyser.
+
+Decision on inputs (section 11): the digests are recorded. Archiving the Linux reference captures and reusing them on every platform, which would separate generation from analysis completely, is recommended for the extended profile. It is not implemented (LIM-75 is narrowed, not closed). The held-out itself ran on one platform.
 
 ## 10. Owner actions (§15, Q-4)
 

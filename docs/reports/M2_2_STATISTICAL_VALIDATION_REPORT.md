@@ -124,10 +124,12 @@ An earlier development run of a smaller panel, at `41432e0` with a one-sided met
 
 ## 7. Platform comparison
 
-- The held-out ran on one platform (linux-x86_64).
-- The dedicated workflow `m2-statistics.yml` runs the routine profile (scale 0.05 of the calibration families) on macOS ARM64, Windows x64 and Linux x64 for `[statistics]` pushes, and the extended profile on manual dispatch.
-- The comparison job (`scripts/m2_2/compare_statistics.py`) separates input (RNG) differences from analyser differences by per-trial SHA-256 digests of the generated captures.
-- Its first result is recorded with the CI evidence of this push (corrective-action report, section 9).
+**m2-statistics** run 46672475749 (routine profile, scale 0.05, at `0dbf7f0`) succeeded on all three platforms. The comparison job (log; the artifact download is blocked by the session proxy) found **no verdict differences**.
+
+- **Analyser outcome differences: 0** among trials with identical inputs.
+- **Input digests differed** in 110 of 160 echo-free trial comparisons, and in all bandwidth (30) and multi-arrival (16) comparisons. The seeded draws are the same, but the generated captures differ in low-order bits between platforms (floating-point signal generation). Outcomes of those trials are therefore not attributed to the analyser.
+
+Decision on inputs (section 11): the digests are recorded. Archiving the Linux reference captures and reusing them on every platform, which would separate generation from analysis completely, is recommended for the extended profile. It is not implemented (LIM-75 is narrowed, not closed). The held-out itself ran on one platform.
 
 ## 8. Reproduction
 
