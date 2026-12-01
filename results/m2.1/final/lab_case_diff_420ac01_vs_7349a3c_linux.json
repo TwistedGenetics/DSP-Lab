@@ -1,0 +1,2272 @@
+{
+  "old": {
+    "file": "ci-evidence/run-46525839776-420ac013e2e4daec27f6c6634734af66e41c53d9/m1-results-linux-x64/validate-lab.json",
+    "commit": null,
+    "config": "4.0.0"
+  },
+  "new": {
+    "file": "ci-evidence/run-46544972242-7349a3cfeae556eaab136eb15af413d25dab8e02/m1-results-linux-x64/validate-lab.json",
+    "commit": null,
+    "config": "4.0.0"
+  },
+  "cases_added": [
+    "LAB-TF-040",
+    "LAB-TF-N11",
+    "LAB-TF-N12"
+  ],
+  "cases_removed": [],
+  "cases": {
+    "LAB-FFT-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-FFT-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-FFT-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 12,
+      "changed": []
+    },
+    "LAB-FFT-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-FFT-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-FFT-006": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-FFT-007": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 7,
+      "changed": []
+    },
+    "LAB-FFT-008": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 22,
+      "changed": []
+    },
+    "LAB-FIT-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-FIT-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-FIT-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-FRQ-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-FRQ-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-FRQ-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 12,
+      "changed": []
+    },
+    "LAB-FRQ-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": [
+        {
+          "check": "frequency error, Hann-weighted fit (default)",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            5.410818175732857e-07,
+            5.410818175732857e-07
+          ],
+          "bound": [
+            1.2071714570842112e-05,
+            1.2071714570842105e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: statistical_k_sigma * std",
+            "analyzer_tolerances.values: statistical_k_sigma * std"
+          ]
+        },
+        {
+          "check": "frequency error, unweighted fit",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.5575931178755127e-07,
+            3.5575931178755127e-07
+          ],
+          "bound": [
+            7.886990679529295e-06,
+            7.886990679529304e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: statistical_k_sigma * std",
+            "analyzer_tolerances.values: statistical_k_sigma * std"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-FRQ-006": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 12,
+      "changed": [
+        {
+          "check": "H2 strongest: dominant frequency",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            -1.3542805887533244e-09,
+            -7.442777070449502e-09
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-007": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": [
+        {
+          "check": "sawtooth 55 Hz (100 harmonics): fundamental",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.3375971434692534e-07,
+            1.3810279186339644e-07
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        },
+        {
+          "check": "triangle 440 Hz (odd harmonics to 49): fundamental",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.5376447218311597e-12,
+            -2.624182923397093e-09
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-008": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": [
+        {
+          "check": "dominant frequency is the 2nd harmonic",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            7.592282265072359e-07,
+            7.744232316416409e-07
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-009": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": [
+        {
+          "check": "fundamental",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.4577785682143694e-09,
+            2.1796113931955327e-10
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-010": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 7,
+      "changed": [
+        {
+          "check": "THD with hint 200 Hz",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.8000000004148479,
+            0.8000000004148481
+          ],
+          "bound": [
+            1.8000000000000002e-09,
+            1.8000000000000002e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected"
+          ]
+        },
+        {
+          "check": "hint 200 Hz: fundamental",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.93713931024421e-09,
+            3.925222563650045e-09
+          ],
+          "bound": [
+            0.0001,
+            0.0001
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: frequency_cents",
+            "analyzer_tolerances.values: frequency_cents"
+          ]
+        }
+      ]
+    },
+    "LAB-FRQ-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-FRQ-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-FRQ-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-FRQ-N04": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-FRQ-N05": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-INT-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 5,
+      "changed": []
+    },
+    "LAB-INT-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 5,
+      "changed": []
+    },
+    "LAB-INT-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-INT-N04": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-INT-N05": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 8,
+      "changed": []
+    },
+    "LAB-INT-N06": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-IO-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-IO-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 8,
+      "changed": []
+    },
+    "LAB-LAT-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 8,
+      "changed": []
+    },
+    "LAB-LAT-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-006": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-LAT-007": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-LAT-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-LAT-N04": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 5,
+      "changed": []
+    },
+    "LAB-LAT-N05": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-LVL-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-LVL-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-LVL-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-LVL-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-LVL-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-LVL-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-LVL-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-LVL-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 11,
+      "changed": []
+    },
+    "LAB-TF-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": []
+    },
+    "LAB-TF-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": []
+    },
+    "LAB-TF-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 16,
+      "changed": [
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.146395040869553e-15,
+            2.145961360000559e-15
+          ],
+          "bound": [
+            4.345990979362688e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.0302869668521453e-10,
+            1.0300738040314172e-10
+          ],
+          "bound": [
+            0.020860756700940904,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 7,
+      "changed": [
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            9.509930278157885e-15,
+            9.510004817057244e-15
+          ],
+          "bound": [
+            1.35812218105084e-08,
+            1.35812218105084e-08
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            4.5647663426962026e-10,
+            4.564802424944503e-10
+          ],
+          "bound": [
+            0.0006518986469044032,
+            0.0006518986469044032
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-006": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": [
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            6.090319356688925e-16,
+            6.086287479859995e-16
+          ],
+          "bound": [
+            4.345990979362688e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.923356001716115e-11,
+            2.9214186625381444e-11
+          ],
+          "bound": [
+            0.020860756700940904,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-007": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": [
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.1367859778510514e-16,
+            1.1362438767648086e-16
+          ],
+          "bound": [
+            1.35812218105084e-08,
+            1.35812218105084e-08
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            5.4569682106375694e-12,
+            5.453415496958769e-12
+          ],
+          "bound": [
+            0.0006518986469044032,
+            0.0006518986469044032
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-008": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": [
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.864488923496166e-16,
+            1.869638883815472e-16
+          ],
+          "bound": [
+            4.345990979362688e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            8.949729846108312e-12,
+            8.974154752650065e-12
+          ],
+          "bound": [
+            0.020860756700940904,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-009": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 40,
+      "changed": [
+        {
+          "check": "highpass: group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            6.512021824556236e-14,
+            6.512027245567098e-14
+          ],
+          "bound": [
+            1.35812218105084e-08,
+            1.35812218105084e-08
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "highpass: group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.1257698651643295e-09,
+            3.1257734178780083e-09
+          ],
+          "bound": [
+            0.0006518986469044032,
+            0.0006518986469044032
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        },
+        {
+          "check": "lowpass: group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            5.688417046293337e-16,
+            5.688514455082271e-16
+          ],
+          "bound": [
+            1.35812218105084e-08,
+            1.35812218105084e-08
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "lowpass: group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.730440179510296e-11,
+            2.7304873639888427e-11
+          ],
+          "bound": [
+            0.0006518986469044032,
+            0.0006518986469044032
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-010": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": [
+        {
+          "check": "Q = 10: group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            7.947720731998941e-16,
+            7.947750907547687e-16
+          ],
+          "bound": [
+            1.35812218105084e-08,
+            1.35812218105084e-08
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "Q = 10: group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.814906029964149e-11,
+            3.814920428169e-11
+          ],
+          "bound": [
+            0.0006518986469044032,
+            0.0006518986469044032
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-011": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 12,
+      "changed": []
+    },
+    "LAB-TF-012": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": [
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            7.589415207398531e-15,
+            7.59028256913652e-15
+          ],
+          "bound": [
+            4.345990979362688e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.6430947147891857e-10,
+            3.6433789318834897e-10
+          ],
+          "bound": [
+            0.020860756700940904,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-013": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": [
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.1621352671734604e-13,
+            3.162138519779978e-13
+          ],
+          "bound": [
+            4.345990979362688e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.5178251544512023e-08,
+            1.5178265755366738e-08
+          ],
+          "bound": [
+            0.020860756700940904,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-014": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": [
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            8.0580277151375e-16,
+            8.044610713252992e-16
+          ],
+          "bound": [
+            4.345990979362688e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.867861586570598e-11,
+            3.861422293027772e-11
+          ],
+          "bound": [
+            0.020860756700940904,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-015": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": [
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            6.58912858899751e-16,
+            6.588603428570212e-16
+          ],
+          "bound": [
+            1.35812218105084e-08,
+            1.35812218105084e-08
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.1627811480916534e-11,
+            3.162531347911113e-11
+          ],
+          "bound": [
+            0.0006518986469044032,
+            0.0006518986469044032
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-016": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 11,
+      "changed": [
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            4.326983107753868e-17,
+            4.324611415501556e-17
+          ],
+          "bound": [
+            4.345990979362688e-07,
+            4.345990979362688e-07
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.077005234468743e-12,
+            2.0758950114441177e-12
+          ],
+          "bound": [
+            0.020860756700940904,
+            0.020860756700940904
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-017": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": []
+    },
+    "LAB-TF-018": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 11,
+      "changed": []
+    },
+    "LAB-TF-019": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": [
+        {
+          "check": "group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.0618963757516526e-12,
+            2.0618972431133906e-12
+          ],
+          "bound": [
+            1.7383963917450753e-06,
+            1.7383963917450753e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            9.897102559719428e-08,
+            9.897106734158001e-08
+          ],
+          "bound": [
+            0.08344302680376361,
+            0.08344302680376361
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-020": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-TF-021": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": []
+    },
+    "LAB-TF-022": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 7,
+      "changed": []
+    },
+    "LAB-TF-023": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 5,
+      "changed": []
+    },
+    "LAB-TF-024": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 8,
+      "changed": []
+    },
+    "LAB-TF-025": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-TF-026": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 38,
+      "changed": [
+        {
+          "check": "D = 37, phase-difference: value = D mod P = 37",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.055333763768431e-13,
+            3.268496584496461e-13
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        },
+        {
+          "check": "D = 4133, phase-difference: value = D mod P = 37",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.055333763768431e-13,
+            3.268496584496461e-13
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        },
+        {
+          "check": "D = 8229, phase-difference: value = D mod P = 37",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.055333763768431e-13,
+            3.268496584496461e-13
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        },
+        {
+          "check": "aperiodic D = 37, phase-difference: value = D",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.2950530365051236e-12,
+            2.3021584638627246e-12
+          ],
+          "bound": [
+            1e-06,
+            1e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-027": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": []
+    },
+    "LAB-TF-028": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 39,
+      "changed": []
+    },
+    "LAB-TF-029": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 8,
+      "changed": []
+    },
+    "LAB-TF-030": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-TF-031": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 42,
+      "changed": [
+        {
+          "check": "Fs = 192000: group delay 11 samples = 11/Fs s",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.3891340334970526e-18,
+            1.4568966692773966e-18
+          ],
+          "bound": [
+            5.208333333333333e-12,
+            5.208333333333333e-12
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples / Fs",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples / Fs"
+          ]
+        },
+        {
+          "check": "Fs = 44100: group delay 11 samples = 11/Fs s",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            6.071532165918825e-18,
+            6.288372600415926e-18
+          ],
+          "bound": [
+            2.2675736961451245e-11,
+            2.2675736961451245e-11
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples / Fs",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples / Fs"
+          ]
+        },
+        {
+          "check": "Fs = 96000: group delay 11 samples = 11/Fs s",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.778268066994105e-18,
+            2.913793338554793e-18
+          ],
+          "bound": [
+            1.0416666666666666e-11,
+            1.0416666666666666e-11
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples / Fs",
+            "analyzer_tolerances.values: gd_absolute_numerical_accuracy_samples / Fs"
+          ]
+        },
+        {
+          "check": "P = 3000: group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.0920146786228798e-16,
+            2.0928235950875076e-16
+          ],
+          "bound": [
+            9.94718394324346e-09,
+            9.94718394324346e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "P = 3000: group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.0041675824190577e-11,
+            1.0045547726988957e-11
+          ],
+          "bound": [
+            0.000477464829275686,
+            0.000477464829275686
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        },
+        {
+          "check": "P = 4800: group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.9244998350080875e-16,
+            2.923957733921845e-16
+          ],
+          "bound": [
+            1.5915494309189534e-08,
+            1.5915494309189534e-08
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "P = 4800: group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.403765992336048e-11,
+            1.4034995388101379e-11
+          ],
+          "bound": [
+            0.0007639437268410976,
+            0.0007639437268410976
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-032": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 11,
+      "changed": []
+    },
+    "LAB-TF-033": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 27,
+      "changed": [
+        {
+          "check": "all-pass r 0.999: group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.6826817716975029e-15,
+            1.680947048221526e-15
+          ],
+          "bound": [
+            1.35812218105084e-08,
+            1.35812218105084e-08
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "all-pass r 0.999: group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            8.077449820120819e-11,
+            8.071765478234738e-11
+          ],
+          "bound": [
+            0.0006518986469044032,
+            0.0006518986469044032
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        },
+        {
+          "check": "peaking Q 30: group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            8.128263687123827e-16,
+            8.12501108060637e-16
+          ],
+          "bound": [
+            1.35812218105084e-08,
+            1.35812218105084e-08
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "peaking Q 30: group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            3.90159016205871e-11,
+            3.90016907658719e-11
+          ],
+          "bound": [
+            0.0006518986469044032,
+            0.0006518986469044032
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-034": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 22,
+      "changed": [
+        {
+          "check": "L = 256: group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            5.658180087658726e-19,
+            5.581947122405839e-19
+          ],
+          "bound": [
+            3.3953054526271e-09,
+            3.3953054526271e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "L = 256: group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.7144952952085077e-14,
+            2.681188604469753e-14
+          ],
+          "bound": [
+            0.0001629746617261008,
+            0.0001629746617261008
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        },
+        {
+          "check": "L = 262144: group delay (phase difference) in seconds vs central difference / Fs",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            9.488615541073178e-16,
+            9.653244864701524e-16
+          ],
+          "bound": [
+            3.4767927834901505e-06,
+            3.4767927834901505e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs",
+            "analyzer_tolerances.values: tf_phase_rad / dw / Fs"
+          ]
+        },
+        {
+          "check": "L = 262144: group delay (phase difference) vs central difference of the analytic phase",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            4.554534527301257e-11,
+            4.633554651078953e-11
+          ],
+          "bound": [
+            0.16688605360752723,
+            0.16688605360752723
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: tf_phase_rad / dw",
+            "analyzer_tolerances.values: tf_phase_rad / dw"
+          ]
+        }
+      ]
+    },
+    "LAB-TF-035": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-TF-036": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 5,
+      "changed": []
+    },
+    "LAB-TF-037": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": []
+    },
+    "LAB-TF-038": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 9,
+      "changed": []
+    },
+    "LAB-TF-039": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 4,
+      "changed": []
+    },
+    "LAB-TF-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-N04": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-N05": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": []
+    },
+    "LAB-TF-N06": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 8,
+      "changed": []
+    },
+    "LAB-TF-N07": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 17,
+      "changed": []
+    },
+    "LAB-TF-N08": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 6,
+      "changed": []
+    },
+    "LAB-TF-N09": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 5,
+      "changed": []
+    },
+    "LAB-TF-N10": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 14,
+      "changed": []
+    },
+    "LAB-THD-001": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": []
+    },
+    "LAB-THD-002": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-THD-003": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": [
+        {
+          "check": "THD",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.002236067977394649,
+            0.002236067977394541
+          ],
+          "bound": [
+            1e-05,
+            1e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: inharmonic_leakage_rel",
+            "analyzer_tolerances.values: inharmonic_leakage_rel"
+          ]
+        },
+        {
+          "check": "THD+N",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.0024999999999034826,
+            0.0024999999999031674
+          ],
+          "bound": [
+            1e-05,
+            1e-05
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: inharmonic_leakage_rel",
+            "analyzer_tolerances.values: inharmonic_leakage_rel"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-004": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 1,
+      "changed": [
+        {
+          "check": "THD+N",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.00012770501765444405,
+            0.0001277050175930307
+          ],
+          "bound": [
+            0.021106717125852315,
+            0.021106717125852315
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: statistical_k_sigma * std",
+            "analyzer_tolerances.values: statistical_k_sigma * std"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-005": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": [
+        {
+          "check": "THD",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.13845075217717823,
+            0.1384507521771784
+          ],
+          "bound": [
+            1.1384507521771784e-09,
+            1.1384507521771784e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected"
+          ]
+        },
+        {
+          "check": "THD+N",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.1384507521771782,
+            0.13845075217717842
+          ],
+          "bound": [
+            2.384507521771783e-09,
+            2.384507521771783e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thdn_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thdn_relative * expected"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-006": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 3,
+      "changed": [
+        {
+          "check": "THD",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.0037416573867741824,
+            0.0037416573867748108
+          ],
+          "bound": [
+            1.003741657386774e-09,
+            1.003741657386774e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected"
+          ]
+        },
+        {
+          "check": "THD+N",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.003741657386774533,
+            0.0037416573867750727
+          ],
+          "bound": [
+            1.0374165738677395e-09,
+            1.0374165738677395e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thdn_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thdn_relative * expected"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-007": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 7,
+      "changed": [
+        {
+          "check": "excluded harmonic power ratio",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.016473063432538983,
+            0.01647306343253997
+          ],
+          "bound": [
+            0.0007028397761077443,
+            0.0007028397761077443
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: estimate_leakage_factor * leakage",
+            "analyzer_tolerances.values: estimate_leakage_factor * leakage"
+          ]
+        },
+        {
+          "check": "full-band THD estimate",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.8010029942441885,
+            0.8010029942441884
+          ],
+          "bound": [
+            9.022874302773123e-06,
+            9.022874302773123e-06
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: max(estimate_leakage_factor * leakage, estimate_rel_floor)",
+            "analyzer_tolerances.values: max(estimate_leakage_factor * leakage, estimate_rel_floor)"
+          ]
+        },
+        {
+          "check": "limited-order THD (orders 2..50)",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.7906533585305361,
+            0.7906533585305354
+          ],
+          "bound": [
+            1.7906533586986965e-09,
+            1.7906533586986965e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-008": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 10,
+      "changed": [
+        {
+          "check": "clean: noise contamination of the estimate",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            1.4105897859738678e-21,
+            3.603459066696612e-21
+          ],
+          "bound": [
+            1e-12,
+            1e-12
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: numerical_contamination_max",
+            "analyzer_tolerances.values: numerical_contamination_max"
+          ]
+        },
+        {
+          "check": "labelling does not change limited-order THD",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            0.7906533586986838,
+            0.7906533586986836
+          ],
+          "bound": [
+            1.7906533586986965e-09,
+            1.7906533586986965e-09
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected",
+            "analyzer_tolerances.values: thd_floor_ratio + thd_relative * expected"
+          ]
+        },
+        {
+          "check": "sigma 0.01: noise power in the integration windows",
+          "verdict": [
+            "PASS",
+            "PASS"
+          ],
+          "measured": [
+            2.8917586776208962e-06,
+            2.8917586775091654e-06
+          ],
+          "bound": [
+            0.05020757117025661,
+            0.05020757117025661
+          ],
+          "bound_key": [
+            "analyzer_tolerances.values: statistical_k_sigma * std",
+            "analyzer_tolerances.values: statistical_k_sigma * std"
+          ]
+        }
+      ]
+    },
+    "LAB-THD-N01": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-THD-N02": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    },
+    "LAB-THD-N03": {
+      "verdict": [
+        "PASS",
+        "PASS"
+      ],
+      "checks": 2,
+      "changed": []
+    }
+  }
+}

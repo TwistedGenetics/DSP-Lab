@@ -1,0 +1,248 @@
+{
+  "label": "after",
+  "source_tree": "/home/claude/dsp-lab/src",
+  "source_commit": "cf27cfcb0b8767085afcd673949ad4ff306f6d62",
+  "configuration": {
+    "version": "4.0.0",
+    "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"
+  },
+  "method_revision_transfer": 4,
+  "findings": {
+    "LAB-M2-011": {
+      "N": 4096,
+      "D=1536, max_phase_step_rad=2.4": {
+        "bins_reported": 2047,
+        "min": 1535.9999999999998,
+        "max": 1536.0000000000007,
+        "median": 1536.0,
+        "distinct_values_rounded": [
+          1536.0
+        ],
+        "n_distinct": 1,
+        "representative_range_samples": [
+          -1564.5567525705678,
+          1564.5567525705678
+        ]
+      },
+      "D=1536, default max_phase_step_rad": {
+        "bins_reported": 0,
+        "representative_range_samples": [
+          -1024.0,
+          1024.0
+        ]
+      },
+      "D=1023, default (pi/2)": {
+        "bins_reported": 2047,
+        "min": 1022.9999999999999,
+        "max": 1023.0000000000002,
+        "median": 1023.0,
+        "distinct_values_rounded": [
+          1023.0
+        ],
+        "n_distinct": 1,
+        "representative_range_samples": [
+          -1024.0,
+          1024.0
+        ]
+      },
+      "D=1024, default (pi/2)": {
+        "bins_reported": 2047,
+        "min": 1024.0,
+        "max": 1024.0,
+        "median": 1024.0,
+        "distinct_values_rounded": [
+          1024.0
+        ],
+        "n_distinct": 1,
+        "representative_range_samples": [
+          -1024.0,
+          1024.0
+        ]
+      },
+      "D=1025, default (pi/2)": {
+        "bins_reported": 0,
+        "representative_range_samples": [
+          -1024.0,
+          1024.0
+        ]
+      },
+      "D=-1023, default (pi/2)": {
+        "bins_reported": 2047,
+        "min": -1023.0000000000002,
+        "max": -1022.9999999999999,
+        "median": -1023.0,
+        "distinct_values_rounded": [
+          -1023.0
+        ],
+        "n_distinct": 1,
+        "representative_range_samples": [
+          -1024.0,
+          1024.0
+        ]
+      },
+      "D=-1024, default (pi/2)": {
+        "bins_reported": 2045,
+        "min": -1024.0,
+        "max": -1024.0,
+        "median": -1024.0,
+        "distinct_values_rounded": [
+          -1024.0
+        ],
+        "n_distinct": 1,
+        "representative_range_samples": [
+          -1024.0,
+          1024.0
+        ]
+      },
+      "D=-1025, default (pi/2)": {
+        "bins_reported": 0,
+        "representative_range_samples": [
+          -1024.0,
+          1024.0
+        ]
+      }
+    },
+    "LAB-M2-012": {
+      "opposing analysed periods (mean zero)": {
+        "outcome": "ERROR",
+        "code": "NON_STATIONARY",
+        "message": "the analysed periods cancel (zero mean) while each period carries signal: the capture is not in a periodic steady state (time variance, clock offset, unsettled response or excessive noise)"
+      },
+      "silent capture": {
+        "outcome": "estimate",
+        "max_period_deviation_db": null,
+        "per_bin_stationarity": {
+          "bins_non_stationary": 0,
+          "bins_at_null_floor": 0,
+          "bins_silent": 1025,
+          "max_bin_deviation_db_on_valid": null,
+          "limit_db": -40.0,
+          "periods_analysed": 4
+        },
+        "bin_reasons": {
+          "valid": 0,
+          "not_excited": 0,
+          "low_snr": 0,
+          "low_coherence": 0,
+          "non_stationary": 0,
+          "response_null": 1025
+        },
+        "stationarity": {
+          "global_state": "silent",
+          "mean_period_rms": 0.0,
+          "max_period_deviation_rms": 0.0,
+          "note": "every analysed period is exactly zero: stationarity is not assessable"
+        }
+      },
+      "ordinary": {
+        "outcome": "estimate",
+        "max_period_deviation_db": "-inf",
+        "per_bin_stationarity": {
+          "bins_non_stationary": 0,
+          "bins_at_null_floor": 0,
+          "bins_silent": 0,
+          "max_bin_deviation_db_on_valid": "-inf",
+          "limit_db": -40.0,
+          "periods_analysed": 4
+        },
+        "bin_reasons": {
+          "valid": 1025,
+          "not_excited": 0,
+          "low_snr": 0,
+          "low_coherence": 0,
+          "non_stationary": 0,
+          "response_null": 0
+        },
+        "stationarity": {
+          "global_state": "nonzero_mean",
+          "mean_period_rms": 0.24999999999999933,
+          "max_period_deviation_rms": 0.0,
+          "note": "deviation relative to the mean period"
+        }
+      }
+    },
+    "LAB-M2-013": {
+      "direct impulse, silent capture": {
+        "outcome": "ir",
+        "peak_time_samples": null,
+        "peak_value": null,
+        "peak_present": false,
+        "raw_energy": 0.0
+      },
+      "periodic deconvolution, silent capture": {
+        "outcome": "ir",
+        "raw_energy": 0.0,
+        "peak": {
+          "peak_present": false,
+          "peak_time_samples": null,
+          "peak_value": null,
+          "raw_peak_present": false,
+          "raw_peak_time_samples": null
+        }
+      },
+      "_peak(all zeros)": {
+        "peak_time_samples": null,
+        "peak_value": null,
+        "peak_present": false
+      }
+    },
+    "LAB-M2-014": {
+      "impulse --beta 0": {
+        "exit": 2,
+        "verdict": "ERROR",
+        "error": "UNSUPPORTED_ARGUMENT",
+        "message": "impulse mode does not apply --beta: regularisation applies only to deconvolved impulse responses (aperiodic and periodic modes); impulse mode reads the response",
+        "supplied": null,
+        "applied_beta": null
+      },
+      "cross-spectral --beta 0": {
+        "exit": 2,
+        "verdict": "ERROR",
+        "error": "UNSUPPORTED_ARGUMENT",
+        "message": "cross-spectral mode does not apply --beta: regularisation applies only to deconvolved impulse responses (aperiodic and periodic modes); impulse mode reads the r",
+        "supplied": null,
+        "applied_beta": null
+      },
+      "aperiodic --period 0": {
+        "exit": 2,
+        "verdict": "ERROR",
+        "error": "UNSUPPORTED_ARGUMENT",
+        "message": "aperiodic mode does not apply --period: only periodic mode has a period (aperiodic and impulse modes analyse one finite record; cross-spectral mode uses Welch s",
+        "supplied": null,
+        "applied_beta": null
+      },
+      "impulse --period 0": {
+        "exit": 2,
+        "verdict": "ERROR",
+        "error": "UNSUPPORTED_ARGUMENT",
+        "message": "impulse mode does not apply --period: only periodic mode has a period (aperiodic and impulse modes analyse one finite record; cross-spectral mode uses Welch seg",
+        "supplied": null,
+        "applied_beta": null
+      },
+      "periodic --period 0": {
+        "exit": 2,
+        "verdict": "ERROR",
+        "error": "BAD_ARGUMENT",
+        "message": "--period 0 is not a valid period: it must be an integer number of samples >= 2",
+        "supplied": null,
+        "applied_beta": null
+      },
+      "aperiodic --beta 0": {
+        "exit": 0,
+        "verdict": "NOT_EVALUATED",
+        "error": null,
+        "message": "",
+        "supplied": {
+          "period": null,
+          "noise": null,
+          "repeat": null,
+          "level": null,
+          "beta": 0.0,
+          "sweep_harmonics": false,
+          "group_delay_method": null
+        },
+        "applied_beta": 0.0
+      }
+    }
+  }
+}
