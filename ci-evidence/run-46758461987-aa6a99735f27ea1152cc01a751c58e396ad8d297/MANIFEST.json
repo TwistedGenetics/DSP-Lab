@@ -1,0 +1,382 @@
+{
+  "run_id": "46758461987",
+  "run_attempt": "1",
+  "sha": "aa6a99735f27ea1152cc01a751c58e396ad8d297",
+  "ref": "refs/heads/development/m2-advanced",
+  "run_url": "https://github.com/TwistedGenetics/DSP-Lab/actions/runs/46758461987",
+  "matrix_result": "success/success",
+  "platforms": [
+    "m1-results-linux-x64",
+    "m1-results-macos-arm64",
+    "m1-results-windows-x64"
+  ],
+  "analyzer_methods": {
+    "m1-results-linux-x64": {
+      "distortion.harmonic-ls": 1,
+      "frequency.weighted-vp-sine-fit": 1,
+      "fundamental.harmonic-comb": 1,
+      "impulse.response": 3,
+      "latency.xcorr-phase-slope": 1,
+      "levels": 1,
+      "transfer.linearity-assessment": 2,
+      "impulse.secondary-paths": 3,
+      "spectrum": 1,
+      "transfer.h-estimate": 5,
+      "integrity": 1
+    },
+    "m1-results-macos-arm64": {
+      "distortion.harmonic-ls": 1,
+      "frequency.weighted-vp-sine-fit": 1,
+      "fundamental.harmonic-comb": 1,
+      "impulse.response": 3,
+      "latency.xcorr-phase-slope": 1,
+      "levels": 1,
+      "transfer.linearity-assessment": 2,
+      "impulse.secondary-paths": 3,
+      "spectrum": 1,
+      "transfer.h-estimate": 5,
+      "integrity": 1
+    },
+    "m1-results-windows-x64": {
+      "distortion.harmonic-ls": 1,
+      "frequency.weighted-vp-sine-fit": 1,
+      "fundamental.harmonic-comb": 1,
+      "impulse.response": 3,
+      "latency.xcorr-phase-slope": 1,
+      "levels": 1,
+      "transfer.linearity-assessment": 2,
+      "impulse.secondary-paths": 3,
+      "spectrum": 1,
+      "transfer.h-estimate": 5,
+      "integrity": 1
+    }
+  },
+  "total_bytes": 9976790,
+  "files": [
+    {
+      "path": "comparison/cross_platform_comparison.json",
+      "bytes": 15552,
+      "sha256": "901e5ac6914b46e100f04780d9309422718c48e35eaca36a7109248ed79dff30"
+    },
+    {
+      "path": "comparison/cross_platform_comparison.md",
+      "bytes": 4360,
+      "sha256": "43916eda8b2fe92a2fe6e0faf3cb745de9b32c0b3569e9b86057455980fb2fc0"
+    },
+    {
+      "path": "m1-results-linux-x64/bootstrap.log",
+      "bytes": 5765,
+      "sha256": "c3efcacc23fd316485f78381108ad587c51776d791cf2a910367fc8ee73f90c2"
+    },
+    {
+      "path": "m1-results-linux-x64/ci-run.json",
+      "bytes": 581,
+      "sha256": "d7724b258defcc1aa12725e4e64f9778fae56935d539af3eeb300c84cc74d3dc"
+    },
+    {
+      "path": "m1-results-linux-x64/config-1.0.0-vs-default.json",
+      "bytes": 2463,
+      "sha256": "217c646fc07178ec882db30915ddf9140fade0c020219f6993c1612cf7216ca2"
+    },
+    {
+      "path": "m1-results-linux-x64/config-5.0.0-vs-default.json",
+      "bytes": 1505,
+      "sha256": "4a00c15b9e24d5bd66085993f2851ab05c8aec134b446d26c382290e57f0f0e0"
+    },
+    {
+      "path": "m1-results-linux-x64/config-equivalence.json",
+      "bytes": 2778,
+      "sha256": "ae7bca85611f8ecc0ecda42aa243866c695ee834e8b6c1d424c820c16853de1b"
+    },
+    {
+      "path": "m1-results-linux-x64/config-verify.txt",
+      "bytes": 553,
+      "sha256": "6f041a9a982cee9b3083c3e186b607945bd35ca0ff7f4ca4a6cc07ba9a141971"
+    },
+    {
+      "path": "m1-results-linux-x64/environment.json",
+      "bytes": 1014,
+      "sha256": "3a3b1ecc550b66266f785aeeaebafee270283098728d5fa1a561723ce9f76c53"
+    },
+    {
+      "path": "m1-results-linux-x64/exit-codes.txt",
+      "bytes": 98,
+      "sha256": "b415f1d2986b393567d8a405bd9e7866d9a362b45c2bf90c092e6fe1fb1f8b48"
+    },
+    {
+      "path": "m1-results-linux-x64/license-inventory.json",
+      "bytes": 15709,
+      "sha256": "09721441774223a62cb175a7522688830d991e31466cfa71ae7577c35aa069c4"
+    },
+    {
+      "path": "m1-results-linux-x64/license-inventory.txt",
+      "bytes": 373,
+      "sha256": "8131739bf794b612e0199220f2bb1d40cddf9ec367d75f0722561892c57f4c9a"
+    },
+    {
+      "path": "m1-results-linux-x64/lock-check.txt",
+      "bytes": 150,
+      "sha256": "50423ae16e97bbdefdf8c0145bd02a81226aefcbf6a6784ae68905fc0bbdbf3e"
+    },
+    {
+      "path": "m1-results-linux-x64/m2.1-baseline-regression.json",
+      "bytes": 1803,
+      "sha256": "ecbe1055c226b7f20ec7909dfb24d6915f9c8fb31f256524af316a9a9d5faf94"
+    },
+    {
+      "path": "m1-results-linux-x64/pip-freeze.txt",
+      "bytes": 346,
+      "sha256": "de1ecec8f02eb989fc674a09daf2f3b4065ea609e45b9c2b029c0576735a006f"
+    },
+    {
+      "path": "m1-results-linux-x64/pytest-junit.xml",
+      "bytes": 144096,
+      "sha256": "e4565bee37c97b35e806258bc9ff76f27bc9e55b87ec3bfa9d089e500c6d182a"
+    },
+    {
+      "path": "m1-results-linux-x64/pytest.log",
+      "bytes": 5921,
+      "sha256": "e5f8736006d29a4a71e6848c613abb28172c447fa92c79d9edb19597886dd944"
+    },
+    {
+      "path": "m1-results-linux-x64/validate-lab-config-5.0.0.json",
+      "bytes": 1130210,
+      "sha256": "6f7d47e9e65569a09a8258f99b0f7b2c346aa635f0bc17bc4c887940d9ba9ea7"
+    },
+    {
+      "path": "m1-results-linux-x64/validate-lab-config-5.0.0.log",
+      "bytes": 17689,
+      "sha256": "dd27b5933d6dfae113b0f08c399cb3a550db0a685cd9fb2d9a42fc2a9a3e800f"
+    },
+    {
+      "path": "m1-results-linux-x64/validate-lab-m1-config-1.0.0.json",
+      "bytes": 368756,
+      "sha256": "1895fcefa2ac0c7e2b0a6b1a904a83a78c67ec116106748288cb6c1f0fe7e5a8"
+    },
+    {
+      "path": "m1-results-linux-x64/validate-lab-m1-config-1.0.0.log",
+      "bytes": 6530,
+      "sha256": "86f6b128112bb743d0443086e59bcfca3ff02ff7d8547e146d9e848c5164e2fc"
+    },
+    {
+      "path": "m1-results-linux-x64/validate-lab.json",
+      "bytes": 1558898,
+      "sha256": "86139a78c7078b4c2334a3eaec9f45c8e08773ff0cbb6b1e4f396b1cc3668707"
+    },
+    {
+      "path": "m1-results-linux-x64/validate-lab.log",
+      "bytes": 24074,
+      "sha256": "7e61e2f9b5e8e4aee5f713580418b6dcd5df383426f2fcec714948f3537fd94f"
+    },
+    {
+      "path": "m1-results-macos-arm64/bootstrap.log",
+      "bytes": 5755,
+      "sha256": "d200081184128f0416f61ba85fc34a84505f40e5e2a36f1f04ba5b48c7f4282f"
+    },
+    {
+      "path": "m1-results-macos-arm64/ci-run.json",
+      "bytes": 586,
+      "sha256": "fae65594d2539a43530c1cee47fd874d24f09cfc4821ca67de3b0458481230af"
+    },
+    {
+      "path": "m1-results-macos-arm64/config-1.0.0-vs-default.json",
+      "bytes": 2463,
+      "sha256": "9500698e49b30be336f7d07423113c25ded3e531a5f3b6a00a32ec2ff6ff88de"
+    },
+    {
+      "path": "m1-results-macos-arm64/config-5.0.0-vs-default.json",
+      "bytes": 1505,
+      "sha256": "62a6efcebe701419aad3ee987621bf11fc1e64f9a2b89a325c2d87d252f65732"
+    },
+    {
+      "path": "m1-results-macos-arm64/config-equivalence.json",
+      "bytes": 2822,
+      "sha256": "22209a1727cb4693118b8f8690340c07eb9796d5e18d604ffa63625d12010dbd"
+    },
+    {
+      "path": "m1-results-macos-arm64/config-verify.txt",
+      "bytes": 553,
+      "sha256": "6f041a9a982cee9b3083c3e186b607945bd35ca0ff7f4ca4a6cc07ba9a141971"
+    },
+    {
+      "path": "m1-results-macos-arm64/environment.json",
+      "bytes": 1004,
+      "sha256": "5a726ed1e2876f132619735004d98bc32a926886869fcc33a10a999057732f30"
+    },
+    {
+      "path": "m1-results-macos-arm64/exit-codes.txt",
+      "bytes": 98,
+      "sha256": "b415f1d2986b393567d8a405bd9e7866d9a362b45c2bf90c092e6fe1fb1f8b48"
+    },
+    {
+      "path": "m1-results-macos-arm64/license-inventory.json",
+      "bytes": 15446,
+      "sha256": "093840cf12df62edeb0ea92d291cfa94c45adc687a2d5f08ee9d5e8f226e0096"
+    },
+    {
+      "path": "m1-results-macos-arm64/license-inventory.txt",
+      "bytes": 373,
+      "sha256": "8131739bf794b612e0199220f2bb1d40cddf9ec367d75f0722561892c57f4c9a"
+    },
+    {
+      "path": "m1-results-macos-arm64/lock-check.txt",
+      "bytes": 150,
+      "sha256": "50423ae16e97bbdefdf8c0145bd02a81226aefcbf6a6784ae68905fc0bbdbf3e"
+    },
+    {
+      "path": "m1-results-macos-arm64/m2.1-baseline-regression.json",
+      "bytes": 1847,
+      "sha256": "563d81e29c3d86a32c3fcd2efbf0843d1edc64659cd64f70083e50619c5674ed"
+    },
+    {
+      "path": "m1-results-macos-arm64/pip-freeze.txt",
+      "bytes": 346,
+      "sha256": "de1ecec8f02eb989fc674a09daf2f3b4065ea609e45b9c2b029c0576735a006f"
+    },
+    {
+      "path": "m1-results-macos-arm64/pytest-junit.xml",
+      "bytes": 144150,
+      "sha256": "83718275c04879bee28fcbdc16d5968fa3b5a79ae825a31f4c9fc1d4176de22d"
+    },
+    {
+      "path": "m1-results-macos-arm64/pytest.log",
+      "bytes": 5924,
+      "sha256": "d911a100b969dd0ec7a82a61cd2b86fa6673235ca6a5a126989dba93ef56e221"
+    },
+    {
+      "path": "m1-results-macos-arm64/validate-lab-config-5.0.0.json",
+      "bytes": 1130593,
+      "sha256": "41ce7244a2077e7a4a92ff0543c31670b1c053e8ca285e01059facc95e3967fc"
+    },
+    {
+      "path": "m1-results-macos-arm64/validate-lab-config-5.0.0.log",
+      "bytes": 17689,
+      "sha256": "24668ba02d1ce9f3183bf5930bc521607cea327db2e52c29ce47d044ed312139"
+    },
+    {
+      "path": "m1-results-macos-arm64/validate-lab-m1-config-1.0.0.json",
+      "bytes": 368998,
+      "sha256": "5c2b18cbe6dd709af42279fd49533aa8e2923c78fd7d900249abe8a765124772"
+    },
+    {
+      "path": "m1-results-macos-arm64/validate-lab-m1-config-1.0.0.log",
+      "bytes": 6530,
+      "sha256": "643d7552a68030272437cf8224fb9a0d63fb36c0d01f5644fa58172ef649a52b"
+    },
+    {
+      "path": "m1-results-macos-arm64/validate-lab.json",
+      "bytes": 1559484,
+      "sha256": "04e6bef88cc0d15d081b72f0c6691e0b21e657a24741548faea5326d6c0832cd"
+    },
+    {
+      "path": "m1-results-macos-arm64/validate-lab.log",
+      "bytes": 24074,
+      "sha256": "2111b228e4906f811ba1dd791aa6d432be90c56563a0eca32bfd57e2dde8fef1"
+    },
+    {
+      "path": "m1-results-windows-x64/bootstrap.log",
+      "bytes": 5859,
+      "sha256": "b274f210a8ec1b0eccb48e5a5fc96703041bceadb8dc84136fc0722b67ed189e"
+    },
+    {
+      "path": "m1-results-windows-x64/ci-run.json",
+      "bytes": 599,
+      "sha256": "3c75cfb9772dcefd5f0ded1297ae0e206eed005c93a9c407f9c043de64954a5e"
+    },
+    {
+      "path": "m1-results-windows-x64/config-1.0.0-vs-default.json",
+      "bytes": 2572,
+      "sha256": "8a12bdd535a2b0d13ba5f2a90f8f04b4af151547498b52da2fab3c0ebd5878b1"
+    },
+    {
+      "path": "m1-results-windows-x64/config-5.0.0-vs-default.json",
+      "bytes": 1561,
+      "sha256": "2b7fe1abe5829282c5ef05816f792baaf10f8a92677208d3f5922329e4995a3f"
+    },
+    {
+      "path": "m1-results-windows-x64/config-equivalence.json",
+      "bytes": 2931,
+      "sha256": "5cab62eb6dd30bb80e4b14e3ab421c6bf6a3125ae7642ecf19c2ea77f03a2b17"
+    },
+    {
+      "path": "m1-results-windows-x64/config-verify.txt",
+      "bytes": 560,
+      "sha256": "34a73acc32df7b8d0551f4737d83dd6ab135d1974ee23fe0bac1c3c097452461"
+    },
+    {
+      "path": "m1-results-windows-x64/environment.json",
+      "bytes": 1049,
+      "sha256": "8a3506308789fb9dec793654cd647ee339ec2cba98ac0339c63e781d476cc39d"
+    },
+    {
+      "path": "m1-results-windows-x64/exit-codes.txt",
+      "bytes": 99,
+      "sha256": "e322bd821b77b363a127355cdaaebddbb4a8b976bca66b9a05a2dc1080ff554e"
+    },
+    {
+      "path": "m1-results-windows-x64/license-inventory.json",
+      "bytes": 15515,
+      "sha256": "86d4c96669a14f157f47e404f4deb0e6712c5234f2c75663661a78aba1673349"
+    },
+    {
+      "path": "m1-results-windows-x64/license-inventory.txt",
+      "bytes": 273,
+      "sha256": "f2c4a7dc525630cd233bf3e51b101efe523631a247480814226b80360ed5971e"
+    },
+    {
+      "path": "m1-results-windows-x64/lock-check.txt",
+      "bytes": 151,
+      "sha256": "9277c721318341bf5d09a3326ea4a1febede2e3454ccc338c587a9a4cc91d77c"
+    },
+    {
+      "path": "m1-results-windows-x64/m2.1-baseline-regression.json",
+      "bytes": 1902,
+      "sha256": "3a537752a3820f7207647e0196258fced3a56160bb28f20a3a090fbbb11e42b7"
+    },
+    {
+      "path": "m1-results-windows-x64/pip-freeze.txt",
+      "bytes": 378,
+      "sha256": "68a14b284b906f4cf49679351374b5e31df3568536ff880793f64ad72cca2745"
+    },
+    {
+      "path": "m1-results-windows-x64/pytest-junit.xml",
+      "bytes": 144098,
+      "sha256": "078cd9edfd8dab343794e1dbf88b2e0ffd824f584b8050f2f18bf7ca534d1363"
+    },
+    {
+      "path": "m1-results-windows-x64/pytest.log",
+      "bytes": 5960,
+      "sha256": "95ebc9994cb3fedadccd4c54e6291a90a122ad807b94643e5512d0db3d12a2ba"
+    },
+    {
+      "path": "m1-results-windows-x64/validate-lab-config-5.0.0.json",
+      "bytes": 1162083,
+      "sha256": "5117506d6d5225564ac00855ce1d2f9a30a6756e6995a5eaf05f21626db51e90"
+    },
+    {
+      "path": "m1-results-windows-x64/validate-lab-config-5.0.0.log",
+      "bytes": 17809,
+      "sha256": "6fc692bad591f00e5c9e7f977bad7ec9e09b5963ccbde95e6c975a9aba98c29e"
+    },
+    {
+      "path": "m1-results-windows-x64/validate-lab-m1-config-1.0.0.json",
+      "bytes": 380075,
+      "sha256": "ec661e3791527521e7baea33317fd1b8e91f3931ee61db05a7bfe91998c3f9aa"
+    },
+    {
+      "path": "m1-results-windows-x64/validate-lab-m1-config-1.0.0.log",
+      "bytes": 6597,
+      "sha256": "82409147a718399e4a8c19b0089441e34b47f39844f2c38031e0613572564c0b"
+    },
+    {
+      "path": "m1-results-windows-x64/validate-lab.json",
+      "bytes": 1602883,
+      "sha256": "538bb27e3294961d8416fac8548f0f56b2d4ce7630127bd7c164f3767daf9644"
+    },
+    {
+      "path": "m1-results-windows-x64/validate-lab.log",
+      "bytes": 24222,
+      "sha256": "2efc3fad0d9aa6b79120af2283ed9e07455bffa94e45c17f24b3f3c03d01396e"
+    }
+  ]
+}
