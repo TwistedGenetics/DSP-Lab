@@ -1,0 +1,385 @@
+{
+  "schema": "dsp-lab.license-inventory/1",
+  "platform": "darwin-arm64",
+  "python": {
+    "implementation": "CPython",
+    "version": "3.13.17",
+    "license": "PSF-2.0 (CPython; not redistributed by DSP-Lab)"
+  },
+  "distributions": [
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "role": "dev/test",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "attrs-26.1.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.0",
+      "role": "dev/test",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "iniconfig-2.3.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "role": "dev/test",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "jsonschema-4.26.0.dist-info/licenses/COPYING"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "role": "dev/test",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.3",
+      "role": "runtime",
+      "license_expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "numpy-2.5.3.dist-info/licenses/LICENSE.txt",
+        "numpy-2.5.3.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+        "numpy-2.5.3.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+        "numpy-2.5.3.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+        "numpy-2.5.3.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+        "numpy-2.5.3.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+        "numpy-2.5.3.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+        "numpy-2.5.3.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+        "numpy-2.5.3.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+        "numpy-2.5.3.dist-info/licenses/numpy/ma/LICENSE",
+        "numpy-2.5.3.dist-info/licenses/numpy/random/LICENSE.md",
+        "numpy-2.5.3.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+        "numpy-2.5.3.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+        "numpy-2.5.3.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+        "numpy-2.5.3.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+        "numpy-2.5.3.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+        "numpy-2.5.3.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+        "numpy/_core/include/numpy/random/LICENSE.txt",
+        "numpy/ma/LICENSE",
+        "numpy/random/LICENSE.md"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [
+        {
+          "name": "OpenBLAS",
+          "files": "numpy/.dylibs/libscipy_openblas*.so",
+          "description": "bundled as a dynamically linked library",
+          "availability": "https://github.com/OpenMathLib/OpenBLAS/",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "LAPACK",
+          "files": "numpy/.dylibs/libscipy_openblas*.so",
+          "description": "bundled in OpenBLAS",
+          "availability": "https://github.com/OpenMathLib/OpenBLAS/",
+          "license": "BSD-3-Clause-Open-MPI"
+        },
+        {
+          "name": "GCC runtime library",
+          "files": "numpy/.dylibs/libgfortran*, numpy/.dylibs/libgcc*",
+          "description": "dynamically linked to files compiled with gcc",
+          "availability": "https://gcc.gnu.org/git/?p=gcc.git;a=tree;f=libgfortran",
+          "license": "GPL-3.0-or-later WITH GCC-exception-3.1"
+        },
+        {
+          "name": "libquadmath",
+          "files": "numpy/.dylibs/libquadmath*.so",
+          "description": "dynamically linked to files compiled with gcc",
+          "availability": "https://gcc.gnu.org/git/?p=gcc.git;a=tree;f=libquadmath",
+          "license": "LGPL-2.1-or-later"
+        }
+      ],
+      "requires_review": [
+        "bundled GCC runtime library (GPL-3.0-or-later WITH GCC-exception-3.1)",
+        "bundled libquadmath (LGPL-2.1-or-later)"
+      ]
+    },
+    {
+      "name": "packaging",
+      "version": "26.3",
+      "role": "dev/test",
+      "license_expression": "Apache-2.0 OR BSD-2-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "packaging-26.3.dist-info/licenses/LICENSE",
+        "packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+        "packaging-26.3.dist-info/licenses/LICENSE.BSD",
+        "packaging/licenses/__init__.py",
+        "packaging/licenses/__pycache__/__init__.cpython-313.pyc",
+        "packaging/licenses/__pycache__/_spdx.cpython-313.pyc",
+        "packaging/licenses/_spdx.py"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pip",
+      "version": "26.2.2",
+      "role": "tooling (installer/venv)",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "pip-26.2.2.dist-info/licenses/AUTHORS.txt",
+        "pip-26.2.2.dist-info/licenses/LICENSE.txt",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/cachecontrol/LICENSE.txt",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/certifi/LICENSE",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/distlib/LICENSE.txt",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/distro/LICENSE",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/msgpack/COPYING",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/packaging/LICENSE",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.APACHE",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.BSD",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/pkg_resources/LICENSE",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/platformdirs/LICENSE",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/pygments/LICENSE",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/pyproject_hooks/LICENSE",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/requests/LICENSE",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/resolvelib/LICENSE",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/rich/LICENSE",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/tomli/LICENSE",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/tomli_w/LICENSE",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/truststore/LICENSE",
+        "pip-26.2.2.dist-info/licenses/src/pip/_vendor/urllib3/LICENSE.txt",
+        "pip/_vendor/cachecontrol/LICENSE.txt",
+        "pip/_vendor/certifi/LICENSE",
+        "pip/_vendor/distlib/LICENSE.txt",
+        "pip/_vendor/distro/LICENSE",
+        "pip/_vendor/idna/LICENSE.md",
+        "pip/_vendor/msgpack/COPYING",
+        "pip/_vendor/packaging/LICENSE",
+        "pip/_vendor/packaging/LICENSE.APACHE",
+        "pip/_vendor/packaging/LICENSE.BSD",
+        "pip/_vendor/packaging/licenses/__init__.py",
+        "pip/_vendor/packaging/licenses/__pycache__/__init__.cpython-313.pyc",
+        "pip/_vendor/packaging/licenses/__pycache__/_spdx.cpython-313.pyc",
+        "pip/_vendor/packaging/licenses/_spdx.py",
+        "pip/_vendor/pkg_resources/LICENSE",
+        "pip/_vendor/platformdirs/LICENSE",
+        "pip/_vendor/pygments/LICENSE",
+        "pip/_vendor/pyproject_hooks/LICENSE",
+        "pip/_vendor/requests/LICENSE",
+        "pip/_vendor/resolvelib/LICENSE",
+        "pip/_vendor/rich/LICENSE",
+        "pip/_vendor/tomli/LICENSE",
+        "pip/_vendor/tomli_w/LICENSE",
+        "pip/_vendor/truststore/LICENSE",
+        "pip/_vendor/urllib3/LICENSE.txt"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pluggy",
+      "version": "1.6.0",
+      "role": "dev/test",
+      "license_expression": null,
+      "license_field_first_line": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "pluggy-1.6.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.0",
+      "role": "dev/test",
+      "license_expression": "BSD-2-Clause",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "pygments-2.21.0.dist-info/licenses/AUTHORS",
+        "pygments-2.21.0.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "pytest",
+      "version": "9.1.1",
+      "role": "dev/test",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "pytest-9.1.1.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "role": "dev/test",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "referencing-0.37.0.dist-info/licenses/COPYING"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.6.3",
+      "role": "dev/test",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "rpds_py-2026.6.3.dist-info/licenses/LICENSE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "role": "runtime",
+      "license_expression": null,
+      "license_field_first_line": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "scipy-1.18.1.dist-info/LICENSE.txt",
+        "scipy/_lib/_uarray/LICENSE",
+        "scipy/fft/_duccfft/LICENSE.md",
+        "scipy/integrate/LICENSE_DOP",
+        "scipy/spatial/qhull_src/COPYING_QHULL.txt"
+      ],
+      "bundled_shared_libraries": [
+        "scipy/.dylibs/libgcc_s.1.1.dylib",
+        "scipy/.dylibs/libgfortran.5.dylib",
+        "scipy/.dylibs/libquadmath.0.dylib"
+      ],
+      "bundled_components_declared": [
+        {
+          "name": "OpenBLAS",
+          "files": "scipy/.dylibs/libscipy_openblas*.so",
+          "description": "bundled as a dynamically linked library",
+          "availability": "https://github.com/OpenMathLib/OpenBLAS/",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "name": "LAPACK",
+          "files": "scipy/.dylibs/libscipy_openblas*.so",
+          "description": "bundled in OpenBLAS",
+          "availability": "https://github.com/OpenMathLib/OpenBLAS/",
+          "license": "BSD-3-Clause-Open-MPI"
+        },
+        {
+          "name": "GCC runtime library",
+          "files": "scipy/.dylibs/libgfortran*, scipy/.dylibs/libgcc*",
+          "description": "dynamically linked to files compiled with gcc",
+          "availability": "https://gcc.gnu.org/git/?p=gcc.git;a=tree;f=libgfortran",
+          "license": "GPL-3.0-or-later WITH GCC-exception-3.1"
+        },
+        {
+          "name": "libquadmath",
+          "files": "scipy/.dylibs/libquadmath*.so",
+          "description": "dynamically linked to files compiled with gcc",
+          "availability": "https://gcc.gnu.org/git/?p=gcc.git;a=tree;f=libquadmath",
+          "license": "LGPL-2.1-or-later"
+        }
+      ],
+      "requires_review": [
+        "bundled GCC runtime library (GPL-3.0-or-later WITH GCC-exception-3.1)",
+        "bundled libquadmath (LGPL-2.1-or-later)"
+      ]
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "role": "dev/test",
+      "license_expression": "MIT",
+      "license_field_first_line": null,
+      "license_classifiers": [],
+      "license_files": [
+        "setuptools-84.2.1.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+        "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+        "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+        "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+        "setuptools/_vendor/packaging/licenses/__init__.py",
+        "setuptools/_vendor/packaging/licenses/__pycache__/__init__.cpython-313.pyc",
+        "setuptools/_vendor/packaging/licenses/__pycache__/_spdx.cpython-313.pyc",
+        "setuptools/_vendor/packaging/licenses/_spdx.py",
+        "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+        "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+        "setuptools/config/NOTICE",
+        "setuptools/config/_validate_pyproject/NOTICE"
+      ],
+      "bundled_shared_libraries": [],
+      "bundled_components_declared": [],
+      "requires_review": []
+    }
+  ],
+  "summary": {
+    "distributions": 14,
+    "without_licence_information": [],
+    "items_requiring_review": [
+      "numpy: bundled GCC runtime library (GPL-3.0-or-later WITH GCC-exception-3.1)",
+      "numpy: bundled libquadmath (LGPL-2.1-or-later)",
+      "scipy: bundled GCC runtime library (GPL-3.0-or-later WITH GCC-exception-3.1)",
+      "scipy: bundled libquadmath (LGPL-2.1-or-later)"
+    ]
+  },
+  "note": "Generated from installed wheel metadata. Not legal advice; obligations are assessed in docs/THIRD_PARTY_LICENSES.md."
+}
