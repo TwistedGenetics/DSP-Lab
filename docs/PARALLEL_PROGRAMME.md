@@ -102,7 +102,7 @@ All figures below are measured; none is an estimate.
 | Statistical phase, about 7000 captures | 493 s locally on 2 workers; CI 559–1356 s per platform |
 | Archive analysis scaling (387 captures, development container) | 1 worker 54.0 s; 2 workers 31.4 s; outcomes identical (indicative: measured under concurrent load) |
 | Owner i9 (64 GB) | **not measured**; `scripts/review/benchmark_scaling.py` measures it (`docs/governance/LOCAL_COMPUTE_ENVIRONMENT.md`) |
-| Research and specification wall time per workstream (C, D, E) | measured for this first parallel round; see §5 |
+| Research and specification time per workstream (C, D, E) | first round (§5): active agent time 22.2, 23.5 and 28.9 min; last workstream commit 39 min after launch, last integration merge 46 min after launch, including one session interruption |
 
 ## 4. Parallel versus sequential programme
 
@@ -140,4 +140,20 @@ Their results, wall times and integration commits are recorded in §6 when they 
 
 ## 6. Integration record
 
-*(Filled in by the integration authority as each workstream is merged.)*
+**Round 1.** The three workstreams started at 22:22 UTC on 2026-12-01, in worktrees created from `4d9e57a`. The server stopped once, about 10 minutes in. All three agents were resumed from their transcripts, and each re-checked its state.
+
+| Workstream | Branch commit(s) | Active agent time | Deliverables | Integration check | Merge |
+|---|---|---|---|---|---|
+| C, M2.4 | `95d9404`, `6aed748` | 22.2 min | `docs/M2_4_IMPLEMENTATION_PLAN.md` (564 lines); 6 scripts; 26 "Verified here" claims; 3 pre-declared checks failed and kept on record (ZL-3, FD-4a, FD-5) | adds files only; every script re-run by the integration authority, numeric results identical (only commit and runtime fields differ) | `135a364` |
+| D, M2.5 | `3f38e21` | 23.5 min | `docs/M2_5_IMPLEMENTATION_PLAN.md` (943 lines); 8 scripts; claims V1–V8 | the same; results identical | `4fe8c55` |
+| E, M2.6 | `5d61716` | 28.9 min | `docs/M2_6_IMPLEMENTATION_PLAN.md` (725 lines); 5 scripts; 19 claims | the same; results identical (timestamps only) | `3b5dac7` |
+
+**What the measurement shows.**
+- Active agent time totalled 74.6 min. Branch commits landed at 22:54:58, 22:56:06 and 23:01:22, so the round was complete 39 min after launch. The last integration merge followed at 23:08:17, 46 min after launch.
+- This does not prove that a single sequential session would have taken 74.6 min: agents and humans work at different rates, and the parallel round needed integration effort, as any parallel round would.
+- No production speed-up is claimed.
+
+**Integration findings.**
+- The agent of workstream C first tried to commit with git hooks disabled (`-c core.hooksPath=/dev/null`). The permission system refused it, and the agent then committed normally with hooks enabled. Workstream rules now state explicitly that hooks must not be bypassed.
+- Two web fetches by agents D and E waited for owner permission. E could not confirm two sources online: Brandt 2001's page numbers and the Kepler–Bessel primary source. Both are marked unconfirmed in its plan.
+- Contract proposals are consolidated, not adopted, in `docs/MATHEMATICAL_CONTRACTS.md` ("Pending proposals", P1–P13). Their open ownership questions converge on one decision: where the shared kernel and series references live (P11).

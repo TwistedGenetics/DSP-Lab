@@ -131,3 +131,27 @@ Workstreams C–E may write **research and verification scripts** (`scripts/rese
 - **[open]** The window for non-coherent line estimation in M2.3 (Hann versus Blackman-Harris, or a declared choice per plan).
 - **[open]** The degrees of freedom of the reference-based noise estimate in coloured noise.
 - **[open]** Uncertainty-budget structure (M2.10).
+
+## Pending proposals from workstreams C–E (first parallel round; for coordinated review, NOT adopted)
+
+These are the contract changes proposed in `docs/M2_4_IMPLEMENTATION_PLAN.md` (R17), `docs/M2_5_IMPLEMENTATION_PLAN.md` (N17) and `docs/M2_6_IMPLEMENTATION_PLAN.md` (R19). The integration authority consolidated them without adopting any. Where workstreams agree, the table says so. None takes effect until the independent reviewer and the owner have seen it.
+
+| # | Contract | Proposal | Proposed by | Consolidation note |
+|---|---|---|---|---|
+| P1 | C9 | One shared `REFERENCE_NOT_CONVERGED`, replacing per-milestone variants (`ALIAS_REFERENCE_NOT_CONVERGED` in M2.3 R7); one shared `RESOLUTION_INSUFFICIENT` | C, D, E | All three agree; it needs M2.3 R7 to change before M2.3 is authorised |
+| P2 | C9 | A registry of the new codes and statuses: `RESAMPLE_*` (C), M2.5 codes (D), `OSC_*` (E); reuse `collision_unresolved` for collisions between IMD products and folds | C, D, E | Collision-checked against `errors.py` and M2.3 R7 by each workstream; prefixed versus shared naming is open (E Q4) |
+| P3 | C3 | A shared *relative harmonic (shape) phase* ψ_k = arg c_k − k·arg c₁ in cosine phase, with the sine-phase offset (k−1)π/2 stated and never mixed | D, E | Same definition in both plans |
+| P4 | C3 | A common time origin for multirate outputs (output sample n at input time n·M/L), and a shared gain-and-delay alignment model | C, E | Compatible |
+| P5 | C2 | Residue-class plan rule for L/M conversion (T tones need u = N_in/M ≥ 2T + 2); the fold calculator accepts integer combinations m₁f₁ + m₂f₂; plans carry the device-realised rational frequency | C, D, E | Extends M2.3 §4.2; the M2.3 owner integrates it |
+| P6 | C10 | Convergence records state the smoothness class. Kinks and jumps need an a-priori tail bound or a closed form; successive differences alone are not accepted. A "certified bound" reference type (Taylor–Bernstein enclosure) is added | C, D | D observed that successive differences understated the hard-clip error by up to 2.2×; C certified stopbands to 8 × 10⁻⁴ dB |
+| P7 | new C14 | Discontinuity sampling convention: half-jump value in references; a device's own convention is declared and modelled | E (also M2.3 R3) | Consistent with M2.3 R3 |
+| P8 | C8 | Intervals use the covariance of the estimator actually used (sandwich), with the CRB reported as an efficiency ratio | E | E found the Hann-weighted M1 frequency fit at 2.3–2.6× the CRB, so CRB intervals would cover about 78–80 % |
+| P9 | C12 / C4 | Unit suffixes `_in_samples`, `_out_samples`, `_high_rate_samples`, `_db_per_db`, `_cents`; IMD fields name their reference (`_db_re_output_f2`) | C, D, E | Compatible |
+| P10 | C6 | Inter-harmonic bins of a multi-period record as a named noise source (2 degrees of freedom per bin), valid only after the time-variance test | D | — |
+| P11 | C13 | Ownership of the kernel spectra (ZOH, linear, Keys, Lagrange, windowed sinc) and the series references: one shared module (`reference/kernels.py` or `reference/series.py`) instead of `reference/aliasing.py` | C, D, E | All three raise it. Decision needed before M2.3 R2 is implemented |
+| P12 | C1 / C10 | Exact argument reduction for trigonometric references near π; a quadrature switch for kernel formulas that cancel near ν = 0 | E | Two reference bugs caught and fixed by E (R21) |
+| P13 | testing | Line checks are per line and relative to each line's level, not absolute | C | C found that an absolute tolerance misses wrong image locations at image level |
+
+Seed roots used in this round's research must be excluded from future calibration and held-out phases:
+- `0x4D325F35` (M2.5, V7);
+- `8688658170942165211` (M2.6, V-CRB).
