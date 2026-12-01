@@ -217,7 +217,11 @@ class Kernel:
         return self._spectrum(d)
 
     def _spectrum(self, d: float) -> np.ndarray:
-        S = self.K * np.exp(-1j * self.omega * d)
+        # Performance (cycle 3, profiled): the exponential is evaluated on the active bins only (K = 0 elsewhere, where
+        # the product is zero); values on the active bins are computed exactly as before.
+        S = np.zeros(self.K.size, dtype=np.complex128)
+        a = self.active
+        S[a] = self.K[a] * np.exp(-1j * self.omega[a] * d)
         if self.n % 2 == 0:
             S[-1] = self.K[-1] * math.cos(math.pi * d)
         return S
@@ -225,7 +229,9 @@ class Kernel:
     def derivative(self, d: float, k: int) -> np.ndarray:
         """One-sided spectrum of the k-th derivative of kappa_d with respect to d: (-j w)^k K e^{-j w d}; the real
         Nyquist term K cos(pi d) has the derivative K pi^k cos(pi d + k pi / 2)."""
-        S = self.K * (-1j * self.omega) ** k * np.exp(-1j * self.omega * d)
+        S = np.zeros(self.K.size, dtype=np.complex128)
+        a = self.active                        # performance: active bins only (K = 0 elsewhere)
+        S[a] = self.K[a] * (-1j * self.omega[a]) ** k * np.exp(-1j * self.omega[a] * d)
         if self.n % 2 == 0:
             S[-1] = self.K[-1] * math.pi ** k * math.cos(math.pi * d + k * math.pi / 2.0)
         return S
@@ -844,10 +850,17 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
 
     kern, h, search = kernel_for(ir, est)
     fit_info: dict[str, Any] | None = None
+    fit_wvec: np.ndarray | None = None
     if arrival_fit_weighting == "noise_weighted":
+        # The matching pursuit, its thresholds and the measured mismatch work on the reconstruction with the uniform
+        # fit; once the set of arrivals has converged, all their parameters are re-estimated jointly by the
+        # noise-weighted fit (final refinement). A weighted fit inside the pursuit leaves a larger time-domain
+        # residual next to an arrival than the uniform fit, which the pursuit then models and prunes again in a
+        # loop (development finding: a dispersive echo at 5 kHz reached the iteration limit, 0.2 s -> 23 s).
         q, fit_info = _fit_weights(ir, est, kern, noise)
         if q is not None:
-            kern = Kernel(kern.n, kern.K, kern.source, kern.beta, kern.masked_bins, fit_weights=q)
+            fit_wvec = kern.weights * q
+            fit_info["stage"] = "final joint refinement of the converged arrivals"
     mk = _model_kernel or kern
     n = kern.n
     circ = bool(ir.circular)
@@ -922,7 +935,8 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
     basis_cache: dict[tuple[float, int], tuple[np.ndarray, np.ndarray | None]] = {}
     own_lobe = np.arange(-hw, hw + 1)
 
-    def mismatch_one(i: int, cs: list[list[float]], r: np.ndarray, sig: np.ndarray) -> tuple[np.ndarray, dict]:
+    def mismatch_one(i: int, cs: list[list[float]], r: np.ndarray, sig: np.ndarray,
+                     report: bool = False) -> tuple[np.ndarray, dict]:
         """Measured model-mismatch envelope of modelled arrival i (configuration 6.0.0, F-M2.2-5). The local data of
         arrival i alone, e = r + the weaker modelled arrivals within +/- mw samples (they may be its model error), is
         fitted on t in [d_i - mw, d_i + mw] (every sample of the analysed buffer: the window models arrival i, it does
@@ -991,6 +1005,8 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             kd = kdil if variant != "sidelobes_as_arrivals" else np.where(np.abs(np.fft.fftfreq(n) * n) <= hw + 1,
                                                                             kdil, 0.0)
             out = np.maximum(np.fft.irfft(np.fft.rfft(mloc) * np.fft.rfft(kd), n), 0.0)
+        if not report:                         # performance: the reported diagnostics only at the end
+            return mm_scale * out, {}
         und = sum(z * se[k] * np.roll(env_k[k], c % n) for k in range(_MISMATCH_ORDERS))
         far = np.ones(n, dtype=bool)
         far[(c + own_lobe) % n] = False
@@ -1050,13 +1066,14 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             cl.append(li if li >= 0 else None)
         return {"occ": occ, "runs": runs, "label": lab, "anchor_cluster": cl}
 
-    def refine(cs: list[list[float]], R: np.ndarray, which: list[int], iters: int) -> np.ndarray:
+    def refine(cs: list[list[float]], R: np.ndarray, which: list[int], iters: int,
+               wvec: np.ndarray | None = None) -> np.ndarray:
         """Joint least-squares refinement of the listed arrivals (damped Gauss-Newton on amplitudes and fractional
         delays; integer-placed arrivals keep their delay). R is the residual spectrum; the error is
         sum_k w_k |R_k|^2 / N (Parseval). Converges when no delay moves by more than 1e-13 samples."""
         if not which:
             return R
-        wt = mk.fit_w / n
+        wt = (mk.fit_w if wvec is None else wvec) / n
 
         def contrib(params: list[list[float]]) -> np.ndarray:
             out = np.zeros_like(R)
@@ -1277,6 +1294,8 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             R = refine(cs, R, which, 8)
             if main_modelled:
                 main_anchor = cs[0][1]
+        if fit_wvec is not None and cs:
+            R = refine(cs, R, list(range(len(cs))), _REFINE_ITERS, wvec=fit_wvec)
         r = np.fft.irfft(R, n)
         if main_modelled:
             a0, d0 = cs[0]
@@ -1299,7 +1318,7 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
         dmask = np.isin(lay["label"], list(dense_lab)) if dense_lab else np.zeros(n, dtype=bool)
         modelled = ([[a0, d0]] if main_modelled else []) + [list(c) for c in others]
         tk = threshold_term(modelled, model_terms(modelled, r, sig)) if measured else km * comp_term(modelled)
-        mm_info = ([mismatch_one(i, modelled, r, sig)[1] for i in range(len(modelled))]
+        mm_info = ([mismatch_one(i, modelled, r, sig, report=True)[1] for i in range(len(modelled))]
                    if measured and variant != "disable" else None)
         td = dense_term(r, dmask)
         tb = background(r, sig, floor, d0)
