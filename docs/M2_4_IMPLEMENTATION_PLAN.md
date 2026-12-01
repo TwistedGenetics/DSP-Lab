@@ -1,0 +1,564 @@
+# M2.4 implementation plan: oversampling and resampling measurement (specification only)
+
+| | |
+|---|---|
+| Status | **Specification and research only** (Workstream C of owner directive 15, `docs/governance/reviews/2026-12-01_15_OWNER_ACCELERATED_PARALLEL_PROGRAMME.txt`). No M2.4 source code, lab case, configuration or fixture generator exists or may be written until M2.4 is separately authorised. M2.3 is specified but not implemented; M2.2 is at its closure checkpoint. |
+| Branch | `research/m2.4-resampling`, created from `4d9e57a`; worktree `/home/claude/wt/m2.4` |
+| Inputs read | `CLAUDE.md`, `AGENTS.md`, `docs/MATHEMATICAL_CONTRACTS.md` (C1–C13), `docs/M2_3_IMPLEMENTATION_PLAN.md` (§1–15 and Part B R1–R18), `docs/governance/HERITAGE_DSP_PROTECTION_POLICY.md`, `docs/M2_IMPLEMENTATION_PLAN.md` (M2.4 row), `docs/MEASUREMENT_MATHEMATICS.md` (M2.1), `docs/M2_2_IMPLEMENTATION_PLAN.md`, `docs/M2_BACKLOG.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/RESEARCH_LIBRARY.md`, `docs/LIMITATIONS_REGISTER.md`, `src/dsp_lab/errors.py` |
+| Verification | Scripts `scripts/research/m2_4/*.py` (committed at `95d9404`), results `results/research/m2_4/*.json`. Every result records the commit, Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1, `OMP_NUM_THREADS=1` and its runtime. The internal runtimes of the six scripts sum to 2.5 s on the shared two-CPU development machine. |
+| Scope source | `docs/M2_IMPLEMENTATION_PLAN.md` §8 (M2.4 row), directive 15 §3 (Workstream C), M2.3 R1 capability E boundary |
+
+Labels follow M2.3: **Established** marks a standard result with a cited source. **Proposed** marks an engineering choice of this plan that needs validation. **Verified here** marks a statement checked numerically in this cycle; the claim ID (for example `LM-1`) names the script and the JSON record. Notation:
+- fs_in, fs_out: input and output sample rates;
+- L/M: the reduced ratio fs_out/fs_in, with gcd(L, M) = 1;
+- fs_h = L·fs_in: the high (prototype) rate;
+- h: the prototype filter at fs_h, with taps on indices j₀ … j₀ + L_h − 1;
+- H(e^{jω}) = Σ_j h[j] e^{−jωj}, with ω in rad per high-rate sample;
+- ρ: the read increment in input samples per output sample (ρ = M/L for a converter, the pitch ratio for sample playback);
+- ν: normalised frequency in cycles per sample of the stated rate.
+
+## R1. Final scope and boundaries
+
+M2.4 **characterises** sample-rate converters and fractional-delay elements as linear periodically time-varying (LPTV) systems. Every result is an objective characterisation: values, uncertainty, identifiability, validity and trust. Profile evaluation (R13) is a separate, later layer.
+
+| Capability | In M2.4 | Boundary |
+|---|---|---|
+| A. Integer interpolation (↑L and anti-imaging filter), including hold (ZOH) and linear-interpolation upsamplers | passband, stopband, images by order, DC gain, prototype IR, latency, ringing | — |
+| B. Integer decimation (anti-alias filter and ↓M) | passband, stopband, decimation aliases, latency | aliasing *produced by a nonlinear source* before the decimator: M2.3 C |
+| C. Rational L/M conversion (polyphase), including 44.1 ↔ 48 kHz | as A and B; exact image and alias map (R3 REF-LM-MAP) | — |
+| D. Arbitrary-ratio conversion (continuous kernel, Farrow, asynchronous SRC as a black box) | ratio estimate, kernel recovery for a fixed kernel, images | clock drift between physical devices: M7 hardware |
+| E. Fractional-delay filters (Lagrange FIR, Thiran all-pass, Farrow, windowed-sinc FD) | magnitude, phase-delay and group-delay error against the declared delay; validity bandwidth; stability | — |
+| F. Oversampling round trips (↑L, process, ↓L), linear part only | latency, alignment, passband and stopband of the pair | the nonlinearity between the filters: M2.5, and its folds: M2.3 C |
+| G. Variable-rate playback (sampler pitch by rate): drop-sample (hold), linear, cubic (Keys or Hermite), Lagrange, windowed sinc; constant and time-varying ratio | pitch-dependent images and their folds, droop, latency | wavetable oscillators, mipmaps, frame morphing: M2.6 |
+| H. Dry/wet alignment of a resampled path against a dry path | alignment error, comb residual | echo detection: M2.2 |
+
+Quantities measured: passband ripple and droop, stopband attenuation per declared region, transition band, DC gain, image and alias levels with exact locations, prototype impulse response, latency and group delay (input-sample, output-sample and second units), pre- and post-ringing, dry/wet alignment, fractional-delay error, and pitch-dependent reconstruction artifacts.
+
+**Milestone boundaries.**
+
+| Milestone | Owns | M2.4 relation |
+|---|---|---|
+| M2.1 (accepted) | single-rate LTI transfer function, phase, group delay, impulse response, validity masks | M2.4 reuses it unchanged on three LTI objects: the recovered prototype at fs_h (R5.2), fractional-delay filters (R5.4) and round trips ↑L·H·G·↓L, which are LTI (PP-3). M2.1 refuses unequal rates (`RATE_MISMATCH`); M2.4 is the only path for them |
+| M2.2 (closure) | detection of secondary arrivals; classification of ringing as not-an-echo (`secondary._ringing`) | M2.4 measures the converter's own ringing from its prototype with the same pre/post definitions, and can declare the filter type to M2.2. It detects no echoes |
+| M2.3 (specified) | fold calculator, exact rational plans, line estimator, detection statistics, collision rules, classification E of resampling artifacts | M2.4 uses these primitives without re-specifying them (R2). M2.3 E *classifies* images and decimation aliases so they are never reported as aliasing; M2.4 *characterises* the converter and supplies the component map that E consumes |
+| M2.5 | nonlinear behaviour, including inside oversampled stages and ADAA | M2.4 supplies the measured or certified up/down filter responses; it does not measure the nonlinearity |
+| M2.6 | oscillator and wavetable quality (single-cycle tables, mipmaps, morphing) | the kernel mathematics is shared (one reference module, R2). M2.4 owns playback of recorded material and SRC; M2.6 owns oscillator metrics |
+| M2.10 | uncertainty budgets | M2.4 reports per-measurement intervals only (C8) |
+
+Out of scope: perceptual assessment; distortion of nonlinear or fixed-point converters, beyond reporting unexplained lines at the black-box level (M2.3 §7); product integration (M3, not authorised).
+
+## R2. Module boundaries and shared-primitive dependencies
+
+| Module (planned) | Responsibility | May import | Must not import |
+|---|---|---|---|
+| `dsp_lab/reference/resampling.py` | L/M component map, collision classes, polyphase index maps (prototype recovery), hold, linear and Dirichlet closed forms, Lagrange and Thiran closed forms (float and exact rational), Farrow matrices (centred variable), certified band figures (R3 REF-SPEC) | NumPy, standard library, `dsp_lab.reference.aliasing` (M2.3: fold calculator, kernel spectra) | `dsp_lab.analysis`, `dsp_lab.runner`, `dsp_lab.signals`, SciPy |
+| `dsp_lab/analysis/resampling.py` | plans for converter stimuli, line reading through `analysis/lines.py`, prototype recovery from impulse captures, band figures of a recovered prototype, model-consistency check, latency, ratio estimation, time-varying tracks, record | `analysis.lines` (M2.3), `analysis.transfer` and `analysis.impulse` (M2.1), `config`, `errors` | `dsp_lab.reference`, `dsp_lab.signals.resamplers` |
+| `dsp_lab/signals/resamplers.py` | mock converters, correct and defective, as direct time-domain sums (no FFT, no SciPy) | NumPy, standard library | analysis, reference |
+| `dsp_lab/runner/cases_m2_4.py` | lab cases LAB-RS-* | analysis, reference (expected values), policy | — |
+| `dsp_lab/runner/measurement_gate.py` (extension) | resampling validity conditions | analysis results only | analysis internals |
+| `scripts/m2_4/` | statistics archives, mutation fixtures, performance | all | — |
+
+**Shared primitives (used, not re-specified).**
+
+| Primitive | Owner (C13) | M2.4 use | Before M2.3 exists |
+|---|---|---|---|
+| Fold calculator, exact rational arithmetic (C2; M2.3 §2) | M2.3 `reference/aliasing.py` | REF-LM-MAP folds every high-rate component at fs_out | `scripts/research/m2_4/_common.py::fold_provisional`, labelled a **provisional research reference, not an accepted method**; research scripts only |
+| Frequency-selection procedure (M2.3 §4.2) | M2.3 | R5.1 adds the converter constraint (residue classes) | the rule is Verified here (LM-5); procedure unchanged |
+| Line estimator with covariance (C3, C8; M2.3 R5.2) | M2.3 `analysis/lines.py` | all line readings, including non-coherent and noisy | coherent DFT bins under C1, C3 and C4 (rectangular window, coherent plans only) in the research scripts |
+| Detection statistics: Rayleigh, Rice, F, union bound (M2.3 §5) | M2.3 | image and alias detection, upper bounds | none needed for the deterministic research checks |
+| Interpolation-kernel spectra (M2.3 R3 B) | M2.3 `reference/aliasing.py` | REF-KERNEL, REF-PLAYBACK | the Keys closed form is Verified here (KS-1) and proposed for deposit in the M2.3 module (R17) |
+| Transfer, IR, group delay, masks (M2.1) | `analysis/transfer.py`, `analysis/impulse.py` | prototype at fs_h, FD filters, round trips | — (accepted) |
+| Ringing statistics (M2.2) | `analysis/secondary.py` | definitions of pre/post energy, extent and main-lobe half-width | — (frozen) |
+| Convergence records (C10) | Workstream F | kernel quadrature, arbitrary-ratio references | records written by hand in the research JSON |
+| Validity, trust and gate (C9) | `runner/measurement_gate.py` | R7 statuses | — |
+| Profiles and finding classes | Heritage policy, evaluation layer | R13 | — |
+
+Import rules are enforced by tests (R9). The reference-to-reference import (`resampling` → `aliasing`) keeps one fold calculator.
+
+## R3. Independent references and their limits
+
+| ID | Reference | Type | Status | Applicability and limits |
+|---|---|---|---|---|
+| REF-POLY | Polyphase form y[n] = Σ_k x[k] h[nM − kL] ≡ zero-stuff by L, filter by h, keep every M-th sample | exact | Established (Bellanger et al. 1976; Crochiere and Rabiner 1981; Vaidyanathan 1990). **Verified here** PP-1: direct sum, stuff-convolve-decimate and `scipy.signal.upfirdn` agree to 4.4 × 10⁻¹⁶ relative over 7 ratios up to 160/147 | time-invariant prototype; finite taps |
+| REF-NOBLE | G(z^M) then ↓M ≡ ↓M then G(z); ↑L then G(z^L) ≡ G(z) then ↑L | exact | Established (Vaidyanathan 1990, 1993). **Verified here** PP-2 (4.1 × 10⁻¹⁶) | — |
+| REF-RT | ↑L, H, G, ↓L is LTI with taps p[m] = (h∗g)[mL] and P(e^{jω}) = (1/L) Σ_{k=0}^{L−1} Q(e^{j(ω−2πk)/L}), Q = HG | exact | Established (decimation identity; Crochiere and Rabiner 1981). **Verified here** PP-3 (2.0 × 10⁻¹⁴) | the round trip of a *linear* pair only |
+| REF-RT-LP | For symmetric h and g, p is symmetric (exact linear phase, delay (L_h + L_g − 2)/(2L) input samples) iff L divides L_h + L_g − 2, or p has one tap | exact | Proposed (derived here). **Verified here** PP-6: 0 disagreements in 2420 cases (L = 2…6; lengths 3…24). First run: 4 disagreements, all single-tap round trips; the rule was refined to include them | otherwise the group delay deviates; observed 3.7 × 10⁻⁴ samples for L = 4, lengths 63/65, with aliased terms at −97.2 dB |
+| REF-NYQ | Windowed sinc with cutoff 1/(2L) cycles per sample and centre tap 1 is Nyquist(L): h[c + mL] = 0 (m ≠ 0); Σ_{k} H(e^{j(ω−2πk/L)}) = L·h[c]·e^{−jωc}; the interpolator passes input samples unchanged | exact | Established (L-th band filters; Vaidyanathan 1993, record verified, chapter not re-read). **Verified here** PP-4 (2.0 × 10⁻¹³) | holds for any symmetric window; the half-band case is L = 2 |
+| REF-LM-MAP | For a real tone A cos(2πft + φ), the steady-state output holds exactly L real components g_i = f + i·fs_in (i = 0…L−1). Each has complex amplitude s_i = (A/L)·e^{jφ}·H(e^{j2πg_i/fs_h}) and is observed at the fold of g_i at fs_out: conjugated when the signed residual r < 0, real at DC or Nyquist, and summed coherently where folds coincide. Nothing else is present | exact (rational frequencies, float64 amplitudes) | Proposed (derived from REF-POLY and M2.3 §2–3). **Verified here** LM-1/2/3: six cases (2/1, 3/2, 2/3, 160/147, 147/160, a planned collision); max error 3.0 × 10⁻¹⁶ A on predicted bins, 1.5 × 10⁻¹⁶ A elsewhere, 6.2 × 10⁻¹¹ relative on lines ≥ 10⁻⁶ A | time-invariant polyphase converter; coherent periodic steady state |
+| REF-LM-FOLD2 | The two-stage fold (first at fs_h, then at fs_out, with net conjugation if exactly one residual is negative) equals the direct fold at fs_out, because M·fs_out = L·fs_in | exact | **Verified here** LM-4 (0 inconsistent components) | gives the labels: image order k from the fs_h fold, decimation fold m from the fs_out fold |
+| REF-LM-PLAN | Coherent design N_in = M·u, N_out = L·u. The L components of tone c occupy exactly the output bins ≡ ±c (mod u). Tones c₁, c₂ share a bin iff c₁ ≡ ±c₂ (mod u). A tone meets itself, DC or Nyquist iff 2c ≡ 0 (mod u) | exact | Proposed (derived here). **Verified here** LM-5: 0 disagreements in 53 679 direct checks (L, M ≤ 7, u ≤ 12) and in all six cases | consequence: T tones need u ≥ 2T + 2 (R5.1) |
+| REF-PROTO | Impulses at input positions covering every residue mod M give y[n] = h[nM − k₀L]; together they recover every tap of h | exact | Proposed (index map). **Verified here** PP-5: bitwise recovery, separate captures and one capture with spaced impulses (S ≡ 1 mod M, S·L > L_h), five ratios up to 160/147 | time-invariant prototype; outputs not re-quantised |
+| REF-ZOH | Hold by Q (h = ones(Q)): H = e^{−jω(Q−1)/2} sin(ωQ/2)/sin(ω/2). Image-to-intended ratio for image order k: \|sin(πν/Q)/sin(π(k ± ν)/Q)\|. Continuous limit: sinc(ν), ratio ν/(k ± ν) | exact | Established (ZOH; Oppenheim and Schafer 2010). **Verified here** ZL-1/2 (3.9 × 10⁻¹³), ZL-4 (3.2 × 10⁻¹⁶ against measured lines) | the continuous ratio deviates from the discrete device by 37–51 % at Q = 2…8 (ZL-4 record); the discrete form is the reference |
+| REF-LIN | Linear interpolation by Q (centred triangle, 2Q − 1 taps): H = (1/Q)(sin(ωQ/2)/sin(ω/2))², real; continuous limit sinc²(ν) | exact | Established. **Verified here** ZL-1/2. ZL-3x: the relative magnitude errors of both limits are exactly x/sin x − 1 and (x/sin x)² − 1, x = πν/Q (1.97 × 10⁻¹⁰). ZL-3o: order 2 where x ≤ 0.1 (deviation 1.0 × 10⁻³). The pre-declared ZL-3 (order within 0.05 for Q ≥ 8 up to ν = 2.6) **failed** (0.24): at x ≈ 1 the error is pre-asymptotic. It is kept as recorded | — |
+| REF-PLAYBACK | Playback of a periodic loop at a rational ratio ρ = P/Q with continuous kernel k_c (y[n] = Σ_m x[m] k_c(nρ − m)) is the L/M converter with L = Q, M = P and h[j] = k_c(j/Q) | exact | Established in continuous-kernel form (Smith, resampling home page; Ramstad 1984); the equivalence is **Verified here** ZL-5a (1.1 × 10⁻¹⁶, drop-sample and linear, ρ = 7/5, 3/8, 5/4) and ZL-5b (lines follow REF-LM-MAP, 3.3 × 10⁻¹⁶ A) | irrational or time-varying ρ: R5.7, R5.8 |
+| REF-POISSON | Q·Σ_t K(ν + tQ) = DTFT of k_c sampled at 1/Q (symmetric partial sums). It holds for the triangle exactly. For the hold it holds only with half-value end taps [½, 1, …, 1, ½], giving e^{−jπν} sin(πν) cot(πν/Q) | exact (sum), converged (partial sums) | Established (Poisson summation). **Verified here** ZL-6a (3.5 × 10⁻¹⁶), ZL-6b (2.1 × 10⁻⁵ at T = 2¹⁵, decreasing as 1/T), ZL-6c: the device hold ones(Q) differs from the half-value form by the factor 1/\|cos(πν/Q)\| (5.3 × 10⁻¹⁵) | **a sinc model of a discrete hold mispredicts images by up to 10.2 dB at Q = 2** and 0.08 dB at Q = 64 (tested ν). This is the M2.3 R3 discontinuity-sampling convention, made quantitative |
+| REF-KERNEL | Continuous spectra: hold e^{−jπν}sinc ν; triangle sinc²ν. Keys cubic with parameter a: K(ν) = 3/(πν)²[sinc²ν − sinc 2ν] + 2a/(πν)²[3 sinc²2ν − 2 sinc 2ν − sinc 4ν]. 4-point Lagrange: quadrature only | exact (closed forms); converged (Lagrange-4) | Keys kernel: Established (Keys 1981); its frequency response is analysed by Park and Schowengerdt 1983 (record verified, paper not read). The closed form above is **Verified here** KS-1 against Gauss–Legendre quadrature, a = −0.5, −0.75, −1 (5.8 × 10⁻¹³; converged at 32 nodes per unit piece) | observation: the closed forms vanish at the non-zero integers, and the Lagrange-4 quadrature gives \|K\| ≤ 1.5 × 10⁻¹⁵ at ν = 1, 2, 3 (partition of unity) |
+| REF-LAGRANGE | h[n] = Π_{k≠n}(D − k)/(n − k), n = 0…N; maximally flat at ω = 0 | exact | Established (Laakso et al. 1996). **Verified here** FD-1: equals the direct solution of the moment system Σ h[n] n^p = D^p (7.6 × 10⁻¹¹, N ≤ 8). FD-2: error ∝ ω^{N+1} (slope deviation ≤ 0.025). FD-3: odd N with D = N/2 is symmetric | float solve conditioning grows with N |
+| REF-THIRAN | H(z) = z^{−N}A(z^{−1})/A(z), a_k = (−1)^k C(N,k) Π_{n=0}^{N} (D − N + n)/(D − N + k + n); maximally flat group delay; stable for D > N − 1 | exact | Established (Thiran 1971; Laakso et al. 1996). **Verified here** FD-4x: equals the unique exact rational solution of the 2N × N Taylor system Σ_k a_k[(N − k)^p − (D + k)^p] = 0, p = 1…2N (consistent, rank N; N = 1…8, 32 cases, 0 mismatches). FD-4b: τ(0) = D (4.4 × 10⁻¹⁵); τ − D ∝ ω^{2N} (slope deviation ≤ 0.094). FD-4c: a₁ = (1 − D)/(1 + D). FD-4d: pole radius ≤ 0.9993 on the grid D ∈ (N − 1, N + 4], N ≤ 6 | the pre-declared float64 least-squares check FD-4a **failed** at N = 6 (1.0 × 10⁻⁶ against 10⁻⁸) through conditioning, with a residual at rounding level. Observed instability below N − 1: radius 1.23–1.47 at D = N − 1.3 |
+| REF-FARROW | Branch filters c[n, m] (coefficient of D^m in the Lagrange tap h_n(D)); output Σ_m D^m (c[·, m] ∗ x) by Horner's rule | exact | Established (Farrow 1988; Erup, Gardner and Harris 1993). **Verified here** FD-5x: exact rational identity (220 checks, N ≤ 8) | the pre-declared float64 check FD-5 (D ∈ [0, N], tolerance 10⁻¹³) **failed** for N ≥ 5 (2.4 × 10⁻¹² at N = 7). The centred variable d = D − N/2 gives 7.1 × 10⁻¹⁵ (observation). The reference uses the centred form |
+| REF-SPEC | Certified band figures of a declared FIR from its taps (R5.2): g = \|H\|² is a trigonometric polynomial of degree n = L_h − 1. Taylor expansion of order K − 1 at each grid point (derivatives by exact sums over the autocorrelation), with remainder (δ/2)^K n^K ‖g‖∞ / K! from Bernstein's inequality and ‖g‖∞ ≤ (Σ\|h\|)². This bounds g above and below on every grid cell | certified bound (proposed C10 type) | Bernstein's inequality: Established (Borwein and Erdélyi 1995). Procedure: Proposed. **Verified here** KS-2: encloses the Brent-refined extrema and an 8–64× denser grid; certificate − refined ≤ 8.3 × 10⁻⁴ dB (two designs, 129 and 2561 taps). The plain second-order bound on the same grid is only −42 dB re passband: useless for −100 dB stopbands | FIR only. The floating-point error of the grid sums is not yet in the bound (R16) |
+| Context | AES17-2020 has alias and image attenuation tests (§6.6.6, §6.6.7) and delay and group-delay measurements (§6.8), per the AES preview and table of contents | standard | cited only; not read in full; no method taken from it | — |
+
+Design formulas (Kaiser 1974 windows, equiripple designs) only generate fixture taps. They are never expected values: every expected value is computed from the declared taps.
+
+## R4. Fixtures
+
+Ground truth is exact (R3) or a converged reference with a C10 record. Production code is never its own reference. IDs are planned, not implemented. Mock converters are direct time-domain sums (`signals/resamplers.py`).
+
+**Correct converters.**
+
+| ID | Fixture | Ground truth |
+|---|---|---|
+| LAB-RS-001 | 2× half-band windowed-sinc interpolator (Nyquist(2)) | REF-NYQ (input samples preserved), REF-LM-MAP, REF-SPEC from taps |
+| LAB-RS-002 | 2× decimator with the same filter; tones above fs_out/2 | REF-LM-MAP (decimation aliases), REF-SPEC |
+| LAB-RS-003 | 4× Kaiser sinc, 129 taps (KS-2 design 1: stopband −99.900 dB, ripple 1.85 × 10⁻⁴ dB) | REF-SPEC certificate |
+| LAB-RS-004 | 3/2 and 2/3 polyphase | REF-LM-MAP, REF-LM-PLAN |
+| LAB-RS-005 | 160/147 and 147/160 (44.1 ↔ 48 kHz), 2561 taps | REF-LM-MAP (160 or 147 components per tone), REF-SPEC |
+| LAB-RS-006 | Round trips 2× and 4×, matched and mismatched filter lengths (integer, half-sample and quarter-sample latency) | REF-RT, REF-RT-LP |
+| LAB-RS-007 | Hold-by-Q upsampler, Q = 2, 4, 8, 64 | REF-ZOH (discrete form) |
+| LAB-RS-008 | Linear-interpolation upsampler | REF-LIN |
+| LAB-RS-009 | Playback at ρ ∈ {7/5, 3/8, 5/4} with drop-sample, linear, Keys a = −0.5 and Lagrange-4 kernels | REF-PLAYBACK, REF-KERNEL |
+| LAB-RS-010 | Lagrange FD, N = 1…7, D on a grid including D = N/2 | REF-LAGRANGE |
+| LAB-RS-011 | Thiran all-pass, N = 1…6, D ∈ (N − 1, N + 2] | REF-THIRAN (exact rational coefficients) |
+| LAB-RS-012 | Farrow (Lagrange, N = 3 and 5), constant D and D changing every sample | REF-FARROW (centred form) |
+| LAB-RS-013 | Arbitrary-ratio windowed-sinc kernel converter at an irrational ρ | continuous kernel spectrum, converged (C10) |
+| LAB-RS-014 | Time-varying ratio: linear and exponential glide, vibrato | declared read positions (exact local reference); instantaneous-frequency tracks (R5.8) |
+
+**Defective converters** (each must be rejected or flagged by the named check).
+
+| ID | Defect | Expected exposure |
+|---|---|---|
+| LAB-RS-N01 | Zero-stuffing without an anti-imaging filter | every image at the intended level (0 dB re intended; all components at A/L, exact) |
+| LAB-RS-N02 | Dry/wet compensation rounded to whole samples when the round trip has a half-sample latency (REF-RT-LP false) | alignment error 0.5 sample; null residual \|1 − e^{−jω/2}\| (exact) |
+| LAB-RS-N03 | Polyphase branches in the wrong order | lines off the REF-LM-MAP prediction; prototype recovery gives permuted taps |
+| LAB-RS-N04 | Gain normalisation missing (1/L or L) | passband error ±20·log₁₀ L dB |
+| LAB-RS-N05 | Decimator without an anti-alias filter | decimation aliases at full level |
+| LAB-RS-N06 | One prototype tap perturbed | certified stopband of the perturbed taps (REF-SPEC) |
+| LAB-RS-N07 | Thiran with D < N − 1 | unstable (FD-4d observation) → `NON_FINITE` or a stability flag |
+| LAB-RS-N08 | Farrow with one wrong coefficient | FD error against REF-FARROW at known D |
+| LAB-RS-N09 | Fixed-point rounding inside the converter | quantisation lines not explained by the linear map: `black_box_anomaly` |
+| LAB-RS-N10 | Ratio jitter (random read-position error) | `time_variance_exceeds_frame`, model inconsistency |
+| LAB-RS-N11 | Output length inconsistent with the declared ratio (dropped samples) | `LENGTH_MISMATCH` |
+
+**Negative controls** (no image, alias or anomaly may be reported): identity (L = M = 1); integer delay; a single-rate linear filter declared as 1/1; noise only; an exactly band-limited periodic resampler (DFT-domain, coherent periodic input), whose images are at rounding level; an intended tone inside the transition band (attenuated intended, not an image).
+
+**Heritage fixtures** (R13). No historical hardware claim is made. Each fixture implements a *documented model* that the owner supplies or approves.
+
+| ID | Fixture | Purpose |
+|---|---|---|
+| LAB-RS-H01 | Hold reconstruction (no anti-imaging filter) at a reduced playback rate | images characterised with the discrete hold form (REF-ZOH, REF-POISSON) |
+| LAB-RS-H02 | Drop-sample playback at ρ = 7/5 (pitch up) and 3/8 (pitch down) | pitch-dependent folded images from the documented model |
+| LAB-RS-H03 | Linear-interpolation playback | as H02 |
+| LAB-RS-H04 | One capture of H01 evaluated under P1 and P3 | identical values, different verdicts |
+| LAB-RS-H05 | Playback with a declared bit depth | joint with the M2.3 C quantiser references |
+
+## R5. Numerical algorithms
+
+### R5.1 Frequency plans for converters (extends M2.3 §4.2)
+
+1. Coherent periodic design: an input loop of N_in = M·u samples, with output period N_out = L·u. Tone c (input bin) has f = c·fs_in/N_in. Every component of REF-LM-MAP lies on an output bin (Verified here: LM-1 needs this; the script raises on a non-integer bin).
+2. **Residue-class constraint (REF-LM-PLAN).** Each tone takes one class pair {c, −c} mod u. Pairs must be distinct. Classes with 2c ≡ 0 (mod u) are excluded unless a self-collision, DC or Nyquist component is intended. With T tones, u ≥ 2T + 2, so N_in ≥ M(2T + 2).
+   - Finding F-LM-1 (Verified here): an unplanned two-tone stimulus for 147/160 (tones 401 and 601 of 1280; u = 8; both ≡ 1 mod 8) put every component of the second tone in a bin of the first (147 shared bins). The coherent prediction stayed exact (LM-1); the contributions were simply not separable.
+3. Settling: with a periodic loop the steady state is exact once the prototype has filled. In captures, discard ⌈L_h/L⌉ input samples (the prototype span) plus the device's declared latency. The record states the rule used.
+4. Record the exact rational table per component: (tone, i, g_i, fs_h fold (m_h, r_h), fs_out fold (m, r), image order k, class, bin, predicted amplitude where h is declared).
+5. The DC and Nyquist bins are real coefficients (M2.3 §2.3). The planned collision of LM-5 case 6 put one component exactly at the output Nyquist frequency; its real-bin prediction was exact.
+6. Otherwise `RESAMPLE_PLAN_INFEASIBLE`, with the best u found.
+
+### R5.2 Band figures: two routes and their consistency
+
+- **Route A, prototype (time-invariant polyphase converters).**
+  1. Impulse captures covering every residue mod M (REF-PROTO): M captures, or one capture with spacing S ≡ 1 (mod M), S·L > L_h. Each impulse must keep the device in its linear range.
+  2. The recovered h at fs_h is analysed with M2.1 (IR, transfer, group delay).
+  3. Band figures come from REF-SPEC on the recovered taps:
+     - passband ripple: certified max − min over the declared passband;
+     - stopband: certified peak per declared region;
+     - DC gain: Σh/L, exact;
+     - transition band: root-finding on refined g for the declared levels.
+  4. Brent refinement of the 32 largest grid extrema gives the point estimate; the certificate gives the bound.
+- **Route B, lines (any converter).** Plan per R5.1 and read complex lines with the M2.3 line estimator.
+  - Effective response on the input time axis: H_eff(f) = c_out(f)/c_in(f) = H(e^{j2πf/fs_h})/L for the intended component.
+  - Image and alias levels per component, relative to the intended line.
+- **Consistency (Proposed).** Every route-B line is compared with its REF-LM-MAP prediction from the route-A taps, per line and in relative terms (see R10 F-LM-2).
+  - Agreement within `max_model_inconsistency_rel`: `polyphase_model_consistent`, and the route-A figures are reported.
+  - Otherwise `polyphase_model_inconsistent`: route-A figures are withheld and route-B figures are reported with status.
+- **Ripple from tones alone is a lower bound** (Verified here KS-3: 16 passband tones gave 8.1 × 10⁻⁵ dB against a certified 1.85 × 10⁻⁴ dB for design 1). A tone-only ripple carries the status `band_figure_tone_sampled`.
+- **Noisy captures.** With per-tone simultaneous intervals [ℓ_k, υ_k] of \|H_k\| in dB (Bonferroni over K tones, from the line estimator's covariance), the ripple interval is [max(0, max_k ℓ_k − min_k υ_k), max_k υ_k − min_k ℓ_k] (Proposed).
+
+### R5.3 Image and alias measurement
+
+1. Predict the full component table (R5.1 step 4). The classes are exclusive:
+   - `intended`: k = 0, m_d = 0;
+   - `decimation_alias`: k = 0, m_d ≠ 0;
+   - `image`: k ≠ 0, m_d = 0;
+   - `folded_image`: k ≠ 0, m_d ≠ 0.
+2. Detection per predicted line uses the M2.3 thresholds (Rayleigh for unknown phase; known-phase Gaussian where the declared prototype fixes the phase). The level comes with a confidence interval (Rice inversion at low SNR) or, when undetected, an **upper bound** (`below_noise_floor`, `stopband_upper_bound_only`).
+3. Collisions are coherent sums with conjugation and are not separable from one steady state (M2.3 §3.3): `collision_unresolved`, with the contributor list. A planned collision (LM case 6) is the test vehicle.
+4. Stopband attenuation from lines is the worst image or alias with its upper confidence bound. Claims of the form "at least X dB" use upper bounds only.
+5. Content not in the table is a black-box anomaly (M2.3 §7). It is never added into image or alias totals.
+
+### R5.4 Fractional-delay and group-delay error
+
+The FD filter is single-rate LTI, so the M2.1 transfer estimate applies.
+- Reported against the declared delay D:
+  - magnitude error \|H\| − 1;
+  - phase-delay error τ_p(ω) − D, with τ_p = −arg H/ω on unwrapped valid segments;
+  - group-delay error τ_g(ω) − D (M2.1 methods and error components E2);
+  - validity bandwidth: the largest ω_v with \|τ_g − D\| ≤ ε and \|\|H\| − 1\| ≤ ε_m on [0, ω_v].
+- Expected values come from REF-LAGRANGE, REF-THIRAN (exact rational coefficients converted once to float64) and REF-FARROW (centred form).
+- Thiran: the pole radius is reported; D ≤ N − 1 is flagged.
+- A delay that changes every sample is not a transfer function. It is checked sample by sample against REF-FARROW with the declared D sequence, or at the black-box level.
+
+### R5.5 Latency and alignment
+
+- **Units.** A prototype group delay τ_h (fs_h samples) is τ_h/L input samples, τ_h/M output samples, and τ_h/fs_h seconds.
+- **Time origin (proposed C3 extension, R17).** Output sample n is placed at input time n·M/L, and output time 0 coincides with input time 0. H_eff then carries the converter latency in its phase.
+- **Measured latency:**
+  - from the phase slope of H_eff over the passband (route B), or from the recovered prototype (route A, M2.1 group delay);
+  - declared and measured latency are reported separately;
+  - from periodic data the latency is known only modulo the loop period (`latency_modulo_period`; M2.1 LAB-M2-001 rule; `LATENCY_AMBIGUOUS` reused).
+- **Round trips (REF-RT, REF-RT-LP).**
+  - Latency (τ_up + τ_down)/L input samples. It is exactly linear-phase iff L divides L_h + L_g − 2.
+  - Observed (PP-3): 15.5 samples for 2×, 31/33 taps, which is not an integer.
+- **Dry/wet alignment.**
+  - The misalignment δ is the difference of the two paths' latencies, estimated as a fractional delay by the phase slope of the wet/dry ratio.
+  - The predicted null residual is \|1 − g·e^{−jωδ}\|, with g the passband gain ratio.
+  - Integer rounding of a fractional latency is LAB-RS-N02.
+
+### R5.6 Ringing
+
+From the recovered or declared prototype at fs_h, with the M2.2 definitions (pre and post outside the main lobe, energies relative to the main arrival, extent above the floor):
+- pre- and post-ringing energy;
+- extent;
+- the pre/post ratio.
+
+Exact values come from the declared taps. M2.4 never classifies ringing as an echo, and M2.2 never characterises the converter.
+
+### R5.7 Arbitrary and undeclared ratios (Proposed)
+
+1. **Ratio estimate.** ρ̂ = f_in/f_out comes from a coherent intended line, with its uncertainty from the line estimator. A rational P/Q with Q ≤ `max_ratio_denominator` consistent with ρ̂ within its interval is reported as a candidate, never as a fact. Otherwise the converter is treated as arbitrary-ratio (`RESAMPLE_RATIO_UNDETERMINED` only if not even ρ̂ is resolvable).
+2. **Kernel recovery by phase scattering** (fixed-kernel converters). Impulses at many input positions m₀ give samples k_c(nρ − m₀ + φ₀). These positions fill [support] densely for irrational ρ. The scattered samples are sorted, and their spectrum is computed by quadrature with a convergence record (C10). Consistency is checked against route-B lines.
+3. Adaptive asynchronous converters, whose kernel or ratio drifts, are characterised at the black-box level: ratio track, intended response, unexplained lines.
+
+### R5.8 Time-varying ratio (pitch-dependent reconstruction artifacts)
+
+- **Frame condition.** The ratio change within an analysis frame must be below `max_ratio_drift_per_frame`. Otherwise the status is `time_variance_exceeds_frame` (M2.3).
+- **Tracks.** For playback of a tone at ν (cycles per input sample) at ratio ρ(t):
+  - intended at ρ(t)·ν;
+  - image of order k at the fold of ρ(t)(ν + k), level \|K(ν + k)/K(ν)\| (REF-KERNEL);
+  - slope d f_out/dρ = (ν + k)·sign(r). This is the converter analogue of the M2.3 §2.2 sweep-slope test. It separates image orders from each other, and from harmonics of a nonlinear source (which move as hν).
+- **Declared read positions.** When the device declares its read-position sequence, the exact local reference is the kernel evaluated at those positions (REF-PLAYBACK without the rational restriction). Without it, the result is at the black-box level.
+
+### R5.9 Gate conditions (orchestration layer)
+
+Claims are withheld (C9) when:
+- the ratio declaration and the lengths disagree;
+- the plan is infeasible;
+- the polyphase model is inconsistent (route-A figures);
+- phase coverage is insufficient (route A);
+- the frame condition fails;
+- a reference is not converged.
+
+## R6. Statistical validity criteria
+
+- **Where statistics apply.** Deterministic software renders are checked against exact references with a-priori rounding tolerances (as M2.1). Statistics apply to:
+  - noisy captures (hardware loopback; dithered or re-quantised outputs);
+  - detection and upper bounds of near-floor images and aliases;
+  - false reports on negative controls;
+  - interval coverage of image levels, ripple intervals and delays.
+- **Pre-registration.**
+  - Criteria, sample sizes and analysis scripts are frozen before calibration (M2.2 cycle-3 procedure: freeze record with configuration and script hashes; the held-out phase refuses to run on a mismatch).
+  - Calibration and held-out `SeedSequence` roots are derived from the freeze commit (Proposed: the first 8 bytes of SHA-256 of `"DSP-Lab M2.4 <phase> " + commit`).
+  - Excluded roots: every root recorded as spent by M2.2, every root registered by M2.3, and the research seeds of this cycle (2026120401, 2026120402).
+  - Held-out results are inspected once and never re-presented as fresh evidence.
+- **False reports** (per control family): one-sided Clopper–Pearson 95 % upper bound below 1 %.
+  - Verified here ST-1: zero failures need n ≥ 299.
+  - ST-2 power when the true rate is 0.1 %, P(pass):
+
+    | n | Largest count of false reports still passing | P(pass) at a true rate of 0.1 % | at 0.3 % |
+    |---|---|---|---|
+    | 299 | 0 | 0.741 | 0.407 |
+    | 500 | 1 | 0.910 | 0.558 |
+    | 1000 | 4 | 0.996 | 0.816 |
+    | 2000 | 12 | 1.000 | 0.991 |
+
+  - Proposed n = 1000 per family.
+- **Coverage** of nominal 95 % intervals: the central 99 % binomial acceptance band, Verified here ST-3: 931–967 of 1000 (462–487 of 500; 1874–1924 of 2000).
+- **Detection:** Pd within the Marcum-Q interval at pre-registered SNRs (M2.3 R6).
+- **Delay estimates:** bias and spread against the Cramér–Rao bound (as M2.2 LIM-79 practice).
+- **Cross-platform:** 0 outcome differences on one archive (R12).
+
+## R7. Error codes and statuses (proposed)
+
+Checked against `src/dsp_lab/errors.py` and M2.3 R7: no collision.
+
+**Exceptions** (the measurement cannot be made):
+
+| Code | Meaning |
+|---|---|
+| `RESAMPLE_RATIO_INVALID` | declared fs_in, fs_out or L/M not positive, not rational where required, or inconsistent with each other |
+| `RESAMPLE_PLAN_INFEASIBLE` | no plan satisfies R5.1 within the declared limits |
+| `RESAMPLE_PHASE_COVERAGE_INSUFFICIENT` | route A without impulses on every residue mod M |
+| `RESAMPLE_RATIO_UNDETERMINED` | the ratio of an undeclared converter cannot be resolved |
+
+Reused: `LENGTH_MISMATCH`, `RATE_MISMATCH`, `NON_FINITE`, `TOO_SHORT`, `BAD_ARGUMENT`, `BAD_THRESHOLD`, `CONFIG_INVALID`, `NOT_APPLICABLE`, `LATENCY_AMBIGUOUS`, `NON_STATIONARY`, `RANK_DEFICIENT`, `ILL_CONDITIONED`; from M2.3: `ALIAS_REFERENCE_NOT_CONVERGED` (generalisation proposed, R17) and `PROFILE_UNDEFINED`.
+
+**Statuses** (the measurement is made):
+
+| Status | Meaning |
+|---|---|
+| `intended`, `image`, `decimation_alias`, `folded_image` | component class (R5.3) |
+| `polyphase_model_consistent` / `polyphase_model_inconsistent` | route A against route B |
+| `prototype_recovered` / `prototype_not_recoverable` | route A outcome |
+| `band_figure_certified` / `band_figure_tone_sampled` | REF-SPEC bound, or a tone-only lower bound |
+| `stopband_upper_bound_only` | no line detected in a stopband region |
+| `ratio_time_varying` | ratio not constant over the capture |
+| `latency_modulo_period` | latency from periodic data |
+| reused from M2.3 | `collision_unresolved`, `not_identifiable`, `black_box_anomaly`, `below_noise_floor`, `time_variance_exceeds_frame`, `reference_limited` |
+
+**Precedence:** input validity > configuration > ratio declaration > plan > reference > model consistency > resolution > statistics.
+
+## R8. Configuration keys (proposed for a later candidate version)
+
+The version number is not fixed here; M2.3 proposes 8.0.0. Every earlier version stays byte-identical. The candidate is not the default and needs owner approval.
+
+- **`measurement_validity.resampling`:**
+  - `false_alarm_probability` (or the shared M2.3 key, if centralised);
+  - `max_model_inconsistency_rel`;
+  - `min_phase_coverage_fraction` (1.0);
+  - `max_ratio_drift_per_frame`;
+  - `max_ratio_denominator`;
+  - `ripple_confidence_level`, `stopband_confidence_level`;
+  - `certificate_max_gap_db`;
+  - `reference_margin_db` and `reference_tolerance_ratio` (shared with M2.3: 20 dB, 10×).
+- **`method_defaults.resampling`:**
+  - `route` (`prototype`, `lines`, `both`);
+  - `max_tones`, `max_analysis_length`, `settle_policy`;
+  - `certificate_grid_cells_per_lobe` (G ≥ c·n), `certificate_taylor_order` (6), `refinement_candidates` (32);
+  - `impulse_spacing_policy`, `group_delay_method` (M2.1);
+  - `kernel_scatter_bins`, `frame_length`.
+- **`product_acceptance.profiles`:** the M2.3 P1–P4 block, with resampling entries added as owner-approvable data:
+  - P1: the draft SRC targets of `ACCEPTANCE_CRITERIA.md` (< 0.01 dB ripple, ≥ 100 dB stopband in defined bands; draft, not approved);
+  - P2/P3: model-conformance tolerances;
+  - P4: per character specification.
+
+Profiles are read only by the evaluation layer. Gate and orchestration constants are not measurement configuration (C11).
+
+## R9. Test architecture
+
+| Layer | Content |
+|---|---|
+| `tests/analytic` | Each Verified-here claim becomes a test against the planned reference module: REF-LM-MAP against brute force and direct-sum converters; the REF-LM-PLAN exhaustive check; REF-POLY and REF-NOBLE against `scipy.signal.upfirdn` (tests only); REF-RT-LP exhaustive; REF-ZOH, REF-LIN and REF-POISSON; Lagrange and Thiran exact rational; Farrow exact; Keys against quadrature; REF-SPEC against dense grids |
+| `tests/negative` | LAB-RS-N01…N11; mutation counterexamples (R10); contract-level tests where classification cannot expose a mutation |
+| `tests/integration` | LAB-RS cases end to end; profile layer (identical values under P1–P4); gate conditions; identical-input cross-platform comparison; retained compact fixtures |
+| Independence | Import-graph tests, as `tests/analytic/test_transfer_reference.py`: `reference/resampling.py` imports only NumPy, the standard library and `reference.aliasing`; `analysis/resampling.py` imports neither `reference` nor `signals.resamplers`; `signals/resamplers.py` uses no FFT and no SciPy |
+| Statistics | `scripts/m2_4/` generate-once archives with stored stimuli (R12) |
+
+## R10. Mutation strategy
+
+Each mutation needs a targeted deterministic counterexample, or a contract-level test with an independent expected value. An unexposed mutation is reported, never claimed.
+
+| Mutation | Counterexample | Evidence |
+|---|---|---|
+| Fold at fs_in instead of fs_out | any up-conversion, with a **per-line relative** comparison | **F-LM-2:** with good prototypes the absolute error is only the image level (4.3 × 10⁻⁶ A at 2/1, 1.3 × 10⁻⁴ A at 3/2, 4.6 × 10⁻⁵ A at 160/147), invisible at a 10⁻³ A tolerance. The per-line criterion exposes it in every case (LM-6) |
+| Power sum instead of coherent sum | a planned collision (LM case 6) | 2.6 × 10⁻² A absolute, 0.31 per line; not applicable without a collision |
+| 1/L omitted | any L > 1 | passband error 20·log₁₀ L |
+| Sinc model of a discrete hold | Q = 2 hold | up to 10.2 dB image error (ZL-6c) |
+| Continuous hold ratio ν/(k ± ν) at small Q | Q = 2…8 | 37–51 % ratio error (ZL-4 record) |
+| Ripple from tones only | KS-2 design 1 | tone ripple 8.1 × 10⁻⁵ dB against certified 1.85 × 10⁻⁴ dB (KS-3) |
+| Stopband from the grid maximum without refinement or certificate | contract-level | the grid peak is below the true peak by construction; enclosure test (KS-2a) |
+| Prototype phases misassigned (k₀L mod M sign) | REF-PROTO | permuted taps, bitwise mismatch |
+| Two-stage fold sign error | LM-4 | inconsistent conjugation |
+| Latency in output instead of input samples | any L ≠ M | factor M/L |
+| Integer-rounded dry/wet compensation | LAB-RS-N02 | 0.5-sample misalignment |
+| Thiran coefficient sign or D offset | REF-THIRAN exact | τ(0) ≠ D |
+| Lagrange delay origin (from the centre instead of the first tap) | REF-LAGRANGE | delay error N/2 |
+| Ratio-slope test disabled | LAB-RS-014 | image orders misclassified |
+| Unexplained lines added to image totals | LAB-RS-N09 | contract-level |
+| Profile changes a measured value | LAB-RS-H04 | contract-level (M2.3 R10) |
+
+Lesson for the test design: line-level checks compare **each predicted line relative to its own level**, not only relative to the intended amplitude.
+
+## R11. Computational complexity
+
+| Step | Cost |
+|---|---|
+| Component map, T tones | O(T·L) exact rational folds |
+| H at all components | direct sums O(T·L·L_h). Alternatively one FFT of h on the grid of L·N_in points, on which every g_i/fs_h lies: O(L·N_in·log(L·N_in)) |
+| Line reading, coherent | O(N_out log N_out); non-coherent per M2.3 §8 |
+| Mock converter (fixture generation) | O(N_out·L_h/L) |
+| Prototype recovery | M captures of O(L_h/M + guard) samples each: O(L_h) in total |
+| Certificate | K FFTs of size G ≥ c·n: O(K·G log G); refinement O(R·n) per candidate |
+| Kernel scatter | O(S log S) for S samples |
+| Memory | O(G) for the certificate; O(N_out) for lines |
+
+The measured script runtimes in `results/research/m2_4/*.json` (0.08–1.3 s each) are research-script timings on a shared machine. They are not analyser performance figures.
+
+## R12. Cross-platform validation
+
+As M2.2 cycle 3 and M2.3 R12:
+- one generate-once archive with per-array SHA-256;
+- **stimuli, declared taps and device outputs are stored** (direct sums may round differently across platforms: LIM-98);
+- exact rational plans are stored as `p/q` strings;
+- analysis on macOS ARM64, Windows x64 and Linux x64, comparing outcomes and values within stated tolerances.
+
+Prototype recovery is bitwise within one process (PP-5). Across platforms, recovered taps are compared within tolerance.
+
+## R13. Heritage DSP Protection Policy
+
+- **Separation.** The characterisation record (R5) is profile-independent. Evaluation applies the declared profile afterwards. LAB-RS-H04 proves that the values are identical under P1–P4.
+- **P1 Reference / High Fidelity.** Upper bounds against the draft SRC targets (not owner-approved).
+- **P2 / P3 Heritage.**
+  - The reference is the *documented model* of the engine (kernel, hold or interpolation, rate model, bit depth) and its approved baseline, not an ideal converter.
+  - Images, droop, imaging folds and limited bandwidth are characterised, not limited.
+  - A finding arises only from deviation from the documented model or from the genuine-defect criteria.
+  - Model conformance compares measured lines with REF-PLAYBACK predictions from the declared kernel, with owner-approvable tolerances.
+  - The model must be the one the engine implements. A continuous sinc model of a discrete hold mispredicts images by up to 10.2 dB at Q = 2 (ZL-6c), which would create false findings.
+- **P4 Creative / Character.** Conformance to the character specification.
+- **Finding classes** per the policy §3. An undocumented vintage behaviour is an *unverified emulation characteristic*.
+- **No automatic fix recommendations.** M2.4 reports never recommend band-limiting, oversampling, a longer prototype, better interpolation or dithering for an engine under P2 or P3. Such options appear only as *optional improvement*, flagged as a protected change.
+- **Products.** The held `PRV_DSP_CRAFTY_SRC` is not evaluated here, and no product repository is read or changed. Reference measurements of protected engines need M3 and owner authorisation.
+
+## R14. Dependencies
+
+| Item | Depends on | Can proceed now |
+|---|---|---|
+| `reference/resampling.py`: REF-POLY, NOBLE, RT, RT-LP, NYQ, PROTO, ZOH, LIN, POISSON, LAGRANGE, THIRAN, FARROW, SPEC | NumPy only | **yes** (specification and research now; production after authorisation) |
+| REF-LM-MAP and REF-LM-PLAN in production | M2.3 fold calculator (`reference/aliasing.py`) | research only, with the provisional stand-in |
+| REF-KERNEL in production | M2.3 kernel spectra module (deposit of the Keys form, R17) | research only |
+| Route B and detection statistics | M2.3 `analysis/lines.py` and §5 statistics | coherent deterministic checks now; noisy checks after M2.3 |
+| Route A analysis, FD error, round trips | M2.1 (accepted) | yes, after authorisation |
+| Ringing values | M2.2 definitions (frozen) | yes |
+| Convergence records | Workstream F (C10) | hand-written records now |
+| Profiles | owner approval of P1–P4 and their resampling entries | no |
+| Uncertainty budget | M2.10 | no |
+
+**Critical path:** M2.3 `reference/aliasing.py` → M2.3 `analysis/lines.py` → M2.4 `analysis/resampling.py` (route B, detection). Route A, the FD references and the certificate do not wait for M2.3.
+
+## R15. Implementation sequence and proposed acceptance criteria
+
+**Sequence** (after authorisation; each step a reviewable checkpoint):
+1. `reference/resampling.py` with analytic tests (R9), porting the Verified-here claims.
+2. Mock converters, correct and defective (`signals/resamplers.py`).
+3. Route A: prototype recovery, M2.1 analysis at fs_h, certificate.
+4. FD error analysis (R5.4) and round trips (R5.5).
+5. Route B with the M2.3 line estimator (after M2.3 steps 1–2).
+6. Image and alias detection, collisions, upper bounds.
+7. Arbitrary and time-varying ratios.
+8. Gate conditions, profile layer and finding classes.
+9. Mutation suite.
+10. Configuration candidate.
+11. Pre-registration, calibration, freeze, held-out, cross-platform run.
+12. Completion report and independent review.
+
+**Proposed acceptance criteria** (to be pre-registered):
+1. Every exact component of the fixtures is found with the correct class, (k, m, sign r) and bin. Levels lie within their CI (coverage 95 % ± binomial band) or below a reported upper bound.
+2. Route A recovers every declared prototype exactly (deterministic fixtures). Certified band figures enclose the refined values with a gap ≤ `certificate_max_gap_db`, and agree with route B (`polyphase_model_consistent`) on every correct converter.
+3. Every defective converter LAB-RS-N01…N11 is rejected or flagged by its named check.
+4. Negative controls: one-sided CP upper bound of false image, alias or anomaly reports < 1 % per family (pre-registered n). No image or alias reported for the identity, delay, single-rate filter or band-limited resampler controls.
+5. FD error curves match REF-LAGRANGE, REF-THIRAN and REF-FARROW within a-priori rounding tolerances; latency in all three units; dry/wet misalignment within its CI.
+6. Collisions: 100 % reported as not separable.
+7. Profile separation: identical characterisation under P1–P4.
+8. Mutations: every R10 mutation exposed, or justified at contract level.
+9. Cross-platform: 0 outcome differences on identical archived inputs.
+10. M1, M2.1 and M2.2 results and the default configuration unchanged.
+
+## R16. Expected limitations
+
+- **The model is LPTV.** No single transfer function exists. Route A needs a time-invariant polyphase structure. Adaptive asynchronous converters are characterised at the black-box level only.
+- **Separable multitone plans need long loops** for large M: u ≥ 2T + 2, so N_in ≥ M(2T + 2). For 147/160 with 32 tones, N_in ≥ 10 560.
+- **Stopbands below the noise or quantisation floor** are reported as upper bounds, not values.
+- **REF-SPEC covers FIR prototypes only.** IIR prototypes (for example recursive half-bands) need a rational-function bound, not specified here. The certificate does not yet include an explicit term for the floating-point error of the grid sums. Proposed: add ε·log₂G·Σ\|k^m r_k\| per derivative.
+- **Float64 conditioning of some references:**
+  - the monomial Taylor system for Thiran (FD-4a failed at N = 6);
+  - the monomial Farrow form for N ≥ 5 (FD-5 failed).
+
+  The references therefore use exact rational coefficients and the centred Farrow variable.
+- **Undeclared ratios.** A rational candidate is never a proof of the converter's internal ratio.
+- **Time-varying ratios** faster than the frame condition are not identifiable.
+- **Nonlinear and fixed-point converters:** their extra lines are black-box anomalies. Their mechanism is M2.5.
+- **Heritage models:** historical accuracy is not established without independent evidence (the policy §5).
+- **Research numbers** come from one machine and one library set. The scripts are not tests and do not replace the R9 suite.
+- **Perceptual relevance** is not assessed.
+
+## R17. Proposed contract changes (for coordinated review; `MATHEMATICAL_CONTRACTS.md` not edited)
+
+1. **C2:** add REF-LM-PLAN as a shared plan constraint for any multirate stimulus, owned with the M2.3 frequency-selection procedure.
+2. **C3:** for multirate outputs, output sample n is at input time n·M/L, and both time origins coincide. Line phases and H_eff are referenced to that common origin.
+3. **C12:** unit suffixes `_in_samples`, `_out_samples`, `_high_rate_samples` (and `_s`) wherever a delay crosses rates.
+4. **C9:** register the R7 codes and statuses in the shared registry. Generalise `ALIAS_REFERENCE_NOT_CONVERGED` to `REFERENCE_NOT_CONVERGED`, or add an M2.4 variant.
+5. **C10:** add **certified bound** (REF-SPEC) as a reference type next to exact and converged, with its own record (grid, order K, remainder, gap).
+6. **C13:** new shared primitives in `reference/resampling.py` (owner: M2.4; users: M2.3 E, M2.5 oversampling, M2.6 table readout at rational increments): the L/M component map, prototype recovery index maps and certified band figures. Deposit the verified Keys closed form in the M2.3 kernel-spectra module.
+7. **Testing contract** (C4/C9 note): line-level comparisons are per line and relative (F-LM-2).
+
+## R18. Open questions
+
+1. Who owns the kernel spectra: M2.3 (`reference/aliasing.py`, as R2 of M2.3 says), or a shared `reference/kernels.py` used by M2.3, M2.4 and M2.6?
+2. Is the common time origin of R17.2 acceptable for every product adapter (M3), including devices that report a non-zero start phase?
+3. Default passband and stopband declarations when a device declares none. Proposed: no default; evaluation needs a declaration, and characterisation reports figures per declared region only.
+4. Should IIR prototype certification (R16) be in M2.4 or deferred?
+5. Does the owner want dry/wet alignment targets per profile, or alignment reported as characterisation only?
+6. For heritage engines: who supplies the documented playback model (kernel, rate model, bit depth), and in what form?
+7. Is `RESAMPLE_RATIO_UNDETERMINED` an exception or a status, given that a black-box ratio track is still useful?
+
+## R19. Verification record (this cycle)
+
+Commands (from `/home/claude/wt/m2.4`, scripts at commit `95d9404`, results produced with the scripts unchanged from that commit):
+
+```
+OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_4/<script>.py
+```
+
+| Claim | Script | Result | Tolerance (declared before the first run) | Status |
+|---|---|---|---|---|
+| LM-1 | `lm_image_map.py` | 2.95 × 10⁻¹⁶ A | 10⁻¹¹ A | verified |
+| LM-2 | same | 1.53 × 10⁻¹⁶ A | 10⁻¹¹ A | verified |
+| LM-3 | same | 6.18 × 10⁻¹¹ | 10⁻⁶ | verified |
+| LM-4 | same | 0 inconsistent | 0 | verified |
+| LM-5 | same | 0 of 53 679 (+ 6 cases) | 0 | verified (restated after the first run, see note 1) |
+| LM-6 | same | 0 unexposed (per line) | 0 | verified (restated, note 1) |
+| PP-1…5 | `polyphase_identities.py` | ≤ 2.0 × 10⁻¹³; recovery bitwise | 10⁻¹² | verified |
+| PP-6 | same | 0 of 2420 | 0 | verified (rule refined after 4 single-tap counterexamples in the first run) |
+| ZL-1/2 | `zoh_linear_response.py` | 3.86 × 10⁻¹³ | 10⁻¹² | verified |
+| ZL-3 | same | order deviation 0.244 | 0.05 | **not verified** (pre-asymptotic scope) |
+| ZL-3x, ZL-3o | same | 1.97 × 10⁻¹⁰; 1.0 × 10⁻³ | 10⁻⁶; 0.05 | verified (added after the first run) |
+| ZL-4, ZL-5a, ZL-5b | same | 3.2 × 10⁻¹⁶; 1.1 × 10⁻¹⁶; 3.3 × 10⁻¹⁶ A | 10⁻⁹; 10⁻¹³; 10⁻¹¹ A | verified |
+| ZL-6a, b, c | same | 3.5 × 10⁻¹⁶; 2.1 × 10⁻⁵; 5.3 × 10⁻¹⁵ | 10⁻¹²; 10⁻³; 10⁻¹² | verified |
+| FD-1, 2, 3 | `fractional_delay.py` | 7.6 × 10⁻¹¹; 0.025; 1.4 × 10⁻¹⁷ | 10⁻¹⁰; 0.1; 10⁻¹⁴ | verified |
+| FD-4a | same | 1.04 × 10⁻⁶ | 10⁻⁸ | **not verified** (float64 conditioning) |
+| FD-4x, 4b1, 4b2, 4c, 4d | same | 0 mismatches; 4.4 × 10⁻¹⁵; 0.094; 1.1 × 10⁻¹⁶; 0.9993 | 0; 10⁻¹²; 0.1; 10⁻¹⁵; < 1 | verified (FD-4x added after the first run) |
+| FD-5 | same | 2.40 × 10⁻¹² | 10⁻¹³ | **not verified** (monomial form, N ≥ 5) |
+| FD-5x | same | 0 of 220 | 0 | verified (added after the first run) |
+| KS-1, KS-2a, KS-2b, KS-3 | `kernel_spectra_specs.py` | 5.8 × 10⁻¹³; 0 failures; 8.3 × 10⁻⁴ dB; 1.8 × 10⁻⁵ dB > 0 | 10⁻¹²; 0; 0.01 dB; ≥ 0 | verified (note 2) |
+| ST-1, ST-1b | `statistics_design.py` | n = 299 | 299 | verified |
+
+Notes:
+1. The first run counted the unplanned collisions of case 5 as a failure and judged mutations with an absolute criterion. Both turned out to be findings (F-LM-1, F-LM-2), and the claims were restated as the derived collision rule and per-line exposure. The first-run outcome is described here; its JSON was overwritten by the final run.
+2. In the first run, design 2's band edges lay inside its transition band (a declaration error: 1.9 dB "ripple", −14 dB "stopband"). They were corrected to the design's capability (passband 0.25 fs_in, stopband from 0.65 fs_in). The enclosure and gap claims held in both runs.
+
+## Bibliography (re-verified 2026-12-01 by web search; DOI or publisher links)
+
+Multirate and resampling:
+- M. G. Bellanger, G. Bonnerot and M. Coudreuse, "Digital Filtering by Polyphase Network: Application to Sample-Rate Alteration and Filter Banks", *IEEE Trans. Acoustics, Speech, and Signal Processing* 24(2):109–114, 1976. https://doi.org/10.1109/TASSP.1976.1162788
+- R. E. Crochiere and L. R. Rabiner, "Interpolation and Decimation of Digital Signals — A Tutorial Review", *Proc. IEEE* 69(3):300–331, 1981. https://doi.org/10.1109/PROC.1981.11969
+- T. A. Ramstad, "Digital Methods for Conversion Between Arbitrary Sampling Frequencies", *IEEE Trans. Acoustics, Speech, and Signal Processing* 32(3):577–591, 1984. https://doi.org/10.1109/TASSP.1984.1164362
+- P. P. Vaidyanathan, "Multirate Digital Filters, Filter Banks, Polyphase Networks, and Applications: A Tutorial", *Proc. IEEE* 78(1):56–93, 1990. https://doi.org/10.1109/5.52200
+- P. P. Vaidyanathan, *Multirate Systems and Filter Banks*, Prentice Hall (Prentice-Hall Signal Processing Series), Englewood Cliffs, 1993, ISBN 0-13-605718-7.
+- J. O. Smith III, *The Digital Audio Resampling Home Page*, CCRMA, Stanford University (page dated 2020-09-17). https://ccrma.stanford.edu/~jos/resample/ — The page cites Smith and Gossett (1984) as the original publication. That paper's venue and DOI were **not** confirmed by a registry record in this cycle, so it is not cited separately.
+- A. V. Oppenheim and R. W. Schafer, *Discrete-Time Signal Processing*, 3rd ed., Pearson, Upper Saddle River, 2010, ISBN 978-0-13-198842-2.
+
+Fractional delay and interpolation:
+- T. I. Laakso, V. Välimäki, M. Karjalainen and U. K. Laine, "Splitting the Unit Delay [FIR/All Pass Filters Design]" (title as in the IEEE record), *IEEE Signal Processing Magazine* 13(1):30–60, 1996. https://doi.org/10.1109/79.482137
+- J.-P. Thiran, "Recursive Digital Filters with Maximally Flat Group Delay", *IEEE Trans. Circuit Theory* 18(6):659–664, 1971. https://doi.org/10.1109/TCT.1971.1083363
+- C. W. Farrow, "A Continuously Variable Digital Delay Element", *Proc. IEEE International Symposium on Circuits and Systems (ISCAS)* 1988, vol. 3, pp. 2641–2645. https://doi.org/10.1109/ISCAS.1988.15483 (the year is taken from the DOI; the indexing record lists no conference date)
+- L. Erup, F. M. Gardner and R. A. Harris, "Interpolation in Digital Modems — Part II: Implementation and Performance", *IEEE Trans. Communications* 41(6):998–1008, 1993. https://doi.org/10.1109/26.231921
+- R. G. Keys, "Cubic Convolution Interpolation for Digital Image Processing", *IEEE Trans. Acoustics, Speech, and Signal Processing* 29(6):1153–1160, 1981. https://doi.org/10.1109/TASSP.1981.1163711
+- S. K. Park and R. A. Schowengerdt, "Image Reconstruction by Parametric Cubic Convolution", *Computer Vision, Graphics, and Image Processing* 23(3):258–272, 1983. https://doi.org/10.1016/0734-189X(83)90026-9 (record verified; paper not read; the closed form in REF-KERNEL is verified here numerically, not taken from it)
+
+Filter design, bounds and standards:
+- J. F. Kaiser, "Nonrecursive Digital Filter Design Using the I₀-sinh Window Function", *Proc. IEEE International Symposium on Circuits and Systems*, April 1974, pp. 20–23 (record from the MathWorks `kaiser` reference list; fixture design only).
+- P. Borwein and T. Erdélyi, *Polynomials and Polynomial Inequalities*, Graduate Texts in Mathematics 161, Springer, New York, 1995 (e-book ISBN 978-1-4612-0793-1). Bernstein's inequality for REF-SPEC.
+- AES17-2020, *AES standard method for digital audio engineering — Measurement of digital audio equipment* (revision of AES17-2015), printing 2020-11-21. https://aes.org/publications/standards/preview.cfm?ID=21 (preview and table of contents only; context, R-AES17-2020 in `RESEARCH_LIBRARY.md`)
+
+Statistics (as cited and verified in `docs/M2_3_IMPLEMENTATION_PLAN.md` §15): Clopper and Pearson 1934; Rice 1944; Rife and Boorstyn 1974; Kay 1993/1998.
+
+Every entry above was matched against a publisher, DOI registry, library catalogue or indexing record on 2026-12-01, except where marked. No text, figures or code were copied from any source (OWNER-013); every formula used is stated here and checked numerically or against an exact rational computation.

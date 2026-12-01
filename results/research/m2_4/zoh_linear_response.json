@@ -1,0 +1,655 @@
+{
+  "purpose": "M2.4 research verification: zero-order hold (ZOH) and linear-interpolation responses, variable-rate playback.",
+  "tolerances_declared_before_run": {
+    "closed_form_rel": 1e-12,
+    "order": 0.05,
+    "lines_rel_A": 1e-11
+  },
+  "claims": [
+    {
+      "id": "ZL-1/2",
+      "statement": "Hold (Dirichlet) and linear-interpolation (squared Dirichlet / Q) closed forms equal the direct DTFT of their taps",
+      "metric": "max relative difference",
+      "value": 3.859135233597044e-13,
+      "tolerance": 1e-12,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "ZL-3",
+      "statement": "Continuous limits sinc and sinc^2 approached with order Q^-2 (pre-declared scope: Q >= 8, nu up to 2.6)",
+      "metric": "max |observed order - 2|",
+      "value": 0.2441877953365923,
+      "tolerance": 0.05,
+      "comparison": "<=",
+      "verified": false,
+      "note": "fails: at Q = 8, nu = 2.6 (x = pi nu/Q = 1.02) the error is pre-asymptotic; scope mis-specified before the first run. Kept as recorded; see ZL-3x and ZL-3o"
+    },
+    {
+      "id": "ZL-3x",
+      "statement": "Exact relative magnitude errors x/sin(x) - 1 (hold) and (x/sin(x))^2 - 1 (linear), x = pi nu/Q, at every tested Q and nu (added after the first run)",
+      "metric": "max relative mismatch",
+      "value": 1.9658883681983221e-10,
+      "tolerance": 1e-06,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "ZL-3o",
+      "statement": "Order 2 within 0.05 where x <= 0.1 (scope added after the first run)",
+      "metric": "max |observed order - 2|",
+      "value": 0.0010223798080293278,
+      "tolerance": 0.05,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "ZL-4",
+      "statement": "Hold image-to-intended ratio |sin(pi nu/Q)/sin(pi(k+-nu)/Q)| matches measured lines",
+      "metric": "max relative error",
+      "value": 3.238298950730581e-16,
+      "tolerance": 1e-09,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "ZL-5a",
+      "statement": "Rational-ratio playback (drop-sample, linear) == L/M converter with h[j] = k_c(j/Q)",
+      "metric": "max abs difference",
+      "value": 1.1102230246251565e-16,
+      "tolerance": 1e-13,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "ZL-5b",
+      "statement": "Playback lines follow the exact L/M map; nothing else present",
+      "metric": "max error relative to A",
+      "value": 3.3306690738754696e-16,
+      "tolerance": 1e-11,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "ZL-6a",
+      "statement": "Half-value hold and triangle: closed forms equal direct DTFT",
+      "metric": "max relative difference",
+      "value": 3.510833468576701e-16,
+      "tolerance": 1e-12,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "ZL-6b",
+      "statement": "Poisson partial sums (T = 2^15) converge to the sampled-kernel DTFT",
+      "metric": "max abs difference at T = 2^15",
+      "value": 2.121851743956905e-05,
+      "tolerance": 0.001,
+      "comparison": "<=",
+      "verified": true,
+      "note": "the hold sum converges as 1/T (conditionally); see the convergence record"
+    },
+    {
+      "id": "ZL-6c",
+      "statement": "Device hold / half-value hold magnitude = 1/|cos(pi nu/Q)|",
+      "metric": "max abs difference",
+      "value": 5.329070518200751e-15,
+      "tolerance": 1e-12,
+      "comparison": "<=",
+      "verified": true
+    }
+  ],
+  "ZL-1/2": {
+    "rows": [
+      {
+        "Q": 2,
+        "hold_rel": 3.376611507232129e-16,
+        "linear_rel": 4.440892098500626e-16,
+        "linear_max_imag": 0.0
+      },
+      {
+        "Q": 3,
+        "hold_rel": 1.9288365566427057e-13,
+        "linear_rel": 3.859135233597044e-13,
+        "linear_max_imag": 1.850371707708594e-17
+      },
+      {
+        "Q": 4,
+        "hold_rel": 7.216449660063518e-16,
+        "linear_rel": 4.449557262054371e-16,
+        "linear_max_imag": 1.1102230246251565e-16
+      },
+      {
+        "Q": 8,
+        "hold_rel": 1.4043333874306805e-15,
+        "linear_rel": 6.662783593823664e-16,
+        "linear_max_imag": 5.551115123125783e-17
+      },
+      {
+        "Q": 64,
+        "hold_rel": 1.2325475812854656e-14,
+        "linear_rel": 1.9190785151314233e-15,
+        "linear_max_imag": 4.347650711666873e-17
+      },
+      {
+        "Q": 147,
+        "hold_rel": 8.468323111485977e-14,
+        "linear_rel": 1.595095937552416e-13,
+        "linear_max_imag": 3.757433544316962e-17
+      }
+    ],
+    "max": 3.859135233597044e-13
+  },
+  "ZL-3": {
+    "exact_error_formula_max_rel_mismatch": 1.9658883681983221e-10,
+    "order_deviation_where_x_le_0.1": 0.0010223798080293278,
+    "n_pairs_where_x_le_0.1": 14,
+    "nu": [
+      0.3,
+      0.7,
+      1.3,
+      2.6
+    ],
+    "Q": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "hold_rel_error": [
+      [
+        0.002316939609602109,
+        0.012705944621544063,
+        0.04479454197351518,
+        0.197477734572993
+      ],
+      [
+        0.0005785313178565676,
+        0.0031554596270531032,
+        0.010942250516526641,
+        0.04479454197351518
+      ],
+      [
+        0.00014458891576407673,
+        0.0007875605670157881,
+        0.0027199516738183327,
+        0.010942250516526641
+      ],
+      [
+        3.61444852761128e-05,
+        0.0001968087727615142,
+        0.0006790185188998432,
+        0.0027199516738181106
+      ],
+      [
+        9.035949854796499e-06,
+        4.919711000272997e-05,
+        0.00016969413981327008,
+        0.0006790185188998432
+      ],
+      [
+        2.258976747437913e-06,
+        1.2298959838563661e-05,
+        4.2419755855727104e-05,
+        0.00016969413981304804
+      ],
+      [
+        5.647435170619275e-07,
+        3.074720106299722e-06,
+        1.0604702794125842e-05,
+        4.2419755855727104e-05
+      ]
+    ],
+    "linear_rel_error": [
+      [
+        0.004639247428358528,
+        0.025573330271813743,
+        0.09159563493764744,
+        0.43395292479806735
+      ],
+      [
+        0.0011573973341987287,
+        0.006320876179563895,
+        0.022004233879419743,
+        0.09159563493764744
+      ],
+      [
+        0.0002891987374824545,
+        0.0015757413856780644,
+        0.005447301484744482,
+        0.022004233879419743
+      ],
+      [
+        7.229027697608359e-05,
+        0.00039365627921594815,
+        0.0013584981039487243,
+        0.00544730148474426
+      ],
+      [
+        1.807198135783672e-05,
+        9.839664036093154e-05,
+        0.0003394170757275994,
+        0.0013584981039489463
+      ],
+      [
+        4.517958597904936e-06,
+        2.4598070941461714e-05,
+        8.484131114716575e-05,
+        0.0003394170757271553
+      ],
+      [
+        1.1294873532019523e-06,
+        6.149449666370543e-06,
+        2.1209518047848874e-05,
+        8.484131114716575e-05
+      ]
+    ],
+    "hold_order": [
+      [
+        2.0017534767202796,
+        2.0095815664561147,
+        2.0334134657865324,
+        2.1402951381806226
+      ],
+      [
+        2.000438100376913,
+        2.002387382018435,
+        2.0082565668550107,
+        2.0334134657865324
+      ],
+      [
+        2.00010950831085,
+        2.0005963473060673,
+        2.0020581921159817,
+        2.0082565668551284
+      ],
+      [
+        2.000027376009578,
+        2.0001490557225723,
+        2.0005141777161985,
+        2.002058192115864
+      ],
+      [
+        2.000006843921813,
+        2.0000372619840374,
+        2.0001285213080338,
+        2.0005141777180864
+      ],
+      [
+        2.0000017110652935,
+        2.000009315392434,
+        2.0000321288790945,
+        2.000128521306146
+      ]
+    ],
+    "linear_order": [
+      [
+        2.0030065662389314,
+        2.016443587790442,
+        2.057497704840257,
+        2.2441877953365923
+      ],
+      [
+        2.0007510670768847,
+        2.004093778244639,
+        2.014167520872374,
+        2.057497704840257
+      ],
+      [
+        2.000187730895408,
+        2.0010223798080293,
+        2.0035291643664537,
+        2.0141675208724332
+      ],
+      [
+        2.000046930476018,
+        2.0002555284832444,
+        2.0008814996585924,
+        2.003529164366159
+      ],
+      [
+        2.000011732432119,
+        2.00006387796623,
+        2.0002203255005746,
+        2.0008814996607156
+      ],
+      [
+        2.000002933029876,
+        2.0000159692758186,
+        2.000055078293379,
+        2.0002203254986872
+      ]
+    ],
+    "hold_error_closed_form_at_Qmax": [
+      5.647435170619275e-07,
+      3.074720106299722e-06,
+      1.0604702794125842e-05,
+      4.2419755855727104e-05
+    ],
+    "hold_error_closed_form_match_at_Qmax": 0.0,
+    "max_order_deviation": 0.2441877953365923
+  },
+  "ZL-4": {
+    "rows": [
+      {
+        "Q": 2,
+        "nu": 0.14453125,
+        "max_rel_error_discrete_closed_form": 1.2014786063923475e-16,
+        "max_rel_deviation_from_continuous_limit": 0.36734021515472026
+      },
+      {
+        "Q": 4,
+        "nu": 0.14453125,
+        "max_rel_error_discrete_closed_form": 1.5252605169582351e-16,
+        "max_rel_deviation_from_continuous_limit": 0.4635734763424468
+      },
+      {
+        "Q": 8,
+        "nu": 0.1640625,
+        "max_rel_error_discrete_closed_form": 3.238298950730581e-16,
+        "max_rel_deviation_from_continuous_limit": 0.5084568441648403
+      }
+    ],
+    "max": 3.238298950730581e-16
+  },
+  "ZL-5": {
+    "rows": [
+      {
+        "kind": "drop_sample",
+        "rho": "7/5",
+        "n_in": 280,
+        "n_out": 200,
+        "tones": [
+          37
+        ],
+        "playback_vs_LM_max_abs": 0.0,
+        "lines_max_abs_error_rel_A": 1.7772239894833365e-16,
+        "other_bins_max_rel_A": 1.019533012618196e-16,
+        "n_components": 5,
+        "n_bins": 5,
+        "largest_non_intended_db_re_A": -16.164233103704934
+      },
+      {
+        "kind": "drop_sample",
+        "rho": "3/8",
+        "n_in": 288,
+        "n_out": 768,
+        "tones": [
+          53,
+          90
+        ],
+        "playback_vs_LM_max_abs": 0.0,
+        "lines_max_abs_error_rel_A": 3.3306690738754696e-16,
+        "other_bins_max_rel_A": 9.144149522764164e-17,
+        "n_components": 16,
+        "n_bins": 16,
+        "largest_non_intended_db_re_A": -13.276067905236923
+      },
+      {
+        "kind": "drop_sample",
+        "rho": "5/4",
+        "n_in": 320,
+        "n_out": 256,
+        "tones": [
+          101
+        ],
+        "playback_vs_LM_max_abs": 0.0,
+        "lines_max_abs_error_rel_A": 2.482534153247273e-16,
+        "other_bins_max_rel_A": 8.543838736607979e-17,
+        "n_components": 4,
+        "n_bins": 4,
+        "largest_non_intended_db_re_A": -7.773228706848001
+      },
+      {
+        "kind": "linear",
+        "rho": "7/5",
+        "n_in": 280,
+        "n_out": 200,
+        "tones": [
+          37
+        ],
+        "playback_vs_LM_max_abs": 1.1102230246251565e-16,
+        "lines_max_abs_error_rel_A": 2.9893669801409083e-16,
+        "other_bins_max_rel_A": 1.0658141036401502e-16,
+        "n_components": 5,
+        "n_bins": 5,
+        "largest_non_intended_db_re_A": -32.328466207409896
+      },
+      {
+        "kind": "linear",
+        "rho": "3/8",
+        "n_in": 288,
+        "n_out": 768,
+        "tones": [
+          53,
+          90
+        ],
+        "playback_vs_LM_max_abs": 0.0,
+        "lines_max_abs_error_rel_A": 3.0531133177191805e-16,
+        "other_bins_max_rel_A": 8.325006467310454e-17,
+        "n_components": 16,
+        "n_bins": 16,
+        "largest_non_intended_db_re_A": -22.39209570407478
+      },
+      {
+        "kind": "linear",
+        "rho": "5/4",
+        "n_in": 320,
+        "n_out": 256,
+        "tones": [
+          101
+        ],
+        "playback_vs_LM_max_abs": 0.0,
+        "lines_max_abs_error_rel_A": 1.3005431355271696e-16,
+        "other_bins_max_rel_A": 7.822230144054291e-17,
+        "n_components": 4,
+        "n_bins": 4,
+        "largest_non_intended_db_re_A": -15.546457413696002
+      }
+    ],
+    "max_identity": 1.1102230246251565e-16,
+    "max_lines": 3.3306690738754696e-16
+  },
+  "ZL-6": {
+    "nu": [
+      0.15,
+      0.45,
+      0.8,
+      1.3,
+      2.7
+    ],
+    "rows": [
+      {
+        "Q": 2,
+        "closed_forms_vs_direct_rel": 1.2412670766236366e-16,
+        "poisson_partial_sums": [
+          {
+            "T": 64,
+            "hold_halfend_err": 0.010781186188365155,
+            "linear_err": 0.0015324170655006686
+          },
+          {
+            "T": 512,
+            "hold_halfend_err": 0.0013566834684356468,
+            "linear_err": 0.00019286178631028328
+          },
+          {
+            "T": 4096,
+            "hold_halfend_err": 0.00016972999224590686,
+            "linear_err": 2.4128323592664813e-05
+          },
+          {
+            "T": 32768,
+            "hold_halfend_err": 2.121851743956905e-05,
+            "linear_err": 3.0163626119072973e-06
+          }
+        ],
+        "device_hold_over_halfend_magnitude": [
+          1.0284151936652086,
+          1.3150869998907846,
+          3.236067977499789,
+          2.202689264585267,
+          2.2026892645852656
+        ],
+        "predicted_factor_1_over_cos": [
+          1.0284151936652086,
+          1.3150869998907848,
+          3.2360679774997894,
+          2.202689264585267,
+          2.202689264585266
+        ],
+        "factor_match_rel": 4.440892098500626e-16,
+        "max_device_vs_sinc_model_db": 10.200352718279198
+      },
+      {
+        "Q": 4,
+        "closed_forms_vs_direct_rel": 2.558937633260452e-16,
+        "poisson_partial_sums": [
+          {
+            "T": 64,
+            "hold_halfend_err": 0.005390002675032769,
+            "linear_err": 0.0007662015405842659
+          },
+          {
+            "T": 512,
+            "hold_halfend_err": 0.0006783405575806681,
+            "linear_err": 9.643087921507032e-05
+          },
+          {
+            "T": 4096,
+            "hold_halfend_err": 8.486499438332678e-05,
+            "linear_err": 1.2064161760250158e-05
+          },
+          {
+            "T": 32768,
+            "hold_halfend_err": 1.060926321919647e-05,
+            "linear_err": 1.508181327380953e-06
+          }
+        ],
+        "device_hold_over_halfend_magnitude": [
+          1.0069799246935383,
+          1.065880659638305,
+          1.2360679774997896,
+          1.913880855430943,
+          1.9138808554309463
+        ],
+        "predicted_factor_1_over_cos": [
+          1.0069799246935383,
+          1.065880659638305,
+          1.2360679774997896,
+          1.9138808554309426,
+          1.913880855430943
+        ],
+        "factor_match_rel": 3.3306690738754696e-15,
+        "max_device_vs_sinc_model_db": 5.6382979641199835
+      },
+      {
+        "Q": 8,
+        "closed_forms_vs_direct_rel": 1.9845721796578468e-16,
+        "poisson_partial_sums": [
+          {
+            "T": 64,
+            "hold_halfend_err": 0.0026949275533219453,
+            "linear_err": 0.00038309989628304564
+          },
+          {
+            "T": 512,
+            "hold_halfend_err": 0.00033917013184369245,
+            "linear_err": 4.821543786359683e-05
+          },
+          {
+            "T": 4096,
+            "hold_halfend_err": 4.243249802940165e-05,
+            "linear_err": 6.032080880569168e-06
+          },
+          {
+            "T": 32768,
+            "hold_halfend_err": 5.30464061916572e-06,
+            "linear_err": 7.540906348246779e-07
+          }
+        ],
+        "device_hold_over_halfend_magnitude": [
+          1.0017374031496118,
+          1.0158198004959638,
+          1.0514622242382672,
+          1.1461370503631023,
+          2.046574964560212
+        ],
+        "predicted_factor_1_over_cos": [
+          1.0017374031496118,
+          1.0158198004959638,
+          1.0514622242382672,
+          1.146137050363102,
+          2.046574964560217
+        ],
+        "factor_match_rel": 5.329070518200751e-15,
+        "max_device_vs_sinc_model_db": 6.220553143305874
+      },
+      {
+        "Q": 64,
+        "closed_forms_vs_direct_rel": 3.510833468576701e-16,
+        "poisson_partial_sums": [
+          {
+            "T": 64,
+            "hold_halfend_err": 0.0003368629182445879,
+            "linear_err": 4.7887451188444174e-05
+          },
+          {
+            "T": 512,
+            "hold_halfend_err": 4.239626192635384e-05,
+            "linear_err": 6.026929678881743e-06
+          },
+          {
+            "T": 4096,
+            "hold_halfend_err": 5.304074099962961e-06,
+            "linear_err": 7.540101698566559e-07
+          },
+          {
+            "T": 32768,
+            "hold_halfend_err": 6.631748368523031e-07,
+            "linear_err": 9.426153368963242e-08
+          }
+        ],
+        "device_hold_over_halfend_magnitude": [
+          1.0000271082904721,
+          1.0002440187135457,
+          1.0007715586029982,
+          1.002039548263877,
+          1.008847632793722
+        ],
+        "predicted_factor_1_over_cos": [
+          1.0000271082904721,
+          1.0002440187135457,
+          1.0007715586029982,
+          1.002039548263877,
+          1.008847632793722
+        ],
+        "factor_match_rel": 0.0,
+        "max_device_vs_sinc_model_db": 0.07651158571570087
+      }
+    ],
+    "closed_forms_max_rel": 3.510833468576701e-16,
+    "poisson_final_max_err": 2.121851743956905e-05,
+    "factor_match_max": 5.329070518200751e-15
+  },
+  "provenance": {
+    "script": "zoh_linear_response.py",
+    "command": "OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_4/zoh_linear_response.py",
+    "git_head": "95d9404e643d9947cf3c234a0bec9e95de3c1edd",
+    "scripts_differ_from_git_head": false,
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "runtime_s": 0.207,
+    "status": "research verification (provisional references; not an accepted measurement method)"
+  }
+}
