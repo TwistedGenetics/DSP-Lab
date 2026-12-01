@@ -1,0 +1,112 @@
+{
+ "platforms": [
+  "a",
+  "b"
+ ],
+ "reference": "a",
+ "families": {
+  "fp": {
+   "trials": 80,
+   "input_differences": [],
+   "analyzer_outcome_differences": [],
+   "delay_differences_above_1e-6": []
+  },
+  "bandwidth": {
+   "trials": 15,
+   "input_differences": [],
+   "analyzer_outcome_differences": [],
+   "delay_differences_above_1e-6": []
+  },
+  "multi": {
+   "trials": 8,
+   "input_differences": [],
+   "analyzer_outcome_differences": [],
+   "delay_differences_above_1e-6": []
+  }
+ },
+ "verdicts": {
+  "a": {
+   "FP-1": "PASS",
+   "FP-2": "PASS",
+   "FP-3": "PASS",
+   "FP-4": "PASS",
+   "PD-1": "PASS",
+   "PD-2": "FAIL",
+   "PD-3": "FAIL",
+   "ASSOC-1": "FAIL",
+   "LOC-1": "PASS",
+   "LOC-2": "FAIL",
+   "EST-1": "PASS",
+   "RES-1": "PASS",
+   "MUT-1": "FAIL"
+  },
+  "b": {
+   "FP-1": "PASS",
+   "FP-2": "PASS",
+   "FP-3": "PASS",
+   "FP-4": "PASS",
+   "PD-1": "PASS",
+   "PD-2": "FAIL",
+   "PD-3": "FAIL",
+   "ASSOC-1": "FAIL",
+   "LOC-1": "PASS",
+   "LOC-2": "FAIL",
+   "EST-1": "PASS",
+   "RES-1": "PASS",
+   "MUT-1": "FAIL"
+  }
+ },
+ "provenance": {
+  "a": {
+   "commit": "41432e0bedf4d88fa39a8b6d0e822cea5f82bf4b",
+   "worktree_clean": true,
+   "configuration": {
+    "version": "6.0.0",
+    "sha256": "8daa3a178dce5c50c966163542886045be7d21de6027ebc651837764e086cbd2"
+   },
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "platform": "linux-x86_64",
+   "method": {
+    "id": "impulse.secondary-paths",
+    "revision": 2
+   }
+  },
+  "b": {
+   "commit": "02f96dabf2822bd0f5318da7510f257346683102",
+   "worktree_clean": true,
+   "configuration": {
+    "version": "6.0.0",
+    "sha256": "8daa3a178dce5c50c966163542886045be7d21de6027ebc651837764e086cbd2"
+   },
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "platform": "linux-x86_64",
+   "method": {
+    "id": "impulse.secondary-paths",
+    "revision": 2
+   }
+  }
+ },
+ "verdict_differences": [],
+ "summary": {
+  "fp": {
+   "trials": 80,
+   "input_differences": 0,
+   "analyzer_outcome_differences": 0,
+   "delay_differences_above_1e-6": 0
+  },
+  "bandwidth": {
+   "trials": 15,
+   "input_differences": 0,
+   "analyzer_outcome_differences": 0,
+   "delay_differences_above_1e-6": 0
+  },
+  "multi": {
+   "trials": 8,
+   "input_differences": 0,
+   "analyzer_outcome_differences": 0,
+   "delay_differences_above_1e-6": 0
+  }
+ }
+}

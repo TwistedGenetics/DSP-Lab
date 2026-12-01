@@ -1,0 +1,89 @@
+{
+  "stage": "C freeze (review document 11 section 10)",
+  "configuration": {
+    "version": "6.0.0",
+    "sha256": "8daa3a178dce5c50c966163542886045be7d21de6027ebc651837764e086cbd2"
+  },
+  "thresholds": {
+    "false_alarm_probability": 0.01,
+    "kernel_model_margin_db": -40.0,
+    "numerical_floor_rel": 1e-10,
+    "ringing_regrowth_margin_db": 6.0,
+    "ringing_continuation_margin_db": 6.0,
+    "min_arrival_shape_similarity": 0.8,
+    "min_quiet_fraction": 0.05,
+    "noise_scale_upper_k": 3.0
+  },
+  "method_defaults": {
+    "max_components": 64,
+    "cluster_gap_samples": 1,
+    "declared_path_tolerance_samples": 2.0,
+    "max_noise_passes": 4,
+    "kernel_model_term": "measured_mismatch"
+  },
+  "method": {
+    "id": "impulse.secondary-paths",
+    "revision": 2
+  },
+  "source_sha256_lf": {
+    "src/dsp_lab/analysis/secondary.py": "f9ae3aaadb4acfc73d0d7e3e5c503a791da9b14566b985f58c9044d2392c57ff",
+    "src/dsp_lab/analysis/impulse.py": "22d7ce6d42a59b455ad098a115c27dffaf2b34782fd4e6b8fd151bfe7b96bdb5",
+    "src/dsp_lab/analysis/transfer.py": "42dae2c970a77aab9ad9a3f7768bb6b7cbbcae017bf2ce47c0a4dfcbc8c64c2f",
+    "scripts/m2_2/detection_statistics.py": "493d720eb0e2ab8e692cc551befb0f740340c0f00b52707952ac921b43e0d511",
+    "scripts/m2_2/detection_statistics_v2.py": "cfc1f8302ecded438b2ac5169d7d9e45796a31258440ae4f73f61fa731ca2f06"
+  },
+  "criteria": {
+    "FP-1": "echo-free responses with a trusted false secondary arrival (all modes): count <= binomial (1 - alpha) quantile at P_FA",
+    "FP-2": "the same test per capture mode (direct, sweep) and per sweep bandwidth (2.5, 5, 10, 20 kHz)",
+    "FP-3": "the same test per noise kind (white, coloured, quantisation, hum, misestimated reference)",
+    "FP-4": "no analysis error in the echo-free family",
+    "PD-1": "direct (full band): detected count at every a/sigma within the two-sided 99.9 % binomial interval of the closed-form single-sample detection probability (cycle-1 family function, unchanged)",
+    "PD-2": "sweep 100 Hz - 10 kHz: pooled detection at a/sigma >= 8 has a Clopper-Pearson 95 % lower bound >= 0.95 (cycle-1 family function, unchanged)",
+    "PD-3": "bandwidth family (one echo, a/sigma = 10, 30 ... 1000 samples, either polarity): per bandwidth 2.5, 5, 10 and 20 kHz, reference arrivals associated with a secondary arrival (TP) have a Clopper-Pearson 95 % lower bound >= 0.85; 1.25 kHz is reported, not judged",
+    "ASSOC-1": "multi-arrival family (2-3 echoes, a/sigma 10-20, >= 40 samples apart, 2.5-20 kHz pooled): TP rate of the reference arrivals has a Clopper-Pearson 95 % lower bound >= 0.85, and no trusted false arrival in more than 2 % of the trials",
+    "LOC-1": "associated TPs of the bandwidth and multi families: the 95th percentile of |delay error| / its Cramer-Rao standard deviation <= 3 (errors consistent with an efficient estimator), per bandwidth",
+    "LOC-2": "no localisation bias: |mean standardised error| <= 3 / sqrt(n), per bandwidth",
+    "EST-1": "level error rms at every a/sigma >= 8 <= 1.5 x (20/ln 10) / (a/sigma) dB, direct and sweep (cycle-1 family function, unchanged)",
+    "RES-1": "resolution family: no secondary_arrival whose amplitude is more than 1 % wrong (cycle-1 family function, unchanged)",
+    "MUT-1": "the noise-reference-biased-low mutation is exposed (one-sided exact McNemar p <= 0.01; cycle-1 family function, unchanged)"
+  },
+  "criteria_sha256": "6e3b6ab15310f6752ce500bdb8a8329432c1d4549867829cd270fe69de9a720d",
+  "sample_sizes": {
+    "fp_direct": 800,
+    "fp_sweep": 800,
+    "bandwidth": 60,
+    "multi": 80,
+    "fn_direct": 200,
+    "fn_sweep": 40,
+    "resolution": 20,
+    "mutation": 150
+  },
+  "bandwidths": [
+    1250.0,
+    2500.0,
+    5000.0,
+    10000.0,
+    20000.0
+  ],
+  "association": "one-to-one Hungarian, gate = resolution half-width (>= 1 sample)",
+  "ci_method": "Clopper-Pearson exact binomial; binomial quantile tests at alpha = detection_test_alpha; exact one-sided McNemar; trials are independent draws (one response per seed), arrivals within a multi-arrival response are not independent and are pooled only for ASSOC-1 (reported per bandwidth as well)",
+  "calibration_seed_root": 2026120201,
+  "calibration_result_sha256": "d78b3a1b03b8396e751379683245c58b1cbc011cf155b2dcada8c1dcfced8fbd",
+  "heldout_seed_rule": "int(sha256('DSP-LAB M2.2 cycle 2 held-out ' + commit)[:16], 16) mod 2**63, commit = the commit that adds this file",
+  "provenance": {
+    "commit": "02f96dabf2822bd0f5318da7510f257346683102",
+    "worktree_clean": true,
+    "configuration": {
+      "version": "6.0.0",
+      "sha256": "8daa3a178dce5c50c966163542886045be7d21de6027ebc651837764e086cbd2"
+    },
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "platform": "linux-x86_64",
+    "method": {
+      "id": "impulse.secondary-paths",
+      "revision": 2
+    }
+  },
+  "rule": "the held-out phase runs once, only with this configuration hash and these source hashes; no change after the held-out result is inspected"
+}
