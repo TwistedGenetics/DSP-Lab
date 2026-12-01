@@ -84,10 +84,18 @@ Revision 3 (engineering decisions E2, E3; configuration 4.0.0):
   max_ir_ramp_wrap_sensitivity_samples carry no value (NaN); the raw values,
   s_k and w_k are kept. A qualification criterion, not an error bound.
 
+Revision 4 (M2.1 acceptance review, LAB-M2-011, LAB-M2-012):
+* Phase-difference group delay from two independently resolved adjacent
+  increments (no re-wrapping of the two-bin angle); representative range
+  |tau| <= max_phase_step_rad N / (2 pi) reported from the configured step.
+* Periodic stationarity distinguishes a silent capture, zero-mean periods with
+  variation (the periods cancel: NON_STATIONARY) and ordinary periods, both
+  globally and per bin.
+
 Thresholds and method parameters come from the active measurement
 configuration (measurement_validity.transfer, method_defaults.transfer;
-configuration 3.0.0 for revision 2, 4.0.0 for revision 3); explicit arguments
-override them and every value used is recorded in ``settings``.
+configuration 3.0.0 for revision 2, 4.0.0 for revisions 3 and 4); explicit
+arguments override them and every value used is recorded in ``settings``.
 """
 
 from __future__ import annotations
@@ -103,7 +111,7 @@ from dsp_lab.analysis.validation import as_mono_float64, require_sample_rate
 from dsp_lab.errors import MeasurementError
 
 METHOD_ID = "transfer.h-estimate"
-METHOD_REVISION = 3
+METHOD_REVISION = 4
 
 # Per-bin reason codes (uint8). 0 = valid for magnitude AND phase.
 VALID = 0
@@ -205,8 +213,16 @@ class TransferEstimate:
         N = self.n_fft
         res = {"bin_width_hz": self.sample_rate / N, "bin_width_rad_per_sample": 2.0 * math.pi / N}
         if method == "phase-difference":
-            rng = (-N / 4.0, N / 4.0)
-            res["resolution_note"] = ("central difference over two bins; discretisation error (dw^2/6) x third derivative of the phase, and "
+            ms = self.max_phase_step_rad
+            r = ms * N / (2.0 * math.pi)
+            rng = (-r, r)
+            res["representative_range_basis"] = (f"|tau| <= max_phase_step_rad N / (2 pi) = {ms:.6g} x {N} / (2 pi) "
+                                                 f"= {r:g} samples: each adjacent principal step must satisfy "
+                                                 "|step| <= max_phase_step_rad (< pi); the derivative is the mean of "
+                                                 "the two resolved adjacent increments, never re-wrapped")
+            res["max_phase_step_rad"] = ms
+            res["resolution_note"] = ("central difference over two bins from two independently resolved adjacent "
+                                      "increments; discretisation error (dw^2/6) x third derivative of the phase, and "
                                       "no value where an adjacent phase step exceeds max_phase_step_rad")
         else:
             t = self.time_index()
@@ -379,16 +395,27 @@ def unwrap_segments(H: np.ndarray, valid: np.ndarray, max_step: float = math.pi 
 
 def group_delay_phase_difference(H: np.ndarray, valid: np.ndarray, n_fft: int,
                                  max_step: float = math.pi / 2) -> np.ndarray:
+    """Central difference of the phase from two independently resolved adjacent increments (revision 4,
+    LAB-M2-011): tau_k = -(d_{k-1} + d_k) / (2 dw), d_j = angle(H_{j+1} conj(H_j)) the principal-value step,
+    used only where |d_{k-1}| <= max_step and |d_k| <= max_step, with 0 < max_step < pi.
+
+    Each accepted increment is then the true adjacent increment of any response whose true steps lie in
+    [-max_step, max_step], and their sum is never wrapped again. Revisions 1-3 took the principal angle of
+    H_{k+1} conj(H_{k-1}); two accepted steps of up to max_step can add to more than pi, so for max_step > pi/2
+    that angle wraps (N = 4096, D = 1536, steps -135 deg: -270 deg wraps to +90 deg, tau = -512), and at
+    max_step = pi/2 a combined step of exactly -pi rounds to +pi or -pi (D = N/4 gave +N/4 and -N/4).
+    Representative range: |tau| <= max_step N / (2 pi) (N/4 at the default pi/2)."""
     tau = np.full(H.size, np.nan)
     v = np.asarray(valid, dtype=bool)
     if H.size < 3:
         return tau
+    d = phase_steps(H)
     with np.errstate(invalid="ignore"):
-        res = np.abs(np.nan_to_num(phase_steps(H), nan=np.inf)) <= max_step   # step k -> k+1 resolved
+        res = np.abs(np.nan_to_num(d, nan=np.inf)) <= max_step   # step k -> k+1 resolved
     inner = v[1:-1] & v[:-2] & v[2:] & res[:-1] & res[1:]
     k = np.nonzero(inner)[0] + 1
     dw = 2.0 * math.pi / float(n_fft)
-    tau[k] = -np.angle(H[k + 1] * np.conj(H[k - 1])) / (2.0 * dw)
+    tau[k] = -(d[k - 1] + d[k]) / (2.0 * dw)
     return tau
 
 
@@ -824,15 +851,33 @@ def estimate_periodic(x_period: Any, y: Any, fs: float, *, capture_fs: float | N
     ybar = seg.mean(axis=0)
     rms_mean = math.sqrt(float(np.mean(ybar * ybar)))
     dev = [math.sqrt(float(np.mean((s - ybar) ** 2))) for s in seg]
-    with np.errstate(divide="ignore"):
-        dev_db = 20.0 * math.log10(max(dev) / rms_mean) if rms_mean > 0 and max(dev) > 0 else -math.inf
+    mdev = max(dev)
+    # Global period consistency (LAB-M2-012): three distinct states.
+    if rms_mean > 0.0:
+        state = "nonzero_mean"                    # ordinary: deviation relative to the mean period
+        dev_db = 20.0 * math.log10(mdev / rms_mean) if mdev > 0.0 else -math.inf
+    elif mdev > 0.0:
+        state = "zero_mean_with_variation"        # the analysed periods cancel: not a periodic steady state
+        dev_db = math.inf
+    else:
+        state = "silent"                          # every analysed period is exactly zero: nothing to assess
+        dev_db = None
     diag: dict[str, Any] = {"periods_analysed": M, "warmup_periods": W, "period_samples": P,
-                            "max_period_deviation_db": dev_db}
-    if dev_db > dev_lim and strict:
+                            "max_period_deviation_db": dev_db,
+                            "stationarity": {"global_state": state, "mean_period_rms": rms_mean,
+                                             "max_period_deviation_rms": mdev,
+                                             "note": {"nonzero_mean": "deviation relative to the mean period",
+                                                      "zero_mean_with_variation": "the analysed periods cancel: "
+                                                      "their mean is zero while each period carries signal",
+                                                      "silent": "every analysed period is exactly zero: "
+                                                      "stationarity is not assessable"}[state]}}
+    if strict and dev_db is not None and dev_db > dev_lim:
+        what = (f"analysed periods differ by {dev_db:.1f} dB re the mean (limit {dev_lim} dB)" if math.isfinite(dev_db)
+                else "the analysed periods cancel (zero mean) while each period carries signal")
         raise MeasurementError(errors.NON_STATIONARY,
-                               f"analysed periods differ by {dev_db:.1f} dB re the mean (limit {dev_lim} dB): the "
-                               "capture is not in a periodic steady state (time variance, clock offset, unsettled "
-                               "response or excessive noise)", max_period_deviation_db=dev_db, limit_db=dev_lim)
+                               f"{what}: the capture is not in a periodic steady state (time variance, clock offset, "
+                               "unsettled response or excessive noise)", max_period_deviation_db=dev_db,
+                               limit_db=dev_lim, global_state=state)
     X = np.fft.rfft(xp)
     Ys = np.fft.rfft(seg, axis=1)
     Y = Ys.mean(axis=0)
@@ -845,15 +890,21 @@ def estimate_periodic(x_period: Any, y: Any, fs: float, *, capture_fs: float | N
     floor = ymax * 10.0 ** (null_db / 20.0)
     bin_dev = np.sqrt(np.mean(np.abs(Ys - Y) ** 2, axis=0))
     ref = np.maximum(np.abs(Y), floor)
+    # Same three states per bin as globally (LAB-M2-012): ref > 0 -> ratio; ref = 0 with variation -> +inf
+    # (non-stationary); ref = 0 and no variation -> silent bin, not assessable.
+    silent_bin = exc_idx & (ref == 0.0) & (bin_dev == 0.0)
     with np.errstate(divide="ignore", invalid="ignore"):
-        bin_dev_db = 20.0 * np.log10(bin_dev / ref)
+        bin_dev_db = np.where(ref > 0.0, 20.0 * np.log10(bin_dev / np.where(ref > 0.0, ref, 1.0)),
+                              np.where(bin_dev > 0.0, np.inf, np.nan))
     bad = exc_idx & (bin_dev_db > dev_lim)
     reasons[bad] = NON_STATIONARY
     below_floor = exc_idx & (np.abs(Y) < floor)
+    assessable = exc_idx & ~bad & ~np.isnan(bin_dev_db)      # -inf (no variation at all) is assessable
     diag["per_bin_stationarity"] = {
         "bins_non_stationary": int(np.count_nonzero(bad)),
         "bins_at_null_floor": int(np.count_nonzero(below_floor & ~bad)),
-        "max_bin_deviation_db_on_valid": float(np.max(bin_dev_db[exc_idx & ~bad])) if np.any(exc_idx & ~bad) else None,
+        "bins_silent": int(np.count_nonzero(silent_bin)),
+        "max_bin_deviation_db_on_valid": float(np.max(bin_dev_db[assessable])) if np.any(assessable) else None,
         "limit_db": dev_lim, "periods_analysed": M,
         "evidence": (f"evaluated per bin over {M} analysed periods; variation slower than the analysed span or "
                      "identical in every analysed period cannot be detected; bins at the null floor are not "

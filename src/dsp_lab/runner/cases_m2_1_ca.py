@@ -917,3 +917,144 @@ def tf_near_null_qualification() -> CaseBody:
     ]
     return CaseBody({"device": f"RBJ notch f0 = {f0:.6f} Hz (bin {k_zero}), Q = {q0:g}", "P": per,
                      "warm-up periods": 2, "fs": FS}, checks, {"x_period": xp}, measurements=meas)
+
+
+# ============================================================================ acceptance review (2026-12-01)
+
+def _delay_spectrum(n_fft: int, d: float) -> np.ndarray:
+    """One-sided spectrum of a pure delay of d samples, by direct evaluation of e^{-j w d} (independent of any
+    FFT and of the analyzer)."""
+    k = np.arange(n_fft // 2 + 1, dtype=np.float64)
+    return np.exp(-2j * math.pi * k * d / n_fft)
+
+
+@case("LAB-TF-040", "Phase-difference boundary (LAB-M2-011): pure delays at and around the quarter period, positive "
+      "and negative, are reported with the right sign or not at all; the review counterexample (N = 4096, D = 1536, "
+      "steps of -135 deg, a permitted max_phase_step_rad of 2.4 rad) gives 1536, not -512; steps one sample either "
+      "side of a configured boundary are accepted and rejected", area="TF", kind="analytic",
+      dsp_ids=("DSP-002",), provenance="construction: a pure delay D has phase -w D and adjacent step -2 pi D / N")
+def tf_phase_difference_boundary() -> CaseBody:
+    n = 4096
+    checks: list[Any] = []
+    meas: dict[str, Any] = {}
+    valid = np.ones(n // 2 + 1, dtype=bool)
+    acc = TK("max", "gd_absolute_numerical_accuracy_samples", "samples", J_ABS)
+
+    def run(d: float, ms: float) -> np.ndarray:
+        return transfer.group_delay_phase_difference(_delay_spectrum(n, d), valid, n, ms)
+
+    # default step pi/2: representative range |tau| <= N/4 = 1024, measured through the periodic estimator
+    per = n
+    _, _, xp = multisine_period(per)
+    for d in (1023, 1024, 1025, -1023, -1024, -1025):
+        y = P.delay(np.tile(xp, 7), d % per + per)[per:per + 5 * per]
+        g = transfer.estimate_periodic(xp, y, FS, warmup_periods=1).group_delay("phase-difference")
+        v = g.samples[np.isfinite(g.samples)]
+        meas[f"periodic D = {d}"] = {"bins_reported": int(v.size), "min": float(v.min()) if v.size else None,
+                                     "max": float(v.max()) if v.size else None}
+        if abs(d) <= n // 4:
+            checks.append(exact(f"periodic D = {d}: reported on most bins (the boundary step may round out)",
+                                int(v.size) >= per // 2 - 8, True, "bins"))
+            checks.append(check(f"periodic D = {d}: every reported value equals {d} (never the opposite sign)",
+                                "samples", float(np.max(np.abs(v - d))), None, acc, "construction"))
+        else:
+            checks.append(exact(f"periodic D = {d}: beyond N/4, no value reported", int(v.size), 0, "bins"))
+    # review counterexample and a configured boundary: the function with an explicit max_step
+    ms = 2.4                                            # 137.5 deg, inside the permitted (0, pi)
+    t = run(1536, ms)
+    meas["D = 1536, max_step 2.4 rad"] = {"bins": int(np.count_nonzero(np.isfinite(t))),
+                                          "min": float(np.nanmin(t)), "max": float(np.nanmax(t))}
+    checks.append(check("D = 1536, max_step 2.4 rad: every value equals 1536 (revisions 1-3: -512)", "samples",
+                        float(np.nanmax(np.abs(t - 1536.0))), None, acc, "construction"))
+    r = ms * n / (2.0 * math.pi)                        # 1564.56 samples
+    for d, inside in ((1564, True), (1565, False), (-1564, True), (-1565, False)):
+        t = run(d, ms)
+        k = int(np.count_nonzero(np.isfinite(t)))
+        if inside:
+            checks.append(check(f"max_step 2.4 rad (range {r:.2f}): D = {d} accepted and correct", "samples",
+                                float(np.nanmax(np.abs(t - d))), None, acc, "construction"))
+        else:
+            checks.append(exact(f"max_step 2.4 rad (range {r:.2f}): D = {d} rejected on every bin", k, 0, "bins"))
+    t = run(1536, 3.0 * math.pi / 4.0)                  # configured step exactly equal to the true step
+    f = t[np.isfinite(t)]
+    meas["D = 1536, max_step exactly 3 pi / 4"] = {"bins": int(f.size)}
+    checks.append(exact("max_step exactly equal to the true step (3 pi / 4): every reported value is 1536 or none "
+                        "is reported (rounding decides acceptance, never the value)",
+                        bool(f.size == 0 or np.max(np.abs(f - 1536.0)) <= K("gd_absolute_numerical_accuracy_samples")),
+                        True))
+    return CaseBody({"N": n, "delays": "+-1023, +-1024, +-1025 (periodic); 1536 and +-1564, +-1565 (direct)",
+                     "fs": FS}, checks, {"x_period": xp}, measurements=meas)
+
+
+@case("LAB-TF-N11", "Zero-mean periodic stationarity (LAB-M2-012): analysed periods of opposite sign cancel to a "
+      "zero mean while each carries signal - NON_STATIONARY, not a perfect -inf dB; a silent capture is reported "
+      "as silent (not assessable); global and per-bin states agree", area="TF", kind="negative",
+      dsp_ids=("DSP-001",), provenance="construction")
+def tfn_zero_mean_periods() -> CaseBody:
+    per = 2048
+    _, _, xp = multisine_period(per)
+    opp = np.tile(xp, 5) * np.repeat([1.0, -1.0, 1.0, -1.0, 1.0], per)     # warm-up + 4 opposing periods
+    odd = np.tile(xp, 4) * np.repeat([1.0, -1.0, 1.0, -1.0], per)         # warm-up + 3: mean x / 3
+    # diagnostic run: global check not enforced and no minimum of valid bins, to read the per-bin states
+    e_opp = transfer.estimate_periodic(xp, opp, FS, strict=False, min_valid_bins=0)
+    e_sil = transfer.estimate_periodic(xp, np.zeros(5 * per), FS)
+    e_ok = transfer.estimate_periodic(xp, np.tile(xp, 5), FS)
+    so, ss, sk = (e.diagnostics["stationarity"]["global_state"] for e in (e_opp, e_sil, e_ok))
+    po, ps = e_opp.diagnostics["per_bin_stationarity"], e_sil.diagnostics["per_bin_stationarity"]
+    exc = int(np.count_nonzero(e_opp.excitation_db >= config.active().validity("transfer",
+                                                                               "excitation_threshold_db")))
+    checks = [
+        expect_error("opposing periods, even count: strict estimate refuses (periods cancel)",
+                     lambda: transfer.estimate_periodic(xp, opp, FS), errors.NON_STATIONARY, "periods cancel"),
+        exact("opposing periods: global state", so, "zero_mean_with_variation"),
+        exact("opposing periods: global deviation is +inf, not -inf",
+              e_opp.diagnostics["max_period_deviation_db"] == math.inf, True),
+        exact("opposing periods: every excited bin non-stationary (per bin agrees)", po["bins_non_stationary"], exc,
+              "bins"),
+        expect_error("opposing periods, odd count (mean x / 3): refused as non-stationary",
+                     lambda: transfer.estimate_periodic(xp, odd, FS), errors.NON_STATIONARY, "periods differ"),
+        exact("silent capture: global state", ss, "silent"),
+        exact("silent capture: no deviation value (not assessable)",
+              e_sil.diagnostics["max_period_deviation_db"] is None, True),
+        exact("silent capture: every excited bin silent, none non-stationary (per bin agrees)",
+              (ps["bins_silent"], ps["bins_non_stationary"]) == (exc, 0), True),
+        exact("ordinary periods: global state", sk, "nonzero_mean"),
+    ]
+    return CaseBody({"P": per, "captures": ["periods x, -x, x, -x after one warm-up", "silent", "x repeated"],
+                     "fs": FS}, checks, {"x_period": xp},
+                    measurements={"opposing": e_opp.diagnostics["stationarity"], "silent":
+                                  e_sil.diagnostics["stationarity"], "ordinary": e_ok.diagnostics["stationarity"]})
+
+
+@case("LAB-TF-N12", "Silent and zero-energy responses (LAB-M2-013, M2.1 part): a silent capture gives an "
+      "explicitly absent impulse-response peak - no arrival at t = 0 - for direct, aperiodic and periodic "
+      "reconstruction, raw and validated responses are kept, and a genuine arrival at t = 0 is still reported",
+      area="TF", kind="negative", dsp_ids=("DSP-003",), provenance="construction")
+def tfn_absent_peak() -> CaseBody:
+    L = 4096
+    x = np.zeros(L)
+    x[0] = 1.0
+    per = 2048
+    _, _, xp = multisine_period(per)
+    irs = {"direct impulse": impulse.direct_impulse(x, np.zeros(L), FS),
+           "aperiodic deconvolution": impulse.deconvolve(transfer.estimate_aperiodic(x, np.zeros(L), FS)),
+           "periodic deconvolution": impulse.deconvolve(transfer.estimate_periodic(xp, np.zeros(5 * per), FS))}
+    checks: list[Any] = []
+    meas: dict[str, Any] = {}
+    for name, ir in irs.items():
+        dg = ir.diagnostics
+        meas[name] = {k: dg.get(k) for k in ("peak_present", "peak_time_samples", "peak_value", "raw_peak_present",
+                                              "raw_peak_time_samples")}
+        checks += [exact(f"{name}: peak absent", dg["peak_present"], False),
+                   exact(f"{name}: no peak time and no peak value",
+                         (dg["peak_time_samples"], dg["peak_value"]) == (None, None), True),
+                   exact(f"{name}: raw response kept (zero energy)", float(np.dot(ir.raw, ir.raw)), 0.0)]
+        if ir.method != "direct-impulse":
+            checks += [exact(f"{name}: raw peak absent too", dg["raw_peak_present"], False),
+                       exact(f"{name}: validated response kept", ir.validated is not None, True)]
+    ok = impulse.direct_impulse(x, x.copy(), FS)
+    checks += [exact("identity device: peak present", ok.diagnostics["peak_present"], True),
+               exact("identity device: genuine arrival at t = 0 still reported", ok.diagnostics["peak_time_samples"],
+                     0, "samples")]
+    return CaseBody({"captures": "silent (all zeros); identity control", "fs": FS}, checks, {"x": x},
+                    measurements=meas)

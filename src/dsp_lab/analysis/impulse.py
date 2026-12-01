@@ -43,6 +43,10 @@ make low-SNR, low-coherence or non-stationary data reliable. Therefore:
   reported beside it with ``raw_peak_above_trust_floor``.
 * With a noise reference, ``valid_bin_noise_bound_rel`` = 10^(-min_snr_db/20)
   bounds (statistically) the noise left in each valid bin relative to |H|.
+* Revision 3 (LAB-M2-013, M2.1 part): a response with no non-zero sample has
+  an explicitly absent peak (``peak_present: false``, no time or value)
+  instead of an apparent arrival at t = 0; raw and validated peaks are
+  reported separately.
 * Peak times carry ``peak_time_absolute``: True for direct impulses and
   aperiodic deconvolution (absolute capture window), False for periodic
   deconvolution, where time is known only modulo the period.
@@ -62,7 +66,7 @@ from dsp_lab.analysis.validation import as_mono_float64
 from dsp_lab.errors import MeasurementError
 
 METHOD_ID = "impulse.response"
-METHOD_REVISION = 2
+METHOD_REVISION = 3
 
 
 @dataclass
@@ -106,8 +110,14 @@ def _energy(v: np.ndarray) -> float:
 
 
 def _peak(causal: np.ndarray, fs: float) -> dict[str, Any]:
-    i = int(np.argmax(np.abs(causal)))
-    return {"peak_time_samples": i, "peak_time_s": i / fs, "peak_value": float(causal[i])}
+    """Largest-magnitude sample of a response, or an explicitly absent peak (LAB-M2-013): a response with no
+    non-zero finite sample has no arrival, and argmax of zeros must not report one at t = 0."""
+    a = np.abs(np.asarray(causal, dtype=np.float64))
+    if a.size == 0 or not np.any(np.isfinite(a) & (a > 0.0)):
+        return {"peak_present": False, "peak_time_samples": None, "peak_time_s": None, "peak_value": None,
+                "peak_note": "no non-zero sample: the peak is absent (no arrival measured), not an arrival at t = 0"}
+    i = int(np.nanargmax(np.where(np.isfinite(a), a, -1.0)))
+    return {"peak_present": True, "peak_time_samples": i, "peak_time_s": i / fs, "peak_value": float(causal[i])}
 
 
 def _tail_level_db(causal: np.ndarray, frac: float) -> float:
@@ -151,8 +161,9 @@ def direct_impulse(x: Any, y: Any, fs: float, *, capture_fs: float | None = None
             "ir_tail_db_re_peak": _tail_level_db(causal, settings["tail_fraction"])}
     if nz is not None:
         n_rms = math.sqrt(float(np.mean(nz * nz))) / abs(amp)
-        diag["noise_floor_db_re_peak"] = (20.0 * math.log10(n_rms / abs(diag["peak_value"]))
-                                          if n_rms > 0 and diag["peak_value"] != 0 else -math.inf)
+        pv = diag["peak_value"]
+        diag["noise_floor_db_re_peak"] = (None if not diag["peak_present"] else
+                                          20.0 * math.log10(n_rms / abs(pv)) if n_rms > 0 else -math.inf)
     return ImpulseResponse("direct-impulse", fs, raw, n0, causal, pre, False, settings, diag)
 
 
@@ -255,16 +266,18 @@ def _peak_with_trust(validated_causal: np.ndarray, raw_causal: np.ndarray, diag:
     raw: above max |raw - validated| and (with a noise reference) above the raw noise floor + margin;
     validated: (with a noise reference) above the validated noise floor + margin."""
     out = _peak(validated_causal, fs)
-    i = int(np.argmax(np.abs(raw_causal)))
+    rp = _peak(raw_causal, fs)
     m = 10.0 ** (float(diag.get("noise_trust_margin_db", 0.0)) / 20.0)
     raw_floor = float(diag.get("invalid_bin_contribution_max_abs", 0.0))
     if "noise_ir_max_abs_raw" in diag:
         raw_floor = max(raw_floor, m * diag["noise_ir_max_abs_raw"])
-    out.update({"raw_peak_time_samples": i, "raw_peak_value": float(raw_causal[i]),
-                "raw_trust_floor": raw_floor, "raw_peak_above_trust_floor": bool(abs(raw_causal[i]) > raw_floor)})
+    out.update({"raw_peak_present": rp["peak_present"], "raw_peak_time_samples": rp["peak_time_samples"],
+                "raw_peak_value": rp["peak_value"], "raw_trust_floor": raw_floor,
+                "raw_peak_above_trust_floor": bool(rp["peak_present"] and abs(rp["peak_value"]) > raw_floor)})
     if "noise_ir_max_abs_validated" in diag:
         vf = m * diag["noise_ir_max_abs_validated"]
-        out.update({"validated_trust_floor": vf, "peak_above_trust_floor": bool(abs(out["peak_value"]) > vf)})
+        out.update({"validated_trust_floor": vf,
+                    "peak_above_trust_floor": bool(out["peak_present"] and abs(out["peak_value"]) > vf)})
     return out
 
 

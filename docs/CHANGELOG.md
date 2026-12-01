@@ -1,4 +1,12 @@
 # Engineering changelog
+## Unreleased — final M2.1 corrections LAB-M2-011…014 (branch development/m2-advanced, pending the final M2.1 corrective-action review)
+Acceptance review of 2026-12-01 (conditional acceptance of `420ac01`; archived as review document 7); report docs/reports/M2_1_FINAL_CORRECTIVE_ACTION_REPORT.md. Configuration 4.0.0 unchanged; M2.2 not started (plan only: docs/M2_2_IMPLEMENTATION_PLAN.md).
+- LAB-M2-011 (`transfer.h-estimate` revision 4): phase-difference group delay from two independently resolved adjacent increments; representative range from the configured step (|tau| <= max_phase_step_rad N / (2 pi)). The review counterexample (D = 1536, step 2.4 rad: -512) and the sign flip at D = +-N/4 are corrected.
+- LAB-M2-012: periodic stationarity states `nonzero_mean`, `zero_mean_with_variation` (NON_STATIONARY, +inf dB) and `silent` (not assessable), globally and per bin (`bins_silent`).
+- LAB-M2-013, M2.1 part (`impulse.response` revision 3): explicitly absent peaks (`peak_present`) for responses with no non-zero sample; raw and validated peaks separate; CLI metric `ir_peak_present`.
+- LAB-M2-014: `is_supplied` - numeric zero is a supplied value; `--beta 0` and `--period 0` where unsupported are ERROR UNSUPPORTED_ARGUMENT; `--period` < 2 in periodic mode is BAD_ARGUMENT.
+- Fixtures LAB-TF-040, LAB-TF-N11, LAB-TF-N12; `tests/negative/test_final_corrections.py`; reproduction script `scripts/review/m2_1_final_reproduction.py` with before (420ac01) and after evidence in results/m2.1/final/.
+
 ## Unreleased — M2.1 owner decisions D7, D8 and engineering decisions E1–E3 (branch development/m2-advanced, pending the M2.1 independent acceptance review)
 Direction of 2026-11-30 21:38 (archived in docs/governance/reviews/ as review document 5) and the owner's authorisation of configuration 4.0.0 (document 6); response docs/reports/M2_1_ENGINEERING_DIRECTION_RESPONSE.md. M2.1 not formally accepted; M2.2 not started.
 - Governance: OWNER-021 (D7, 3.0.0 approved as default), OWNER-022 (D8, deterministic repeats), OWNER-023 (4.0.0 authorised as default subject to validation); approvals recorded in `approvals.json`; engineering register row 5 (E1–E4); backlog M2-REQ-008 (render provenance) and M2-REQ-009 (per-bin group-delay error estimate).

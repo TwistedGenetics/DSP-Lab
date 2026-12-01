@@ -1,0 +1,270 @@
+{
+  "label": "before",
+  "source_tree": "/tmp/m2work/r420/src",
+  "source_commit": "420ac013e2e4daec27f6c6634734af66e41c53d9",
+  "configuration": {
+    "version": "4.0.0",
+    "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"
+  },
+  "method_revision_transfer": 3,
+  "findings": {
+    "LAB-M2-011": {
+      "N": 4096,
+      "D=1536, max_phase_step_rad=2.4": {
+        "bins_reported": 2047,
+        "min": -512.0000000000003,
+        "max": -511.9999999999997,
+        "median": -512.0,
+        "distinct_values_rounded": [
+          -512.0
+        ],
+        "n_distinct": 1,
+        "representative_range_samples": [
+          -1024.0,
+          1024.0
+        ]
+      },
+      "D=1536, default max_phase_step_rad": {
+        "bins_reported": 0,
+        "representative_range_samples": [
+          -1024.0,
+          1024.0
+        ]
+      },
+      "D=1023, default (pi/2)": {
+        "bins_reported": 2047,
+        "min": 1022.9999999999999,
+        "max": 1023.0000000000002,
+        "median": 1023.0,
+        "distinct_values_rounded": [
+          1023.0
+        ],
+        "n_distinct": 1,
+        "representative_range_samples": [
+          -1024.0,
+          1024.0
+        ]
+      },
+      "D=1024, default (pi/2)": {
+        "bins_reported": 2047,
+        "min": -1024.0,
+        "max": 1024.0,
+        "median": -1024.0,
+        "distinct_values_rounded": [
+          -1024.0,
+          1024.0
+        ],
+        "n_distinct": 2,
+        "representative_range_samples": [
+          -1024.0,
+          1024.0
+        ]
+      },
+      "D=1025, default (pi/2)": {
+        "bins_reported": 0,
+        "representative_range_samples": [
+          -1024.0,
+          1024.0
+        ]
+      },
+      "D=-1023, default (pi/2)": {
+        "bins_reported": 2047,
+        "min": -1023.0000000000002,
+        "max": -1022.9999999999999,
+        "median": -1023.0,
+        "distinct_values_rounded": [
+          -1023.0
+        ],
+        "n_distinct": 1,
+        "representative_range_samples": [
+          -1024.0,
+          1024.0
+        ]
+      },
+      "D=-1024, default (pi/2)": {
+        "bins_reported": 2045,
+        "min": -1024.0,
+        "max": 1024.0,
+        "median": -1024.0,
+        "distinct_values_rounded": [
+          -1024.0,
+          1024.0
+        ],
+        "n_distinct": 2,
+        "representative_range_samples": [
+          -1024.0,
+          1024.0
+        ]
+      },
+      "D=-1025, default (pi/2)": {
+        "bins_reported": 0,
+        "representative_range_samples": [
+          -1024.0,
+          1024.0
+        ]
+      }
+    },
+    "LAB-M2-012": {
+      "opposing analysed periods (mean zero)": {
+        "outcome": "ERROR",
+        "code": "INSUFFICIENT_EXCITATION",
+        "message": "only 0 valid frequency bins (minimum 16); the stimulus does not excite the device adequately"
+      },
+      "silent capture": {
+        "outcome": "estimate",
+        "max_period_deviation_db": "-inf",
+        "per_bin_stationarity": {
+          "bins_non_stationary": 0,
+          "bins_at_null_floor": 0,
+          "max_bin_deviation_db_on_valid": "nan",
+          "limit_db": -40.0,
+          "periods_analysed": 4
+        },
+        "bin_reasons": {
+          "valid": 0,
+          "not_excited": 0,
+          "low_snr": 0,
+          "low_coherence": 0,
+          "non_stationary": 0,
+          "response_null": 1025
+        },
+        "stationarity": "field absent"
+      },
+      "ordinary": {
+        "outcome": "estimate",
+        "max_period_deviation_db": "-inf",
+        "per_bin_stationarity": {
+          "bins_non_stationary": 0,
+          "bins_at_null_floor": 0,
+          "max_bin_deviation_db_on_valid": "-inf",
+          "limit_db": -40.0,
+          "periods_analysed": 4
+        },
+        "bin_reasons": {
+          "valid": 1025,
+          "not_excited": 0,
+          "low_snr": 0,
+          "low_coherence": 0,
+          "non_stationary": 0,
+          "response_null": 0
+        },
+        "stationarity": "field absent"
+      }
+    },
+    "LAB-M2-013": {
+      "direct impulse, silent capture": {
+        "outcome": "ir",
+        "peak_time_samples": 0,
+        "peak_value": 0.0,
+        "peak_present": "field absent",
+        "raw_energy": 0.0
+      },
+      "periodic deconvolution, silent capture": {
+        "outcome": "ir",
+        "raw_energy": 0.0,
+        "peak": {
+          "peak_present": "field absent",
+          "peak_time_samples": 0,
+          "peak_value": 0.0,
+          "raw_peak_present": "field absent",
+          "raw_peak_time_samples": 0
+        }
+      },
+      "_peak(all zeros)": {
+        "peak_time_samples": 0,
+        "peak_value": 0.0,
+        "peak_present": null
+      }
+    },
+    "LAB-M2-014": {
+      "impulse --beta 0": {
+        "exit": 0,
+        "verdict": "NOT_EVALUATED",
+        "error": null,
+        "message": "",
+        "supplied": {
+          "period": null,
+          "noise": null,
+          "repeat": null,
+          "level": null,
+          "beta": 0.0,
+          "sweep_harmonics": false,
+          "group_delay_method": null
+        },
+        "applied_beta": null
+      },
+      "cross-spectral --beta 0": {
+        "exit": 0,
+        "verdict": "NOT_EVALUATED",
+        "error": null,
+        "message": "",
+        "supplied": {
+          "period": null,
+          "noise": null,
+          "repeat": null,
+          "level": null,
+          "beta": 0.0,
+          "sweep_harmonics": false,
+          "group_delay_method": null
+        },
+        "applied_beta": null
+      },
+      "aperiodic --period 0": {
+        "exit": 0,
+        "verdict": "NOT_EVALUATED",
+        "error": null,
+        "message": "",
+        "supplied": {
+          "period": 0,
+          "noise": null,
+          "repeat": null,
+          "level": null,
+          "beta": null,
+          "sweep_harmonics": false,
+          "group_delay_method": null
+        },
+        "applied_beta": 1e-10
+      },
+      "impulse --period 0": {
+        "exit": 0,
+        "verdict": "NOT_EVALUATED",
+        "error": null,
+        "message": "",
+        "supplied": {
+          "period": 0,
+          "noise": null,
+          "repeat": null,
+          "level": null,
+          "beta": null,
+          "sweep_harmonics": false,
+          "group_delay_method": null
+        },
+        "applied_beta": null
+      },
+      "periodic --period 0": {
+        "exit": 2,
+        "verdict": "ERROR",
+        "error": "BAD_ARGUMENT",
+        "message": "--period is required in periodic mode",
+        "supplied": null,
+        "applied_beta": null
+      },
+      "aperiodic --beta 0": {
+        "exit": 0,
+        "verdict": "NOT_EVALUATED",
+        "error": null,
+        "message": "",
+        "supplied": {
+          "period": null,
+          "noise": null,
+          "repeat": null,
+          "level": null,
+          "beta": 0.0,
+          "sweep_harmonics": false,
+          "group_delay_method": null
+        },
+        "applied_beta": 0.0
+      }
+    }
+  }
+}

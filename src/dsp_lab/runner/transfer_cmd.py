@@ -95,18 +95,30 @@ def _same_file(a: AudioFile, b: AudioFile) -> bool:
         return bool(a.path) and a.path == b.path
 
 
+def is_supplied(v: Any) -> bool:
+    """An option counts as supplied unless it is absent (None) or a boolean flag left off (False). Numeric zero
+    is a supplied value (LAB-M2-014): ``0 in (None, False)`` is True in Python because 0 == False, so a
+    membership test must not be used here."""
+    return v is not None and v is not False
+
+
 def check_supported(mode: str, supplied: dict[str, Any]) -> None:
-    """ERROR UNSUPPORTED_ARGUMENT for every supplied option the mode does not apply (LAB-M2-010)."""
+    """ERROR UNSUPPORTED_ARGUMENT for every supplied option the mode does not apply (LAB-M2-010, LAB-M2-014)."""
     if mode not in SUPPORTED:
         raise MeasurementError(errors.BAD_ARGUMENT, f"unknown mode {mode!r}")
-    bad = [k for k, v in supplied.items() if v not in (None, False) and k not in SUPPORTED[mode]]
+    bad = [k for k, v in supplied.items() if is_supplied(v) and k not in SUPPORTED[mode]]
     if bad:
         raise MeasurementError(errors.UNSUPPORTED_ARGUMENT,
                                f"{mode} mode does not apply " + ", ".join(OPTION_FLAGS[k] for k in bad) + ": " +
                                "; ".join(UNSUPPORTED_WHY.get(k, "not supported in this mode") for k in bad),
                                mode=mode, unsupported=[OPTION_FLAGS[k] for k in bad])
-    if mode == "periodic" and not supplied.get("period"):
-        raise MeasurementError(errors.BAD_ARGUMENT, "--period is required in periodic mode")
+    if mode == "periodic":
+        per = supplied.get("period")
+        if not is_supplied(per):
+            raise MeasurementError(errors.BAD_ARGUMENT, "--period is required in periodic mode")
+        if isinstance(per, bool) or not isinstance(per, (int, np.integer)) or per < 2:
+            raise MeasurementError(errors.BAD_ARGUMENT, f"--period {per!r} is not a valid period: it must be an "
+                                   "integer number of samples >= 2", period=per)
 
 
 def _stimulus(mode: str, x: np.ndarray, period: int | None, capture_len: int) -> np.ndarray:
@@ -285,8 +297,10 @@ def analyse_transfer(stim: AudioFile, cap: AudioFile, *, mode: str = "aperiodic"
                 _save(out, stem, "ir_invalid_bin_contribution", ir.invalid_contribution, listing,
                       reconstruction="raw minus validated: content from masked bins", **tag)
             dg = ir.diagnostics
-            ms += [metric("ir_peak_time_samples", "samples", dg["peak_time_samples"], MI, RI),
-                   metric("ir_peak_time_ms", "ms", dg["peak_time_s"] * 1e3, MI, RI),
+            ms += [metric("ir_peak_present", "", dg.get("peak_present"), MI, RI),
+                   metric("ir_peak_time_samples", "samples", dg["peak_time_samples"], MI, RI),
+                   metric("ir_peak_time_ms", "ms", dg["peak_time_s"] * 1e3 if dg["peak_time_s"] is not None else None,
+                          MI, RI),
                    metric("ir_peak_time_absolute", "", dg.get("peak_time_absolute"), MI, RI),
                    metric("ir_peak_value", "", dg["peak_value"], MI, RI)]
             if "invalid_bin_contribution_max_abs" in dg:
@@ -301,6 +315,8 @@ def analyse_transfer(stim: AudioFile, cap: AudioFile, *, mode: str = "aperiodic"
         if diag_only:
             notes.insert(0, "DIAGNOSTIC ONLY: the device is time-varying; H, phase, group delay and impulse "
                             "response describe this capture only and are not a transfer function of the device.")
+        if ir is not None and not ir.diagnostics.get("peak_present", True):
+            notes.append("Impulse response: no non-zero sample, so no arrival was measured (peak absent).")
         qs = gd.qualification
         if qs.get("status") in ("unqualified", "partially_qualified"):
             notes.append(f"Group delay ({gd.method}) {qs['status'].replace('_', ' ')}: {qs['bins_unqualified']} of "

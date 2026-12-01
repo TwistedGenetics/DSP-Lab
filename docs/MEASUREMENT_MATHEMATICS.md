@@ -124,6 +124,28 @@ and by the triangle inequality the **wrap bound** w_k = N·‖h_{|t|>N/4}‖₁ 
 
 **Deterministic repeats (D8, OWNER-022).** A repeat bit-identical to the primary capture stays `unverified` until independent execution can be shown (M2-REQ-008). Noise is never added to software renders to separate them; the lab's `lti_consistent` fixtures model physical captures, in which every capture (primary, repeat and level) has its own converter noise and a noise-only reference (LAB-TF-036, LAB-TF-N07).
 
+### Final M2.1 corrections (acceptance review of 2026-12-01; `transfer.h-estimate` revision 4, `impulse.response` revision 3)
+
+**Phase-difference group delay (LAB-M2-011).** Revisions 1–3 computed τ_k = −angle(H_{k+1}·conj(H_{k−1}))/(2Δω) wherever both adjacent principal steps d_{k−1}, d_k satisfied |d| ≤ s_max (`max_phase_step_rad`). The two-bin angle is the principal value of d_{k−1} + d_k, which can reach 2·s_max. Two consequences:
+- for s_max > π/2 it wraps: N = 4096, D = 1536, d = −135° each, sum −270° wraps to +90°, so τ = −512 (review counterexample, reproduced);
+- at s_max = π/2 a sum of exactly −π rounds to ±π: D = ±N/4 gave values of both signs (reproduced: D = 1024 had median −1024).
+
+Revision 4 uses the two resolved increments directly:
+
+  τ_k = −(d_{k−1} + d_k) / (2Δω),  d_j = angle(H_{j+1}·conj(H_j)),  used only where |d_{k−1}|, |d_k| ≤ s_max < π.
+
+Each accepted d_j is the true adjacent increment of any response whose true steps lie in [−s_max, s_max], and the sum is never wrapped again. τ is therefore exactly −Δφ_unwrapped/(2Δω) of the phase reported by `unwrap_segments` (tested). The representative range in the metadata is computed from the configured step, |τ| ≤ s_max·N/(2π) (N/4 at the default π/2), instead of a fixed N/4. Steps at exactly the boundary may be accepted or rejected by rounding, but an accepted value is never wrong. s_max must lie in (0, π); otherwise ERROR `BAD_THRESHOLD`.
+
+**Zero-mean periodic stationarity (LAB-M2-012).** The global check returned −∞ dB whenever the mean period was zero, including when the periods cancel (x, −x, x, −x). Three states are now distinguished, globally and per bin:
+
+| State | Condition | Global result | Per bin |
+|---|---|---|---|
+| `nonzero_mean` | RMS of the mean period > 0 | 20·log10(max deviation / mean RMS); −∞ only for identical periods | ratio to max(\|Ȳ_k\|, floor) |
+| `zero_mean_with_variation` | mean period = 0 but a period deviates | +∞ dB → ERROR `NON_STATIONARY` ("the analysed periods cancel") | +∞ → `non_stationary` |
+| `silent` | every analysed period exactly 0 | no value (not assessable) | `bins_silent`, not assessable |
+
+**Absent impulse-response peaks (LAB-M2-013, M2.1 part).** `argmax` of an all-zero response is 0, so a silent capture reported an arrival at t = 0 with value 0. A response with no non-zero finite sample now has `peak_present: false` and no peak time or value, in direct, aperiodic and periodic reconstruction, for the raw and the validated response alike. A genuine arrival at t = 0 is still reported. The CLI reports the metric `ir_peak_present` and a note. Secondary-path trust is M2.2 (`docs/M2_2_IMPLEMENTATION_PLAN.md`).
+
 ### References and independence
 
 `dsp_lab.reference.transfer` imports only NumPy and the standard library, and evaluates expected values in several independent forms:

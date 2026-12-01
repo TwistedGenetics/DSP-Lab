@@ -1,0 +1,152 @@
+# DSP-LAB — M2.1 Independent Acceptance Review and Final Engineering Direction
+
+Reviewer: ChatGPT
+
+Reviewed implementation:
+420ac013e2e4daec27f6c6634734af66e41c53d9
+
+Reviewed completion report:
+18327477295b2d3621ef83705db881a0e2b4e203
+
+Configuration: 4.0.0
+
+## Engineering verdict
+
+Conditional acceptance.
+
+The M2.1 architecture is supported. The implementation of the original ten corrective actions and E1–E3 represents substantial progress.
+
+Configuration 4.0.0 remains the approved provisional development default.
+
+Do not rewrite M2.1.
+
+The remaining engineering findings are targeted corrections.
+
+## LAB-M2-011 — Phase-difference boundary
+
+Priority: High.
+
+Source: analysis/transfer.py, group_delay_phase_difference and _step_setting.
+
+The implementation checks adjacent principal-value phase steps but calculates the central derivative using the principal angle across two bins.
+
+When the configured maximum phase step exceeds pi/2, individually accepted steps can combine into a phase difference that wraps incorrectly.
+
+At the default pi/2 boundary, sign ambiguity and rounding around pi also require investigation.
+
+Independent mathematical example:
+
+N = 4096.
+D = 1536 samples.
+Adjacent phase step = -135 degrees.
+Combined phase step = -270 degrees.
+Principal wrapped angle = +90 degrees.
+Reported group delay = -512 samples.
+
+The default threshold rejects this example; a permitted threshold above 135 degrees does not.
+
+Required:
+
+- Reproduce the counterexample.
+- Test positive and negative quarter-period delays.
+- Test values immediately around the configured phase-step boundary.
+- Either enforce a mathematically safe phase-step range or compute the derivative from independently resolved adjacent increments.
+- Ensure ambiguity metadata accurately reflects the implemented estimator.
+- Add independent fixtures and mutation tests.
+
+## LAB-M2-012 — Zero-mean periodic stationarity
+
+Priority: Medium.
+
+Source: analysis/transfer.py, estimate_periodic.
+
+The global deviation expression returns negative infinity whenever rms_mean is zero, including cases with non-zero period variation.
+
+Correct the distinction between:
+
+- Silent response with zero variation.
+- Zero average with non-zero variation.
+- Non-zero average with ordinary variation.
+
+Add a regression fixture with opposing analysed periods.
+
+Ensure global and per-bin stationarity diagnostics remain consistent.
+
+## LAB-M2-013 — Impulse-response trust
+
+Priority: High for M2.2.
+
+Source: analysis/impulse.py, deconvolve, direct_impulse and _peak_with_trust.
+
+The separation of raw and validated reconstruction is accepted as the correct architectural direction.
+
+However, spectral masking and regularisation can generate sidelobes that resemble genuine secondary arrivals.
+
+For M2.1:
+
+- Prevent silent or zero-energy responses from producing an apparent valid arrival at sample zero.
+- Explicitly distinguish an absent peak from a measured peak.
+- Preserve the raw and validated responses.
+
+For M2.2:
+
+- Incorporate the masking kernel and regularisation bias into secondary-path detection.
+- Do not interpret reconstruction sidelobes as physical echoes.
+- Distinguish genuine secondary paths, noise, ringing and measurement artifacts.
+- Evaluate false positives and false negatives independently.
+- Preserve diagnostic-only results where trust cannot be established.
+
+These requirements must become part of M2.2 acceptance.
+
+## LAB-M2-014 — Unsupported zero-valued arguments
+
+Priority: Low.
+
+Source: runner/transfer_cmd.py, check_supported.
+
+The supplied-argument condition v not in (None, False) treats numeric zero as equivalent to False.
+
+Explicitly supplied numeric arguments must not be confused with absent arguments or disabled boolean flags.
+
+Add negative CLI fixtures for unsupported --beta 0 and other applicable zero-valued options.
+
+## Configuration and regression requirements
+
+Retain configuration 4.0.0 unless a genuinely necessary measurement-method change requires versioning.
+
+Preserve:
+
+- Configurations 1.0.0–4.0.0.
+- Historical hashes and approvals.
+- Existing M1 results.
+- Existing M2.1 test evidence.
+- Original investigation identifiers.
+- Existing raw measurement artifacts.
+
+Do not widen tolerances merely to achieve passing tests.
+
+The absolute numerical fixture requirement and IR-ramp qualification limit remain provisional at 1e-6 samples.
+
+Formal measurement uncertainty remains scheduled for M2.10.
+
+## Development authorisation
+
+Implement LAB-M2-011, LAB-M2-012, the M2.1 portion of LAB-M2-013 and LAB-M2-014.
+
+Run the complete cross-platform regression suite.
+
+Publish a concise corrective-action disposition report with exact source commits, reproduction evidence and regression results.
+
+Stop at the final M2.1 corrective-action checkpoint.
+
+Prepare the M2.2 implementation plan in parallel as documentation only.
+
+The M2.2 plan must include the outstanding impulse-response trust requirements.
+
+Do not implement M2.2 until the final corrections have been reviewed and the owner authorises progression.
+
+Do not modify Paula's Revenge or any other product repository.
+
+Do not merge into main.
+
+END OF ENGINEERING DIRECTION

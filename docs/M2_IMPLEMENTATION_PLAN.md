@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Plan for review. **M2.1 implemented, reviewed (conditional acceptance at `eec62d4`, 2026-11-30), corrective actions LAB-M2-001…010 implemented and submitted for review** (`docs/reports/M2_1_COMPLETION_REPORT.md`, `docs/reports/M2_1_CORRECTIVE_ACTION_REPORT.md`); M2.1 is not formally accepted. M2.2 to M2.12 are planned only and each needs a separate authorisation after the previous stage's review (specification §7, §14). |
+| Status | Plan for review. **M2.1 implemented and reviewed three times** (conditional acceptance at `eec62d4`, 2026-11-30; corrective actions LAB-M2-001…010 and E1–E3; conditional acceptance of `420ac01`, 2026-12-01); final corrections LAB-M2-011…014 submitted (`docs/reports/M2_1_FINAL_CORRECTIVE_ACTION_REPORT.md`). M2.1 is not formally accepted. M2.2 plan prepared as documentation only (`docs/M2_2_IMPLEMENTATION_PLAN.md`). M2.2 to M2.12 are planned only and each needs a separate authorisation after the previous stage's review (specification §7, §14). |
 | Authority | `docs/governance/reviews/2026-11-30_3_M1_FORMAL_ACCEPTANCE_OWNER_DECISIONS_M2_SPECIFICATION.txt` (SHA-256 `40b7fe8c…a7e`), owner decisions OWNER-007 and OWNER-012 (`docs/governance/OWNER_DECISIONS.md`) |
 | Starting point | `main` at `0195b44` (merge of the accepted M1 core, version 0.2.0); branch `development/m2-advanced` |
 | Inputs read | CLAUDE.md, AGENTS.md, MASTER_SPECIFICATION, DSP_TESTING_STANDARDS, MEASUREMENT_MATHEMATICS, MEASUREMENT_CONFIGURATION, VALIDATION_PROTOCOL, ACCEPTANCE_CRITERIA, RESEARCH_LIBRARY, M2_BACKLOG, LIMITATIONS_REGISTER, the M1 completion, review-response, final-acceptance and closure reports, and the three archived review documents |
@@ -229,6 +229,10 @@ The independent review of `eec62d4` found ten issues (LAB-M2-001…010). They we
 ## 8b. Owner decisions D7, D8 and engineering decisions E1–E3 (2026-11-30)
 
 Configuration 3.0.0 approved (D7); bit-identical repeats stay unverified, no artificial noise (D8, requirement M2-REQ-008); LAB-TF-011 keeps its grid with a finer-grid characterisation (E1); implementation, discretisation and total group-delay error separated, with a fixed accuracy requirement for absolute claims (E2); IR-ramp values from circular data qualified by their wrap bound (E3). Configuration 4.0.0 is the default (OWNER-023). Response: `docs/reports/M2_1_ENGINEERING_DIRECTION_RESPONSE.md`. Formal M2.1 acceptance pending; M2.2 not started.
+
+## 8c. Final M2.1 corrections (acceptance review of 2026-12-01)
+
+Conditional acceptance of `420ac01`. Corrected: phase-difference boundary (LAB-M2-011), zero-mean periodic stationarity (LAB-M2-012), absent impulse-response peaks (LAB-M2-013, M2.1 part) and zero-valued arguments (LAB-M2-014). Configuration 4.0.0 unchanged. The M2.2 part of LAB-M2-013 is part of the M2.2 acceptance criteria in `docs/M2_2_IMPLEMENTATION_PLAN.md`. Report: `docs/reports/M2_1_FINAL_CORRECTIVE_ACTION_REPORT.md`.
 
 ## 9. Risks and open decisions for the reviewer
 

@@ -62,6 +62,14 @@ Thresholds are quoted from measurement configuration 1.0.0 (`docs/MEASUREMENT_CO
 | LIM-62 | The qualification is not an error bound: a response folded by a whole period is qualified with the folded device's value, and noise inside \|t\| < N/4 is not in the statistic. Qualified values remain modulo the period. | A qualified periodic IR-ramp value can still differ from the absolute device's group delay by whole-period folds | LAB-TF-038 (arrival at P + 100: 4096 samples from the absolute value, qualified, `absolute: false`) | Aperiodic capture for absolute claims |
 | LIM-63 | `gd_absolute_numerical_accuracy_samples` is a numerical requirement on exact, noise-free fixtures. No total measurement accuracy is claimed for any group delay. | Accuracy of real measurements is unknown until an uncertainty budget exists | LAB-TF-026, -027, -031, -032 | M2.10 (M2-REQ-009) |
 
+### Added by the M2.1 acceptance review (2026-12-01)
+
+| ID | Limitation | Impact | Evidence | Planned resolution |
+|---|---|---|---|---|
+| LIM-64 | A phase step exactly at `max_phase_step_rad` is accepted or rejected by rounding, so a delay at the edge of the representative range may be reported on fewer bins. Accepted values are always correct (LAB-M2-011). | Edge delays (for example D = −N/4) may lose a few bins | LAB-TF-040; reproduction `results/m2.1/final/` (2045 of 2047 bins at D = −1024) | None needed; documented |
+| LIM-65 | A silent capture is measured as H = 0 (`response_null`), with stationarity `silent` and an absent IR peak. It is not refused, so a wiring fault and a muted device look alike apart from those flags. | A silent capture yields a formally valid zero response | LAB-TF-N11, -N12 | Product integration (M3) may require a minimum capture level |
+| LIM-66 | Secondary-path trust (masking-kernel and regularisation sidelobes versus genuine arrivals, noise, ringing, false-positive and false-negative rates) is not assessed in M2.1. | Weak features of a validated IR are not classified | Review LAB-M2-013 | M2.2 acceptance criteria R13-1 … R13-5 (`docs/M2_2_IMPLEMENTATION_PLAN.md`) |
+
 ## Open: environment and reproducibility
 
 | ID | Limitation | Impact | Evidence | Closure |
