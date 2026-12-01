@@ -1,0 +1,1076 @@
+{
+ "schema": "dsp-lab.retained-fixtures/1",
+ "policy": "docs/governance/EVIDENCE_RETENTION_POLICY.md (tier 2: compact lossless fixtures)",
+ "format": "NumPy .npz (compressed zip of .npy), little-endian float64; array SHA-256 over the raw little-endian bytes. Archived captures: x = stimulus, y = capture, ref = noise-only capture.",
+ "fixtures": [
+  {
+   "id": "fp-02152",
+   "family": "fp",
+   "mode": "sweep",
+   "seed": 8212514152813953796,
+   "configuration": "7.0.0",
+   "generator_revision": 1,
+   "device": "oversampling 2x round trip 183 taps",
+   "band": "5000",
+   "f2": 5000.0,
+   "noise": "coloured",
+   "sigma": 0.0002141460007179892,
+   "truth": [],
+   "source": "heldout archive (seed root 6811335227627918038)",
+   "capture_digest": "4cf0246369b80d393ff7bd9e12adfc6590898a94de3c76c37368fd937253fc35",
+   "recorded": {
+    "status": "assessed",
+    "arrivals": [
+     [
+      "secondary_arrival",
+      true,
+      5183.798169101517,
+      -3.399834192617567e-05
+     ],
+     [
+      "secondary_arrival",
+      true,
+      5132.0252130644685,
+      -2.2280641498475285e-05
+     ]
+    ],
+    "trusted": true,
+    "main": [
+     45.499986447820625,
+     0.9999912075669117
+    ],
+    "pursuit": {
+     "iterations": 203,
+     "limit": null,
+     "lobes_excluded_after_repeated_prune": 0
+    }
+   },
+   "reason": "failed held-out case: two trusted false arrivals (oversampling round trip, 5 kHz)",
+   "file": "fp-02152.npz",
+   "arrays": {
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "3383ddaae7217bfc3f09d10d7a83916952be071ff5177d33f4f960ca8bafb6c3"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "f9140deaa718d48be9b9da4da8ee2b81bd7eb96e5923c6490996f7269bdfdc89"
+    },
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "3bb5c88ace2e02236b7f416d4240330e09eab894bf30fb8f32cad516d6fbb4ec"
+    }
+   }
+  },
+  {
+   "id": "fp-03002",
+   "family": "fp",
+   "mode": "sweep",
+   "seed": 5203015722224366052,
+   "configuration": "7.0.0",
+   "generator_revision": 1,
+   "device": "linear-phase FIR 17 taps fc 0.427",
+   "band": "5000",
+   "f2": 5000.0,
+   "noise": "coloured",
+   "sigma": 2.0922507360722134e-05,
+   "truth": [],
+   "source": "heldout archive (seed root 6811335227627918038)",
+   "capture_digest": "23af05f5ca634321fb9564b51e2e75c14966baf15ebfe4e5572cfcd249c1f1db",
+   "recorded": {
+    "status": "assessed",
+    "arrivals": [
+     [
+      "secondary_arrival",
+      true,
+      3835.262220058127,
+      5.771363223668891e-06
+     ]
+    ],
+    "trusted": true,
+    "main": [
+     7.999994456355559,
+     0.9999827694504749
+    ],
+    "pursuit": {
+     "iterations": 179,
+     "limit": null,
+     "lobes_excluded_after_repeated_prune": 0
+    }
+   },
+   "reason": "failed held-out case: one trusted false arrival (linear-phase FIR 17 taps, 5 kHz)",
+   "file": "fp-03002.npz",
+   "arrays": {
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "00df62b3a32e4b56039e94c52edb3a016a31e550e500cd416176ac840b7c3c32"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "710c9967d0c79cae90c1527958dd9cad1528c6b668e805fe636cbf46ea6fa08f"
+    },
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "3bb5c88ace2e02236b7f416d4240330e09eab894bf30fb8f32cad516d6fbb4ec"
+    }
+   }
+  },
+  {
+   "id": "fp-02140",
+   "family": "fp",
+   "mode": "sweep",
+   "seed": 8826637764167555993,
+   "configuration": "7.0.0",
+   "generator_revision": 1,
+   "device": "high-Q peaking 2516 Hz Q 12",
+   "band": "2500",
+   "f2": 2500.0,
+   "noise": "white",
+   "sigma": 0.0001961306251359299,
+   "truth": [],
+   "source": "heldout archive (seed root 6811335227627918038)",
+   "capture_digest": "7502e99ac65cf1c5af43ac59cc91136dcbdc5624b528ce725bc82a0c2b42e2ee",
+   "recorded": {
+    "status": "assessed",
+    "arrivals": [
+     [
+      "ambiguous",
+      false,
+      64.98958224340562,
+      0.05478079271292697
+     ],
+     [
+      "ringing",
+      false,
+      64.8488454406952,
+      -0.054535987281786
+     ],
+     [
+      "ambiguous",
+      false,
+      18.43075879481358,
+      0.007865941093362734
+     ]
+    ],
+    "trusted": true,
+    "main": [
+     -0.5757612833768324,
+     1.0024562661029495
+    ],
+    "pursuit": {
+     "iterations": 5,
+     "limit": null,
+     "lobes_excluded_after_repeated_prune": 0
+    }
+   },
+   "reason": "instability case (LIM-93): near-coincident opposite-sign pair, largest cross-platform estimate difference 0.054",
+   "file": "fp-02140.npz",
+   "arrays": {
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "195429977bda631cf4d7c554bc42a8a149302397c0393d6d1e83214eae22837d"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "7a4aea7ca86cbd674939f40f704338ccf0a72640349d5eb993cee9715b0485ad"
+    },
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "7e97f65466ed53c55514fd1e1fe6e0615893bf1486a8926afc8755cb9bc6394d"
+    }
+   }
+  },
+  {
+   "id": "fp-03935",
+   "family": "fp",
+   "mode": "sweep",
+   "seed": 854328250630489164,
+   "configuration": "7.0.0",
+   "generator_revision": 1,
+   "device": "minimum-phase FIR 9 taps",
+   "band": "2500",
+   "f2": 2500.0,
+   "noise": "white",
+   "sigma": 0.0002973709247783597,
+   "truth": [],
+   "source": "heldout archive (seed root 6811335227627918038)",
+   "capture_digest": "4ba4f13c31c76af039b925212e2d417d0bcfe1b3c000f019d186f8f6500eb915",
+   "recorded": {
+    "status": "assessed",
+    "arrivals": [
+     [
+      "ambiguous",
+      false,
+      2.0943836853125557,
+      -10.420022205781612
+     ],
+     [
+      "ambiguous",
+      false,
+      1.4337633241911862,
+      11.470702506880952
+     ]
+    ],
+    "trusted": true,
+    "main": [
+     -1.5628354351646412,
+     0.05712499829148385
+    ],
+    "pursuit": {
+     "iterations": 4,
+     "limit": null,
+     "lobes_excluded_after_repeated_prune": 1
+    }
+   },
+   "reason": "instability case (LIM-93): ill-conditioned pair (+-11 x main), estimate difference 0.047",
+   "file": "fp-03935.npz",
+   "arrays": {
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "47a3573e139701ef3b073475dccb1bc22ea8e23f2bcc2f282ad7da702298ed84"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "195c8ee30ccda9d06ee92dbbc0e856d5dbb7e2d6ce73f9c804714438fc22c667"
+    },
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "7e97f65466ed53c55514fd1e1fe6e0615893bf1486a8926afc8755cb9bc6394d"
+    }
+   }
+  },
+  {
+   "id": "bandwidth-04010",
+   "family": "bandwidth",
+   "mode": "sweep",
+   "seed": 3466881611516641181,
+   "configuration": "7.0.0",
+   "generator_revision": 1,
+   "f2": 1250.0,
+   "noise": "white",
+   "sigma": 0.0003,
+   "truth": [
+    [
+     65,
+     -0.0003027683828375685
+    ]
+   ],
+   "source": "heldout archive (seed root 6811335227627918038)",
+   "capture_digest": "3bc51d4ba95c9cb27754bda2e55dec3556815fac6338bc88e0e437634948aab8",
+   "recorded": {
+    "status": "assessed",
+    "arrivals": [],
+    "trusted": true,
+    "main": [
+     -0.0007946943685066992,
+     1.0000186885207147
+    ],
+    "pursuit": {
+     "iterations": 0,
+     "limit": null,
+     "lobes_excluded_after_repeated_prune": 0
+    }
+   },
+   "reason": "boundary case: echo at a/sigma 10 missed at 1.25 kHz, 65 samples after the main path",
+   "file": "bandwidth-04010.npz",
+   "arrays": {
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "ef4f9dae4ab50a548ce8d4c81ca4a9614bd646e8f42a608a0e68c2d3ee56423f"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "c2017206c8dfb080b77872aa6fac31eab720cf069e209f4a5f791a6095a486f8"
+    },
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "a98cd2be8a963127fcbbd1e3972e5f286fa43d324b173a97f6d458bbd334a2c6"
+    }
+   }
+  },
+  {
+   "id": "bandwidth-04077",
+   "family": "bandwidth",
+   "mode": "sweep",
+   "seed": 1116222711570628437,
+   "configuration": "7.0.0",
+   "generator_revision": 1,
+   "f2": 2500.0,
+   "noise": "white",
+   "sigma": 0.0003,
+   "truth": [
+    [
+     160,
+     -0.00026559194963790577
+    ]
+   ],
+   "source": "heldout archive (seed root 6811335227627918038)",
+   "capture_digest": "c09b9bc900226dc374504b533eaa40a0bf8fd79ff87a94f951b3ec79ff20a7c1",
+   "recorded": {
+    "status": "assessed",
+    "arrivals": [],
+    "trusted": true,
+    "main": [
+     -1.4795737428013228e-05,
+     1.0000279904436393
+    ],
+    "pursuit": {
+     "iterations": 0,
+     "limit": null,
+     "lobes_excluded_after_repeated_prune": 0
+    }
+   },
+   "reason": "boundary case: echo at a/sigma 10 missed at 2.5 kHz (PD-3 58/60)",
+   "file": "bandwidth-04077.npz",
+   "arrays": {
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "7ee83dd2f1f9c89bd5081013dd928a7fa118228bc4fd7041baccfc91f3d9159f"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "5dbb1791fce443c4ab75df2a0d75ce622253593d35406938d66727150acc1005"
+    },
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "7e97f65466ed53c55514fd1e1fe6e0615893bf1486a8926afc8755cb9bc6394d"
+    }
+   }
+  },
+  {
+   "id": "fp-00000",
+   "family": "fp",
+   "mode": "direct",
+   "seed": 8927104579782427002,
+   "configuration": "7.0.0",
+   "generator_revision": 1,
+   "device": "oversampling 2x round trip 129 taps",
+   "band": "full",
+   "noise": "misestimated",
+   "sigma": 5.595426601354894e-05,
+   "truth": [],
+   "source": "calibration archive (seed root 202612039001)",
+   "capture_digest": "57f56b6f15489458e7fc1c57222583490b805d9123dfff7006fb7e8c2456999d",
+   "recorded": {
+    "status": "assessed",
+    "arrivals": [
+     [
+      "secondary_arrival",
+      false,
+      2465.0,
+      -0.0001920122460520781
+     ],
+     [
+      "secondary_arrival",
+      false,
+      1245.0,
+      0.00018920704297394463
+     ],
+     [
+      "secondary_arrival",
+      false,
+      1041.0,
+      0.00019632949224295085
+     ]
+    ],
+    "trusted": true,
+    "main": [
+     32.0,
+     1.0000546298494357
+    ],
+    "pursuit": {
+     "iterations": 3,
+     "limit": null,
+     "lobes_excluded_after_repeated_prune": 0
+    }
+   },
+   "reason": "representative calibration case: direct capture, echo-free device",
+   "file": "fp-00000.npz",
+   "arrays": {
+    "y": {
+     "shape": [
+      4096
+     ],
+     "dtype": "<f8",
+     "sha256": "332f94c8d788577409c8bff1d86afeeece3013c38dadaf2d1c68ffc6945fcb31"
+    },
+    "ref": {
+     "shape": [
+      4096
+     ],
+     "dtype": "<f8",
+     "sha256": "191f2580a1de9ca45298614fea90f05bfea08c1f7e5d60f34e4c9ede2a86f468"
+    },
+    "x": {
+     "shape": [
+      4096
+     ],
+     "dtype": "<f8",
+     "sha256": "9eed0236a8abebfd1e94ac0d7538c732ee1c1cce40e45a5115e8be7444ea73b9"
+    }
+   }
+  },
+  {
+   "id": "fp-02004",
+   "family": "fp",
+   "mode": "sweep",
+   "seed": 8257299983160073652,
+   "configuration": "7.0.0",
+   "generator_revision": 1,
+   "device": "peaking 4446 Hz Q 4.7",
+   "band": "5000",
+   "f2": 5000.0,
+   "noise": "white",
+   "sigma": 0.00011230674216153978,
+   "truth": [],
+   "source": "calibration archive (seed root 202612039001)",
+   "capture_digest": "9c76144df3b7e8021ee98abe53465441b9071742d6f7b571891312d3abe950bb",
+   "recorded": {
+    "status": "assessed",
+    "arrivals": [
+     [
+      "ambiguous",
+      false,
+      2.565462520206957,
+      2.6991872272662447
+     ],
+     [
+      "ringing",
+      false,
+      2.417638115309009,
+      -3.080349494329178
+     ]
+    ],
+    "trusted": true,
+    "main": [
+     0.34708273316639093,
+     1.6192030403946371
+    ],
+    "pursuit": {
+     "iterations": 28,
+     "limit": null,
+     "lobes_excluded_after_repeated_prune": 13
+    }
+   },
+   "reason": "representative calibration case: sweep, peaking filter (ambiguous and ringing)",
+   "file": "fp-02004.npz",
+   "arrays": {
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "02b5c98c81005f72f07af8a119ce18e1d8ebb192c52c27f792d1acf16bf062cb"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "959c550a21118f28ec59e41b0813c724400980f7b54c2131e3560ca7eb4bbbf5"
+    },
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "3bb5c88ace2e02236b7f416d4240330e09eab894bf30fb8f32cad516d6fbb4ec"
+    }
+   }
+  },
+  {
+   "id": "bandwidth-04120",
+   "family": "bandwidth",
+   "mode": "sweep",
+   "seed": 7035787977509811435,
+   "configuration": "7.0.0",
+   "generator_revision": 1,
+   "f2": 5000.0,
+   "noise": "white",
+   "sigma": 0.0003,
+   "truth": [
+    [
+     180,
+     -0.00024978094968375667
+    ]
+   ],
+   "source": "calibration archive (seed root 202612039001)",
+   "capture_digest": "e8eb81cf0759c09ca1ef9734fc21a8f1efad3a737ec9a25018593c3a648070c0",
+   "recorded": {
+    "status": "assessed",
+    "arrivals": [
+     [
+      "secondary_arrival",
+      true,
+      180.18183038948058,
+      -0.0002301952903557122
+     ]
+    ],
+    "trusted": true,
+    "main": [
+     -6.614748874665787e-05,
+     1.0000063406020194
+    ],
+    "pursuit": {
+     "iterations": 1,
+     "limit": null,
+     "lobes_excluded_after_repeated_prune": 0
+    }
+   },
+   "reason": "representative calibration case: single echo, 5 kHz",
+   "file": "bandwidth-04120.npz",
+   "arrays": {
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "a8f7b6feaf0a0b1a4a69071d893b4737eb400834fa6372d48971fed329f016a4"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "3c07ba1bb1050768ea95977946f77cbad35e605befbfc1e525a9e27f92a88e7f"
+    },
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "3bb5c88ace2e02236b7f416d4240330e09eab894bf30fb8f32cad516d6fbb4ec"
+    }
+   }
+  },
+  {
+   "id": "multi-04342",
+   "family": "multi",
+   "mode": "sweep",
+   "seed": 6215207871326096237,
+   "configuration": "7.0.0",
+   "generator_revision": 1,
+   "f2": 10000.0,
+   "noise": "white",
+   "sigma": 0.0003,
+   "truth": [
+    [
+     500,
+     0.00040149921212303874
+    ],
+    [
+     700,
+     0.0004629029903934004
+    ],
+    [
+     940,
+     0.0002969179582285485
+    ]
+   ],
+   "source": "calibration archive (seed root 202612039001)",
+   "capture_digest": "4b51bf963ab176d7284a442cf7503b5f7a4c5bc7ab0d540e797bd1aee00ca6c7",
+   "recorded": {
+    "status": "assessed",
+    "arrivals": [
+     [
+      "secondary_arrival",
+      true,
+      700.0274842788647,
+      0.00045867896468401704
+     ],
+     [
+      "secondary_arrival",
+      true,
+      500.0069083414667,
+      0.0004049445946047545
+     ],
+     [
+      "secondary_arrival",
+      true,
+      939.9317925577909,
+      0.00029434349060795256
+     ]
+    ],
+    "trusted": true,
+    "main": [
+     -6.9628413563576e-06,
+     1.0000273697062958
+    ],
+    "pursuit": {
+     "iterations": 3,
+     "limit": null,
+     "lobes_excluded_after_repeated_prune": 0
+    }
+   },
+   "reason": "representative calibration case: two echoes, 10 kHz",
+   "file": "multi-04342.npz",
+   "arrays": {
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "59c3747cde73fba39549591b2189a7d298a9f7c62fda95f6c93e2bfccaa1d3b2"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "9b303ecbeb123b4d91a9cb330707e706f9d067a33dbcb90e17717c6dfb0fdf63"
+    },
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "2df2d15a88afb29f5686049b7d38695f8ea7d563e9da49ec3e7d6cabb957588c"
+    }
+   }
+  },
+  {
+   "id": "mutation-disable",
+   "fixture": "dispersive 3 taps #0 5000 Hz sigma 0.0001",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "beta": 0.001,
+   "mutation": "disable",
+   "source": "scripts/m2_2/mutation_fixtures.py (regenerated)",
+   "reason": "mutation counterexample (disable; also used for underestimate and sidelobes_as_arrivals)",
+   "recorded": {
+    "correct_meets": true,
+    "mutant_meets": false
+   },
+   "file": "mutation-disable.npz",
+   "arrays": {
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "3bb5c88ace2e02236b7f416d4240330e09eab894bf30fb8f32cad516d6fbb4ec"
+    },
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "05d161db6028c20465ae1eeb7cf74e9c093cb57d85364894a966ba164672fdb5"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "49a41a34b1c2c142b1983055712b9e9e858777303024a5e7f0bef6b94a0c8a24"
+    }
+   }
+  },
+  {
+   "id": "mutation-overestimate",
+   "fixture": "dispersive #0 + echo 0.005 60 later 5000 Hz",
+   "truth": [
+    301.0,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "beta": 0.001,
+   "mutation": "overestimate",
+   "source": "scripts/m2_2/mutation_fixtures.py (regenerated)",
+   "reason": "mutation counterexample (overestimate)",
+   "recorded": {
+    "correct_meets": true,
+    "mutant_meets": false
+   },
+   "file": "mutation-overestimate.npz",
+   "arrays": {
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "3bb5c88ace2e02236b7f416d4240330e09eab894bf30fb8f32cad516d6fbb4ec"
+    },
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "cbc52d9a39788258541eca68b4daea1ea35f2df6c16d0039f51d9f38d09fa3c1"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "d84be5e1cc030b9bf10e40b9d45fba301470cbb0bb77d9023de6ed1b6de7f51b"
+    }
+   }
+  },
+  {
+   "id": "mutation-ignore_W",
+   "fixture": "beta 0.1, echo at 250",
+   "truth": [
+    250.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "beta": 0.1,
+   "mutation": "ignore_W",
+   "source": "scripts/m2_2/mutation_fixtures.py (regenerated)",
+   "reason": "mutation counterexample (ignore_W)",
+   "recorded": {
+    "correct_meets": true,
+    "mutant_meets": false
+   },
+   "file": "mutation-ignore_W.npz",
+   "arrays": {
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "2df2d15a88afb29f5686049b7d38695f8ea7d563e9da49ec3e7d6cabb957588c"
+    },
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "ffa30df9c4cbd8143a85e73d53d2639250a5dc73e83fc1e925751c5d4efef5cc"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "1f28e5143f5b72a8f563d59da9b94816fcd24ae84289b90c3391e1492c96246c"
+    }
+   }
+  },
+  {
+   "id": "mutation-suppress_genuine",
+   "fixture": "2.5 kHz weak echo at 60",
+   "truth": [
+    60.0
+   ],
+   "expectation": "detected",
+   "tolerance": 9.0,
+   "beta": 0.001,
+   "mutation": "suppress_genuine",
+   "source": "scripts/m2_2/mutation_fixtures.py (regenerated)",
+   "reason": "mutation counterexample (suppress_genuine)",
+   "recorded": {
+    "correct_meets": true,
+    "mutant_meets": false
+   },
+   "file": "mutation-suppress_genuine.npz",
+   "arrays": {
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "7e97f65466ed53c55514fd1e1fe6e0615893bf1486a8926afc8755cb9bc6394d"
+    },
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "5328fc1e56321ea75feac5e7ed23c2c7ab8ca4c8cbeea9b6f55e8c6fb3818e78"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "fe51386e06b4828ef9246448f450711245c9cbd1c3b6e72ca78b3f1e77df0807"
+    }
+   }
+  },
+  {
+   "id": "mutation-promote_ambiguous",
+   "fixture": "FIR 61 taps, seed 60",
+   "truth": [],
+   "expectation": "no_trusted_false",
+   "tolerance": 2.0,
+   "beta": 0.001,
+   "mutation": "promote_ambiguous",
+   "source": "scripts/m2_2/mutation_fixtures.py (regenerated)",
+   "reason": "mutation counterexample (promote_ambiguous)",
+   "recorded": {
+    "correct_meets": true,
+    "mutant_meets": false
+   },
+   "file": "mutation-promote_ambiguous.npz",
+   "arrays": {
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "2df2d15a88afb29f5686049b7d38695f8ea7d563e9da49ec3e7d6cabb957588c"
+    },
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "ee599bbe658cbf0a73b5fe707774b1508daf7082fdd61550b5e8b45209c7a73f"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "bb92a3ee2aeb42d57b68c27ff3a9a75a69d0d608c45671226b2df426d52d8bdd"
+    }
+   }
+  },
+  {
+   "id": "contract-pos",
+   "fixture": "composite +1 (5 kHz)",
+   "spec": {
+    "f2": 5000.0,
+    "taps": [
+     [
+      300,
+      0.4
+     ],
+     [
+      301,
+      0.2
+     ]
+    ],
+    "seed": 31,
+    "sigma": 1e-05
+   },
+   "beta": 0.001,
+   "source": "scripts/m2_2/mutation_contract.py (regenerated)",
+   "reason": "contract-level counterexample (ignore_amplitude, ignore_delay)",
+   "recorded": {
+    "ignore_amplitude": true,
+    "ignore_delay": true
+   },
+   "file": "contract-pos.npz",
+   "arrays": {
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "3bb5c88ace2e02236b7f416d4240330e09eab894bf30fb8f32cad516d6fbb4ec"
+    },
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "7a1ea31d7885f08a69f9b32b58bb12c4e8756262118a1b20aac7759d28384052"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "e00d93f28e6bc101b4d9abf18c90c9e257e940effc660d10701ae98d9e35a621"
+    }
+   }
+  },
+  {
+   "id": "contract-neg",
+   "fixture": "composite -1 (5 kHz)",
+   "spec": {
+    "f2": 5000.0,
+    "taps": [
+     [
+      300,
+      0.4
+     ],
+     [
+      299,
+      0.2
+     ]
+    ],
+    "seed": 31,
+    "sigma": 1e-05
+   },
+   "beta": 0.001,
+   "source": "scripts/m2_2/mutation_contract.py (regenerated)",
+   "reason": "contract-level counterexample (ignore_amplitude, ignore_delay)",
+   "recorded": {
+    "ignore_amplitude": true,
+    "ignore_delay": true
+   },
+   "file": "contract-neg.npz",
+   "arrays": {
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "3bb5c88ace2e02236b7f416d4240330e09eab894bf30fb8f32cad516d6fbb4ec"
+    },
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "bf064c8adb74fa779d13314bf2b98a60d1de7e62b54ee4ed2024e49ea6629c07"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "e00d93f28e6bc101b4d9abf18c90c9e257e940effc660d10701ae98d9e35a621"
+    }
+   }
+  },
+  {
+   "id": "contract-ignore-M",
+   "fixture": "contiguous missing band 3-4 kHz, beta 0.001",
+   "mask": "contiguous missing band 3-4 kHz",
+   "beta": 0.001,
+   "source": "scripts/m2_2/mutation_contract.py (regenerated; the mask is applied after the estimate)",
+   "reason": "ignore_M counterexample (end to end)",
+   "recorded": {
+    "correct_meets": true,
+    "mutant_meets": false
+   },
+   "file": "contract-ignore-M.npz",
+   "arrays": {
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "2df2d15a88afb29f5686049b7d38695f8ea7d563e9da49ec3e7d6cabb957588c"
+    },
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "09c9f02e95e2761cbd277bb35b63de261038e35b176fe2408fcf10d8301092ea"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "33adf89b1a507d21483cc03e724efbc705e4b2b3479c086743598f937616dab5"
+    }
+   }
+  },
+  {
+   "id": "finding-F-M2.2-C1",
+   "fixture": {
+    "f2": 1200.0,
+    "D": 250,
+    "g": 0.3,
+    "sigma": 1e-05
+   },
+   "beta": 0.001,
+   "source": "scripts/m2_2/narrowband_finding.py (regenerated)",
+   "reason": "closure finding F-M2.2-C1 (narrow-band self-masking)",
+   "recorded": {
+    "echo_detected": false,
+    "main_correct": false,
+    "analysis_trusted": true,
+    "main_amplitude": 1.0214047168975064,
+    "main_delay": 39.850473374658996,
+    "arrivals": [
+     [
+      -46.67,
+      "ambiguous",
+      false
+     ]
+    ]
+   },
+   "file": "finding-F-M2.2-C1.npz",
+   "arrays": {
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "f309d7055bd6442606424fd449a438766617a5dea317b10120d2a728fbfe1ec0"
+    },
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "5b22621a849fe4f2a38980b0ecd0a4c61e474e76dee449ce6a9d7c86b04edb18"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "33adf89b1a507d21483cc03e724efbc705e4b2b3479c086743598f937616dab5"
+    }
+   }
+  }
+ ]
+}
