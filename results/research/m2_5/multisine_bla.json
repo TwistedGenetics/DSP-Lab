@@ -1,0 +1,165 @@
+{
+  "bla": [
+    {
+      "A": 0.05,
+      "F": 5,
+      "G_bussgang_gaussian": 0.9625,
+      "G_exact_finite_F": 0.9662499999999999,
+      "G_monte_carlo_mean": {
+        "im": 1.7262220970292325e-05,
+        "re": 0.9662103968769578
+      },
+      "P": 64,
+      "a": [
+        1.0,
+        0.3,
+        -2.0
+      ],
+      "finite_F_correction_predicted": 0.0037500000000000007,
+      "highest_third_order_bin": 27,
+      "mean_imag": 1.7262220970292325e-05,
+      "no_fold": true,
+      "per_bin_abs_z_max": 1.3032717442302768,
+      "per_bin_z_rms": 0.7161251830697648,
+      "realisations": 20000,
+      "standard_error_real": 7.399309133269508e-05,
+      "z_vs_bussgang": 50.145179909765886,
+      "z_vs_exact": -0.5352273074268411
+    },
+    {
+      "A": 0.05,
+      "F": 21,
+      "G_bussgang_gaussian": 0.8425,
+      "G_exact_finite_F": 0.84625,
+      "G_monte_carlo_mean": {
+        "im": -0.00011726685232110626,
+        "re": 0.8467981798559001
+      },
+      "P": 256,
+      "a": [
+        1.0,
+        0.3,
+        -2.0
+      ],
+      "finite_F_correction_predicted": 0.0037500000000000007,
+      "highest_third_order_bin": 123,
+      "mean_imag": -0.00011726685232110626,
+      "no_fold": true,
+      "per_bin_abs_z_max": 2.4745541296430433,
+      "per_bin_z_rms": 1.113810562785735,
+      "realisations": 4000,
+      "standard_error_real": 0.00046786683264172916,
+      "z_vs_bussgang": 9.186759043446523,
+      "z_vs_exact": 1.1716578685540997
+    },
+    {
+      "A": 0.05,
+      "F": 201,
+      "G_bussgang_gaussian": -0.5075000000000003,
+      "G_exact_finite_F": -0.5037500000000004,
+      "G_monte_carlo_mean": {
+        "im": -0.00024876283670417765,
+        "re": -0.5035254038008463
+      },
+      "P": 4096,
+      "a": [
+        1.0,
+        0.3,
+        -2.0
+      ],
+      "finite_F_correction_predicted": 0.0037500000000000007,
+      "highest_third_order_bin": 1203,
+      "mean_imag": -0.00024876283670417765,
+      "no_fold": true,
+      "per_bin_abs_z_max": 2.9931746765936458,
+      "per_bin_z_rms": 0.9757917506478584,
+      "realisations": 400,
+      "standard_error_real": 0.005341726987422851,
+      "z_vs_bussgang": 0.7440657690878238,
+      "z_vs_exact": 0.04204561552525277
+    }
+  ],
+  "claim": "finite-F BLA of a cubic under random-phase odd multisines; parity of detection lines; periodicity separates time-invariant nonlinear distortion from time variance and noise",
+  "environment": {
+    "command": "python scripts/research/m2_5/multisine_bla.py",
+    "git_branch": "research/m2.5-nonlinear",
+    "git_commit": "4d9e57a7787079c3f34e0a41c2918996e79626b1",
+    "git_worktree_dirty": true,
+    "implementation": "CPython",
+    "imports_dsp_lab_analysis": false,
+    "machine": "x86_64",
+    "numpy": "2.5.3",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "thread_env": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "numpy_bit_generator": "PCG64 (default_rng)",
+  "parity": {
+    "P": 4096,
+    "detection_lines_odd": 67,
+    "excited": 134,
+    "results": {
+      "both": {
+        "max_abs_even_bins": 0.015250143481573889,
+        "max_abs_odd_detection_bins": 0.05836297280383386
+      },
+      "even only (a2 = 0.3, a3 = 0)": {
+        "max_abs_even_bins": 0.015250143481573872,
+        "max_abs_odd_detection_bins": 1.8512656417565113e-17
+      },
+      "linear": {
+        "max_abs_even_bins": 1.4113640356406405e-17,
+        "max_abs_odd_detection_bins": 1.5895990170993472e-17
+      },
+      "odd only (a2 = 0, a3 = -2)": {
+        "max_abs_even_bins": 3.199574870932757e-17,
+        "max_abs_odd_detection_bins": 0.058362972803833846
+      },
+      "white noise sigma 1e-4 (no device)": {
+        "rms_even_bins": 3.1134335227372037e-06,
+        "rms_odd_detection_bins": 3.0679104270686115e-06
+      }
+    }
+  },
+  "periodicity": {
+    "P": 1024,
+    "inter_harmonic_bin_fraction_near_lines": 0.05803571428571429,
+    "near_window_bins": 4,
+    "periods": 8,
+    "results": {
+      "cubic (time-invariant nonlinear)": {
+        "concentration_near_excited_lines": null,
+        "inter_harmonic_power_fraction": 0.0,
+        "max_period_to_period_std": 1.1102230246251565e-16
+      },
+      "cubic + time-varying gain": {
+        "concentration_near_excited_lines": 8.246588946991604,
+        "inter_harmonic_power_fraction": 0.0012635688173092987,
+        "max_period_to_period_std": 0.038515281117235435
+      },
+      "cubic + white noise": {
+        "concentration_near_excited_lines": 1.0853511529202862,
+        "inter_harmonic_power_fraction": 1.9601610550511306e-05,
+        "max_period_to_period_std": 0.001805064517002792
+      },
+      "time-varying gain 1 + 0.05 sin (linear)": {
+        "concentration_near_excited_lines": 17.200004053602928,
+        "inter_harmonic_power_fraction": 0.0012640324845987012,
+        "max_period_to_period_std": 0.036572909611493384
+      },
+      "white noise sigma 1e-3 added to a linear device": {
+        "concentration_near_excited_lines": 1.085351152920284,
+        "inter_harmonic_power_fraction": 6.7742144909662225e-06,
+        "max_period_to_period_std": 0.001805064517002791
+      }
+    },
+    "tones": 26
+  },
+  "runtime_s": 6.266,
+  "seed_root": 1295146805
+}

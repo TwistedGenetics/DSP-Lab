@@ -1,0 +1,282 @@
+{
+  "claim": "ADAA1 has a measurable linear response e^{-jw/2} cos(w/2); for polynomial f it adds no new harmonic orders, keeps psi_k in {0, pi}, and its division form is ill-conditioned for small increments",
+  "cubic": [
+    {
+      "cycles": 37,
+      "dist_psi3_to_0_or_pi": 1.457167719820518e-16,
+      "f_over_fs": 0.0045166015625,
+      "harmonic_amplitudes": {
+        "1": 0.38390981037943406,
+        "2": 7.964642893006633e-18,
+        "3": 0.1279355810660221,
+        "4": 1.5251522080825093e-17,
+        "5": 5.69359015487807e-18
+      },
+      "max_abs_error_kernel_vs_exact": 1.2653972470436706e-16,
+      "psi3_rad": 1.457167719820518e-16,
+      "static_cubic_reference": {
+        "c1": 0.3840000000000001,
+        "c3": 0.12800000000000003
+      }
+    },
+    {
+      "cycles": 1001,
+      "dist_psi3_to_0_or_pi": 0.0,
+      "f_over_fs": 0.1221923828125,
+      "harmonic_amplitudes": {
+        "1": 0.3227576563138705,
+        "2": 1.113260027126033e-17,
+        "3": 0.08538960067484277,
+        "4": 3.840987945638113e-18
+      },
+      "max_abs_error_kernel_vs_exact": 1.3877787807814457e-16,
+      "psi3_rad": 0.0,
+      "static_cubic_reference": {
+        "c1": 0.3840000000000001,
+        "c3": 0.12800000000000003
+      }
+    },
+    {
+      "cycles": 2049,
+      "dist_psi3_to_0_or_pi": null,
+      "f_over_fs": 0.2501220703125,
+      "harmonic_amplitudes": {
+        "1": 0.18088050921667542
+      },
+      "max_abs_error_kernel_vs_exact": 2.7755575615628914e-17,
+      "psi3_rad": null,
+      "static_cubic_reference": {
+        "c1": 0.3840000000000001,
+        "c3": 0.12800000000000003
+      }
+    }
+  ],
+  "division_form": [
+    {
+      "cycles": 1,
+      "eps": 0.0,
+      "max_abs_error_finite": 4.1980530163243657e-11,
+      "min_abs_increment": 2.3530969417429048e-07,
+      "non_finite_outputs": 0
+    },
+    {
+      "cycles": 1,
+      "eps": 1e-06,
+      "max_abs_error_finite": 2.51643150761538e-12,
+      "min_abs_increment": 2.3530969417429048e-07,
+      "non_finite_outputs": 0
+    },
+    {
+      "cycles": 1,
+      "eps": 0.001,
+      "max_abs_error_finite": 2.898263573580806e-08,
+      "min_abs_increment": 2.3530969417429048e-07,
+      "non_finite_outputs": 0
+    },
+    {
+      "cycles": 3,
+      "eps": 0.0,
+      "max_abs_error_finite": 1.361843970926202e-11,
+      "min_abs_increment": 7.059289443001049e-07,
+      "non_finite_outputs": 0
+    },
+    {
+      "cycles": 3,
+      "eps": 1e-06,
+      "max_abs_error_finite": 2.050359881877739e-12,
+      "min_abs_increment": 7.059289443001049e-07,
+      "non_finite_outputs": 0
+    },
+    {
+      "cycles": 3,
+      "eps": 0.001,
+      "max_abs_error_finite": 1.6782811518289975e-07,
+      "min_abs_increment": 7.059289443001049e-07,
+      "non_finite_outputs": 0
+    },
+    {
+      "cycles": 37,
+      "eps": 0.0,
+      "max_abs_error_finite": 8.979483823168266e-13,
+      "min_abs_increment": 8.706166747418642e-06,
+      "non_finite_outputs": 0
+    },
+    {
+      "cycles": 37,
+      "eps": 1e-06,
+      "max_abs_error_finite": 8.979483823168266e-13,
+      "min_abs_increment": 8.706166747418642e-06,
+      "non_finite_outputs": 0
+    },
+    {
+      "cycles": 37,
+      "eps": 0.001,
+      "max_abs_error_finite": 1.9324904587669778e-07,
+      "min_abs_increment": 8.706166747418642e-06,
+      "non_finite_outputs": 0
+    },
+    {
+      "cycles": 1001,
+      "eps": 0.0,
+      "max_abs_error_finite": 4.3798298321462426e-14,
+      "min_abs_increment": 0.00022980238852854384,
+      "non_finite_outputs": 0
+    },
+    {
+      "cycles": 1001,
+      "eps": 1e-06,
+      "max_abs_error_finite": 4.3798298321462426e-14,
+      "min_abs_increment": 0.00022980238852854384,
+      "non_finite_outputs": 0
+    },
+    {
+      "cycles": 1001,
+      "eps": 0.001,
+      "max_abs_error_finite": 8.813804874829856e-08,
+      "min_abs_increment": 0.00022980238852854384,
+      "non_finite_outputs": 0
+    }
+  ],
+  "environment": {
+    "command": "python scripts/research/m2_5/adaa_measured_properties.py",
+    "git_branch": "research/m2.5-nonlinear",
+    "git_commit": "4d9e57a7787079c3f34e0a41c2918996e79626b1",
+    "git_worktree_dirty": true,
+    "implementation": "CPython",
+    "imports_dsp_lab_analysis": false,
+    "machine": "x86_64",
+    "numpy": "2.5.3",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "thread_env": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "linear_response": [
+    {
+      "H_predicted": {
+        "im": -0.01418741780883605,
+        "re": 0.9997986766448242
+      },
+      "cycles": 37,
+      "f_over_fs": 0.0045166015625,
+      "hard clip at 1, drive 0.5 (linear region)": {
+        "H_measured": {
+          "im": -0.01418741780883613,
+          "re": 0.9997986766448216
+        },
+        "abs_error": 2.6657823644406496e-15,
+        "delay_samples": 0.5000000000000041,
+        "magnitude_db": -0.0008744242462993381
+      },
+      "identity": {
+        "H_measured": {
+          "im": -0.01418741780883613,
+          "re": 0.9997986766448216
+        },
+        "abs_error": 2.6657823644406496e-15,
+        "delay_samples": 0.5000000000000041,
+        "magnitude_db": -0.0008744242462993381
+      }
+    },
+    {
+      "H_predicted": {
+        "im": -0.34726174585998276,
+        "re": 0.8597350133949666
+      },
+      "cycles": 1001,
+      "f_over_fs": 0.1221923828125,
+      "hard clip at 1, drive 0.5 (linear region)": {
+        "H_measured": {
+          "im": -0.347261745859983,
+          "re": 0.8597350133949665
+        },
+        "abs_error": 2.482534153247273e-16,
+        "delay_samples": 0.5000000000000003,
+        "magnitude_db": -0.6563538591199252
+      },
+      "identity": {
+        "H_measured": {
+          "im": -0.347261745859983,
+          "re": 0.8597350133949665
+        },
+        "abs_error": 2.482534153247273e-16,
+        "delay_samples": 0.5000000000000003,
+        "magnitude_db": -0.6563538591199252
+      }
+    },
+    {
+      "H_predicted": {
+        "im": -0.4999998529314411,
+        "re": 0.4996165048406287
+      },
+      "cycles": 2049,
+      "f_over_fs": 0.2501220703125,
+      "hard clip at 1, drive 0.5 (linear region)": {
+        "H_measured": {
+          "im": -0.4999998529314412,
+          "re": 0.4996165048406286
+        },
+        "abs_error": 1.5700924586837752e-16,
+        "delay_samples": 0.5000000000000001,
+        "magnitude_db": -3.0136322313454826
+      },
+      "identity": {
+        "H_measured": {
+          "im": -0.4999998529314412,
+          "re": 0.4996165048406286
+        },
+        "abs_error": 1.5700924586837752e-16,
+        "delay_samples": 0.5000000000000001,
+        "magnitude_db": -3.0136322313454826
+      }
+    },
+    {
+      "H_predicted": {
+        "im": -0.3722729919046537,
+        "re": 0.16621441088872987
+      },
+      "cycles": 3001,
+      "f_over_fs": 0.3663330078125,
+      "hard clip at 1, drive 0.5 (linear region)": {
+        "H_measured": {
+          "im": -0.3722729919046537,
+          "re": 0.1662144108887298
+        },
+        "abs_error": 8.326672684688674e-17,
+        "delay_samples": 0.5000000000000001,
+        "magnitude_db": -7.793313253284663
+      },
+      "identity": {
+        "H_measured": {
+          "im": -0.3722729919046537,
+          "re": 0.1662144108887298
+        },
+        "abs_error": 8.326672684688674e-17,
+        "delay_samples": 0.5000000000000001,
+        "magnitude_db": -7.793313253284663
+      }
+    }
+  ],
+  "runtime_s": 0.04,
+  "summary": {
+    "delay_samples": [
+      0.5000000000000041,
+      0.5000000000000003,
+      0.5000000000000001,
+      0.5000000000000001
+    ],
+    "magnitude_db": [
+      -0.0008744242462993381,
+      -0.6563538591199252,
+      -3.0136322313454826,
+      -7.793313253284663
+    ],
+    "max_abs_error_cubic_kernel_vs_exact": 1.3877787807814457e-16,
+    "max_abs_error_linear_response": 2.6657823644406496e-15,
+    "max_dist_psi3_to_0_or_pi": 1.457167719820518e-16
+  }
+}

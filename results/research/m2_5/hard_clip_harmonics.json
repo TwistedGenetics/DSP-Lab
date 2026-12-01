@@ -1,0 +1,2557 @@
+{
+  "bound_4A_over_pi": 1.2732395447351628,
+  "cases": [
+    {
+      "amplitude": 1.0,
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "coefficients_closed_form": [
+        0.0,
+        0.9626139265315014,
+        0.0,
+        -0.03163455828659578,
+        0.0,
+        -0.02201765256747061,
+        0.0,
+        -0.011507748460141066,
+        0.0,
+        -0.00295181641578118,
+        0.0,
+        0.0019806886991304,
+        0.0,
+        0.0032305005212820673,
+        0.0,
+        0.0020369575424169814,
+        0.0,
+        0.00012737349583365968,
+        0.0,
+        -0.0011377875862621123,
+        0.0,
+        -0.0012541658087460586,
+        0.0,
+        -0.0005357215850712692,
+        0.0,
+        0.000316469184212753,
+        0.0,
+        0.0007275892852199037,
+        0.0,
+        0.0005524204746233806,
+        0.0,
+        5.139992270260243e-05,
+        0.0,
+        -0.0003699031347194816,
+        0.0,
+        -0.00044996367644736075,
+        0.0,
+        -0.0002071698556600921,
+        0.0,
+        0.00013023362957337932,
+        0.0,
+        0.0003152918242489817
+      ],
+      "dc_shift_closed_form": 0.0,
+      "error_of_a2L_over_successive_difference": [
+        0.29692663562196464,
+        0.025714448207766936,
+        1.2499626630811453,
+        0.17709885934111644,
+        0.33654059319658686,
+        0.34621681191584763,
+        0.38488124824539005,
+        0.11532952564253529,
+        0.32501733591124143
+      ],
+      "even_orders_max_abs": 0.0,
+      "max_abs_error_compact_vs_general": 5.594483210025203e-17,
+      "max_abs_error_vs_quad": 9.806710267845842e-16,
+      "name": "symmetric c = 0.9 A",
+      "observed_order_p": [
+        1.3354408499955526,
+        5.307415628784466,
+        -1.659905942851333,
+        2.216164202685715,
+        1.9896512186427548,
+        1.9591630914232432,
+        1.8472769837704173,
+        3.2736362079790062,
+        1.0543337779263287
+      ],
+      "trapezoid_convergence": [
+        {
+          "L": 128,
+          "a_priori_bound_k_le_15": 0.0002627458892286214,
+          "max_abs_error_k_le_15": 2.2484659292431545e-05,
+          "within_bound": true
+        },
+        {
+          "L": 256,
+          "a_priori_bound_k_le_15": 6.435135966086617e-05,
+          "max_abs_error_k_le_15": 8.910017516950558e-06,
+          "successive_difference": 3.0007471368430697e-05,
+          "within_bound": true
+        },
+        {
+          "L": 512,
+          "a_priori_bound_k_le_15": 1.6006075028564157e-05,
+          "max_abs_error_k_le_15": 2.250024536596361e-07,
+          "successive_difference": 8.750040126922695e-06,
+          "within_bound": true
+        },
+        {
+          "L": 1024,
+          "a_priori_bound_k_le_15": 3.996434206848781e-06,
+          "max_abs_error_k_le_15": 7.109985792654039e-07,
+          "successive_difference": 5.688158536774207e-07,
+          "within_bound": true
+        },
+        {
+          "L": 2048,
+          "a_priori_bound_k_le_15": 9.98791167864246e-07,
+          "max_abs_error_k_le_15": 1.5301599567627e-07,
+          "successive_difference": 8.640145749416739e-07,
+          "within_bound": true
+        },
+        {
+          "L": 4096,
+          "a_priori_bound_k_le_15": 2.4967796172677953e-07,
+          "max_abs_error_k_le_15": 3.852939014017953e-08,
+          "successive_difference": 1.1448660553609047e-07,
+          "within_bound": true
+        },
+        {
+          "L": 8192,
+          "a_priori_bound_k_le_15": 6.241825113938649e-08,
+          "max_abs_error_k_le_15": 9.90889617580315e-09,
+          "successive_difference": 2.862049396437638e-08,
+          "within_bound": true
+        },
+        {
+          "L": 16384,
+          "a_priori_bound_k_le_15": 1.5604485330602966e-08,
+          "max_abs_error_k_le_15": 2.753845020075918e-09,
+          "successive_difference": 7.155051155727232e-09,
+          "within_bound": true
+        },
+        {
+          "L": 32768,
+          "a_priori_bound_k_le_15": 3.90111649178435e-09,
+          "max_abs_error_k_le_15": 2.84758569155108e-10,
+          "successive_difference": 2.46908645092081e-09,
+          "within_bound": true
+        },
+        {
+          "L": 65536,
+          "a_priori_bound_k_le_15": 9.752788203923108e-10,
+          "max_abs_error_k_le_15": 1.371168126956812e-10,
+          "successive_difference": 4.218753818507892e-10,
+          "within_bound": true
+        }
+      ]
+    },
+    {
+      "amplitude": 1.0,
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "coefficients_closed_form": [
+        0.0,
+        0.6089977810442292,
+        0.0,
+        -0.13783222385544802,
+        0.0,
+        0.02756644477108965,
+        0.0,
+        0.009845158846817675,
+        0.0,
+        -0.013783222385544809,
+        0.0,
+        0.00501208086747086,
+        0.0,
+        0.0030292796451746613,
+        0.0,
+        -0.00492257942340886,
+        0.0,
+        0.002026944468462423,
+        0.0,
+        0.0014508655142678544,
+        0.0,
+        -0.0025060404337354193,
+        0.0,
+        0.001089582797276282,
+        0.0,
+        0.0008481983006489038,
+        0.0,
+        -0.0015146398225873397,
+        0.0,
+        0.0006789764721943346,
+        0.0,
+        0.0005557750961913511,
+        0.0,
+        -0.0010134722342312343,
+        0.0,
+        0.0004633015927913976,
+        0.0,
+        0.00039212581466695423,
+        0.0,
+        -0.0007254327571338797,
+        0.0,
+        0.00033617615574502965
+      ],
+      "dc_shift_closed_form": 0.0,
+      "error_of_a2L_over_successive_difference": [
+        0.3165049089832977,
+        0.33250753441436787,
+        0.3314035398168273,
+        0.33371202090928825,
+        0.33299721283431816,
+        0.3334647091009748,
+        0.33325847223665456,
+        0.3333684672912071,
+        0.3333152102956817
+      ],
+      "even_orders_max_abs": 0.0,
+      "max_abs_error_compact_vs_general": 1.1102230246251565e-16,
+      "max_abs_error_vs_quad": 6.499154270976665e-16,
+      "name": "symmetric c = 0.5 A",
+      "observed_order_p": [
+        2.0564131198109195,
+        2.002684753785406,
+        2.0062869914862604,
+        1.998771628070244,
+        2.001091756703867,
+        1.9995736508902306,
+        2.000243038013599,
+        1.9998859604421495,
+        2.0000588198178235
+      ],
+      "trapezoid_convergence": [
+        {
+          "L": 128,
+          "a_priori_bound_k_le_15": 0.0002627458892286214,
+          "max_abs_error_k_le_15": 5.60235084764351e-05,
+          "within_bound": true
+        },
+        {
+          "L": 256,
+          "a_priori_bound_k_le_15": 6.435135966086617e-05,
+          "max_abs_error_k_le_15": 1.3468780351873384e-05,
+          "successive_difference": 4.2554728124561715e-05,
+          "within_bound": true
+        },
+        {
+          "L": 512,
+          "a_priori_bound_k_le_15": 1.6006075028564157e-05,
+          "max_abs_error_k_le_15": 3.360934802022243e-06,
+          "successive_difference": 1.0107845549851141e-05,
+          "within_bound": true
+        },
+        {
+          "L": 1024,
+          "a_priori_bound_k_le_15": 3.996434206848781e-06,
+          "max_abs_error_k_le_15": 8.365800879851781e-07,
+          "successive_difference": 2.524354714037065e-06,
+          "within_bound": true
+        },
+        {
+          "L": 2048,
+          "a_priori_bound_k_le_15": 9.98791167864246e-07,
+          "max_abs_error_k_le_15": 2.0932317279682977e-07,
+          "successive_difference": 6.272569151883484e-07,
+          "within_bound": true
+        },
+        {
+          "L": 4096,
+          "a_priori_bound_k_le_15": 2.4967796172677953e-07,
+          "max_abs_error_k_le_15": 5.229120695216666e-08,
+          "successive_difference": 1.570319658446631e-07,
+          "within_bound": true
+        },
+        {
+          "L": 8192,
+          "a_priori_bound_k_le_15": 6.241825113938649e-08,
+          "max_abs_error_k_le_15": 1.307666561839449e-08,
+          "successive_difference": 3.921454133377217e-08,
+          "within_bound": true
+        },
+        {
+          "L": 16384,
+          "a_priori_bound_k_le_15": 1.5604485330602966e-08,
+          "max_abs_error_k_le_15": 3.2686157235700675e-09,
+          "successive_difference": 9.808049894824422e-09,
+          "within_bound": true
+        },
+        {
+          "L": 32768,
+          "a_priori_bound_k_le_15": 3.90111649178435e-09,
+          "max_abs_error_k_le_15": 8.172185263569109e-10,
+          "successive_difference": 2.4513971972131565e-09,
+          "within_bound": true
+        },
+        {
+          "L": 65536,
+          "a_priori_bound_k_le_15": 9.752788203923108e-10,
+          "max_abs_error_k_le_15": 2.042963020976174e-10,
+          "successive_difference": 6.129222303308257e-10,
+          "within_bound": true
+        }
+      ]
+    },
+    {
+      "amplitude": 1.0,
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "coefficients_closed_form": [
+        0.0,
+        0.12711142843046175,
+        0.0,
+        -0.04180629259748169,
+        0.0,
+        0.02441487487692931,
+        0.0,
+        -0.016736850625026105,
+        0.0,
+        0.01230964546260698,
+        0.0,
+        -0.00937381361521416,
+        0.0,
+        0.007254917091494631,
+        0.0,
+        -0.005639847098037512,
+        0.0,
+        0.00436393864672806,
+        0.0,
+        -0.0033325137542149076,
+        0.0,
+        0.0024872432793393126,
+        0.0,
+        -0.0017900551416638979,
+        0.0,
+        0.0012147709626814116,
+        0.0,
+        -0.0007424710325699486,
+        0.0,
+        0.0003587940655692398,
+        0.0,
+        -5.2303351076969766e-05,
+        0.0,
+        -0.0001865287304903601,
+        0.0,
+        0.00036596180917907085,
+        0.0,
+        -0.0004933935399264943,
+        0.0,
+        0.0005756135199817796,
+        0.0,
+        -0.000618956547375394
+      ],
+      "dc_shift_closed_form": 0.0,
+      "error_of_a2L_over_successive_difference": [
+        0.35254023042209487,
+        0.21173194311590263,
+        0.17013841927660953,
+        0.4376838528626429,
+        0.1788313356020133,
+        1.1152810566402198,
+        0.09411272060570823,
+        0.3673532317645982,
+        0.0529549238059292
+      ],
+      "even_orders_max_abs": 0.0,
+      "max_abs_error_compact_vs_general": 2.7755575615628914e-17,
+      "max_abs_error_vs_quad": 1.708702623837155e-16,
+      "name": "symmetric c = 0.1 A",
+      "observed_order_p": [
+        1.93981170034313,
+        2.516759739767469,
+        2.2861617623650443,
+        1.7157853957335518,
+        2.7206858566257757,
+        0.9234420438225691,
+        3.2668699042482063,
+        0.7842322439364519,
+        4.16059635590293
+      ],
+      "trapezoid_convergence": [
+        {
+          "L": 128,
+          "a_priori_bound_k_le_15": 0.0002627458892286214,
+          "max_abs_error_k_le_15": 9.56101870827281e-05,
+          "within_bound": true
+        },
+        {
+          "L": 256,
+          "a_priori_bound_k_le_15": 6.435135966086617e-05,
+          "max_abs_error_k_le_15": 2.4920839045449762e-05,
+          "successive_difference": 7.068934803727833e-05,
+          "within_bound": true
+        },
+        {
+          "L": 512,
+          "a_priori_bound_k_le_15": 1.6006075028564157e-05,
+          "max_abs_error_k_le_15": 4.3545420298184145e-06,
+          "successive_difference": 2.0566297015631348e-05,
+          "within_bound": true
+        },
+        {
+          "L": 1024,
+          "a_priori_bound_k_le_15": 3.996434206848781e-06,
+          "max_abs_error_k_le_15": 8.927692459036879e-07,
+          "successive_difference": 5.2473112757221024e-06,
+          "within_bound": true
+        },
+        {
+          "L": 2048,
+          "a_priori_bound_k_le_15": 9.98791167864246e-07,
+          "max_abs_error_k_le_15": 2.7179180074003023e-07,
+          "successive_difference": 6.209774451636577e-07,
+          "within_bound": true
+        },
+        {
+          "L": 4096,
+          "a_priori_bound_k_le_15": 2.4967796172677953e-07,
+          "max_abs_error_k_le_15": 4.123142069954733e-08,
+          "successive_difference": 2.305603800404829e-07,
+          "within_bound": true
+        },
+        {
+          "L": 8192,
+          "a_priori_bound_k_le_15": 6.241825113938649e-08,
+          "max_abs_error_k_le_15": 2.173924940149924e-08,
+          "successive_difference": 1.949217129804809e-08,
+          "within_bound": true
+        },
+        {
+          "L": 16384,
+          "a_priori_bound_k_le_15": 1.5604485330602966e-08,
+          "max_abs_error_k_le_15": 2.2584928077024058e-09,
+          "successive_difference": 2.3997742209201645e-08,
+          "within_bound": true
+        },
+        {
+          "L": 32768,
+          "a_priori_bound_k_le_15": 3.90111649178435e-09,
+          "max_abs_error_k_le_15": 1.311418430446909e-09,
+          "successive_difference": 3.5699112381493148e-09,
+          "within_bound": true
+        },
+        {
+          "L": 65536,
+          "a_priori_bound_k_le_15": 9.752788203923108e-10,
+          "max_abs_error_k_le_15": 7.332920555491729e-11,
+          "successive_difference": 1.3847476360018263e-09,
+          "within_bound": true
+        }
+      ]
+    },
+    {
+      "amplitude": 1.0,
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "coefficients_closed_form": [
+        -0.06800916892184053,
+        0.8389284733331036,
+        -0.09107501988040295,
+        -0.08100714383373822,
+        -0.011639037126274763,
+        -0.009444269531164744,
+        0.02048341263540935,
+        0.0043933938508871565,
+        0.006146533777987362,
+        -0.004949085126885912,
+        -0.005147848563930367,
+        -0.0018377825721650472,
+        -0.0008161120317582409,
+        0.0043443374551458865,
+        0.0009169424323077753,
+        0.0014210639070458605,
+        -0.0018925085880916559,
+        -0.001697552916164743,
+        -0.0004994986743233662,
+        -4.4656893333429814e-05,
+        0.001900011738284075,
+        0.00028837509899437986,
+        0.0004640457583809659,
+        -0.001047245380798234,
+        -0.0008066615500428646,
+        -0.00012143016661682234,
+        0.00011269319424079063,
+        0.0010620292380418613,
+        7.327763465954877e-05,
+        0.000147477157138552,
+        -0.0006734381197904053,
+        -0.00044102053226211137,
+        2.223167479099135e-05,
+        0.00014378592736318834,
+        0.0006661413135336531,
+        -2.1821610260856517e-05,
+        1.9565460430319447e-05,
+        -0.0004663733409417046,
+        -0.00025368821701899453,
+        8.36820723453968e-05,
+        0.00013863701671762297,
+        0.0004436651628220581
+      ],
+      "dc_shift_closed_form": -0.06800916892184053,
+      "error_of_a2L_over_successive_difference": [
+        0.119709430993388,
+        0.2812009964047054,
+        0.30684054118693294,
+        0.08090255755434664,
+        0.8032093835688756,
+        0.1936428828538657,
+        0.3524202799542618,
+        0.2385462060857609,
+        0.3744184853033
+      ],
+      "even_orders_max_abs": 0.09107501988040295,
+      "max_abs_error_compact_vs_general": null,
+      "max_abs_error_vs_quad": 1.353951672999898e-15,
+      "name": "asymmetric c+ = 0.6 A, c- = 0.9 A",
+      "observed_order_p": [
+        2.998902490879693,
+        1.3585350763512212,
+        1.1873902033015724,
+        3.5059606076524426,
+        0.6189908620644716,
+        2.282950650974675,
+        1.9401747038017085,
+        2.3763070452561585,
+        1.5663883008862571
+      ],
+      "trapezoid_convergence": [
+        {
+          "L": 128,
+          "a_priori_bound_k_le_15": 0.0002627458892286214,
+          "max_abs_error_k_le_15": 4.820618548988676e-05,
+          "within_bound": true
+        },
+        {
+          "L": 256,
+          "a_priori_bound_k_le_15": 6.435135966086617e-05,
+          "max_abs_error_k_le_15": 6.030358948978798e-06,
+          "successive_difference": 5.037496961548399e-05,
+          "within_bound": true
+        },
+        {
+          "L": 512,
+          "a_priori_bound_k_le_15": 1.6006075028564157e-05,
+          "max_abs_error_k_le_15": 2.3517077780629836e-06,
+          "successive_difference": 8.363084797460667e-06,
+          "within_bound": true
+        },
+        {
+          "L": 1024,
+          "a_priori_bound_k_le_15": 3.996434206848781e-06,
+          "max_abs_error_k_le_15": 1.0326265517815805e-06,
+          "successive_difference": 3.3653524002634494e-06,
+          "within_bound": true
+        },
+        {
+          "L": 2048,
+          "a_priori_bound_k_le_15": 9.98791167864246e-07,
+          "max_abs_error_k_le_15": 9.089583452148026e-08,
+          "successive_difference": 1.1235223863030608e-06,
+          "within_bound": true
+        },
+        {
+          "L": 4096,
+          "a_priori_bound_k_le_15": 2.4967796172677953e-07,
+          "max_abs_error_k_le_15": 5.918466105137715e-08,
+          "successive_difference": 7.368522114171994e-08,
+          "within_bound": true
+        },
+        {
+          "L": 8192,
+          "a_priori_bound_k_le_15": 6.241825113938649e-08,
+          "max_abs_error_k_le_15": 1.2161091054313511e-08,
+          "successive_difference": 6.280164225550694e-08,
+          "within_bound": true
+        },
+        {
+          "L": 16384,
+          "a_priori_bound_k_le_15": 1.5604485330602966e-08,
+          "max_abs_error_k_le_15": 3.168996485364284e-09,
+          "successive_difference": 8.992094568949227e-09,
+          "within_bound": true
+        },
+        {
+          "L": 32768,
+          "a_priori_bound_k_le_15": 3.90111649178435e-09,
+          "max_abs_error_k_le_15": 6.10354369476318e-10,
+          "successive_difference": 2.5586421158879658e-09,
+          "within_bound": true
+        },
+        {
+          "L": 65536,
+          "a_priori_bound_k_le_15": 9.752788203923108e-10,
+          "max_abs_error_k_le_15": 2.0608775797015255e-10,
+          "successive_difference": 5.504208954940082e-10,
+          "within_bound": true
+        }
+      ]
+    },
+    {
+      "amplitude": 1.0,
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "coefficients_closed_form": [
+        -0.1827442838354877,
+        0.6880811676094635,
+        -0.18421328903509904,
+        -0.055263986710529726,
+        0.01694762259122916,
+        0.025200377940001534,
+        0.0035368951494739215,
+        -0.011008586152737537,
+        -0.007102281954318547,
+        0.003196056353569616,
+        0.006088607089955071,
+        0.0009135993092644977,
+        -0.003751362182188505,
+        -0.002581842914600096,
+        0.001408440618012836,
+        0.002675813510406796,
+        0.00033956432702915966,
+        -0.001900087311456472,
+        -0.0012881239727522069,
+        0.0008244829038789727,
+        0.001490343459095599,
+        0.00013833769269664198,
+        -0.0011553682954277718,
+        -0.0007507339730658483,
+        0.0005561042150270205,
+        0.0009432326193783304,
+        5.029971648347397e-05,
+        -0.0007804609745691991,
+        -0.0004793434724175491,
+        0.00040796716673954916,
+        0.0006464807244045003,
+        6.674136580515694e-06,
+        -0.0005643576384040628,
+        -0.0003245850221992221,
+        0.00031623723859953155,
+        0.00046772112160563473,
+        -1.6586089731438273e-05,
+        -0.00042791520191557943,
+        -0.00022869754722882224,
+        0.0002547660798036023,
+        0.0003517886710944245,
+        -2.9480545863557838e-05
+      ],
+      "dc_shift_closed_form": -0.1827442838354877,
+      "error_of_a2L_over_successive_difference": [
+        0.42935558259161133,
+        0.14045151762271793,
+        0.21338472795405733,
+        0.24046908243862045,
+        0.6204962668269776,
+        0.04708344370020131,
+        2.203300979161588,
+        0.1793773373574749,
+        0.35363252047757004
+      ],
+      "even_orders_max_abs": 0.18421328903509904,
+      "max_abs_error_compact_vs_general": null,
+      "max_abs_error_vs_quad": 1.1963086771205056e-15,
+      "name": "one-sided c+ = 0.3 A, c- = 2 A (no negative clipping)",
+      "observed_order_p": [
+        0.5737498496646272,
+        2.613506803127553,
+        1.8874586368236816,
+        2.3669624567979026,
+        1.3849412614720658,
+        4.475012763749902,
+        -0.8726690400936473,
+        2.193721366025496,
+        1.936513276218774
+      ],
+      "trapezoid_convergence": [
+        {
+          "L": 128,
+          "a_priori_bound_k_le_15": 0.0002627458892286214,
+          "max_abs_error_k_le_15": 1.6694275866070696e-05,
+          "within_bound": true
+        },
+        {
+          "L": 256,
+          "a_priori_bound_k_le_15": 6.435135966086617e-05,
+          "max_abs_error_k_le_15": 1.1216353054073046e-05,
+          "successive_difference": 2.6123692130356358e-05,
+          "within_bound": true
+        },
+        {
+          "L": 512,
+          "a_priori_bound_k_le_15": 1.6006075028564157e-05,
+          "max_abs_error_k_le_15": 1.8327689955076852e-06,
+          "successive_difference": 1.3049122049580732e-05,
+          "within_bound": true
+        },
+        {
+          "L": 1024,
+          "a_priori_bound_k_le_15": 3.996434206848781e-06,
+          "max_abs_error_k_le_15": 4.953658507486636e-07,
+          "successive_difference": 2.3214681551873666e-06,
+          "within_bound": true
+        },
+        {
+          "L": 2048,
+          "a_priori_bound_k_le_15": 9.98791167864246e-07,
+          "max_abs_error_k_le_15": 9.602832774097125e-08,
+          "successive_difference": 3.993375230076923e-07,
+          "within_bound": true
+        },
+        {
+          "L": 4096,
+          "a_priori_bound_k_le_15": 2.4967796172677953e-07,
+          "max_abs_error_k_le_15": 3.676973535371442e-08,
+          "successive_difference": 5.9258592387256837e-08,
+          "within_bound": true
+        },
+        {
+          "L": 8192,
+          "a_priori_bound_k_le_15": 6.241825113938649e-08,
+          "max_abs_error_k_le_15": 1.6533980885802269e-09,
+          "successive_difference": 3.511633726513419e-08,
+          "within_bound": true
+        },
+        {
+          "L": 16384,
+          "a_priori_bound_k_le_15": 1.5604485330602966e-08,
+          "max_abs_error_k_le_15": 3.027450064946313e-09,
+          "successive_difference": 1.3740519763660863e-09,
+          "within_bound": true
+        },
+        {
+          "L": 32768,
+          "a_priori_bound_k_le_15": 3.90111649178435e-09,
+          "max_abs_error_k_le_15": 6.617608266923369e-10,
+          "successive_difference": 3.68921089163865e-09,
+          "within_bound": true
+        },
+        {
+          "L": 65536,
+          "a_priori_bound_k_le_15": 9.752788203923108e-10,
+          "max_abs_error_k_le_15": 1.7288307244123224e-10,
+          "successive_difference": 4.888777542511047e-10,
+          "within_bound": true
+        }
+      ]
+    },
+    {
+      "amplitude": 1.0,
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "coefficients_closed_form": [
+        0.0,
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "dc_shift_closed_form": 0.0,
+      "error_of_a2L_over_successive_difference": [],
+      "even_orders_max_abs": 0.0,
+      "max_abs_error_compact_vs_general": 0.0,
+      "max_abs_error_vs_quad": 1.686118241317826e-15,
+      "name": "no clipping c = 1.2 A",
+      "observed_order_p": [],
+      "trapezoid_convergence": [
+        {
+          "L": 128,
+          "a_priori_bound_k_le_15": 0.0002627458892286214,
+          "max_abs_error_k_le_15": 4.458038801736976e-17,
+          "within_bound": true
+        },
+        {
+          "L": 256,
+          "a_priori_bound_k_le_15": 6.435135966086617e-05,
+          "max_abs_error_k_le_15": 1.5161720349262525e-16,
+          "successive_difference": 1.373260636065507e-16,
+          "within_bound": true
+        },
+        {
+          "L": 512,
+          "a_priori_bound_k_le_15": 1.6006075028564157e-05,
+          "max_abs_error_k_le_15": 6.993612232299856e-17,
+          "successive_difference": 8.168108116962669e-17,
+          "within_bound": true
+        },
+        {
+          "L": 1024,
+          "a_priori_bound_k_le_15": 3.996434206848781e-06,
+          "max_abs_error_k_le_15": 1.1102230246251565e-16,
+          "successive_difference": 1.1102230246251565e-16,
+          "within_bound": true
+        },
+        {
+          "L": 2048,
+          "a_priori_bound_k_le_15": 9.98791167864246e-07,
+          "max_abs_error_k_le_15": 7.163963792882497e-17,
+          "successive_difference": 1.1407620034450223e-16,
+          "within_bound": true
+        },
+        {
+          "L": 4096,
+          "a_priori_bound_k_le_15": 2.4967796172677953e-07,
+          "max_abs_error_k_le_15": 2.447147047099003e-17,
+          "successive_difference": 8.24128249918258e-17,
+          "within_bound": true
+        },
+        {
+          "L": 8192,
+          "a_priori_bound_k_le_15": 6.241825113938649e-08,
+          "max_abs_error_k_le_15": 1.4583733521069262e-16,
+          "successive_difference": 1.350641481476918e-16,
+          "within_bound": true
+        },
+        {
+          "L": 16384,
+          "a_priori_bound_k_le_15": 1.5604485330602966e-08,
+          "max_abs_error_k_le_15": 4.490273854627756e-17,
+          "successive_difference": 1.9074007375697018e-16,
+          "within_bound": true
+        },
+        {
+          "L": 32768,
+          "a_priori_bound_k_le_15": 3.90111649178435e-09,
+          "max_abs_error_k_le_15": 1.2624733432664383e-16,
+          "successive_difference": 1.711500728729214e-16,
+          "within_bound": true
+        },
+        {
+          "L": 65536,
+          "a_priori_bound_k_le_15": 9.752788203923108e-10,
+          "max_abs_error_k_le_15": 6.312853266553435e-17,
+          "successive_difference": 6.311880166110948e-17,
+          "within_bound": true
+        }
+      ]
+    }
+  ],
+  "claim": "closed-form Fourier coefficients of the hard-clipped sinusoid (symmetric and asymmetric, with DC shift); trapezoidal-rule convergence order for a kink",
+  "environment": {
+    "command": "python scripts/research/m2_5/hard_clip_harmonics.py",
+    "git_branch": "research/m2.5-nonlinear",
+    "git_commit": "4d9e57a7787079c3f34e0a41c2918996e79626b1",
+    "git_worktree_dirty": true,
+    "implementation": "CPython",
+    "imports_dsp_lab_analysis": false,
+    "machine": "x86_64",
+    "numpy": "2.5.3",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "thread_env": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "max_k2_abs_bk_symmetric_c0p5_k_le_401": 1.240490014699032,
+  "quad_roundoff_warnings": [
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 0,
+      "quad_error_estimate": 2.1487163896282245e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 2,
+      "quad_error_estimate": 1.286436012009349e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 3,
+      "quad_error_estimate": 1.3871738488856845e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 4,
+      "quad_error_estimate": 1.3533272840128439e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 5,
+      "quad_error_estimate": 1.3819481152959022e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 6,
+      "quad_error_estimate": 1.3659424233803193e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 7,
+      "quad_error_estimate": 1.378732970829208e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 8,
+      "quad_error_estimate": 1.366055179237363e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 9,
+      "quad_error_estimate": 1.3741496566922275e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 10,
+      "quad_error_estimate": 1.3224372254158084e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 11,
+      "quad_error_estimate": 1.3730565546695303e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 12,
+      "quad_error_estimate": 1.3875040979158296e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 13,
+      "quad_error_estimate": 1.3762026319144139e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 14,
+      "quad_error_estimate": 1.3748232873646656e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 15,
+      "quad_error_estimate": 1.3747408959605843e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 16,
+      "quad_error_estimate": 1.3090832603967646e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 17,
+      "quad_error_estimate": 1.3817220998845633e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 18,
+      "quad_error_estimate": 1.3660705176567273e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 19,
+      "quad_error_estimate": 1.3706431434165382e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 20,
+      "quad_error_estimate": 1.5422063998366868e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 21,
+      "quad_error_estimate": 1.3801986303405475e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 22,
+      "quad_error_estimate": 1.370055136550628e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 23,
+      "quad_error_estimate": 1.3599702295561627e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 24,
+      "quad_error_estimate": 1.3653855018515058e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 25,
+      "quad_error_estimate": 1.3689103829472904e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 26,
+      "quad_error_estimate": 1.3726815783245502e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 27,
+      "quad_error_estimate": 1.3491081052573045e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 28,
+      "quad_error_estimate": 1.3767815678532477e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 29,
+      "quad_error_estimate": 1.350129159145103e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 30,
+      "quad_error_estimate": 1.3662515540159117e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 31,
+      "quad_error_estimate": 1.3564626256585628e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 32,
+      "quad_error_estimate": 1.3797864087655868e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 33,
+      "quad_error_estimate": 1.362761178888083e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 34,
+      "quad_error_estimate": 1.3755882373366143e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 35,
+      "quad_error_estimate": 1.3739953121585592e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 36,
+      "quad_error_estimate": 1.3755247587835604e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 37,
+      "quad_error_estimate": 1.3460847146101496e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 38,
+      "quad_error_estimate": 1.3605835258073998e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 39,
+      "quad_error_estimate": 1.3847428448146344e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 40,
+      "quad_error_estimate": 1.3615187786943238e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.9,
+      "k": 41,
+      "quad_error_estimate": 1.3624015983101239e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 0,
+      "quad_error_estimate": 1.458971342638549e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 2,
+      "quad_error_estimate": 8.505318711657869e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 4,
+      "quad_error_estimate": 9.08940068286935e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 5,
+      "quad_error_estimate": 9.367513364184792e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 6,
+      "quad_error_estimate": 9.340190557469897e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 7,
+      "quad_error_estimate": 1.2759579392044468e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 8,
+      "quad_error_estimate": 9.251755664815527e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 9,
+      "quad_error_estimate": 9.353309127650976e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 10,
+      "quad_error_estimate": 9.265941031006388e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 11,
+      "quad_error_estimate": 9.311456118033185e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 12,
+      "quad_error_estimate": 9.290998658304516e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 13,
+      "quad_error_estimate": 9.310712629392077e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 14,
+      "quad_error_estimate": 9.271575133325318e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 15,
+      "quad_error_estimate": 9.323116193201129e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 16,
+      "quad_error_estimate": 9.29258951562338e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 17,
+      "quad_error_estimate": 9.301327759155007e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 18,
+      "quad_error_estimate": 9.29715358317792e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 19,
+      "quad_error_estimate": 9.297427869472817e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 20,
+      "quad_error_estimate": 9.292870551453833e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 21,
+      "quad_error_estimate": 9.28905635712478e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 22,
+      "quad_error_estimate": 9.292440650789205e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 23,
+      "quad_error_estimate": 9.293592749392223e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 24,
+      "quad_error_estimate": 9.290779645905027e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 25,
+      "quad_error_estimate": 9.277382009301387e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 26,
+      "quad_error_estimate": 9.273062365959985e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 27,
+      "quad_error_estimate": 9.282895015189157e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 28,
+      "quad_error_estimate": 9.370141686195163e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 29,
+      "quad_error_estimate": 9.656728899089011e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 30,
+      "quad_error_estimate": 9.236966234767799e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 31,
+      "quad_error_estimate": 9.463688873647265e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 32,
+      "quad_error_estimate": 9.05159255858952e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 33,
+      "quad_error_estimate": 9.340319332095993e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 34,
+      "quad_error_estimate": 9.31011827189678e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 35,
+      "quad_error_estimate": 9.518121132064688e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 36,
+      "quad_error_estimate": 9.196919012092216e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 37,
+      "quad_error_estimate": 9.442490508625623e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 38,
+      "quad_error_estimate": 9.249563077715651e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 39,
+      "quad_error_estimate": 9.277761889477045e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 40,
+      "quad_error_estimate": 9.301219804493622e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.5,
+      "c_plus": 0.5,
+      "k": 41,
+      "quad_error_estimate": 8.785632839116003e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 0,
+      "quad_error_estimate": 3.3763381074663664e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 2,
+      "quad_error_estimate": 2.1136426558809952e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 4,
+      "quad_error_estimate": 2.114861751960835e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 6,
+      "quad_error_estimate": 2.120632445626696e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 8,
+      "quad_error_estimate": 2.1159142659161043e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 9,
+      "quad_error_estimate": 2.1896231299771567e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 10,
+      "quad_error_estimate": 2.1186568025416146e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 11,
+      "quad_error_estimate": 2.1808592612039018e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 12,
+      "quad_error_estimate": 2.1212587294090173e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 13,
+      "quad_error_estimate": 2.175828695435163e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 14,
+      "quad_error_estimate": 2.1249824301023326e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 15,
+      "quad_error_estimate": 2.170095439985486e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 16,
+      "quad_error_estimate": 2.132763134155999e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 17,
+      "quad_error_estimate": 2.1641922653945414e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 18,
+      "quad_error_estimate": 2.137945126440239e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 19,
+      "quad_error_estimate": 2.159380904680363e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 20,
+      "quad_error_estimate": 2.1500866104895915e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 21,
+      "quad_error_estimate": 2.192771082567868e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 22,
+      "quad_error_estimate": 2.1381887254176044e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 23,
+      "quad_error_estimate": 2.1451075634188095e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 24,
+      "quad_error_estimate": 2.1260195283365565e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 25,
+      "quad_error_estimate": 2.209810871711306e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 26,
+      "quad_error_estimate": 2.1461511339515938e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 27,
+      "quad_error_estimate": 2.138720228187413e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 28,
+      "quad_error_estimate": 2.1315629268306552e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 29,
+      "quad_error_estimate": 2.1566193920523664e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 30,
+      "quad_error_estimate": 2.095226246615923e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 31,
+      "quad_error_estimate": 2.1718773638943477e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 32,
+      "quad_error_estimate": 2.118579614593302e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 33,
+      "quad_error_estimate": 2.1516503758326945e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 34,
+      "quad_error_estimate": 2.1929420089221116e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 35,
+      "quad_error_estimate": 2.1165164709714528e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 36,
+      "quad_error_estimate": 2.135045075408651e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 37,
+      "quad_error_estimate": 2.2054636864341553e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 38,
+      "quad_error_estimate": 2.215612451055407e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 39,
+      "quad_error_estimate": 2.1412586984053755e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 40,
+      "quad_error_estimate": 2.1763184218309447e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.1,
+      "c_plus": 0.1,
+      "k": 41,
+      "quad_error_estimate": 2.1393076280266598e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 4,
+      "quad_error_estimate": 1.2052337111830785e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 5,
+      "quad_error_estimate": 1.2262408688183726e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 6,
+      "quad_error_estimate": 1.2157873591785822e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 7,
+      "quad_error_estimate": 1.228049854819893e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 8,
+      "quad_error_estimate": 1.2166111400424621e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 9,
+      "quad_error_estimate": 1.2228796167420435e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 10,
+      "quad_error_estimate": 1.2186843895878718e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 11,
+      "quad_error_estimate": 1.2222589285688701e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 12,
+      "quad_error_estimate": 1.2179963139143353e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 13,
+      "quad_error_estimate": 1.2224769478088574e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 14,
+      "quad_error_estimate": 1.2200284369311115e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 15,
+      "quad_error_estimate": 1.2212423039457876e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 16,
+      "quad_error_estimate": 1.2146247522752185e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 17,
+      "quad_error_estimate": 1.2378452070353923e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 18,
+      "quad_error_estimate": 1.2231015839362636e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 19,
+      "quad_error_estimate": 1.2233957797359087e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 20,
+      "quad_error_estimate": 1.2220874096401726e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 21,
+      "quad_error_estimate": 1.2237546517483832e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 22,
+      "quad_error_estimate": 1.2175105972786144e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 23,
+      "quad_error_estimate": 1.2143983743706878e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 24,
+      "quad_error_estimate": 1.2184347769944988e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 25,
+      "quad_error_estimate": 1.2186288001790592e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 26,
+      "quad_error_estimate": 1.2210140765858787e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 27,
+      "quad_error_estimate": 1.2162646721599768e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 28,
+      "quad_error_estimate": 1.2284501146009394e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 29,
+      "quad_error_estimate": 1.2181511465498203e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 30,
+      "quad_error_estimate": 1.2171116832272845e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 31,
+      "quad_error_estimate": 1.2139759766579538e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 32,
+      "quad_error_estimate": 1.2412330588096052e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 33,
+      "quad_error_estimate": 1.1978997980792599e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 34,
+      "quad_error_estimate": 1.228821510310897e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 35,
+      "quad_error_estimate": 1.2343811013479383e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 36,
+      "quad_error_estimate": 1.2037326524759185e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 37,
+      "quad_error_estimate": 1.2529706544303352e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 38,
+      "quad_error_estimate": 1.264161173011473e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 39,
+      "quad_error_estimate": 1.1758719884649195e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 40,
+      "quad_error_estimate": 1.2244734908529823e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 0.9,
+      "c_plus": 0.6,
+      "k": 41,
+      "quad_error_estimate": 1.2274151495884476e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 3,
+      "quad_error_estimate": 1.034212757413428e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 4,
+      "quad_error_estimate": 9.861237087343563e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 5,
+      "quad_error_estimate": 1.0222408672708833e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 6,
+      "quad_error_estimate": 9.983346020354532e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 7,
+      "quad_error_estimate": 1.0141224748631953e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 8,
+      "quad_error_estimate": 1.0044186216969204e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 9,
+      "quad_error_estimate": 1.0097959083995628e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 10,
+      "quad_error_estimate": 1.0060861237339672e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 11,
+      "quad_error_estimate": 1.0089212017492824e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 12,
+      "quad_error_estimate": 1.0066344018515396e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 13,
+      "quad_error_estimate": 1.0106402361912162e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 14,
+      "quad_error_estimate": 1.0057470004910193e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 15,
+      "quad_error_estimate": 1.0104429288284903e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 16,
+      "quad_error_estimate": 1.0268059150660072e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 17,
+      "quad_error_estimate": 1.0021971315669914e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 18,
+      "quad_error_estimate": 1.0131471952687299e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 19,
+      "quad_error_estimate": 1.0136066525807788e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 20,
+      "quad_error_estimate": 1.0054846562345984e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 21,
+      "quad_error_estimate": 1.0129333284135192e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 22,
+      "quad_error_estimate": 1.0096635413372364e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 23,
+      "quad_error_estimate": 9.852254000650335e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 24,
+      "quad_error_estimate": 1.0281558354885454e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 25,
+      "quad_error_estimate": 1.0043382876549135e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 26,
+      "quad_error_estimate": 1.007842452703424e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 27,
+      "quad_error_estimate": 1.0057976581679998e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 28,
+      "quad_error_estimate": 1.0092249094785495e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 29,
+      "quad_error_estimate": 1.0205049585476217e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 30,
+      "quad_error_estimate": 1.0098546724885852e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 31,
+      "quad_error_estimate": 1.0029359517326485e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 32,
+      "quad_error_estimate": 1.0518922014992627e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 33,
+      "quad_error_estimate": 9.96901634865602e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 34,
+      "quad_error_estimate": 1.0158022003450052e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 35,
+      "quad_error_estimate": 1.0054965101262675e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 36,
+      "quad_error_estimate": 1.0193316470517612e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 37,
+      "quad_error_estimate": 1.0117212834272346e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 38,
+      "quad_error_estimate": 9.894495086507048e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 39,
+      "quad_error_estimate": 9.842502844124046e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 40,
+      "quad_error_estimate": 1.0279069917308192e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 2.0,
+      "c_plus": 0.3,
+      "k": 41,
+      "quad_error_estimate": 1.001771296262199e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 0,
+      "quad_error_estimate": 2.2102239425853306e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 2,
+      "quad_error_estimate": 1.353967288669382e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 3,
+      "quad_error_estimate": 1.4422550596577715e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 4,
+      "quad_error_estimate": 1.4058235595764452e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 5,
+      "quad_error_estimate": 1.423879653758718e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 6,
+      "quad_error_estimate": 1.440029493506418e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 7,
+      "quad_error_estimate": 1.41759918164983e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 8,
+      "quad_error_estimate": 1.4520671986668462e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 9,
+      "quad_error_estimate": 1.4141995182895611e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 10,
+      "quad_error_estimate": 1.3991180356208762e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 11,
+      "quad_error_estimate": 1.4262837207473253e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 12,
+      "quad_error_estimate": 1.3876193957448785e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 13,
+      "quad_error_estimate": 1.4140648595873947e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 14,
+      "quad_error_estimate": 1.6255540153641996e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 15,
+      "quad_error_estimate": 1.4156070818109413e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 16,
+      "quad_error_estimate": 9.280536126770014e-15,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 17,
+      "quad_error_estimate": 1.4076358834380992e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 18,
+      "quad_error_estimate": 1.7820891428433675e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 19,
+      "quad_error_estimate": 1.385527912085455e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 20,
+      "quad_error_estimate": 1.3640665469444528e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 21,
+      "quad_error_estimate": 1.4233005338304648e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 22,
+      "quad_error_estimate": 1.0854310553346016e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 23,
+      "quad_error_estimate": 1.453944533603786e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 24,
+      "quad_error_estimate": 1.3734091764619349e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 25,
+      "quad_error_estimate": 1.414399886160406e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 26,
+      "quad_error_estimate": 1.6315350342123154e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 27,
+      "quad_error_estimate": 1.4450974964877314e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 28,
+      "quad_error_estimate": 1.7471585197533736e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 29,
+      "quad_error_estimate": 1.434210558953358e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 30,
+      "quad_error_estimate": 1.1942608249263196e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 31,
+      "quad_error_estimate": 1.4146763155196134e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 32,
+      "quad_error_estimate": 1.5861891986797253e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 33,
+      "quad_error_estimate": 1.4176266705685705e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 34,
+      "quad_error_estimate": 1.0460656559992096e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 35,
+      "quad_error_estimate": 1.40751676576431e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 36,
+      "quad_error_estimate": 1.5312641296552612e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 37,
+      "quad_error_estimate": 1.3564311644372749e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 38,
+      "quad_error_estimate": 1.3515203415686723e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 39,
+      "quad_error_estimate": 1.4250376051292964e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 40,
+      "quad_error_estimate": 1.1659409068076874e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    },
+    {
+      "c_minus": 1.2,
+      "c_plus": 1.2,
+      "k": 41,
+      "quad_error_estimate": 1.4028582977573293e-14,
+      "warning": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved"
+    }
+  ],
+  "runtime_s": 3.488,
+  "square_wave_limit_max_rel_error": 1.604625321505182e-10,
+  "summary": {
+    "max_abs_error_closed_form_vs_quad": 1.686118241317826e-15,
+    "max_abs_error_compact_vs_general": 1.1102230246251565e-16,
+    "max_error_of_a2L_over_successive_difference": 2.203300979161588,
+    "square_wave_limit_max_rel_error": 1.604625321505182e-10,
+    "trapezoid_error_within_a_priori_bound_all": true
+  }
+}
