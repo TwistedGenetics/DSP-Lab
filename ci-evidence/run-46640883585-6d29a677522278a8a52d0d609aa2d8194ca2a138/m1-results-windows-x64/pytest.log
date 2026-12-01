@@ -1,0 +1,153 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.17, pytest-9.1.1, pluggy-1.6.0
+rootdir: D:\a\DSP-Lab\DSP-Lab
+configfile: pyproject.toml
+testpaths: tests
+collected 826 items
+
+tests\analytic\test_band_power_edges.py ................................ [  3%]
+..                                                                       [  4%]
+tests\analytic\test_band_power_endpoints.py ............................ [  7%]
+...............................                                          [ 11%]
+tests\analytic\test_fundamental_inference.py ........................... [ 14%]
+......................                                                   [ 17%]
+tests\analytic\test_lab_registry_analytic.py ........................... [ 20%]
+........................................................................ [ 29%]
+..                                                                       [ 29%]
+tests\analytic\test_measurement_config.py .............................. [ 33%]
+............................................                             [ 38%]
+tests\analytic\test_reference_independence.py .                          [ 38%]
+tests\analytic\test_reference_selfcheck.py ............                  [ 39%]
+tests\analytic\test_thd_order_limit.py ...........                       [ 41%]
+tests\analytic\test_transfer_reference.py .............................. [ 44%]
+.                                                                        [ 45%]
+tests\integration\test_cli.py ..............                             [ 46%]
+tests\integration\test_compare_platforms.py FF.......................... [ 50%]
+...................                                                      [ 52%]
+tests\integration\test_compare_platforms_method_metadata.py FF.F........ [ 53%]
+.........F.                                                              [ 55%]
+tests\integration\test_config_cli.py .....                               [ 55%]
+tests\integration\test_dependency_locks.py ........                      [ 56%]
+tests\integration\test_dsp_id_audit.py ...                               [ 57%]
+tests\integration\test_exit_codes.py .............................       [ 60%]
+tests\integration\test_io_and_signals.py .......                         [ 61%]
+tests\integration\test_m2_1_baseline.py ......                           [ 62%]
+tests\integration\test_transfer_cli.py ......                            [ 62%]
+tests\integration\test_transfer_cli_corrective.py ...................... [ 65%]
+....                                                                     [ 66%]
+tests\negative\test_analyzer_mutations.py ..........................     [ 69%]
+tests\negative\test_corrective_mutations.py ...............              [ 71%]
+tests\negative\test_defective_signals.py ..........................      [ 74%]
+tests\negative\test_e2_e3_thresholds.py ...................              [ 76%]
+tests\negative\test_final_corrections.py ..............................  [ 80%]
+tests\negative\test_fit_conditioning.py ..............                   [ 81%]
+tests\negative\test_lab_registry_negative.py ........................... [ 85%]
+....................                                                     [ 87%]
+tests\negative\test_latency_validity.py ..............................   [ 91%]
+tests\negative\test_m2_1_maintenance.py ...............                  [ 92%]
+tests\negative\test_secondary_paths.py ................................  [ 96%]
+tests\negative\test_transfer_mutations.py ..........................     [100%]
+
+================================== FAILURES ===================================
+_____________ test_accepted_m1_evidence_is_compatible_and_agrees ______________
+
+cp = <module 'compare_platforms' from 'D:\\a\\DSP-Lab\\DSP-Lab\\scripts\\review\\compare_platforms.py'>
+
+    def test_accepted_m1_evidence_is_compatible_and_agrees(cp):
+        rc, out = cp.run([str(FINAL / p) for p in PLATFORMS])
+>       assert rc == 0, out.get("problems")
+E       AssertionError: [{'code': 'METHOD_METADATA_INCONSISTENT', 'message': 'D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46461359176-fc6cf25e82...D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46461359176-fc6cf25e823c71c442b27934051f2e9a8fc2b979\\m1-results-linux-x64'}]
+E       assert 2 == 0
+
+tests\integration\test_compare_platforms.py:81: AssertionError
+____________ test_version_regression_mode_allows_different_commits ____________
+
+cp = <module 'compare_platforms' from 'D:\\a\\DSP-Lab\\DSP-Lab\\scripts\\review\\compare_platforms.py'>
+
+    def test_version_regression_mode_allows_different_commits(cp):
+        earlier = _earlier_run()
+        rc, out = cp.run([str(earlier / "m1-results-linux-x64"), str(FINAL / "m1-results-linux-x64")],
+                         mode="version-regression")
+>       assert rc == 0, out.get("problems")
+E       AssertionError: [{'code': 'METHOD_METADATA_INCONSISTENT', 'message': 'D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46459908321-48ee0b3622...D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46461359176-fc6cf25e823c71c442b27934051f2e9a8fc2b979\\m1-results-linux-x64'}]
+E       assert 2 == 0
+
+tests\integration\test_compare_platforms.py:91: AssertionError
+_ test_committed_evidence_with_manifest_is_consistent[current-with-manifest] __
+
+cp = <module 'compare_platforms' from 'D:\\a\\DSP-Lab\\DSP-Lab\\scripts\\review\\compare_platforms.py'>
+run = WindowsPath('D:/a/DSP-Lab/DSP-Lab/ci-evidence/run-46629162522-8eab3f48b1815d2bde4e6ac6079f3934eac06e5b')
+
+    @pytest.mark.parametrize("run", [CURRENT, BASELINE], ids=["current-with-manifest", "m2.1-baseline-with-manifest"])
+    def test_committed_evidence_with_manifest_is_consistent(cp, run):
+        rc, out = cp.run([str(d) for d in _dirs(run)])
+>       assert rc == 0, out.get("problems")
+E       AssertionError: [{'code': 'METHOD_METADATA_INCONSISTENT', 'message': 'D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46629162522-8eab3f48b1...D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46629162522-8eab3f48b1815d2bde4e6ac6079f3934eac06e5b\\m1-results-linux-x64'}]
+E       assert 2 == 0
+
+tests\integration\test_compare_platforms_method_metadata.py:60: AssertionError
+_ test_committed_evidence_with_manifest_is_consistent[m2.1-baseline-with-manifest] _
+
+cp = <module 'compare_platforms' from 'D:\\a\\DSP-Lab\\DSP-Lab\\scripts\\review\\compare_platforms.py'>
+run = WindowsPath('D:/a/DSP-Lab/DSP-Lab/ci-evidence/run-46544972242-7349a3cfeae556eaab136eb15af413d25dab8e02')
+
+    @pytest.mark.parametrize("run", [CURRENT, BASELINE], ids=["current-with-manifest", "m2.1-baseline-with-manifest"])
+    def test_committed_evidence_with_manifest_is_consistent(cp, run):
+        rc, out = cp.run([str(d) for d in _dirs(run)])
+>       assert rc == 0, out.get("problems")
+E       AssertionError: [{'code': 'METHOD_METADATA_INCONSISTENT', 'message': 'D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46544972242-7349a3cfea...D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46544972242-7349a3cfeae556eaab136eb15af413d25dab8e02\\m1-results-linux-x64'}]
+E       assert 2 == 0
+
+tests\integration\test_compare_platforms_method_metadata.py:60: AssertionError
+____________ test_legacy_evidence_keeps_its_handling_and_is_noted _____________
+
+cp = <module 'compare_platforms' from 'D:\\a\\DSP-Lab\\DSP-Lab\\scripts\\review\\compare_platforms.py'>
+
+    def test_legacy_evidence_keeps_its_handling_and_is_noted(cp):
+        rc, out = cp.run([str(d) for d in _dirs(LEGACY)], allow_legacy=True, legacy_config="1.0.0")
+        assert rc == 0, out.get("problems")
+        assert any("legacy evidence" in n for n in out["notes"]) and any("no file hashes" in n for n in out["notes"])
+        rc, out = cp.run([str(d) for d in _dirs(PRE_REGISTRY)])
+>       assert rc == 0, out.get("problems")
+E       AssertionError: [{'code': 'METHOD_METADATA_INCONSISTENT', 'message': 'D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46461359176-fc6cf25e82...D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46461359176-fc6cf25e823c71c442b27934051f2e9a8fc2b979\\m1-results-linux-x64'}]
+E       assert 2 == 0
+
+tests\integration\test_compare_platforms_method_metadata.py:74: AssertionError
+_____________ test_manifest_method_registry_mismatch_is_rejected ______________
+
+cp = <module 'compare_platforms' from 'D:\\a\\DSP-Lab\\DSP-Lab\\scripts\\review\\compare_platforms.py'>
+tmp_path = WindowsPath('C:/Users/runneradmin/AppData/Local/Temp/pytest-of-runneradmin/pytest-0/test_manifest_method_registry_0')
+
+    def test_manifest_method_registry_mismatch_is_rejected(cp, tmp_path):
+        dirs = _copy_run(tmp_path)
+        m = dirs[0].parent / "MANIFEST.json"
+        data = json.loads(m.read_text(encoding="utf-8"))
+        env = json.loads((dirs[0] / "environment.json").read_text(encoding="utf-8"))
+        data["analyzer_methods"] = {p: dict(env["analyzer_methods"]) for p in PLATFORMS}
+        data["analyzer_methods"][PLATFORMS[0]]["transfer.h-estimate"] = 3
+        m.write_text(json.dumps(data), encoding="utf-8")
+        out = assert_rejected(cp, dirs, "METHOD_METADATA_INCONSISTENT")
+        assert any("run manifest records different method revisions" in q["message"] for q in out["problems"])
+        data["analyzer_methods"][PLATFORMS[0]]["transfer.h-estimate"] = 4
+        m.write_text(json.dumps(data), encoding="utf-8")
+        rc, out = cp.run([str(d) for d in dirs])
+>       assert rc == 0, out.get("problems")
+E       AssertionError: [{'code': 'METHOD_METADATA_INCONSISTENT', 'message': 'C:\\Users\\runneradmin\\AppData\\Local\\Temp\\pytest-of-runnerad...t-0\\test_manifest_method_registry_0\\run-46629162522-8eab3f48b1815d2bde4e6ac6079f3934eac06e5b\\m1-results-linux-x64'}]
+E       assert 2 == 0
+
+tests\integration\test_compare_platforms_method_metadata.py:190: AssertionError
+- generated xml file: D:\a\DSP-Lab\DSP-Lab\results\m1\win32-amd64\pytest-junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/integration/test_compare_platforms.py::test_accepted_m1_evidence_is_compatible_and_agrees - AssertionError: [{'code': 'METHOD_METADATA_INCONSISTENT', 'message': 'D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46461359176-fc6cf25e82...D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46461359176-fc6cf25e823c71c442b27934051f2e9a8fc2b979\\m1-results-linux-x64'}]
+assert 2 == 0
+FAILED tests/integration/test_compare_platforms.py::test_version_regression_mode_allows_different_commits - AssertionError: [{'code': 'METHOD_METADATA_INCONSISTENT', 'message': 'D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46459908321-48ee0b3622...D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46461359176-fc6cf25e823c71c442b27934051f2e9a8fc2b979\\m1-results-linux-x64'}]
+assert 2 == 0
+FAILED tests/integration/test_compare_platforms_method_metadata.py::test_committed_evidence_with_manifest_is_consistent[current-with-manifest] - AssertionError: [{'code': 'METHOD_METADATA_INCONSISTENT', 'message': 'D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46629162522-8eab3f48b1...D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46629162522-8eab3f48b1815d2bde4e6ac6079f3934eac06e5b\\m1-results-linux-x64'}]
+assert 2 == 0
+FAILED tests/integration/test_compare_platforms_method_metadata.py::test_committed_evidence_with_manifest_is_consistent[m2.1-baseline-with-manifest] - AssertionError: [{'code': 'METHOD_METADATA_INCONSISTENT', 'message': 'D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46544972242-7349a3cfea...D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46544972242-7349a3cfeae556eaab136eb15af413d25dab8e02\\m1-results-linux-x64'}]
+assert 2 == 0
+FAILED tests/integration/test_compare_platforms_method_metadata.py::test_legacy_evidence_keeps_its_handling_and_is_noted - AssertionError: [{'code': 'METHOD_METADATA_INCONSISTENT', 'message': 'D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46461359176-fc6cf25e82...D:\\a\\DSP-Lab\\DSP-Lab\\ci-evidence\\run-46461359176-fc6cf25e823c71c442b27934051f2e9a8fc2b979\\m1-results-linux-x64'}]
+assert 2 == 0
+FAILED tests/integration/test_compare_platforms_method_metadata.py::test_manifest_method_registry_mismatch_is_rejected - AssertionError: [{'code': 'METHOD_METADATA_INCONSISTENT', 'message': 'C:\\Users\\runneradmin\\AppData\\Local\\Temp\\pytest-of-runnerad...t-0\\test_manifest_method_registry_0\\run-46629162522-8eab3f48b1815d2bde4e6ac6079f3934eac06e5b\\m1-results-linux-x64'}]
+assert 2 == 0
+================== 6 failed, 820 passed in 361.77s (0:06:01) ==================
