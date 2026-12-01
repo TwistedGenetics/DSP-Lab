@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Plan only (documentation). Not authorised for implementation.** Prepared in parallel with the final M2.1 corrections, as directed by the M2.1 acceptance review of 2026-12-01 (`docs/governance/reviews/2026-12-01_7_M2_1_ACCEPTANCE_REVIEW_FINAL_DIRECTION.txt`). M2.2 starts only after the final M2.1 corrections have been reviewed and the product owner authorises progression. |
+| Status | **Implemented; at the M2.2 independent engineering review checkpoint.** Authorised on 2026-12-01 together with the formal acceptance of M2.1 (`docs/governance/reviews/2026-12-01_8_M2_1_ACCEPTANCE_M2_2_AUTHORISATION.txt`), with additional requirements (combined kernel, ambiguity, layered results, 22 mandatory fixtures, statistical acceptance, configuration 5.0.0 as a candidate). Completion report: `docs/reports/M2_2_COMPLETION_REPORT.md`. As built, the class called `secondary_path` below is `secondary_arrival` (an observation-level class; the physical cause is a separate layer), and `delayed_leakage` is reported through declared paths (`consistent_with_declaration`). This plan is kept as written for traceability. |
 | Scope source | `docs/M2_IMPLEMENTATION_PLAN.md` §8 (M2.2 row); `docs/M2_BACKLOG.md` M2-REQ-001 items 2, 3, 4 and 6; review finding **LAB-M2-013** (M2.2 part, binding acceptance requirements); LIM-01, LIM-56, LIM-62 |
 | Builds on | M2.1 impulse responses (`impulse.response` revision 3): raw and validated reconstructions, invalid-bin contribution and trust floors, masking-kernel sidelobe, noise-IR floors, regularisation bias, absent peaks, modulo-P labelling |
 | Configuration | Detection thresholds will need a new configuration version (5.0.0) with written justification and owner approval; 1.0.0–4.0.0 stay unchanged |

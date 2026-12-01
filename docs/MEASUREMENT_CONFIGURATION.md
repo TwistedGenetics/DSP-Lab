@@ -5,6 +5,8 @@ Every number that decides a DSP-Lab result lives in one **versioned measurement 
 Status:
 - **1.0.0** (M1): approved by the product owner as the provisional M1 reference (OWNER-004; recorded in `approvals.json`; file and hash unchanged). Its values are engineering settings, not industry standards.
 - **2.0.0** (M2.1, on `development/m2-advanced`): a strict superset of 1.0.0. **Approved by the product owner as the M2 development default (OWNER-015)**; its M2.1 validity thresholds are accepted provisionally, pending measurement uncertainty analysis (OWNER-016). The approval is recorded in `approvals.json`; the file and its hash are unchanged.
+- **3.0.0, 4.0.0**: see their sections (4.0.0 is the current default, OWNER-023).
+- **5.0.0** (M2.2): candidate, strict superset of 4.0.0, **not the default**; final values await owner approval.
 
 ## Files
 
@@ -190,6 +192,35 @@ File `measurement-config-4.0.0.json`, SHA-256 `1ea98024dc38fa6ed616c56aab37a9bcb
 | `analyzer_tolerances.values.gd_absolute_numerical_accuracy_samples` | 1e-6 samples | analyzer tolerance | **Numerical accuracy requirement for absolute group-delay claims in the lab cases (E2).** A fixed number of samples, so a finer DFT grid cannot loosen it (the derived implementation bound `tf_phase_rad / dw` grows with N and is kept only for the implementation check). Predicted rounding ≤ 7.4e-10 samples at N = 2^20; worst measured 2.2e-11. Not a measurement accuracy: no total accuracy is claimed |
 
 Both values are tested one ulp below, at and one ulp above (`tests/negative/test_e2_e3_thresholds.py`).
+
+## Version 5.0.0 (M2.2 candidate — not the default)
+
+File `measurement-config-5.0.0.json`, SHA-256 `199dcff0b42fc6e561c65090a0aee332a75b24509ccf8dc990df435ebe8c41f4` (canonical JSON), config_id `dsp-lab-m2`. **Candidate**: development authorised on 2026-12-01 as a strict superset of 4.0.0 (M2.2 authorisation §7). It is **not the default**; 4.0.0 stays the default until the owner approves the final values. Every LAB-SP case pins 5.0.0 explicitly (`CaseSpec.config`; the version and hash are recorded in the case's measurements and notes, schema 2 unchanged). Configurations 1.0.0–4.0.0 are unchanged (files, hashes, approvals).
+
+**Compatibility.** Every 4.0.0 setting is present with an identical value (`tests/negative/test_secondary_paths.py::test_candidate_is_a_strict_superset_and_not_the_default`); no existing tolerance or threshold changed. Every M1 and M2.1 case gives identical checks and identical measured values under 5.0.0 and under the default (CI step "M1 and M2.1 cases identical under candidate configuration 5.0.0"; locally 884 checks and 599 numeric measurements, maximum difference 0.0). Under 4.0.0 the secondary-path analysis refuses with `CONFIG_INVALID` instead of using hidden defaults (LAB-SP-N02).
+
+**Why a major version.** The new keys are required (`config.REQUIRED_FROM_MAJOR[5]`, with range checks).
+
+**New validity thresholds** (`measurement_validity.secondary_paths`; proposed engineering values, owner approval of the final values required; derivations in `MEASUREMENT_MATHEMATICS.md` "M2.2"):
+
+| Setting | Value | Meaning and justification |
+|---|---|---|
+| `false_alarm_probability` | 0.01 | Target probability of at least one false secondary arrival per analysed echo-free response under Gaussian noise. Sets z = Φ⁻¹(1 − P_FA/(2M)) by the union bound over the M searched samples (z ≈ 4.4–4.9 for M = 4096–10240). The **false-positive target** proposed for owner approval: ≤ 1 % of echo-free responses |
+| `noise_scale_upper_k` | 3.0 | The noise level is raised by 3 standard errors of its own estimate (effective number of independent observations), so a short or coloured reference cannot lower the threshold by its estimation error |
+| `kernel_model_margin_db` | −40 dB | The arrival model a·κ_d is trusted to −40 dB of the kernel envelope (shift envelope for fractional arrivals). A priori: fractional-delay model and float64 kernel synthesis are exact to far better than −40 dB; the margin absorbs mild device dispersion. **No fixture or statistic currently requires it** (disabling it leaves all LAB-SP cases passing; completion report, limitations) |
+| `numerical_floor_rel` | 1e-10 | Numerical floor relative to the main arrival's kernel peak (float64 reconstruction rounding ~1e-13 with margin) |
+| `ringing_regrowth_margin_db` | 6 dB | A peak that exceeds each of the preceding three ringing peaks by more than this is regrowth (an overlapping arrival or a multi-mode response: ambiguous). 6 dB = a factor 2 in amplitude, beyond the sampling ripple of a decaying oscillation (< 0.02 dB at 1 kHz) and the noise at the trust floor |
+| `ringing_continuation_margin_db` | 6 dB | Content within 6 dB above the edge or extrapolated decay limit of the main-path ringing is ambiguous, not an arrival |
+| `min_arrival_shape_similarity` | 0.8 | Isolated cluster must have the shape of one arrival through the kernel (similarity ∈ [0, 1]); a genuine arrival at the threshold falls below 0.8 with probability ≈ 0.6 % (χ²₂ argument); the all-pass dispersion residual that exposed F-M2.2-1 scores 0.56–0.72 |
+| `min_quiet_fraction` | 0.05 | Periodic data: a quiet interval of at least 5 % of the period is required, otherwise circular time aliasing is suspected and trust removed |
+
+**New method defaults** (`method_defaults.secondary_paths`): `max_components` 64, `cluster_gap_samples` 1, `declared_path_tolerance_samples` 2.0, `max_noise_passes` 4.
+
+**New analyzer tolerances** (lab self-validation only): `arrival_delay_numerical_samples` 1e-6 samples (fit converges to ~1e-13), `arrival_amplitude_numerical_rel` 1e-9 (as `tf_complex_rel`), `ringing_energy_rel` 1e-6, `ringing_decay_rel` 1e-3 (sampled-peak bias < 0.019 dB over ≥ 40 dB of decay), `detection_test_alpha` 1e-3 (binomial bounds of the statistical lab cases and of the pre-registered criteria). Justifications are attached to every check (`cases_m2_2.J_*`).
+
+**Values changed during development (all before the freeze, none of 1.0.0–4.0.0):** `min_arrival_shape_fraction` 0.5 was replaced by `min_arrival_shape_similarity` 0.8 when calibration exposed that the old statistic could exceed 1 (F-M2.2-1). The thresholds were frozen after the final calibration run, before the held-out set was evaluated (`results/m2.2/statistics/FROZEN_THRESHOLDS.json`).
+
+**Effect on earlier methods.** None: no M1 or M2.1 analyzer reads the new keys, and the equivalence above is checked on every CI platform.
 
 ## Using a configuration
 
