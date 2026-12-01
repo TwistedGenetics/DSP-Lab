@@ -2,7 +2,7 @@
 
 **Submitted for independent verification and owner decision. This report is not an acceptance, approval or certification.**
 - Configuration 7.0.0 is unchanged: a candidate, not approved, not the default, not promoted.
-- The frozen implementation (`adfe0c2`; `results/m2.2/cycle3/FROZEN.json`) is unchanged: the frozen-source hashes were re-verified at `b6038c5` and `9d40d29`.
+- The frozen implementation (`adfe0c2`; `results/m2.2/cycle3/FROZEN.json`) is unchanged: the frozen-source hashes were re-verified at `b6038c5`, `9d40d29` and `aa6a997`.
 - Nothing is merged into `main`. No tag was created.
 - No M2.3 production code or M3 work exists.
 - No product repository was accessed.
@@ -11,7 +11,7 @@
 |---|---|
 | Repository / branch | TwistedGenetics/DSP-Lab, `development/m2-advanced` |
 | Baseline at receipt of review document 13 | `abed788` (= remote; `main` `0195b44`) |
-| Closure implementation commit | `9d40d29`. Its `[evidence]` run 46751431354 passed on three platforms, evidence commit `0c57c52`. See §9 for the run on `b6038c5`. |
+| Closure implementation commit | `aa6a997`. Its `[evidence]` run 46758461987 passed on three platforms, evidence commit `6373175`. See §9 for the earlier runs. |
 | Review document 13 | `docs/governance/reviews/2026-12-01_13_M2_2_FINAL_CLOSURE_M2_3_TRANSITION.txt` (register row 13) |
 | Owner policy received during the closure | Heritage DSP Protection Policy (register row 14) |
 
@@ -190,9 +190,11 @@ The manifest follows the M2.1 methodology and is produced by `scripts/review/m2_
 It is written to `docs/governance/baselines/M2_2_BASELINE_MANIFEST.proposed.json` with `"status": "proposed"` and `"accepted_by": null`.
 
 The proposed baseline commit is the commit that contains this version of the report. A commit cannot name its own hash, so the manifest records it. The manifest itself is committed immediately after. Its other references:
-- implementation `9d40d29`;
-- evidence commit `0c57c52`;
-- CI run 46751431354.
+- implementation `aa6a997`;
+- evidence commit `6373175`;
+- CI run 46758461987.
+
+An earlier proposal (`5b47e18`, baseline `332cec9`) was withdrawn in `aa6a997` after the macOS finding of §9. It stays in the history.
 
 `tests/integration/test_m2_2_proposed_baseline.py` checks every listed file and fixture against the manifest, and checks that the manifest claims no acceptance.
 
@@ -240,20 +242,27 @@ A concise owner checklist was added to `docs/governance/OWNER_REPOSITORY_PROTECT
 
 ## 9. Final CI results
 
-**Binding run: m1-core 46751431354 on `9d40d29`, matrix result success/success.** Evidence committed by CI in `ci-evidence/run-46751431354-9d40d293744c5b318197ed6b5bbeb5aab3f806d9/` (commit `0c57c52`).
+**Binding run: m1-core 46758461987 on `aa6a997`, matrix result success/success.** Evidence committed by CI in `ci-evidence/run-46758461987-aa6a99735f27ea1152cc01a751c58e396ad8d297/` (commit `6373175`).
 
 | Platform | pytest | validate-lab (default 4.0.0) | Time |
 |---|---|---|---|
-| Linux x64 | 1001 passed, 4 strict expected failures | 146/146 cases PASS | 385 s |
-| macOS ARM64 | 1001 passed, 4 strict expected failures | 146/146 | 343 s |
-| Windows x64 | 1001 passed, 4 strict expected failures | 146/146 | 617 s |
+| Linux x64 | 1001 passed, 4 strict expected failures | 146/146 cases PASS | 419 s |
+| macOS ARM64 | 1001 passed, 4 strict expected failures | 146/146 | 373 s |
+| Windows x64 | 1001 passed, 4 strict expected failures | 146/146 | 445 s |
 
 The 4 strict expected failures are F-M2.1-A1 ×2, F-M2.1-A2 and F-M2.2-C1.
 
 - **Cross-platform comparison:** compatible; 1291 checks agree within platform tolerance; case verdicts equal.
 - **Further CI steps:** M2.1 baseline regression, configuration equivalence and the 5.0.0 superset steps passed.
+- **Earlier run:** 46751431354 on `9d40d29` also passed on all three platforms (evidence `0c57c52`).
 
-**Failure recorded (not suppressed).** The preceding `[evidence]` run 46750900630 on `b6038c5` (evidence commit `08d5759`) failed on Windows x64 only: 1 failed, 1000 passed.
+**Second failure recorded (not suppressed).** Run 46755003723 on `961e89f` failed on macOS ARM64 only: 1 failed, 1005 passed.
+- *What failed:* the runtime-guard test LAB-RT-002 asserted that the analysis computed in the guard's child process was bit-identical to a direct run.
+- *What was found:* the threshold was identical, but the residual differed at rounding level. NumPy SIMD reductions can round differently for differently aligned arrays in another process.
+- *Correction (`aa6a997`):* the test now compares outcomes exactly (classes, trust, arrivals) and values to 10⁻⁹. The guard and the policy no longer claim cross-process bitwise identity.
+- *Record:* LIM-98. The proposed baseline manifest of `5b47e18` was withdrawn and regenerated from the run on `aa6a997`.
+
+**First failure recorded (not suppressed).** The `[evidence]` run 46750900630 on `b6038c5` (evidence commit `08d5759`) failed on Windows x64 only: 1 failed, 1000 passed.
 - *What failed:* the retained-fixture regression of the calibration capture `fp-02004`.
 - *What was found:* Windows reproduced the classes and trust flags exactly, but estimated the delay of an ill-conditioned opposite-sign pair as 2.441 samples against 2.565 recorded.
 - *Interpretation:* this is LIM-93 behaviour, larger than the 0.05 previously observed. The measurement gate already withholds these estimates.
@@ -271,8 +280,8 @@ python scripts/m2_2/mutation_closure_matrix.py --out results/m2.2/closure/mutati
 PYTHONPATH=src python scripts/m2_2/narrowband_finding.py --out results/m2.2/closure/narrowband_finding.json
 PYTHONPATH=src python scripts/review/comparator_m2_1.py --base . --out results/m2.1/maintenance/comparator_closure_<commit>.json
 PYTHONPATH=src python scripts/m2_2/retain_fixtures.py --heldout <held-out archive> --calibration <calibration archive>
-python scripts/review/m2_2_baseline_manifest.py --commit <baseline> --implementation 9d40d29 \
-    --evidence-commit 0c57c52 --ci-run 46751431354 --out docs/governance/baselines/M2_2_BASELINE_MANIFEST.proposed.json
+python scripts/review/m2_2_baseline_manifest.py --commit <baseline> --implementation aa6a997 \
+    --evidence-commit 6373175 --ci-run 46758461987 --out docs/governance/baselines/M2_2_BASELINE_MANIFEST.proposed.json
 PYTHONPATH=src python -m pytest -q -rxX tests
 ```
 
