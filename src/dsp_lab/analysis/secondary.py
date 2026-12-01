@@ -37,7 +37,9 @@ capture, aperiodic or periodic deconvolution) and, for a deconvolution, the
      not modelled (dense), and, beside a dense main path, its extrapolated
      ringing decay envelope plus z sigma(t);
    * inside the main path's support, a CFAR-style background
-     z sqrt(sigma^2 + b^2(t)), b^2 the local excess mean square of the residual.
+     z sqrt(sigma^2 + b^2(t)), b^2 the local excess mean square of the residual;
+     outside it, the leakage of the residual left inside the support through
+     the kernel, sum_s |r(s)| |kappa|(t - s), plus z sigma(t).
 4. **Clusters**: component main lobes and above-threshold residual, joined
    across gaps of at most ``cluster_gap_samples``. The cluster of the main
    arrival is the main-path response; the others are isolated.
@@ -834,8 +836,14 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
         """Threshold inside the main path's support: z sqrt(sigma^2 + b^2), b^2 = max(0, local mean square of the
         residual - sigma^2) over +/- _BG_WINDOW samples outside a +/- (main-lobe + 2) guard (a CFAR-style background).
         The support is the region around the main arrival where b exceeds the noise/numerical floor's rms: there
-        the main path's own sub-threshold ringing adds to the noise. Zero elsewhere, so isolated arrivals are judged
-        against the noise alone."""
+        the main path's own sub-threshold ringing adds to the noise. Zero elsewhere (there the leakage term applies)."""
+        sup, b2 = support(r, sig, floor, anchor)
+        return np.where(sup & search, z * np.sqrt(sig * sig + b2), 0.0)
+
+    def support(r: np.ndarray, sig: np.ndarray, floor: np.ndarray, anchor: float) -> tuple[np.ndarray, np.ndarray]:
+        """(main path's support, b^2): the region around the main arrival where the residual's local mean square over
+        +/- _BG_WINDOW samples (outside a +/- (hw + 2) guard, searched samples only) exceeds the noise/numerical
+        floor's power, dilated by the window."""
         g = hw + 2
         w = max(_BG_WINDOW, 2 * g)
         r2 = np.where(search, r * r, 0.0)
@@ -851,16 +859,25 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
         base = np.maximum(sig, floor / max(z, 1.0))
         b2 = np.maximum(ms - sig * sig, 0.0)
         hot = search & (b2 > base * base)
-        if not np.any(hot):
-            return np.zeros(n)
-        runs = _runs(_dilate(hot, w, circ), circ)
-        ka = int(round(anchor)) % n
         sup = np.zeros(n, dtype=bool)
-        for a_, b_ in runs:
+        if not np.any(hot):
+            return sup, b2
+        ka = int(round(anchor)) % n
+        for a_, b_ in _runs(_dilate(hot, w, circ), circ):
             ix = np.arange(a_, b_) % n
             if ka in set(ix.tolist()):
                 sup[ix] = True
-        return np.where(sup & search, z * np.sqrt(sig * sig + b2), 0.0)
+        return sup, b2
+
+    def leak_term(r: np.ndarray, sig: np.ndarray, floor: np.ndarray, anchor: float) -> np.ndarray:
+        """Outside the main path's support: leakage of the residual left inside it (below its elevated threshold, or
+        unmodelled at the component limit) through the kernel, sum_s |r(s)| |kappa|(t - s), plus z sigma(t)
+        (calibration finding F-M2.2-4: the band-edge sidelobe tail of such residual, ~4600 samples from a dispersive
+        main path, was reported as 42 secondary arrivals). Zero inside the support, where the background applies."""
+        sup, _b2 = support(r, sig, floor, anchor)
+        if not np.any(sup):
+            return np.zeros(n)
+        return np.where(search & ~sup, dense_term(r, sup & search) + z * sig, 0.0)
 
     def run(s: float | np.ndarray) -> dict[str, Any]:
         """Matching pursuit. ``cs`` are the modelled arrivals (cs[0] the main arrival while it is modelled); a cluster
@@ -932,6 +949,7 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             dmask = np.isin(lay["label"], list(dense_lab)) if dense_lab else np.zeros(n, dtype=bool)
             theta = np.maximum(np.maximum(floor, km * comp_term(cs)), dense_term(r, dmask))
             theta = np.maximum(theta, background(r, sig, floor, main_anchor))
+            theta = np.maximum(theta, leak_term(r, sig, floor, main_anchor))
             if not main_modelled and mc is not None:
                 key = tuple(lay["runs"][mc])
                 if ring_cache.get("key") != key:
@@ -992,10 +1010,12 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
         td = dense_term(r, dmask)
         tb = background(r, sig, floor, d0)
         theta = np.maximum(np.maximum(np.maximum(floor, tk), td), tb)
+        tl = leak_term(r, sig, floor, d0)
+        theta = np.maximum(theta, tl)
         return {"main": (a0, d0), "main_modelled": main_modelled, "others": [list(c) for c in others],
                 "R": R, "r": r, "theta": theta, "thr_noise": z * sig, "thr_num": num, "thr_kernel": tk,
-                "thr_dense": td, "thr_background": tb, "floor": floor, "limited": limited, "sigma": sig, "layout": lay,
-                "dense_clusters": sorted(dense_lab), "dense_mask": dmask}
+                "thr_dense": td, "thr_background": tb, "thr_leak": tl, "floor": floor, "limited": limited,
+                "sigma": sig, "layout": lay, "dense_clusters": sorted(dense_lab), "dense_mask": dmask}
 
     def mad_scale(resid: np.ndarray, occ: np.ndarray) -> float | None:
         ns = use & ~_dilate(occ, hw + gap, circ)
@@ -1124,6 +1144,9 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
                                  "period (the response may be longer than the period)")
     if s_noise is None:
         trust_reasons.append("noise floor not estimable (too few samples outside the explained regions)")
+    if res["limited"]:
+        trust_reasons.append(f"component limit ({max_comp}) reached: content above the threshold remains unmodelled; "
+                             "its leakage through the kernel is bounded like a dense region")
 
     # ------------------------------------------------------------------ arrivals
     entries: list[tuple[float, float, int | None, str | None]] = []   # (a, d, cluster, origin)
@@ -1223,6 +1246,11 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
                         reasons.append(f"level {lev:.1f} dB re main is within {cont_db:g} dB above the extrapolated "
                                        f"decay envelope of the main-path ringing plus the noise threshold "
                                        f"({lvl:.1f} dB): continuation of ringing or a weak arrival")
+                if cls == SECONDARY and abs(a) * mk.peak <= float(theta[k]):
+                    cls = AMBIGUOUS
+                    reasons.append(f"not above the final threshold at its position ({_basis(res, k)}; "
+                                   f"{_db(float(theta[k]) / abs(a0 * mk.peak)):.1f} dB re main): terms established "
+                                   "after it was modelled (dense-region or main-path leakage) explain it as well")
                 if cls == SECONDARY and hl > 0 and main_ci is not None and ci is not None:
                     g_main = _cluster_gap(clusters[ci], clusters[main_ci], n, circ)
                     if g_main <= 2 * hl:

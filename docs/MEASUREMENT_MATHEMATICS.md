@@ -173,3 +173,65 @@ The mock devices (`dsp_lab.signals.processors`) are time-domain recursions with 
 | `coherence_noise_max` | 0.999 | The noisy-capture fixture must show coherence below 1 (measured median 0.78) |
 
 These bounds were fixed after a first prototype run established the numerical floors, which are reported in the completion report. None was relaxed after a failure.
+
+## M2.2 — secondary paths and residual echoes (implemented; candidate configuration 5.0.0)
+
+Implemented in `dsp_lab.analysis.secondary` (method `impulse.secondary-paths` revision 1). Validated by LAB-SP-001…025 and LAB-SP-N01…N03 (`dsp_lab.runner.cases_m2_2`), the regression and mutation tests in `tests/negative/test_secondary_paths.py`, and the detection statistics of `scripts/m2_2/detection_statistics.py`. Every LAB-SP case is pinned to the candidate configuration 5.0.0; the default stays 4.0.0 until the owner approves 5.0.0. Notation as in M2.1; h_v the validated reconstruction, n its DFT length, ω_k = 2πk/n.
+
+### Combined measurement kernel (M2.2 authorisation §3, R13-1)
+
+The validated reconstruction is h_v = IDFT(H_reg·M), H_reg = Y X*/(|X|² + β max|X|²) = H·W, W = |X|²/(|X|² + β max|X|²). So
+
+  h_v = h ⊛ κ,  κ = IDFT(K),  **K[k] = M[k]·W[k]**
+
+(validity mask and regularisation weight acting together; a direct capture has K = 1). One arrival of amplitude a at a fractional delay d is reconstructed as a·κ_d, κ_d = IDFT(K e^{−jω d}); on an even grid the Nyquist term is K[n/2] cos(πd). M and W are never applied as separate scalar amplitude corrections: their combined time-domain effect (main lobe, sidelobes, pre-ringing, the bias of W on valid bins) *is* the arrival model, so amplitudes are unbiased however far W departs from 1 (LAB-SP-015). Kernel descriptors reported: −6 dB main-lobe half-width `hw` (moving out from lag 0 while |κ| does not increase), −20 dB resolution half-width `hl` (same rule at 0.1·peak; F-M2.2-3), peak sidelobe, smallest valid W.
+
+### Arrival fit
+
+Inner products are evaluated by Parseval on the one-sided grid with weights w_k (1 at DC and Nyquist, 2 elsewhere): c(d) = ⟨h, κ_d⟩, e(d) = ‖κ_d‖². For a given d the least-squares amplitude is a = c/e and the explained energy c²/e. The delay maximises c(d)²/e(d): a 41-point grid over ±1 sample around the candidate, then a root of g(d) = 2c c′ e − c² e′ by Newton's method with a bisection (brentq) safeguard, converging to ~1e-13 samples. **Model selection** (full-band kernel, hw = 0, only): the fractional delay is kept only if its residual energy within ±8 samples is below 0.1 × that of the best integer delay; otherwise the arrival is on the sample grid (exact integer). Arrivals are refined **jointly** by damped Gauss–Newton over amplitudes and fractional delays (step halving, delay steps limited to ±0.5 sample, stop when no delay moves by more than 1e-13 samples): all of them after each addition while there are at most 16, the neighbours within 2hw + 3 samples otherwise, and all of them at the end.
+
+### Matching pursuit, clusters and the sparse/dense model
+
+The main arrival is the best single arrival at the largest |h_v| in the searched region (causal part of an aperiodic deconvolution or a direct capture; the whole period of a periodic one). Further arrivals are taken one at a time at the largest |r| above the threshold θ(t), r = h_v − Σ a_i κ_{d_i}. Components that no longer stand above the floor and the other components' model terms are pruned; a position that cannot hold an arrival of the kernel's shape above the floor is not tried again; at most `max_components` components and 4 × `max_components` iterations (`component_limit_reached` reported).
+
+**Clusters**: residual above max(noise/numerical floor, kernel-model term), plus the −6 dB main lobe (±hw) of every component, joined across gaps of at most `cluster_gap_samples`, and across a zero crossing when the gap is not longer than the shorter of the two runs (oscillation). The cluster of the main arrival is the **main-path response**; the others are isolated. An anchor outside the searched region (the main arrival of a band-limited response placed just before t = 0) takes the searched cluster its main lobe reaches (F-M2.2-2). A cluster that would need 8 or more components is **dense** (long ringing): its components are returned to the data, it is no longer searched, its leakage is bounded by the dense-region term, and, if it is the main path, the main arrival is the best single arrival of that response (reported, not subtracted).
+
+### Threshold θ(t) (noise-dependent; no fixed ratio)
+
+θ(t) is the largest of:
+
+| Term | Definition | Why |
+|---|---|---|
+| noise | z·σ(t), z = Φ⁻¹(1 − P_FA/(2M)), M the number of searched samples | Union bound: with Gaussian marginals, P(any noise sample exceeds the threshold in one response) ≤ P_FA |
+| numerical floor | `numerical_floor_rel` × \|a₀\| × max\|κ\| | float64 rounding of a reconstructed arrival |
+| kernel model | `kernel_model_margin` × Σ_i \|a_i\| E_i(t − d_i) | The arrival model is trusted to the margin (−40 dB) relative to the kernel envelope: E = shift envelope of \|κ\| over sub-sample shifts (fractional arrivals, delay estimated) or \|κ\| dilated by one sample (arrivals on the grid) |
+| dense region | Σ_s \|r(s)\| \|κ\|(t − s) over dense clusters | Leakage of unmodelled content through the kernel |
+| ringing envelope | extrapolated decay envelope of a dense main path + z·σ(t) | Continuation of ringing is not an arrival |
+| main-path background | inside the main path's support: z·√(σ² + b²(t)), b² = max(0, mean of r² over ±32 samples outside a ±(hw + 2) guard − σ²) | CFAR-style: the main path's own sub-threshold ringing adds to the noise near it |
+| main-path leakage | outside that support: Σ_{s ∈ support} \|r(s)\| \|κ\|(t − s) + z·σ(t) | The residual left inside the support (below its elevated threshold) leaks through the kernel's sidelobe tail (F-M2.2-4) |
+
+The support is the region around the main arrival where the local excess b² exceeds the noise/numerical floor's power, dilated by the ±32-sample window.
+
+**Noise σ(t).** With a noise reference, an *upper confidence bound* (k = `noise_scale_upper_k` = 3 standard errors of the estimated power from its effective number of independent observations): direct capture — RMS of the aligned noise segment, N_eff = N/(1 + 2Σρ_k), raised by k/√(2N_eff); periodic — σ² = (1/n²) Σ w_k |G_k|² P_k (G the reconstruction's inverse filter), raised by k/(2√N_eff); aperiodic — a variance profile resolved in 32 logarithmic bands, var(t) = Σ_b P_b (1 + k/√m_b) (g_b² ∗ window)(t)/len y, g_b = IDFT(G·band_b), P_b from the reference's power spectrum smoothed over ±16 independent bins. The reference is never passed through the per-bin SNR mask, which was selected on that same reference and would bias it low (development finding: 30 % false positives before). Without a reference: a robust MAD estimate of the residual (σ = 1.4826 MAD), iterated (≤ `max_noise_passes`) outside the explained regions, raised by k·1.1664/√N_eff; the time profile is that of white capture noise through the reconstruction (`noise_profile`). If neither is possible, the noise is not estimable and every arrival is untrusted.
+
+### Classification (observation level; never a physical claim)
+
+| Class | Rule |
+|---|---|
+| `secondary_arrival` | Isolated cluster whose content has the shape of one arrival through the kernel (shape similarity s ≥ `min_arrival_shape_similarity`), not a fragment or continuation of the main-path ringing, and farther than 2·hl from the main-path response |
+| `ringing` | Main-cluster content consistent with one dispersive response (two or more outward-decaying peaks, no regrowth); a weaker member of an isolated cluster ("dispersion of the isolated arrival"); an isolated cluster within twice the main side's extent not above its outermost peaks plus the noise threshold; content below the extrapolated decay envelope plus the noise threshold |
+| `ambiguous` | Arrival inside the −6 dB main lobe of the main arrival (hw ≥ 1); a single bump beside a sparse main arrival (or a bump after a dip in a dense one); regrowth by more than `ringing_regrowth_margin_db` over the preceding three peaks; within `ringing_continuation_margin_db` above the edge or decay-envelope limit; shape similarity below the minimum; an isolated cluster within 2·hl of the main-path response (band-limited kernels only); an isolated arrival not above the final threshold at its position (terms established after it was modelled — dense-region or main-path leakage — explain it as well) |
+| `reconstruction_artifact` | Local maxima of the invalid-bin contribution (raw minus validated reconstruction) above θ: masked-bin content, never an arrival (R13-2) |
+| `noise` | Below θ; summarised (largest sub-threshold residual and its margin), not listed |
+
+**Shape similarity (F-M2.2-1).** For an isolated cluster with content x on its samples T: (â, d̂) is the least-squares single arrival fitted to x alone, and s = ⟨x, κ_d̂|_T⟩² / (‖κ_d̂|_T‖² ‖x‖²) ∈ [0, 1] (Cauchy–Schwarz); 1 − s is the fraction of the cluster energy orthogonal to one arrival of the kernel's shape. It is 1 for an exact arrival however the cluster truncates the kernel's sidelobes. Justification of 0.8: a genuine arrival exactly at the threshold (peak zσ, z ≈ 4.4) with the narrowest band-limited lobe (3 samples, Σκ²/κ_peak² ≈ 2.1) carries ≈ 41σ² in the cluster; independent noise adds a χ²₂-distributed orthogonal energy, so s < 0.8 needs χ²₂ > 10.3, probability e^{−5.1} ≈ 0.6 %, falling quickly above the threshold. The dispersion residual of the band-limited all-pass that exposed the defect has s = 0.56–0.72 (154 responses, development seed 777, outside both statistical phases).
+
+**Resolution width (F-M2.2-3).** In a band-limited reconstruction an isolated cluster whose gap to the main-path response is at most 2·hl samples (hl: −20 dB half-width) is ambiguous: within the kernel's main lobe an arrival cannot be told from the dispersion of the response next to it (minimum-phase and all-pass responses produced kernel-shaped components 4–6 samples after the main arrival). Full-band kernels have hl = 0 and are unaffected. For the 100 Hz – 10 kHz sweep with β = 1e-3, hl = 2 (echoes resolved from 8 samples); unregularised, hl = 3 (from 10 samples).
+
+### Layers, trust and declared paths
+
+Every arrival keeps four layers apart: **observation** (cluster, peak sample, level over the noise threshold, threshold basis, shape similarity); **estimate** (relative delay and its absolute/modulo-P status, amplitude ratio, level, polarity, arrival and cluster energy); **interpretation** (class, model, hypotheses, reasons); **physical cause** — `not_established` from one response, `consistent_with_declaration` when a declared parallel path matches within its tolerance, `confirmed_by_comparison` only through `compare_for_cause` with an independent measurement in which the suspected path is absent and the main path is unchanged. **Trust** is withheld (with reasons, never by dropping) for: time variance (periodic stationarity or external evidence), truncated capture, suspected circular aliasing (no quiet interval of `min_quiet_fraction` of the period), noise not estimable, an arrival below the noise trust floor σ + `transfer.min_snr_db`, and for the classes ringing and ambiguous. Periodic delays are modulo P (`delay_absolute: false`). Declared paths are reported as matched, `not_detected` with an upper bound (θ at the expected delay), `inside_main_path_response`, or `outside_analysed_range`. A silent response is `not_assessable` and no arrival is invented. The raw reconstruction, observed (validated) response, model, residual, threshold, noise σ(t) and search region are preserved; observed = model + residual exactly (LAB-SP-025).
+
+### Detection statistics (M2.2 authorisation §6)
+
+`scripts/m2_2/detection_statistics.py`, two phases with independent `numpy.random.SeedSequence` roots: **calibration** 2026120101 (used to establish the thresholds and the pre-registered criteria) and **held-out** 2026120199 (final validation set, run once after `freeze`; it refuses to run unless configuration 5.0.0 and the analyzer and script sources are byte-identical, LF-normalised SHA-256, to the frozen ones). Families: echo-free responses (7 device types × 4 noise kinds × direct capture and masked-band sweep) for the false-positive rate; one echo of known delay and polarity at a/σ = 3…20 for the detection probability, delay and level error (direct: compared with the closed-form single-sample detector Pd = Q(z − a/σ) + Q(z + a/σ)); two arrivals 1…12 samples apart for the resolution limit; sweeps of upper frequency 2.5–20 kHz for the bandwidth dependence; three detector mutations on echo-free sweeps. Confidence intervals are Clopper–Pearson (95 %). The criteria and their results are in `docs/reports/M2_2_COMPLETION_REPORT.md`.

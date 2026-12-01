@@ -409,3 +409,27 @@ def test_f_m2_2_3_band_limited_resolution_width():
         assert [round(x["estimate"]["delay_samples"], 6) for x in full.by_class(S.SECONDARY)] == [3.0]
         ap, _e, _i = C.sweep(lambda s: P.allpass1(s, 0.45), beta=1e-3)
         assert ap.by_class(S.SECONDARY) == [] and ap.by_class(S.AMBIGUOUS)
+
+
+def test_f_m2_2_4_leakage_of_the_main_path_residual_is_bounded_far_away():
+    """Calibration finding F-M2.2-4 (calibration run of bcbada3, echo-free response 1532: a 9-tap minimum-phase FIR,
+    coloured noise, 100 Hz - 10 kHz sweep). The main path's residual, left below the elevated threshold inside its
+    support, leaked through the band-edge sidelobe tail of the kernel; 42 secondary arrivals were reported 4579 ...
+    5363 samples later, ~9 dB above the noise threshold. Outside the support the threshold now includes that leakage,
+    sum_s |r(s)| |kappa|(t - s) over the support, plus the noise term."""
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location(
+        "detection_statistics", Path(__file__).resolve().parents[2] / "scripts" / "m2_2" / "detection_statistics.py")
+    D = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(D)
+    with config.use(config.load(CFG)):
+        kids = np.random.SeedSequence(D.CALIBRATION_ROOT).spawn(5)[0].spawn(1800)
+        rng = np.random.default_rng(kids[1532])
+        name, dev = D.echo_free_device(rng)
+        nkind = str(rng.choice(["white", "coloured", "quantisation"]))
+        sigma = float(10 ** rng.uniform(-5.0, -3.5))
+        assert name == "minimum-phase FIR 9 taps" and nkind == "coloured"
+        an = D.measure_sweep(dev, rng, sigma, nkind)
+        assert an.detections() == []
+        assert not [a for a in an.arrivals if a["estimate"]["delay_samples"] > 1000]
