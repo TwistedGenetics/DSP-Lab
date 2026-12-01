@@ -1,0 +1,39 @@
+# M2.2 development baseline: proposal (`DSP-LAB-M2.2-BASELINE`)
+
+**This is a proposal, not an accepted baseline.** It was proposed by the implementer under review document 13 §11. It needs independent review and an owner decision. The tag `m2.2-baseline` is proposed and not created. Like M2.1, it would be a validated development baseline of the laboratory: not a product measurement baseline, not a release, and not certification.
+
+## Identity
+
+| Item | Value |
+|---|---|
+| Baseline identifier | `DSP-LAB-M2.2-BASELINE` (proposed) |
+| Proposed baseline commit | **`332cec9740b488336e24e6657de6ec4b37201430`** (targeted closure report), tree `63e03873bab736873744aa34f154b5e05a10a443` |
+| Implementation commit | `9d40d293744c5b318197ed6b5bbeb5aab3f806d9`; its `src/` tree `00fcfcdf…` is identical to the baseline commit's |
+| Frozen M2.2 method | `impulse.secondary-paths` revision 3, frozen at `adfe0c2` (`results/m2.2/cycle3/FROZEN.json`); frozen sources unchanged |
+| Validation evidence | CI run [46751431354](https://github.com/TwistedGenetics/DSP-Lab/actions/runs/46751431354), committed by the CI bot as `0c57c524c5d8a2ebf32e1dc0ffca2dc464932795`; statistical held-out run 46722330710 and `results/m2.2/cycle3/heldout.json` |
+| Measurement configuration | Default **4.0.0** (unchanged); M2.2 candidate **7.0.0** `c0db2209…6026` (not approved, not the default) |
+| Manifest | [`M2_2_BASELINE_MANIFEST.proposed.json`](M2_2_BASELINE_MANIFEST.proposed.json), SHA-256 (LF-normalised) `b2e6c611f14bb429e528ac70d648083e731c5737795d81b3cdb4e70f8dfb44da`; 1031 evidence files and 22 retained-fixture files |
+
+## Validation results recorded in the manifest
+
+| Platform | pytest | validate-lab cases | Checks |
+|---|---|---|---|
+| Linux x64 | 1001 passed, 4 strict expected failures | 146/146 PASS | 1291/1291 |
+| macOS ARM64 | 1001 passed, 4 strict expected failures | 146/146 PASS | 1291/1291 |
+| Windows x64 | 1001 passed, 4 strict expected failures | 146/146 PASS | 1291/1291 |
+
+The statistical held-out results show all 14 pre-registered criteria passing. All ten mutations are exposed (`docs/reports/M2_2_TARGETED_CLOSURE_REPORT.md`).
+
+## Scope and conditions (proposed)
+
+The baseline covers the tested generator population with an upper valid frequency of at least 2.5 kHz. Gate-enforced restrictions apply: LIM-86, 88, 90, 93, 94 and 95.
+
+Open decisions:
+- F-M2.2-C1 (LIM-95);
+- the comparator gaps F-M2.1-A1 and F-M2.1-A2 (LIM-96, LIM-97).
+
+The M1 and M2.1 baselines and their manifests are unchanged.
+
+## After acceptance (owner)
+
+Record the acceptance in `ENGINEERING_APPROVALS.md`. Then create the annotated tag `m2.2-baseline` on the baseline commit (`OWNER_REPOSITORY_PROTECTION.md`). Promoting 7.0.0 or changing the default is a separate decision.
