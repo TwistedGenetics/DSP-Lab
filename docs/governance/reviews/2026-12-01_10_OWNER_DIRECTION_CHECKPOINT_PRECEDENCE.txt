@@ -1,0 +1,26 @@
+Product-owner direction, received in the implementation session on Tue 2026-12-01 at 10:14 (Europe/London),
+after the owner chose "Both: M2.2, then M2.1 package" when asked which of review documents 8 and 9 governs.
+Archived verbatim by the implementer.
+
+----------------------------------------------------------------------------------------------------------
+Proceed with both: M2.2 first, followed by the retrospective M2.1 verification package.
+
+1. Confirm that review document 8 contains the formal M2.1 acceptance and M2.2 authorisation. Treat that documented decision as authoritative. The subsequent M2.1 checkpoint instruction was based on an outdated repository review.
+2. Preserve all existing M2.2 development, including commit 1bd7993. Do not roll back legitimate engineering progress.
+3. Complete the M2.2 calibration stage according to the previously approved specification.
+4. Freeze the detection thresholds, measurement configuration, analyser revisions, fixture definitions, random seeds and acceptance criteria before accessing the held-out validation dataset.
+5. Record the frozen configuration hash and source commit.
+6. Execute the held-out validation without adjusting thresholds or acceptance criteria in response to the results.
+7. Report false-positive and false-negative rates separately, including confidence intervals, detection performance across different signal conditions and all failed cases.
+8. If held-out validation fails, preserve the original evidence. Do not repeatedly tune against the held-out dataset. Any subsequent development cycle must use an appropriately independent validation dataset.
+9. Complete M2.2 to its established independent engineering review checkpoint.
+10. Produce M2_1_INDEPENDENT_VERIFICATION_PACKAGE.md retrospectively against the frozen M2.1 source baseline 7349a3c, clearly separating subsequent M2.2 changes. This is supplementary documentation and does not reopen the previously granted M2.1 acceptance.
+11. Update the engineering governance records to clarify which instructions supersede the conflicting checkpoint.
+12. Submit the complete M2.2 engineering evidence package for independent review.
+
+Do not proceed to M2.3, merge M2.2 into main or commence M3 product integration without separate authorisation.
+
+Preserve all historical evidence, including failed calibration and validation runs.
+
+Claude implements. ChatGPT independently verifies. The product owner retains final approval authority.
+----------------------------------------------------------------------------------------------------------

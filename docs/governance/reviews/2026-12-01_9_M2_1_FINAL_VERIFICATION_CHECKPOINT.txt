@@ -1,0 +1,495 @@
+DSP-LAB — M2.1 FINAL ENGINEERING VERIFICATION AND ACCEPTANCE CHECKPOINT
+
+Issued by: Twisted Genetics Independent Engineering Review
+Date: 1 December 2026
+Repository: https://github.com/TwistedGenetics/DSP-Lab
+Development branch: development/m2-advanced
+
+1. Current engineering position
+
+The independent engineering review has established:
+
+* M1 is formally accepted and merged into main.
+* DSP-Lab version 0.2.0 is the accepted M1 foundation.
+* The M2 development branch is 29 commits ahead of main at the time of review.
+* M2.1 corrective actions LAB-M2-011 through LAB-M2-014 have been submitted.
+* CI run 46544972242 completed successfully across macOS ARM64, Windows x64 and Linux x64, including the cross-platform comparison.
+* Claude reports 721 automated tests, 117 laboratory cases and 884 cross-platform measurement checks.
+* All 296 existing M1 measurement checks are reported unchanged.
+* M2.1 has not yet received formal independent engineering acceptance.
+* M2.2 remains planned but not implemented.
+
+The successful CI results have been independently confirmed through GitHub Actions. However, successful CI execution does not automatically establish mathematical correctness.
+
+2. Engineering authority
+
+Claude remains responsible for software implementation.
+
+ChatGPT remains responsible for independent mathematical evaluation, research, engineering acceptance criteria, source-code auditing and verification.
+
+The product owner retains final approval authority.
+
+Do not interpret this instruction as authorisation to merge M2.1 into main, implement M2.2 or begin M3 product integration.
+
+3. Freeze the acceptance candidate
+
+Identify the exact current branch head and establish the final M2.1 source acceptance candidate.
+
+The previous review identified:
+
+* Corrective source commit: 7fb37939164a89ff3050833b4f105a32a43da29e
+* Follow-up fixture correction: 7349a3cfeae556eaab136eb15af413d25dab8e02
+* Successful CI run: 46544972242
+* Evidence commit: cf27cfc
+
+Confirm whether subsequent changes exist.
+
+Separate source changes from documentation and evidence-only commits.
+
+Produce an exact inventory of:
+
+* Production source files.
+* Test files.
+* Configuration files.
+* Reference implementations.
+* Measurement methods.
+* CI workflows.
+* Generated evidence.
+* Documentation.
+
+Do not introduce unrelated changes during this checkpoint.
+
+4. LAB-M2-011 — Group-delay mathematical correctness
+
+Severity: High.
+
+Independently reproducible evidence is required for the corrected phase-difference implementation.
+
+The previous implementation could return a group delay of −512 samples for an actual delay of 1536 samples because the phase difference was incorrectly re-wrapped.
+
+Verify that the corrected implementation calculates group delay from independently resolved adjacent phase increments without re-wrapping their combined value.
+
+The governing relationship is:
+
+τ(ω) = −dφ(ω)/dω
+
+For the central-difference estimator:
+
+τ[k] = −(d[k−1] + d[k]) / (2Δω)
+
+Mandatory verification
+
+Test:
+
+* Positive integer delays.
+* Negative integer delays.
+* Fractional delays.
+* Zero delay.
+* Positive and negative quarter-period delays.
+* Delays immediately inside and outside the configured validity boundary.
+* Multiple FFT sizes.
+* Odd and even FFT lengths where supported.
+* Multiple permitted phase-step settings.
+* Sparse excitation.
+* Invalid frequency bins.
+* Discontinuous valid segments.
+* Response nulls.
+* Phase discontinuities.
+* Numerical rounding near the validity boundary.
+* Nonlinear phase responses.
+
+Explicitly reproduce the original counterexample:
+
+* FFT length: 4096.
+* Delay: 1536 samples.
+* Maximum phase step: 2.4 radians.
+
+Verify that the accepted bins report the correct delay and that metadata reflects the configured theoretical measurement range.
+
+Acceptance requirements
+
+* No incorrect-sign group-delay estimates within the declared validity region.
+* No silent phase wrapping.
+* No numerical values presented as valid outside the declared measurement region.
+* Agreement between the derivative of the reported unwrapped phase and the group-delay estimator.
+* Configuration-dependent measurement limits correctly reported.
+* Boundary rounding limitations explicitly documented.
+
+Produce analytical reference values independently of the implementation being tested.
+
+5. LAB-M2-012 — Periodic stationarity
+
+Severity: Medium.
+
+The previous implementation incorrectly classified cancelling periodic responses as having negligible deviation.
+
+Verify the three-state distinction:
+
+1. Nonzero mean.
+2. Zero mean with variation.
+3. Silent response.
+
+Required fixtures
+
+* Identical repeated periods.
+* Alternating positive and negative periods.
+* Odd and even numbers of cancelling periods.
+* Entirely silent periods.
+* Near-silent periods.
+* Small nonzero mean with large variation.
+* Amplitude modulation.
+* Phase modulation.
+* Random noise.
+* Intermittent response.
+* Time-varying processors.
+* Stable linear processors.
+* Frequency-dependent cancellation.
+
+Verify agreement between global and per-frequency-bin stationarity classifications.
+
+Do not confuse insufficient excitation with a genuinely non-stationary device response.
+
+A measurement must never receive a valid stationarity verdict merely because the denominator is zero.
+
+6. LAB-M2-013 — Impulse-response peak validity
+
+Severity: High.
+
+Verify the corrected distinction between an absent peak and a genuine impulse-response arrival at time zero.
+
+Required fixtures
+
+* Entirely silent impulse responses.
+* Positive impulses.
+* Negative impulses.
+* Genuine arrivals at time zero.
+* Delayed arrivals.
+* Fractional-delay responses.
+* Multiple equal-amplitude peaks.
+* Noise-only responses.
+* Very low-amplitude responses.
+* Band-limited responses.
+* Responses with pre-ringing.
+* Regularised deconvolution.
+* Periodic reconstruction.
+* Aperiodic reconstruction.
+
+Verify that:
+
+* An all-zero response cannot produce a fabricated arrival time.
+* Raw and validated responses remain distinguishable.
+* Peak presence, time and amplitude are internally consistent.
+* Missing values are represented correctly in reports.
+* JSON output and CLI metrics agree.
+* Measurement limitations remain visible.
+
+Explicitly investigate whether noise-only or negligible-energy responses can produce misleading peak indications.
+
+Do not silently introduce an arbitrary threshold to solve this problem.
+
+If a defensible solution requires M2.2 trust-floor analysis, classify it as a documented limitation and preserve the binding M2.2 acceptance requirement.
+
+7. LAB-M2-014 — Argument validation
+
+Severity: Low.
+
+Verify the distinction between:
+
+* An omitted argument.
+* An explicitly supplied Boolean false.
+* An explicitly supplied integer zero.
+* An explicitly supplied floating-point zero.
+
+Test both supported and unsupported parameter combinations.
+
+Required examples include:
+
+* --beta 0
+* --beta 0.0
+* --period 0
+* Negative periods.
+* Invalid period lengths.
+* Unsupported regularisation arguments.
+* Explicitly supplied valid zero regularisation.
+
+Every explicitly supplied unsupported parameter must produce the appropriate diagnostic.
+
+No argument may be silently ignored because Python treats zero as equal to false.
+
+8. Numerical boundary investigation — LIM-64
+
+The previous macOS CI failure exposed platform-dependent rounding at the exact phase-step boundary.
+
+The original fixture required a minimum number of accepted frequency bins. That requirement was subsequently changed because the observed discrepancy arose from rounding.
+
+The latest implementation reportedly produces correct group-delay values for every accepted bin.
+
+Nevertheless, investigate:
+
+* Whether the validity mask is deterministic away from the boundary.
+* Whether accepted-bin differences affect downstream measurements.
+* Whether the reported valid frequency ranges remain reliable.
+* Whether platform-dependent masks could alter a product acceptance decision.
+* Whether a mathematically justified guard region would improve repeatability.
+
+Do not widen acceptance tolerances to conceal a defect.
+
+Do not modify the measurement configuration without justification and approval.
+
+Present possible solutions separately from the accepted current behaviour.
+
+9. Regression preservation
+
+The accepted M1 foundation must remain unchanged.
+
+Verify:
+
+* All original M1 test identifiers remain present.
+* All previous M2.1 test identifiers remain present.
+* No test has been disabled, weakened or removed without documentation.
+* Configuration versions 1.0.0 through 4.0.0 remain immutable.
+* Existing configuration hashes remain unchanged.
+* Previous approvals remain intact.
+* All 296 M1 checks retain their expected measurement behaviour.
+* All 264 pre-configuration checks remain equivalent.
+* Existing reports remain readable and schema-valid.
+* Historical failed CI evidence remains preserved.
+
+Produce a machine-readable comparison of the earlier and current test inventories.
+
+Any changed test expectation must include a technical justification.
+
+10. Reference independence
+
+Verify that the analytical reference implementations remain independent of the measurement implementation.
+
+Specifically:
+
+* Reference code must not depend on the analyser being evaluated.
+* Reference values must not be generated by copying the production algorithm.
+* Mock processors should use independent time-domain implementations where applicable.
+* Closed-form analytical expressions should be preferred when available.
+* SciPy or other trusted numerical implementations may provide additional independent cross-checks.
+* Deliberately defective fixtures must demonstrate that the tests can detect incorrect implementations.
+
+Review mutation-test coverage for all four corrective actions.
+
+Identify any tests that would continue passing if the original defect were reintroduced.
+
+11. Cross-platform evidence
+
+Verify and archive the latest CI evidence.
+
+Required platforms:
+
+* macOS ARM64.
+* Windows x64.
+* Linux x64.
+
+For every platform provide:
+
+* Exact source commit.
+* Python version.
+* Dependency versions.
+* Measurement configuration version and hash.
+* Analyser method revisions.
+* Test inventory.
+* Test results.
+* Laboratory case results.
+* Raw measurement outputs.
+* Cross-platform comparison results.
+* Execution environment.
+* Failed and skipped tests.
+
+Investigate all unexplained differences.
+
+Cross-platform numerical agreement must not be mistaken for independent mathematical correctness.
+
+12. Review the cross-platform comparison mechanism
+
+Confirm that LAB-M1-013 remains effective following the M2.1 additions.
+
+The comparator must reject:
+
+* Incompatible source revisions in same-revision mode.
+* Incompatible configurations.
+* Incompatible analyser method revisions.
+* Missing mandatory evidence.
+* Missing required checks.
+* Duplicate identifiers.
+* Invalid numerical values.
+* Inconsistent units.
+* Invalid report schemas.
+* Unsupported tolerance definitions.
+* Modified working trees where prohibited.
+
+Verify that deliberately incompatible evidence cannot be accepted simply because its reported measurement values agree.
+
+13. M2.2 specification review — documentation only
+
+Review the existing document:
+
+docs/M2_2_IMPLEMENTATION_PLAN.md
+
+Do not implement M2.2.
+
+The planned secondary-path and residual-echo analyser must address:
+
+* Main-path modelling.
+* Secondary-path detection.
+* Residual-energy measurement.
+* Impulse-response trustworthiness.
+* Regularisation bias.
+* Spectral masking.
+* Band-limited excitation.
+* Noise-floor estimation.
+* Detection thresholds.
+* False-positive rates.
+* False-negative rates.
+* Closely spaced arrivals.
+* Weak secondary arrivals near strong main paths.
+* Pre-ringing.
+* Windowing artifacts.
+* Circular-convolution artifacts.
+* Fractional delays.
+* Non-stationary responses.
+
+Preserve the binding R13-1 through R13-5 acceptance requirements arising from LAB-M2-013.
+
+For every proposed measurement method provide:
+
+* Mathematical derivation.
+* Assumptions.
+* Validity conditions.
+* Failure modes.
+* Independent reference methodology.
+* Supporting academic literature.
+* Proposed test fixtures.
+* Justification for numerical tolerances.
+* Proposed uncertainty treatment.
+* Computational complexity.
+
+Configuration 5.0.0 remains proposed and requires approval.
+
+Do not invent product acceptance thresholds.
+
+14. Paula’s Revenge coordination
+
+Paula’s Revenge is currently undergoing instrument integration and independent engineering review.
+
+The relevant developments include:
+
+* CRAFTY 0.25.
+* CHOPPAGE 0.17.5.
+* Sample-rate conversion.
+* Wavetable aliasing.
+* MIDI timing.
+* Echo tempo transitions.
+* Audio-thread safety.
+
+Identify which existing accepted M1 measurements could support these investigations.
+
+Separately identify which investigations require future M2 analysers.
+
+Do not modify Paula’s Revenge, CRAFTY, CHOPPAGE, HELIX or any other product repository as part of this DSP-Lab checkpoint.
+
+Formal product adapters and product integration remain M3 activities requiring separate authorisation.
+
+15. Repository governance
+
+Confirm the current status of:
+
+* Main branch protection.
+* Required CI checks.
+* Force-push prevention.
+* Branch deletion prevention.
+* Dependency graph.
+* Dependabot alerts.
+* Pinned GitHub Actions.
+* Hash-verified dependencies.
+* Proprietary licensing.
+* Third-party licence inventory.
+
+Where settings require product-owner intervention, provide exact instructions.
+
+Do not claim a setting has been enabled if the API does not permit verification.
+
+16. Required final verification package
+
+Produce or update:
+
+docs/reports/M2_1_INDEPENDENT_VERIFICATION_PACKAGE.md
+
+The package must contain:
+
+1. Exact acceptance candidate commit.
+2. Source and evidence commit inventory.
+3. Disposition of LAB-M2-011 through LAB-M2-014.
+4. Source references and function names.
+5. Mathematical derivations.
+6. Independent analytical reference values.
+7. Original counterexample reproductions.
+8. Corrected results.
+9. Mutation-test evidence.
+10. Cross-platform CI links.
+11. Test inventory comparisons.
+12. M1 regression preservation.
+13. Measurement configuration integrity.
+14. Outstanding limitations.
+15. Known failure modes.
+16. Tests not performed.
+17. Unresolved engineering questions.
+18. Proposed M2.2 scope and acceptance criteria.
+19. Reproduction commands.
+20. Explicit requests for independent engineering decisions.
+
+Include machine-readable evidence alongside the report.
+
+The report is a submission for independent verification, not a declaration of independent acceptance.
+
+17. Acceptance status
+
+Use the following classifications:
+
+* Confirmed defect.
+* Potential risk.
+* Intentional characteristic.
+* Optional improvement.
+
+Use the following verification statuses:
+
+* Implemented.
+* Evidence submitted.
+* Awaiting independent verification.
+* Verified pass.
+* Verified fail.
+* Deferred.
+* Blocked.
+
+Do not self-certify findings that require independent engineering acceptance.
+
+If new defects are discovered, document them and provide a proposed corrective plan.
+
+18. Explicit stopping point
+
+Complete the verification package and stop.
+
+Do not:
+
+* Merge M2.1 into main.
+* Declare M2.1 formally accepted.
+* Begin M2.2 implementation.
+* Introduce configuration 5.0.0 as an approved configuration.
+* Start M3.
+* Modify any product repository.
+* Change accepted M1 algorithms without separate justification.
+* Remove historical failed evidence.
+* Relax measurement tolerances merely to achieve passing results.
+
+Submit the final source commit, report and supporting evidence to ChatGPT for independent engineering review.
+
+The objective is a mathematically trustworthy, reproducible and independently validated DSP measurement laboratory, not simply a large collection of passing tests.
+
+Measurement integrity takes precedence over development speed.
+
+Claude implements. ChatGPT independently verifies. The product owner retains final approval authority.
