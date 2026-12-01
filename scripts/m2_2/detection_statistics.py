@@ -13,12 +13,18 @@ Two phases with independent seed roots (numpy SeedSequence):
 Families (each trial draws its own device, noise and level from its seed; echo-free and echo-containing
 families are generated independently):
 
-* FP  echo-free: identity, pure delay, linear-phase FIR, high-Q biquad, all-pass; white Gaussian, coloured
-      (AR(1)), hum + white, 16-bit quantisation; direct impulse capture and masked-band sweep (beta 1e-3).
+* FP  echo-free: identity, pure delay, linear-phase FIR, high-Q biquad, all-pass, minimum-phase FIR, 2x
+      oversampling round trip; white Gaussian, coloured (AR(1)), hum + white, 16-bit quantisation; direct impulse
+      capture and masked-band sweep (beta 1e-3).
 * FN  one echo of known delay, level and polarity at a/sigma in LEVELS; direct (closed-form detection
       probability Q(z - a/s) + Q(z + a/s) for a full-band kernel) and sweep.
 * RES two arrivals (1 and 0.5) separated by 1..12 samples; full-band and band-limited kernels.
 * BW  echo at a/sigma = 10 measured with sweeps of upper frequency 2.5, 5, 10, 20 kHz: delay and level error.
+* MUT mutations of the detector (shape test disabled, kernel-model term disabled, regularisation weight left out of
+      the kernel) on echo-free sweep responses: the set must expose each one (false-positive rate above P_FA).
+
+Acceptance criteria (ACCEPTANCE, below) are fixed in this script before the freeze, evaluated by ``evaluate`` in both
+phases and binding for the held-out phase only; the verdicts are evidence for the owner, not an approval.
 
 Usage:
   python scripts/m2_2/detection_statistics.py calibration --out results/m2.2/statistics/calibration.json
@@ -79,8 +85,28 @@ def _rng(seed: np.random.SeedSequence) -> np.random.Generator:
     return np.random.default_rng(seed)
 
 
+def _round_trip(h2: np.ndarray) -> Callable[[np.ndarray], np.ndarray]:
+    def dev(x: np.ndarray) -> np.ndarray:                      # 2x zero-stuffing, lowpass at the doubled rate, decimate
+        u = np.zeros(2 * x.size)
+        u[::2] = x
+        return 2.0 * P.fir_filter(h2, u)[::2]
+    return dev
+
+
 def echo_free_device(rng: np.random.Generator) -> tuple[str, Callable[[np.ndarray], np.ndarray]]:
-    kind = rng.choice(["identity", "delay", "linear_phase_fir", "high_q", "allpass"])
+    kind = rng.choice(["identity", "delay", "linear_phase_fir", "high_q", "allpass", "min_phase", "oversampling"])
+    if kind == "min_phase":
+        nz = int(rng.integers(2, 5))
+        zs: list[complex] = []
+        for _ in range(nz):
+            z = float(rng.uniform(0.3, 0.9)) * np.exp(1j * float(rng.uniform(0.05, 0.95)) * np.pi)
+            zs += [z, np.conj(z)]
+        taps = P.expand_roots(zs).real
+        return f"minimum-phase FIR {taps.size} taps", lambda s: P.fir_filter(taps, s)
+    if kind == "oversampling":
+        taps2 = int(rng.integers(32, 96)) * 2 + 1
+        h2 = P.hann_windowed_sinc(taps2, 0.25)
+        return f"oversampling 2x round trip {taps2} taps", _round_trip(h2)
     if kind == "identity":
         return "identity", lambda s: s
     if kind == "delay":
@@ -129,16 +155,16 @@ def sweep_stimulus(f2: float = 10000.0) -> np.ndarray:
 
 # ============================================================================ one measurement
 
-def measure_direct(dev, rng, sigma: float, nkind: str) -> S.SecondaryPathAnalysis:
+def measure_direct(dev, rng, sigma: float, nkind: str, **kw) -> S.SecondaryPathAnalysis:
     x = gen.impulse(L)
     y = dev(x) + noise(rng, L, sigma, nkind)
     ref = noise(rng, L, sigma, nkind)
     ir = impulse.direct_impulse(x, y, FS, noise=ref, strict=False)
-    return S.analyse(ir, noise=ref)
+    return S.analyse(ir, noise=ref, **kw)
 
 
-def measure_sweep(dev, rng, sigma: float, nkind: str, f2: float = 10000.0, beta: float = 1e-3
-                  ) -> S.SecondaryPathAnalysis:
+def measure_sweep(dev, rng, sigma: float, nkind: str, f2: float = 10000.0, beta: float = 1e-3,
+                  mutation: str | None = None) -> S.SecondaryPathAnalysis:
     x = sweep_stimulus(f2)
     xp = np.concatenate([x, np.zeros(SW_PAD)])
     if nkind == "quantisation":
@@ -148,7 +174,29 @@ def measure_sweep(dev, rng, sigma: float, nkind: str, f2: float = 10000.0, beta:
         y = dev(xp) + noise(rng, xp.size, sigma, nkind)
         ref = noise(rng, xp.size, sigma, nkind)
     est = transfer.estimate_aperiodic(x, y, FS, noise=ref, strict=False)
-    return S.analyse(impulse.deconvolve(est, beta=beta), est)
+    ir = impulse.deconvolve(est, beta=beta)
+    return S.analyse(ir, est, **_mutation_kwargs(mutation, ir, est))
+
+
+MUTATIONS = {
+    "shape test disabled": "min_arrival_shape_similarity -> 1e-9 (an isolated cluster of any shape is an arrival)",
+    "kernel-model term disabled": "kernel_model_margin_db -> -300 dB (the arrival model is trusted exactly)",
+    "regularisation weight left out of the kernel": "arrival model K = M instead of K = M W (R13-1)",
+}
+
+
+def _mutation_kwargs(mutation: str | None, ir, est) -> dict[str, Any]:
+    if mutation is None:
+        return {}
+    if mutation == "shape test disabled":
+        return {"min_arrival_shape_similarity": 1e-9}
+    if mutation == "kernel-model term disabled":
+        return {"kernel_model_margin_db": -300.0}
+    if mutation == "regularisation weight left out of the kernel":
+        kern, _h, _s = S.kernel_for(ir, est)
+        return {"_model_kernel": S.Kernel(kern.n, est.magnitude_valid.astype(float), "mutation: K = M", kern.beta,
+                                          kern.masked_bins)}
+    raise ValueError(mutation)
 
 
 # ============================================================================ families
@@ -278,7 +326,7 @@ def resolution_family(ss: np.random.SeedSequence, n_per_sep: int) -> dict[str, A
     for mode in ("full band (direct)", "band-limited (sweep 100 Hz - 10 kHz)"):
         out[mode] = {}
         for sep in range(1, 13):
-            ok, classes = 0, {}
+            ok, wrong, classes = 0, 0, {}
             for _ in range(n_per_sep):
                 rng = _rng(next(kids))
                 frac = float(rng.uniform(-0.3, 0.3)) if mode.startswith("band") else 0.0
@@ -292,7 +340,10 @@ def resolution_family(ss: np.random.SeedSequence, n_per_sep: int) -> dict[str, A
                 classes[cls] = classes.get(cls, 0) + 1
                 if hit and abs(hit[0]["estimate"]["amplitude_rel"] - 0.5) <= 0.01:
                     ok += 1
-            out[mode][str(sep)] = {"resolved_within_1pct": rate(ok, n_per_sep), "classes": classes}
+                elif hit and cls == S.SECONDARY:
+                    wrong += 1                     # claimed as a secondary arrival but its amplitude is > 1 % off
+            out[mode][str(sep)] = {"resolved_within_1pct": rate(ok, n_per_sep), "classes": classes,
+                                   "secondary_with_amplitude_error_above_1pct": wrong}
     return out
 
 
@@ -300,7 +351,7 @@ def bandwidth_family(ss: np.random.SeedSequence, n_per_bw: int) -> dict[str, Any
     out: dict[str, Any] = {}
     kids = iter(ss.spawn(4 * n_per_bw))
     for f2 in (2500.0, 5000.0, 10000.0, 20000.0):
-        derr, lerr, hw = [], [], None
+        derr, lerr, hw, classes = [], [], None, {}
         peak, sv = sweep_profile(f2)
         for _ in range(n_per_bw):
             rng = _rng(next(kids))
@@ -308,13 +359,100 @@ def bandwidth_family(ss: np.random.SeedSequence, n_per_bw: int) -> dict[str, Any
             amp = 10.0 * SWEEP_SIGMA * float(sv[d]) / peak                 # a/sigma = 10 in the reconstruction
             an = measure_sweep(lambda s: P.echoes(s, [(d, amp)]), rng, SWEEP_SIGMA, "white", f2=f2)
             hw = an.kernel["main_lobe_halfwidth_samples"]
+            near_ = [x for x in an.arrivals if abs(x["estimate"]["delay_samples"] - d) <= 1.0]
+            cls = near_[0]["interpretation"]["class"] if near_ else "missed"
+            classes[cls] = classes.get(cls, 0) + 1
             hit = [x for x in an.detections() if abs(x["estimate"]["delay_samples"] - d) <= 1.0]
             if hit:
                 derr.append(hit[0]["estimate"]["delay_samples"] - d)
                 lerr.append(hit[0]["estimate"]["level_db_re_main"] - 20.0 * math.log10(amp))
-        out[f"{f2:g} Hz"] = {"kernel_main_lobe_halfwidth": hw, "detected": rate(len(derr), n_per_bw),
+        out[f"{f2:g} Hz"] = {"kernel_main_lobe_halfwidth": hw, "detected": rate(len(derr), n_per_bw), "classes": classes,
                              "delay_error_rms_samples": float(np.sqrt(np.mean(np.square(derr)))) if derr else None,
                              "level_error_rms_db": float(np.sqrt(np.mean(np.square(lerr)))) if lerr else None}
+    return out
+
+
+def mutation_family(ss: np.random.SeedSequence, n_each: int) -> dict[str, Any]:
+    """Echo-free sweep responses analysed by mutated detectors (each mutation its own draws)."""
+    out: dict[str, Any] = {}
+    for name, child in zip(MUTATIONS, ss.spawn(len(MUTATIONS))):
+        k_fp, k_ok = 0, 0
+        for g in child.spawn(n_each):
+            rng = _rng(g)
+            _dname, dev = echo_free_device(rng)
+            nkind = str(rng.choice(["white", "coloured", "quantisation"]))
+            sigma = float(10 ** rng.uniform(-5.0, -3.5))
+            an = measure_sweep(dev, rng, sigma, nkind, mutation=name)
+            if an.status == "assessed":
+                k_ok += 1
+                k_fp += bool(an.detections())
+        out[name] = {"mutation": MUTATIONS[name], "fpr_per_response": rate(k_fp, k_ok)}
+    return out
+
+
+# ============================================================================ pre-registered acceptance criteria
+
+ACCEPTANCE = {
+    "FP-1": "false secondary arrivals in echo-free responses (all): count <= binomial (1 - alpha) quantile at P_FA",
+    "FP-2": "the same test for each capture mode (direct, sweep)",
+    "FP-3": "the same test for each noise kind (white, coloured, hum, quantisation)",
+    "FP-4": "no analysis error in the echo-free family",
+    "PD-1": "direct (full band): detected count at every a/sigma within the two-sided 99.9 % binomial interval of the "
+            "closed-form single-sample detection probability",
+    "PD-2": "sweep (100 Hz - 10 kHz): pooled detection as secondary_arrival at a/sigma >= 8 has a Clopper-Pearson 95 % "
+            "lower bound >= 0.95",
+    "EST-1": "level error rms at every a/sigma >= 8 <= 1.5 x (20/ln 10) / (a/sigma) dB (1.5 x the first-order noise "
+             "limit), direct and sweep",
+    "EST-2": "delay error rms at every a/sigma >= 8 <= 0.5 samples, direct and sweep",
+    "RES-1": "resolution family: no secondary_arrival whose amplitude is more than 1 % wrong (unresolved arrivals must "
+             "be ambiguous, never a confident wrong estimate)",
+    "MUT-1": "every mutation gives a false-positive rate whose Clopper-Pearson 95 % lower bound exceeds P_FA",
+}
+
+
+def evaluate(res: dict[str, Any]) -> dict[str, Any]:
+    alpha = config.active().analyzer_tolerance("detection_test_alpha")
+    pfa = res["false_alarm_probability"]
+    out: dict[str, Any] = {"alpha": alpha, "criteria": {}}
+
+    def put(cid: str, ok: bool, detail: Any) -> None:
+        out["criteria"][cid] = {"rule": ACCEPTANCE[cid], "verdict": "PASS" if ok else "FAIL", "detail": detail}
+
+    def fp_ok(r: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
+        lim = int(stats.binom.ppf(1.0 - alpha, r["trials"], pfa))
+        return r["count"] <= lim, {"count": r["count"], "trials": r["trials"], "limit": lim}
+
+    s = res["fp"]["summary"]
+    ok, d = fp_ok(s["fpr_per_response"])
+    put("FP-1", ok, d)
+    det = {m: fp_ok(r) for m, r in s["by_mode"].items()}
+    put("FP-2", all(v[0] for v in det.values()), {m: v[1] for m, v in det.items()})
+    det = {m: fp_ok(r) for m, r in s["by_noise"].items()}
+    put("FP-3", all(v[0] for v in det.values()), {m: v[1] for m, v in det.items()})
+    put("FP-4", s["errors"] == 0, {"errors": s["errors"]})
+    d1 = {k: v["consistent_with_theory"] for k, v in res["fn"]["direct"].items()}
+    put("PD-1", all(d1.values()), d1)
+    hi = [v for k, v in res["fn"]["sweep"].items() if float(k) >= 8.0]
+    kk, nn = sum(v["detected"]["count"] for v in hi), sum(v["detected"]["trials"] for v in hi)
+    lo = clopper_pearson(kk, nn)[0] if nn else 0.0
+    put("PD-2", nn > 0 and lo >= 0.95, {"count": kk, "trials": nn, "cp95_lower": lo})
+    e1, e2 = {}, {}
+    for mode in ("direct", "sweep"):
+        for k, v in res["fn"][mode].items():
+            if float(k) >= 8.0:
+                lim = 1.5 * (20.0 / math.log(10.0)) / float(k)
+                e1[f"{mode} {k}"] = {"rms_db": v["level_error_rms_db"], "limit_db": lim}
+                e2[f"{mode} {k}"] = v["delay_error_rms_samples"]
+    put("EST-1", all(x["rms_db"] is not None and x["rms_db"] <= x["limit_db"] for x in e1.values()), e1)
+    put("EST-2", all(x is not None and x <= 0.5 for x in e2.values()), e2)
+    wrong = {f"{m} {sep}": v["secondary_with_amplitude_error_above_1pct"]
+             for m, seps in res["resolution"].items() for sep, v in seps.items()}
+    put("RES-1", sum(wrong.values()) == 0, {k: v for k, v in wrong.items() if v})
+    mut = {k: {"count": v["fpr_per_response"]["count"], "trials": v["fpr_per_response"]["trials"],
+               "cp95_lower": (v["fpr_per_response"]["ci95"] or [0.0])[0]} for k, v in res["mutations"].items()}
+    put("MUT-1", all(x["cp95_lower"] > pfa for x in mut.values()), mut)
+    out["all_pass"] = all(c["verdict"] == "PASS" for c in out["criteria"].values())
+    out["binding"] = res["phase"] == "heldout"
     return out
 
 
@@ -345,7 +483,7 @@ def source_hashes() -> dict[str, str]:
 def run_phase(phase: str, scale: float) -> dict[str, Any]:
     root = CALIBRATION_ROOT if phase == "calibration" else HELDOUT_ROOT
     ss = np.random.SeedSequence(root)
-    fam = ss.spawn(4)
+    fam = ss.spawn(5)
     k = lambda n: max(2, int(round(n * scale)))                                  # noqa: E731
     t0 = time.time()
     res = {"phase": phase, "seed_root": root, "scale": scale, "provenance": _provenance(),
@@ -353,8 +491,10 @@ def run_phase(phase: str, scale: float) -> dict[str, Any]:
            "fp": fp_family(fam[0], k(1500), k(300)),
            "fn": fn_family(fam[1], k(200), k(40)),
            "resolution": resolution_family(fam[2], k(20)),
-           "bandwidth": bandwidth_family(fam[3], k(40))}
+           "bandwidth": bandwidth_family(fam[3], k(40)),
+           "mutations": mutation_family(fam[4], k(150))}
     res["seconds"] = round(time.time() - t0, 1)
+    res["acceptance"] = evaluate(res)
     return res
 
 
@@ -392,7 +532,8 @@ def main(argv: list[str] | None = None) -> int:
     out.write_text(json.dumps(res, indent=1, allow_nan=False, default=float) + "\n", encoding="utf-8")
     fp = res["fp"]["summary"]["fpr_per_response"]
     print(json.dumps({"phase": a.phase, "fpr": fp, "seconds": res["seconds"],
-                      "fn_direct": {k: v["detected"]["rate"] for k, v in res["fn"]["direct"].items()}}, indent=1))
+                      "fn_direct": {k: v["detected"]["rate"] for k, v in res["fn"]["direct"].items()},
+                      "acceptance": {k: v["verdict"] for k, v in res["acceptance"]["criteria"].items()}}, indent=1))
     return 0
 
 

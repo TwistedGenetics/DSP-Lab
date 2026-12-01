@@ -341,3 +341,71 @@ def test_cli_malformed_declared_path_is_rejected(tmp_path, capsys):
     s, c = _wavs(tmp_path)
     code = _cli(["--config", CFG, "transfer", s, c, "--mode", "impulse", "--secondary-paths", "--declared-path", "oops"])
     assert code == 2 and "BAD_ARGUMENT" in capsys.readouterr().err
+
+
+def _frac_paths(paths):
+    """Ideal band-limited (fractional) delays applied in the frequency domain to a zero-padded stimulus."""
+    def dev(s):
+        w = 2.0 * math.pi * np.arange(s.size // 2 + 1) / s.size
+        return np.fft.irfft(np.fft.rfft(s) * (1.0 + sum(g * np.exp(-1j * w * d) for d, g in paths)), s.size)
+    return dev
+
+
+def test_f_m2_2_1_shape_similarity_rejects_a_derivative_like_isolated_cluster():
+    """Calibration finding F-M2.2-1 (calibration run of 4ae5dcd). The shape test used the energy of the strongest
+    jointly fitted member over the cluster energy; two members of opposite sign cancel, so a derivative-like cluster
+    scored above 1 (10.4 for an all-pass dispersion residual) and passed as an arrival. The shape similarity (one
+    arrival of the kernel's shape fitted to the cluster alone) lies in [0, 1]: a pair of opposite arrivals 0.6 samples
+    apart, 40 samples after the main path (far outside the resolution width), is ambiguous; disabling the shape test
+    (mutation) reports it as a secondary arrival; a single echo there has similarity ~1."""
+    from dsp_lab.runner import cases_m2_2 as C
+    with config.use(config.load(CFG)):
+        pair = [(40.3, 0.01), (40.9, -0.01)]
+        an, _e, _i = C.sweep(_frac_paths(pair), beta=1e-3)
+        sims = [x["observation"]["kernel_shape_similarity"] for x in an.arrivals
+                if "kernel_shape_similarity" in x["observation"]]
+        assert sims and all(0.0 <= s <= 1.0 for s in sims)
+        assert an.by_class(S.SECONDARY) == [] and len(an.by_class(S.AMBIGUOUS)) == 1
+        assert "shape similarity" in an.by_class(S.AMBIGUOUS)[0]["interpretation"]["reasons"][0]
+        mut, _e, _i = C.sweep(_frac_paths(pair), beta=1e-3, min_arrival_shape_similarity=1e-9)
+        assert len(mut.by_class(S.SECONDARY)) == 1
+        one, _e, _i = C.sweep(_frac_paths([(40.3, 0.01)]), beta=1e-3)
+        hit = one.by_class(S.SECONDARY)
+        assert len(hit) == 1 and hit[0]["observation"]["kernel_shape_similarity"] > 0.99
+
+
+def test_f_m2_2_2_main_arrival_before_t0_keeps_its_cluster():
+    """Calibration finding F-M2.2-2: the best single arrival of a band-limited minimum-phase response can lie before
+    t = 0, in the unsearched acausal part; its cluster was then not found, the main-path response was taken for an
+    isolated cluster and its strongest member reported as a secondary arrival (-6.1 dB at 4.41 samples for this FIR
+    with the code of 4ae5dcd). The anchor now takes the searched cluster its main lobe reaches."""
+    from dsp_lab.runner import cases_m2_2 as C
+    with config.use(config.load(CFG)):
+        taps = P.expand_roots(C.BL_MIN_PHASE_ZEROS).real
+        an, _e, _i = C.sweep(lambda s: P.fir_filter(taps, s), beta=1e-3)
+        assert an.main["time_samples"] < -0.5
+        assert an.diagnostics["main_cluster"] is not None
+        assert an.by_class(S.SECONDARY) == []
+
+
+def test_f_m2_2_3_band_limited_resolution_width():
+    """Calibration finding F-M2.2-3: in a band-limited reconstruction an isolated cluster a few samples after the
+    main-path response (minimum-phase FIR and all-pass dispersion) was reported as a secondary arrival. Within twice the
+    -20 dB main-lobe half-width of the main-path response it is now ambiguous; beyond it an echo is resolved; a
+    full-band kernel (half-width 0) is not affected."""
+    from dsp_lab.runner import cases_m2_2 as C
+    with config.use(config.load(CFG)):
+        for d in (5, 6, 7):
+            an, _e, _i = C.sweep(lambda s, d=d: P.echoes(s, [(d, 0.3)]), beta=1e-3)
+            assert an.kernel["resolution_lobe_halfwidth_samples"] == 2
+            hits = [x for x in an.arrivals if abs(x["estimate"]["delay_samples"] - d) < 0.5]
+            assert len(hits) == 1 and hits[0]["interpretation"]["class"] == S.AMBIGUOUS, d
+            assert "resolution width" in hits[0]["interpretation"]["reasons"][-1]
+            assert abs(hits[0]["estimate"]["amplitude_rel"] - 0.3) < 1e-6       # still estimated exactly
+        an, _e, _i = C.sweep(lambda s: P.echoes(s, [(9, 0.3)]), beta=1e-3)
+        assert [round(x["estimate"]["delay_samples"], 6) for x in an.by_class(S.SECONDARY)] == [9.0]
+        full, _ir = C.direct(lambda s: P.echoes(s, [(3, 0.3)]))
+        assert full.kernel["resolution_lobe_halfwidth_samples"] == 0
+        assert [round(x["estimate"]["delay_samples"], 6) for x in full.by_class(S.SECONDARY)] == [3.0]
+        ap, _e, _i = C.sweep(lambda s: P.allpass1(s, 0.45), beta=1e-3)
+        assert ap.by_class(S.SECONDARY) == [] and ap.by_class(S.AMBIGUOUS)

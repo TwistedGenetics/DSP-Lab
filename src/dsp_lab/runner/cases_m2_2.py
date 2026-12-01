@@ -298,15 +298,15 @@ def sp_fractional() -> CaseBody:
 
 
 @sp("LAB-SP-008", "Overlapping arrivals: 0.5 at 3 samples resolved with a full-band kernel; with a band-limited "
-    "kernel (sweep) 0.5 at 1 (inside the half-amplitude main lobe) and 0.5 at 3 (a single arrival beside the main) are "
-    "ambiguous, 0.3 at 8 is resolved; parameters estimated exactly and never merged into the main arrival",
-    "construction")
+    "kernel (sweep) 0.5 at 1 (inside the half-amplitude main lobe), 0.5 at 3 (a single arrival beside the main) and "
+    "0.3 at 8 (within the kernel's resolution width, F-M2.2-3) are ambiguous, 0.3 at 12 is resolved; parameters "
+    "estimated exactly and never merged into the main arrival", "construction (tap list); kernel |IDFT(M)|")
 def sp_overlap() -> CaseBody:
     checks: list = []
     an, _ = direct(lambda s: P.echoes(s, [(3, 0.5)]))
     checks += main_checks(an, "full band", 0.0, 1.0) + arrival_checks(an, "full band 0.5 at 3", 3.0, 0.5)
-    for d, g, cls in ((1, 0.5, S.AMBIGUOUS), (3, 0.5, S.AMBIGUOUS), (8, 0.3, S.SECONDARY)):
-        an, *_ = sweep(lambda s: P.echoes(s, [(d, g)]))
+    for d, g, cls in ((1, 0.5, S.AMBIGUOUS), (3, 0.5, S.AMBIGUOUS), (8, 0.3, S.AMBIGUOUS), (12, 0.3, S.SECONDARY)):
+        an, est, _ir = sweep(lambda s: P.echoes(s, [(d, g)]))
         label = f"band-limited {g} at {d}"
         checks += main_checks(an, label, 0.0, 1.0)
         checks += arrival_checks(an, label, float(d), g, cls, trusted=(cls == S.SECONDARY))
@@ -314,6 +314,15 @@ def sp_overlap() -> CaseBody:
         if d == 1:
             checks.append(exact("band-limited kernel: main lobe half-width >= 1 sample",
                                 an.kernel["main_lobe_halfwidth_samples"] >= 1, True))
+            # Resolution lobe from the mask alone (beta = 0: K = M): last lag, moving out while |kappa| does not
+            # increase, at which |kappa| >= 0.1 peak. 0.3 at 8 (cluster gap 5) lies within twice it; 12 (gap 9) beyond.
+            m = est.magnitude_valid.astype(float)
+            k = np.abs(np.fft.irfft(m, 2 * (m.size - 1)))
+            i = 1
+            while k[i] >= 0.1 * k[0] and k[i] <= k[i - 1]:
+                i += 1
+            checks.append(exact("band-limited kernel: -20 dB resolution half-width (from |IDFT(M)|)",
+                                an.kernel["resolution_lobe_halfwidth_samples"], i - 1, "samples"))
     return CaseBody({"device": "two close arrivals", "fs": FS}, checks, {})
 
 
@@ -353,7 +362,10 @@ def sp_high_q() -> CaseBody:
 
 
 @sp("LAB-SP-010", "All-pass filters (first order a = 0.999; second order r = 0.995 at 2 kHz): long ringing, no "
-    "arrival reported; post-ringing energy (1 - h0^2)/h0^2 from unit energy", "all-pass energy identity; pole radius")
+    "arrival reported; post-ringing energy (1 - h0^2)/h0^2 from unit energy. First order a = 0.45 through the "
+    "masked-band sweep (100 Hz - 10 kHz, beta = 1e-3): its in-band dispersion leaves a residual near the main arrival "
+    "that is ambiguous, never a secondary arrival (calibration findings F-M2.2-1, F-M2.2-3)",
+    "all-pass energy identity; pole radius")
 def sp_allpass() -> CaseBody:
     checks: list = []
     an, _ = direct(lambda s: P.allpass1(s, 0.999), noiseless=True)
@@ -367,11 +379,31 @@ def sp_allpass() -> CaseBody:
     checks += c
     checks.append(ring_check("second order: post-ringing energy from unit energy",
                              meas["second order: ringing"]["post"]["energy_rel"], (1.0 - r ** 4) / r ** 4))
+    # F-M2.2-1: an all-pass is one dispersive path; in a band-limited measurement the difference between its in-band
+    # response and one arrival through the kernel is a derivative-like residual a few samples from the main arrival.
+    bl, _est, _ir = sweep(lambda s: P.allpass1(s, 0.45), beta=1e-3)
+    amb = of(bl, S.AMBIGUOUS)
+    sims = [a["observation"]["kernel_shape_similarity"] for a in bl.arrivals if "kernel_shape_similarity"
+            in a["observation"]]
+    checks += [*none_of(bl, "first order a = 0.45, band-limited", S.SECONDARY),
+               exact("first order a = 0.45, band-limited: dispersion residual reported as ambiguous", len(amb) >= 1,
+                     True),
+               exact("first order a = 0.45, band-limited: shape similarities lie in [0, 1]",
+                     all(0.0 <= s <= 1.0 for s in sims), True)]
+    meas["first order a = 0.45, band-limited: arrivals"] = [
+        {"class": a["interpretation"]["class"], "delay_samples": a["estimate"]["delay_samples"],
+         "level_db_re_main": a["estimate"]["level_db_re_main"],
+         "kernel_shape_similarity": a["observation"].get("kernel_shape_similarity")} for a in bl.arrivals]
     return CaseBody({"devices": "all-pass", "fs": FS}, checks, {}, measurements=meas)
 
 
+BL_MIN_PHASE_ZEROS = (0.0153 + 0.4644j, 0.0153 - 0.4644j, 0.6378 + 0.5671j, 0.6378 - 0.5671j)
+
+
 @sp("LAB-SP-011", "Minimum-phase FIR (8 taps, zeros inside the unit circle): sparse main-path response, every tap "
-    "estimated; ringing energies equal the tap sums; no secondary arrival", "construction (tap list)")
+    "estimated; ringing energies equal the tap sums; no secondary arrival. A 5-tap minimum-phase FIR through the "
+    "masked-band sweep (beta = 1e-3), whose best single arrival lies before t = 0: its band-limited response stays one "
+    "main-path response, no secondary arrival (calibration finding F-M2.2-2)", "construction (tap list)")
 def sp_min_phase() -> CaseBody:
     taps = P.expand_roots(MIN_PHASE_ZEROS)
     an, _ = direct(lambda s: P.fir_filter(taps, s))
@@ -382,7 +414,18 @@ def sp_min_phase() -> CaseBody:
               ring_check("pre-ringing energy", an.ringing["pre"]["energy_rel"], pre),
               ring_check("post-ringing energy", an.ringing["post"]["energy_rel"], post),
               exact("main-path model", an.ringing["main_path_model"].split(":")[0], "sparse")]
-    return CaseBody({"device": "minimum-phase FIR", "taps": [float(t) for t in taps], "fs": FS}, checks, {})
+    t5 = P.expand_roots(BL_MIN_PHASE_ZEROS).real
+    bl, _est, _ir = sweep(lambda s: P.fir_filter(t5, s), beta=1e-3)
+    checks += [exact("5 taps, band-limited: best single arrival before t = 0", bl.main["time_samples"] < -0.5, True),
+               exact("5 taps, band-limited: main-path cluster identified", bl.diagnostics["main_cluster"] is not None,
+                     True),
+               *none_of(bl, "5 taps, band-limited", S.SECONDARY)]
+    meas = {"5 taps, band-limited": {"taps": [float(v) for v in t5], "main_time_samples": bl.main["time_samples"],
+                                      "arrivals": [{"class": a["interpretation"]["class"],
+                                                    "delay_samples": a["estimate"]["delay_samples"]}
+                                                   for a in bl.arrivals]}}
+    return CaseBody({"device": "minimum-phase FIR", "taps": [float(t) for t in taps], "fs": FS}, checks, {},
+                    measurements=meas)
 
 
 @sp("LAB-SP-012", "Linear-phase FIR (63-tap Hann-windowed sinc, fc 0.25): symmetric pre- and post-ringing equal to "

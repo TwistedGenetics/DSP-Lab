@@ -29,21 +29,28 @@ capture, aperiodic or periodic deconvolution) and, for a deconvolution, the
      explained regions); z = Phi^-1(1 - P_FA / (2 M)) bounds the probability of
      a false detection in one response by P_FA over M searched samples (union
      bound; Gaussian marginals);
-   * the kernel-model term: margin x sum_i |a_i| |kappa|(t - d_i) (the model is
-     trusted to the margin relative to the modelled sidelobe envelope);
-   * the numerical floor: numerical_floor_rel x |a_0| max |kappa|.
+   * the kernel-model term: margin x sum_i |a_i| E_i(t - d_i), E_i the shift
+     envelope of kappa for a fractional arrival and the dilated |kappa| for one
+     on the sample grid (the model is trusted to the margin);
+   * the numerical floor: numerical_floor_rel x |a_0| max |kappa|;
+   * the dense-region term sum_s |r(s)| |kappa|(t - s) over clusters that are
+     not modelled (dense), and, beside a dense main path, its extrapolated
+     ringing decay envelope plus z sigma(t);
+   * inside the main path's support, a CFAR-style background
+     z sqrt(sigma^2 + b^2(t)), b^2 the local excess mean square of the residual.
 4. **Clusters**: component main lobes and above-threshold residual, joined
    across gaps of at most ``cluster_gap_samples``. The cluster of the main
    arrival is the main-path response; the others are isolated.
 5. **Classification** (observation-level; never a physical claim):
-   * ``secondary_arrival``: an isolated cluster dominated by one arrival of the
-     kernel's shape, not explained by continued main-path ringing;
+   * ``secondary_arrival``: an isolated cluster whose content has the shape of
+     one arrival through the kernel (shape similarity >= the configured
+     minimum), not explained by continued main-path ringing;
    * ``ringing``: main-cluster energy consistent with one dispersive response
      (at least two outward-decaying peaks, no regrowth);
    * ``ambiguous``: ringing, an overlapping arrival or a parallel path cannot be
      told apart (inside the kernel main lobe, a single bump beside the main
-     arrival, regrowth, continuation of ringing, or a shape not dominated by
-     one arrival);
+     arrival, regrowth, continuation of ringing, or a shape not that of one
+     arrival through the kernel);
    * ``reconstruction_artifact``: content of masked bins (raw reconstruction
      only) or circular time aliasing;
    * ``noise``: below the noise-dependent threshold (summarised, not listed).
@@ -147,6 +154,11 @@ class Kernel:
         a = np.abs(self.time)
         self.peak = float(a[0])
         self.main_lobe_halfwidth = _main_lobe_halfwidth(a)
+        # Resolution lobe (-20 dB half-width): where an arrival's own kernel exceeds a tenth of its peak. An isolated
+        # cluster separated from the main-path response by at most twice this (the main lobe of the response's last
+        # arrival plus its own) cannot be told from the dispersion of that response in a band-limited reconstruction
+        # (calibration finding F-M2.2-3). A full-band kernel gives 0, so the rule never applies to it.
+        self.resolution_halfwidth = max(self.main_lobe_halfwidth, _main_lobe_halfwidth(a, 0.1))
         # Shift envelope: max over sub-sample shifts s in [-1/2, 1/2] of |kappa_s|, dilated by one sample. An arrival
         # at fractional delay d modelled at the nearest integer position is bounded by it; for a full-band kernel it
         # carries the 1/(pi n) tails of the band-limited interpolator.
@@ -270,20 +282,21 @@ class Kernel:
         return {"source": self.source, "n_fft": self.n, "regularization_beta": self.beta,
                 "masked_bins": self.masked_bins, "active_bins": int(self.active.size),
                 "main_lobe_halfwidth_samples": self.main_lobe_halfwidth,
+                "resolution_lobe_halfwidth_samples": self.resolution_halfwidth,
                 "peak_sidelobe_db": impulse._kernel_sidelobe_db(self.time),
                 "regularization_weight_min_valid": (float(np.min(self.K[self.active])) if self.active.size else None),
                 "definition": "K[k] = M[k] W[k], W = |X|^2 / (|X|^2 + beta max|X|^2); kappa = IDFT(K); one arrival "
                               "(a, d) is reconstructed as a kappa_d, kappa_d = IDFT(K e^{-j w d})"}
 
 
-def _main_lobe_halfwidth(a: np.ndarray) -> int:
-    """Half-width of the kernel main lobe at half amplitude (-6 dB): the last lag, moving out from 0 while |kappa|
-    does not increase, at which |kappa| is still at least half its peak. A full-band kernel gives 0. (A first-null
+def _main_lobe_halfwidth(a: np.ndarray, level: float = 0.5) -> int:
+    """Half-width of the kernel main lobe at ``level`` x its peak (0.5: -6 dB): the last lag, moving out from 0 while
+    |kappa| does not increase, at which |kappa| is still at least that level. A full-band kernel gives 0. (A first-null
     rule would count the broad shallow skirt of a high-pass kernel -- low-frequency bins masked -- as main lobe.)"""
     if a.size < 3 or a[0] <= 0.0:
         return 0
     i = 1
-    while i < a.size // 2 and a[i] >= 0.5 * a[0] and a[i] <= a[i - 1]:
+    while i < a.size // 2 and a[i] >= level * a[0] and a[i] <= a[i - 1]:
         i += 1
     return i - 1
 
@@ -541,6 +554,14 @@ def _bridge(mask: np.ndarray, gap: int, circular: bool) -> np.ndarray:
     return out
 
 
+def _cluster_gap(c1: tuple[int, int], c2: tuple[int, int], n: int, circular: bool) -> int:
+    """Samples strictly between two clusters (runs [a, b), b exclusive and possibly > n on a circle)."""
+    (a1, b1), (a2, b2) = c1, c2
+    if circular:
+        return int(min((a1 - b2) % n, (a2 - b1) % n))
+    return int(max(a1 - b2, a2 - b1, 0))
+
+
 def _cdist(a: float, b: float, n: int, circular: bool) -> float:
     d = a - b
     if circular:
@@ -624,7 +645,7 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             declared_paths: Sequence[dict[str, Any]] | None = None, time_variance_detected: bool | None = None,
             false_alarm_probability: float | None = None, kernel_model_margin_db: float | None = None,
             numerical_floor_rel: float | None = None, ringing_regrowth_margin_db: float | None = None,
-            ringing_continuation_margin_db: float | None = None, min_arrival_shape_fraction: float | None = None,
+            ringing_continuation_margin_db: float | None = None, min_arrival_shape_similarity: float | None = None,
             min_quiet_fraction: float | None = None, max_components: int | None = None,
             cluster_gap_samples: int | None = None, max_noise_passes: int | None = None,
             noise_scale_upper_k: float | None = None, _model_kernel: Kernel | None = None) -> SecondaryPathAnalysis:
@@ -639,7 +660,7 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
     nf_rel = _setting(numerical_floor_rel, "numerical_floor_rel", settings, _validity)
     regrow_db = _setting(ringing_regrowth_margin_db, "ringing_regrowth_margin_db", settings, _validity)
     cont_db = _setting(ringing_continuation_margin_db, "ringing_continuation_margin_db", settings, _validity)
-    shape_min = _setting(min_arrival_shape_fraction, "min_arrival_shape_fraction", settings, _validity)
+    shape_min = _setting(min_arrival_shape_similarity, "min_arrival_shape_similarity", settings, _validity)
     quiet_frac = _setting(min_quiet_fraction, "min_quiet_fraction", settings, _validity)
     max_comp = int(_setting(max_components, "max_components", settings, _method))
     gap = int(_setting(cluster_gap_samples, "cluster_gap_samples", settings, _method))
@@ -681,6 +702,7 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
     sq = np.sqrt(rho)
     use = search & (rho > 1e-6)
     hw = mk.main_lobe_halfwidth
+    hl = mk.resolution_halfwidth
     kabs = np.abs(mk.time)
     kdil = np.maximum(np.maximum(kabs, np.roll(kabs, 1)), np.roll(kabs, -1))    # true-kernel envelope (+/- 1)
     idx_search = np.flatnonzero(search)
@@ -729,7 +751,19 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
         lab = np.full(n, -1)
         for ci, (a_, b_) in enumerate(runs):
             lab[np.arange(a_, b_) % n] = ci
-        cl = [int(lab[int(round(d)) % n]) if lab[int(round(d)) % n] >= 0 else None for d in anchors]
+        cl: list[int | None] = []
+        reach = hw + gap + 1
+        offsets = sorted(range(-reach, reach + 1), key=lambda o: (abs(o), o))
+        for d in anchors:
+            c = int(round(d)) % n
+            li = int(lab[c])
+            if li < 0:
+                # The anchor lies outside the searched region (the main arrival of a band-limited deconvolution can be
+                # placed just before t = 0, in the unsearched acausal part): its cluster is the searched cluster its
+                # main lobe reaches (calibration finding F-M2.2-2: the main-path response was otherwise taken for an
+                # isolated cluster and its strongest member reported as a secondary arrival).
+                li = next((int(lab[(c + o) % n]) for o in offsets if lab[(c + o) % n] >= 0), -1)
+            cl.append(li if li >= 0 else None)
         return {"occ": occ, "runs": runs, "label": lab, "anchor_cluster": cl}
 
     def refine(cs: list[list[float]], R: np.ndarray, which: list[int], iters: int) -> np.ndarray:
@@ -1133,9 +1167,23 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             e_cl = float(np.dot(x, x))
             members = [(aa, dd) for aa, dd, cc, _o in entries if cc == ci]
             sa, sd = max(members, key=lambda m: abs(m[0]))
-            frac = (sa * sa * mk.energy(sd) / e_cl) if e_cl > 0 else 0.0
+            # Shape test: similarity of the cluster content x (its samples T) to one arrival of the kernel's shape,
+            # s = <x, kappa_d|T>^2 / (||kappa_d|T||^2 ||x||^2) in [0, 1] (Cauchy-Schwarz) at the least-squares single
+            # arrival (a, d) fitted to x alone; 1 - s is the fraction of the cluster energy orthogonal to that shape.
+            # It is 1 for an exact arrival however the cluster truncates the kernel's sidelobes. It replaces the energy
+            # of the strongest jointly fitted member over the cluster energy: members of opposite sign cancel, so that
+            # ratio exceeded 1 for a derivative-like (dispersive) residual and passed the test (calibration finding
+            # F-M2.2-1: all-pass c = 0.37 ... 0.61 through a 100 Hz - 10 kHz sweep gave ratio 10.4).
+            sim = 0.0
+            if e_cl > 0.0 and ci is not None:
+                xf = np.zeros(n)
+                xf[region(ci)] = x
+                _fa, fd = mk.select(np.fft.rfft(xf), xf, int(round(sd)) % n)
+                kr = np.fft.irfft(S(fd), n)[region(ci)]
+                ek = float(np.dot(kr, kr))
+                sim = min(1.0, float(np.dot(x, kr)) ** 2 / (ek * e_cl)) if ek > 0.0 else 0.0
             e_["cluster_energy_db_re_main"] = _edb(e_cl / main_energy)
-            obs["kernel_explained_fraction"] = frac
+            obs["kernel_shape_similarity"] = sim
             if (a, d) != (sa, sd):
                 cls = RINGING
                 reasons.append(f"dispersion of the isolated arrival at {_signed_rel(sd, d0, n, circ):.6g} samples "
@@ -1175,11 +1223,19 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
                         reasons.append(f"level {lev:.1f} dB re main is within {cont_db:g} dB above the extrapolated "
                                        f"decay envelope of the main-path ringing plus the noise threshold "
                                        f"({lvl:.1f} dB): continuation of ringing or a weak arrival")
-                if cls == SECONDARY and frac < shape_min:
+                if cls == SECONDARY and hl > 0 and main_ci is not None and ci is not None:
+                    g_main = _cluster_gap(clusters[ci], clusters[main_ci], n, circ)
+                    if g_main <= 2 * hl:
+                        cls = AMBIGUOUS
+                        reasons.append(f"{g_main} samples from the main-path response, within the kernel's resolution "
+                                       f"width ({2 * hl} samples: twice the -20 dB main-lobe half-width): an arrival "
+                                       "or the dispersion of that response cannot be told apart in this band-limited "
+                                       "reconstruction")
+                if cls == SECONDARY and sim < shape_min:
                     cls = AMBIGUOUS
-                    reasons.append(f"isolated energy not dominated by one arrival of the kernel's shape (explained "
-                                   f"fraction {frac:.3f} < {shape_min:g}): a dispersive echo, a delayed resonance or "
-                                   "interference")
+                    reasons.append(f"isolated energy not of the shape of one arrival through the kernel (shape "
+                                   f"similarity {sim:.3f} < {shape_min:g}): a dispersive echo, a delayed resonance, "
+                                   "a fragment of main-path dispersion or interference")
                 if cls == RINGING:
                     hyps = ["continuation or fragment of the main-path ringing"]
                 elif cls == SECONDARY:

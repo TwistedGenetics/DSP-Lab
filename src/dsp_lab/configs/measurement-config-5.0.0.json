@@ -115,7 +115,7 @@
         "numerical_floor_rel": 1e-10,
         "ringing_regrowth_margin_db": 6.0,
         "ringing_continuation_margin_db": 6.0,
-        "min_arrival_shape_fraction": 0.5,
+        "min_arrival_shape_similarity": 0.8,
         "min_quiet_fraction": 0.05,
         "noise_scale_upper_k": 3.0
       }
