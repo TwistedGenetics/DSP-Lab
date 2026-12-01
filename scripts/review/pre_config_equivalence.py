@@ -31,6 +31,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("current")
     ap.add_argument("--out", required=True)
     ap.add_argument("--commit", default=DEFAULT_COMMIT)
+    ap.add_argument("--require-identical-measurements", action="store_true",
+                    help="also require every measured value to be identical (regression against a baseline)")
     a = ap.parse_args(argv)
     with tempfile.TemporaryDirectory(prefix="dsp-lab-pre-config-") as tmp:
         old = Path(tmp) / "tree"
@@ -54,7 +56,9 @@ def main(argv: list[str] | None = None) -> int:
                 print(run.stdout[-3000:] + run.stderr[-3000:], file=sys.stderr)
                 return 2
             cmp = subprocess.run([sys.executable, str(ROOT / "scripts" / "review" / "compare_lab_checks.py"),
-                                  str(old_json), a.current, "--out", a.out], capture_output=True, text=True)
+                                  str(old_json), a.current, "--out", a.out]
+                                 + (["--require-identical-measurements"] if a.require_identical_measurements else []),
+                                 capture_output=True, text=True)
             result = json.loads(Path(a.out).read_text(encoding="utf-8"))
             result["method"] = (f"validate-lab of commit {a.commit} (temporary git worktree, PYTHONPATH) and of the "
                                 "current code, same interpreter and dependencies, same machine")
@@ -62,7 +66,8 @@ def main(argv: list[str] | None = None) -> int:
             Path(a.out).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
             print(json.dumps({k: result[k] for k in ("checks_compared",
                                                      "checks_with_changed_tolerance_expected_or_verdict",
-                                                     "max_abs_measured_difference", "cases_added_in_after")}))
+                                                     "max_abs_measured_difference", "measurements_not_identical",
+                                                     "cases_added_in_after")}))
             return cmp.returncode
         finally:
             subprocess.run(["git", "worktree", "remove", "--force", str(old)], cwd=ROOT, capture_output=True)

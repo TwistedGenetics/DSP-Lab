@@ -9,7 +9,10 @@ between the machine that produced each report).
 Usage:
   python scripts/review/compare_lab_checks.py BEFORE.json AFTER.json [--out RESULT.json]
 Exit 0 when every check present in BEFORE is present in AFTER with identical
-tolerance, expected value and verdict; 1 otherwise.
+tolerance, expected value and verdict; 1 otherwise. With
+--require-identical-measurements (same-machine regression against an accepted
+baseline), every measured value must also be identical (same status and, for
+numbers, bit-identical).
 """
 
 from __future__ import annotations
@@ -42,6 +45,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("before")
     ap.add_argument("after")
     ap.add_argument("--out")
+    ap.add_argument("--require-identical-measurements", action="store_true")
     a = ap.parse_args(argv)
     before = json.loads(Path(a.before).read_text(encoding="utf-8"))
     after = json.loads(Path(a.after).read_text(encoding="utf-8"))
@@ -49,6 +53,7 @@ def main(argv: list[str] | None = None) -> int:
     missing, changed = [], []
     max_meas = 0.0
     meas_compared = 0
+    meas_changed = []
     for k, cb in rb.items():
         ca = ra.get(k)
         if ca is None:
@@ -66,6 +71,10 @@ def main(argv: list[str] | None = None) -> int:
         if diffs:
             changed.append({"check": list(k), "differences": {f: list(v) for f, v in diffs.items()}})
         mb, ma = _num(cb["measured"]), _num(ca["measured"])
+        sb = cb["measured"].get("value_status") if isinstance(cb["measured"], dict) else None
+        sa = ca["measured"].get("value_status") if isinstance(ca["measured"], dict) else None
+        if (mb, sb) != (ma, sa):
+            meas_changed.append({"check": list(k), "measured": [mb, ma], "status": [sb, sa]})
         if isinstance(mb, (int, float)) and isinstance(ma, (int, float)) and not isinstance(mb, bool):
             if math.isfinite(mb) and math.isfinite(ma):
                 max_meas = max(max_meas, abs(ma - mb))
@@ -89,13 +98,17 @@ def main(argv: list[str] | None = None) -> int:
         "cases_added_in_after": added,
         "numeric_measurements_compared": meas_compared,
         "max_abs_measured_difference": max_meas,
+        "measurements_not_identical": len(meas_changed),
+        "measurement_differences": meas_changed[:200],
+        "require_identical_measurements": bool(a.require_identical_measurements),
     }
     text = json.dumps(result, indent=2)
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(text + "\n", encoding="utf-8")
     print(text)
-    return 0 if not missing and not changed else 1
+    ok = not missing and not changed and not (a.require_identical_measurements and meas_changed)
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

@@ -1,0 +1,188 @@
+# DSP-LAB — M2.1 Acceptance and M2.2 Development Authorisation
+
+## 1. Formal engineering acceptance
+
+ChatGPT has independently inspected the final corrected source paths for LAB-M2-011 through LAB-M2-014.
+
+The corrections are accepted within the M2.1 development scope.
+
+Reviewed implementation commit:
+7349a3cfeae556eaab136eb15af413d25dab8e02
+
+Final corrective-action report:
+7e2070371702822b2221e01a7bb9db6dc348d028
+
+Validation evidence:
+CI run 46544972242
+
+Reported validation:
+- 721 automated tests per platform.
+- 117/117 laboratory cases passed.
+- 884 cross-platform comparisons.
+- Zero verdict disagreements.
+- No reported M1 measurement regressions.
+- Configuration 4.0.0 preserved.
+
+M2.1 is formally accepted for development progression, subject to the documented limitations and future measurement uncertainty requirements.
+
+Archive this acceptance decision in the engineering governance register.
+
+Establish an immutable, identifiable M2.1 baseline and preserve its complete validation evidence.
+
+Do not merge the incomplete M2 milestone into main.
+
+## 2. M2.2 authorisation
+
+Proceed with M2.2: secondary paths and residual echoes.
+
+The proposed M2_2_IMPLEMENTATION_PLAN.md is approved subject to the additional requirements below.
+
+## 3. Mandatory measurement requirements
+
+Implement:
+
+- Secondary arrival detection.
+- Arrival delay measurement.
+- Relative arrival amplitude and energy.
+- Delayed parallel-path leakage.
+- Pre-ringing and post-ringing characterisation.
+- Noise-dependent detection thresholds.
+- Masking-kernel artifact rejection.
+- Regularisation artifact rejection.
+- Explicit trust classification.
+- Independent false-positive and false-negative assessment.
+
+Retain all five binding LAB-M2-013 requirements, R13-1 through R13-5.
+
+## 4. Mathematical safeguards
+
+The reconstructed response must account for the combined measurement kernel:
+
+K[k] = M[k] × W[k]
+
+where M is the frequency validity mask and W is the regularisation weight.
+
+Do not treat the masking kernel and regularisation weight as independent scalar amplitude corrections.
+
+Account for their combined time-domain effect.
+
+A secondary peak is not sufficient evidence of a physical secondary path.
+
+Different physical systems can produce indistinguishable impulse responses. Where ringing, echoes and parallel paths cannot be uniquely distinguished, classify the result as ambiguous.
+
+Do not force a physical classification unsupported by the measured data.
+
+Separate:
+
+- Observed secondary energy.
+- Estimated arrival parameters.
+- Model-based interpretation.
+- Confirmed physical cause, where independent evidence exists.
+
+Preserve raw measurements and model residuals.
+
+## 5. Mandatory validation fixtures
+
+Include independent analytical and synthetic references for:
+
+- Identity response.
+- Pure positive delay.
+- Single secondary echo.
+- The mandatory amplitude 0.02 echo delayed by 37 samples.
+- Multiple secondary paths.
+- Positive and negative polarity echoes.
+- Fractional-sample delays.
+- Overlapping arrivals.
+- High-Q filters.
+- All-pass filters.
+- Minimum-phase filters.
+- Linear-phase FIR filters.
+- Oversampling and sample-rate conversion filters.
+- Masked frequency bands.
+- Regularised reconstruction.
+- Gaussian noise.
+- Coloured noise.
+- Quantisation noise.
+- Periodic interference.
+- Silent responses.
+- Time-varying responses.
+- Circularly aliased arrivals.
+
+Characterise detection limits rather than claiming every possible echo can be detected.
+
+## 6. Statistical acceptance
+
+Use independently generated echo-free and echo-containing fixture families.
+
+Establish and justify detection thresholds before evaluating the final independent validation set.
+
+Report:
+
+- False-positive rate.
+- False-negative rate.
+- Detection probability.
+- Confidence intervals.
+- Delay estimation error.
+- Level estimation error.
+- Resolution limits.
+- Noise and bandwidth dependence.
+- Random seeds.
+
+Do not tune thresholds against the final validation set.
+
+Include held-out validation fixtures and mutation tests that demonstrate the detection safeguards are effective.
+
+## 7. Configuration 5.0.0
+
+Configuration 5.0.0 development is authorised as a strict superset of 4.0.0.
+
+Preserve every historical configuration and approval.
+
+Before promoting 5.0.0 to the default, publish:
+
+- Exact proposed detection thresholds.
+- Mathematical justification.
+- Statistical evidence.
+- False-positive targets.
+- Known limitations.
+- Effects on earlier measurement methods.
+
+Request owner approval for the final values.
+
+Do not weaken existing tolerances.
+
+## 8. Preservation requirements
+
+Preserve:
+
+- All accepted M1 results.
+- All accepted M2.1 results.
+- Historical reports and raw evidence.
+- Configuration hashes.
+- Investigation identifiers.
+- Cross-platform reproducibility.
+
+No modifications to Paula's Revenge or other product repositories.
+
+Do not begin M2.3.
+
+Do not merge into main.
+
+## 9. Completion checkpoint
+
+At M2.2 completion, provide:
+
+- Source commit references.
+- Updated mathematics documentation.
+- Complete fixture inventory.
+- Cross-platform CI results.
+- Statistical detection evidence.
+- Regression comparison against the M2.1 baseline.
+- Known limitations.
+- Outstanding owner decisions.
+
+Stop at the M2.2 independent engineering review checkpoint.
+
+Proceed with M2.2 now.
+
+END OF ENGINEERING AUTHORISATION
