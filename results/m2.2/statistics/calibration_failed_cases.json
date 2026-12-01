@@ -1,0 +1,329 @@
+{
+ "phase": "calibration",
+ "seed_root": 2026120101,
+ "result_commit": "1bd7993274808f98c863543f69eafaa5339fd3c6",
+ "false_positive_responses": [
+  {
+   "index": 173,
+   "mode": "direct",
+   "device": "delay 150",
+   "noise": "white",
+   "sigma": 0.0006129269214695229,
+   "replay_matches_row": true,
+   "false_arrivals": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 1327,
+     "level_db_re_main": -50.30115510874313,
+     "level_over_noise_threshold_db": 0.15394303039883736,
+     "reasons": []
+    }
+   ],
+   "noise_method": "noise reference: RMS of the noise capture"
+  },
+  {
+   "index": 647,
+   "mode": "direct",
+   "device": "oversampling 2x round trip 175 taps",
+   "noise": "white",
+   "sigma": 0.00017156058659917943,
+   "replay_matches_row": true,
+   "false_arrivals": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 1711.5000865007264,
+     "level_db_re_main": -61.386444705066445,
+     "level_over_noise_threshold_db": 0.02868883540116619,
+     "reasons": []
+    }
+   ],
+   "noise_method": "noise reference: RMS of the noise capture"
+  },
+  {
+   "index": 868,
+   "mode": "direct",
+   "device": "delay 38",
+   "noise": "coloured",
+   "sigma": 4.7268916744514525e-05,
+   "replay_matches_row": true,
+   "false_arrivals": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 2841,
+     "level_db_re_main": -72.34058776076304,
+     "level_over_noise_threshold_db": 0.07403810473556582,
+     "reasons": []
+    }
+   ],
+   "noise_method": "noise reference: RMS of the noise capture"
+  },
+  {
+   "index": 1342,
+   "mode": "direct",
+   "device": "minimum-phase FIR 5 taps",
+   "noise": "coloured",
+   "sigma": 6.55918638140618e-05,
+   "replay_matches_row": true,
+   "false_arrivals": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 3011,
+     "level_db_re_main": -69.40209258994456,
+     "level_over_noise_threshold_db": 0.252801781228444,
+     "reasons": []
+    }
+   ],
+   "noise_method": "noise reference: RMS of the noise capture"
+  }
+ ],
+ "missed_echoes_high_level": [
+  {
+   "mode": "direct",
+   "a_over_sigma_nominal": 7.0,
+   "delay_samples": 1294,
+   "amplitude": 0.007,
+   "a_over_sigma_vs_analysis_noise": 6.881806727501776,
+   "nearby_reported": []
+  },
+  {
+   "mode": "direct",
+   "a_over_sigma_nominal": 7.0,
+   "delay_samples": 421,
+   "amplitude": 0.007,
+   "a_over_sigma_vs_analysis_noise": 6.7866049174249605,
+   "nearby_reported": []
+  },
+  {
+   "mode": "direct",
+   "a_over_sigma_nominal": 7.0,
+   "delay_samples": 909,
+   "amplitude": -0.007,
+   "a_over_sigma_vs_analysis_noise": 6.7584288333605755,
+   "nearby_reported": []
+  },
+  {
+   "mode": "direct",
+   "a_over_sigma_nominal": 7.0,
+   "delay_samples": 402,
+   "amplitude": -0.007,
+   "a_over_sigma_vs_analysis_noise": 6.789347001294785,
+   "nearby_reported": []
+  },
+  {
+   "mode": "direct",
+   "a_over_sigma_nominal": 7.0,
+   "delay_samples": 356,
+   "amplitude": -0.007,
+   "a_over_sigma_vs_analysis_noise": 6.763170765027718,
+   "nearby_reported": []
+  },
+  {
+   "mode": "direct",
+   "a_over_sigma_nominal": 8.0,
+   "delay_samples": 1259,
+   "amplitude": -0.008,
+   "a_over_sigma_vs_analysis_noise": 7.59254430792994,
+   "nearby_reported": []
+  }
+ ],
+ "bandwidth_misses": [
+  {
+   "f2_hz": 2500.0,
+   "delay_samples": 905,
+   "amplitude": 0.00026649882227493856,
+   "diagnostic_kernel_model_term_disabled": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 906.0214241479007,
+     "level_db_re_main": -71.11751029215137,
+     "level_over_noise_threshold_db": 6.069552790538786,
+     "reasons": []
+    }
+   ],
+   "kernel": {
+    "main_lobe_halfwidth_samples": 6,
+    "resolution_lobe_halfwidth_samples": 9
+   },
+   "nearby_reported": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 906.0214241479007,
+     "level_db_re_main": -71.11751029215137,
+     "level_over_noise_threshold_db": 6.069552790538786,
+     "reasons": []
+    }
+   ]
+  },
+  {
+   "f2_hz": 2500.0,
+   "delay_samples": 393,
+   "amplitude": 0.00026636705745285074,
+   "diagnostic_kernel_model_term_disabled": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 391.9366081595641,
+     "level_db_re_main": -72.2809456415448,
+     "level_over_noise_threshold_db": 4.1660629474760045,
+     "reasons": []
+    }
+   ],
+   "kernel": {
+    "main_lobe_halfwidth_samples": 6,
+    "resolution_lobe_halfwidth_samples": 9
+   },
+   "nearby_reported": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 391.9366081595641,
+     "level_db_re_main": -72.2809456415448,
+     "level_over_noise_threshold_db": 4.1660629474760045,
+     "reasons": []
+    }
+   ]
+  },
+  {
+   "f2_hz": 2500.0,
+   "delay_samples": 399,
+   "amplitude": 0.0002663739734569726,
+   "diagnostic_kernel_model_term_disabled": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 400.22342957826197,
+     "level_db_re_main": -71.4992556556243,
+     "level_over_noise_threshold_db": 5.364792827969175,
+     "reasons": []
+    }
+   ],
+   "kernel": {
+    "main_lobe_halfwidth_samples": 6,
+    "resolution_lobe_halfwidth_samples": 9
+   },
+   "nearby_reported": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 400.22342957826197,
+     "level_db_re_main": -71.4992556556243,
+     "level_over_noise_threshold_db": 5.364792827969175,
+     "reasons": []
+    }
+   ]
+  },
+  {
+   "f2_hz": 2500.0,
+   "delay_samples": 482,
+   "amplitude": 0.0002664064775033426,
+   "diagnostic_kernel_model_term_disabled": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 483.2890014345901,
+     "level_db_re_main": -71.47499057531445,
+     "level_over_noise_threshold_db": 5.472199331514645,
+     "reasons": []
+    }
+   ],
+   "kernel": {
+    "main_lobe_halfwidth_samples": 6,
+    "resolution_lobe_halfwidth_samples": 9
+   },
+   "nearby_reported": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 483.2890014345901,
+     "level_db_re_main": -71.47499057531445,
+     "level_over_noise_threshold_db": 5.472199331514645,
+     "reasons": []
+    }
+   ]
+  },
+  {
+   "f2_hz": 2500.0,
+   "delay_samples": 54,
+   "amplitude": 0.0002655180444033292,
+   "diagnostic_kernel_model_term_disabled": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 54.28068891229427,
+     "level_db_re_main": -71.46254767528416,
+     "level_over_noise_threshold_db": 5.346688356419672,
+     "reasons": []
+    }
+   ],
+   "kernel": {
+    "main_lobe_halfwidth_samples": 6,
+    "resolution_lobe_halfwidth_samples": 9
+   },
+   "nearby_reported": []
+  },
+  {
+   "f2_hz": 2500.0,
+   "delay_samples": 40,
+   "amplitude": 0.00026547238229357353,
+   "diagnostic_kernel_model_term_disabled": [],
+   "kernel": {
+    "main_lobe_halfwidth_samples": 6,
+    "resolution_lobe_halfwidth_samples": 9
+   },
+   "nearby_reported": []
+  },
+  {
+   "f2_hz": 5000.0,
+   "delay_samples": 412,
+   "amplitude": 0.00025004187834766224,
+   "diagnostic_kernel_model_term_disabled": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 410.934679522571,
+     "level_db_re_main": -72.15037594425806,
+     "level_over_noise_threshold_db": 5.150669656295054,
+     "reasons": []
+    }
+   ],
+   "kernel": {
+    "main_lobe_halfwidth_samples": 3,
+    "resolution_lobe_halfwidth_samples": 4
+   },
+   "nearby_reported": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 410.934679522571,
+     "level_db_re_main": -72.15037594425806,
+     "level_over_noise_threshold_db": 5.150669656295054,
+     "reasons": []
+    }
+   ]
+  }
+ ],
+ "low_level_counts": {
+  "direct 3": {
+   "missed": 194,
+   "secondary_arrival": 6
+  },
+  "sweep 3": {
+   "missed": 40
+  },
+  "direct 4": {
+   "secondary_arrival": 32,
+   "missed": 168
+  },
+  "sweep 4": {
+   "missed": 38,
+   "secondary_arrival": 2
+  },
+  "direct 5": {
+   "secondary_arrival": 102,
+   "missed": 98
+  },
+  "sweep 5": {
+   "missed": 28,
+   "secondary_arrival": 12
+  },
+  "direct 6": {
+   "secondary_arrival": 175,
+   "missed": 25
+  },
+  "sweep 6": {
+   "secondary_arrival": 31,
+   "missed": 9
+  }
+ }
+}

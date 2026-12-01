@@ -1,0 +1,323 @@
+{
+ "phase": "heldout",
+ "seed_root": 2026120199,
+ "result_commit": "3186c7699c3adf25abf301b265c704418ba247fc",
+ "false_positive_responses": [
+  {
+   "index": 856,
+   "mode": "direct",
+   "device": "oversampling 2x round trip 167 taps",
+   "noise": "white",
+   "sigma": 5.291166786367626e-05,
+   "replay_matches_row": true,
+   "false_arrivals": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 3226.500062367346,
+     "level_db_re_main": -70.48409246193836,
+     "level_over_noise_threshold_db": 1.209524433371458,
+     "reasons": []
+    }
+   ],
+   "noise_method": "noise reference: RMS of the noise capture"
+  }
+ ],
+ "missed_echoes_high_level": [
+  {
+   "mode": "direct",
+   "a_over_sigma_nominal": 7.0,
+   "delay_samples": 663,
+   "amplitude": -0.007,
+   "a_over_sigma_vs_analysis_noise": 6.658960133999833,
+   "nearby_reported": []
+  },
+  {
+   "mode": "direct",
+   "a_over_sigma_nominal": 7.0,
+   "delay_samples": 304,
+   "amplitude": 0.007,
+   "a_over_sigma_vs_analysis_noise": 6.765821349967121,
+   "nearby_reported": []
+  },
+  {
+   "mode": "direct",
+   "a_over_sigma_nominal": 7.0,
+   "delay_samples": 270,
+   "amplitude": -0.007,
+   "a_over_sigma_vs_analysis_noise": 6.575617466240403,
+   "nearby_reported": []
+  },
+  {
+   "mode": "direct",
+   "a_over_sigma_nominal": 7.0,
+   "delay_samples": 1356,
+   "amplitude": 0.007,
+   "a_over_sigma_vs_analysis_noise": 6.685183553384242,
+   "nearby_reported": []
+  },
+  {
+   "mode": "sweep",
+   "a_over_sigma_nominal": 7.0,
+   "delay_samples": 106,
+   "amplitude": -0.00016702281512141417,
+   "a_over_sigma_vs_analysis_noise": 6.568236132592614,
+   "nearby_reported": []
+  },
+  {
+   "mode": "sweep",
+   "a_over_sigma_nominal": 10.0,
+   "delay_samples": 7,
+   "amplitude": -0.0002385816122315462,
+   "a_over_sigma_vs_analysis_noise": 9.430938360937883,
+   "nearby_reported": []
+  }
+ ],
+ "bandwidth_misses": [
+  {
+   "f2_hz": 2500.0,
+   "delay_samples": 121,
+   "amplitude": 0.0002655574327339982,
+   "diagnostic_kernel_model_term_disabled": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 120.97207200646159,
+     "level_db_re_main": -72.7992364927759,
+     "level_over_noise_threshold_db": 4.057803267763621,
+     "reasons": []
+    }
+   ],
+   "kernel": {
+    "main_lobe_halfwidth_samples": 6,
+    "resolution_lobe_halfwidth_samples": 9
+   },
+   "nearby_reported": []
+  },
+  {
+   "f2_hz": 2500.0,
+   "delay_samples": 95,
+   "amplitude": 0.00026555597914500385,
+   "diagnostic_kernel_model_term_disabled": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 95.21488533765782,
+     "level_db_re_main": -71.64675195452351,
+     "level_over_noise_threshold_db": 5.31302607781138,
+     "reasons": []
+    }
+   ],
+   "kernel": {
+    "main_lobe_halfwidth_samples": 6,
+    "resolution_lobe_halfwidth_samples": 9
+   },
+   "nearby_reported": []
+  },
+  {
+   "f2_hz": 2500.0,
+   "delay_samples": 925,
+   "amplitude": 0.00026649907660415375,
+   "diagnostic_kernel_model_term_disabled": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 926.1189887112201,
+     "level_db_re_main": -70.81875936005184,
+     "level_over_noise_threshold_db": 5.967028056435545,
+     "reasons": []
+    }
+   ],
+   "kernel": {
+    "main_lobe_halfwidth_samples": 6,
+    "resolution_lobe_halfwidth_samples": 9
+   },
+   "nearby_reported": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 926.1189887112201,
+     "level_db_re_main": -70.81875936005184,
+     "level_over_noise_threshold_db": 5.967028056435545,
+     "reasons": []
+    }
+   ]
+  },
+  {
+   "f2_hz": 2500.0,
+   "delay_samples": 878,
+   "amplitude": 0.0002664987690115092,
+   "diagnostic_kernel_model_term_disabled": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 880.1823734254465,
+     "level_db_re_main": -71.71147413536646,
+     "level_over_noise_threshold_db": 4.979690559349735,
+     "reasons": []
+    }
+   ],
+   "kernel": {
+    "main_lobe_halfwidth_samples": 6,
+    "resolution_lobe_halfwidth_samples": 9
+   },
+   "nearby_reported": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 880.1823734254465,
+     "level_db_re_main": -71.71147413536646,
+     "level_over_noise_threshold_db": 4.979690559349735,
+     "reasons": []
+    }
+   ]
+  },
+  {
+   "f2_hz": 2500.0,
+   "delay_samples": 585,
+   "amplitude": 0.0002664203853750251,
+   "diagnostic_kernel_model_term_disabled": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 583.7633962655382,
+     "level_db_re_main": -71.93671495248883,
+     "level_over_noise_threshold_db": 4.571187673132059,
+     "reasons": []
+    }
+   ],
+   "kernel": {
+    "main_lobe_halfwidth_samples": 6,
+    "resolution_lobe_halfwidth_samples": 9
+   },
+   "nearby_reported": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 583.7633962655382,
+     "level_db_re_main": -71.93671495248883,
+     "level_over_noise_threshold_db": 4.571187673132059,
+     "reasons": []
+    }
+   ]
+  },
+  {
+   "f2_hz": 2500.0,
+   "delay_samples": 705,
+   "amplitude": 0.0002664755523566012,
+   "diagnostic_kernel_model_term_disabled": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 706.0601385236182,
+     "level_db_re_main": -71.21618258105404,
+     "level_over_noise_threshold_db": 5.603830187095809,
+     "reasons": []
+    }
+   ],
+   "kernel": {
+    "main_lobe_halfwidth_samples": 6,
+    "resolution_lobe_halfwidth_samples": 9
+   },
+   "nearby_reported": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 706.0601385236182,
+     "level_db_re_main": -71.21618258105404,
+     "level_over_noise_threshold_db": 5.603830187095809,
+     "reasons": []
+    }
+   ]
+  },
+  {
+   "f2_hz": 2500.0,
+   "delay_samples": 31,
+   "amplitude": 0.0002654284424552628,
+   "diagnostic_kernel_model_term_disabled": [
+    {
+     "class": "ambiguous",
+     "delay_samples": 31.101036696905226,
+     "level_db_re_main": -71.31735233506446,
+     "level_over_noise_threshold_db": 5.678417375166821,
+     "reasons": [
+      "18 samples from the main-path response, within the kernel's resolution width (18 samples: twice the -20 dB main-lobe half-width): an arrival or the dispersion of that response cannot be told apart in this band-limited reconstruction"
+     ]
+    }
+   ],
+   "kernel": {
+    "main_lobe_halfwidth_samples": 6,
+    "resolution_lobe_halfwidth_samples": 9
+   },
+   "nearby_reported": []
+  },
+  {
+   "f2_hz": 2500.0,
+   "delay_samples": 60,
+   "amplitude": 0.00026553085846859557,
+   "diagnostic_kernel_model_term_disabled": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 60.31625168924053,
+     "level_db_re_main": -71.5521091024907,
+     "level_over_noise_threshold_db": 5.279251887384491,
+     "reasons": []
+    }
+   ],
+   "kernel": {
+    "main_lobe_halfwidth_samples": 6,
+    "resolution_lobe_halfwidth_samples": 9
+   },
+   "nearby_reported": []
+  },
+  {
+   "f2_hz": 2500.0,
+   "delay_samples": 854,
+   "amplitude": 0.0002664987614733237,
+   "diagnostic_kernel_model_term_disabled": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 855.0218793383037,
+     "level_db_re_main": -71.94354394675176,
+     "level_over_noise_threshold_db": 4.490677040163785,
+     "reasons": []
+    }
+   ],
+   "kernel": {
+    "main_lobe_halfwidth_samples": 6,
+    "resolution_lobe_halfwidth_samples": 9
+   },
+   "nearby_reported": [
+    {
+     "class": "secondary_arrival",
+     "delay_samples": 855.0218793383037,
+     "level_db_re_main": -71.94354394675176,
+     "level_over_noise_threshold_db": 4.490677040163785,
+     "reasons": []
+    }
+   ]
+  }
+ ],
+ "low_level_counts": {
+  "direct 3": {
+   "missed": 193,
+   "secondary_arrival": 7
+  },
+  "sweep 3": {
+   "missed": 40
+  },
+  "direct 4": {
+   "secondary_arrival": 39,
+   "missed": 161
+  },
+  "sweep 4": {
+   "missed": 37,
+   "secondary_arrival": 3
+  },
+  "direct 5": {
+   "secondary_arrival": 116,
+   "missed": 84
+  },
+  "sweep 5": {
+   "secondary_arrival": 14,
+   "missed": 26
+  },
+  "direct 6": {
+   "secondary_arrival": 176,
+   "missed": 24
+  },
+  "sweep 6": {
+   "secondary_arrival": 30,
+   "missed": 10
+  }
+ }
+}
