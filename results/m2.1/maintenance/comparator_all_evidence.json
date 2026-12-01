@@ -1,10 +1,10 @@
 {
   "purpose": "M2.1 maintenance V-2: the hardened comparator on every committed CI evidence set.",
-  "comparator_commit": "6075dfd859ab0328db446c7d269b578996ba1d82",
+  "comparator_commit": "af2e0a9a4cee22436f39962e131d437df6108f9e",
   "worktree_clean": true,
   "python": "3.13.18",
-  "runs": 14,
-  "runs_with_recorded_status": 8,
+  "runs": 15,
+  "runs_with_recorded_status": 9,
   "all_same_status": true,
   "rows": [
     {
@@ -168,6 +168,17 @@
     {
       "run": "run-46629162522-8eab3f48b1815d2bde4e6ac6079f3934eac06e5b",
       "matrix_result_then": "success/success",
+      "status_then": "compatible; agreement within platform tolerance",
+      "exit_now": 0,
+      "status_now": "compatible; agreement within platform tolerance",
+      "problem_codes_now": [],
+      "v2_notes": [],
+      "legacy_options": false,
+      "same_status": true
+    },
+    {
+      "run": "run-46640883585-6d29a677522278a8a52d0d609aa2d8194ca2a138",
+      "matrix_result_then": "failure/success",
       "status_then": "compatible; agreement within platform tolerance",
       "exit_now": 0,
       "status_now": "compatible; agreement within platform tolerance",
