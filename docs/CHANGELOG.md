@@ -1,4 +1,7 @@
 # Engineering changelog
+## Unreleased — retrospective M2.1 independent verification package (supplementary; M2.1 acceptance not reopened)
+Requested by review document 9; scope set by the owner's precedence direction (document 10). Report: docs/reports/M2_1_INDEPENDENT_VERIFICATION_PACKAGE.md; evidence results/m2.1/verification/ produced by running the baseline code 7349a3c (detached worktree) with scripts/review/m2_1_verification.py, m2_1_mutations.py, m2_1_inventory.py, comparator_m2_1.py and repo_governance.py. No M2.1 source changed. New findings reported, not corrected: V-1 (LIM-77), V-2 (LIM-78), V-3, V-4.
+
 ## Unreleased — M2.2 secondary paths and residual echoes (branch development/m2-advanced, at the M2.2 independent review checkpoint)
 Authorised by review document 8 (M2.1 formal acceptance and M2.2 authorisation, 2026-12-01); the owner confirmed document 8 as authoritative over the later checkpoint document 9 (document 10). Report: docs/reports/M2_2_COMPLETION_REPORT.md. Configuration 4.0.0 remains the default; 5.0.0 is a frozen candidate awaiting owner approval.
 - Governance: M2.1 acceptance archived (register row 7); immutable M2.1 baseline DSP-LAB-M2.1-BASELINE (`docs/governance/baselines/`, 636 evidence files, manifest verified against committed content; same-runner regression against 7349a3c in CI); rows 8 and 9 (document 9 superseded in part; owner precedence direction).

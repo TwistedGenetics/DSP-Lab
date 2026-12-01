@@ -87,6 +87,13 @@ LIM-66 (secondary-path trust not assessed in M2.1) is addressed by M2.2 (`docs/r
 | LIM-75 | The detection statistics were run on one platform (linux-x86_64); cross-platform agreement is established for the 28 LAB-SP fixtures (CI compare job), not for the statistical runs. | Statistical rates are single-platform evidence | Provenance in each statistics file | Scaled statistics run in CI (optional) |
 | LIM-76 | Reaching `max_components` (64) leaves content unmodelled; trust is then withheld from every arrival and its leakage is bounded, but arrivals beyond the limit are not listed. | Very dense responses are summarised, not decomposed | `component_limit_reached` in diagnostics; F-M2.2-4 | By design (dense model) |
 
+### Added by the retrospective M2.1 verification package (2026-12-01; awaiting decisions)
+
+| ID | Limitation | Impact | Evidence | Planned resolution |
+|---|---|---|---|---|
+| LIM-77 | V-1: a non-strict periodic estimate whose excited bins are all removed as non-stationary fails with `INSUFFICIENT_EXCITATION` ("the stimulus does not excite the device adequately") instead of naming time variance; strict mode (the default) reports `NON_STATIONARY` correctly. | Misleading diagnostic in non-strict use | `results/m2.1/verification/matrices_7349a3c.json` → `LAB-M2-012` | Decision Q-1 (M2.1 maintenance revision) |
+| LIM-78 | V-2: the cross-platform comparator does not cross-check the method revisions in `environment.json` against the report; the report's own embedded revisions are checked. | An inconsistent environment file can pass | `results/m2.1/verification/comparator_7349a3c.json` | Decision Q-2 |
+
 ## Open: environment and reproducibility
 
 | ID | Limitation | Impact | Evidence | Closure |

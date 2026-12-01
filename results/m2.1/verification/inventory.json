@@ -1,0 +1,2819 @@
+{
+ "head": "a28c4972431392d3d1435f75cb6c395aa594536a",
+ "baseline": "7349a3cfeae556eaab136eb15af413d25dab8e02",
+ "commits_after_baseline": [
+  {
+   "commit": "cf27cfcb0b8767085afcd673949ad4ff306f6d62",
+   "date": "2026-12-01T00:30:27+00:00",
+   "subject": "CI evidence: run 46544972242 for 7349a3c (success/success) [skip ci]",
+   "files": 54,
+   "categories": [
+    "generated evidence"
+   ],
+   "touches_source": false
+  },
+  {
+   "commit": "7e2070371702822b2221e01a7bb9db6dc348d028",
+   "date": "2026-12-01T00:34:51+00:00",
+   "subject": "M2.1 final corrective-action disposition report (LAB-M2-011..014)",
+   "files": 4,
+   "categories": [
+    "documentation",
+    "generated evidence"
+   ],
+   "touches_source": false
+  },
+  {
+   "commit": "dbfd97758b11707fa8b489ffd1bc858bb552acdd",
+   "date": "2026-12-01T01:22:56+00:00",
+   "subject": "M2.1 formal acceptance archived; immutable M2.1 baseline established",
+   "files": 8,
+   "categories": [
+    "documentation",
+    "scripts",
+    "tests"
+   ],
+   "touches_source": false
+  },
+  {
+   "commit": "4ae5dcd50d939c7296ad952f11ea26727999fad3",
+   "date": "2026-12-01T02:51:13+00:00",
+   "subject": "M2.2: secondary-path and residual-echo analysis (impulse.secondary-paths r1), candidate configuration 5.0.0",
+   "files": 13,
+   "categories": [
+    "CI workflows",
+    "configuration",
+    "lab cases (fixtures)",
+    "production source",
+    "scripts",
+    "tests"
+   ],
+   "touches_source": true
+  },
+  {
+   "commit": "4999d69721eb852f19de50f5949cf04e5417352b",
+   "date": "2026-12-01T02:52:40+00:00",
+   "subject": "LAB-M2-015: baseline evidence check reads committed content, not CI workspace output",
+   "files": 2,
+   "categories": [
+    "scripts",
+    "tests"
+   ],
+   "touches_source": false
+  },
+  {
+   "commit": "bcbada3f5b41d309ba82466e551820443d3f7e3c",
+   "date": "2026-12-01T03:42:34+00:00",
+   "subject": "M2.2 calibration findings F-M2.2-1..3 (before the freeze); statistics script with pre-registered criteria",
+   "files": 8,
+   "categories": [
+    "configuration",
+    "generated evidence",
+    "lab cases (fixtures)",
+    "production source",
+    "scripts",
+    "tests"
+   ],
+   "touches_source": true
+  },
+  {
+   "commit": "1bd7993274808f98c863543f69eafaa5339fd3c6",
+   "date": "2026-12-01T04:06:44+00:00",
+   "subject": "M2.2 calibration finding F-M2.2-4 (main-path leakage); mutation family redesigned; mathematics section",
+   "files": 5,
+   "categories": [
+    "documentation",
+    "generated evidence",
+    "production source",
+    "scripts",
+    "tests"
+   ],
+   "touches_source": true
+  },
+  {
+   "commit": "ece4cb79017cd4406262c424708533e884a1e431",
+   "date": "2026-12-01T10:15:02+00:00",
+   "subject": "M2.2 final calibration (run 3) and documentation before the freeze",
+   "files": 7,
+   "categories": [
+    "configuration",
+    "documentation",
+    "generated evidence",
+    "scripts"
+   ],
+   "touches_source": true
+  },
+  {
+   "commit": "3186c7699c3adf25abf301b265c704418ba247fc",
+   "date": "2026-12-01T10:15:28+00:00",
+   "subject": "M2.2 freeze: thresholds, configuration 5.0.0, analyzer, fixtures, seeds and criteria frozen before the held-out set",
+   "files": 2,
+   "categories": [
+    "generated evidence",
+    "tests"
+   ],
+   "touches_source": false
+  },
+  {
+   "commit": "dd039f7de5a82ea5b460ac484e3c15ac9b5285c3",
+   "date": "2026-12-01T10:29:27+00:00",
+   "subject": "M2.2 held-out validation (run once, frozen code); governance: documents 9 and 10, register rows 8 and 9",
+   "files": 4,
+   "categories": [
+    "documentation",
+    "generated evidence"
+   ],
+   "touches_source": false
+  },
+  {
+   "commit": "8eab3f48b1815d2bde4e6ac6079f3934eac06e5b",
+   "date": "2026-12-01T10:41:49+00:00",
+   "subject": "M2.2 evidence package: failed-case replay, limitations, test inventory, completion report [evidence]",
+   "files": 7,
+   "categories": [
+    "documentation",
+    "generated evidence",
+    "scripts"
+   ],
+   "touches_source": false
+  },
+  {
+   "commit": "9373c55bc33c8f9933c253fd67248c047e0dbe8d",
+   "date": "2026-12-01T10:52:44+00:00",
+   "subject": "CI evidence: run 46629162522 for 8eab3f4 (success/success) [skip ci]",
+   "files": 66,
+   "categories": [
+    "generated evidence"
+   ],
+   "touches_source": false
+  },
+  {
+   "commit": "a28c4972431392d3d1435f75cb6c395aa594536a",
+   "date": "2026-12-01T10:53:49+00:00",
+   "subject": "M2.2 completion report: cross-platform evidence of run 46629162522 (evidence 9373c55)",
+   "files": 1,
+   "categories": [
+    "documentation"
+   ],
+   "touches_source": false
+  }
+ ],
+ "commits_final_corrective_range": [
+  {
+   "commit": "6a544c4333cccd1fd4e2fed52d15242d53a4f3f9",
+   "date": "2026-11-30T22:25:25+00:00",
+   "subject": "CI evidence: run 46525839776 for 420ac01 (success/success) [skip ci]",
+   "files": 54,
+   "categories": [
+    "generated evidence"
+   ],
+   "touches_source": false
+  },
+  {
+   "commit": "18327477295b2d3621ef83705db881a0e2b4e203",
+   "date": "2026-11-30T22:27:32+00:00",
+   "subject": "M2.1 response to D7, D8 and E1-E4: report, qualification evidence, M1 equivalence",
+   "files": 5,
+   "categories": [
+    "documentation",
+    "generated evidence",
+    "scripts"
+   ],
+   "touches_source": false
+  },
+  {
+   "commit": "7fb37939164a89ff3050833b4f105a32a43da29e",
+   "date": "2026-12-01T00:18:13+00:00",
+   "subject": "M2.1 final corrections LAB-M2-011..014 and M2.2 plan (documentation only) [evidence]",
+   "files": 15,
+   "categories": [
+    "documentation",
+    "generated evidence",
+    "lab cases (fixtures)",
+    "production source",
+    "scripts",
+    "tests"
+   ],
+   "touches_source": true
+  },
+  {
+   "commit": "a55c354f65d4934f68ea84eca5e71d21a3a04271",
+   "date": "2026-12-01T00:23:37+00:00",
+   "subject": "CI evidence: run 46544081348 for 7fb3793 (failure/failure) [skip ci]",
+   "files": 50,
+   "categories": [
+    "generated evidence"
+   ],
+   "touches_source": false
+  },
+  {
+   "commit": "7349a3cfeae556eaab136eb15af413d25dab8e02",
+   "date": "2026-12-01T00:24:38+00:00",
+   "subject": "LAB-TF-040: make the exact-boundary checks rounding-independent (macOS CI) [evidence]",
+   "files": 2,
+   "categories": [
+    "lab cases (fixtures)",
+    "tests"
+   ],
+   "touches_source": true
+  }
+ ],
+ "file_inventory_baseline": {
+  "CI workflows": {
+   "count": 3,
+   "files": [
+    {
+     "path": ".github/dependabot.yml",
+     "blob": "e1498c53bea79f0867720dfb1e17bb7d13ec6b08"
+    },
+    {
+     "path": ".github/workflows/locks.yml",
+     "blob": "66f670f09dc0e19d6cd7adf18c9735aa7ea0ad9d"
+    },
+    {
+     "path": ".github/workflows/m1-ci.yml",
+     "blob": "6a4213ea2e02e58980b86c5919b66939de4e8f9b"
+    }
+   ]
+  },
+  "build and metadata": {
+   "count": 9,
+   "files": [
+    {
+     "path": ".gitignore",
+     "blob": "9c640b078a9ccbaa38c4b954cd5279a9d29ad168"
+    },
+    {
+     "path": ".python-version",
+     "blob": "67d7dc5576361cd612c0359023f8f29468dd6b5b"
+    },
+    {
+     "path": "LICENSE",
+     "blob": "3951d445ec6773b8701e967f7ce12eb8a0df8db0"
+    },
+    {
+     "path": "pyproject.toml",
+     "blob": "76fe5185621dc4d563eab165f595757e67dc26dc"
+    },
+    {
+     "path": "requirements/dev.in",
+     "blob": "009755248c685352c7b51f8420af1d116cce07d0"
+    },
+    {
+     "path": "requirements/dev.lock.txt",
+     "blob": "8ce96e13f028ae9869ff390b3c6e334f45661830"
+    },
+    {
+     "path": "requirements/lock-metadata.json",
+     "blob": "ad93ee02eddb23a2e3fbc294288e8039b3259576"
+    },
+    {
+     "path": "requirements/runtime.in",
+     "blob": "c383811d3fba346796d2a42600af728b00cb01e6"
+    },
+    {
+     "path": "requirements/runtime.lock.txt",
+     "blob": "6668244fa85c89dfa12bb08f3921d72af17ea6b7"
+    }
+   ]
+  },
+  "configuration": {
+   "count": 6,
+   "files": [
+    {
+     "path": "src/dsp_lab/configs/approvals.json",
+     "blob": "bae0cea4d02097b017e3f0cb58bc8ffeb7e13ba3"
+    },
+    {
+     "path": "src/dsp_lab/configs/index.json",
+     "blob": "c4c1a428722fced00b05d3252e5d50792cc158b1"
+    },
+    {
+     "path": "src/dsp_lab/configs/measurement-config-1.0.0.json",
+     "blob": "ece086e119faead937035b51f9f4a43e47715b38"
+    },
+    {
+     "path": "src/dsp_lab/configs/measurement-config-2.0.0.json",
+     "blob": "83ff34ccce087683c4ca985604487bdf16d74bbc"
+    },
+    {
+     "path": "src/dsp_lab/configs/measurement-config-3.0.0.json",
+     "blob": "36919d1d0bab9a4ca8ae6ea17469bef0fb7c88be"
+    },
+    {
+     "path": "src/dsp_lab/configs/measurement-config-4.0.0.json",
+     "blob": "6a65438c764d90cace905b0a8077d2c71cf579b0"
+    }
+   ]
+  },
+  "documentation": {
+   "count": 39,
+   "files": [
+    {
+     "path": "AGENTS.md",
+     "blob": "622ee09ca11ab1f9b62e105bc1183043d6bb52b9"
+    },
+    {
+     "path": "CLAUDE.md",
+     "blob": "3c3cdb9d64e7e535328ce614469ca8dc5ebcdb66"
+    },
+    {
+     "path": "README.md",
+     "blob": "6e988cf84699fd6bbc851e2323451e9838e91b5a"
+    },
+    {
+     "path": "docs/ACCEPTANCE_CRITERIA.md",
+     "blob": "d5f501f59df36b8d3a46f434040562028696221b"
+    },
+    {
+     "path": "docs/CHANGELOG.md",
+     "blob": "db93bb48342899f53ae655709423d21d76461c67"
+    },
+    {
+     "path": "docs/DEPENDENCY_MANAGEMENT.md",
+     "blob": "f560dfed52ab02e1c2d8b45f495262685dfff95e"
+    },
+    {
+     "path": "docs/DSP_TESTING_STANDARDS.md",
+     "blob": "7c67e318423e70f6058af8c88e9df0bfd31c3c35"
+    },
+    {
+     "path": "docs/IMPLEMENTATION_ROADMAP.md",
+     "blob": "0a299540f654598c5c6ef6b96fd87eaf0ada3297"
+    },
+    {
+     "path": "docs/LIMITATIONS_REGISTER.md",
+     "blob": "0d2bcdd736d4eeed1012664bf8e71c76b3786b81"
+    },
+    {
+     "path": "docs/M1_PLAN.md",
+     "blob": "bb79f58405fb606b48ed6934315c9d2644cc3bcf"
+    },
+    {
+     "path": "docs/M2_2_IMPLEMENTATION_PLAN.md",
+     "blob": "180999be67b52dc8b7b28762aa8f91a925acb50c"
+    },
+    {
+     "path": "docs/M2_BACKLOG.md",
+     "blob": "85644901633fb3117314d2d1a94821c9c8ebde2e"
+    },
+    {
+     "path": "docs/M2_IMPLEMENTATION_PLAN.md",
+     "blob": "6b643d755abede29ff76f01fd41bafbf7f566643"
+    },
+    {
+     "path": "docs/MASTER_SPECIFICATION.md",
+     "blob": "8b4db5f8c490611071ca9c4f650dfcfce7259087"
+    },
+    {
+     "path": "docs/MEASUREMENT_CONFIGURATION.md",
+     "blob": "f01b8965494d627834d81cf698d9111d0e21fe95"
+    },
+    {
+     "path": "docs/MEASUREMENT_MATHEMATICS.md",
+     "blob": "4ed2bd33868d202655553345ec8c5041c2ec310d"
+    },
+    {
+     "path": "docs/PLUGIN_INTEGRATION.md",
+     "blob": "b5ece2c97c7e915c1e5d5f26657544f0d9876baa"
+    },
+    {
+     "path": "docs/RESEARCH_LIBRARY.md",
+     "blob": "7cf7e17706e8e9259fa3372caeedf8e0d7704775"
+    },
+    {
+     "path": "docs/TEST_INVENTORY.md",
+     "blob": "14326d901f1cfadf885b41255c111ba92f261b15"
+    },
+    {
+     "path": "docs/THIRD_PARTY_LICENSES.md",
+     "blob": "d20b8bbecf7d2bf6ffb94fcac58b09d1f49295f7"
+    },
+    {
+     "path": "docs/VALIDATION_PROTOCOL.md",
+     "blob": "6c61a8135df5dae56970f3ff2575024a35f2c240"
+    },
+    {
+     "path": "docs/governance/ENGINEERING_APPROVALS.md",
+     "blob": "0b8a99bfe17025f91128976afc103c9259e82e45"
+    },
+    {
+     "path": "docs/governance/OWNER_DECISIONS.md",
+     "blob": "c7c5a6c3dff23de01ae6c6bd9c315dd5a85df662"
+    },
+    {
+     "path": "docs/governance/REPOSITORY_SETTINGS.md",
+     "blob": "d94b8a6ed2fd59c63e67b8cc63fe6c33c08a6055"
+    },
+    {
+     "path": "docs/governance/branch-protection-main.json",
+     "blob": "cae577f6dcb8368d6e8fd888630239eaf975f600"
+    },
+    {
+     "path": "docs/governance/reviews/2026-11-30_1_M1_INDEPENDENT_ENGINEERING_REVIEW.txt",
+     "blob": "360fb0090c2c073f6f508e6f543f0ec80398e99d"
+    },
+    {
+     "path": "docs/governance/reviews/2026-11-30_2_M1_ACCEPTANCE_RESPONSE.txt",
+     "blob": "d164282469c7a45ecd83628cb3383642b1101e70"
+    },
+    {
+     "path": "docs/governance/reviews/2026-11-30_3_M1_FORMAL_ACCEPTANCE_OWNER_DECISIONS_M2_SPECIFICATION.txt",
+     "blob": "de24efe75952ac7043acf16020658073b73564d5"
+    },
+    {
+     "path": "docs/governance/reviews/2026-11-30_4_M2_1_INDEPENDENT_REVIEW_CORRECTIVE_ACTIONS.txt",
+     "blob": "b0d62d3e84aa220bf227ef093a826776330c0dae"
+    },
+    {
+     "path": "docs/governance/reviews/2026-11-30_5_OWNER_DECISIONS_D7_D8_ENGINEERING_DIRECTION_E1_E4.txt",
+     "blob": "1806feca04e228700a680d5e854f9621f0e32fd7"
+    },
+    {
+     "path": "docs/governance/reviews/2026-11-30_6_OWNER_APPROVAL_CONFIGURATION_4_0_0.txt",
+     "blob": "731845072cd75032aea360e129f1e8a52f9e1189"
+    },
+    {
+     "path": "docs/governance/reviews/2026-12-01_7_M2_1_ACCEPTANCE_REVIEW_FINAL_DIRECTION.txt",
+     "blob": "180b453a9b3de87d9ebf4b2c1cd242ab842e415f"
+    },
+    {
+     "path": "docs/reports/M1_CLOSURE_REPORT.md",
+     "blob": "94297a86fe7e2343e3be01f5c7ade1a54be33abf"
+    },
+    {
+     "path": "docs/reports/M1_COMPLETION_REPORT.md",
+     "blob": "e996acc79433b8f9b2dcdd11f4ea39742c61775c"
+    },
+    {
+     "path": "docs/reports/M1_FINAL_ACCEPTANCE_REPORT.md",
+     "blob": "d740042b02f4703b872f1d5b0ec03136e357c7a1"
+    },
+    {
+     "path": "docs/reports/M1_INDEPENDENT_REVIEW_RESPONSE.md",
+     "blob": "299411cf2d8425ee6cf0d2ab71a6059c297dd181"
+    },
+    {
+     "path": "docs/reports/M2_1_COMPLETION_REPORT.md",
+     "blob": "e109a2bcff59ae7579fed7e8685f4021c4b96cfc"
+    },
+    {
+     "path": "docs/reports/M2_1_CORRECTIVE_ACTION_REPORT.md",
+     "blob": "b1a71aaadc069f1fb7f1983a01514b2aa6fece5e"
+    },
+    {
+     "path": "docs/reports/M2_1_ENGINEERING_DIRECTION_RESPONSE.md",
+     "blob": "b96c23005e1e8c6e1a18ceca7bb958f921445e55"
+    }
+   ]
+  },
+  "generated evidence": {
+   "count": 564,
+   "files": [],
+   "note": "listed by count only; see docs/governance/baselines/M2_1_BASELINE_MANIFEST.json"
+  },
+  "lab cases (fixtures)": {
+   "count": 3,
+   "files": [
+    {
+     "path": "src/dsp_lab/runner/cases.py",
+     "blob": "c460a4212609f46debc7f6a0b935d5aced81dabf"
+    },
+    {
+     "path": "src/dsp_lab/runner/cases_m2_1.py",
+     "blob": "85db1a3b0dc959b8338c8b4db66f0b40ba739b41"
+    },
+    {
+     "path": "src/dsp_lab/runner/cases_m2_1_ca.py",
+     "blob": "d290d7da5e4cffec072a37c39c62d5237dd6bba2"
+    }
+   ]
+  },
+  "production source": {
+   "count": 26,
+   "files": [
+    {
+     "path": "src/dsp_lab/__init__.py",
+     "blob": "dda8b43ebd0f2c6435589114bce25cfe5e4f5d5a"
+    },
+    {
+     "path": "src/dsp_lab/__main__.py",
+     "blob": "a13aaa3fdbe0954a53346c556f6e24c2b8cf07a5"
+    },
+    {
+     "path": "src/dsp_lab/analysis/__init__.py",
+     "blob": "50cb1b17a60d43918acb05bb280ab2f420d37a8b"
+    },
+    {
+     "path": "src/dsp_lab/analysis/distortion.py",
+     "blob": "70fed1d6501cee053c4c200b72b94d798ad73bcc"
+    },
+    {
+     "path": "src/dsp_lab/analysis/frequency.py",
+     "blob": "506dedac276643d71283a96136bff84d81ead6bc"
+    },
+    {
+     "path": "src/dsp_lab/analysis/fundamental.py",
+     "blob": "f114a28c268599e1364c4add594b559d2db18c54"
+    },
+    {
+     "path": "src/dsp_lab/analysis/impulse.py",
+     "blob": "a7584bba0c05399862a6e4c619a886747a0bd1bd"
+    },
+    {
+     "path": "src/dsp_lab/analysis/latency.py",
+     "blob": "d9300fa420fc66351bdace1d94ae1d7312b89980"
+    },
+    {
+     "path": "src/dsp_lab/analysis/levels.py",
+     "blob": "b6a1f89ca45af81a1ef162c4d6df3c593cd7734d"
+    },
+    {
+     "path": "src/dsp_lab/analysis/linearity.py",
+     "blob": "fdc5db2ef6bbeeb66664b722702c9a86ee07eb69"
+    },
+    {
+     "path": "src/dsp_lab/analysis/spectrum.py",
+     "blob": "14e01e662ea535d0ab98b8dd92e5bed7ea7fcaa9"
+    },
+    {
+     "path": "src/dsp_lab/analysis/transfer.py",
+     "blob": "3d388817f2ed542f40290fd9b56e9cd70dbcc3a6"
+    },
+    {
+     "path": "src/dsp_lab/analysis/validation.py",
+     "blob": "f790ff9bf987db7becec2c477b0755ba7782a0af"
+    },
+    {
+     "path": "src/dsp_lab/cli.py",
+     "blob": "b26d4fdc78f89a189bc95801c422eb9687d83fac"
+    },
+    {
+     "path": "src/dsp_lab/config.py",
+     "blob": "593e9d806de4370af608b5a63aa266abaeaeb384"
+    },
+    {
+     "path": "src/dsp_lab/errors.py",
+     "blob": "c3b46d7cc9af574bf94411c7fd1f989e33e391fc"
+    },
+    {
+     "path": "src/dsp_lab/io.py",
+     "blob": "c8da710bf20ebe03a63ab0689aece510cf192c7b"
+    },
+    {
+     "path": "src/dsp_lab/reporting/__init__.py",
+     "blob": "381893070b7ee6edcb3d70b4d223802c0fc7d64c"
+    },
+    {
+     "path": "src/dsp_lab/reporting/html.py",
+     "blob": "afa0aae33cd5f654d9c8826de19126e18c9a1b54"
+    },
+    {
+     "path": "src/dsp_lab/reporting/report.py",
+     "blob": "1d6f3e02b55c4f604125ea3946486807577e26a2"
+    },
+    {
+     "path": "src/dsp_lab/runner/__init__.py",
+     "blob": "de120c2098782d0b039781d8b61a534aef9883df"
+    },
+    {
+     "path": "src/dsp_lab/runner/analyse.py",
+     "blob": "3203c502ef26b88697987034abbde6c64ec9bfdc"
+    },
+    {
+     "path": "src/dsp_lab/runner/framework.py",
+     "blob": "5c59a0b73269ff7921ab7d91412b7c5ef4dab38f"
+    },
+    {
+     "path": "src/dsp_lab/runner/policy.py",
+     "blob": "7b37fb8b1096ca580f7318de0af97ac8c30e9d4c"
+    },
+    {
+     "path": "src/dsp_lab/runner/selftest.py",
+     "blob": "ac40e1de70f580de0d0c02e91cae545f6fb41dfc"
+    },
+    {
+     "path": "src/dsp_lab/runner/transfer_cmd.py",
+     "blob": "9d0be89b740aa4d78160991e3966ef9f5ff9c2f9"
+    }
+   ]
+  },
+  "reference implementations": {
+   "count": 3,
+   "files": [
+    {
+     "path": "src/dsp_lab/reference/__init__.py",
+     "blob": "90a4ffa85e5b716b48d038f7c814e624f636abb0"
+    },
+    {
+     "path": "src/dsp_lab/reference/analytic.py",
+     "blob": "5822a92e81c6c31579f00fcb3b24f0e59e2c0601"
+    },
+    {
+     "path": "src/dsp_lab/reference/transfer.py",
+     "blob": "fcb35f39b296bed4716aa422f12e06d3afdcccc4"
+    }
+   ]
+  },
+  "schemas": {
+   "count": 2,
+   "files": [
+    {
+     "path": "schemas/archive/dsp-lab-report-1.schema.json",
+     "blob": "b49b40d8de5367bda9c639bf058f09c843e28d35"
+    },
+    {
+     "path": "schemas/dsp-lab-report.schema.json",
+     "blob": "597ff832af4f56b9e7e99dd7ca2bdd968bdcd984"
+    }
+   ]
+  },
+  "scripts": {
+   "count": 22,
+   "files": [
+    {
+     "path": "scripts/bootstrap.ps1",
+     "blob": "7a0f0273ea8e7d3e0153bcd2f2d2b6095f7e6952"
+    },
+    {
+     "path": "scripts/bootstrap.sh",
+     "blob": "b557812f745af071b6a9990b47f2fdefe982b9ec"
+    },
+    {
+     "path": "scripts/check_python.py",
+     "blob": "381438c00dcc3984b4a8efe572ac83171c6eec9c"
+    },
+    {
+     "path": "scripts/deps/check_locks.py",
+     "blob": "ea826a5203d16afb3fbf04ec2fc0f76ca680d320"
+    },
+    {
+     "path": "scripts/deps/generate_hashed_locks.py",
+     "blob": "5b8592360bd9adee2b70ed31075350447aec1071"
+    },
+    {
+     "path": "scripts/deps/license_inventory.py",
+     "blob": "0a09df7534a5470c9d87f8c57c19f6c16774e78f"
+    },
+    {
+     "path": "scripts/review/characterize_band_power.py",
+     "blob": "31d60935ccb1e0df34a5afcd23258dca95ba76ab"
+    },
+    {
+     "path": "scripts/review/compare_lab_checks.py",
+     "blob": "294e058f7a20152532c60744d479bc8c5c31be51"
+    },
+    {
+     "path": "scripts/review/compare_platforms.py",
+     "blob": "c63c3a2d574f5cb270bb65de9bff42436752af76"
+    },
+    {
+     "path": "scripts/review/m2_1_accuracy.py",
+     "blob": "b8123ddc9c0b36249219c6a0cf5071bc183cdfc0"
+    },
+    {
+     "path": "scripts/review/m2_1_case_diff.py",
+     "blob": "b2e11e4ba228b4a90845dbe5b7dd5f4d70e00eed"
+    },
+    {
+     "path": "scripts/review/m2_1_corrective_reproduction.py",
+     "blob": "a437a41fd1b113e89fce0dc0fbdb4adca9d6120b"
+    },
+    {
+     "path": "scripts/review/m2_1_final_reproduction.py",
+     "blob": "a2df8f4ac9b6ccd372a28679a8b4b20fc2fe0048"
+    },
+    {
+     "path": "scripts/review/m2_1_notch_grid_probe.py",
+     "blob": "6489ca1808a100b1618368c33aac47def1fa8d98"
+    },
+    {
+     "path": "scripts/review/m2_1_plots.py",
+     "blob": "50ab33c5d5a3dd3ca9b02298eb3be5a2d60c813d"
+    },
+    {
+     "path": "scripts/review/m2_1_qualification_evidence.py",
+     "blob": "ec190751dbbad7540f1b4f582b208e664e4b785f"
+    },
+    {
+     "path": "scripts/review/pre_config_equivalence.py",
+     "blob": "8a00fed77e16c359d56181f5473af5eaca01a86c"
+    },
+    {
+     "path": "scripts/review/reproduce_review_findings.py",
+     "blob": "e75d89244396096c8f67c481e007ebb19c388917"
+    },
+    {
+     "path": "scripts/review/test_inventory.py",
+     "blob": "ff2c174a374e91a18baf70038564d08bcedab796"
+    },
+    {
+     "path": "scripts/run_m1_checks.ps1",
+     "blob": "a93de2beff1ac0a8918872cf882686c026fc9594"
+    },
+    {
+     "path": "scripts/run_m1_checks.sh",
+     "blob": "e3d6c09e95378a7e36a6344ac0d004fece5c1874"
+    },
+    {
+     "path": "scripts/validate_lab_to_markdown.py",
+     "blob": "55747f0680b29fca24bf34099267d0632038b894"
+    }
+   ]
+  },
+  "stimulus generators / mock processors": {
+   "count": 4,
+   "files": [
+    {
+     "path": "src/dsp_lab/signals/__init__.py",
+     "blob": "2b7ca646c84e510c62c4d4f696686cfa3254daa2"
+    },
+    {
+     "path": "src/dsp_lab/signals/defects.py",
+     "blob": "ed8f4287b8cd31755b9fc55e58da6acfccca2867"
+    },
+    {
+     "path": "src/dsp_lab/signals/generators.py",
+     "blob": "f12e6fb4ab9b6854baad8fa3ac8e39490d73742d"
+    },
+    {
+     "path": "src/dsp_lab/signals/processors.py",
+     "blob": "eb525f481f01c96480c170532c1100ef805d3089"
+    }
+   ]
+  },
+  "tests": {
+   "count": 28,
+   "files": [
+    {
+     "path": "tests/analytic/test_band_power_edges.py",
+     "blob": "45d66d4be115bcf83fa80cc78dd18c78e22680df"
+    },
+    {
+     "path": "tests/analytic/test_band_power_endpoints.py",
+     "blob": "16cf308087f810249da358c34b0344c8b3338651"
+    },
+    {
+     "path": "tests/analytic/test_fundamental_inference.py",
+     "blob": "4916af24e8ee3cbc91faea3adfb6b9c177f31511"
+    },
+    {
+     "path": "tests/analytic/test_lab_registry_analytic.py",
+     "blob": "088161b08e2d09cfa14ea7112826991ecbd43d4c"
+    },
+    {
+     "path": "tests/analytic/test_measurement_config.py",
+     "blob": "c783113686125385908cf06866b45abc6ede219a"
+    },
+    {
+     "path": "tests/analytic/test_reference_independence.py",
+     "blob": "2aed78fb0d3a4b4bd9876e7e738bea564fd3e030"
+    },
+    {
+     "path": "tests/analytic/test_reference_selfcheck.py",
+     "blob": "fe0d5c1ef0194543085c9a3e9a22a3153909dab2"
+    },
+    {
+     "path": "tests/analytic/test_thd_order_limit.py",
+     "blob": "394cc8ae3648150aa72307af05fad06968fed2e7"
+    },
+    {
+     "path": "tests/analytic/test_transfer_reference.py",
+     "blob": "67f6e5b771a7e3cb8161faf9098b55371d549be6"
+    },
+    {
+     "path": "tests/conftest.py",
+     "blob": "589c397f6c02fc8fc72ab281999bd966861191fe"
+    },
+    {
+     "path": "tests/integration/test_cli.py",
+     "blob": "781a7160f8a72537d3542944f445176277002418"
+    },
+    {
+     "path": "tests/integration/test_compare_platforms.py",
+     "blob": "b72c6422650ed1028f556d0aed83868bc9bdaa74"
+    },
+    {
+     "path": "tests/integration/test_config_cli.py",
+     "blob": "fbbf1cef7ccb49c09f4eeae2cc519bd4c4b24ac3"
+    },
+    {
+     "path": "tests/integration/test_dependency_locks.py",
+     "blob": "0d43e9e52c9370c1c8943e5ce4468f9c51894eae"
+    },
+    {
+     "path": "tests/integration/test_dsp_id_audit.py",
+     "blob": "c4eabbc9a02ac2f33fbeb11a90560c72822e84d1"
+    },
+    {
+     "path": "tests/integration/test_exit_codes.py",
+     "blob": "18662cd94ceb2aa4a782505f14af372e18d520f4"
+    },
+    {
+     "path": "tests/integration/test_io_and_signals.py",
+     "blob": "9ef74031abe3267e6c79f88c079d28c1b932ed0f"
+    },
+    {
+     "path": "tests/integration/test_transfer_cli.py",
+     "blob": "36808bec0672db11dac9ae91ac002017c818e9bd"
+    },
+    {
+     "path": "tests/integration/test_transfer_cli_corrective.py",
+     "blob": "efe7947d4e6a6dffd762ed90edfa557fc65e34c0"
+    },
+    {
+     "path": "tests/negative/test_analyzer_mutations.py",
+     "blob": "8a1923356d1ec10f8f7f339b57754e290ec7a6bc"
+    },
+    {
+     "path": "tests/negative/test_corrective_mutations.py",
+     "blob": "09f4881019bf4e63fadd7e70e0ca5049c201282f"
+    },
+    {
+     "path": "tests/negative/test_defective_signals.py",
+     "blob": "53bc06e19ac7550cba0459f2aaa118b2b6627b98"
+    },
+    {
+     "path": "tests/negative/test_e2_e3_thresholds.py",
+     "blob": "9722683d8e5a4996526a8c075ea66a920e6e23dd"
+    },
+    {
+     "path": "tests/negative/test_final_corrections.py",
+     "blob": "62d84a26fb50f72cfe27abda017592167866efaa"
+    },
+    {
+     "path": "tests/negative/test_fit_conditioning.py",
+     "blob": "2d69c598b292c12c1eb849737a4fca6fed6c5b61"
+    },
+    {
+     "path": "tests/negative/test_lab_registry_negative.py",
+     "blob": "4ade521d410dad26356613e6c0acdd61cce43b2b"
+    },
+    {
+     "path": "tests/negative/test_latency_validity.py",
+     "blob": "4eaa7e7db7bf440c0d3af277ebf6b038c4debb6e"
+    },
+    {
+     "path": "tests/negative/test_transfer_mutations.py",
+     "blob": "f90fe32087a93fd62ada89094154567df9cffbfa"
+    }
+   ]
+  }
+ },
+ "methods": {
+  "baseline": {
+   "distortion.harmonic-ls": {
+    "file": "src/dsp_lab/analysis/distortion.py",
+    "revision": 1
+   },
+   "frequency.weighted-vp-sine-fit": {
+    "file": "src/dsp_lab/analysis/frequency.py",
+    "revision": 1
+   },
+   "fundamental.harmonic-comb": {
+    "file": "src/dsp_lab/analysis/fundamental.py",
+    "revision": 1
+   },
+   "impulse.response": {
+    "file": "src/dsp_lab/analysis/impulse.py",
+    "revision": 3
+   },
+   "latency.xcorr-phase-slope": {
+    "file": "src/dsp_lab/analysis/latency.py",
+    "revision": 1
+   },
+   "levels": {
+    "file": "src/dsp_lab/analysis/levels.py",
+    "revision": 1
+   },
+   "transfer.linearity-assessment": {
+    "file": "src/dsp_lab/analysis/linearity.py",
+    "revision": 2
+   },
+   "spectrum": {
+    "file": "src/dsp_lab/analysis/spectrum.py",
+    "revision": 1
+   },
+   "transfer.h-estimate": {
+    "file": "src/dsp_lab/analysis/transfer.py",
+    "revision": 4
+   },
+   "integrity": {
+    "file": "src/dsp_lab/analysis/validation.py",
+    "revision": 1
+   }
+  },
+  "head": {
+   "distortion.harmonic-ls": {
+    "file": "src/dsp_lab/analysis/distortion.py",
+    "revision": 1
+   },
+   "frequency.weighted-vp-sine-fit": {
+    "file": "src/dsp_lab/analysis/frequency.py",
+    "revision": 1
+   },
+   "fundamental.harmonic-comb": {
+    "file": "src/dsp_lab/analysis/fundamental.py",
+    "revision": 1
+   },
+   "impulse.response": {
+    "file": "src/dsp_lab/analysis/impulse.py",
+    "revision": 3
+   },
+   "latency.xcorr-phase-slope": {
+    "file": "src/dsp_lab/analysis/latency.py",
+    "revision": 1
+   },
+   "levels": {
+    "file": "src/dsp_lab/analysis/levels.py",
+    "revision": 1
+   },
+   "transfer.linearity-assessment": {
+    "file": "src/dsp_lab/analysis/linearity.py",
+    "revision": 2
+   },
+   "impulse.secondary-paths": {
+    "file": "src/dsp_lab/analysis/secondary.py",
+    "revision": 1
+   },
+   "spectrum": {
+    "file": "src/dsp_lab/analysis/spectrum.py",
+    "revision": 1
+   },
+   "transfer.h-estimate": {
+    "file": "src/dsp_lab/analysis/transfer.py",
+    "revision": 4
+   },
+   "integrity": {
+    "file": "src/dsp_lab/analysis/validation.py",
+    "revision": 1
+   }
+  }
+ },
+ "test_inventory_counts": {
+  "M1 accepted (fc6cf25)": {
+   "pytest_functions": 137,
+   "lab_cases": 65
+  },
+  "M2.1 conditional (420ac01)": {
+   "pytest_functions": 226,
+   "lab_cases": 114
+  },
+  "M2.1 baseline (7349a3c)": {
+   "pytest_functions": 242,
+   "lab_cases": 117
+  },
+  "current HEAD": {
+   "pytest_functions": 279,
+   "lab_cases": 145
+  }
+ },
+ "test_inventory_diffs": {
+  "M1 accepted (fc6cf25) -> M2.1 conditional (420ac01)": {
+   "pytest_functions": {
+    "added": [
+     "tests/analytic/test_measurement_config.py::test_2_0_0_carries_all_owner_005_profiles_without_new_targets",
+     "tests/analytic/test_measurement_config.py::test_approval_for_different_content_is_rejected",
+     "tests/analytic/test_measurement_config.py::test_config_2_0_0_is_a_strict_superset_of_1_0_0",
+     "tests/analytic/test_measurement_config.py::test_config_3_0_0_approval_is_recorded_and_earlier_approvals_are_unchanged",
+     "tests/analytic/test_measurement_config.py::test_config_3_0_0_is_a_strict_superset_of_2_0_0",
+     "tests/analytic/test_measurement_config.py::test_config_4_0_0_is_a_strict_superset_of_3_0_0",
+     "tests/analytic/test_measurement_config.py::test_config_4_0_0_owner_authorisation_is_recorded",
+     "tests/analytic/test_measurement_config.py::test_corrective_keys_are_required_only_from_major_3",
+     "tests/analytic/test_measurement_config.py::test_default_configuration_is_4_0_0_and_earlier_versions_still_load",
+     "tests/analytic/test_measurement_config.py::test_e2_e3_keys_are_required_only_from_major_4",
+     "tests/analytic/test_measurement_config.py::test_out_of_range_transfer_validity_is_rejected",
+     "tests/analytic/test_measurement_config.py::test_owner_approval_is_recorded_without_touching_the_released_configuration",
+     "tests/analytic/test_measurement_config.py::test_owner_approval_of_2_0_0_is_recorded_without_touching_the_released_configuration",
+     "tests/analytic/test_measurement_config.py::test_transfer_keys_are_required_from_major_version_2_only",
+     "tests/analytic/test_transfer_reference.py::test_aperiodic_estimate_refuses_short_dft_and_short_capture",
+     "tests/analytic/test_transfer_reference.py::test_coefficient_and_pole_zero_forms_agree",
+     "tests/analytic/test_transfer_reference.py::test_cross_spectral_averaging_matches_scipy_welch_and_csd",
+     "tests/analytic/test_transfer_reference.py::test_direct_impulse_requires_a_single_impulse",
+     "tests/analytic/test_transfer_reference.py::test_first_order_closed_forms_equal_coefficient_forms",
+     "tests/analytic/test_transfer_reference.py::test_group_delay_formula_equals_numerical_derivative_of_phase",
+     "tests/analytic/test_transfer_reference.py::test_ideal_periodic_delay_is_a_time_shift_for_integer_delay",
+     "tests/analytic/test_transfer_reference.py::test_impulse_responses_three_ways",
+     "tests/analytic/test_transfer_reference.py::test_ir_ramp_refuses_partially_valid_spectra",
+     "tests/analytic/test_transfer_reference.py::test_ir_ramp_uses_signed_time_for_noncausal_responses",
+     "tests/analytic/test_transfer_reference.py::test_m2_1_analyzers_cannot_see_references_or_processors",
+     "tests/analytic/test_transfer_reference.py::test_noise_reference_switches_the_truncation_rule_and_masks_low_snr",
+     "tests/analytic/test_transfer_reference.py::test_numerically_split_double_pole_is_refused_on_every_platform",
+     "tests/analytic/test_transfer_reference.py::test_processors_use_no_fft",
+     "tests/analytic/test_transfer_reference.py::test_rational_impulse_response_with_direct_terms",
+     "tests/analytic/test_transfer_reference.py::test_repeated_or_unstable_poles_are_refused",
+     "tests/analytic/test_transfer_reference.py::test_schroeder_multisine_has_flat_spectrum_and_requested_rms",
+     "tests/analytic/test_transfer_reference.py::test_transfer_reference_imports_numpy_and_stdlib_only",
+     "tests/analytic/test_transfer_reference.py::test_unregularised_deconvolution_needs_full_excitation",
+     "tests/analytic/test_transfer_reference.py::test_unwrap_never_crosses_an_invalid_bin_or_unresolved_step",
+     "tests/integration/test_compare_platforms.py::test_accepted_m1_evidence_is_compatible_and_agrees",
+     "tests/integration/test_compare_platforms.py::test_analyzer_registry_mismatch_and_partial_presence",
+     "tests/integration/test_compare_platforms.py::test_cli_writes_outputs_and_exit_codes",
+     "tests/integration/test_compare_platforms.py::test_defective_evidence_is_rejected",
+     "tests/integration/test_compare_platforms.py::test_disabling_a_guard_lets_its_defect_through",
+     "tests/integration/test_compare_platforms.py::test_disabling_the_config_guard_would_reach_a_numerical_comparison",
+     "tests/integration/test_compare_platforms.py::test_duplicate_platform_is_rejected",
+     "tests/integration/test_compare_platforms.py::test_legacy_v1_evidence_needs_explicit_legacy_configuration",
+     "tests/integration/test_compare_platforms.py::test_missing_directory_is_rejected",
+     "tests/integration/test_compare_platforms.py::test_mixed_schema_versions_are_rejected",
+     "tests/integration/test_compare_platforms.py::test_single_platform_is_rejected",
+     "tests/integration/test_compare_platforms.py::test_spread_above_platform_tolerance_is_a_fail",
+     "tests/integration/test_compare_platforms.py::test_verdict_disagreement_is_a_fail_not_a_pass",
+     "tests/integration/test_compare_platforms.py::test_version_regression_mode_allows_different_commits",
+     "tests/integration/test_compare_platforms.py::test_version_regression_still_requires_the_reference_checks",
+     "tests/integration/test_transfer_cli.py::test_aperiodic_sweep_report_artifacts_and_accuracy",
+     "tests/integration/test_transfer_cli.py::test_invalid_captures_are_errors",
+     "tests/integration/test_transfer_cli.py::test_nonlinear_device_is_labelled_level_dependent",
+     "tests/integration/test_transfer_cli.py::test_periodic_mode_needs_period_and_reports_ir",
+     "tests/integration/test_transfer_cli.py::test_repeat_and_level_evidence_classify_an_lti_device",
+     "tests/integration/test_transfer_cli_corrective.py::test_argument_not_applied_in_the_mode_is_rejected",
+     "tests/integration/test_transfer_cli_corrective.py::test_bit_identical_repeat_copy_is_unverified_not_lti",
+     "tests/integration/test_transfer_cli_corrective.py::test_both_group_delay_methods_are_reported_with_their_validity",
+     "tests/integration/test_transfer_cli_corrective.py::test_capture_file_as_its_own_repeat_is_invalid_evidence",
+     "tests/integration/test_transfer_cli_corrective.py::test_classification_is_identical_in_json_metrics_artifacts_and_html",
+     "tests/integration/test_transfer_cli_corrective.py::test_genuine_level_evidence_records_measured_levels",
+     "tests/integration/test_transfer_cli_corrective.py::test_level_stimulus_of_another_shape_is_invalid_evidence",
+     "tests/integration/test_transfer_cli_corrective.py::test_malformed_periodic_stimulus_is_an_error",
+     "tests/integration/test_transfer_cli_corrective.py::test_periodic_group_delay_is_never_reported_as_absolute_latency",
+     "tests/integration/test_transfer_cli_corrective.py::test_periodic_noise_is_applied_and_recorded",
+     "tests/integration/test_transfer_cli_corrective.py::test_periodic_template_and_full_stream_give_the_same_estimate",
+     "tests/integration/test_transfer_cli_corrective.py::test_primary_files_as_level_evidence_are_invalid_evidence",
+     "tests/integration/test_transfer_cli_corrective.py::test_supplied_and_applied_settings_are_recorded",
+     "tests/integration/test_transfer_cli_corrective.py::test_time_varying_result_is_diagnostic_only_everywhere",
+     "tests/negative/test_corrective_mutations.py::test_bit_identical_repeat_estimate_is_not_time_invariance_evidence",
+     "tests/negative/test_corrective_mutations.py::test_corrective_mutation_is_caught",
+     "tests/negative/test_corrective_mutations.py::test_disabled_corrective_threshold_is_caught",
+     "tests/negative/test_corrective_mutations.py::test_no_common_band_is_insufficient_not_time_varying",
+     "tests/negative/test_corrective_mutations.py::test_odd_period_multisine_has_the_requested_rms_and_no_false_nyquist_bin",
+     "tests/negative/test_corrective_mutations.py::test_transfer_methods_need_configuration_3_0_0",
+     "tests/negative/test_e2_e3_thresholds.py::test_accuracy_requirement_below_at_above",
+     "tests/negative/test_e2_e3_thresholds.py::test_accuracy_requirement_below_at_above_on_measured_data",
+     "tests/negative/test_e2_e3_thresholds.py::test_configured_accuracy_requirement_is_1e_6_samples",
+     "tests/negative/test_e2_e3_thresholds.py::test_configured_wrap_limit_is_1e_6_samples",
+     "tests/negative/test_e2_e3_thresholds.py::test_disabled_qualification_is_caught",
+     "tests/negative/test_e2_e3_thresholds.py::test_finer_grid_does_not_loosen_the_absolute_accuracy_requirement",
+     "tests/negative/test_e2_e3_thresholds.py::test_relaxed_wrap_limit_is_caught",
+     "tests/negative/test_e2_e3_thresholds.py::test_unqualified_ir_ramp_never_reaches_the_reported_values_in_the_cli",
+     "tests/negative/test_e2_e3_thresholds.py::test_wrap_limit_below_at_above_on_measured_data",
+     "tests/negative/test_e2_e3_thresholds.py::test_wrap_limit_below_at_above_on_synthetic_values",
+     "tests/negative/test_e2_e3_thresholds.py::test_wrap_sensitivity_never_exceeds_its_bound_and_noisy_captures_are_not_qualified",
+     "tests/negative/test_e2_e3_thresholds.py::test_zero_limit_qualifies_only_exactly_insensitive_bins_and_negative_limit_is_an_error",
+     "tests/negative/test_transfer_mutations.py::test_disabled_validity_threshold_is_caught",
+     "tests/negative/test_transfer_mutations.py::test_missing_zero_padding_is_an_error_not_a_silent_wrap",
+     "tests/negative/test_transfer_mutations.py::test_transfer_mutation_is_caught"
+    ],
+    "removed": []
+   },
+   "lab_cases": {
+    "added": [
+     "LAB-TF-001",
+     "LAB-TF-002",
+     "LAB-TF-003",
+     "LAB-TF-004",
+     "LAB-TF-005",
+     "LAB-TF-006",
+     "LAB-TF-007",
+     "LAB-TF-008",
+     "LAB-TF-009",
+     "LAB-TF-010",
+     "LAB-TF-011",
+     "LAB-TF-012",
+     "LAB-TF-013",
+     "LAB-TF-014",
+     "LAB-TF-015",
+     "LAB-TF-016",
+     "LAB-TF-017",
+     "LAB-TF-018",
+     "LAB-TF-019",
+     "LAB-TF-020",
+     "LAB-TF-021",
+     "LAB-TF-022",
+     "LAB-TF-023",
+     "LAB-TF-024",
+     "LAB-TF-025",
+     "LAB-TF-026",
+     "LAB-TF-027",
+     "LAB-TF-028",
+     "LAB-TF-029",
+     "LAB-TF-030",
+     "LAB-TF-031",
+     "LAB-TF-032",
+     "LAB-TF-033",
+     "LAB-TF-034",
+     "LAB-TF-035",
+     "LAB-TF-036",
+     "LAB-TF-037",
+     "LAB-TF-038",
+     "LAB-TF-039",
+     "LAB-TF-N01",
+     "LAB-TF-N02",
+     "LAB-TF-N03",
+     "LAB-TF-N04",
+     "LAB-TF-N05",
+     "LAB-TF-N06",
+     "LAB-TF-N07",
+     "LAB-TF-N08",
+     "LAB-TF-N09",
+     "LAB-TF-N10"
+    ],
+    "removed": []
+   }
+  },
+  "M2.1 conditional (420ac01) -> M2.1 baseline (7349a3c)": {
+   "pytest_functions": {
+    "added": [
+     "tests/negative/test_final_corrections.py::test_all_zero_response_has_no_peak_and_measured_zero_time_peak_is_kept",
+     "tests/negative/test_final_corrections.py::test_ambiguity_metadata_follows_the_configured_step",
+     "tests/negative/test_final_corrections.py::test_argmax_peak_is_caught_by_the_absent_peak_fixture",
+     "tests/negative/test_final_corrections.py::test_cli_reports_an_absent_peak_for_a_silent_capture",
+     "tests/negative/test_final_corrections.py::test_is_supplied_distinguishes_zero_from_absent_and_flag_off",
+     "tests/negative/test_final_corrections.py::test_membership_test_mutation_is_caught",
+     "tests/negative/test_final_corrections.py::test_old_estimator_is_caught_by_the_boundary_fixture",
+     "tests/negative/test_final_corrections.py::test_old_global_rule_is_caught_by_the_zero_mean_fixture",
+     "tests/negative/test_final_corrections.py::test_opposing_periods_are_non_stationary_not_minus_infinity",
+     "tests/negative/test_final_corrections.py::test_phase_difference_matches_the_unwrapped_phase_exactly",
+     "tests/negative/test_final_corrections.py::test_quarter_period_delays_never_change_sign",
+     "tests/negative/test_final_corrections.py::test_review_counterexample_reproduced_and_corrected",
+     "tests/negative/test_final_corrections.py::test_step_setting_outside_zero_to_pi_is_rejected",
+     "tests/negative/test_final_corrections.py::test_values_immediately_around_a_configured_step_boundary",
+     "tests/negative/test_final_corrections.py::test_zero_beta_is_supplied_and_applied_where_supported",
+     "tests/negative/test_final_corrections.py::test_zero_valued_arguments_are_not_ignored"
+    ],
+    "removed": []
+   },
+   "lab_cases": {
+    "added": [
+     "LAB-TF-040",
+     "LAB-TF-N11",
+     "LAB-TF-N12"
+    ],
+    "removed": []
+   }
+  },
+  "M2.1 baseline (7349a3c) -> current HEAD": {
+   "pytest_functions": {
+    "added": [
+     "tests/integration/test_m2_1_baseline.py::test_baseline_commit_and_tree_match_git_history_when_available",
+     "tests/integration/test_m2_1_baseline.py::test_baseline_configurations_are_still_released_unchanged",
+     "tests/integration/test_m2_1_baseline.py::test_every_baseline_evidence_file_is_preserved",
+     "tests/integration/test_m2_1_baseline.py::test_lab_m2_015_preservation_check_reads_commits_not_ci_output",
+     "tests/integration/test_m2_1_baseline.py::test_manifest_identifies_the_accepted_baseline",
+     "tests/integration/test_m2_1_baseline.py::test_manifest_is_unchanged",
+     "tests/negative/test_secondary_paths.py::test_analysis_refuses_without_the_m2_2_settings",
+     "tests/negative/test_secondary_paths.py::test_candidate_is_a_strict_superset_and_not_the_default",
+     "tests/negative/test_secondary_paths.py::test_cli_malformed_declared_path_is_rejected",
+     "tests/negative/test_secondary_paths.py::test_cli_secondary_path_argument_errors",
+     "tests/negative/test_secondary_paths.py::test_cli_secondary_paths_needs_configuration_5",
+     "tests/negative/test_secondary_paths.py::test_cli_secondary_paths_reports_arrivals_declarations_and_arrays",
+     "tests/negative/test_secondary_paths.py::test_combined_kernel_is_mask_times_regularisation_weight",
+     "tests/negative/test_secondary_paths.py::test_compare_for_cause_needs_sensitivity_without_the_path",
+     "tests/negative/test_secondary_paths.py::test_declared_path_inside_the_main_response_is_not_claimed",
+     "tests/negative/test_secondary_paths.py::test_every_m2_2_case_is_pinned_to_the_candidate_configuration",
+     "tests/negative/test_secondary_paths.py::test_f_m2_2_1_shape_similarity_rejects_a_derivative_like_isolated_cluster",
+     "tests/negative/test_secondary_paths.py::test_f_m2_2_2_main_arrival_before_t0_keeps_its_cluster",
+     "tests/negative/test_secondary_paths.py::test_f_m2_2_3_band_limited_resolution_width",
+     "tests/negative/test_secondary_paths.py::test_f_m2_2_4_leakage_of_the_main_path_residual_is_bounded_far_away",
+     "tests/negative/test_secondary_paths.py::test_fractional_fit_is_exact_for_an_ideal_band_limited_arrival",
+     "tests/negative/test_secondary_paths.py::test_full_band_model_selection_keeps_dense_responses_on_the_sample_grid",
+     "tests/negative/test_secondary_paths.py::test_mutation_aliasing_check_removed_is_caught",
+     "tests/negative/test_secondary_paths.py::test_mutation_biased_noise_reference_is_caught",
+     "tests/negative/test_secondary_paths.py::test_mutation_dense_response_decomposed_reports_false_arrivals",
+     "tests/negative/test_secondary_paths.py::test_mutation_fixed_ratio_threshold_misses_the_mandatory_echo",
+     "tests/negative/test_secondary_paths.py::test_mutation_isolation_removed_is_caught",
+     "tests/negative/test_secondary_paths.py::test_mutation_kernel_model_removed_is_caught",
+     "tests/negative/test_secondary_paths.py::test_mutation_noise_term_disabled_is_caught",
+     "tests/negative/test_secondary_paths.py::test_mutation_regularisation_weight_ignored_is_caught",
+     "tests/negative/test_secondary_paths.py::test_mutation_single_arrival_ambiguity_rule_removed_is_caught",
+     "tests/negative/test_secondary_paths.py::test_mutation_time_variance_ignored_is_caught",
+     "tests/negative/test_secondary_paths.py::test_noise_profile_is_flat_for_an_impulse_stimulus_and_shaped_for_a_sweep",
+     "tests/negative/test_secondary_paths.py::test_runs_and_bridging_handle_circular_wrap",
+     "tests/negative/test_secondary_paths.py::test_silent_response_invents_no_arrival",
+     "tests/negative/test_secondary_paths.py::test_smoothed_power_is_a_centred_moving_average",
+     "tests/negative/test_secondary_paths.py::test_summary_is_json_serialisable"
+    ],
+    "removed": []
+   },
+   "lab_cases": {
+    "added": [
+     "LAB-SP-001",
+     "LAB-SP-002",
+     "LAB-SP-003",
+     "LAB-SP-004",
+     "LAB-SP-005",
+     "LAB-SP-006",
+     "LAB-SP-007",
+     "LAB-SP-008",
+     "LAB-SP-009",
+     "LAB-SP-010",
+     "LAB-SP-011",
+     "LAB-SP-012",
+     "LAB-SP-013",
+     "LAB-SP-014",
+     "LAB-SP-015",
+     "LAB-SP-016",
+     "LAB-SP-017",
+     "LAB-SP-018",
+     "LAB-SP-019",
+     "LAB-SP-020",
+     "LAB-SP-021",
+     "LAB-SP-022",
+     "LAB-SP-023",
+     "LAB-SP-024",
+     "LAB-SP-025",
+     "LAB-SP-N01",
+     "LAB-SP-N02",
+     "LAB-SP-N03"
+    ],
+    "removed": []
+   }
+  }
+ },
+ "test_inventory": {
+  "M1 accepted (fc6cf25)": {
+   "pytest_functions": [
+    "tests/analytic/test_band_power_edges.py::test_bad_edge_mode_rejected",
+    "tests/analytic/test_band_power_edges.py::test_coherent_tone_exactly_on_edge",
+    "tests/analytic/test_band_power_edges.py::test_inclusive_bias_is_the_bin_count_error",
+    "tests/analytic/test_band_power_edges.py::test_noise_band_power_matches_exact_estimator_statistics",
+    "tests/analytic/test_band_power_edges.py::test_non_coherent_tone_transition_width",
+    "tests/analytic/test_band_power_endpoints.py::test_band_power_is_additive_across_any_split",
+    "tests/analytic/test_band_power_endpoints.py::test_dc_only_signal_hann_main_lobe_split",
+    "tests/analytic/test_band_power_endpoints.py::test_dc_only_signal_rectangular",
+    "tests/analytic/test_band_power_endpoints.py::test_full_band_equals_time_domain_parseval",
+    "tests/analytic/test_band_power_endpoints.py::test_full_band_estimate_of_white_noise_band_is_unbiased_at_the_endpoints",
+    "tests/analytic/test_band_power_endpoints.py::test_highest_bin_signal_odd_n",
+    "tests/analytic/test_band_power_endpoints.py::test_narrow_endpoint_bands_match_the_reference_weights",
+    "tests/analytic/test_band_power_endpoints.py::test_nyquist_only_signal_even_n",
+    "tests/analytic/test_fundamental_inference.py::test_bad_hints",
+    "tests/analytic/test_fundamental_inference.py::test_cli_pitch_check_on_ambiguous_signal_is_error_until_hinted",
+    "tests/analytic/test_fundamental_inference.py::test_dominant_and_fundamental_are_distinct_quantities",
+    "tests/analytic/test_fundamental_inference.py::test_missing_fundamental_thd_is_error",
+    "tests/analytic/test_fundamental_inference.py::test_never_silently_wrong_octave",
+    "tests/analytic/test_fundamental_inference.py::test_noise_and_silence_have_no_fundamental",
+    "tests/analytic/test_fundamental_inference.py::test_octave_ambiguity_reported_and_hint_resolves_it",
+    "tests/analytic/test_fundamental_inference.py::test_pure_octave_pair_is_not_ambiguous",
+    "tests/analytic/test_fundamental_inference.py::test_thd_uses_fundamental_not_dominant_component",
+    "tests/analytic/test_fundamental_inference.py::test_unknown_parameter_rejected",
+    "tests/analytic/test_lab_registry_analytic.py::test_analytic_case_passes",
+    "tests/analytic/test_lab_registry_analytic.py::test_registry_has_stable_unique_ids",
+    "tests/analytic/test_measurement_config.py::test_analyzer_tolerance_keys_match_the_lab_cases",
+    "tests/analytic/test_measurement_config.py::test_committed_reports_stay_valid_under_their_own_schema_version",
+    "tests/analytic/test_measurement_config.py::test_condition_limit_is_read_at_call_time",
+    "tests/analytic/test_measurement_config.py::test_config_1_0_0_equals_pre_configuration_defaults",
+    "tests/analytic/test_measurement_config.py::test_distortion_and_band_edge_defaults_are_read_at_call_time",
+    "tests/analytic/test_measurement_config.py::test_dominant_power_gate_is_read_at_call_time",
+    "tests/analytic/test_measurement_config.py::test_edited_builtin_configuration_is_rejected",
+    "tests/analytic/test_measurement_config.py::test_every_listed_version_loads_and_matches_its_hash",
+    "tests/analytic/test_measurement_config.py::test_hash_is_independent_of_line_endings_and_whitespace",
+    "tests/analytic/test_measurement_config.py::test_invalid_configuration_is_rejected",
+    "tests/analytic/test_measurement_config.py::test_latency_thresholds_are_read_at_call_time_and_recorded",
+    "tests/analytic/test_measurement_config.py::test_no_numeric_tolerance_literals_remain_in_lab_cases",
+    "tests/analytic/test_measurement_config.py::test_released_configurations_are_unchanged",
+    "tests/analytic/test_measurement_config.py::test_report_records_the_active_configuration_and_overrides",
+    "tests/analytic/test_measurement_config.py::test_sections_separate_the_five_threshold_categories",
+    "tests/analytic/test_measurement_config.py::test_unknown_override_and_out_of_range_override_are_rejected",
+    "tests/analytic/test_measurement_config.py::test_unknown_tolerance_category_is_error",
+    "tests/analytic/test_measurement_config.py::test_use_restores_the_previous_configuration_after_an_exception",
+    "tests/analytic/test_measurement_config.py::test_valid_variant_file_loads_with_its_own_identity",
+    "tests/analytic/test_reference_independence.py::test_reference_modules_do_not_import_analyzers",
+    "tests/analytic/test_reference_selfcheck.py::test_dft_of_cosine_integer_bin_is_n_over_2",
+    "tests/analytic/test_reference_selfcheck.py::test_direct_dft_matches_definition_small",
+    "tests/analytic/test_reference_selfcheck.py::test_dirichlet_cos_sum_matches_fsum",
+    "tests/analytic/test_reference_selfcheck.py::test_multitone_mean_square_matches_fsum",
+    "tests/analytic/test_reference_selfcheck.py::test_periodic_projection_of_known_harmonics",
+    "tests/analytic/test_reference_selfcheck.py::test_sine_mean_square_matches_fsum",
+    "tests/analytic/test_reference_selfcheck.py::test_weighted_fit_std_reduces_to_crlb_when_unweighted",
+    "tests/analytic/test_reference_selfcheck.py::test_window_closed_forms_against_scipy_windows",
+    "tests/analytic/test_thd_order_limit.py::test_default_cap_flags_order_limit",
+    "tests/analytic/test_thd_order_limit.py::test_full_band_estimate_noise_term_equals_independent_noise_floor",
+    "tests/analytic/test_thd_order_limit.py::test_full_band_estimate_not_valid_when_harmonics_are_unresolved",
+    "tests/analytic/test_thd_order_limit.py::test_full_band_estimate_status_exact_without_excluded_orders",
+    "tests/analytic/test_thd_order_limit.py::test_full_band_estimate_status_follows_noise_contamination",
+    "tests/analytic/test_thd_order_limit.py::test_high_fundamental_not_limited",
+    "tests/analytic/test_thd_order_limit.py::test_machine_readable_in_analyse_report",
+    "tests/analytic/test_thd_order_limit.py::test_noise_does_not_change_the_limited_order_thd_label_or_value_scope",
+    "tests/analytic/test_thd_order_limit.py::test_raising_the_cap_removes_the_limit",
+    "tests/integration/test_cli.py::test_analyse_detects_wrong_expectation_exit_1",
+    "tests/integration/test_cli.py::test_analyse_nan_file_is_error_exit_2",
+    "tests/integration/test_cli.py::test_analyse_silence_reports_minus_infinity_explicitly",
+    "tests/integration/test_cli.py::test_capture_contract_mismatch_exit_2",
+    "tests/integration/test_cli.py::test_env_and_module_entry_point_via_subprocess",
+    "tests/integration/test_cli.py::test_full_validate_lab_passes_and_is_schema_valid",
+    "tests/integration/test_cli.py::test_generate_then_analyse_pass",
+    "tests/integration/test_cli.py::test_latency_command",
+    "tests/integration/test_cli.py::test_latency_rate_mismatch_is_error",
+    "tests/integration/test_cli.py::test_missing_and_malformed_files_exit_2",
+    "tests/integration/test_cli.py::test_report_rerender_matches_exit_code",
+    "tests/integration/test_cli.py::test_threshold_without_tolerance_is_error",
+    "tests/integration/test_cli.py::test_usage_error_exit_2",
+    "tests/integration/test_cli.py::test_validate_lab_records_provenance",
+    "tests/integration/test_config_cli.py::test_config_file_is_used_and_identified",
+    "tests/integration/test_config_cli.py::test_config_list_show_verify",
+    "tests/integration/test_config_cli.py::test_out_of_range_threshold_option_is_bad_threshold",
+    "tests/integration/test_config_cli.py::test_threshold_options_are_recorded_overrides",
+    "tests/integration/test_config_cli.py::test_unknown_version_and_missing_file_are_errors",
+    "tests/integration/test_dependency_locks.py::test_bootstrap_scripts_install_only_hashed_binary_wheels",
+    "tests/integration/test_dependency_locks.py::test_checker_detects_a_missing_transitive_dependency",
+    "tests/integration/test_dependency_locks.py::test_every_action_is_pinned_to_an_immutable_commit",
+    "tests/integration/test_dependency_locks.py::test_hashed_locks_are_consistent_closed_and_cover_every_target",
+    "tests/integration/test_dependency_locks.py::test_licence_inventory_covers_every_locked_distribution",
+    "tests/integration/test_dependency_locks.py::test_python_3_12_is_not_claimed_because_its_closure_differs",
+    "tests/integration/test_dependency_locks.py::test_python_policy_is_3_13_everywhere",
+    "tests/integration/test_dsp_id_audit.py::test_analyse_records_mapping",
+    "tests/integration/test_dsp_id_audit.py::test_implemented_ids_exist_in_standards",
+    "tests/integration/test_dsp_id_audit.py::test_registry_claims_only_implemented_ids",
+    "tests/integration/test_exit_codes.py::test_combine",
+    "tests/integration/test_exit_codes.py::test_empty_selection_is_error",
+    "tests/integration/test_exit_codes.py::test_exit_code",
+    "tests/integration/test_exit_codes.py::test_non_mandatory_skip_does_not_fail",
+    "tests/integration/test_exit_codes.py::test_policy_evaluate",
+    "tests/integration/test_exit_codes.py::test_validate_lab_exit_status_propagates",
+    "tests/integration/test_io_and_signals.py::test_coherent_sine_exact_periodicity",
+    "tests/integration/test_io_and_signals.py::test_gaussian_burst_delay_is_continuous_time_shift",
+    "tests/integration/test_io_and_signals.py::test_generators_are_deterministic_and_hashable",
+    "tests/integration/test_io_and_signals.py::test_integer_pcm_normalisation",
+    "tests/integration/test_io_and_signals.py::test_stereo_shape",
+    "tests/integration/test_io_and_signals.py::test_write_refuses_non_finite",
+    "tests/negative/test_analyzer_mutations.py::test_mutation_is_caught",
+    "tests/negative/test_defective_signals.py::test_dc_offset_does_not_corrupt_frequency_or_thd",
+    "tests/negative/test_defective_signals.py::test_hard_clipping_raises_thd_by_the_reference_amount",
+    "tests/negative/test_defective_signals.py::test_latency_rejects_non_delay_processing_for_fractional_refinement",
+    "tests/negative/test_defective_signals.py::test_latency_rejects_response_that_lost_the_stimulus",
+    "tests/negative/test_defective_signals.py::test_noise_only_has_no_frequency",
+    "tests/negative/test_defective_signals.py::test_non_finite_is_error",
+    "tests/negative/test_defective_signals.py::test_single_nan_at_last_sample_detected",
+    "tests/negative/test_defective_signals.py::test_truncated_capture_never_silently_accepted",
+    "tests/negative/test_defective_signals.py::test_two_equal_tones_have_no_dominant_tone_or_report_one_of_them",
+    "tests/negative/test_fit_conditioning.py::test_condition_number_of_orthogonal_design_is_one",
+    "tests/negative/test_fit_conditioning.py::test_diagnostics_reported_by_every_analyzer",
+    "tests/negative/test_fit_conditioning.py::test_effective_observation_boundary_unweighted",
+    "tests/negative/test_fit_conditioning.py::test_fraction_of_a_cycle_ill_conditioned",
+    "tests/negative/test_fit_conditioning.py::test_hann_effective_observations_are_two_thirds_of_n",
+    "tests/negative/test_fit_conditioning.py::test_near_nyquist_harmonic_is_reported_not_hidden",
+    "tests/negative/test_fit_conditioning.py::test_nyquist_harmonic_ill_conditioned",
+    "tests/negative/test_fit_conditioning.py::test_rank_deficient_zero_frequency",
+    "tests/negative/test_fit_conditioning.py::test_short_capture_large_model_rejected",
+    "tests/negative/test_fit_conditioning.py::test_underdetermined",
+    "tests/negative/test_lab_registry_negative.py::test_negative_case_detects_defect",
+    "tests/negative/test_lab_registry_negative.py::test_negative_fixtures_cover_every_area",
+    "tests/negative/test_latency_validity.py::test_allpass_is_model_invalid_and_matches_closed_form",
+    "tests/negative/test_latency_validity.py::test_ambiguous_stimuli",
+    "tests/negative/test_latency_validity.py::test_cli_latency_ambiguous_exit_2_with_diagnostics",
+    "tests/negative/test_latency_validity.py::test_dispersive_iir_is_model_invalid",
+    "tests/negative/test_latency_validity.py::test_fractional_delay_is_reliable",
+    "tests/negative/test_latency_validity.py::test_integer_only_mode_still_checks_model",
+    "tests/negative/test_latency_validity.py::test_invalid_limits_are_threshold_errors",
+    "tests/negative/test_latency_validity.py::test_linear_phase_fir_is_a_valid_delay",
+    "tests/negative/test_latency_validity.py::test_multipath_rejected",
+    "tests/negative/test_latency_validity.py::test_non_strict_mode_reports_reasons_instead_of_raising",
+    "tests/negative/test_latency_validity.py::test_pure_integer_delay_is_reliable",
+    "tests/negative/test_latency_validity.py::test_small_echo_below_limits_is_documented_as_accepted"
+   ],
+   "lab_cases": [
+    "LAB-FFT-001",
+    "LAB-FFT-002",
+    "LAB-FFT-003",
+    "LAB-FFT-004",
+    "LAB-FFT-005",
+    "LAB-FFT-006",
+    "LAB-FFT-007",
+    "LAB-FFT-008",
+    "LAB-FIT-001",
+    "LAB-FIT-N01",
+    "LAB-FIT-N02",
+    "LAB-FRQ-001",
+    "LAB-FRQ-002",
+    "LAB-FRQ-003",
+    "LAB-FRQ-004",
+    "LAB-FRQ-005",
+    "LAB-FRQ-006",
+    "LAB-FRQ-007",
+    "LAB-FRQ-008",
+    "LAB-FRQ-009",
+    "LAB-FRQ-010",
+    "LAB-FRQ-N01",
+    "LAB-FRQ-N02",
+    "LAB-FRQ-N03",
+    "LAB-FRQ-N04",
+    "LAB-FRQ-N05",
+    "LAB-INT-N01",
+    "LAB-INT-N02",
+    "LAB-INT-N03",
+    "LAB-INT-N04",
+    "LAB-INT-N05",
+    "LAB-INT-N06",
+    "LAB-IO-001",
+    "LAB-IO-N01",
+    "LAB-LAT-001",
+    "LAB-LAT-002",
+    "LAB-LAT-003",
+    "LAB-LAT-004",
+    "LAB-LAT-005",
+    "LAB-LAT-006",
+    "LAB-LAT-007",
+    "LAB-LAT-N01",
+    "LAB-LAT-N02",
+    "LAB-LAT-N03",
+    "LAB-LAT-N04",
+    "LAB-LAT-N05",
+    "LAB-LVL-001",
+    "LAB-LVL-002",
+    "LAB-LVL-003",
+    "LAB-LVL-004",
+    "LAB-LVL-005",
+    "LAB-LVL-N01",
+    "LAB-LVL-N02",
+    "LAB-LVL-N03",
+    "LAB-THD-001",
+    "LAB-THD-002",
+    "LAB-THD-003",
+    "LAB-THD-004",
+    "LAB-THD-005",
+    "LAB-THD-006",
+    "LAB-THD-007",
+    "LAB-THD-008",
+    "LAB-THD-N01",
+    "LAB-THD-N02",
+    "LAB-THD-N03"
+   ]
+  },
+  "M2.1 conditional (420ac01)": {
+   "pytest_functions": [
+    "tests/analytic/test_band_power_edges.py::test_bad_edge_mode_rejected",
+    "tests/analytic/test_band_power_edges.py::test_coherent_tone_exactly_on_edge",
+    "tests/analytic/test_band_power_edges.py::test_inclusive_bias_is_the_bin_count_error",
+    "tests/analytic/test_band_power_edges.py::test_noise_band_power_matches_exact_estimator_statistics",
+    "tests/analytic/test_band_power_edges.py::test_non_coherent_tone_transition_width",
+    "tests/analytic/test_band_power_endpoints.py::test_band_power_is_additive_across_any_split",
+    "tests/analytic/test_band_power_endpoints.py::test_dc_only_signal_hann_main_lobe_split",
+    "tests/analytic/test_band_power_endpoints.py::test_dc_only_signal_rectangular",
+    "tests/analytic/test_band_power_endpoints.py::test_full_band_equals_time_domain_parseval",
+    "tests/analytic/test_band_power_endpoints.py::test_full_band_estimate_of_white_noise_band_is_unbiased_at_the_endpoints",
+    "tests/analytic/test_band_power_endpoints.py::test_highest_bin_signal_odd_n",
+    "tests/analytic/test_band_power_endpoints.py::test_narrow_endpoint_bands_match_the_reference_weights",
+    "tests/analytic/test_band_power_endpoints.py::test_nyquist_only_signal_even_n",
+    "tests/analytic/test_fundamental_inference.py::test_bad_hints",
+    "tests/analytic/test_fundamental_inference.py::test_cli_pitch_check_on_ambiguous_signal_is_error_until_hinted",
+    "tests/analytic/test_fundamental_inference.py::test_dominant_and_fundamental_are_distinct_quantities",
+    "tests/analytic/test_fundamental_inference.py::test_missing_fundamental_thd_is_error",
+    "tests/analytic/test_fundamental_inference.py::test_never_silently_wrong_octave",
+    "tests/analytic/test_fundamental_inference.py::test_noise_and_silence_have_no_fundamental",
+    "tests/analytic/test_fundamental_inference.py::test_octave_ambiguity_reported_and_hint_resolves_it",
+    "tests/analytic/test_fundamental_inference.py::test_pure_octave_pair_is_not_ambiguous",
+    "tests/analytic/test_fundamental_inference.py::test_thd_uses_fundamental_not_dominant_component",
+    "tests/analytic/test_fundamental_inference.py::test_unknown_parameter_rejected",
+    "tests/analytic/test_lab_registry_analytic.py::test_analytic_case_passes",
+    "tests/analytic/test_lab_registry_analytic.py::test_registry_has_stable_unique_ids",
+    "tests/analytic/test_measurement_config.py::test_2_0_0_carries_all_owner_005_profiles_without_new_targets",
+    "tests/analytic/test_measurement_config.py::test_analyzer_tolerance_keys_match_the_lab_cases",
+    "tests/analytic/test_measurement_config.py::test_approval_for_different_content_is_rejected",
+    "tests/analytic/test_measurement_config.py::test_committed_reports_stay_valid_under_their_own_schema_version",
+    "tests/analytic/test_measurement_config.py::test_condition_limit_is_read_at_call_time",
+    "tests/analytic/test_measurement_config.py::test_config_1_0_0_equals_pre_configuration_defaults",
+    "tests/analytic/test_measurement_config.py::test_config_2_0_0_is_a_strict_superset_of_1_0_0",
+    "tests/analytic/test_measurement_config.py::test_config_3_0_0_approval_is_recorded_and_earlier_approvals_are_unchanged",
+    "tests/analytic/test_measurement_config.py::test_config_3_0_0_is_a_strict_superset_of_2_0_0",
+    "tests/analytic/test_measurement_config.py::test_config_4_0_0_is_a_strict_superset_of_3_0_0",
+    "tests/analytic/test_measurement_config.py::test_config_4_0_0_owner_authorisation_is_recorded",
+    "tests/analytic/test_measurement_config.py::test_corrective_keys_are_required_only_from_major_3",
+    "tests/analytic/test_measurement_config.py::test_default_configuration_is_4_0_0_and_earlier_versions_still_load",
+    "tests/analytic/test_measurement_config.py::test_distortion_and_band_edge_defaults_are_read_at_call_time",
+    "tests/analytic/test_measurement_config.py::test_dominant_power_gate_is_read_at_call_time",
+    "tests/analytic/test_measurement_config.py::test_e2_e3_keys_are_required_only_from_major_4",
+    "tests/analytic/test_measurement_config.py::test_edited_builtin_configuration_is_rejected",
+    "tests/analytic/test_measurement_config.py::test_every_listed_version_loads_and_matches_its_hash",
+    "tests/analytic/test_measurement_config.py::test_hash_is_independent_of_line_endings_and_whitespace",
+    "tests/analytic/test_measurement_config.py::test_invalid_configuration_is_rejected",
+    "tests/analytic/test_measurement_config.py::test_latency_thresholds_are_read_at_call_time_and_recorded",
+    "tests/analytic/test_measurement_config.py::test_no_numeric_tolerance_literals_remain_in_lab_cases",
+    "tests/analytic/test_measurement_config.py::test_out_of_range_transfer_validity_is_rejected",
+    "tests/analytic/test_measurement_config.py::test_owner_approval_is_recorded_without_touching_the_released_configuration",
+    "tests/analytic/test_measurement_config.py::test_owner_approval_of_2_0_0_is_recorded_without_touching_the_released_configuration",
+    "tests/analytic/test_measurement_config.py::test_released_configurations_are_unchanged",
+    "tests/analytic/test_measurement_config.py::test_report_records_the_active_configuration_and_overrides",
+    "tests/analytic/test_measurement_config.py::test_sections_separate_the_five_threshold_categories",
+    "tests/analytic/test_measurement_config.py::test_transfer_keys_are_required_from_major_version_2_only",
+    "tests/analytic/test_measurement_config.py::test_unknown_override_and_out_of_range_override_are_rejected",
+    "tests/analytic/test_measurement_config.py::test_unknown_tolerance_category_is_error",
+    "tests/analytic/test_measurement_config.py::test_use_restores_the_previous_configuration_after_an_exception",
+    "tests/analytic/test_measurement_config.py::test_valid_variant_file_loads_with_its_own_identity",
+    "tests/analytic/test_reference_independence.py::test_reference_modules_do_not_import_analyzers",
+    "tests/analytic/test_reference_selfcheck.py::test_dft_of_cosine_integer_bin_is_n_over_2",
+    "tests/analytic/test_reference_selfcheck.py::test_direct_dft_matches_definition_small",
+    "tests/analytic/test_reference_selfcheck.py::test_dirichlet_cos_sum_matches_fsum",
+    "tests/analytic/test_reference_selfcheck.py::test_multitone_mean_square_matches_fsum",
+    "tests/analytic/test_reference_selfcheck.py::test_periodic_projection_of_known_harmonics",
+    "tests/analytic/test_reference_selfcheck.py::test_sine_mean_square_matches_fsum",
+    "tests/analytic/test_reference_selfcheck.py::test_weighted_fit_std_reduces_to_crlb_when_unweighted",
+    "tests/analytic/test_reference_selfcheck.py::test_window_closed_forms_against_scipy_windows",
+    "tests/analytic/test_thd_order_limit.py::test_default_cap_flags_order_limit",
+    "tests/analytic/test_thd_order_limit.py::test_full_band_estimate_noise_term_equals_independent_noise_floor",
+    "tests/analytic/test_thd_order_limit.py::test_full_band_estimate_not_valid_when_harmonics_are_unresolved",
+    "tests/analytic/test_thd_order_limit.py::test_full_band_estimate_status_exact_without_excluded_orders",
+    "tests/analytic/test_thd_order_limit.py::test_full_band_estimate_status_follows_noise_contamination",
+    "tests/analytic/test_thd_order_limit.py::test_high_fundamental_not_limited",
+    "tests/analytic/test_thd_order_limit.py::test_machine_readable_in_analyse_report",
+    "tests/analytic/test_thd_order_limit.py::test_noise_does_not_change_the_limited_order_thd_label_or_value_scope",
+    "tests/analytic/test_thd_order_limit.py::test_raising_the_cap_removes_the_limit",
+    "tests/analytic/test_transfer_reference.py::test_aperiodic_estimate_refuses_short_dft_and_short_capture",
+    "tests/analytic/test_transfer_reference.py::test_coefficient_and_pole_zero_forms_agree",
+    "tests/analytic/test_transfer_reference.py::test_cross_spectral_averaging_matches_scipy_welch_and_csd",
+    "tests/analytic/test_transfer_reference.py::test_direct_impulse_requires_a_single_impulse",
+    "tests/analytic/test_transfer_reference.py::test_first_order_closed_forms_equal_coefficient_forms",
+    "tests/analytic/test_transfer_reference.py::test_group_delay_formula_equals_numerical_derivative_of_phase",
+    "tests/analytic/test_transfer_reference.py::test_ideal_periodic_delay_is_a_time_shift_for_integer_delay",
+    "tests/analytic/test_transfer_reference.py::test_impulse_responses_three_ways",
+    "tests/analytic/test_transfer_reference.py::test_ir_ramp_refuses_partially_valid_spectra",
+    "tests/analytic/test_transfer_reference.py::test_ir_ramp_uses_signed_time_for_noncausal_responses",
+    "tests/analytic/test_transfer_reference.py::test_m2_1_analyzers_cannot_see_references_or_processors",
+    "tests/analytic/test_transfer_reference.py::test_noise_reference_switches_the_truncation_rule_and_masks_low_snr",
+    "tests/analytic/test_transfer_reference.py::test_numerically_split_double_pole_is_refused_on_every_platform",
+    "tests/analytic/test_transfer_reference.py::test_processors_use_no_fft",
+    "tests/analytic/test_transfer_reference.py::test_rational_impulse_response_with_direct_terms",
+    "tests/analytic/test_transfer_reference.py::test_repeated_or_unstable_poles_are_refused",
+    "tests/analytic/test_transfer_reference.py::test_schroeder_multisine_has_flat_spectrum_and_requested_rms",
+    "tests/analytic/test_transfer_reference.py::test_transfer_reference_imports_numpy_and_stdlib_only",
+    "tests/analytic/test_transfer_reference.py::test_unregularised_deconvolution_needs_full_excitation",
+    "tests/analytic/test_transfer_reference.py::test_unwrap_never_crosses_an_invalid_bin_or_unresolved_step",
+    "tests/integration/test_cli.py::test_analyse_detects_wrong_expectation_exit_1",
+    "tests/integration/test_cli.py::test_analyse_nan_file_is_error_exit_2",
+    "tests/integration/test_cli.py::test_analyse_silence_reports_minus_infinity_explicitly",
+    "tests/integration/test_cli.py::test_capture_contract_mismatch_exit_2",
+    "tests/integration/test_cli.py::test_env_and_module_entry_point_via_subprocess",
+    "tests/integration/test_cli.py::test_full_validate_lab_passes_and_is_schema_valid",
+    "tests/integration/test_cli.py::test_generate_then_analyse_pass",
+    "tests/integration/test_cli.py::test_latency_command",
+    "tests/integration/test_cli.py::test_latency_rate_mismatch_is_error",
+    "tests/integration/test_cli.py::test_missing_and_malformed_files_exit_2",
+    "tests/integration/test_cli.py::test_report_rerender_matches_exit_code",
+    "tests/integration/test_cli.py::test_threshold_without_tolerance_is_error",
+    "tests/integration/test_cli.py::test_usage_error_exit_2",
+    "tests/integration/test_cli.py::test_validate_lab_records_provenance",
+    "tests/integration/test_compare_platforms.py::test_accepted_m1_evidence_is_compatible_and_agrees",
+    "tests/integration/test_compare_platforms.py::test_analyzer_registry_mismatch_and_partial_presence",
+    "tests/integration/test_compare_platforms.py::test_cli_writes_outputs_and_exit_codes",
+    "tests/integration/test_compare_platforms.py::test_defective_evidence_is_rejected",
+    "tests/integration/test_compare_platforms.py::test_disabling_a_guard_lets_its_defect_through",
+    "tests/integration/test_compare_platforms.py::test_disabling_the_config_guard_would_reach_a_numerical_comparison",
+    "tests/integration/test_compare_platforms.py::test_duplicate_platform_is_rejected",
+    "tests/integration/test_compare_platforms.py::test_legacy_v1_evidence_needs_explicit_legacy_configuration",
+    "tests/integration/test_compare_platforms.py::test_missing_directory_is_rejected",
+    "tests/integration/test_compare_platforms.py::test_mixed_schema_versions_are_rejected",
+    "tests/integration/test_compare_platforms.py::test_single_platform_is_rejected",
+    "tests/integration/test_compare_platforms.py::test_spread_above_platform_tolerance_is_a_fail",
+    "tests/integration/test_compare_platforms.py::test_verdict_disagreement_is_a_fail_not_a_pass",
+    "tests/integration/test_compare_platforms.py::test_version_regression_mode_allows_different_commits",
+    "tests/integration/test_compare_platforms.py::test_version_regression_still_requires_the_reference_checks",
+    "tests/integration/test_config_cli.py::test_config_file_is_used_and_identified",
+    "tests/integration/test_config_cli.py::test_config_list_show_verify",
+    "tests/integration/test_config_cli.py::test_out_of_range_threshold_option_is_bad_threshold",
+    "tests/integration/test_config_cli.py::test_threshold_options_are_recorded_overrides",
+    "tests/integration/test_config_cli.py::test_unknown_version_and_missing_file_are_errors",
+    "tests/integration/test_dependency_locks.py::test_bootstrap_scripts_install_only_hashed_binary_wheels",
+    "tests/integration/test_dependency_locks.py::test_checker_detects_a_missing_transitive_dependency",
+    "tests/integration/test_dependency_locks.py::test_every_action_is_pinned_to_an_immutable_commit",
+    "tests/integration/test_dependency_locks.py::test_hashed_locks_are_consistent_closed_and_cover_every_target",
+    "tests/integration/test_dependency_locks.py::test_licence_inventory_covers_every_locked_distribution",
+    "tests/integration/test_dependency_locks.py::test_python_3_12_is_not_claimed_because_its_closure_differs",
+    "tests/integration/test_dependency_locks.py::test_python_policy_is_3_13_everywhere",
+    "tests/integration/test_dsp_id_audit.py::test_analyse_records_mapping",
+    "tests/integration/test_dsp_id_audit.py::test_implemented_ids_exist_in_standards",
+    "tests/integration/test_dsp_id_audit.py::test_registry_claims_only_implemented_ids",
+    "tests/integration/test_exit_codes.py::test_combine",
+    "tests/integration/test_exit_codes.py::test_empty_selection_is_error",
+    "tests/integration/test_exit_codes.py::test_exit_code",
+    "tests/integration/test_exit_codes.py::test_non_mandatory_skip_does_not_fail",
+    "tests/integration/test_exit_codes.py::test_policy_evaluate",
+    "tests/integration/test_exit_codes.py::test_validate_lab_exit_status_propagates",
+    "tests/integration/test_io_and_signals.py::test_coherent_sine_exact_periodicity",
+    "tests/integration/test_io_and_signals.py::test_gaussian_burst_delay_is_continuous_time_shift",
+    "tests/integration/test_io_and_signals.py::test_generators_are_deterministic_and_hashable",
+    "tests/integration/test_io_and_signals.py::test_integer_pcm_normalisation",
+    "tests/integration/test_io_and_signals.py::test_stereo_shape",
+    "tests/integration/test_io_and_signals.py::test_write_refuses_non_finite",
+    "tests/integration/test_transfer_cli.py::test_aperiodic_sweep_report_artifacts_and_accuracy",
+    "tests/integration/test_transfer_cli.py::test_invalid_captures_are_errors",
+    "tests/integration/test_transfer_cli.py::test_nonlinear_device_is_labelled_level_dependent",
+    "tests/integration/test_transfer_cli.py::test_periodic_mode_needs_period_and_reports_ir",
+    "tests/integration/test_transfer_cli.py::test_repeat_and_level_evidence_classify_an_lti_device",
+    "tests/integration/test_transfer_cli_corrective.py::test_argument_not_applied_in_the_mode_is_rejected",
+    "tests/integration/test_transfer_cli_corrective.py::test_bit_identical_repeat_copy_is_unverified_not_lti",
+    "tests/integration/test_transfer_cli_corrective.py::test_both_group_delay_methods_are_reported_with_their_validity",
+    "tests/integration/test_transfer_cli_corrective.py::test_capture_file_as_its_own_repeat_is_invalid_evidence",
+    "tests/integration/test_transfer_cli_corrective.py::test_classification_is_identical_in_json_metrics_artifacts_and_html",
+    "tests/integration/test_transfer_cli_corrective.py::test_genuine_level_evidence_records_measured_levels",
+    "tests/integration/test_transfer_cli_corrective.py::test_level_stimulus_of_another_shape_is_invalid_evidence",
+    "tests/integration/test_transfer_cli_corrective.py::test_malformed_periodic_stimulus_is_an_error",
+    "tests/integration/test_transfer_cli_corrective.py::test_periodic_group_delay_is_never_reported_as_absolute_latency",
+    "tests/integration/test_transfer_cli_corrective.py::test_periodic_noise_is_applied_and_recorded",
+    "tests/integration/test_transfer_cli_corrective.py::test_periodic_template_and_full_stream_give_the_same_estimate",
+    "tests/integration/test_transfer_cli_corrective.py::test_primary_files_as_level_evidence_are_invalid_evidence",
+    "tests/integration/test_transfer_cli_corrective.py::test_supplied_and_applied_settings_are_recorded",
+    "tests/integration/test_transfer_cli_corrective.py::test_time_varying_result_is_diagnostic_only_everywhere",
+    "tests/negative/test_analyzer_mutations.py::test_mutation_is_caught",
+    "tests/negative/test_corrective_mutations.py::test_bit_identical_repeat_estimate_is_not_time_invariance_evidence",
+    "tests/negative/test_corrective_mutations.py::test_corrective_mutation_is_caught",
+    "tests/negative/test_corrective_mutations.py::test_disabled_corrective_threshold_is_caught",
+    "tests/negative/test_corrective_mutations.py::test_no_common_band_is_insufficient_not_time_varying",
+    "tests/negative/test_corrective_mutations.py::test_odd_period_multisine_has_the_requested_rms_and_no_false_nyquist_bin",
+    "tests/negative/test_corrective_mutations.py::test_transfer_methods_need_configuration_3_0_0",
+    "tests/negative/test_defective_signals.py::test_dc_offset_does_not_corrupt_frequency_or_thd",
+    "tests/negative/test_defective_signals.py::test_hard_clipping_raises_thd_by_the_reference_amount",
+    "tests/negative/test_defective_signals.py::test_latency_rejects_non_delay_processing_for_fractional_refinement",
+    "tests/negative/test_defective_signals.py::test_latency_rejects_response_that_lost_the_stimulus",
+    "tests/negative/test_defective_signals.py::test_noise_only_has_no_frequency",
+    "tests/negative/test_defective_signals.py::test_non_finite_is_error",
+    "tests/negative/test_defective_signals.py::test_single_nan_at_last_sample_detected",
+    "tests/negative/test_defective_signals.py::test_truncated_capture_never_silently_accepted",
+    "tests/negative/test_defective_signals.py::test_two_equal_tones_have_no_dominant_tone_or_report_one_of_them",
+    "tests/negative/test_e2_e3_thresholds.py::test_accuracy_requirement_below_at_above",
+    "tests/negative/test_e2_e3_thresholds.py::test_accuracy_requirement_below_at_above_on_measured_data",
+    "tests/negative/test_e2_e3_thresholds.py::test_configured_accuracy_requirement_is_1e_6_samples",
+    "tests/negative/test_e2_e3_thresholds.py::test_configured_wrap_limit_is_1e_6_samples",
+    "tests/negative/test_e2_e3_thresholds.py::test_disabled_qualification_is_caught",
+    "tests/negative/test_e2_e3_thresholds.py::test_finer_grid_does_not_loosen_the_absolute_accuracy_requirement",
+    "tests/negative/test_e2_e3_thresholds.py::test_relaxed_wrap_limit_is_caught",
+    "tests/negative/test_e2_e3_thresholds.py::test_unqualified_ir_ramp_never_reaches_the_reported_values_in_the_cli",
+    "tests/negative/test_e2_e3_thresholds.py::test_wrap_limit_below_at_above_on_measured_data",
+    "tests/negative/test_e2_e3_thresholds.py::test_wrap_limit_below_at_above_on_synthetic_values",
+    "tests/negative/test_e2_e3_thresholds.py::test_wrap_sensitivity_never_exceeds_its_bound_and_noisy_captures_are_not_qualified",
+    "tests/negative/test_e2_e3_thresholds.py::test_zero_limit_qualifies_only_exactly_insensitive_bins_and_negative_limit_is_an_error",
+    "tests/negative/test_fit_conditioning.py::test_condition_number_of_orthogonal_design_is_one",
+    "tests/negative/test_fit_conditioning.py::test_diagnostics_reported_by_every_analyzer",
+    "tests/negative/test_fit_conditioning.py::test_effective_observation_boundary_unweighted",
+    "tests/negative/test_fit_conditioning.py::test_fraction_of_a_cycle_ill_conditioned",
+    "tests/negative/test_fit_conditioning.py::test_hann_effective_observations_are_two_thirds_of_n",
+    "tests/negative/test_fit_conditioning.py::test_near_nyquist_harmonic_is_reported_not_hidden",
+    "tests/negative/test_fit_conditioning.py::test_nyquist_harmonic_ill_conditioned",
+    "tests/negative/test_fit_conditioning.py::test_rank_deficient_zero_frequency",
+    "tests/negative/test_fit_conditioning.py::test_short_capture_large_model_rejected",
+    "tests/negative/test_fit_conditioning.py::test_underdetermined",
+    "tests/negative/test_lab_registry_negative.py::test_negative_case_detects_defect",
+    "tests/negative/test_lab_registry_negative.py::test_negative_fixtures_cover_every_area",
+    "tests/negative/test_latency_validity.py::test_allpass_is_model_invalid_and_matches_closed_form",
+    "tests/negative/test_latency_validity.py::test_ambiguous_stimuli",
+    "tests/negative/test_latency_validity.py::test_cli_latency_ambiguous_exit_2_with_diagnostics",
+    "tests/negative/test_latency_validity.py::test_dispersive_iir_is_model_invalid",
+    "tests/negative/test_latency_validity.py::test_fractional_delay_is_reliable",
+    "tests/negative/test_latency_validity.py::test_integer_only_mode_still_checks_model",
+    "tests/negative/test_latency_validity.py::test_invalid_limits_are_threshold_errors",
+    "tests/negative/test_latency_validity.py::test_linear_phase_fir_is_a_valid_delay",
+    "tests/negative/test_latency_validity.py::test_multipath_rejected",
+    "tests/negative/test_latency_validity.py::test_non_strict_mode_reports_reasons_instead_of_raising",
+    "tests/negative/test_latency_validity.py::test_pure_integer_delay_is_reliable",
+    "tests/negative/test_latency_validity.py::test_small_echo_below_limits_is_documented_as_accepted",
+    "tests/negative/test_transfer_mutations.py::test_disabled_validity_threshold_is_caught",
+    "tests/negative/test_transfer_mutations.py::test_missing_zero_padding_is_an_error_not_a_silent_wrap",
+    "tests/negative/test_transfer_mutations.py::test_transfer_mutation_is_caught"
+   ],
+   "lab_cases": [
+    "LAB-FFT-001",
+    "LAB-FFT-002",
+    "LAB-FFT-003",
+    "LAB-FFT-004",
+    "LAB-FFT-005",
+    "LAB-FFT-006",
+    "LAB-FFT-007",
+    "LAB-FFT-008",
+    "LAB-FIT-001",
+    "LAB-FIT-N01",
+    "LAB-FIT-N02",
+    "LAB-FRQ-001",
+    "LAB-FRQ-002",
+    "LAB-FRQ-003",
+    "LAB-FRQ-004",
+    "LAB-FRQ-005",
+    "LAB-FRQ-006",
+    "LAB-FRQ-007",
+    "LAB-FRQ-008",
+    "LAB-FRQ-009",
+    "LAB-FRQ-010",
+    "LAB-FRQ-N01",
+    "LAB-FRQ-N02",
+    "LAB-FRQ-N03",
+    "LAB-FRQ-N04",
+    "LAB-FRQ-N05",
+    "LAB-INT-N01",
+    "LAB-INT-N02",
+    "LAB-INT-N03",
+    "LAB-INT-N04",
+    "LAB-INT-N05",
+    "LAB-INT-N06",
+    "LAB-IO-001",
+    "LAB-IO-N01",
+    "LAB-LAT-001",
+    "LAB-LAT-002",
+    "LAB-LAT-003",
+    "LAB-LAT-004",
+    "LAB-LAT-005",
+    "LAB-LAT-006",
+    "LAB-LAT-007",
+    "LAB-LAT-N01",
+    "LAB-LAT-N02",
+    "LAB-LAT-N03",
+    "LAB-LAT-N04",
+    "LAB-LAT-N05",
+    "LAB-LVL-001",
+    "LAB-LVL-002",
+    "LAB-LVL-003",
+    "LAB-LVL-004",
+    "LAB-LVL-005",
+    "LAB-LVL-N01",
+    "LAB-LVL-N02",
+    "LAB-LVL-N03",
+    "LAB-TF-001",
+    "LAB-TF-002",
+    "LAB-TF-003",
+    "LAB-TF-004",
+    "LAB-TF-005",
+    "LAB-TF-006",
+    "LAB-TF-007",
+    "LAB-TF-008",
+    "LAB-TF-009",
+    "LAB-TF-010",
+    "LAB-TF-011",
+    "LAB-TF-012",
+    "LAB-TF-013",
+    "LAB-TF-014",
+    "LAB-TF-015",
+    "LAB-TF-016",
+    "LAB-TF-017",
+    "LAB-TF-018",
+    "LAB-TF-019",
+    "LAB-TF-020",
+    "LAB-TF-021",
+    "LAB-TF-022",
+    "LAB-TF-023",
+    "LAB-TF-024",
+    "LAB-TF-025",
+    "LAB-TF-026",
+    "LAB-TF-027",
+    "LAB-TF-028",
+    "LAB-TF-029",
+    "LAB-TF-030",
+    "LAB-TF-031",
+    "LAB-TF-032",
+    "LAB-TF-033",
+    "LAB-TF-034",
+    "LAB-TF-035",
+    "LAB-TF-036",
+    "LAB-TF-037",
+    "LAB-TF-038",
+    "LAB-TF-039",
+    "LAB-TF-N01",
+    "LAB-TF-N02",
+    "LAB-TF-N03",
+    "LAB-TF-N04",
+    "LAB-TF-N05",
+    "LAB-TF-N06",
+    "LAB-TF-N07",
+    "LAB-TF-N08",
+    "LAB-TF-N09",
+    "LAB-TF-N10",
+    "LAB-THD-001",
+    "LAB-THD-002",
+    "LAB-THD-003",
+    "LAB-THD-004",
+    "LAB-THD-005",
+    "LAB-THD-006",
+    "LAB-THD-007",
+    "LAB-THD-008",
+    "LAB-THD-N01",
+    "LAB-THD-N02",
+    "LAB-THD-N03"
+   ]
+  },
+  "M2.1 baseline (7349a3c)": {
+   "pytest_functions": [
+    "tests/analytic/test_band_power_edges.py::test_bad_edge_mode_rejected",
+    "tests/analytic/test_band_power_edges.py::test_coherent_tone_exactly_on_edge",
+    "tests/analytic/test_band_power_edges.py::test_inclusive_bias_is_the_bin_count_error",
+    "tests/analytic/test_band_power_edges.py::test_noise_band_power_matches_exact_estimator_statistics",
+    "tests/analytic/test_band_power_edges.py::test_non_coherent_tone_transition_width",
+    "tests/analytic/test_band_power_endpoints.py::test_band_power_is_additive_across_any_split",
+    "tests/analytic/test_band_power_endpoints.py::test_dc_only_signal_hann_main_lobe_split",
+    "tests/analytic/test_band_power_endpoints.py::test_dc_only_signal_rectangular",
+    "tests/analytic/test_band_power_endpoints.py::test_full_band_equals_time_domain_parseval",
+    "tests/analytic/test_band_power_endpoints.py::test_full_band_estimate_of_white_noise_band_is_unbiased_at_the_endpoints",
+    "tests/analytic/test_band_power_endpoints.py::test_highest_bin_signal_odd_n",
+    "tests/analytic/test_band_power_endpoints.py::test_narrow_endpoint_bands_match_the_reference_weights",
+    "tests/analytic/test_band_power_endpoints.py::test_nyquist_only_signal_even_n",
+    "tests/analytic/test_fundamental_inference.py::test_bad_hints",
+    "tests/analytic/test_fundamental_inference.py::test_cli_pitch_check_on_ambiguous_signal_is_error_until_hinted",
+    "tests/analytic/test_fundamental_inference.py::test_dominant_and_fundamental_are_distinct_quantities",
+    "tests/analytic/test_fundamental_inference.py::test_missing_fundamental_thd_is_error",
+    "tests/analytic/test_fundamental_inference.py::test_never_silently_wrong_octave",
+    "tests/analytic/test_fundamental_inference.py::test_noise_and_silence_have_no_fundamental",
+    "tests/analytic/test_fundamental_inference.py::test_octave_ambiguity_reported_and_hint_resolves_it",
+    "tests/analytic/test_fundamental_inference.py::test_pure_octave_pair_is_not_ambiguous",
+    "tests/analytic/test_fundamental_inference.py::test_thd_uses_fundamental_not_dominant_component",
+    "tests/analytic/test_fundamental_inference.py::test_unknown_parameter_rejected",
+    "tests/analytic/test_lab_registry_analytic.py::test_analytic_case_passes",
+    "tests/analytic/test_lab_registry_analytic.py::test_registry_has_stable_unique_ids",
+    "tests/analytic/test_measurement_config.py::test_2_0_0_carries_all_owner_005_profiles_without_new_targets",
+    "tests/analytic/test_measurement_config.py::test_analyzer_tolerance_keys_match_the_lab_cases",
+    "tests/analytic/test_measurement_config.py::test_approval_for_different_content_is_rejected",
+    "tests/analytic/test_measurement_config.py::test_committed_reports_stay_valid_under_their_own_schema_version",
+    "tests/analytic/test_measurement_config.py::test_condition_limit_is_read_at_call_time",
+    "tests/analytic/test_measurement_config.py::test_config_1_0_0_equals_pre_configuration_defaults",
+    "tests/analytic/test_measurement_config.py::test_config_2_0_0_is_a_strict_superset_of_1_0_0",
+    "tests/analytic/test_measurement_config.py::test_config_3_0_0_approval_is_recorded_and_earlier_approvals_are_unchanged",
+    "tests/analytic/test_measurement_config.py::test_config_3_0_0_is_a_strict_superset_of_2_0_0",
+    "tests/analytic/test_measurement_config.py::test_config_4_0_0_is_a_strict_superset_of_3_0_0",
+    "tests/analytic/test_measurement_config.py::test_config_4_0_0_owner_authorisation_is_recorded",
+    "tests/analytic/test_measurement_config.py::test_corrective_keys_are_required_only_from_major_3",
+    "tests/analytic/test_measurement_config.py::test_default_configuration_is_4_0_0_and_earlier_versions_still_load",
+    "tests/analytic/test_measurement_config.py::test_distortion_and_band_edge_defaults_are_read_at_call_time",
+    "tests/analytic/test_measurement_config.py::test_dominant_power_gate_is_read_at_call_time",
+    "tests/analytic/test_measurement_config.py::test_e2_e3_keys_are_required_only_from_major_4",
+    "tests/analytic/test_measurement_config.py::test_edited_builtin_configuration_is_rejected",
+    "tests/analytic/test_measurement_config.py::test_every_listed_version_loads_and_matches_its_hash",
+    "tests/analytic/test_measurement_config.py::test_hash_is_independent_of_line_endings_and_whitespace",
+    "tests/analytic/test_measurement_config.py::test_invalid_configuration_is_rejected",
+    "tests/analytic/test_measurement_config.py::test_latency_thresholds_are_read_at_call_time_and_recorded",
+    "tests/analytic/test_measurement_config.py::test_no_numeric_tolerance_literals_remain_in_lab_cases",
+    "tests/analytic/test_measurement_config.py::test_out_of_range_transfer_validity_is_rejected",
+    "tests/analytic/test_measurement_config.py::test_owner_approval_is_recorded_without_touching_the_released_configuration",
+    "tests/analytic/test_measurement_config.py::test_owner_approval_of_2_0_0_is_recorded_without_touching_the_released_configuration",
+    "tests/analytic/test_measurement_config.py::test_released_configurations_are_unchanged",
+    "tests/analytic/test_measurement_config.py::test_report_records_the_active_configuration_and_overrides",
+    "tests/analytic/test_measurement_config.py::test_sections_separate_the_five_threshold_categories",
+    "tests/analytic/test_measurement_config.py::test_transfer_keys_are_required_from_major_version_2_only",
+    "tests/analytic/test_measurement_config.py::test_unknown_override_and_out_of_range_override_are_rejected",
+    "tests/analytic/test_measurement_config.py::test_unknown_tolerance_category_is_error",
+    "tests/analytic/test_measurement_config.py::test_use_restores_the_previous_configuration_after_an_exception",
+    "tests/analytic/test_measurement_config.py::test_valid_variant_file_loads_with_its_own_identity",
+    "tests/analytic/test_reference_independence.py::test_reference_modules_do_not_import_analyzers",
+    "tests/analytic/test_reference_selfcheck.py::test_dft_of_cosine_integer_bin_is_n_over_2",
+    "tests/analytic/test_reference_selfcheck.py::test_direct_dft_matches_definition_small",
+    "tests/analytic/test_reference_selfcheck.py::test_dirichlet_cos_sum_matches_fsum",
+    "tests/analytic/test_reference_selfcheck.py::test_multitone_mean_square_matches_fsum",
+    "tests/analytic/test_reference_selfcheck.py::test_periodic_projection_of_known_harmonics",
+    "tests/analytic/test_reference_selfcheck.py::test_sine_mean_square_matches_fsum",
+    "tests/analytic/test_reference_selfcheck.py::test_weighted_fit_std_reduces_to_crlb_when_unweighted",
+    "tests/analytic/test_reference_selfcheck.py::test_window_closed_forms_against_scipy_windows",
+    "tests/analytic/test_thd_order_limit.py::test_default_cap_flags_order_limit",
+    "tests/analytic/test_thd_order_limit.py::test_full_band_estimate_noise_term_equals_independent_noise_floor",
+    "tests/analytic/test_thd_order_limit.py::test_full_band_estimate_not_valid_when_harmonics_are_unresolved",
+    "tests/analytic/test_thd_order_limit.py::test_full_band_estimate_status_exact_without_excluded_orders",
+    "tests/analytic/test_thd_order_limit.py::test_full_band_estimate_status_follows_noise_contamination",
+    "tests/analytic/test_thd_order_limit.py::test_high_fundamental_not_limited",
+    "tests/analytic/test_thd_order_limit.py::test_machine_readable_in_analyse_report",
+    "tests/analytic/test_thd_order_limit.py::test_noise_does_not_change_the_limited_order_thd_label_or_value_scope",
+    "tests/analytic/test_thd_order_limit.py::test_raising_the_cap_removes_the_limit",
+    "tests/analytic/test_transfer_reference.py::test_aperiodic_estimate_refuses_short_dft_and_short_capture",
+    "tests/analytic/test_transfer_reference.py::test_coefficient_and_pole_zero_forms_agree",
+    "tests/analytic/test_transfer_reference.py::test_cross_spectral_averaging_matches_scipy_welch_and_csd",
+    "tests/analytic/test_transfer_reference.py::test_direct_impulse_requires_a_single_impulse",
+    "tests/analytic/test_transfer_reference.py::test_first_order_closed_forms_equal_coefficient_forms",
+    "tests/analytic/test_transfer_reference.py::test_group_delay_formula_equals_numerical_derivative_of_phase",
+    "tests/analytic/test_transfer_reference.py::test_ideal_periodic_delay_is_a_time_shift_for_integer_delay",
+    "tests/analytic/test_transfer_reference.py::test_impulse_responses_three_ways",
+    "tests/analytic/test_transfer_reference.py::test_ir_ramp_refuses_partially_valid_spectra",
+    "tests/analytic/test_transfer_reference.py::test_ir_ramp_uses_signed_time_for_noncausal_responses",
+    "tests/analytic/test_transfer_reference.py::test_m2_1_analyzers_cannot_see_references_or_processors",
+    "tests/analytic/test_transfer_reference.py::test_noise_reference_switches_the_truncation_rule_and_masks_low_snr",
+    "tests/analytic/test_transfer_reference.py::test_numerically_split_double_pole_is_refused_on_every_platform",
+    "tests/analytic/test_transfer_reference.py::test_processors_use_no_fft",
+    "tests/analytic/test_transfer_reference.py::test_rational_impulse_response_with_direct_terms",
+    "tests/analytic/test_transfer_reference.py::test_repeated_or_unstable_poles_are_refused",
+    "tests/analytic/test_transfer_reference.py::test_schroeder_multisine_has_flat_spectrum_and_requested_rms",
+    "tests/analytic/test_transfer_reference.py::test_transfer_reference_imports_numpy_and_stdlib_only",
+    "tests/analytic/test_transfer_reference.py::test_unregularised_deconvolution_needs_full_excitation",
+    "tests/analytic/test_transfer_reference.py::test_unwrap_never_crosses_an_invalid_bin_or_unresolved_step",
+    "tests/integration/test_cli.py::test_analyse_detects_wrong_expectation_exit_1",
+    "tests/integration/test_cli.py::test_analyse_nan_file_is_error_exit_2",
+    "tests/integration/test_cli.py::test_analyse_silence_reports_minus_infinity_explicitly",
+    "tests/integration/test_cli.py::test_capture_contract_mismatch_exit_2",
+    "tests/integration/test_cli.py::test_env_and_module_entry_point_via_subprocess",
+    "tests/integration/test_cli.py::test_full_validate_lab_passes_and_is_schema_valid",
+    "tests/integration/test_cli.py::test_generate_then_analyse_pass",
+    "tests/integration/test_cli.py::test_latency_command",
+    "tests/integration/test_cli.py::test_latency_rate_mismatch_is_error",
+    "tests/integration/test_cli.py::test_missing_and_malformed_files_exit_2",
+    "tests/integration/test_cli.py::test_report_rerender_matches_exit_code",
+    "tests/integration/test_cli.py::test_threshold_without_tolerance_is_error",
+    "tests/integration/test_cli.py::test_usage_error_exit_2",
+    "tests/integration/test_cli.py::test_validate_lab_records_provenance",
+    "tests/integration/test_compare_platforms.py::test_accepted_m1_evidence_is_compatible_and_agrees",
+    "tests/integration/test_compare_platforms.py::test_analyzer_registry_mismatch_and_partial_presence",
+    "tests/integration/test_compare_platforms.py::test_cli_writes_outputs_and_exit_codes",
+    "tests/integration/test_compare_platforms.py::test_defective_evidence_is_rejected",
+    "tests/integration/test_compare_platforms.py::test_disabling_a_guard_lets_its_defect_through",
+    "tests/integration/test_compare_platforms.py::test_disabling_the_config_guard_would_reach_a_numerical_comparison",
+    "tests/integration/test_compare_platforms.py::test_duplicate_platform_is_rejected",
+    "tests/integration/test_compare_platforms.py::test_legacy_v1_evidence_needs_explicit_legacy_configuration",
+    "tests/integration/test_compare_platforms.py::test_missing_directory_is_rejected",
+    "tests/integration/test_compare_platforms.py::test_mixed_schema_versions_are_rejected",
+    "tests/integration/test_compare_platforms.py::test_single_platform_is_rejected",
+    "tests/integration/test_compare_platforms.py::test_spread_above_platform_tolerance_is_a_fail",
+    "tests/integration/test_compare_platforms.py::test_verdict_disagreement_is_a_fail_not_a_pass",
+    "tests/integration/test_compare_platforms.py::test_version_regression_mode_allows_different_commits",
+    "tests/integration/test_compare_platforms.py::test_version_regression_still_requires_the_reference_checks",
+    "tests/integration/test_config_cli.py::test_config_file_is_used_and_identified",
+    "tests/integration/test_config_cli.py::test_config_list_show_verify",
+    "tests/integration/test_config_cli.py::test_out_of_range_threshold_option_is_bad_threshold",
+    "tests/integration/test_config_cli.py::test_threshold_options_are_recorded_overrides",
+    "tests/integration/test_config_cli.py::test_unknown_version_and_missing_file_are_errors",
+    "tests/integration/test_dependency_locks.py::test_bootstrap_scripts_install_only_hashed_binary_wheels",
+    "tests/integration/test_dependency_locks.py::test_checker_detects_a_missing_transitive_dependency",
+    "tests/integration/test_dependency_locks.py::test_every_action_is_pinned_to_an_immutable_commit",
+    "tests/integration/test_dependency_locks.py::test_hashed_locks_are_consistent_closed_and_cover_every_target",
+    "tests/integration/test_dependency_locks.py::test_licence_inventory_covers_every_locked_distribution",
+    "tests/integration/test_dependency_locks.py::test_python_3_12_is_not_claimed_because_its_closure_differs",
+    "tests/integration/test_dependency_locks.py::test_python_policy_is_3_13_everywhere",
+    "tests/integration/test_dsp_id_audit.py::test_analyse_records_mapping",
+    "tests/integration/test_dsp_id_audit.py::test_implemented_ids_exist_in_standards",
+    "tests/integration/test_dsp_id_audit.py::test_registry_claims_only_implemented_ids",
+    "tests/integration/test_exit_codes.py::test_combine",
+    "tests/integration/test_exit_codes.py::test_empty_selection_is_error",
+    "tests/integration/test_exit_codes.py::test_exit_code",
+    "tests/integration/test_exit_codes.py::test_non_mandatory_skip_does_not_fail",
+    "tests/integration/test_exit_codes.py::test_policy_evaluate",
+    "tests/integration/test_exit_codes.py::test_validate_lab_exit_status_propagates",
+    "tests/integration/test_io_and_signals.py::test_coherent_sine_exact_periodicity",
+    "tests/integration/test_io_and_signals.py::test_gaussian_burst_delay_is_continuous_time_shift",
+    "tests/integration/test_io_and_signals.py::test_generators_are_deterministic_and_hashable",
+    "tests/integration/test_io_and_signals.py::test_integer_pcm_normalisation",
+    "tests/integration/test_io_and_signals.py::test_stereo_shape",
+    "tests/integration/test_io_and_signals.py::test_write_refuses_non_finite",
+    "tests/integration/test_transfer_cli.py::test_aperiodic_sweep_report_artifacts_and_accuracy",
+    "tests/integration/test_transfer_cli.py::test_invalid_captures_are_errors",
+    "tests/integration/test_transfer_cli.py::test_nonlinear_device_is_labelled_level_dependent",
+    "tests/integration/test_transfer_cli.py::test_periodic_mode_needs_period_and_reports_ir",
+    "tests/integration/test_transfer_cli.py::test_repeat_and_level_evidence_classify_an_lti_device",
+    "tests/integration/test_transfer_cli_corrective.py::test_argument_not_applied_in_the_mode_is_rejected",
+    "tests/integration/test_transfer_cli_corrective.py::test_bit_identical_repeat_copy_is_unverified_not_lti",
+    "tests/integration/test_transfer_cli_corrective.py::test_both_group_delay_methods_are_reported_with_their_validity",
+    "tests/integration/test_transfer_cli_corrective.py::test_capture_file_as_its_own_repeat_is_invalid_evidence",
+    "tests/integration/test_transfer_cli_corrective.py::test_classification_is_identical_in_json_metrics_artifacts_and_html",
+    "tests/integration/test_transfer_cli_corrective.py::test_genuine_level_evidence_records_measured_levels",
+    "tests/integration/test_transfer_cli_corrective.py::test_level_stimulus_of_another_shape_is_invalid_evidence",
+    "tests/integration/test_transfer_cli_corrective.py::test_malformed_periodic_stimulus_is_an_error",
+    "tests/integration/test_transfer_cli_corrective.py::test_periodic_group_delay_is_never_reported_as_absolute_latency",
+    "tests/integration/test_transfer_cli_corrective.py::test_periodic_noise_is_applied_and_recorded",
+    "tests/integration/test_transfer_cli_corrective.py::test_periodic_template_and_full_stream_give_the_same_estimate",
+    "tests/integration/test_transfer_cli_corrective.py::test_primary_files_as_level_evidence_are_invalid_evidence",
+    "tests/integration/test_transfer_cli_corrective.py::test_supplied_and_applied_settings_are_recorded",
+    "tests/integration/test_transfer_cli_corrective.py::test_time_varying_result_is_diagnostic_only_everywhere",
+    "tests/negative/test_analyzer_mutations.py::test_mutation_is_caught",
+    "tests/negative/test_corrective_mutations.py::test_bit_identical_repeat_estimate_is_not_time_invariance_evidence",
+    "tests/negative/test_corrective_mutations.py::test_corrective_mutation_is_caught",
+    "tests/negative/test_corrective_mutations.py::test_disabled_corrective_threshold_is_caught",
+    "tests/negative/test_corrective_mutations.py::test_no_common_band_is_insufficient_not_time_varying",
+    "tests/negative/test_corrective_mutations.py::test_odd_period_multisine_has_the_requested_rms_and_no_false_nyquist_bin",
+    "tests/negative/test_corrective_mutations.py::test_transfer_methods_need_configuration_3_0_0",
+    "tests/negative/test_defective_signals.py::test_dc_offset_does_not_corrupt_frequency_or_thd",
+    "tests/negative/test_defective_signals.py::test_hard_clipping_raises_thd_by_the_reference_amount",
+    "tests/negative/test_defective_signals.py::test_latency_rejects_non_delay_processing_for_fractional_refinement",
+    "tests/negative/test_defective_signals.py::test_latency_rejects_response_that_lost_the_stimulus",
+    "tests/negative/test_defective_signals.py::test_noise_only_has_no_frequency",
+    "tests/negative/test_defective_signals.py::test_non_finite_is_error",
+    "tests/negative/test_defective_signals.py::test_single_nan_at_last_sample_detected",
+    "tests/negative/test_defective_signals.py::test_truncated_capture_never_silently_accepted",
+    "tests/negative/test_defective_signals.py::test_two_equal_tones_have_no_dominant_tone_or_report_one_of_them",
+    "tests/negative/test_e2_e3_thresholds.py::test_accuracy_requirement_below_at_above",
+    "tests/negative/test_e2_e3_thresholds.py::test_accuracy_requirement_below_at_above_on_measured_data",
+    "tests/negative/test_e2_e3_thresholds.py::test_configured_accuracy_requirement_is_1e_6_samples",
+    "tests/negative/test_e2_e3_thresholds.py::test_configured_wrap_limit_is_1e_6_samples",
+    "tests/negative/test_e2_e3_thresholds.py::test_disabled_qualification_is_caught",
+    "tests/negative/test_e2_e3_thresholds.py::test_finer_grid_does_not_loosen_the_absolute_accuracy_requirement",
+    "tests/negative/test_e2_e3_thresholds.py::test_relaxed_wrap_limit_is_caught",
+    "tests/negative/test_e2_e3_thresholds.py::test_unqualified_ir_ramp_never_reaches_the_reported_values_in_the_cli",
+    "tests/negative/test_e2_e3_thresholds.py::test_wrap_limit_below_at_above_on_measured_data",
+    "tests/negative/test_e2_e3_thresholds.py::test_wrap_limit_below_at_above_on_synthetic_values",
+    "tests/negative/test_e2_e3_thresholds.py::test_wrap_sensitivity_never_exceeds_its_bound_and_noisy_captures_are_not_qualified",
+    "tests/negative/test_e2_e3_thresholds.py::test_zero_limit_qualifies_only_exactly_insensitive_bins_and_negative_limit_is_an_error",
+    "tests/negative/test_final_corrections.py::test_all_zero_response_has_no_peak_and_measured_zero_time_peak_is_kept",
+    "tests/negative/test_final_corrections.py::test_ambiguity_metadata_follows_the_configured_step",
+    "tests/negative/test_final_corrections.py::test_argmax_peak_is_caught_by_the_absent_peak_fixture",
+    "tests/negative/test_final_corrections.py::test_cli_reports_an_absent_peak_for_a_silent_capture",
+    "tests/negative/test_final_corrections.py::test_is_supplied_distinguishes_zero_from_absent_and_flag_off",
+    "tests/negative/test_final_corrections.py::test_membership_test_mutation_is_caught",
+    "tests/negative/test_final_corrections.py::test_old_estimator_is_caught_by_the_boundary_fixture",
+    "tests/negative/test_final_corrections.py::test_old_global_rule_is_caught_by_the_zero_mean_fixture",
+    "tests/negative/test_final_corrections.py::test_opposing_periods_are_non_stationary_not_minus_infinity",
+    "tests/negative/test_final_corrections.py::test_phase_difference_matches_the_unwrapped_phase_exactly",
+    "tests/negative/test_final_corrections.py::test_quarter_period_delays_never_change_sign",
+    "tests/negative/test_final_corrections.py::test_review_counterexample_reproduced_and_corrected",
+    "tests/negative/test_final_corrections.py::test_step_setting_outside_zero_to_pi_is_rejected",
+    "tests/negative/test_final_corrections.py::test_values_immediately_around_a_configured_step_boundary",
+    "tests/negative/test_final_corrections.py::test_zero_beta_is_supplied_and_applied_where_supported",
+    "tests/negative/test_final_corrections.py::test_zero_valued_arguments_are_not_ignored",
+    "tests/negative/test_fit_conditioning.py::test_condition_number_of_orthogonal_design_is_one",
+    "tests/negative/test_fit_conditioning.py::test_diagnostics_reported_by_every_analyzer",
+    "tests/negative/test_fit_conditioning.py::test_effective_observation_boundary_unweighted",
+    "tests/negative/test_fit_conditioning.py::test_fraction_of_a_cycle_ill_conditioned",
+    "tests/negative/test_fit_conditioning.py::test_hann_effective_observations_are_two_thirds_of_n",
+    "tests/negative/test_fit_conditioning.py::test_near_nyquist_harmonic_is_reported_not_hidden",
+    "tests/negative/test_fit_conditioning.py::test_nyquist_harmonic_ill_conditioned",
+    "tests/negative/test_fit_conditioning.py::test_rank_deficient_zero_frequency",
+    "tests/negative/test_fit_conditioning.py::test_short_capture_large_model_rejected",
+    "tests/negative/test_fit_conditioning.py::test_underdetermined",
+    "tests/negative/test_lab_registry_negative.py::test_negative_case_detects_defect",
+    "tests/negative/test_lab_registry_negative.py::test_negative_fixtures_cover_every_area",
+    "tests/negative/test_latency_validity.py::test_allpass_is_model_invalid_and_matches_closed_form",
+    "tests/negative/test_latency_validity.py::test_ambiguous_stimuli",
+    "tests/negative/test_latency_validity.py::test_cli_latency_ambiguous_exit_2_with_diagnostics",
+    "tests/negative/test_latency_validity.py::test_dispersive_iir_is_model_invalid",
+    "tests/negative/test_latency_validity.py::test_fractional_delay_is_reliable",
+    "tests/negative/test_latency_validity.py::test_integer_only_mode_still_checks_model",
+    "tests/negative/test_latency_validity.py::test_invalid_limits_are_threshold_errors",
+    "tests/negative/test_latency_validity.py::test_linear_phase_fir_is_a_valid_delay",
+    "tests/negative/test_latency_validity.py::test_multipath_rejected",
+    "tests/negative/test_latency_validity.py::test_non_strict_mode_reports_reasons_instead_of_raising",
+    "tests/negative/test_latency_validity.py::test_pure_integer_delay_is_reliable",
+    "tests/negative/test_latency_validity.py::test_small_echo_below_limits_is_documented_as_accepted",
+    "tests/negative/test_transfer_mutations.py::test_disabled_validity_threshold_is_caught",
+    "tests/negative/test_transfer_mutations.py::test_missing_zero_padding_is_an_error_not_a_silent_wrap",
+    "tests/negative/test_transfer_mutations.py::test_transfer_mutation_is_caught"
+   ],
+   "lab_cases": [
+    "LAB-FFT-001",
+    "LAB-FFT-002",
+    "LAB-FFT-003",
+    "LAB-FFT-004",
+    "LAB-FFT-005",
+    "LAB-FFT-006",
+    "LAB-FFT-007",
+    "LAB-FFT-008",
+    "LAB-FIT-001",
+    "LAB-FIT-N01",
+    "LAB-FIT-N02",
+    "LAB-FRQ-001",
+    "LAB-FRQ-002",
+    "LAB-FRQ-003",
+    "LAB-FRQ-004",
+    "LAB-FRQ-005",
+    "LAB-FRQ-006",
+    "LAB-FRQ-007",
+    "LAB-FRQ-008",
+    "LAB-FRQ-009",
+    "LAB-FRQ-010",
+    "LAB-FRQ-N01",
+    "LAB-FRQ-N02",
+    "LAB-FRQ-N03",
+    "LAB-FRQ-N04",
+    "LAB-FRQ-N05",
+    "LAB-INT-N01",
+    "LAB-INT-N02",
+    "LAB-INT-N03",
+    "LAB-INT-N04",
+    "LAB-INT-N05",
+    "LAB-INT-N06",
+    "LAB-IO-001",
+    "LAB-IO-N01",
+    "LAB-LAT-001",
+    "LAB-LAT-002",
+    "LAB-LAT-003",
+    "LAB-LAT-004",
+    "LAB-LAT-005",
+    "LAB-LAT-006",
+    "LAB-LAT-007",
+    "LAB-LAT-N01",
+    "LAB-LAT-N02",
+    "LAB-LAT-N03",
+    "LAB-LAT-N04",
+    "LAB-LAT-N05",
+    "LAB-LVL-001",
+    "LAB-LVL-002",
+    "LAB-LVL-003",
+    "LAB-LVL-004",
+    "LAB-LVL-005",
+    "LAB-LVL-N01",
+    "LAB-LVL-N02",
+    "LAB-LVL-N03",
+    "LAB-TF-001",
+    "LAB-TF-002",
+    "LAB-TF-003",
+    "LAB-TF-004",
+    "LAB-TF-005",
+    "LAB-TF-006",
+    "LAB-TF-007",
+    "LAB-TF-008",
+    "LAB-TF-009",
+    "LAB-TF-010",
+    "LAB-TF-011",
+    "LAB-TF-012",
+    "LAB-TF-013",
+    "LAB-TF-014",
+    "LAB-TF-015",
+    "LAB-TF-016",
+    "LAB-TF-017",
+    "LAB-TF-018",
+    "LAB-TF-019",
+    "LAB-TF-020",
+    "LAB-TF-021",
+    "LAB-TF-022",
+    "LAB-TF-023",
+    "LAB-TF-024",
+    "LAB-TF-025",
+    "LAB-TF-026",
+    "LAB-TF-027",
+    "LAB-TF-028",
+    "LAB-TF-029",
+    "LAB-TF-030",
+    "LAB-TF-031",
+    "LAB-TF-032",
+    "LAB-TF-033",
+    "LAB-TF-034",
+    "LAB-TF-035",
+    "LAB-TF-036",
+    "LAB-TF-037",
+    "LAB-TF-038",
+    "LAB-TF-039",
+    "LAB-TF-040",
+    "LAB-TF-N01",
+    "LAB-TF-N02",
+    "LAB-TF-N03",
+    "LAB-TF-N04",
+    "LAB-TF-N05",
+    "LAB-TF-N06",
+    "LAB-TF-N07",
+    "LAB-TF-N08",
+    "LAB-TF-N09",
+    "LAB-TF-N10",
+    "LAB-TF-N11",
+    "LAB-TF-N12",
+    "LAB-THD-001",
+    "LAB-THD-002",
+    "LAB-THD-003",
+    "LAB-THD-004",
+    "LAB-THD-005",
+    "LAB-THD-006",
+    "LAB-THD-007",
+    "LAB-THD-008",
+    "LAB-THD-N01",
+    "LAB-THD-N02",
+    "LAB-THD-N03"
+   ]
+  },
+  "current HEAD": {
+   "pytest_functions": [
+    "tests/analytic/test_band_power_edges.py::test_bad_edge_mode_rejected",
+    "tests/analytic/test_band_power_edges.py::test_coherent_tone_exactly_on_edge",
+    "tests/analytic/test_band_power_edges.py::test_inclusive_bias_is_the_bin_count_error",
+    "tests/analytic/test_band_power_edges.py::test_noise_band_power_matches_exact_estimator_statistics",
+    "tests/analytic/test_band_power_edges.py::test_non_coherent_tone_transition_width",
+    "tests/analytic/test_band_power_endpoints.py::test_band_power_is_additive_across_any_split",
+    "tests/analytic/test_band_power_endpoints.py::test_dc_only_signal_hann_main_lobe_split",
+    "tests/analytic/test_band_power_endpoints.py::test_dc_only_signal_rectangular",
+    "tests/analytic/test_band_power_endpoints.py::test_full_band_equals_time_domain_parseval",
+    "tests/analytic/test_band_power_endpoints.py::test_full_band_estimate_of_white_noise_band_is_unbiased_at_the_endpoints",
+    "tests/analytic/test_band_power_endpoints.py::test_highest_bin_signal_odd_n",
+    "tests/analytic/test_band_power_endpoints.py::test_narrow_endpoint_bands_match_the_reference_weights",
+    "tests/analytic/test_band_power_endpoints.py::test_nyquist_only_signal_even_n",
+    "tests/analytic/test_fundamental_inference.py::test_bad_hints",
+    "tests/analytic/test_fundamental_inference.py::test_cli_pitch_check_on_ambiguous_signal_is_error_until_hinted",
+    "tests/analytic/test_fundamental_inference.py::test_dominant_and_fundamental_are_distinct_quantities",
+    "tests/analytic/test_fundamental_inference.py::test_missing_fundamental_thd_is_error",
+    "tests/analytic/test_fundamental_inference.py::test_never_silently_wrong_octave",
+    "tests/analytic/test_fundamental_inference.py::test_noise_and_silence_have_no_fundamental",
+    "tests/analytic/test_fundamental_inference.py::test_octave_ambiguity_reported_and_hint_resolves_it",
+    "tests/analytic/test_fundamental_inference.py::test_pure_octave_pair_is_not_ambiguous",
+    "tests/analytic/test_fundamental_inference.py::test_thd_uses_fundamental_not_dominant_component",
+    "tests/analytic/test_fundamental_inference.py::test_unknown_parameter_rejected",
+    "tests/analytic/test_lab_registry_analytic.py::test_analytic_case_passes",
+    "tests/analytic/test_lab_registry_analytic.py::test_registry_has_stable_unique_ids",
+    "tests/analytic/test_measurement_config.py::test_2_0_0_carries_all_owner_005_profiles_without_new_targets",
+    "tests/analytic/test_measurement_config.py::test_analyzer_tolerance_keys_match_the_lab_cases",
+    "tests/analytic/test_measurement_config.py::test_approval_for_different_content_is_rejected",
+    "tests/analytic/test_measurement_config.py::test_committed_reports_stay_valid_under_their_own_schema_version",
+    "tests/analytic/test_measurement_config.py::test_condition_limit_is_read_at_call_time",
+    "tests/analytic/test_measurement_config.py::test_config_1_0_0_equals_pre_configuration_defaults",
+    "tests/analytic/test_measurement_config.py::test_config_2_0_0_is_a_strict_superset_of_1_0_0",
+    "tests/analytic/test_measurement_config.py::test_config_3_0_0_approval_is_recorded_and_earlier_approvals_are_unchanged",
+    "tests/analytic/test_measurement_config.py::test_config_3_0_0_is_a_strict_superset_of_2_0_0",
+    "tests/analytic/test_measurement_config.py::test_config_4_0_0_is_a_strict_superset_of_3_0_0",
+    "tests/analytic/test_measurement_config.py::test_config_4_0_0_owner_authorisation_is_recorded",
+    "tests/analytic/test_measurement_config.py::test_corrective_keys_are_required_only_from_major_3",
+    "tests/analytic/test_measurement_config.py::test_default_configuration_is_4_0_0_and_earlier_versions_still_load",
+    "tests/analytic/test_measurement_config.py::test_distortion_and_band_edge_defaults_are_read_at_call_time",
+    "tests/analytic/test_measurement_config.py::test_dominant_power_gate_is_read_at_call_time",
+    "tests/analytic/test_measurement_config.py::test_e2_e3_keys_are_required_only_from_major_4",
+    "tests/analytic/test_measurement_config.py::test_edited_builtin_configuration_is_rejected",
+    "tests/analytic/test_measurement_config.py::test_every_listed_version_loads_and_matches_its_hash",
+    "tests/analytic/test_measurement_config.py::test_hash_is_independent_of_line_endings_and_whitespace",
+    "tests/analytic/test_measurement_config.py::test_invalid_configuration_is_rejected",
+    "tests/analytic/test_measurement_config.py::test_latency_thresholds_are_read_at_call_time_and_recorded",
+    "tests/analytic/test_measurement_config.py::test_no_numeric_tolerance_literals_remain_in_lab_cases",
+    "tests/analytic/test_measurement_config.py::test_out_of_range_transfer_validity_is_rejected",
+    "tests/analytic/test_measurement_config.py::test_owner_approval_is_recorded_without_touching_the_released_configuration",
+    "tests/analytic/test_measurement_config.py::test_owner_approval_of_2_0_0_is_recorded_without_touching_the_released_configuration",
+    "tests/analytic/test_measurement_config.py::test_released_configurations_are_unchanged",
+    "tests/analytic/test_measurement_config.py::test_report_records_the_active_configuration_and_overrides",
+    "tests/analytic/test_measurement_config.py::test_sections_separate_the_five_threshold_categories",
+    "tests/analytic/test_measurement_config.py::test_transfer_keys_are_required_from_major_version_2_only",
+    "tests/analytic/test_measurement_config.py::test_unknown_override_and_out_of_range_override_are_rejected",
+    "tests/analytic/test_measurement_config.py::test_unknown_tolerance_category_is_error",
+    "tests/analytic/test_measurement_config.py::test_use_restores_the_previous_configuration_after_an_exception",
+    "tests/analytic/test_measurement_config.py::test_valid_variant_file_loads_with_its_own_identity",
+    "tests/analytic/test_reference_independence.py::test_reference_modules_do_not_import_analyzers",
+    "tests/analytic/test_reference_selfcheck.py::test_dft_of_cosine_integer_bin_is_n_over_2",
+    "tests/analytic/test_reference_selfcheck.py::test_direct_dft_matches_definition_small",
+    "tests/analytic/test_reference_selfcheck.py::test_dirichlet_cos_sum_matches_fsum",
+    "tests/analytic/test_reference_selfcheck.py::test_multitone_mean_square_matches_fsum",
+    "tests/analytic/test_reference_selfcheck.py::test_periodic_projection_of_known_harmonics",
+    "tests/analytic/test_reference_selfcheck.py::test_sine_mean_square_matches_fsum",
+    "tests/analytic/test_reference_selfcheck.py::test_weighted_fit_std_reduces_to_crlb_when_unweighted",
+    "tests/analytic/test_reference_selfcheck.py::test_window_closed_forms_against_scipy_windows",
+    "tests/analytic/test_thd_order_limit.py::test_default_cap_flags_order_limit",
+    "tests/analytic/test_thd_order_limit.py::test_full_band_estimate_noise_term_equals_independent_noise_floor",
+    "tests/analytic/test_thd_order_limit.py::test_full_band_estimate_not_valid_when_harmonics_are_unresolved",
+    "tests/analytic/test_thd_order_limit.py::test_full_band_estimate_status_exact_without_excluded_orders",
+    "tests/analytic/test_thd_order_limit.py::test_full_band_estimate_status_follows_noise_contamination",
+    "tests/analytic/test_thd_order_limit.py::test_high_fundamental_not_limited",
+    "tests/analytic/test_thd_order_limit.py::test_machine_readable_in_analyse_report",
+    "tests/analytic/test_thd_order_limit.py::test_noise_does_not_change_the_limited_order_thd_label_or_value_scope",
+    "tests/analytic/test_thd_order_limit.py::test_raising_the_cap_removes_the_limit",
+    "tests/analytic/test_transfer_reference.py::test_aperiodic_estimate_refuses_short_dft_and_short_capture",
+    "tests/analytic/test_transfer_reference.py::test_coefficient_and_pole_zero_forms_agree",
+    "tests/analytic/test_transfer_reference.py::test_cross_spectral_averaging_matches_scipy_welch_and_csd",
+    "tests/analytic/test_transfer_reference.py::test_direct_impulse_requires_a_single_impulse",
+    "tests/analytic/test_transfer_reference.py::test_first_order_closed_forms_equal_coefficient_forms",
+    "tests/analytic/test_transfer_reference.py::test_group_delay_formula_equals_numerical_derivative_of_phase",
+    "tests/analytic/test_transfer_reference.py::test_ideal_periodic_delay_is_a_time_shift_for_integer_delay",
+    "tests/analytic/test_transfer_reference.py::test_impulse_responses_three_ways",
+    "tests/analytic/test_transfer_reference.py::test_ir_ramp_refuses_partially_valid_spectra",
+    "tests/analytic/test_transfer_reference.py::test_ir_ramp_uses_signed_time_for_noncausal_responses",
+    "tests/analytic/test_transfer_reference.py::test_m2_1_analyzers_cannot_see_references_or_processors",
+    "tests/analytic/test_transfer_reference.py::test_noise_reference_switches_the_truncation_rule_and_masks_low_snr",
+    "tests/analytic/test_transfer_reference.py::test_numerically_split_double_pole_is_refused_on_every_platform",
+    "tests/analytic/test_transfer_reference.py::test_processors_use_no_fft",
+    "tests/analytic/test_transfer_reference.py::test_rational_impulse_response_with_direct_terms",
+    "tests/analytic/test_transfer_reference.py::test_repeated_or_unstable_poles_are_refused",
+    "tests/analytic/test_transfer_reference.py::test_schroeder_multisine_has_flat_spectrum_and_requested_rms",
+    "tests/analytic/test_transfer_reference.py::test_transfer_reference_imports_numpy_and_stdlib_only",
+    "tests/analytic/test_transfer_reference.py::test_unregularised_deconvolution_needs_full_excitation",
+    "tests/analytic/test_transfer_reference.py::test_unwrap_never_crosses_an_invalid_bin_or_unresolved_step",
+    "tests/integration/test_cli.py::test_analyse_detects_wrong_expectation_exit_1",
+    "tests/integration/test_cli.py::test_analyse_nan_file_is_error_exit_2",
+    "tests/integration/test_cli.py::test_analyse_silence_reports_minus_infinity_explicitly",
+    "tests/integration/test_cli.py::test_capture_contract_mismatch_exit_2",
+    "tests/integration/test_cli.py::test_env_and_module_entry_point_via_subprocess",
+    "tests/integration/test_cli.py::test_full_validate_lab_passes_and_is_schema_valid",
+    "tests/integration/test_cli.py::test_generate_then_analyse_pass",
+    "tests/integration/test_cli.py::test_latency_command",
+    "tests/integration/test_cli.py::test_latency_rate_mismatch_is_error",
+    "tests/integration/test_cli.py::test_missing_and_malformed_files_exit_2",
+    "tests/integration/test_cli.py::test_report_rerender_matches_exit_code",
+    "tests/integration/test_cli.py::test_threshold_without_tolerance_is_error",
+    "tests/integration/test_cli.py::test_usage_error_exit_2",
+    "tests/integration/test_cli.py::test_validate_lab_records_provenance",
+    "tests/integration/test_compare_platforms.py::test_accepted_m1_evidence_is_compatible_and_agrees",
+    "tests/integration/test_compare_platforms.py::test_analyzer_registry_mismatch_and_partial_presence",
+    "tests/integration/test_compare_platforms.py::test_cli_writes_outputs_and_exit_codes",
+    "tests/integration/test_compare_platforms.py::test_defective_evidence_is_rejected",
+    "tests/integration/test_compare_platforms.py::test_disabling_a_guard_lets_its_defect_through",
+    "tests/integration/test_compare_platforms.py::test_disabling_the_config_guard_would_reach_a_numerical_comparison",
+    "tests/integration/test_compare_platforms.py::test_duplicate_platform_is_rejected",
+    "tests/integration/test_compare_platforms.py::test_legacy_v1_evidence_needs_explicit_legacy_configuration",
+    "tests/integration/test_compare_platforms.py::test_missing_directory_is_rejected",
+    "tests/integration/test_compare_platforms.py::test_mixed_schema_versions_are_rejected",
+    "tests/integration/test_compare_platforms.py::test_single_platform_is_rejected",
+    "tests/integration/test_compare_platforms.py::test_spread_above_platform_tolerance_is_a_fail",
+    "tests/integration/test_compare_platforms.py::test_verdict_disagreement_is_a_fail_not_a_pass",
+    "tests/integration/test_compare_platforms.py::test_version_regression_mode_allows_different_commits",
+    "tests/integration/test_compare_platforms.py::test_version_regression_still_requires_the_reference_checks",
+    "tests/integration/test_config_cli.py::test_config_file_is_used_and_identified",
+    "tests/integration/test_config_cli.py::test_config_list_show_verify",
+    "tests/integration/test_config_cli.py::test_out_of_range_threshold_option_is_bad_threshold",
+    "tests/integration/test_config_cli.py::test_threshold_options_are_recorded_overrides",
+    "tests/integration/test_config_cli.py::test_unknown_version_and_missing_file_are_errors",
+    "tests/integration/test_dependency_locks.py::test_bootstrap_scripts_install_only_hashed_binary_wheels",
+    "tests/integration/test_dependency_locks.py::test_checker_detects_a_missing_transitive_dependency",
+    "tests/integration/test_dependency_locks.py::test_every_action_is_pinned_to_an_immutable_commit",
+    "tests/integration/test_dependency_locks.py::test_hashed_locks_are_consistent_closed_and_cover_every_target",
+    "tests/integration/test_dependency_locks.py::test_licence_inventory_covers_every_locked_distribution",
+    "tests/integration/test_dependency_locks.py::test_python_3_12_is_not_claimed_because_its_closure_differs",
+    "tests/integration/test_dependency_locks.py::test_python_policy_is_3_13_everywhere",
+    "tests/integration/test_dsp_id_audit.py::test_analyse_records_mapping",
+    "tests/integration/test_dsp_id_audit.py::test_implemented_ids_exist_in_standards",
+    "tests/integration/test_dsp_id_audit.py::test_registry_claims_only_implemented_ids",
+    "tests/integration/test_exit_codes.py::test_combine",
+    "tests/integration/test_exit_codes.py::test_empty_selection_is_error",
+    "tests/integration/test_exit_codes.py::test_exit_code",
+    "tests/integration/test_exit_codes.py::test_non_mandatory_skip_does_not_fail",
+    "tests/integration/test_exit_codes.py::test_policy_evaluate",
+    "tests/integration/test_exit_codes.py::test_validate_lab_exit_status_propagates",
+    "tests/integration/test_io_and_signals.py::test_coherent_sine_exact_periodicity",
+    "tests/integration/test_io_and_signals.py::test_gaussian_burst_delay_is_continuous_time_shift",
+    "tests/integration/test_io_and_signals.py::test_generators_are_deterministic_and_hashable",
+    "tests/integration/test_io_and_signals.py::test_integer_pcm_normalisation",
+    "tests/integration/test_io_and_signals.py::test_stereo_shape",
+    "tests/integration/test_io_and_signals.py::test_write_refuses_non_finite",
+    "tests/integration/test_m2_1_baseline.py::test_baseline_commit_and_tree_match_git_history_when_available",
+    "tests/integration/test_m2_1_baseline.py::test_baseline_configurations_are_still_released_unchanged",
+    "tests/integration/test_m2_1_baseline.py::test_every_baseline_evidence_file_is_preserved",
+    "tests/integration/test_m2_1_baseline.py::test_lab_m2_015_preservation_check_reads_commits_not_ci_output",
+    "tests/integration/test_m2_1_baseline.py::test_manifest_identifies_the_accepted_baseline",
+    "tests/integration/test_m2_1_baseline.py::test_manifest_is_unchanged",
+    "tests/integration/test_transfer_cli.py::test_aperiodic_sweep_report_artifacts_and_accuracy",
+    "tests/integration/test_transfer_cli.py::test_invalid_captures_are_errors",
+    "tests/integration/test_transfer_cli.py::test_nonlinear_device_is_labelled_level_dependent",
+    "tests/integration/test_transfer_cli.py::test_periodic_mode_needs_period_and_reports_ir",
+    "tests/integration/test_transfer_cli.py::test_repeat_and_level_evidence_classify_an_lti_device",
+    "tests/integration/test_transfer_cli_corrective.py::test_argument_not_applied_in_the_mode_is_rejected",
+    "tests/integration/test_transfer_cli_corrective.py::test_bit_identical_repeat_copy_is_unverified_not_lti",
+    "tests/integration/test_transfer_cli_corrective.py::test_both_group_delay_methods_are_reported_with_their_validity",
+    "tests/integration/test_transfer_cli_corrective.py::test_capture_file_as_its_own_repeat_is_invalid_evidence",
+    "tests/integration/test_transfer_cli_corrective.py::test_classification_is_identical_in_json_metrics_artifacts_and_html",
+    "tests/integration/test_transfer_cli_corrective.py::test_genuine_level_evidence_records_measured_levels",
+    "tests/integration/test_transfer_cli_corrective.py::test_level_stimulus_of_another_shape_is_invalid_evidence",
+    "tests/integration/test_transfer_cli_corrective.py::test_malformed_periodic_stimulus_is_an_error",
+    "tests/integration/test_transfer_cli_corrective.py::test_periodic_group_delay_is_never_reported_as_absolute_latency",
+    "tests/integration/test_transfer_cli_corrective.py::test_periodic_noise_is_applied_and_recorded",
+    "tests/integration/test_transfer_cli_corrective.py::test_periodic_template_and_full_stream_give_the_same_estimate",
+    "tests/integration/test_transfer_cli_corrective.py::test_primary_files_as_level_evidence_are_invalid_evidence",
+    "tests/integration/test_transfer_cli_corrective.py::test_supplied_and_applied_settings_are_recorded",
+    "tests/integration/test_transfer_cli_corrective.py::test_time_varying_result_is_diagnostic_only_everywhere",
+    "tests/negative/test_analyzer_mutations.py::test_mutation_is_caught",
+    "tests/negative/test_corrective_mutations.py::test_bit_identical_repeat_estimate_is_not_time_invariance_evidence",
+    "tests/negative/test_corrective_mutations.py::test_corrective_mutation_is_caught",
+    "tests/negative/test_corrective_mutations.py::test_disabled_corrective_threshold_is_caught",
+    "tests/negative/test_corrective_mutations.py::test_no_common_band_is_insufficient_not_time_varying",
+    "tests/negative/test_corrective_mutations.py::test_odd_period_multisine_has_the_requested_rms_and_no_false_nyquist_bin",
+    "tests/negative/test_corrective_mutations.py::test_transfer_methods_need_configuration_3_0_0",
+    "tests/negative/test_defective_signals.py::test_dc_offset_does_not_corrupt_frequency_or_thd",
+    "tests/negative/test_defective_signals.py::test_hard_clipping_raises_thd_by_the_reference_amount",
+    "tests/negative/test_defective_signals.py::test_latency_rejects_non_delay_processing_for_fractional_refinement",
+    "tests/negative/test_defective_signals.py::test_latency_rejects_response_that_lost_the_stimulus",
+    "tests/negative/test_defective_signals.py::test_noise_only_has_no_frequency",
+    "tests/negative/test_defective_signals.py::test_non_finite_is_error",
+    "tests/negative/test_defective_signals.py::test_single_nan_at_last_sample_detected",
+    "tests/negative/test_defective_signals.py::test_truncated_capture_never_silently_accepted",
+    "tests/negative/test_defective_signals.py::test_two_equal_tones_have_no_dominant_tone_or_report_one_of_them",
+    "tests/negative/test_e2_e3_thresholds.py::test_accuracy_requirement_below_at_above",
+    "tests/negative/test_e2_e3_thresholds.py::test_accuracy_requirement_below_at_above_on_measured_data",
+    "tests/negative/test_e2_e3_thresholds.py::test_configured_accuracy_requirement_is_1e_6_samples",
+    "tests/negative/test_e2_e3_thresholds.py::test_configured_wrap_limit_is_1e_6_samples",
+    "tests/negative/test_e2_e3_thresholds.py::test_disabled_qualification_is_caught",
+    "tests/negative/test_e2_e3_thresholds.py::test_finer_grid_does_not_loosen_the_absolute_accuracy_requirement",
+    "tests/negative/test_e2_e3_thresholds.py::test_relaxed_wrap_limit_is_caught",
+    "tests/negative/test_e2_e3_thresholds.py::test_unqualified_ir_ramp_never_reaches_the_reported_values_in_the_cli",
+    "tests/negative/test_e2_e3_thresholds.py::test_wrap_limit_below_at_above_on_measured_data",
+    "tests/negative/test_e2_e3_thresholds.py::test_wrap_limit_below_at_above_on_synthetic_values",
+    "tests/negative/test_e2_e3_thresholds.py::test_wrap_sensitivity_never_exceeds_its_bound_and_noisy_captures_are_not_qualified",
+    "tests/negative/test_e2_e3_thresholds.py::test_zero_limit_qualifies_only_exactly_insensitive_bins_and_negative_limit_is_an_error",
+    "tests/negative/test_final_corrections.py::test_all_zero_response_has_no_peak_and_measured_zero_time_peak_is_kept",
+    "tests/negative/test_final_corrections.py::test_ambiguity_metadata_follows_the_configured_step",
+    "tests/negative/test_final_corrections.py::test_argmax_peak_is_caught_by_the_absent_peak_fixture",
+    "tests/negative/test_final_corrections.py::test_cli_reports_an_absent_peak_for_a_silent_capture",
+    "tests/negative/test_final_corrections.py::test_is_supplied_distinguishes_zero_from_absent_and_flag_off",
+    "tests/negative/test_final_corrections.py::test_membership_test_mutation_is_caught",
+    "tests/negative/test_final_corrections.py::test_old_estimator_is_caught_by_the_boundary_fixture",
+    "tests/negative/test_final_corrections.py::test_old_global_rule_is_caught_by_the_zero_mean_fixture",
+    "tests/negative/test_final_corrections.py::test_opposing_periods_are_non_stationary_not_minus_infinity",
+    "tests/negative/test_final_corrections.py::test_phase_difference_matches_the_unwrapped_phase_exactly",
+    "tests/negative/test_final_corrections.py::test_quarter_period_delays_never_change_sign",
+    "tests/negative/test_final_corrections.py::test_review_counterexample_reproduced_and_corrected",
+    "tests/negative/test_final_corrections.py::test_step_setting_outside_zero_to_pi_is_rejected",
+    "tests/negative/test_final_corrections.py::test_values_immediately_around_a_configured_step_boundary",
+    "tests/negative/test_final_corrections.py::test_zero_beta_is_supplied_and_applied_where_supported",
+    "tests/negative/test_final_corrections.py::test_zero_valued_arguments_are_not_ignored",
+    "tests/negative/test_fit_conditioning.py::test_condition_number_of_orthogonal_design_is_one",
+    "tests/negative/test_fit_conditioning.py::test_diagnostics_reported_by_every_analyzer",
+    "tests/negative/test_fit_conditioning.py::test_effective_observation_boundary_unweighted",
+    "tests/negative/test_fit_conditioning.py::test_fraction_of_a_cycle_ill_conditioned",
+    "tests/negative/test_fit_conditioning.py::test_hann_effective_observations_are_two_thirds_of_n",
+    "tests/negative/test_fit_conditioning.py::test_near_nyquist_harmonic_is_reported_not_hidden",
+    "tests/negative/test_fit_conditioning.py::test_nyquist_harmonic_ill_conditioned",
+    "tests/negative/test_fit_conditioning.py::test_rank_deficient_zero_frequency",
+    "tests/negative/test_fit_conditioning.py::test_short_capture_large_model_rejected",
+    "tests/negative/test_fit_conditioning.py::test_underdetermined",
+    "tests/negative/test_lab_registry_negative.py::test_negative_case_detects_defect",
+    "tests/negative/test_lab_registry_negative.py::test_negative_fixtures_cover_every_area",
+    "tests/negative/test_latency_validity.py::test_allpass_is_model_invalid_and_matches_closed_form",
+    "tests/negative/test_latency_validity.py::test_ambiguous_stimuli",
+    "tests/negative/test_latency_validity.py::test_cli_latency_ambiguous_exit_2_with_diagnostics",
+    "tests/negative/test_latency_validity.py::test_dispersive_iir_is_model_invalid",
+    "tests/negative/test_latency_validity.py::test_fractional_delay_is_reliable",
+    "tests/negative/test_latency_validity.py::test_integer_only_mode_still_checks_model",
+    "tests/negative/test_latency_validity.py::test_invalid_limits_are_threshold_errors",
+    "tests/negative/test_latency_validity.py::test_linear_phase_fir_is_a_valid_delay",
+    "tests/negative/test_latency_validity.py::test_multipath_rejected",
+    "tests/negative/test_latency_validity.py::test_non_strict_mode_reports_reasons_instead_of_raising",
+    "tests/negative/test_latency_validity.py::test_pure_integer_delay_is_reliable",
+    "tests/negative/test_latency_validity.py::test_small_echo_below_limits_is_documented_as_accepted",
+    "tests/negative/test_secondary_paths.py::test_analysis_refuses_without_the_m2_2_settings",
+    "tests/negative/test_secondary_paths.py::test_candidate_is_a_strict_superset_and_not_the_default",
+    "tests/negative/test_secondary_paths.py::test_cli_malformed_declared_path_is_rejected",
+    "tests/negative/test_secondary_paths.py::test_cli_secondary_path_argument_errors",
+    "tests/negative/test_secondary_paths.py::test_cli_secondary_paths_needs_configuration_5",
+    "tests/negative/test_secondary_paths.py::test_cli_secondary_paths_reports_arrivals_declarations_and_arrays",
+    "tests/negative/test_secondary_paths.py::test_combined_kernel_is_mask_times_regularisation_weight",
+    "tests/negative/test_secondary_paths.py::test_compare_for_cause_needs_sensitivity_without_the_path",
+    "tests/negative/test_secondary_paths.py::test_declared_path_inside_the_main_response_is_not_claimed",
+    "tests/negative/test_secondary_paths.py::test_every_m2_2_case_is_pinned_to_the_candidate_configuration",
+    "tests/negative/test_secondary_paths.py::test_f_m2_2_1_shape_similarity_rejects_a_derivative_like_isolated_cluster",
+    "tests/negative/test_secondary_paths.py::test_f_m2_2_2_main_arrival_before_t0_keeps_its_cluster",
+    "tests/negative/test_secondary_paths.py::test_f_m2_2_3_band_limited_resolution_width",
+    "tests/negative/test_secondary_paths.py::test_f_m2_2_4_leakage_of_the_main_path_residual_is_bounded_far_away",
+    "tests/negative/test_secondary_paths.py::test_fractional_fit_is_exact_for_an_ideal_band_limited_arrival",
+    "tests/negative/test_secondary_paths.py::test_full_band_model_selection_keeps_dense_responses_on_the_sample_grid",
+    "tests/negative/test_secondary_paths.py::test_mutation_aliasing_check_removed_is_caught",
+    "tests/negative/test_secondary_paths.py::test_mutation_biased_noise_reference_is_caught",
+    "tests/negative/test_secondary_paths.py::test_mutation_dense_response_decomposed_reports_false_arrivals",
+    "tests/negative/test_secondary_paths.py::test_mutation_fixed_ratio_threshold_misses_the_mandatory_echo",
+    "tests/negative/test_secondary_paths.py::test_mutation_isolation_removed_is_caught",
+    "tests/negative/test_secondary_paths.py::test_mutation_kernel_model_removed_is_caught",
+    "tests/negative/test_secondary_paths.py::test_mutation_noise_term_disabled_is_caught",
+    "tests/negative/test_secondary_paths.py::test_mutation_regularisation_weight_ignored_is_caught",
+    "tests/negative/test_secondary_paths.py::test_mutation_single_arrival_ambiguity_rule_removed_is_caught",
+    "tests/negative/test_secondary_paths.py::test_mutation_time_variance_ignored_is_caught",
+    "tests/negative/test_secondary_paths.py::test_noise_profile_is_flat_for_an_impulse_stimulus_and_shaped_for_a_sweep",
+    "tests/negative/test_secondary_paths.py::test_runs_and_bridging_handle_circular_wrap",
+    "tests/negative/test_secondary_paths.py::test_silent_response_invents_no_arrival",
+    "tests/negative/test_secondary_paths.py::test_smoothed_power_is_a_centred_moving_average",
+    "tests/negative/test_secondary_paths.py::test_summary_is_json_serialisable",
+    "tests/negative/test_transfer_mutations.py::test_disabled_validity_threshold_is_caught",
+    "tests/negative/test_transfer_mutations.py::test_missing_zero_padding_is_an_error_not_a_silent_wrap",
+    "tests/negative/test_transfer_mutations.py::test_transfer_mutation_is_caught"
+   ],
+   "lab_cases": [
+    "LAB-FFT-001",
+    "LAB-FFT-002",
+    "LAB-FFT-003",
+    "LAB-FFT-004",
+    "LAB-FFT-005",
+    "LAB-FFT-006",
+    "LAB-FFT-007",
+    "LAB-FFT-008",
+    "LAB-FIT-001",
+    "LAB-FIT-N01",
+    "LAB-FIT-N02",
+    "LAB-FRQ-001",
+    "LAB-FRQ-002",
+    "LAB-FRQ-003",
+    "LAB-FRQ-004",
+    "LAB-FRQ-005",
+    "LAB-FRQ-006",
+    "LAB-FRQ-007",
+    "LAB-FRQ-008",
+    "LAB-FRQ-009",
+    "LAB-FRQ-010",
+    "LAB-FRQ-N01",
+    "LAB-FRQ-N02",
+    "LAB-FRQ-N03",
+    "LAB-FRQ-N04",
+    "LAB-FRQ-N05",
+    "LAB-INT-N01",
+    "LAB-INT-N02",
+    "LAB-INT-N03",
+    "LAB-INT-N04",
+    "LAB-INT-N05",
+    "LAB-INT-N06",
+    "LAB-IO-001",
+    "LAB-IO-N01",
+    "LAB-LAT-001",
+    "LAB-LAT-002",
+    "LAB-LAT-003",
+    "LAB-LAT-004",
+    "LAB-LAT-005",
+    "LAB-LAT-006",
+    "LAB-LAT-007",
+    "LAB-LAT-N01",
+    "LAB-LAT-N02",
+    "LAB-LAT-N03",
+    "LAB-LAT-N04",
+    "LAB-LAT-N05",
+    "LAB-LVL-001",
+    "LAB-LVL-002",
+    "LAB-LVL-003",
+    "LAB-LVL-004",
+    "LAB-LVL-005",
+    "LAB-LVL-N01",
+    "LAB-LVL-N02",
+    "LAB-LVL-N03",
+    "LAB-SP-001",
+    "LAB-SP-002",
+    "LAB-SP-003",
+    "LAB-SP-004",
+    "LAB-SP-005",
+    "LAB-SP-006",
+    "LAB-SP-007",
+    "LAB-SP-008",
+    "LAB-SP-009",
+    "LAB-SP-010",
+    "LAB-SP-011",
+    "LAB-SP-012",
+    "LAB-SP-013",
+    "LAB-SP-014",
+    "LAB-SP-015",
+    "LAB-SP-016",
+    "LAB-SP-017",
+    "LAB-SP-018",
+    "LAB-SP-019",
+    "LAB-SP-020",
+    "LAB-SP-021",
+    "LAB-SP-022",
+    "LAB-SP-023",
+    "LAB-SP-024",
+    "LAB-SP-025",
+    "LAB-SP-N01",
+    "LAB-SP-N02",
+    "LAB-SP-N03",
+    "LAB-TF-001",
+    "LAB-TF-002",
+    "LAB-TF-003",
+    "LAB-TF-004",
+    "LAB-TF-005",
+    "LAB-TF-006",
+    "LAB-TF-007",
+    "LAB-TF-008",
+    "LAB-TF-009",
+    "LAB-TF-010",
+    "LAB-TF-011",
+    "LAB-TF-012",
+    "LAB-TF-013",
+    "LAB-TF-014",
+    "LAB-TF-015",
+    "LAB-TF-016",
+    "LAB-TF-017",
+    "LAB-TF-018",
+    "LAB-TF-019",
+    "LAB-TF-020",
+    "LAB-TF-021",
+    "LAB-TF-022",
+    "LAB-TF-023",
+    "LAB-TF-024",
+    "LAB-TF-025",
+    "LAB-TF-026",
+    "LAB-TF-027",
+    "LAB-TF-028",
+    "LAB-TF-029",
+    "LAB-TF-030",
+    "LAB-TF-031",
+    "LAB-TF-032",
+    "LAB-TF-033",
+    "LAB-TF-034",
+    "LAB-TF-035",
+    "LAB-TF-036",
+    "LAB-TF-037",
+    "LAB-TF-038",
+    "LAB-TF-039",
+    "LAB-TF-040",
+    "LAB-TF-N01",
+    "LAB-TF-N02",
+    "LAB-TF-N03",
+    "LAB-TF-N04",
+    "LAB-TF-N05",
+    "LAB-TF-N06",
+    "LAB-TF-N07",
+    "LAB-TF-N08",
+    "LAB-TF-N09",
+    "LAB-TF-N10",
+    "LAB-TF-N11",
+    "LAB-TF-N12",
+    "LAB-THD-001",
+    "LAB-THD-002",
+    "LAB-THD-003",
+    "LAB-THD-004",
+    "LAB-THD-005",
+    "LAB-THD-006",
+    "LAB-THD-007",
+    "LAB-THD-008",
+    "LAB-THD-N01",
+    "LAB-THD-N02",
+    "LAB-THD-N03"
+   ]
+  }
+ },
+ "reference_independence": {
+  "src/dsp_lab/reference/analytic.py": {
+   "imports": [
+    "__future__",
+    "math",
+    "numpy",
+    "typing"
+   ],
+   "imports_analysis_under_test": false
+  },
+  "src/dsp_lab/reference/transfer.py": {
+   "imports": [
+    "__future__",
+    "math",
+    "numpy",
+    "typing"
+   ],
+   "imports_analysis_under_test": false
+  },
+  "src/dsp_lab/signals/generators.py": {
+   "imports": [
+    "__future__",
+    "math",
+    "numpy",
+    "typing"
+   ],
+   "imports_analysis_under_test": false
+  },
+  "src/dsp_lab/signals/processors.py": {
+   "imports": [
+    "__future__",
+    "dsp_lab.signals",
+    "math",
+    "numpy",
+    "typing"
+   ],
+   "imports_analysis_under_test": false
+  },
+  "corrective_action_case_provenance": {
+   "LAB-TF-N01": "construction",
+   "LAB-TF-N02": "construction",
+   "LAB-TF-N03": "construction",
+   "LAB-TF-N04": "W3C Audio EQ Cookbook (declared device)",
+   "LAB-TF-N05": "construction",
+   "LAB-TF-026": "construction: a periodic steady state is invariant under a shift by whole periods",
+   "LAB-TF-027": "construction: wrapped phase step 2 pi D / N",
+   "LAB-TF-028": "modular arithmetic; DFT of a delayed impulse by direct evaluation",
+   "LAB-TF-029": "construction: c (q + 1) cos(2 pi 300 n / P) added to a unity device",
+   "LAB-TF-N06": "construction",
+   "LAB-TF-N07": "construction",
+   "LAB-TF-036": "construction (measurement-chain model)",
+   "LAB-TF-N08": "review counterexample LAB-M2-007",
+   "LAB-TF-N09": "construction",
+   "LAB-TF-N10": "construction",
+   "LAB-TF-030": "direct cosine summation (no FFT) of the masked, weighted spectrum",
+   "LAB-TF-031": "reference.transfer.rational_* (direct summation)",
+   "LAB-TF-032": "construction; reference.transfer.rational_response",
+   "LAB-TF-033": "reference.transfer.rational_* and zpk_* (direct summation)",
+   "LAB-TF-034": "reference.transfer.onepole_* (closed form)",
+   "LAB-TF-035": "reference.transfer.rational_group_delay (direct summation); zero location by construction",
+   "LAB-TF-037": "reference.transfer.echo_coefficients + rational_group_delay",
+   "LAB-TF-038": "reference.transfer (echo and comb closed forms)",
+   "LAB-TF-039": "reference.transfer.rational_group_delay (direct summation)",
+   "LAB-TF-040": "construction: a pure delay D has phase -w D and adjacent step -2 pi D / N",
+   "LAB-TF-N11": "construction",
+   "LAB-TF-N12": "construction"
+  }
+ },
+ "ci_evidence_46544972242": {
+  "linux-x64": {
+   "commit": "7349a3cfeae556eaab136eb15af413d25dab8e02",
+   "run": "46544972242",
+   "image": "ubuntu24 20261122.23.1",
+   "python": "3.13.17",
+   "dependencies": [
+    "attrs==26.1.0",
+    "-e",
+    "git+https://github.com/TwistedGenetics/DSP-Lab@7349a3cfeae556eaab136eb15af413d25dab8e02#egg=dsp_lab",
+    "iniconfig==2.3.0",
+    "jsonschema==4.26.0",
+    "jsonschema-specifications==2025.9.1",
+    "numpy==2.5.3",
+    "packaging==26.3",
+    "pip==26.2.2",
+    "pluggy==1.6.0",
+    "Pygments==2.21.0",
+    "pytest==9.1.1",
+    "referencing==0.37.0",
+    "rpds-py==2026.6.3",
+    "scipy==1.18.1",
+    "setuptools==84.2.1"
+   ],
+   "configuration": {
+    "version": "4.0.0",
+    "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"
+   },
+   "analyzer_methods": {
+    "distortion.harmonic-ls": 1,
+    "frequency.weighted-vp-sine-fit": 1,
+    "fundamental.harmonic-comb": 1,
+    "impulse.response": 3,
+    "latency.xcorr-phase-slope": 1,
+    "levels": 1,
+    "transfer.linearity-assessment": 2,
+    "spectrum": 1,
+    "transfer.h-estimate": 4,
+    "integrity": 1
+   },
+   "pytest": {
+    "tests": 721,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "validate_lab": {
+    "cases": 117,
+    "checks": 884,
+    "not_pass": []
+   },
+   "exit_codes": "pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0"
+  },
+  "macos-arm64": {
+   "commit": "7349a3cfeae556eaab136eb15af413d25dab8e02",
+   "run": "46544972242",
+   "image": "macos26 20261123.0526.1",
+   "python": "3.13.17",
+   "dependencies": [
+    "attrs==26.1.0",
+    "-e",
+    "git+https://github.com/TwistedGenetics/DSP-Lab@7349a3cfeae556eaab136eb15af413d25dab8e02#egg=dsp_lab",
+    "iniconfig==2.3.0",
+    "jsonschema==4.26.0",
+    "jsonschema-specifications==2025.9.1",
+    "numpy==2.5.3",
+    "packaging==26.3",
+    "pip==26.2.2",
+    "pluggy==1.6.0",
+    "Pygments==2.21.0",
+    "pytest==9.1.1",
+    "referencing==0.37.0",
+    "rpds-py==2026.6.3",
+    "scipy==1.18.1",
+    "setuptools==84.2.1"
+   ],
+   "configuration": {
+    "version": "4.0.0",
+    "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"
+   },
+   "analyzer_methods": {
+    "distortion.harmonic-ls": 1,
+    "frequency.weighted-vp-sine-fit": 1,
+    "fundamental.harmonic-comb": 1,
+    "impulse.response": 3,
+    "latency.xcorr-phase-slope": 1,
+    "levels": 1,
+    "transfer.linearity-assessment": 2,
+    "spectrum": 1,
+    "transfer.h-estimate": 4,
+    "integrity": 1
+   },
+   "pytest": {
+    "tests": 721,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "validate_lab": {
+    "cases": 117,
+    "checks": 884,
+    "not_pass": []
+   },
+   "exit_codes": "pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0"
+  },
+  "windows-x64": {
+   "commit": "7349a3cfeae556eaab136eb15af413d25dab8e02",
+   "run": "46544972242",
+   "image": "win22 20261123.376.1",
+   "python": "3.13.17",
+   "dependencies": [
+    "attrs==26.1.0",
+    "colorama==0.4.6",
+    "-e",
+    "git+https://github.com/TwistedGenetics/DSP-Lab@7349a3cfeae556eaab136eb15af413d25dab8e02#egg=dsp_lab",
+    "iniconfig==2.3.0",
+    "jsonschema==4.26.0",
+    "jsonschema-specifications==2025.9.1",
+    "numpy==2.5.3",
+    "packaging==26.3",
+    "pip==26.2.2",
+    "pluggy==1.6.0",
+    "Pygments==2.21.0",
+    "pytest==9.1.1",
+    "referencing==0.37.0",
+    "rpds-py==2026.6.3",
+    "scipy==1.18.1",
+    "setuptools==84.2.1"
+   ],
+   "configuration": {
+    "version": "4.0.0",
+    "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"
+   },
+   "analyzer_methods": {
+    "distortion.harmonic-ls": 1,
+    "frequency.weighted-vp-sine-fit": 1,
+    "fundamental.harmonic-comb": 1,
+    "impulse.response": 3,
+    "latency.xcorr-phase-slope": 1,
+    "levels": 1,
+    "transfer.linearity-assessment": 2,
+    "spectrum": 1,
+    "transfer.h-estimate": 4,
+    "integrity": 1
+   },
+   "pytest": {
+    "tests": 721,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "validate_lab": {
+    "cases": 117,
+    "checks": 884,
+    "not_pass": []
+   },
+   "exit_codes": "pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0"
+  },
+  "comparison": {
+   "mode": "same-revision",
+   "checks_compared": 884,
+   "checks_bitwise_identical": 532,
+   "checks_differing": 352,
+   "largest_cross_platform_difference_over_tolerance": 0.011102230246251565,
+   "spread_within_platform_tolerance": true,
+   "case_verdicts_equal": true,
+   "status": "compatible; agreement within platform tolerance"
+  }
+ }
+}
