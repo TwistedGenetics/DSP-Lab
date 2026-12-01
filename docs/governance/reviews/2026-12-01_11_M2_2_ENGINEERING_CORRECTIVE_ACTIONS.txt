@@ -1,0 +1,732 @@
+TWISTED GENETICS — DSP-LAB M2.2 ENGINEERING CORRECTIVE ACTIONS
+
+Issued by: ChatGPT — Independent Engineering Authority
+Date: 1 December 2026
+Repository: https://github.com/TwistedGenetics/DSP-Lab
+Branch: development/m2-advanced
+
+1. Engineering decision
+
+The independent engineering review has examined:
+
+* docs/reports/M2_2_COMPLETION_REPORT.md
+* docs/reports/M2_1_INDEPENDENT_VERIFICATION_PACKAGE.md
+* docs/M2_IMPLEMENTATION_PLAN.md
+* docs/M2_2_IMPLEMENTATION_PLAN.md
+* GitHub Actions run 46629162522.
+
+The GitHub CI job outcomes have been independently confirmed as successful across macOS ARM64, Windows x64 and Linux x64, including cross-platform comparison.
+
+The submitted evidence reports:
+
+* 787 automated tests.
+* 145 laboratory cases.
+* 1,282 measurement checks.
+* 884 unchanged M1 and M2.1 measurement checks.
+* One false-positive response in 1,800 held-out echo-free responses.
+* Successful completion of all ten frozen statistical acceptance criteria.
+
+These results demonstrate substantial engineering progress.
+
+However, the identified narrow-band detection limitation and insufficient validation of the kernel-model threshold require corrective development before unrestricted M2.2 acceptance.
+
+Formal status
+
+* M1: Accepted. Do not reopen.
+* M2.1: Previously accepted. Targeted maintenance corrections authorised.
+* M2.2: Conditional engineering acceptance, pending corrective actions and independent verification.
+* M2.3: Specification preparation only.
+* M3: Not authorised.
+
+This is not final M2.2 acceptance.
+
+2. Decisions on outstanding owner questions
+
+The following directions resolve the outstanding decision requests, subject to the product owner’s approval of this instruction.
+
+Decision	Direction
+D-M2.2-1	Defer final approval of configuration 5.0.0. Preserve it as an immutable frozen candidate.
+D-M2.2-2	Authorise corrective development for the fixed kernel-model margin.
+D-M2.2-3	Provisionally accept the band-limited resolution rule as a documented measurement limitation.
+D-M2.2-4	Approve creation of an immutable M2.1 baseline tag. If remote tag creation requires owner action, provide the exact command rather than bypassing restrictions.
+D-M2.2-5	Authorise cross-platform statistical validation through a dedicated CI workflow.
+Q-1	Authorise the targeted M2.1 non-stationarity diagnostic correction.
+Q-2	Authorise the comparator metadata consistency correction.
+Q-3	Retain LIM-64 as a documented boundary limitation. Do not introduce an arbitrary numerical guard.
+Q-4	Provide repository protection and security configuration instructions for the owner.
+Q-5	Preserve the complete independent reproduction package.
+
+Do not modify the accepted historical baselines.
+
+3. Establish the engineering baseline
+
+Before making changes, identify:
+
+* Current development branch HEAD.
+* Accepted M1 source.
+* Accepted M2.1 source.
+* Frozen M2.2 source.
+* Current measurement configuration.
+* Current test inventory.
+* Current method revisions.
+* Existing statistical acceptance evidence.
+
+Relevant previously reviewed identifiers:
+
+* M1 merge: 0195b44
+* M2.1 source baseline: 7349a3cfeae556eaab136eb15af413d25dab8e02
+* M2.2 freeze commit: 3186c7699c3adf25abf301b265c704418ba247fc
+* M2.2 source tree: aa59095f9cc39e6f0838244f1f99def16591eec9
+* M2.2 CI evidence: run 46629162522
+* Configuration 5.0.0 SHA-256: 199dcff0b42fc6e561c65090a0aee332a75b24509ccf8dc990df435ebe8c41f4
+
+Confirm these identifiers against the repository rather than assuming they remain current.
+
+4. M2.1 targeted maintenance
+
+4.1 Non-stationarity diagnostic classification
+
+Correct the retrospective finding V-1.
+
+When a non-strict periodic estimate loses all usable bins because of time variance, the diagnostic must correctly identify non-stationarity instead of incorrectly attributing the failure to insufficient excitation.
+
+Investigate cases involving multiple simultaneous causes of invalidity.
+
+Preserve the distinction between:
+
+* Insufficient excitation.
+* Non-stationary behaviour.
+* Silent response.
+* Response nulls.
+* Low signal-to-noise ratio.
+* Invalid numerical data.
+
+Where multiple causes exist, provide reason counts and an explicit primary diagnostic with documented precedence.
+
+Add positive, negative, mixed-condition and mutation tests.
+
+Do not change the underlying accepted transfer-function measurement behaviour unless a separate confirmed defect requires correction.
+
+4.2 Comparator method-metadata consistency
+
+Correct retrospective finding V-2.
+
+The cross-platform comparator must verify that analyser method revisions recorded in:
+
+* environment.json
+* Measurement reports.
+* Other mandatory evidence manifests where applicable.
+
+are internally consistent.
+
+Deliberately inconsistent evidence must be rejected even when numerical values agree.
+
+Add:
+
+* Positive compatibility fixtures.
+* Metadata mismatch fixtures.
+* Missing metadata fixtures.
+* Duplicate method identifiers.
+* Unsupported revisions.
+* Legacy schema cases.
+* Mutation tests demonstrating the new guard is effective.
+
+Preserve existing legacy evidence handling.
+
+4.3 Preserve M2.1 acceptance
+
+These are targeted maintenance corrections.
+
+Do not rewrite the accepted M2.1 analyser architecture or invalidate its historical acceptance.
+
+Preserve the original baseline and issue traceable maintenance revisions where required.
+
+5. M2.2 finding F-M2.2-5 — Kernel-model threshold
+
+Classification
+
+Confirmed detection limitation with an inadequately validated threshold term.
+
+The existing fixed kernel-model margin is:
+
+kernel_model_margin_db = -40
+
+Held-out validation demonstrated that this threshold can suppress genuine secondary arrivals beneath the main-path kernel sidelobes.
+
+At 2.5 kHz upper excitation bandwidth:
+
+* 31 of 40 responses were counted as detected.
+* Five reported arrivals exceeded the frozen ±1-sample matching tolerance.
+* Four genuine secondary arrivals were not reported.
+* Three of those four were recovered during a diagnostic replay with the kernel-model term disabled.
+
+The fixed threshold cannot receive unrestricted engineering approval without stronger evidence.
+
+Required corrective research
+
+Investigate mathematically justified alternatives to the fixed margin.
+
+Candidate approaches include:
+
+1. Main-path model uncertainty derived from parameter-estimation errors.
+2. Residual-dependent thresholding.
+3. Covariance-based propagation of main-path fit uncertainty.
+4. Robust local estimation of model mismatch.
+5. Bandwidth-dependent kernel leakage uncertainty.
+6. Noise-aware confidence bounds.
+7. Position-dependent model-error envelopes.
+
+Do not assume that simply removing the kernel-model threshold is an acceptable solution.
+
+Mathematical model
+
+For the reconstructed response:
+
+h_observed = h_true ⊛ κ + noise
+
+where:
+
+κ = IDFT(M · W)
+
+investigate propagation of uncertainty in:
+
+* Main-path amplitude.
+* Main-path delay.
+* Kernel estimation.
+* Noise estimation.
+* Regularisation bias.
+* Spectral masking.
+* Main-path model mismatch.
+
+For an arrival model:
+
+m(t; a, d) = a κ(t - d)
+
+evaluate the local sensitivity:
+
+δm ≈ κ(t - d) δa - a κ′(t - d) δd
+
+Where defensible, investigate parameter covariance propagation through the model Jacobian:
+
+Var[m(t)] ≈ J(t) Σ J(t)ᵀ
+
+This is a research direction, not a prescribed final implementation.
+
+Establish whether the assumptions required by the covariance model are valid for each supported capture mode.
+
+Do not claim statistical confidence from a model whose assumptions have not been validated.
+
+Literature review
+
+Consult authoritative academic references covering:
+
+* System identification.
+* Impulse-response estimation.
+* Delay estimation.
+* Parameter covariance.
+* Matched filtering.
+* Constant false-alarm rate detection.
+* Statistical detection theory.
+* Model-based residual analysis.
+* Regularised deconvolution.
+* Band-limited signal reconstruction.
+
+Relevant starting points include:
+
+* Kay, Fundamentals of Statistical Signal Processing: Estimation Theory.
+* Kay, Fundamentals of Statistical Signal Processing: Detection Theory.
+* Bendat and Piersol, Random Data.
+* Pintelon and Schoukens, System Identification: A Frequency Domain Approach.
+* Mallat and Zhang, matching pursuit.
+* Kirkeby and Nelson, regularised inversion and deconvolution.
+* Farina, swept-sine impulse-response measurement.
+
+Verify bibliographic references and distinguish established mathematical results from proposed engineering heuristics.
+
+6. Correct the statistical characterisation
+
+The existing fixed ±1-sample arrival-matching window is not adequate for every supported excitation bandwidth.
+
+However, do not simply widen the window until the failed cases pass.
+
+Separate the following measurements:
+
+6.1 Detection performance
+
+Determine whether a genuine secondary arrival has been identified.
+
+Report:
+
+* True positives.
+* False positives.
+* False negatives.
+* Ambiguous observations.
+* Untrusted observations.
+* Analysis errors.
+
+6.2 Localisation accuracy
+
+Report independently:
+
+* Signed delay error.
+* Absolute delay error.
+* RMS delay error.
+* Median absolute delay error.
+* Maximum absolute delay error.
+* Relevant percentiles.
+* Error in samples.
+* Error in seconds.
+* Error relative to effective bandwidth and resolution.
+
+Do not exclude large localisation errors from the error statistics merely because a fixed matching window was exceeded.
+
+6.3 Association methodology
+
+Investigate a defensible arrival-association procedure based on:
+
+* Known fixture ground truth.
+* Measurement resolution.
+* Effective excitation bandwidth.
+* Candidate delays.
+* Multiple-arrival association.
+* Explicit unmatched arrivals.
+
+Consider a constrained one-to-one assignment method for fixtures with multiple arrivals.
+
+Prevent one measured arrival from satisfying multiple reference arrivals.
+
+Report both the association rule and its consequences.
+
+Keep detection, resolution and localisation performance distinct.
+
+7. Expanded narrow-band fixture suite
+
+Add targeted fixtures covering:
+
+Bandwidth
+
+* Very narrow-band excitation.
+* 2.5 kHz upper excitation frequency.
+* 5 kHz.
+* 10 kHz.
+* 20 kHz where the sample rate permits.
+* Discontinuous excitation bands.
+* Spectral notches.
+* Strongly masked spectra.
+
+Secondary arrivals
+
+* Positive and negative polarity.
+* Integer and fractional delays.
+* Multiple secondary arrivals.
+* Weak echoes under strong kernel sidelobes.
+* Echoes near the main arrival.
+* Echoes near the resolution boundary.
+* Echoes beyond the main-path support.
+* Large main-to-secondary amplitude ratios.
+
+Interference and model mismatch
+
+* White noise.
+* Coloured noise.
+* Quantisation noise.
+* Periodic interference.
+* Incorrect noise estimates.
+* Main-path amplitude estimation errors.
+* Main-path delay estimation errors.
+* Composite main paths.
+* High-Q filter ringing.
+* Resampler pre-ringing and post-ringing.
+* Regularisation-induced artifacts.
+
+Include the previously observed failed cases as permanent development regression fixtures.
+
+They must not be presented as new independent held-out evidence.
+
+8. Mutation-test requirements
+
+The existing kernel-model threshold term lacks adequate dedicated mutation coverage.
+
+Create deliberately defective variants that:
+
+* Disable the model uncertainty term.
+* Underestimate model uncertainty.
+* Overestimate model uncertainty.
+* Ignore amplitude-estimation errors.
+* Ignore delay-estimation errors.
+* Ignore regularisation weights.
+* Ignore spectral masks.
+* Incorrectly identify kernel sidelobes as physical arrivals.
+* Suppress genuine secondary arrivals.
+* Incorrectly promote ambiguous observations to trusted detections.
+
+The validation suite must demonstrate sensitivity to both excessively permissive and excessively conservative detectors.
+
+A detector that achieves zero false positives by suppressing every genuine echo is not acceptable.
+
+9. Configuration management
+
+Preserve configurations 1.0.0 through 5.0.0 byte-for-byte.
+
+Do not alter the frozen configuration 5.0.0.
+
+If corrective development requires changed settings, create a separately versioned candidate configuration according to the existing configuration governance rules.
+
+Document:
+
+* Every changed setting.
+* Previous value.
+* Proposed value.
+* Mathematical justification.
+* Calibration evidence.
+* Expected effect.
+* Known limitations.
+* Impact on existing measurement methods.
+* Configuration hash.
+
+Do not approve the new configuration on behalf of the independent reviewer or product owner.
+
+Do not automatically promote it to the default configuration.
+
+10. Statistical validation protocol
+
+Stage A — Development
+
+Use existing fixtures, calibration data and previously inspected held-out failures to investigate and correct the identified weaknesses.
+
+All inspected datasets are development evidence.
+
+Stage B — New calibration
+
+Generate a separately identified calibration dataset.
+
+Use it to assess proposed algorithms and settings.
+
+Evaluate:
+
+* False-positive rates.
+* False-negative rates.
+* Detection probability.
+* Localisation accuracy.
+* Amplitude estimation accuracy.
+* Ambiguity rates.
+* Trust classification.
+* Performance across bandwidths.
+* Computational performance.
+
+Stage C — Freeze
+
+Before examining the new held-out dataset, freeze:
+
+* Source commit.
+* Source tree hash.
+* Configuration hash.
+* Analyser revision.
+* Statistical test implementation.
+* Fixture definitions.
+* Sample sizes.
+* Seed allocation.
+* Acceptance criteria.
+* Dataset association methodology.
+* Confidence-interval methodology.
+* Reporting requirements.
+
+Archive the freeze record in the repository.
+
+Stage D — Independent held-out validation
+
+Use a genuinely fresh held-out dataset.
+
+The previous held-out seed root 2026120199 is spent.
+
+Do not reuse it as independent acceptance evidence.
+
+Prefer a new seed root selected and recorded under a reproducible procedure before held-out execution, with reviewer-controlled allocation where practical.
+
+The revised algorithm must not be adjusted after observing the new held-out results.
+
+If the held-out stage fails:
+
+* Preserve the evidence.
+* Report the failure.
+* Identify the root cause.
+* Return to development.
+* Use a new independent held-out dataset for the subsequent acceptance cycle.
+
+Statistical reporting
+
+Report confidence intervals for binomial detection outcomes using an explicitly justified method.
+
+Where observations are correlated, do not assume independence without justification.
+
+Separate:
+
+* Overall results.
+* Capture-mode results.
+* Noise-family results.
+* Bandwidth results.
+* Delay-range results.
+* Amplitude-range results.
+* Difficult fixture families.
+
+Do not infer universal false-alarm performance from a restricted test population.
+
+11. Cross-platform statistical validation
+
+Create a dedicated workflow for extended statistical testing.
+
+Required platforms:
+
+* macOS ARM64.
+* Windows x64.
+* Linux x64.
+
+Avoid unnecessarily running the full extended statistical suite on every documentation commit.
+
+Provide:
+
+* A lightweight routine regression workflow.
+* An extended statistical validation workflow.
+* A documented manual invocation mechanism.
+* Reproducible frozen configurations.
+* Artifact preservation.
+* Cross-platform comparison.
+* Clear failure and incompatibility diagnostics.
+
+Record platform-specific numerical differences.
+
+Where random-number generation or floating-point behaviour produces differing fixtures, establish whether identical input signals should be archived and reused for cross-platform comparisons.
+
+Do not confuse differences caused by stochastic test generation with differences caused by the analyser.
+
+12. Performance and scalability
+
+Measure the corrective algorithm’s impact on:
+
+* Runtime per response.
+* Peak memory usage.
+* FFT size.
+* Number of candidate arrivals.
+* Number of pursuit iterations.
+* Joint fit convergence.
+* Large impulse responses.
+* Dense ringing responses.
+* Narrow-band reconstruction.
+
+Report worst-case behaviour as well as typical performance.
+
+Avoid introducing unnecessary runtime dependencies.
+
+Document any additional computational cost and its justification.
+
+13. Protect the accepted laboratory
+
+Preserve:
+
+* All M1 measurement behaviour.
+* All accepted historical M2.1 evidence.
+* Existing test identifiers.
+* Previously approved configurations.
+* Previous method revisions and their historical meaning.
+* Existing report compatibility.
+* All failed CI evidence.
+* All calibration records.
+* All held-out validation records.
+
+Repeat the baseline regression comparison against the accepted M2.1 source.
+
+The previously reported 884 baseline checks and 599 numerical values must remain traceable.
+
+Where authorised M2.1 maintenance intentionally changes diagnostic results, identify those exact differences separately.
+
+Do not falsely report complete numerical or diagnostic equivalence if an authorised correction changes an expected result.
+
+14. M2.3 — Advanced aliasing analysis preparation
+
+Prepare the next milestone specification as documentation only.
+
+Do not implement the M2.3 analyser.
+
+This milestone is particularly important for Twisted Genetics wavetable synthesisers, including CRAFTY, HELIX and MUTATOR.
+
+Proposed research scope
+
+Investigate:
+
+* Nyquist folding.
+* Harmonic aliasing.
+* Inharmonic aliasing.
+* Oscillator aliasing.
+* Wavetable interpolation artifacts.
+* Wavetable discontinuities.
+* Band-limited wavetable generation.
+* Audio-rate modulation aliasing.
+* FM and phase-modulation sidebands.
+* Nonlinear waveshaping aliasing.
+* Oversampling.
+* Anti-aliasing filters.
+* Sample-rate-dependent spectral behaviour.
+* Time-varying synthesis.
+
+Essential distinction
+
+The proposed measurement system must distinguish:
+
+* Intended harmonics.
+* Intended modulation sidebands.
+* Folded spectral components.
+* FFT leakage.
+* Noise.
+* Interpolation images.
+* Reconstruction artifacts.
+* Genuine unintended aliasing.
+
+Do not classify every non-harmonic spectral component as aliasing.
+
+For complex or time-varying signals, explicitly define when aliasing cannot be uniquely identified from a single output recording.
+
+Reference methodology
+
+Investigate:
+
+* Closed-form spectral references.
+* Analytically generated oscillator harmonics.
+* Independently generated oversampled references.
+* Convergence testing of reference sample rates.
+* High-quality offline band-limited resampling.
+* Phase-coherent spectral comparison.
+* Frequency-dependent error measurement.
+* Differential sample-rate experiments.
+* Deliberately defective oscillator fixtures.
+
+Avoid using the analyser’s own implementation to generate its expected values.
+
+Academic research starting points
+
+Review relevant publications and established technical literature by:
+
+* Julius O. Smith.
+* Vesa Välimäki.
+* Antti Huovilainen.
+* Jussi Pekonen.
+* Stefan Bilbao.
+* Victor Lazzarini.
+* Tim Stilson.
+* Eli Brandt.
+* Relevant AES and DAFx publications.
+
+Verify exact publication titles, authors, dates and source links.
+
+Proposed deliverable
+
+Create:
+
+docs/M2_3_IMPLEMENTATION_PLAN.md
+
+Include:
+
+* Mathematical derivations.
+* Research bibliography.
+* Measurement definitions.
+* Validity conditions.
+* Failure modes.
+* Independent reference designs.
+* Proposed laboratory fixtures.
+* Mutation-test strategy.
+* Configuration requirements.
+* Computational complexity.
+* Proposed engineering acceptance criteria.
+* Explicit limitations.
+* Boundaries between M2.3, M2.4 and M2.6.
+
+Do not implement source code for M2.3 until separately authorised.
+
+15. Repository governance
+
+Prepare exact owner instructions for:
+
+* Protecting main.
+* Requiring pull requests.
+* Requiring successful CI checks.
+* Preventing force pushes.
+* Preventing branch deletion.
+* Preventing unauthorised bypass.
+* Enabling the dependency graph where available.
+* Enabling Dependabot alerts where available.
+
+Do not change repository settings through unsupported workarounds.
+
+If permitted by the owner and available permissions, create the immutable M2.1 baseline tag without moving an existing tag.
+
+Otherwise supply the exact commands and target commit for the owner.
+
+16. Required engineering deliverables
+
+Create or update:
+
+* docs/reports/M2_1_MAINTENANCE_REPORT.md
+* docs/reports/M2_2_CORRECTIVE_ACTION_REPORT.md
+* docs/reports/M2_2_STATISTICAL_VALIDATION_REPORT.md
+* docs/M2_3_IMPLEMENTATION_PLAN.md
+* docs/LIMITATIONS_REGISTER.md
+* Relevant configuration documentation.
+* Relevant mathematical documentation.
+* Relevant governance records.
+
+Reuse existing canonical documents where appropriate.
+
+Each report must contain:
+
+* Exact commit hashes.
+* Source references.
+* Mathematical justification.
+* Research references.
+* Implementation decisions.
+* Raw numerical results.
+* Statistical confidence intervals.
+* Failed cases.
+* Mutation-test results.
+* Platform comparisons.
+* Test limitations.
+* Remaining engineering risks.
+* Reproduction commands.
+* Explicit requests for engineering decisions.
+
+17. Acceptance requirements
+
+M2.2 can be submitted for final independent acceptance when:
+
+* The narrow-band threshold limitation has been investigated and addressed, or explicitly justified as a remaining bounded limitation.
+* Statistical association and localisation reporting are mathematically defensible.
+* Kernel-model threshold behaviour is adequately exercised by tests.
+* False-positive and false-negative behaviour is independently characterised.
+* New held-out evidence has been collected without post-freeze tuning.
+* Cross-platform results are documented.
+* All accepted baseline evidence is preserved.
+* Targeted M2.1 maintenance is complete.
+* Configuration changes are fully traceable.
+* Remaining limitations are explicitly documented.
+
+Passing CI is necessary but not sufficient for acceptance.
+
+18. Explicit stopping point
+
+Begin the authorised corrective engineering work now.
+
+Do not merely return a proposed plan.
+
+Complete the M2.1 maintenance corrections and M2.2 corrective development, execute the relevant validation stages and prepare the independent engineering review package.
+
+Stop at the M2.2 final review checkpoint.
+
+Do not:
+
+* Self-certify M2.2.
+* Approve the candidate measurement configuration.
+* Merge M2.2 into main.
+* Begin M2.3 source implementation.
+* Begin M3 product integration.
+* Modify Paula’s Revenge or any other Twisted Genetics product repository.
+* Rewrite accepted historical evidence.
+* Change acceptance criteria after inspecting held-out results.
+* Conce
