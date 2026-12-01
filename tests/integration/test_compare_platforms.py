@@ -243,18 +243,34 @@ def test_missing_directory_is_rejected(cp, tmp_path):
     assert_rejected(cp, [FINAL / PLATFORMS[0], tmp_path / "nope"], "MISSING_EVIDENCE")
 
 
+def _edit_env_file(d: Path, fn: Callable[[dict], None]) -> None:
+    p = d / "environment.json"
+    data = json.loads(p.read_text(encoding="utf-8"))
+    fn(data)
+    p.write_text(json.dumps(data), encoding="utf-8")
+
+
 def test_analyzer_registry_mismatch_and_partial_presence(cp, tmp_path):
+    # M2.1 maintenance V-2: environment.json and the report of one directory must record the same registry, so each
+    # edit below is made to both files (a one-sided edit is METHOD_METADATA_INCONSISTENT, tested separately in
+    # test_compare_platforms_method_metadata.py); this test keeps exercising the cross-platform guard.
     dirs = _copy(tmp_path)
     reg = {"spectrum": 1, "levels": 1}
+
+    def both(d, fn):
+        _edit_report(d, lambda r: fn(r["environment"]))
+        _edit_env_file(d, fn)
     for d in dirs:
-        _edit_report(d, lambda r: r["environment"].update(analyzer_methods=dict(reg)))
+        both(d, lambda e: e.update(analyzer_methods=dict(reg)))
     rc, out = cp.run([str(d) for d in dirs])
     assert rc == 0, out.get("problems")
     assert not out["notes"]  # registry present everywhere: no fallback note
-    _edit_report(dirs[0], lambda r: r["environment"]["analyzer_methods"].update(spectrum=2))
-    assert_rejected(cp, dirs, "METHOD_REVISION_MISMATCH")
-    _edit_report(dirs[0], lambda r: r["environment"].pop("analyzer_methods"))
-    assert_rejected(cp, dirs, "METHOD_REVISION_MISMATCH")
+    both(dirs[0], lambda e: e["analyzer_methods"].update(spectrum=2))
+    out = assert_rejected(cp, dirs, "METHOD_REVISION_MISMATCH")
+    assert "METHOD_METADATA_INCONSISTENT" not in _codes(out)
+    both(dirs[0], lambda e: e.pop("analyzer_methods"))
+    out = assert_rejected(cp, dirs, "METHOD_REVISION_MISMATCH")
+    assert "METHOD_METADATA_INCONSISTENT" not in _codes(out)
 
 
 def test_version_regression_still_requires_the_reference_checks(cp, tmp_path):

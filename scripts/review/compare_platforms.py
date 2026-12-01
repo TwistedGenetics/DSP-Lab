@@ -27,6 +27,14 @@ output); nothing is substituted silently:
   CONFIG_HASH_MISMATCH    different measurement-configuration hashes or versions
   CONFIG_INCOMPATIBLE     same hash but different overrides, settings or source
   METHOD_REVISION_MISMATCH  different analyzer method identifiers/revisions
+  METHOD_REGISTRY_INVALID   (V-2) a method registry or embedded method field with a
+                          duplicate identifier, an empty or non-string identifier,
+                          or an unsupported revision (not an integer >= 1)
+  METHOD_METADATA_INCONSISTENT  (V-2) within one evidence directory, the method
+                          revisions in environment.json, the report registry, the
+                          method fields embedded in results and the run manifest
+                          (when present) disagree, or the manifest's hashes or
+                          commit do not match the files
   MISSING_CHECKS          a check of the reference report is absent elsewhere
   UNIT_MISMATCH           a check's unit differs
   TOLERANCE_MISMATCH      a check's tolerance definition differs (kind, unit,
@@ -55,11 +63,23 @@ output states. Reports written before LAB-M1-013 carry no analyzer method
 registry (environment.analyzer_methods); for those the method check falls back
 to the tool version and the method fields embedded in results, and the
 output says so. Mixed presence is incompatible.
+
+Method metadata (M2.1 maintenance V-2, review document 11 section 4.2): in each
+directory the registry of environment.json must equal the report's
+environment.analyzer_methods (both present or both absent; absent in both is
+legacy evidence and is noted), every method field embedded in a result must
+carry the registry's revision for that method, and a run manifest
+(MANIFEST.json in the parent directory listing this directory as a platform,
+as committed by CI) must record the report's commit and the SHA-256 of
+environment.json and validate-lab.json; manifests that also record
+analyzer_methods per platform must agree with them. Manifests written before
+file hashes were recorded are noted and not used.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import itertools
 import json
 import math
@@ -92,10 +112,23 @@ class Problem(dict):
 
 # ------------------------------------------------------------------ loading
 
+class _Obj(dict):
+    """A JSON object that remembers keys given more than once (json keeps the last silently)."""
+    duplicate_keys: tuple = ()
+
+
+def _pairs(pairs: list[tuple[str, Any]]) -> _Obj:
+    o = _Obj(pairs)
+    if len(o) != len(pairs):
+        seen: set = set()
+        o.duplicate_keys = tuple(sorted({k for k, _ in pairs if k in seen or seen.add(k)}))
+    return o
+
+
 def _json(path: Path) -> Any:
     def bad_constant(name: str) -> None:
         raise ValueError(f"non-standard JSON constant {name}")
-    return json.loads(path.read_text(encoding="utf-8"), parse_constant=bad_constant)
+    return json.loads(path.read_text(encoding="utf-8"), parse_constant=bad_constant, object_pairs_hook=_pairs)
 
 
 def load(d: Path) -> tuple[dict | None, list[Problem]]:
@@ -131,6 +164,15 @@ def load(d: Path) -> tuple[dict | None, list[Problem]]:
             ci = _json(d / "ci-run.json")
         except (OSError, ValueError) as exc:
             problems.append(Problem("MISSING_EVIDENCE", f"{d}/ci-run.json unreadable: {exc}", dir=str(d)))
+    manifest = None
+    if (d.parent / "MANIFEST.json").is_file():
+        try:
+            m = _json(d.parent / "MANIFEST.json")
+            if isinstance(m, dict) and d.name in (m.get("platforms") or []):
+                manifest = m
+        except (OSError, ValueError) as exc:
+            problems.append(Problem("METHOD_METADATA_INCONSISTENT", f"{d.parent}/MANIFEST.json unreadable: {exc}",
+                                    dir=str(d)))
     freeze = {}
     for line in (d / "pip-freeze.txt").read_text(encoding="utf-8", errors="replace").splitlines():
         if "==" in line:
@@ -144,6 +186,8 @@ def load(d: Path) -> tuple[dict | None, list[Problem]]:
         "exit_codes": (d / "exit-codes.txt").read_text(encoding="utf-8", errors="replace").strip(),
         "ci": ci,
         "freeze": freeze,
+        "manifest": manifest,
+        "sha256": {n: hashlib.sha256((d / n).read_bytes()).hexdigest() for n in ("environment.json", "validate-lab.json")},
     }, problems
 
 
@@ -199,6 +243,43 @@ def _methods_embedded(rep: dict) -> dict[str, set]:
         acc: set = set()
         walk(r, acc)
         out[r["test_id"]] = acc
+    return out
+
+
+def _embedded_pairs(rep: dict) -> list[tuple[str, Any, Any]]:
+    """(test_id, method, method_revision) of every method field embedded in the results."""
+    out: list[tuple[str, Any, Any]] = []
+
+    def walk(o: Any, tid: str) -> None:
+        if isinstance(o, dict):
+            if "method" in o and "method_revision" in o:
+                out.append((tid, o["method"], o["method_revision"]))
+            for v in o.values():
+                walk(v, tid)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, tid)
+
+    for r in rep.get("results", []):
+        walk(r, str(r.get("test_id")))
+    return out
+
+
+def _supported_revision(v: Any) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool) and v >= 1
+
+
+def _registry_problems(reg: Any, where: str, d: str) -> list[Problem]:
+    if not isinstance(reg, dict):
+        return [Problem("METHOD_REGISTRY_INVALID", f"{where}: analyzer_methods is not an object", dir=d)]
+    out = [Problem("METHOD_REGISTRY_INVALID", f"{where}: method identifier {k!r} given more than once", dir=d)
+           for k in getattr(reg, "duplicate_keys", ())]
+    for k, v in reg.items():
+        if not isinstance(k, str) or not k.strip():
+            out.append(Problem("METHOD_REGISTRY_INVALID", f"{where}: empty method identifier", dir=d))
+        if not _supported_revision(v):
+            out.append(Problem("METHOD_REGISTRY_INVALID",
+                               f"{where}: {k}: unsupported revision {v!r} (an integer >= 1 is required)", dir=d))
     return out
 
 
@@ -315,6 +396,83 @@ def guard_config(plats: list[dict], ctx: dict) -> list[Problem]:
     return problems
 
 
+def guard_method_metadata(plats: list[dict], ctx: dict) -> list[Problem]:
+    """V-2: method revisions agree within each directory (environment.json, report, results, manifest)."""
+    problems: list[Problem] = []
+    legacy_dirs, unhashed = [], []
+    for p in plats:
+        d = p["dir"]
+        reg_e = p["environment_file"].get("analyzer_methods") if isinstance(p["environment_file"], dict) else None
+        reg_r = p["report"]["environment"].get("analyzer_methods")
+        if reg_e is not None:
+            problems += _registry_problems(reg_e, f"{d}/environment.json", d)
+        if reg_r is not None:
+            problems += _registry_problems(reg_r, f"{d}/validate-lab.json", d)
+        if (reg_e is None) != (reg_r is None):
+            problems.append(Problem("METHOD_METADATA_INCONSISTENT",
+                                    f"{d}: analyzer_methods recorded in "
+                                    f"{'environment.json' if reg_e is not None else 'the report'} only", dir=d))
+        elif reg_e is not None and dict(reg_e) != dict(reg_r):
+            diff = sorted(k for k in set(reg_e) | set(reg_r) if reg_e.get(k) != reg_r.get(k))
+            problems.append(Problem("METHOD_METADATA_INCONSISTENT",
+                                    f"{d}: environment.json and the report record different method revisions "
+                                    f"for {diff}", dir=d,
+                                    environment={k: reg_e.get(k) for k in diff}, report={k: reg_r.get(k) for k in diff}))
+        elif reg_e is None:
+            legacy_dirs.append(d)
+        seen: dict[str, set] = {}
+        for tid, m, rev in _embedded_pairs(p["report"]):
+            if not isinstance(m, str) or not m.strip():
+                problems.append(Problem("METHOD_REGISTRY_INVALID", f"{d}: {tid}: empty method identifier", dir=d))
+                continue
+            if not _supported_revision(rev):
+                problems.append(Problem("METHOD_REGISTRY_INVALID",
+                                        f"{d}: {tid}: {m}: unsupported embedded revision {rev!r}", dir=d))
+                continue
+            seen.setdefault(m, set()).add(rev)
+            if isinstance(reg_r, dict) and m in reg_r and reg_r[m] != rev:
+                problems.append(Problem("METHOD_METADATA_INCONSISTENT",
+                                        f"{d}: {tid}: {m} revision {rev} embedded, registry records {reg_r[m]}",
+                                        dir=d))
+        for m, revs in sorted(seen.items()):
+            if len(revs) > 1:
+                problems.append(Problem("METHOD_REGISTRY_INVALID",
+                                        f"{d}: method {m} embedded with several revisions {sorted(revs)}", dir=d))
+        man = p.get("manifest")
+        if man is None:
+            continue
+        name = Path(d).name
+        commit = p["report"]["environment"]["lab_revision"].get("commit")
+        if man.get("sha") and commit and man["sha"] != commit:
+            problems.append(Problem("METHOD_METADATA_INCONSISTENT",
+                                    f"{d}: manifest commit {man['sha']} != report commit {commit}", dir=d))
+        hashes = {f["path"]: f.get("sha256") for f in man.get("files", []) if isinstance(f, dict) and "path" in f}
+        if not hashes:
+            unhashed.append(d)
+        for fn in ("environment.json", "validate-lab.json"):
+            want = hashes.get(f"{name}/{fn}")
+            if hashes and want is None:
+                problems.append(Problem("METHOD_METADATA_INCONSISTENT", f"{d}: manifest does not list {fn}", dir=d))
+            elif want is not None and want != p["sha256"][fn]:
+                problems.append(Problem("METHOD_METADATA_INCONSISTENT",
+                                        f"{d}/{fn}: content differs from the run manifest (SHA-256 {want[:12]}...)",
+                                        dir=d))
+        reg_m = (man.get("analyzer_methods") or {}).get(name) if isinstance(man.get("analyzer_methods"), dict) else None
+        if reg_m is not None:
+            problems += _registry_problems(reg_m, f"{Path(d).parent / 'MANIFEST.json'} ({name})", d)
+            if isinstance(reg_r, dict) and dict(reg_m) != dict(reg_r):
+                problems.append(Problem("METHOD_METADATA_INCONSISTENT",
+                                        f"{d}: the run manifest records different method revisions", dir=d))
+    if legacy_dirs:
+        ctx["notes"].append("Method metadata (V-2): no analyzer method registry in environment.json or the report "
+                            f"(legacy evidence) for {len(legacy_dirs)} director{'y' if len(legacy_dirs) == 1 else 'ies'}; "
+                            "only embedded method fields were checked.")
+    if unhashed:
+        ctx["notes"].append("Method metadata (V-2): the run manifest records no file hashes (written before hashes "
+                            "were added); it was not used.")
+    return problems
+
+
 def guard_methods(plats: list[dict], ctx: dict) -> list[Problem]:
     problems = []
     registries = [p["report"]["environment"].get("analyzer_methods") for p in plats]
@@ -405,6 +563,7 @@ GUARDS: list[tuple[str, Callable[[list[dict], dict], list[Problem]]]] = [
     ("duplicates", guard_duplicates),
     ("commits", guard_commits),
     ("config", guard_config),
+    ("method_metadata", guard_method_metadata),
     ("methods", guard_methods),
     ("checks", guard_checks),
 ]

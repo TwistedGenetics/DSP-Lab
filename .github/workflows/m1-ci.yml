@@ -248,6 +248,10 @@ jobs:
                       "run_url": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
                       "matrix_result": os.environ["MATRIX_RESULT"],
                       "platforms": sorted(p.name for p in run_dir.iterdir() if p.is_dir() and p.name.startswith("m1-results-")),
+                      # M2.1 maintenance V-2: method revisions per platform, cross-checked by compare_platforms.py
+                      "analyzer_methods": {p.name: json.loads((p / "environment.json").read_text(encoding="utf-8")).get("analyzer_methods")
+                                           for p in sorted(run_dir.iterdir())
+                                           if p.is_dir() and p.name.startswith("m1-results-") and (p / "environment.json").is_file()},
                       "total_bytes": sum(p.stat().st_size for p in files),
                       "files": [{"path": str(p.relative_to(run_dir)), "bytes": p.stat().st_size,
                                  "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]}

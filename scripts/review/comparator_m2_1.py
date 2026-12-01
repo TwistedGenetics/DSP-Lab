@@ -32,6 +32,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--label", default="scripts/review/compare_platforms.py at 7349a3c",
+                    help="comparator description recorded in the output (the maintenance re-run names its commit)")
     a = ap.parse_args(argv)
     base = Path(a.base)
     cp = _load("compare_platforms_base", base / "scripts" / "review" / "compare_platforms.py")
@@ -64,7 +66,7 @@ def main(argv=None) -> int:
         ("M2.1 check missing (LAB-TF-040)", tf_missing, "MISSING_CHECKS"),
         ("duplicate test identifiers", dup_ids, "INVALID_REPORT"),
         ("transfer.h-estimate revision 4 -> 3 in one environment", transfer_revision, None)]
-    out = {"evidence": EVID.name, "comparator": "scripts/review/compare_platforms.py at 7349a3c", "cases": []}
+    out = {"evidence": EVID.name, "comparator": a.label, "cases": []}
     with tempfile.TemporaryDirectory() as td:
         rc, res = cp.run([str(EVID / p) for p in PLATFORMS])
         out["unmodified"] = {"exit": rc, "status": res.get("status"), "checks_compared": res.get("checks_compared")}
