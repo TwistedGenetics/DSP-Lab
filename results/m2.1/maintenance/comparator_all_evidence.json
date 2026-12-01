@@ -1,0 +1,180 @@
+{
+  "purpose": "M2.1 maintenance V-2: the hardened comparator on every committed CI evidence set.",
+  "comparator_commit": "6075dfd859ab0328db446c7d269b578996ba1d82",
+  "worktree_clean": true,
+  "python": "3.13.18",
+  "runs": 14,
+  "runs_with_recorded_status": 8,
+  "all_same_status": true,
+  "rows": [
+    {
+      "run": "run-46442280999-40a4186d2cbeb1feadffbe5c4fd3befd72a12e9d",
+      "matrix_result_then": "success",
+      "status_then": null,
+      "exit_now": 0,
+      "status_now": "compatible; agreement within platform tolerance",
+      "problem_codes_now": [],
+      "v2_notes": [
+        "Method metadata (V-2): no analyzer method registry in environment.json or the report (legacy evidence) for 3 directories; only embedded method fields were checked.",
+        "Method metadata (V-2): the run manifest records no file hashes (written before hashes were added); it was not used."
+      ],
+      "legacy_options": true,
+      "same_status": true
+    },
+    {
+      "run": "run-46443199131-614ab9054a2ce95536d663688dadac5842984917",
+      "matrix_result_then": "success",
+      "status_then": null,
+      "exit_now": 0,
+      "status_now": "compatible; agreement within platform tolerance",
+      "problem_codes_now": [],
+      "v2_notes": [
+        "Method metadata (V-2): no analyzer method registry in environment.json or the report (legacy evidence) for 3 directories; only embedded method fields were checked.",
+        "Method metadata (V-2): the run manifest records no file hashes (written before hashes were added); it was not used."
+      ],
+      "legacy_options": true,
+      "same_status": true
+    },
+    {
+      "run": "run-46449477049-d0600004e3e8afba2315b9794a6b4f3f6bc99b68",
+      "matrix_result_then": "success",
+      "status_then": null,
+      "exit_now": 0,
+      "status_now": "compatible; agreement within platform tolerance",
+      "problem_codes_now": [],
+      "v2_notes": [
+        "Method metadata (V-2): no analyzer method registry in environment.json or the report (legacy evidence) for 3 directories; only embedded method fields were checked.",
+        "Method metadata (V-2): the run manifest records no file hashes (written before hashes were added); it was not used."
+      ],
+      "legacy_options": true,
+      "same_status": true
+    },
+    {
+      "run": "run-46458706352-99db6a242d8fd713fac850dd8fe713ea0703a396",
+      "matrix_result_then": "failure",
+      "status_then": null,
+      "exit_now": 0,
+      "status_now": "compatible; agreement within platform tolerance",
+      "problem_codes_now": [],
+      "v2_notes": [
+        "Method metadata (V-2): no analyzer method registry in environment.json or the report (legacy evidence) for 3 directories; only embedded method fields were checked."
+      ],
+      "legacy_options": false,
+      "same_status": true
+    },
+    {
+      "run": "run-46459908321-48ee0b36224299d2b544d75bf2ffc0f031afc327",
+      "matrix_result_then": "failure",
+      "status_then": null,
+      "exit_now": 0,
+      "status_now": "compatible; agreement within platform tolerance",
+      "problem_codes_now": [],
+      "v2_notes": [
+        "Method metadata (V-2): no analyzer method registry in environment.json or the report (legacy evidence) for 3 directories; only embedded method fields were checked."
+      ],
+      "legacy_options": false,
+      "same_status": true
+    },
+    {
+      "run": "run-46461359176-fc6cf25e823c71c442b27934051f2e9a8fc2b979",
+      "matrix_result_then": "success",
+      "status_then": null,
+      "exit_now": 0,
+      "status_now": "compatible; agreement within platform tolerance",
+      "problem_codes_now": [],
+      "v2_notes": [
+        "Method metadata (V-2): no analyzer method registry in environment.json or the report (legacy evidence) for 3 directories; only embedded method fields were checked."
+      ],
+      "legacy_options": false,
+      "same_status": true
+    },
+    {
+      "run": "run-46477318863-422c3e0f8b93f1c3125be701ea31e55cef3f5ffa",
+      "matrix_result_then": "success/success",
+      "status_then": "compatible; agreement within platform tolerance",
+      "exit_now": 0,
+      "status_now": "compatible; agreement within platform tolerance",
+      "problem_codes_now": [],
+      "v2_notes": [],
+      "legacy_options": false,
+      "same_status": true
+    },
+    {
+      "run": "run-46488651992-f183f23e665a802de0fb457e6dc50023dec0bba4",
+      "matrix_result_then": "failure/success",
+      "status_then": "compatible; agreement within platform tolerance",
+      "exit_now": 0,
+      "status_now": "compatible; agreement within platform tolerance",
+      "problem_codes_now": [],
+      "v2_notes": [],
+      "legacy_options": false,
+      "same_status": true
+    },
+    {
+      "run": "run-46490664604-eec62d40aea5db2a90006b8b028a0a83b40bcadb",
+      "matrix_result_then": "success/success",
+      "status_then": "compatible; agreement within platform tolerance",
+      "exit_now": 0,
+      "status_now": "compatible; agreement within platform tolerance",
+      "problem_codes_now": [],
+      "v2_notes": [],
+      "legacy_options": false,
+      "same_status": true
+    },
+    {
+      "run": "run-46512999470-6f4ccf376869435dfa66a718498e7e9728d60a3d",
+      "matrix_result_then": "success/success",
+      "status_then": "compatible; agreement within platform tolerance",
+      "exit_now": 0,
+      "status_now": "compatible; agreement within platform tolerance",
+      "problem_codes_now": [],
+      "v2_notes": [],
+      "legacy_options": false,
+      "same_status": true
+    },
+    {
+      "run": "run-46525839776-420ac013e2e4daec27f6c6634734af66e41c53d9",
+      "matrix_result_then": "success/success",
+      "status_then": "compatible; agreement within platform tolerance",
+      "exit_now": 0,
+      "status_now": "compatible; agreement within platform tolerance",
+      "problem_codes_now": [],
+      "v2_notes": [],
+      "legacy_options": false,
+      "same_status": true
+    },
+    {
+      "run": "run-46544081348-7fb37939164a89ff3050833b4f105a32a43da29e",
+      "matrix_result_then": "failure/failure",
+      "status_then": "compatible; DISAGREEMENT",
+      "exit_now": 1,
+      "status_now": "compatible; DISAGREEMENT",
+      "problem_codes_now": [],
+      "v2_notes": [],
+      "legacy_options": false,
+      "same_status": true
+    },
+    {
+      "run": "run-46544972242-7349a3cfeae556eaab136eb15af413d25dab8e02",
+      "matrix_result_then": "success/success",
+      "status_then": "compatible; agreement within platform tolerance",
+      "exit_now": 0,
+      "status_now": "compatible; agreement within platform tolerance",
+      "problem_codes_now": [],
+      "v2_notes": [],
+      "legacy_options": false,
+      "same_status": true
+    },
+    {
+      "run": "run-46629162522-8eab3f48b1815d2bde4e6ac6079f3934eac06e5b",
+      "matrix_result_then": "success/success",
+      "status_then": "compatible; agreement within platform tolerance",
+      "exit_now": 0,
+      "status_now": "compatible; agreement within platform tolerance",
+      "problem_codes_now": [],
+      "v2_notes": [],
+      "legacy_options": false,
+      "same_status": true
+    }
+  ]
+}

@@ -1,0 +1,520 @@
+{
+  "purpose": "exact diagnostic differences of transfer.h-estimate revision 5 against the accepted M2.1 baseline",
+  "baseline_commit": "7349a3cfeae556eaab136eb15af413d25dab8e02",
+  "baseline_method_revision": 4,
+  "current_method_revision": 5,
+  "current_commit": "6075dfd859ab0328db446c7d269b578996ba1d82",
+  "worktree_clean": true,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "inputs_sha256": "04aa3aef7d7b00043e84c15fcdb2d9ed025fc93157d5c56179338515e178a240",
+  "scenarios": 20,
+  "identical_estimates": 6,
+  "identical_errors": 4,
+  "diagnostic_differences": [
+    "periodic_non_strict_sign_alternation",
+    "periodic_non_strict_amplitude_modulation",
+    "periodic_non_strict_gating",
+    "periodic_low_snr_noise_reference",
+    "periodic_gap_and_time_variance",
+    "periodic_single_tone",
+    "welch_independent_output",
+    "welch_single_tone",
+    "aperiodic_low_snr_noise_reference",
+    "aperiodic_windowed_tone_narrow_band"
+  ],
+  "failures": [],
+  "rows": [
+    {
+      "scenario": "periodic_clean",
+      "estimator": "periodic",
+      "arguments": {
+        "x": "xp",
+        "y": "y_clean"
+      },
+      "expected_after": "estimate",
+      "before": {
+        "outcome": "estimate",
+        "valid_bins": 1023,
+        "global_state": "nonzero_mean"
+      },
+      "after": {
+        "outcome": "estimate",
+        "valid_bins": 1023,
+        "global_state": "nonzero_mean"
+      },
+      "classification": "identical estimate"
+    },
+    {
+      "scenario": "periodic_notch_response_null",
+      "estimator": "periodic",
+      "arguments": {
+        "x": "xp",
+        "y": "y_notch"
+      },
+      "expected_after": "estimate",
+      "before": {
+        "outcome": "estimate",
+        "valid_bins": 1020,
+        "global_state": "nonzero_mean"
+      },
+      "after": {
+        "outcome": "estimate",
+        "valid_bins": 1020,
+        "global_state": "nonzero_mean"
+      },
+      "classification": "identical estimate"
+    },
+    {
+      "scenario": "periodic_silent_capture",
+      "estimator": "periodic",
+      "arguments": {
+        "x": "xp",
+        "y": "y_zero"
+      },
+      "expected_after": "estimate",
+      "before": {
+        "outcome": "estimate",
+        "valid_bins": 0,
+        "global_state": "silent"
+      },
+      "after": {
+        "outcome": "estimate",
+        "valid_bins": 0,
+        "global_state": "silent"
+      },
+      "classification": "identical estimate"
+    },
+    {
+      "scenario": "periodic_non_strict_sign_alternation",
+      "estimator": "periodic",
+      "arguments": {
+        "x": "xp",
+        "y": "y_alt",
+        "strict": false
+      },
+      "expected_after": "NON_STATIONARY",
+      "before": {
+        "outcome": "error",
+        "code": "INSUFFICIENT_EXCITATION",
+        "message": "only 0 valid frequency bins (minimum 16); the stimulus does not excite the device adequately"
+      },
+      "after": {
+        "outcome": "error",
+        "code": "NON_STATIONARY",
+        "message": "only 0 valid frequency bins (minimum 16): 1023 of the 1023 excited bins vary between the analysed periods (time variance, clock offset, unsettled response or excessive noise); the stimulus itself excites enough bins",
+        "primary_reason": "non_stationary",
+        "reason_counts": {
+          "valid": 0,
+          "not_excited": 2,
+          "low_snr": 0,
+          "low_coherence": 0,
+          "non_stationary": 1023,
+          "response_null": 0
+        }
+      },
+      "classification": "diagnostic: INSUFFICIENT_EXCITATION -> NON_STATIONARY"
+    },
+    {
+      "scenario": "periodic_non_strict_amplitude_modulation",
+      "estimator": "periodic",
+      "arguments": {
+        "x": "xp",
+        "y": "y_am",
+        "strict": false
+      },
+      "expected_after": "NON_STATIONARY",
+      "before": {
+        "outcome": "error",
+        "code": "INSUFFICIENT_EXCITATION",
+        "message": "only 0 valid frequency bins (minimum 16); the stimulus does not excite the device adequately"
+      },
+      "after": {
+        "outcome": "error",
+        "code": "NON_STATIONARY",
+        "message": "only 0 valid frequency bins (minimum 16): 1023 of the 1023 excited bins vary between the analysed periods (time variance, clock offset, unsettled response or excessive noise); the stimulus itself excites enough bins",
+        "primary_reason": "non_stationary",
+        "reason_counts": {
+          "valid": 0,
+          "not_excited": 2,
+          "low_snr": 0,
+          "low_coherence": 0,
+          "non_stationary": 1023,
+          "response_null": 0
+        }
+      },
+      "classification": "diagnostic: INSUFFICIENT_EXCITATION -> NON_STATIONARY"
+    },
+    {
+      "scenario": "periodic_non_strict_gating",
+      "estimator": "periodic",
+      "arguments": {
+        "x": "xp",
+        "y": "y_gate",
+        "strict": false
+      },
+      "expected_after": "NON_STATIONARY",
+      "before": {
+        "outcome": "error",
+        "code": "INSUFFICIENT_EXCITATION",
+        "message": "only 0 valid frequency bins (minimum 16); the stimulus does not excite the device adequately"
+      },
+      "after": {
+        "outcome": "error",
+        "code": "NON_STATIONARY",
+        "message": "only 0 valid frequency bins (minimum 16): 1023 of the 1023 excited bins vary between the analysed periods (time variance, clock offset, unsettled response or excessive noise); the stimulus itself excites enough bins",
+        "primary_reason": "non_stationary",
+        "reason_counts": {
+          "valid": 0,
+          "not_excited": 2,
+          "low_snr": 0,
+          "low_coherence": 0,
+          "non_stationary": 1023,
+          "response_null": 0
+        }
+      },
+      "classification": "diagnostic: INSUFFICIENT_EXCITATION -> NON_STATIONARY"
+    },
+    {
+      "scenario": "periodic_strict_sign_alternation",
+      "estimator": "periodic",
+      "arguments": {
+        "x": "xp",
+        "y": "y_alt"
+      },
+      "expected_after": "NON_STATIONARY",
+      "before": {
+        "outcome": "error",
+        "code": "NON_STATIONARY",
+        "message": "the analysed periods cancel (zero mean) while each period carries signal: the capture is not in a periodic steady state (time variance, clock offset, unsettled response or excessive noise)"
+      },
+      "after": {
+        "outcome": "error",
+        "code": "NON_STATIONARY",
+        "message": "the analysed periods cancel (zero mean) while each period carries signal: the capture is not in a periodic steady state (time variance, clock offset, unsettled response or excessive noise)"
+      },
+      "classification": "identical error"
+    },
+    {
+      "scenario": "periodic_strict_amplitude_modulation",
+      "estimator": "periodic",
+      "arguments": {
+        "x": "xp",
+        "y": "y_am"
+      },
+      "expected_after": "NON_STATIONARY",
+      "before": {
+        "outcome": "error",
+        "code": "NON_STATIONARY",
+        "message": "analysed periods differ by -20.0 dB re the mean (limit -40.0 dB): the capture is not in a periodic steady state (time variance, clock offset, unsettled response or excessive noise)"
+      },
+      "after": {
+        "outcome": "error",
+        "code": "NON_STATIONARY",
+        "message": "analysed periods differ by -20.0 dB re the mean (limit -40.0 dB): the capture is not in a periodic steady state (time variance, clock offset, unsettled response or excessive noise)"
+      },
+      "classification": "identical error"
+    },
+    {
+      "scenario": "periodic_low_snr_noise_reference",
+      "estimator": "periodic",
+      "arguments": {
+        "x": "xp",
+        "y": "y_lowsnr",
+        "noise": "noise5"
+      },
+      "expected_after": "LOW_SNR",
+      "before": {
+        "outcome": "error",
+        "code": "INSUFFICIENT_EXCITATION",
+        "message": "only 0 valid frequency bins (minimum 16); the stimulus does not excite the device adequately"
+      },
+      "after": {
+        "outcome": "error",
+        "code": "LOW_SNR",
+        "message": "only 0 valid frequency bins (minimum 16): 1023 of the 1023 excited bins are below the SNR limit against the noise reference (excitation too weak relative to the noise); the stimulus itself excites enough bins",
+        "primary_reason": "low_snr",
+        "reason_counts": {
+          "valid": 0,
+          "not_excited": 2,
+          "low_snr": 1023,
+          "low_coherence": 0,
+          "non_stationary": 0,
+          "response_null": 0
+        }
+      },
+      "classification": "diagnostic: INSUFFICIENT_EXCITATION -> LOW_SNR"
+    },
+    {
+      "scenario": "periodic_gap_and_time_variance",
+      "estimator": "periodic",
+      "arguments": {
+        "x": "xg",
+        "y": "y_gap_alt",
+        "strict": false
+      },
+      "expected_after": "NON_STATIONARY",
+      "before": {
+        "outcome": "error",
+        "code": "INSUFFICIENT_EXCITATION",
+        "message": "only 0 valid frequency bins (minimum 16); the stimulus does not excite the device adequately"
+      },
+      "after": {
+        "outcome": "error",
+        "code": "NON_STATIONARY",
+        "message": "only 0 valid frequency bins (minimum 16): 723 of the 723 excited bins vary between the analysed periods (time variance, clock offset, unsettled response or excessive noise); the stimulus itself excites enough bins",
+        "primary_reason": "non_stationary",
+        "reason_counts": {
+          "valid": 0,
+          "not_excited": 302,
+          "low_snr": 0,
+          "low_coherence": 0,
+          "non_stationary": 723,
+          "response_null": 0
+        }
+      },
+      "classification": "diagnostic: INSUFFICIENT_EXCITATION -> NON_STATIONARY"
+    },
+    {
+      "scenario": "periodic_single_tone",
+      "estimator": "periodic",
+      "arguments": {
+        "x": "xt",
+        "y": "y_tone"
+      },
+      "expected_after": "INSUFFICIENT_EXCITATION",
+      "before": {
+        "outcome": "error",
+        "code": "INSUFFICIENT_EXCITATION",
+        "message": "only 1 valid frequency bins (minimum 16); the stimulus does not excite the device adequately"
+      },
+      "after": {
+        "outcome": "error",
+        "code": "INSUFFICIENT_EXCITATION",
+        "message": "only 1 valid frequency bins (minimum 16); the stimulus excites only 1 bins: it does not excite the device adequately",
+        "primary_reason": "not_excited",
+        "reason_counts": {
+          "valid": 1,
+          "not_excited": 1024,
+          "low_snr": 0,
+          "low_coherence": 0,
+          "non_stationary": 0,
+          "response_null": 0
+        }
+      },
+      "classification": "same code, message changed (diagnostic)"
+    },
+    {
+      "scenario": "periodic_no_stimulus_energy",
+      "estimator": "periodic",
+      "arguments": {
+        "x": "x_zero",
+        "y": "y_clean"
+      },
+      "expected_after": "INSUFFICIENT_EXCITATION",
+      "before": {
+        "outcome": "error",
+        "code": "INSUFFICIENT_EXCITATION",
+        "message": "stimulus has no energy"
+      },
+      "after": {
+        "outcome": "error",
+        "code": "INSUFFICIENT_EXCITATION",
+        "message": "stimulus has no energy"
+      },
+      "classification": "identical error"
+    },
+    {
+      "scenario": "periodic_non_finite_stimulus",
+      "estimator": "periodic",
+      "arguments": {
+        "x": "x_nan",
+        "y": "y_clean"
+      },
+      "expected_after": "NON_FINITE",
+      "before": {
+        "outcome": "error",
+        "code": "NON_FINITE",
+        "message": "stimulus period: 1 non-finite sample(s); first at index 7"
+      },
+      "after": {
+        "outcome": "error",
+        "code": "NON_FINITE",
+        "message": "stimulus period: 1 non-finite sample(s); first at index 7"
+      },
+      "classification": "identical error"
+    },
+    {
+      "scenario": "welch_clean",
+      "estimator": "cross",
+      "arguments": {
+        "x": "xa",
+        "y": "ya_clean"
+      },
+      "expected_after": "estimate",
+      "before": {
+        "outcome": "estimate",
+        "valid_bins": 2049
+      },
+      "after": {
+        "outcome": "estimate",
+        "valid_bins": 2049
+      },
+      "classification": "identical estimate"
+    },
+    {
+      "scenario": "welch_independent_output",
+      "estimator": "cross",
+      "arguments": {
+        "x": "xa",
+        "y": "ya_indep"
+      },
+      "expected_after": "LOW_COHERENCE",
+      "before": {
+        "outcome": "error",
+        "code": "INSUFFICIENT_EXCITATION",
+        "message": "only 0 valid frequency bins (minimum 16); the stimulus does not excite the device adequately"
+      },
+      "after": {
+        "outcome": "error",
+        "code": "LOW_COHERENCE",
+        "message": "only 0 valid frequency bins (minimum 16): 2049 of the 2049 excited bins are below the coherence limit (noise or non-linearity the estimate cannot separate); the stimulus itself excites enough bins",
+        "primary_reason": "low_coherence",
+        "reason_counts": {
+          "valid": 0,
+          "not_excited": 0,
+          "low_snr": 0,
+          "low_coherence": 2049,
+          "non_stationary": 0,
+          "response_null": 0
+        }
+      },
+      "classification": "diagnostic: INSUFFICIENT_EXCITATION -> LOW_COHERENCE"
+    },
+    {
+      "scenario": "welch_single_tone",
+      "estimator": "cross",
+      "arguments": {
+        "x": "xa_tone",
+        "y": "xa_tone"
+      },
+      "expected_after": "INSUFFICIENT_EXCITATION",
+      "before": {
+        "outcome": "error",
+        "code": "INSUFFICIENT_EXCITATION",
+        "message": "only 14 valid frequency bins (minimum 16); the stimulus does not excite the device adequately"
+      },
+      "after": {
+        "outcome": "error",
+        "code": "INSUFFICIENT_EXCITATION",
+        "message": "only 14 valid frequency bins (minimum 16); the stimulus excites only 14 bins: it does not excite the device adequately",
+        "primary_reason": "not_excited",
+        "reason_counts": {
+          "valid": 14,
+          "not_excited": 2035,
+          "low_snr": 0,
+          "low_coherence": 0,
+          "non_stationary": 0,
+          "response_null": 0
+        }
+      },
+      "classification": "same code, message changed (diagnostic)"
+    },
+    {
+      "scenario": "aperiodic_clean",
+      "estimator": "aperiodic",
+      "arguments": {
+        "x": "xb",
+        "y": "yb_clean"
+      },
+      "expected_after": "estimate",
+      "before": {
+        "outcome": "estimate",
+        "valid_bins": 65536
+      },
+      "after": {
+        "outcome": "estimate",
+        "valid_bins": 65536
+      },
+      "classification": "identical estimate"
+    },
+    {
+      "scenario": "aperiodic_low_snr_noise_reference",
+      "estimator": "aperiodic",
+      "arguments": {
+        "x": "xb",
+        "y": "yb_lowsnr",
+        "noise": "nb"
+      },
+      "expected_after": "LOW_SNR",
+      "before": {
+        "outcome": "error",
+        "code": "INSUFFICIENT_EXCITATION",
+        "message": "only 0 valid frequency bins (minimum 16); the stimulus does not excite the device adequately"
+      },
+      "after": {
+        "outcome": "error",
+        "code": "LOW_SNR",
+        "message": "only 0 valid frequency bins (minimum 16): 65536 of the 65536 excited bins are below the SNR limit against the noise reference (excitation too weak relative to the noise); the stimulus itself excites enough bins",
+        "primary_reason": "low_snr",
+        "reason_counts": {
+          "valid": 0,
+          "not_excited": 1,
+          "low_snr": 65536,
+          "low_coherence": 0,
+          "non_stationary": 0,
+          "response_null": 0
+        }
+      },
+      "classification": "diagnostic: INSUFFICIENT_EXCITATION -> LOW_SNR"
+    },
+    {
+      "scenario": "aperiodic_gated_tone_burst_broadband",
+      "estimator": "aperiodic",
+      "arguments": {
+        "x": "xb_tone",
+        "y": "xb_tone"
+      },
+      "expected_after": "estimate",
+      "before": {
+        "outcome": "estimate",
+        "valid_bins": 5590
+      },
+      "after": {
+        "outcome": "estimate",
+        "valid_bins": 5590
+      },
+      "classification": "identical estimate"
+    },
+    {
+      "scenario": "aperiodic_windowed_tone_narrow_band",
+      "estimator": "aperiodic",
+      "arguments": {
+        "x": "xb_bh_tone",
+        "y": "xb_bh_tone",
+        "min_valid_bins": 200
+      },
+      "expected_after": "INSUFFICIENT_EXCITATION",
+      "before": {
+        "outcome": "error",
+        "code": "INSUFFICIENT_EXCITATION",
+        "message": "only 115 valid frequency bins (minimum 200); the stimulus does not excite the device adequately"
+      },
+      "after": {
+        "outcome": "error",
+        "code": "INSUFFICIENT_EXCITATION",
+        "message": "only 115 valid frequency bins (minimum 200); the stimulus excites only 115 bins: it does not excite the device adequately",
+        "primary_reason": "not_excited",
+        "reason_counts": {
+          "valid": 115,
+          "not_excited": 65422,
+          "low_snr": 0,
+          "low_coherence": 0,
+          "non_stationary": 0,
+          "response_null": 0
+        }
+      },
+      "classification": "same code, message changed (diagnostic)"
+    }
+  ]
+}
