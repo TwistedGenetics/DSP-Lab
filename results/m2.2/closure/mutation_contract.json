@@ -1,0 +1,1664 @@
+{
+ "purpose": "Contract-level exposure of the model-accuracy mutations ignore_amplitude, ignore_delay and ignore_M.",
+ "commit": "5ed19a34ce8358e02a9da69d9f94a474972a829c",
+ "method_revision": 3,
+ "configuration": {
+  "version": "7.0.0",
+  "sha256": "c0db2209bba1ad3f3a6518cfc87594f0fdb0b39d503330378bcf1edd9ea26016"
+ },
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39"
+ },
+ "seconds": 14.9,
+ "criteria": {
+  "coefficient_tolerance_se": 4.0,
+  "taylor_relative_tolerance": 0.05,
+  "material_violation_z_sigma": 10.0,
+  "material_violation_relative": 0.01,
+  "ignore_M_material_model_error": 0.01
+ },
+ "exposing": {
+  "ignore_amplitude": [
+   "composite +1 (5 kHz)",
+   "composite -1 (5 kHz)"
+  ],
+  "ignore_delay": [
+   "composite +1 (5 kHz)",
+   "composite -1 (5 kHz)"
+  ],
+  "ignore_M (kernel contract)": [
+   "contiguous missing band 3-4 kHz beta 0.001",
+   "contiguous missing band 3-4 kHz beta 0.1",
+   "discontinuous: every 5th bin 0.5-8 kHz beta 0.001",
+   "discontinuous: every 5th bin 0.5-8 kHz beta 0.1",
+   "deep notch: 21 bins at 3 kHz beta 0.001",
+   "deep notch: 21 bins at 3 kHz beta 0.1",
+   "asymmetric: band-pass above 2 kHz beta 0.001",
+   "asymmetric: band-pass above 2 kHz beta 0.1",
+   "asymmetric: low band below 3 kHz beta 0.001",
+   "asymmetric: low band below 3 kHz beta 0.1",
+   "random 30 % of bins (seed 5) beta 0.001",
+   "random 30 % of bins (seed 5) beta 0.1"
+  ],
+  "ignore_M (end to end)": [
+   "contiguous missing band 3-4 kHz beta 0.001",
+   "contiguous missing band 3-4 kHz beta 0.1",
+   "discontinuous: every 5th bin 0.5-8 kHz beta 0.001",
+   "discontinuous: every 5th bin 0.5-8 kHz beta 0.1",
+   "deep notch: 21 bins at 3 kHz beta 0.001",
+   "deep notch: 21 bins at 3 kHz beta 0.1",
+   "asymmetric: band-pass above 2 kHz beta 0.001",
+   "asymmetric: band-pass above 2 kHz beta 0.1",
+   "asymmetric: low band below 3 kHz beta 0.001",
+   "asymmetric: low band below 3 kHz beta 0.1",
+   "random 30 % of bins (seed 5) beta 0.001",
+   "random 30 % of bins (seed 5) beta 0.1"
+  ]
+ },
+ "basis": {
+  "f2": 5000.0,
+  "finite_difference_step": 0.001,
+  "rows": [
+   {
+    "delay": 300.331,
+    "order": 0,
+    "max_abs": 0.17525770490945194,
+    "production_vs_direct_rel": 3.009031397332353e-15,
+    "envelope_rel": 0.0
+   },
+   {
+    "delay": 300.331,
+    "order": 1,
+    "max_abs": 0.04418015371586169,
+    "production_vs_direct_rel": 5.025890275372949e-15,
+    "finite_difference_rel": 2.996285947823517e-08,
+    "sign_agrees": true,
+    "envelope_rel": 0.0
+   },
+   {
+    "delay": 300.331,
+    "order": 2,
+    "max_abs": 0.0192077555831476,
+    "production_vs_direct_rel": 4.685023189031557e-15,
+    "finite_difference_rel": 1.6032627834848744e-08,
+    "sign_agrees": true,
+    "envelope_rel": 0.0
+   },
+   {
+    "delay": 300.331,
+    "order": 3,
+    "max_abs": 0.007936365773937056,
+    "production_vs_direct_rel": 5.409832063363577e-15,
+    "finite_difference_rel": 0.00031565391192844107,
+    "sign_agrees": true,
+    "envelope_rel": 0.0
+   },
+   {
+    "delay": 299.669,
+    "order": 0,
+    "max_abs": 0.17525770490945194,
+    "production_vs_direct_rel": 3.009031397332353e-15,
+    "envelope_rel": 0.0
+   },
+   {
+    "delay": 299.669,
+    "order": 1,
+    "max_abs": 0.04418015371586169,
+    "production_vs_direct_rel": 5.025890275372949e-15,
+    "finite_difference_rel": 2.9962859635294245e-08,
+    "sign_agrees": true,
+    "envelope_rel": 0.0
+   },
+   {
+    "delay": 299.669,
+    "order": 2,
+    "max_abs": 0.0192077555831476,
+    "production_vs_direct_rel": 4.786626101564772e-15,
+    "finite_difference_rel": 1.6032627834848744e-08,
+    "sign_agrees": true,
+    "envelope_rel": 0.0
+   },
+   {
+    "delay": 299.669,
+    "order": 3,
+    "max_abs": 0.007936365773937056,
+    "production_vs_direct_rel": 5.437154447521979e-15,
+    "finite_difference_rel": 0.00031565391192855035,
+    "sign_agrees": true,
+    "envelope_rel": 0.0
+   },
+   {
+    "delay": 0.25,
+    "order": 0,
+    "max_abs": 0.17571333765171898,
+    "production_vs_direct_rel": 1.579594126806878e-16,
+    "envelope_rel": 0.0
+   },
+   {
+    "delay": 0.25,
+    "order": 1,
+    "max_abs": 0.044125858652569794,
+    "production_vs_direct_rel": 1.5725232586500893e-16,
+    "finite_difference_rel": 2.9997843038767945e-08,
+    "sign_agrees": true,
+    "envelope_rel": 0.0
+   },
+   {
+    "delay": 0.25,
+    "order": 2,
+    "max_abs": 0.01929829351651033,
+    "production_vs_direct_rel": 2.0225248505048185e-16,
+    "finite_difference_rel": 1.480411927899164e-08,
+    "sign_agrees": true,
+    "envelope_rel": 0.0
+   },
+   {
+    "delay": 0.25,
+    "order": 3,
+    "max_abs": 0.007942036919107576,
+    "production_vs_direct_rel": 2.7302874150006674e-16,
+    "finite_difference_rel": 5.78444803643316e-06,
+    "sign_agrees": true,
+    "envelope_rel": 0.0
+   },
+   {
+    "delay": -0.4,
+    "order": 0,
+    "max_abs": 0.1747701562643977,
+    "production_vs_direct_rel": 3.176237431937684e-16,
+    "envelope_rel": 0.0
+   },
+   {
+    "delay": -0.4,
+    "order": 1,
+    "max_abs": 0.04418612948959623,
+    "production_vs_direct_rel": 2.45371609826288e-16,
+    "finite_difference_rel": 2.988211517885744e-08,
+    "sign_agrees": true,
+    "envelope_rel": 0.0
+   },
+   {
+    "delay": -0.4,
+    "order": 2,
+    "max_abs": 0.019110907938255366,
+    "production_vs_direct_rel": 3.630855177747604e-16,
+    "finite_difference_rel": 1.8898102865303135e-08,
+    "sign_agrees": true,
+    "envelope_rel": 0.0
+   },
+   {
+    "delay": -0.4,
+    "order": 3,
+    "max_abs": 0.00792224263121604,
+    "production_vs_direct_rel": 4.516230233979811e-16,
+    "finite_difference_rel": 4.703821567902235e-06,
+    "sign_agrees": true,
+    "envelope_rel": 0.0
+   }
+  ]
+ },
+ "amplitude_delay": [
+  {
+   "fixture": "composite +1 (5 kHz)",
+   "spec": {
+    "f2": 5000.0,
+    "taps": [
+     [
+      300,
+      0.4
+     ],
+     [
+      301,
+      0.2
+     ]
+    ],
+    "seed": 31,
+    "sigma": 1e-05
+   },
+   "arrival": {
+    "amplitude": 0.5931843486774795,
+    "delay": 300.3310064839502
+   },
+   "kernel_main_lobe_halfwidth": 3,
+   "z": 4.896303406852351,
+   "sigma_window": 1.566126659793606e-07,
+   "expected": {
+    "coefficients": [
+     0.0068010379088210325,
+     0.0013814635276281787,
+     0.06617250933828382,
+     0.007432131103110341
+    ],
+    "standard_errors": [
+     6.592068791340897e-07,
+     7.68587217337015e-06,
+     6.005975720407489e-06,
+     4.5202544776316294e-05
+    ],
+    "detected": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "upper_bounds": [
+     0.006804265585709158,
+     0.0014190958897352826,
+     0.06620191641766512,
+     0.007653456477097015
+    ],
+    "derivative_model_valid": true,
+    "taylor_moments": [
+     0.0068156513225205995,
+     0.0013961096298771847,
+     0.0666682909350822,
+     0.007562531959425304
+    ]
+   },
+   "reported": {
+    "coefficients": [
+     0.006801780313091273,
+     0.0013850024162779147,
+     0.06618745595617691,
+     0.0074544953462254634
+    ],
+    "standard_errors": [
+     6.592068791340889e-07,
+     7.685872173370087e-06,
+     6.0059757204074785e-06,
+     4.520254477631593e-05
+    ],
+    "detected": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "upper_bounds": [
+     0.006805007989979398,
+     0.0014226347783850184,
+     0.06621686303555821,
+     0.0076758207202121355
+    ],
+    "derivative_model_valid": true
+   },
+   "coefficient_deviation_in_se": [
+    1.1262083175095197,
+    0.46044073722660805,
+    2.48862442821724,
+    0.49475628475766387
+   ],
+   "taylor_relative_deviation": [
+    -0.002035170048017768,
+    -0.007955831950136393,
+    -0.007212348961720039,
+    -0.014285772778149084
+   ],
+   "standard_error_max_relative_deviation": 8.155279802075306e-15,
+   "variants": {
+    "correct": {
+     "same_model": true,
+     "max_excess_over_tolerance_in_z_sigma": -0.9691519738274037,
+     "at_sample": 1366,
+     "at_offset_from_arrival": 1066,
+     "max_relative_shortfall": -0.00035050622916502717,
+     "samples_below_bound_beyond_tolerance": 0,
+     "reported_upper_bounds": [
+      0.006805007989979398,
+      0.0014226347783850184,
+      0.06621686303555821,
+      0.0076758207202121355
+     ],
+     "reported_detected": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "arrivals": [
+      [
+       300.332,
+       "ambiguous",
+       false
+      ]
+     ],
+     "max_residual_over_threshold_outside_lobe": 0.6308221163944634
+    },
+    "ignore_amplitude": {
+     "same_model": true,
+     "max_excess_over_tolerance_in_z_sigma": 619.8433283238862,
+     "at_sample": 304,
+     "at_offset_from_arrival": 4,
+     "max_relative_shortfall": 0.27643304526389595,
+     "samples_below_bound_beyond_tolerance": 11,
+     "reported_upper_bounds": [
+      0.0,
+      0.0014226347783850184,
+      0.06621686303555821,
+      0.0076758207202121355
+     ],
+     "reported_detected": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "arrivals": [
+      [
+       300.332,
+       "ambiguous",
+       false
+      ]
+     ],
+     "max_residual_over_threshold_outside_lobe": 0.6365323295591011,
+     "violates_materially": true,
+     "classification_changed": false,
+     "share_of_documented_bound_at_violation": 0.4778577534176127,
+     "exposed_at_contract_level": true
+    },
+    "ignore_delay": {
+     "same_model": true,
+     "max_excess_over_tolerance_in_z_sigma": 76.8268648132851,
+     "at_sample": 295,
+     "at_offset_from_arrival": -5,
+     "max_relative_shortfall": 0.04434795817964288,
+     "samples_below_bound_beyond_tolerance": 11,
+     "reported_upper_bounds": [
+      0.006805007989979398,
+      0.0,
+      0.06621686303555821,
+      0.0076758207202121355
+     ],
+     "reported_detected": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "arrivals": [
+      [
+       300.332,
+       "ambiguous",
+       false
+      ]
+     ],
+     "max_residual_over_threshold_outside_lobe": 0.6336742640566575,
+     "violates_materially": true,
+     "classification_changed": false,
+     "share_of_documented_bound_at_violation": 0.039194567072217905,
+     "exposed_at_contract_level": true
+    }
+   },
+   "correct_satisfies": true
+  },
+  {
+   "fixture": "composite -1 (5 kHz)",
+   "spec": {
+    "f2": 5000.0,
+    "taps": [
+     [
+      300,
+      0.4
+     ],
+     [
+      299,
+      0.2
+     ]
+    ],
+    "seed": 31,
+    "sigma": 1e-05
+   },
+   "arrival": {
+    "amplitude": 0.5931843687025026,
+    "delay": 299.66899250365503
+   },
+   "kernel_main_lobe_halfwidth": 3,
+   "z": 4.896303406852351,
+   "sigma_window": 1.566126659793606e-07,
+   "expected": {
+    "coefficients": [
+     0.006801014078691276,
+     -0.001380792142285851,
+     0.06617248817429634,
+     -0.007431780960032742
+    ],
+    "standard_errors": [
+     6.592069303057226e-07,
+     7.68587230932486e-06,
+     6.005976574686904e-06,
+     4.520254490266254e-05
+    ],
+    "detected": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "upper_bounds": [
+     0.006804241755829952,
+     0.0014184245050586303,
+     0.06620189525786045,
+     0.007653106334638045
+    ],
+    "derivative_model_valid": true,
+    "taylor_moments": [
+     0.006815631297497515,
+     -0.0013955021930200928,
+     0.06666828952197561,
+     -0.007562464464797497
+    ]
+   },
+   "reported": {
+    "coefficients": [
+     0.006801613405372007,
+     -0.0013765559169134065,
+     0.06618512247687693,
+     -0.0073987125624708164
+    ],
+    "standard_errors": [
+     6.592069303057226e-07,
+     7.685872309324862e-06,
+     6.005976574686904e-06,
+     4.520254490266252e-05
+    ],
+    "detected": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "upper_bounds": [
+     0.006804841082510684,
+     0.001414188279686186,
+     0.06621452956044103,
+     0.0076200379370761195
+    ],
+    "derivative_model_valid": true
+   },
+   "coefficient_deviation_in_se": [
+    0.9091631977436256,
+    0.5511704074636747,
+    2.103621688075216,
+    0.7315605268051643
+   ],
+   "taylor_relative_deviation": [
+    -0.002056726884662143,
+    0.013576672398975934,
+    -0.00724732925597884,
+    0.021653245855095125
+   ],
+   "standard_error_max_relative_deviation": 4.497266863597716e-16,
+   "variants": {
+    "correct": {
+     "same_model": true,
+     "max_excess_over_tolerance_in_z_sigma": -0.9736065252311275,
+     "at_sample": 1366,
+     "at_offset_from_arrival": 1066,
+     "max_relative_shortfall": 0.00013062032526706555,
+     "samples_below_bound_beyond_tolerance": 0,
+     "reported_upper_bounds": [
+      0.006804841082510684,
+      0.001414188279686186,
+      0.06621452956044103,
+      0.0076200379370761195
+     ],
+     "reported_detected": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "arrivals": [
+      [
+       299.668,
+       "ambiguous",
+       false
+      ]
+     ],
+     "max_residual_over_threshold_outside_lobe": 0.6326358467791825
+    },
+    "ignore_amplitude": {
+     "same_model": true,
+     "max_excess_over_tolerance_in_z_sigma": 619.8402307680383,
+     "at_sample": 296,
+     "at_offset_from_arrival": -4,
+     "max_relative_shortfall": 0.2764087453442621,
+     "samples_below_bound_beyond_tolerance": 11,
+     "reported_upper_bounds": [
+      0.0,
+      0.001414188279686186,
+      0.06621452956044103,
+      0.0076200379370761195
+     ],
+     "reported_detected": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "arrivals": [
+      [
+       299.668,
+       "ambiguous",
+       false
+      ]
+     ],
+     "max_residual_over_threshold_outside_lobe": 0.6364562265196986,
+     "violates_materially": true,
+     "classification_changed": false,
+     "share_of_documented_bound_at_violation": 0.47786590263465023,
+     "exposed_at_contract_level": true
+    },
+    "ignore_delay": {
+     "same_model": true,
+     "max_excess_over_tolerance_in_z_sigma": 77.41557677310809,
+     "at_sample": 295,
+     "at_offset_from_arrival": -5,
+     "max_relative_shortfall": 0.044633086553556287,
+     "samples_below_bound_beyond_tolerance": 11,
+     "reported_upper_bounds": [
+      0.006804841082510684,
+      0.0,
+      0.06621452956044103,
+      0.0076200379370761195
+     ],
+     "reported_detected": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "arrivals": [
+      [
+       299.668,
+       "ambiguous",
+       false
+      ]
+     ],
+     "max_residual_over_threshold_outside_lobe": 0.6338157229713607,
+     "violates_materially": true,
+     "classification_changed": false,
+     "share_of_documented_bound_at_violation": 0.03917687152465656,
+     "exposed_at_contract_level": true
+    }
+   },
+   "correct_satisfies": true
+  },
+  {
+   "fixture": "composite +1 (2.5 kHz)",
+   "spec": {
+    "f2": 2500.0,
+    "taps": [
+     [
+      300,
+      0.4
+     ],
+     [
+      301,
+      0.2
+     ]
+    ],
+    "seed": 31,
+    "sigma": 1e-05
+   },
+   "arrival": {
+    "amplitude": 0.5980856543292105,
+    "delay": 300.3327058519385
+   },
+   "kernel_main_lobe_halfwidth": 6,
+   "z": 4.896303406852351,
+   "sigma_window": 8.80756142307389e-08,
+   "expected": {
+    "coefficients": [
+     0.001913098994336182,
+     0.00037573340428352994,
+     0.06652921719022757,
+     0.007420530940953271
+    ],
+    "standard_errors": [
+     5.646328296124154e-07,
+     1.5347547744527873e-05,
+     1.954759580154022e-05,
+     0.00032989429965757855
+    ],
+    "detected": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "upper_bounds": [
+     0.0019158636079834339,
+     0.0004508796545918909,
+     0.06662492815014642,
+     0.009035793524267843
+    ],
+    "derivative_model_valid": true,
+    "taylor_moments": [
+     0.00191434567078963,
+     0.00037648883690052926,
+     0.06666678478653693,
+     0.007449239525102362
+    ]
+   },
+   "reported": {
+    "coefficients": [
+     0.001911914752464921,
+     0.000378584524085231,
+     0.06651968504825967,
+     0.007446041719401851
+    ],
+    "standard_errors": [
+     5.646328296124152e-07,
+     1.5347547744527765e-05,
+     1.954759580154019e-05,
+     0.0003298942996575762
+    ],
+    "detected": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "upper_bounds": [
+     0.0019146793661121728,
+     0.0004537307743935914,
+     0.06661539600817852,
+     0.009061304302716412
+    ],
+    "derivative_model_valid": true
+   },
+   "coefficient_deviation_in_se": [
+    -2.0973663045310076,
+    0.18577038163752382,
+    -0.48763756242346895,
+    0.07733015840243283
+   ],
+   "taylor_relative_deviation": [
+    -0.0012698429347435558,
+    0.005566399264197681,
+    -0.0022064921647003246,
+    -0.00042927948413185567
+   ],
+   "standard_error_max_relative_deviation": 7.066004696848009e-15,
+   "variants": {
+    "correct": {
+     "same_model": true,
+     "max_excess_over_tolerance_in_z_sigma": -0.8824561768209117,
+     "at_sample": 1346,
+     "at_offset_from_arrival": 1046,
+     "max_relative_shortfall": -0.2903901900021693,
+     "samples_below_bound_beyond_tolerance": 0,
+     "reported_upper_bounds": [
+      0.0019146793661121728,
+      0.0004537307743935914,
+      0.06661539600817852,
+      0.009061304302716412
+     ],
+     "reported_detected": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "arrivals": [
+      [
+       300.333,
+       "ambiguous",
+       false
+      ]
+     ],
+     "max_residual_over_threshold_outside_lobe": 0.48584308518225344
+    },
+    "ignore_amplitude": {
+     "same_model": true,
+     "max_excess_over_tolerance_in_z_sigma": -0.8824561768209117,
+     "at_sample": 1346,
+     "at_offset_from_arrival": 1046,
+     "max_relative_shortfall": -0.2903901900021693,
+     "samples_below_bound_beyond_tolerance": 0,
+     "reported_upper_bounds": [
+      0.0,
+      0.0004537307743935914,
+      0.06661539600817852,
+      0.009061304302716412
+     ],
+     "reported_detected": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "arrivals": [
+      [
+       300.333,
+       "ambiguous",
+       false
+      ]
+     ],
+     "max_residual_over_threshold_outside_lobe": 0.48584308518225344,
+     "violates_materially": false,
+     "classification_changed": false,
+     "share_of_documented_bound_at_violation": 0.9700050697812466,
+     "exposed_at_contract_level": false
+    },
+    "ignore_delay": {
+     "same_model": true,
+     "max_excess_over_tolerance_in_z_sigma": -0.8824561768209117,
+     "at_sample": 1346,
+     "at_offset_from_arrival": 1046,
+     "max_relative_shortfall": -0.2903901900021693,
+     "samples_below_bound_beyond_tolerance": 0,
+     "reported_upper_bounds": [
+      0.0019146793661121728,
+      0.0,
+      0.06661539600817852,
+      0.009061304302716412
+     ],
+     "reported_detected": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "arrivals": [
+      [
+       300.333,
+       "ambiguous",
+       false
+      ]
+     ],
+     "max_residual_over_threshold_outside_lobe": 0.48584308518225344,
+     "violates_materially": false,
+     "classification_changed": false,
+     "share_of_documented_bound_at_violation": 0.004304533484275701,
+     "exposed_at_contract_level": false
+    }
+   },
+   "correct_satisfies": true
+  },
+  {
+   "fixture": "composite -1 (2.5 kHz)",
+   "spec": {
+    "f2": 2500.0,
+    "taps": [
+     [
+      300,
+      0.4
+     ],
+     [
+      299,
+      0.2
+     ]
+    ],
+    "seed": 31,
+    "sigma": 1e-05
+   },
+   "arrival": {
+    "amplitude": 0.5980856531681835,
+    "delay": 299.6672944554261
+   },
+   "kernel_main_lobe_halfwidth": 6,
+   "z": 4.896303406852351,
+   "sigma_window": 8.80756142307389e-08,
+   "expected": {
+    "coefficients": [
+     0.0019130980506220521,
+     -0.00037540630492677757,
+     0.06652917828683694,
+     -0.007410946441625498
+    ],
+    "standard_errors": [
+     5.6463282346911e-07,
+     1.534754772537103e-05,
+     1.9547595477448046e-05,
+     0.0003298942996530879
+    ],
+    "detected": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "upper_bounds": [
+     0.0019158626642392246,
+     0.0004505525551413408,
+     0.06662488924516893,
+     0.009026209024918084
+    ],
+    "derivative_model_valid": true,
+    "taylor_moments": [
+     0.0019143468318165713,
+     -0.0003766732556527985,
+     0.06666678490228461,
+     -0.007449260016111163
+    ]
+   },
+   "reported": {
+    "coefficients": [
+     0.0019119048207914202,
+     -0.0003733380416111422,
+     0.06652019665531247,
+     -0.0073914026998967005
+    ],
+    "standard_errors": [
+     5.646328234691103e-07,
+     1.5347547725371298e-05,
+     1.9547595477448056e-05,
+     0.0003298942996530935
+    ],
+    "detected": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "upper_bounds": [
+     0.0019146694344085926,
+     0.0004484842918257067,
+     0.06661590761364447,
+     0.009006665283189313
+    ],
+    "derivative_model_valid": true
+   },
+   "coefficient_deviation_in_se": [
+    -2.113284564827045,
+    0.13476181033249657,
+    -0.4594750047301169,
+    0.05924243537808796
+   ],
+   "taylor_relative_deviation": [
+    -0.0012756366738590652,
+    0.0088543956641578,
+    -0.0021988198048998276,
+    0.007766854169317388
+   ],
+   "standard_error_max_relative_deviation": 1.7440076820213186e-14,
+   "variants": {
+    "correct": {
+     "same_model": true,
+     "max_excess_over_tolerance_in_z_sigma": -0.8698464779635691,
+     "at_sample": 1346,
+     "at_offset_from_arrival": 1046,
+     "max_relative_shortfall": -0.29041779194481876,
+     "samples_below_bound_beyond_tolerance": 0,
+     "reported_upper_bounds": [
+      0.0019146694344085926,
+      0.0004484842918257067,
+      0.06661590761364447,
+      0.009006665283189313
+     ],
+     "reported_detected": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "arrivals": [
+      [
+       299.667,
+       "ambiguous",
+       false
+      ]
+     ],
+     "max_residual_over_threshold_outside_lobe": 0.4859105892784387
+    },
+    "ignore_amplitude": {
+     "same_model": true,
+     "max_excess_over_tolerance_in_z_sigma": -0.8698464779635691,
+     "at_sample": 1346,
+     "at_offset_from_arrival": 1046,
+     "max_relative_shortfall": -0.29041779194481876,
+     "samples_below_bound_beyond_tolerance": 0,
+     "reported_upper_bounds": [
+      0.0,
+      0.0004484842918257067,
+      0.06661590761364447,
+      0.009006665283189313
+     ],
+     "reported_detected": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "arrivals": [
+      [
+       299.667,
+       "ambiguous",
+       false
+      ]
+     ],
+     "max_residual_over_threshold_outside_lobe": 0.4859105892784387,
+     "violates_materially": false,
+     "classification_changed": false,
+     "share_of_documented_bound_at_violation": 0.970008770125063,
+     "exposed_at_contract_level": false
+    },
+    "ignore_delay": {
+     "same_model": true,
+     "max_excess_over_tolerance_in_z_sigma": -0.8698464779635691,
+     "at_sample": 1346,
+     "at_offset_from_arrival": 1046,
+     "max_relative_shortfall": -0.29041779194481876,
+     "samples_below_bound_beyond_tolerance": 0,
+     "reported_upper_bounds": [
+      0.0019146694344085926,
+      0.0,
+      0.06661590761364447,
+      0.009006665283189313
+     ],
+     "reported_detected": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "arrivals": [
+      [
+       299.667,
+       "ambiguous",
+       false
+      ]
+     ],
+     "max_residual_over_threshold_outside_lobe": 0.4859105892784387,
+     "violates_materially": false,
+     "classification_changed": false,
+     "share_of_documented_bound_at_violation": 0.004301429204140051,
+     "exposed_at_contract_level": false
+    }
+   },
+   "correct_satisfies": true
+  }
+ ],
+ "kernel_contract": [
+  {
+   "mask": "all bins active",
+   "beta": 0.001,
+   "sigma": 1e-09,
+   "masked_bins": 0,
+   "bins": 32769,
+   "kernel_max_abs_error": 0.0,
+   "masked_bins_reported": 0,
+   "kernel_time_max_abs_error": 0.0,
+   "peak_expected": 0.33566367332052455,
+   "peak_reported": 0.3356636733205246,
+   "validated_rel_error": 2.945378201259108e-10,
+   "validated_masked_content_rel": 0.0,
+   "mutant_kernel_on_masked_bins_max": 0.0,
+   "mutant_model_rel_error": 4.960216000546278e-09,
+   "mutant_peak": 0.3356636733205246
+  },
+  {
+   "mask": "all bins active",
+   "beta": 0.1,
+   "sigma": 1e-09,
+   "masked_bins": 0,
+   "bins": 32769,
+   "kernel_max_abs_error": 0.0,
+   "masked_bins_reported": 0,
+   "kernel_time_max_abs_error": 0.0,
+   "peak_expected": 0.11361078083156834,
+   "peak_reported": 0.11361078083156834,
+   "validated_rel_error": 1.4340180445499935e-10,
+   "validated_masked_content_rel": 0.0,
+   "mutant_kernel_on_masked_bins_max": 0.0,
+   "mutant_model_rel_error": 2.006791571952277e-09,
+   "mutant_peak": 0.11361078083156834
+  },
+  {
+   "mask": "default sweep mask (bins above the sweep inactive)",
+   "beta": 0.001,
+   "sigma": 1e-09,
+   "masked_bins": 19512,
+   "bins": 32769,
+   "kernel_max_abs_error": 0.0,
+   "masked_bins_reported": 19512,
+   "kernel_time_max_abs_error": 0.0,
+   "peak_expected": 0.33565973669590077,
+   "peak_reported": 0.33565973669590077,
+   "validated_rel_error": 2.9565480014693146e-10,
+   "validated_masked_content_rel": 7.229007083022513e-16,
+   "mutant_kernel_on_masked_bins_max": 0.0009921089604254852,
+   "mutant_model_rel_error": 7.959712661850563e-05,
+   "mutant_peak": 0.3356636733205246
+  },
+  {
+   "mask": "default sweep mask (bins above the sweep inactive)",
+   "beta": 0.1,
+   "sigma": 1e-09,
+   "masked_bins": 19512,
+   "bins": 32769,
+   "kernel_max_abs_error": 0.0,
+   "masked_bins_reported": 19512,
+   "kernel_time_max_abs_error": 0.0,
+   "peak_expected": 0.113610741445614,
+   "peak_reported": 0.11361074144561402,
+   "validated_rel_error": 1.4338262762301793e-10,
+   "validated_masked_content_rel": 3.776492608506684e-16,
+   "mutant_kernel_on_masked_bins_max": 9.930843558344882e-06,
+   "mutant_model_rel_error": 1.938394000511889e-06,
+   "mutant_peak": 0.11361078083156834
+  },
+  {
+   "mask": "contiguous missing band 3-4 kHz",
+   "beta": 0.001,
+   "sigma": 1e-09,
+   "masked_bins": 20878,
+   "bins": 32769,
+   "kernel_max_abs_error": 0.0,
+   "masked_bins_reported": 20878,
+   "kernel_time_max_abs_error": 0.0,
+   "peak_expected": 0.2947866057354077,
+   "peak_reported": 0.29478660573540777,
+   "validated_rel_error": 3.1562961947693083e-10,
+   "validated_masked_content_rel": 5.618831001336976e-16,
+   "mutant_kernel_on_masked_bins_max": 0.9832158653446069,
+   "mutant_model_rel_error": 0.3824935582694915,
+   "mutant_peak": 0.3356636733205246
+  },
+  {
+   "mask": "contiguous missing band 3-4 kHz",
+   "beta": 0.1,
+   "sigma": 1e-09,
+   "masked_bins": 20878,
+   "bins": 32769,
+   "kernel_max_abs_error": 0.0,
+   "masked_bins_reported": 20878,
+   "kernel_time_max_abs_error": 0.0,
+   "peak_expected": 0.09963330855618177,
+   "peak_reported": 0.09963330855618177,
+   "validated_rel_error": 1.4397007507647682e-10,
+   "validated_masked_content_rel": 3.0346956906523637e-16,
+   "mutant_kernel_on_masked_bins_max": 0.36940375353396104,
+   "mutant_model_rel_error": 0.311918292971077,
+   "mutant_peak": 0.11361078083156834
+  },
+  {
+   "mask": "discontinuous: every 5th bin 0.5-8 kHz",
+   "beta": 0.001,
+   "sigma": 1e-09,
+   "masked_bins": 21560,
+   "bins": 32769,
+   "kernel_max_abs_error": 0.0,
+   "masked_bins_reported": 21560,
+   "kernel_time_max_abs_error": 0.0,
+   "peak_expected": 0.2757587691811454,
+   "peak_reported": 0.27575876918114534,
+   "validated_rel_error": 3.147819437870783e-10,
+   "validated_masked_content_rel": 6.991525003818524e-16,
+   "mutant_kernel_on_masked_bins_max": 0.9971527261328932,
+   "mutant_model_rel_error": 0.47393396255038495,
+   "mutant_peak": 0.3356636733205246
+  },
+  {
+   "mask": "discontinuous: every 5th bin 0.5-8 kHz",
+   "beta": 0.1,
+   "sigma": 1e-09,
+   "masked_bins": 21560,
+   "bins": 32769,
+   "kernel_max_abs_error": 0.0,
+   "masked_bins_reported": 21560,
+   "kernel_time_max_abs_error": 0.0,
+   "peak_expected": 0.09370739712527956,
+   "peak_reported": 0.09370739712527955,
+   "validated_rel_error": 1.370301059037761e-10,
+   "validated_masked_content_rel": 3.515809672714119e-16,
+   "mutant_kernel_on_masked_bins_max": 0.7778829830824955,
+   "mutant_model_rel_error": 0.4320653930477819,
+   "mutant_peak": 0.11361078083156834
+  },
+  {
+   "mask": "deep notch: 21 bins at 3 kHz",
+   "beta": 0.001,
+   "sigma": 1e-09,
+   "masked_bins": 19533,
+   "bins": 32769,
+   "kernel_max_abs_error": 0.0,
+   "masked_bins_reported": 19533,
+   "kernel_time_max_abs_error": 0.0,
+   "peak_expected": 0.33502962397205366,
+   "peak_reported": 0.3350296239720537,
+   "validated_rel_error": 2.976084198606712e-10,
+   "validated_masked_content_rel": 6.818335293071384e-16,
+   "mutant_kernel_on_masked_bins_max": 0.9832561878386227,
+   "mutant_model_rel_error": 0.04446310276578077,
+   "mutant_peak": 0.3356636733205246
+  },
+  {
+   "mask": "deep notch: 21 bins at 3 kHz",
+   "beta": 0.1,
+   "sigma": 1e-09,
+   "masked_bins": 19533,
+   "bins": 32769,
+   "kernel_max_abs_error": 0.0,
+   "masked_bins_reported": 19533,
+   "kernel_time_max_abs_error": 0.0,
+   "peak_expected": 0.11337400153688554,
+   "peak_reported": 0.11337400153688554,
+   "validated_rel_error": 1.4414194853744038e-10,
+   "validated_masked_content_rel": 3.068340909803799e-16,
+   "mutant_kernel_on_masked_bins_max": 0.36997379189782326,
+   "mutant_model_rel_error": 0.040647968306041234,
+   "mutant_peak": 0.11361078083156834
+  },
+  {
+   "mask": "asymmetric: band-pass above 2 kHz",
+   "beta": 0.001,
+   "sigma": 1e-09,
+   "masked_bins": 22243,
+   "bins": 32769,
+   "kernel_max_abs_error": 0.0,
+   "masked_bins_reported": 22243,
+   "kernel_time_max_abs_error": 0.0,
+   "peak_expected": 0.255318633267918,
+   "peak_reported": 0.255318633267918,
+   "validated_rel_error": 3.8930290400681417e-10,
+   "validated_masked_content_rel": 6.808419769842747e-16,
+   "mutant_kernel_on_masked_bins_max": 0.999000999000999,
+   "mutant_model_rel_error": 0.5815361967495637,
+   "mutant_peak": 0.3356636733205246
+  },
+  {
+   "mask": "asymmetric: band-pass above 2 kHz",
+   "beta": 0.1,
+   "sigma": 1e-09,
+   "masked_bins": 22243,
+   "bins": 32769,
+   "kernel_max_abs_error": 0.0,
+   "masked_bins_reported": 22243,
+   "kernel_time_max_abs_error": 0.0,
+   "peak_expected": 0.06257356448586675,
+   "peak_reported": 0.06257356448586676,
+   "validated_rel_error": 2.1883279270793127e-10,
+   "validated_masked_content_rel": 3.595383583394653e-16,
+   "mutant_kernel_on_masked_bins_max": 0.9090909090909092,
+   "mutant_model_rel_error": 1.3409939865966487,
+   "mutant_peak": 0.11361078083156834
+  },
+  {
+   "mask": "asymmetric: low band below 3 kHz",
+   "beta": 0.001,
+   "sigma": 1e-09,
+   "masked_bins": 28673,
+   "bins": 32769,
+   "kernel_max_abs_error": 0.0,
+   "masked_bins_reported": 28673,
+   "kernel_time_max_abs_error": 0.0,
+   "peak_expected": 0.12141348830411244,
+   "peak_reported": 0.12141348830411244,
+   "validated_rel_error": 2.472701126809086e-10,
+   "validated_masked_content_rel": 3.4366082737410835e-16,
+   "mutant_kernel_on_masked_bins_max": 0.9832158653446069,
+   "mutant_model_rel_error": 1.2727645746091558,
+   "mutant_peak": 0.3356636733205246
+  },
+  {
+   "mask": "asymmetric: low band below 3 kHz",
+   "beta": 0.1,
+   "sigma": 1e-09,
+   "masked_bins": 28673,
+   "bins": 32769,
+   "kernel_max_abs_error": 0.0,
+   "masked_bins_reported": 28673,
+   "kernel_time_max_abs_error": 0.0,
+   "peak_expected": 0.06831315767129892,
+   "peak_reported": 0.06831315767129892,
+   "validated_rel_error": 1.6045111728876507e-10,
+   "validated_masked_content_rel": 3.245503974780081e-16,
+   "mutant_kernel_on_masked_bins_max": 0.36940375353396104,
+   "mutant_model_rel_error": 0.533551839833653,
+   "mutant_peak": 0.11361078083156834
+  },
+  {
+   "mask": "random 30 % of bins (seed 5)",
+   "beta": 0.001,
+   "sigma": 1e-09,
+   "masked_bins": 23545,
+   "bins": 32769,
+   "kernel_max_abs_error": 0.0,
+   "masked_bins_reported": 23545,
+   "kernel_time_max_abs_error": 0.0,
+   "peak_expected": 0.23439282280923968,
+   "peak_reported": 0.2343928228092397,
+   "validated_rel_error": 3.2170621716240745e-10,
+   "validated_masked_content_rel": 5.384966636943012e-16,
+   "mutant_kernel_on_masked_bins_max": 0.9990009896331822,
+   "mutant_model_rel_error": 0.6571058603582144,
+   "mutant_peak": 0.3356636733205246
+  },
+  {
+   "mask": "random 30 % of bins (seed 5)",
+   "beta": 0.1,
+   "sigma": 1e-09,
+   "masked_bins": 23545,
+   "bins": 32769,
+   "kernel_max_abs_error": 0.0,
+   "masked_bins_reported": 23545,
+   "kernel_time_max_abs_error": 0.0,
+   "peak_expected": 0.07894890601937896,
+   "peak_reported": 0.07894890601937896,
+   "validated_rel_error": 1.5450990776426174e-10,
+   "validated_masked_content_rel": 3.2266155656787147e-16,
+   "mutant_kernel_on_masked_bins_max": 0.9090901333426514,
+   "mutant_model_rel_error": 0.6682851112056378,
+   "mutant_peak": 0.11361078083156834
+  }
+ ],
+ "end_to_end": [
+  {
+   "mask": "contiguous missing band 3-4 kHz",
+   "beta": 0.001,
+   "sigma": 1e-05,
+   "masked_bins": 20878,
+   "expectation": "exactly one trusted secondary arrival within 0.5 samples of 250 (echo gain 0.3 after the main path), no other trusted secondary arrival",
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "correct_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ],
+   "mutant_arrivals": [
+    [
+     250.0,
+     "ambiguous",
+     false
+    ]
+   ]
+  },
+  {
+   "mask": "contiguous missing band 3-4 kHz",
+   "beta": 0.1,
+   "sigma": 1e-05,
+   "masked_bins": 20878,
+   "expectation": "exactly one trusted secondary arrival within 0.5 samples of 250 (echo gain 0.3 after the main path), no other trusted secondary arrival",
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "correct_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ],
+   "mutant_arrivals": [
+    [
+     250.0,
+     "ambiguous",
+     false
+    ]
+   ]
+  },
+  {
+   "mask": "discontinuous: every 5th bin 0.5-8 kHz",
+   "beta": 0.001,
+   "sigma": 1e-05,
+   "masked_bins": 21560,
+   "expectation": "exactly one trusted secondary arrival within 0.5 samples of 250 (echo gain 0.3 after the main path), no other trusted secondary arrival",
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "correct_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ],
+   "mutant_arrivals": [
+    [
+     250.0,
+     "ambiguous",
+     false
+    ]
+   ]
+  },
+  {
+   "mask": "discontinuous: every 5th bin 0.5-8 kHz",
+   "beta": 0.1,
+   "sigma": 1e-05,
+   "masked_bins": 21560,
+   "expectation": "exactly one trusted secondary arrival within 0.5 samples of 250 (echo gain 0.3 after the main path), no other trusted secondary arrival",
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "correct_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ],
+   "mutant_arrivals": [
+    [
+     250.0,
+     "ambiguous",
+     false
+    ]
+   ]
+  },
+  {
+   "mask": "deep notch: 21 bins at 3 kHz",
+   "beta": 0.001,
+   "sigma": 1e-05,
+   "masked_bins": 19533,
+   "expectation": "exactly one trusted secondary arrival within 0.5 samples of 250 (echo gain 0.3 after the main path), no other trusted secondary arrival",
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "correct_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ],
+   "mutant_arrivals": [
+    [
+     250.0,
+     "ambiguous",
+     false
+    ]
+   ]
+  },
+  {
+   "mask": "deep notch: 21 bins at 3 kHz",
+   "beta": 0.1,
+   "sigma": 1e-05,
+   "masked_bins": 19533,
+   "expectation": "exactly one trusted secondary arrival within 0.5 samples of 250 (echo gain 0.3 after the main path), no other trusted secondary arrival",
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "correct_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ],
+   "mutant_arrivals": [
+    [
+     250.0,
+     "ambiguous",
+     false
+    ]
+   ]
+  },
+  {
+   "mask": "asymmetric: band-pass above 2 kHz",
+   "beta": 0.001,
+   "sigma": 1e-05,
+   "masked_bins": 22243,
+   "expectation": "exactly one trusted secondary arrival within 0.5 samples of 250 (echo gain 0.3 after the main path), no other trusted secondary arrival",
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "correct_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ],
+   "mutant_arrivals": [
+    [
+     250.0,
+     "ambiguous",
+     false
+    ]
+   ]
+  },
+  {
+   "mask": "asymmetric: band-pass above 2 kHz",
+   "beta": 0.1,
+   "sigma": 1e-05,
+   "masked_bins": 22243,
+   "expectation": "exactly one trusted secondary arrival within 0.5 samples of 250 (echo gain 0.3 after the main path), no other trusted secondary arrival",
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "correct_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ],
+   "mutant_arrivals": [
+    [
+     250.0,
+     "ambiguous",
+     false
+    ]
+   ]
+  },
+  {
+   "mask": "asymmetric: low band below 3 kHz",
+   "beta": 0.001,
+   "sigma": 1e-05,
+   "masked_bins": 28673,
+   "expectation": "exactly one trusted secondary arrival within 0.5 samples of 250 (echo gain 0.3 after the main path), no other trusted secondary arrival",
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "correct_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ],
+   "mutant_arrivals": [
+    [
+     250.0,
+     "ambiguous",
+     false
+    ]
+   ]
+  },
+  {
+   "mask": "asymmetric: low band below 3 kHz",
+   "beta": 0.1,
+   "sigma": 1e-05,
+   "masked_bins": 28673,
+   "expectation": "exactly one trusted secondary arrival within 0.5 samples of 250 (echo gain 0.3 after the main path), no other trusted secondary arrival",
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "correct_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ],
+   "mutant_arrivals": [
+    [
+     250.0,
+     "ambiguous",
+     false
+    ]
+   ]
+  },
+  {
+   "mask": "random 30 % of bins (seed 5)",
+   "beta": 0.001,
+   "sigma": 1e-05,
+   "masked_bins": 23545,
+   "expectation": "exactly one trusted secondary arrival within 0.5 samples of 250 (echo gain 0.3 after the main path), no other trusted secondary arrival",
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "correct_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ],
+   "mutant_arrivals": [
+    [
+     250.0,
+     "ambiguous",
+     false
+    ],
+    [
+     1347.859,
+     "ambiguous",
+     false
+    ]
+   ]
+  },
+  {
+   "mask": "random 30 % of bins (seed 5)",
+   "beta": 0.1,
+   "sigma": 1e-05,
+   "masked_bins": 23545,
+   "expectation": "exactly one trusted secondary arrival within 0.5 samples of 250 (echo gain 0.3 after the main path), no other trusted secondary arrival",
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "correct_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ],
+   "mutant_arrivals": [
+    [
+     250.0,
+     "ambiguous",
+     false
+    ],
+    [
+     1347.86,
+     "ambiguous",
+     false
+    ],
+    [
+     5615.986,
+     "ambiguous",
+     false
+    ],
+    [
+     2924.636,
+     "ringing",
+     false
+    ],
+    [
+     6274.61,
+     "ambiguous",
+     false
+    ]
+   ]
+  }
+ ],
+ "end_to_end_negative_controls": [
+  {
+   "mask": "all bins active",
+   "beta": 0.001,
+   "sigma": 1e-05,
+   "masked_bins": 0,
+   "expectation": "exactly one trusted secondary arrival within 0.5 samples of 250 (echo gain 0.3 after the main path), no other trusted secondary arrival",
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "correct_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ],
+   "mutant_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ]
+  },
+  {
+   "mask": "all bins active",
+   "beta": 0.1,
+   "sigma": 1e-05,
+   "masked_bins": 0,
+   "expectation": "exactly one trusted secondary arrival within 0.5 samples of 250 (echo gain 0.3 after the main path), no other trusted secondary arrival",
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "correct_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ],
+   "mutant_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ]
+  },
+  {
+   "mask": "default sweep mask (bins above the sweep inactive)",
+   "beta": 0.001,
+   "sigma": 1e-05,
+   "masked_bins": 19512,
+   "expectation": "exactly one trusted secondary arrival within 0.5 samples of 250 (echo gain 0.3 after the main path), no other trusted secondary arrival",
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "correct_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ],
+   "mutant_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ]
+  },
+  {
+   "mask": "default sweep mask (bins above the sweep inactive)",
+   "beta": 0.1,
+   "sigma": 1e-05,
+   "masked_bins": 19512,
+   "expectation": "exactly one trusted secondary arrival within 0.5 samples of 250 (echo gain 0.3 after the main path), no other trusted secondary arrival",
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "correct_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ],
+   "mutant_arrivals": [
+    [
+     250.0,
+     "secondary_arrival",
+     true
+    ]
+   ]
+  }
+ ]
+}

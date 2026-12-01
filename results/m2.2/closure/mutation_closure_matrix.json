@@ -1,0 +1,193 @@
+{
+ "purpose": "Mutation closure matrix for the ten model-accuracy mutations (review document 13, section 4.4).",
+ "sources": {
+  "classification": "results/m2.2/cycle3/mutation_fixtures.json",
+  "classification_commit": "2ef878bba3ed09bc59c3071245c7d8da175484c2",
+  "contract": "results/m2.2/closure/mutation_contract.json",
+  "contract_commit": "5ed19a34ce8358e02a9da69d9f94a474972a829c"
+ },
+ "exposed": 10,
+ "mutations": 10,
+ "rows": [
+  {
+   "mutation": "disable",
+   "operation": "measured-mismatch terms set to zero for every arrival",
+   "fixture": "dispersive 3 taps #0 5000 Hz sigma 0.0001",
+   "independent_expected": "exactly one trusted secondary arrival within the tolerance of the true echo delay: truth [301.0] (device definition)",
+   "correct_result": "meets the expectation",
+   "mutant_result": "violates the expectation; trusted secondary arrivals []",
+   "observable": "classification and trust of the reported arrivals",
+   "test": "tests/negative/test_kernel_model_mutation_fixtures.py::test_targeted_counterexample_exposes_the_mutation[disable]",
+   "level": "classification",
+   "exposed": true,
+   "history": {
+    "classification_fixtures": 28,
+    "correct_meets": 10,
+    "exposing_fixtures": 8
+   },
+   "limitations": null
+  },
+  {
+   "mutation": "underestimate",
+   "operation": "measured-mismatch terms multiplied by 0.1",
+   "fixture": "dispersive 3 taps #0 5000 Hz sigma 0.0001",
+   "independent_expected": "exactly one trusted secondary arrival within the tolerance of the true echo delay: truth [301.0] (device definition)",
+   "correct_result": "meets the expectation",
+   "mutant_result": "violates the expectation; trusted secondary arrivals []",
+   "observable": "classification and trust of the reported arrivals",
+   "test": "tests/negative/test_kernel_model_mutation_fixtures.py::test_targeted_counterexample_exposes_the_mutation[underestimate]",
+   "level": "classification",
+   "exposed": true,
+   "history": {
+    "classification_fixtures": 28,
+    "correct_meets": 10,
+    "exposing_fixtures": 7
+   },
+   "limitations": null
+  },
+  {
+   "mutation": "overestimate",
+   "operation": "measured-mismatch terms multiplied by 10",
+   "fixture": "dispersive #0 + echo 0.005 60 later 5000 Hz",
+   "independent_expected": "a trusted secondary arrival at the weak echo (truth: device definition): truth [301.0, 360.0] (device definition)",
+   "correct_result": "meets the expectation",
+   "mutant_result": "violates the expectation; trusted secondary arrivals [301.0]",
+   "observable": "classification and trust of the reported arrivals",
+   "test": "tests/negative/test_kernel_model_mutation_fixtures.py::test_targeted_counterexample_exposes_the_mutation[overestimate]",
+   "level": "classification",
+   "exposed": true,
+   "history": {
+    "classification_fixtures": 40,
+    "correct_meets": 19,
+    "exposing_fixtures": 17
+   },
+   "limitations": null
+  },
+  {
+   "mutation": "ignore_amplitude",
+   "operation": "upper bound u_0 of the amplitude coefficient set to 0 (derivative branch forced)",
+   "fixture": "composite +1 (5 kHz), composite -1 (5 kHz)",
+   "independent_expected": "theta(t) >= sum_k u_k Env_k(t - d) outside the main lobe, with c_k, se_k, u_k and Env_k derived independently (direct-summation basis, device truth, Taylor moments)",
+   "correct_result": "satisfies the bound within 4 standard errors of the coefficients",
+   "mutant_result": "theta below the bound, beyond tolerance, by at least 620 noise thresholds and 27.6 % of the bound in each exposing fixture, 4 samples from the arrival; reported u_0 = 0 although detected",
+   "observable": "detection threshold theta(t) and the reported upper bounds of the measured mismatch",
+   "test": "tests/negative/test_mismatch_contract_mutations.py::test_mutant_violates_documented_bound_materially",
+   "level": "contract",
+   "exposed": true,
+   "history": {
+    "classification_fixtures": 12,
+    "correct_meets": 11,
+    "exposing_fixtures": 0
+   },
+   "limitations": "classification unchanged in every fixture (the composite arrival is ambiguous for other reasons; the c_2 term dominates the bound); at 2.5 kHz (composite +1 (2.5 kHz), composite -1 (2.5 kHz)) other threshold terms exceed the bound by 29 % and the mutation is not observable (compensation)"
+  },
+  {
+   "mutation": "ignore_delay",
+   "operation": "upper bound u_1 of the delay coefficient set to 0 (derivative branch forced)",
+   "fixture": "composite +1 (5 kHz), composite -1 (5 kHz)",
+   "independent_expected": "theta(t) >= sum_k u_k Env_k(t - d) outside the main lobe, with c_k, se_k, u_k and Env_k derived independently (direct-summation basis, device truth, Taylor moments)",
+   "correct_result": "satisfies the bound within 4 standard errors of the coefficients",
+   "mutant_result": "theta below the bound, beyond tolerance, by at least 77 noise thresholds and 4.4 % of the bound in each exposing fixture, 5 samples from the arrival; reported u_1 = 0 although detected",
+   "observable": "detection threshold theta(t) and the reported upper bounds of the measured mismatch",
+   "test": "tests/negative/test_mismatch_contract_mutations.py::test_mutant_violates_documented_bound_materially",
+   "level": "contract",
+   "exposed": true,
+   "history": {
+    "classification_fixtures": 12,
+    "correct_meets": 11,
+    "exposing_fixtures": 0
+   },
+   "limitations": "classification unchanged in every fixture (the composite arrival is ambiguous for other reasons; the c_2 term dominates the bound); at 2.5 kHz (composite +1 (2.5 kHz), composite -1 (2.5 kHz)) other threshold terms exceed the bound by 29 % and the mutation is not observable (compensation)"
+  },
+  {
+   "mutation": "ignore_W",
+   "operation": "arrival model built with K = M (regularisation W ignored)",
+   "fixture": "beta 0.1, echo at 250",
+   "independent_expected": "exactly one trusted secondary arrival within the tolerance of the true echo delay: truth [250.0] (device definition)",
+   "correct_result": "meets the expectation",
+   "mutant_result": "violates the expectation; trusted secondary arrivals []",
+   "observable": "classification and trust of the reported arrivals",
+   "test": "tests/negative/test_kernel_model_mutation_fixtures.py::test_targeted_counterexample_exposes_the_mutation[ignore_W]",
+   "level": "classification",
+   "exposed": true,
+   "history": {
+    "classification_fixtures": 4,
+    "correct_meets": 4,
+    "exposing_fixtures": 4
+   },
+   "limitations": null
+  },
+  {
+   "mutation": "ignore_M",
+   "operation": "arrival model built with K = W (validity mask M ignored)",
+   "fixture": "12 mask/regularisation cases (contract), 12 (end to end)",
+   "independent_expected": "K = M W from the stimulus spectrum, beta and mask; validated reconstruction of a pure delay = irfft(K e^{-jwD}); end to end: one trusted echo at 250 (device definition)",
+   "correct_result": "K = M W exactly; reconstruction error <= 3.9e-10; trusted echo in 12/12",
+   "mutant_result": "K != 0 on masked bins; model error 4-134 %; trusted echo lost in 12/12",
+   "observable": "kernel identity, model of the validated reconstruction, classification of the echo",
+   "test": "tests/negative/test_mismatch_contract_mutations.py::test_ignore_M_violates_kernel_contract, ::test_ignore_M_end_to_end",
+   "level": "contract and classification",
+   "exposed": true,
+   "history": {
+    "classification_fixtures": 4,
+    "correct_meets": 3,
+    "exposing_fixtures": 0
+   },
+   "limitations": "not observable without masked, excited bins (negative controls: all bins active, default sweep mask); the earlier notch fixtures masked < 0.1 % of in-band bins"
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "operation": "mismatch envelopes restricted to the main lobe (leakage beyond it not bounded)",
+   "fixture": "dispersive 3 taps #0 5000 Hz sigma 0.0001",
+   "independent_expected": "exactly one trusted secondary arrival within the tolerance of the true echo delay: truth [301.0] (device definition)",
+   "correct_result": "meets the expectation",
+   "mutant_result": "violates the expectation; trusted secondary arrivals []",
+   "observable": "classification and trust of the reported arrivals",
+   "test": "tests/negative/test_kernel_model_mutation_fixtures.py::test_targeted_counterexample_exposes_the_mutation[sidelobes_as_arrivals]",
+   "level": "classification",
+   "exposed": true,
+   "history": {
+    "classification_fixtures": 28,
+    "correct_meets": 10,
+    "exposing_fixtures": 7
+   },
+   "limitations": null
+  },
+  {
+   "mutation": "suppress_genuine",
+   "operation": "the arrival's whole kernel envelope treated as model error",
+   "fixture": "2.5 kHz weak echo at 60",
+   "independent_expected": "a trusted secondary arrival within the tolerance of the true echo delay: truth [60.0] (device definition)",
+   "correct_result": "meets the expectation",
+   "mutant_result": "violates the expectation; trusted secondary arrivals []",
+   "observable": "classification and trust of the reported arrivals",
+   "test": "tests/negative/test_kernel_model_mutation_fixtures.py::test_targeted_counterexample_exposes_the_mutation[suppress_genuine]",
+   "level": "classification",
+   "exposed": true,
+   "history": {
+    "classification_fixtures": 3,
+    "correct_meets": 3,
+    "exposing_fixtures": 3
+   },
+   "limitations": null
+  },
+  {
+   "mutation": "promote_ambiguous",
+   "operation": "ambiguous arrivals re-labelled as (trusted) secondary arrivals",
+   "fixture": "FIR 61 taps, seed 60",
+   "independent_expected": "no trusted secondary arrival away from every true echo (the FIR has none): truth [] (device definition)",
+   "correct_result": "meets the expectation",
+   "mutant_result": "violates the expectation; trusted secondary arrivals [31.628, -26.926]",
+   "observable": "classification and trust of the reported arrivals",
+   "test": "tests/negative/test_kernel_model_mutation_fixtures.py::test_targeted_counterexample_exposes_the_mutation[promote_ambiguous]",
+   "level": "classification",
+   "exposed": true,
+   "history": {
+    "classification_fixtures": 3,
+    "correct_meets": 3,
+    "exposing_fixtures": 3
+   },
+   "limitations": null
+  }
+ ]
+}
