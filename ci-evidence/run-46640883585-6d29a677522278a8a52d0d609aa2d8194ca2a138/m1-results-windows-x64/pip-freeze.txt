@@ -1,0 +1,16 @@
+attrs==26.1.0
+colorama==0.4.6
+-e git+https://github.com/TwistedGenetics/DSP-Lab@6d29a677522278a8a52d0d609aa2d8194ca2a138#egg=dsp_lab
+iniconfig==2.3.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+numpy==2.5.3
+packaging==26.3
+pip==26.2.2
+pluggy==1.6.0
+Pygments==2.21.0
+pytest==9.1.1
+referencing==0.37.0
+rpds-py==2026.6.3
+scipy==1.18.1
+setuptools==84.2.1
