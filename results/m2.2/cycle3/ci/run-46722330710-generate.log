@@ -1,0 +1,562 @@
+generate captures once (linux-x64)	Set up job	﻿2026-12-01T19:05:41.4450029Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {f7d8af19-feaa-4f66-b70a-cf937d06d00b}
+Region: eastus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261122.23.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Complete job name: generate captures once (linux-x64)
+generate captures once (linux-x64)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-01T19:05:42.5012406Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+with:
+  persist-credentials: false
+  fetch-depth: 0
+  repository: TwistedGenetics/DSP-Lab
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+env:
+  PROFILE: heldout
+##[endgroup]
+Syncing repository: TwistedGenetics/DSP-Lab
+##[group]Getting Git version info
+Working directory is '/home/runner/work/DSP-Lab/DSP-Lab'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/a633a1b6-a7d5-46d2-b888-03bbbb5441c8' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/DSP-Lab/DSP-Lab
+Deleting the contents of '/home/runner/work/DSP-Lab/DSP-Lab'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/DSP-Lab/DSP-Lab
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/DSP-Lab/DSP-Lab/.git/
+[command]/usr/bin/git remote add origin https://github.com/TwistedGenetics/DSP-Lab
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-c0b1962b-0170-4052-8440-b49cbc01002e.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git.path /home/runner/work/_temp/git-credentials-c0b1962b-0170-4052-8440-b49cbc01002e.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c0b1962b-0170-4052-8440-b49cbc01002e.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c0b1962b-0170-4052-8440-b49cbc01002e.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c0b1962b-0170-4052-8440-b49cbc01002e.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+From https://github.com/TwistedGenetics/DSP-Lab
+ * [new branch]      development/m1-core     -> origin/development/m1-core
+ * [new branch]      development/m2-advanced -> origin/development/m2-advanced
+ * [new branch]      main                    -> origin/main
+ * [new tag]         v0.2.0-m1               -> v0.2.0-m1
+[command]/usr/bin/git branch --list --remote origin/development/m2-advanced
+  origin/development/m2-advanced
+[command]/usr/bin/git rev-parse refs/remotes/origin/development/m2-advanced
+06168678a58ac70cc6bad4dd423cee35d2c75b07
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B development/m2-advanced refs/remotes/origin/development/m2-advanced
+Switched to a new branch 'development/m2-advanced'
+branch 'development/m2-advanced' set up to track 'origin/development/m2-advanced'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+06168678a58ac70cc6bad4dd423cee35d2c75b07
+##[group]Removing auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git.path
+includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git.path
+/home/runner/work/_temp/git-credentials-c0b1962b-0170-4052-8440-b49cbc01002e.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-c0b1962b\-0170\-4052\-8440\-b49cbc01002e\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-c0b1962b-0170-4052-8440-b49cbc01002e.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-c0b1962b\-0170\-4052\-8440\-b49cbc01002e\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-c0b1962b-0170-4052-8440-b49cbc01002e.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-c0b1962b\-0170\-4052\-8440\-b49cbc01002e\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-c0b1962b-0170-4052-8440-b49cbc01002e.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-c0b1962b\-0170\-4052\-8440\-b49cbc01002e\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-c0b1962b-0170-4052-8440-b49cbc01002e.config'
+##[endgroup]
+generate captures once (linux-x64)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	﻿2026-12-01T19:05:44.7352850Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+with:
+  python-version-file: .python-version
+  check-latest: false
+  token: ***
+  mirror: https://raw.githubusercontent.com/actions/python-versions/main
+  update-environment: true
+  allow-prereleases: false
+  freethreaded: false
+env:
+  PROFILE: heldout
+##[endgroup]
+Resolved .python-version as 3.13.17
+##[group]Installed versions
+Version 3.13.17 was not found in the local cache
+Version 3.13.17 is available for downloading
+Download from "https://github.com/actions/python-versions/releases/download/3.13.17-39711892467/python-3.13.17-linux-24.04-x64.tar.gz"
+Extract downloaded archive
+[command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/bb0bcbea-21b5-4d35-ac10-52fdc9831451 -f /home/runner/work/_temp/dfbdcc7e-0db2-4db3-80b1-c9cd57a31dab
+Execute installation script
+Check if Python hostedtoolcache folder exist...
+Create Python 3.13.17 folder
+Copy Python binaries to hostedtoolcache folder
+Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+Upgrading pip...
+Collecting pip
+Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 14.5 MB/s  0:00:00
+
+Installing collected packages: pip
+Attempting uninstall: pip
+Found existing installation: pip 26.2.2
+Uninstalling pip-26.2.2:
+Successfully uninstalled pip-26.2.2
+Successfully installed pip-26.3
+Create complete file
+Successfully set up CPython (3.13.17)
+##[endgroup]
+generate captures once (linux-x64)	Verify interpreter (reference patch release)	﻿2026-12-01T19:05:53.8458952Z ##[group]Run python -c "import platform, sys; ref = open('.python-version').read().strip(); v = platform.python_version(); print('python', v, 'reference', ref, platform.machine()); sys.exit(0 if v == ref else 1)"
+[36;1mpython -c "import platform, sys; ref = open('.python-version').read().strip(); v = platform.python_version(); print('python', v, 'reference', ref, platform.machine()); sys.exit(0 if v == ref else 1)"[0m
+shell: /usr/bin/bash -e {0}
+env:
+  PROFILE: heldout
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+##[endgroup]
+python 3.13.17 reference 3.13.17 x86_64
+generate captures once (linux-x64)	Fresh install from hashed locks	﻿2026-12-01T19:05:53.8891145Z ##[group]Run PYTHON="$(command -v python)" scripts/bootstrap.sh
+[36;1mPYTHON="$(command -v python)" scripts/bootstrap.sh[0m
+shell: /usr/bin/bash -e {0}
+env:
+  PROFILE: heldout
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+##[endgroup]
++ /opt/hostedtoolcache/Python/3.13.17/x64/bin/python scripts/check_python.py
+Python 3.13.17 (reference patch release)
++ /opt/hostedtoolcache/Python/3.13.17/x64/bin/python -m venv .venv
++ .venv/bin/python -m pip install --require-hashes --only-binary=:all: --no-input -r requirements/dev.lock.txt
+Ignoring colorama: markers 'sys_platform == "win32"' don't match your environment
+Collecting numpy==2.5.3 (from -r /home/runner/work/DSP-Lab/DSP-Lab/requirements/runtime.lock.txt (line 5))
+  Downloading numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 62.5 MB/s  0:00:00
+Collecting scipy==1.18.1 (from -r /home/runner/work/DSP-Lab/DSP-Lab/requirements/runtime.lock.txt (line 72))
+  Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 319.0 MB/s  0:00:00
+Collecting pytest==9.1.1 (from -r requirements/dev.lock.txt (line 6))
+  Downloading pytest-9.1.1-py3-none-any.whl (386 kB)
+Collecting iniconfig==2.3.0 (from -r requirements/dev.lock.txt (line 9))
+  Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Collecting packaging==26.3 (from -r requirements/dev.lock.txt (line 12))
+  Downloading packaging-26.3-py3-none-any.whl (129 kB)
+Collecting pluggy==1.6.0 (from -r requirements/dev.lock.txt (line 15))
+  Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Collecting pygments==2.21.0 (from -r requirements/dev.lock.txt (line 18))
+  Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 212.7 MB/s  0:00:00
+Collecting jsonschema==4.26.0 (from -r requirements/dev.lock.txt (line 24))
+  Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Collecting jsonschema-specifications==2025.9.1 (from -r requirements/dev.lock.txt (line 27))
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Collecting referencing==0.37.0 (from -r requirements/dev.lock.txt (line 30))
+  Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Collecting rpds-py==2026.6.3 (from -r requirements/dev.lock.txt (line 33))
+  Downloading rpds_py-2026.6.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (365 kB)
+Collecting attrs==26.1.0 (from -r requirements/dev.lock.txt (line 150))
+  Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Collecting setuptools==84.2.1 (from -r requirements/dev.lock.txt (line 153))
+  Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 164.7 MB/s  0:00:00
+Installing collected packages: setuptools, rpds-py, pygments, pluggy, packaging, numpy, iniconfig, attrs, scipy, referencing, pytest, jsonschema-specifications, jsonschema
+
+Successfully installed attrs-26.1.0 iniconfig-2.3.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 numpy-2.5.3 packaging-26.3 pluggy-1.6.0 pygments-2.21.0 pytest-9.1.1 referencing-0.37.0 rpds-py-2026.6.3 scipy-1.18.1 setuptools-84.2.1
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /home/runner/work/DSP-Lab/DSP-Lab/.venv/bin/python -m pip install --upgrade pip
++ .venv/bin/python -m pip install --no-deps --no-build-isolation --no-input -e .
+Obtaining file:///home/runner/work/DSP-Lab/DSP-Lab
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: dsp-lab
+  Building editable for dsp-lab (pyproject.toml): started
+  Building editable for dsp-lab (pyproject.toml): finished with status 'done'
+  Created wheel for dsp-lab: filename=dsp_lab-0.3.0.dev1-0.editable-py3-none-any.whl size=5037 sha256=ca87106b887cbcec10dbbd35dd7e975d834ed67f14dbf0819fec7c54960f9a82
+  Stored in directory: /tmp/pip-ephem-wheel-cache-xcb5okiv/wheels/4d/47/df/b69dcd3913b270878444df4c05f09a5154d96579760f01a8e1
+Successfully built dsp-lab
+Installing collected packages: dsp-lab
+Successfully installed dsp-lab-0.3.0.dev1
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /home/runner/work/DSP-Lab/DSP-Lab/.venv/bin/python -m pip install --upgrade pip
++ .venv/bin/python -m pip check
+No broken requirements found.
++ .venv/bin/python -m dsp_lab env
+{
+  "lab_version": "0.3.0.dev1",
+  "lab_revision": {
+    "commit": "06168678a58ac70cc6bad4dd423cee35d2c75b07",
+    "branch": "development/m2-advanced",
+    "working_tree": "clean"
+  },
+  "python": {
+    "version": "3.13.17",
+    "implementation": "CPython",
+    "executable_bits": 64,
+    "reference_version": "3.13.17",
+    "is_reference_version": true
+  },
+  "platform": {
+    "system": "Linux",
+    "release": "7.0.0-1020-azure",
+    "machine": "x86_64",
+    "platform_tag": "linux-x86_64"
+  },
+  "analyzer_methods": {
+    "distortion.harmonic-ls": 1,
+    "frequency.weighted-vp-sine-fit": 1,
+    "fundamental.harmonic-comb": 1,
+    "impulse.response": 3,
+    "latency.xcorr-phase-slope": 1,
+    "levels": 1,
+    "transfer.linearity-assessment": 2,
+    "impulse.secondary-paths": 3,
+    "spectrum": 1,
+    "transfer.h-estimate": 5,
+    "integrity": 1
+  },
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pip": "26.2.2",
+    "setuptools": "84.2.1"
+  },
+  "float64_eps": 2.220446049250313e-16
+}
+generate captures once (linux-x64)	Generate, verify and compare with the reference digests	﻿2026-12-01T19:06:11.2624278Z ##[group]Run mkdir -p gen-out
+[36;1mmkdir -p gen-out[0m
+[36;1m.venv/bin/python scripts/m2_2/detection_statistics_v3.py generate "$PROFILE" --archive captures \[0m
+[36;1m  2>&1 | tee gen-out/generate.log[0m
+[36;1m.venv/bin/python scripts/m2_2/detection_statistics_v3.py verify --archive captures | tee gen-out/verify.json[0m
+[36;1m.venv/bin/python scripts/m2_2/capture_digests.py captures --out gen-out/digests.json \[0m
+[36;1m  --reference "results/m2.2/cycle3/archive/$PROFILE-captures.json" | tee gen-out/generation-reproducibility.json[0m
+[36;1mcp captures/manifest.json gen-out/manifest.json[0m
+shell: /usr/bin/bash -e {0}
+env:
+  PROFILE: heldout
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+  PYTHONPATH: src
+##[endgroup]
+held-out root 6811335227627918038 from freeze commit adfe0c2dcccdaf1843af201b5e421b77e4a046ec
+{"generated": 7174, "captures_sha256": "1f432948ffcf88d6c3e310f4bafe8416c020f198c1964f224c7ff1e7216125c1", "seconds": 39.4}
+{
+ "captures": 7174,
+ "captures_sha256": "1f432948ffcf88d6c3e310f4bafe8416c020f198c1964f224c7ff1e7216125c1",
+ "problems": [],
+ "verified": true
+}
+{
+ "captures": 7174,
+ "captures_sha256": "1f432948ffcf88d6c3e310f4bafe8416c020f198c1964f224c7ff1e7216125c1",
+ "reference": "results/m2.2/cycle3/archive/heldout-captures.json",
+ "same_specification": true,
+ "reference_environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "linux-x86_64",
+  "processor": "x86_64"
+ },
+ "environment": {
+  "python": "3.13.17",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "linux-x86_64",
+  "processor": "x86_64"
+ },
+ "identical": 4040,
+ "different": 3134,
+ "different_by_family": {
+  "bandwidth": 300,
+  "fn": 360,
+  "fp": 2000,
+  "multi": 84,
+  "mutation": 150,
+  "resolution": 240
+ },
+ "missing_or_extra": 0,
+ "first_different": [
+  "bandwidth-04000",
+  "bandwidth-04001",
+  "bandwidth-04002",
+  "bandwidth-04003",
+  "bandwidth-04004",
+  "bandwidth-04005",
+  "bandwidth-04006",
+  "bandwidth-04007",
+  "bandwidth-04008",
+  "bandwidth-04009",
+  "bandwidth-04010",
+  "bandwidth-04011",
+  "bandwidth-04012",
+  "bandwidth-04013",
+  "bandwidth-04014",
+  "bandwidth-04015",
+  "bandwidth-04016",
+  "bandwidth-04017",
+  "bandwidth-04018",
+  "bandwidth-04019"
+ ],
+ "bit_identical_generation": false
+}
+generate captures once (linux-x64)	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	﻿2026-12-01T19:06:59.1100845Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+with:
+  name: m2-captures
+  path: captures/
+  retention-days: 3
+  compression-level: 0
+  if-no-files-found: warn
+  overwrite: false
+  include-hidden-files: false
+  archive: true
+env:
+  PROFILE: heldout
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+##[endgroup]
+With the provided path, there will be 74 files uploaded
+Artifact name is valid!
+Root directory input is valid!
+Uploading artifact: m2-captures.zip
+Beginning upload of artifact content to blob storage
+Uploaded bytes 8388608
+Uploaded bytes 16777216
+Uploaded bytes 25165824
+Uploaded bytes 33554432
+Uploaded bytes 41943040
+Uploaded bytes 50331648
+Uploaded bytes 58720256
+Uploaded bytes 67108864
+Uploaded bytes 75497472
+Uploaded bytes 83886080
+Uploaded bytes 92274688
+Uploaded bytes 100663296
+Uploaded bytes 109051904
+Uploaded bytes 117440512
+Uploaded bytes 125829120
+Uploaded bytes 134217728
+Uploaded bytes 142606336
+Uploaded bytes 150994944
+Uploaded bytes 159383552
+Uploaded bytes 167772160
+Uploaded bytes 176160768
+Uploaded bytes 184549376
+Uploaded bytes 192937984
+Uploaded bytes 201326592
+Uploaded bytes 209715200
+Uploaded bytes 218103808
+Uploaded bytes 226492416
+Uploaded bytes 234881024
+Uploaded bytes 243269632
+Uploaded bytes 251658240
+Uploaded bytes 260046848
+Uploaded bytes 268435456
+Uploaded bytes 276824064
+Uploaded bytes 285212672
+Uploaded bytes 293601280
+Uploaded bytes 301989888
+Uploaded bytes 310378496
+Uploaded bytes 318767104
+Uploaded bytes 327155712
+Uploaded bytes 335544320
+Uploaded bytes 343932928
+Uploaded bytes 352321536
+Uploaded bytes 360710144
+Uploaded bytes 369098752
+Uploaded bytes 377487360
+Uploaded bytes 385875968
+Uploaded bytes 394264576
+Uploaded bytes 402653184
+Uploaded bytes 411041792
+Uploaded bytes 419430400
+Uploaded bytes 427819008
+Uploaded bytes 436207616
+Uploaded bytes 444596224
+Uploaded bytes 452984832
+Uploaded bytes 461373440
+Uploaded bytes 469762048
+Uploaded bytes 478150656
+Uploaded bytes 486539264
+Uploaded bytes 494927872
+Uploaded bytes 503316480
+Uploaded bytes 511705088
+Uploaded bytes 520093696
+Uploaded bytes 528482304
+Uploaded bytes 536870912
+Uploaded bytes 545259520
+Uploaded bytes 553648128
+Uploaded bytes 562036736
+Uploaded bytes 570425344
+Uploaded bytes 578813952
+Uploaded bytes 587202560
+Uploaded bytes 595591168
+Uploaded bytes 603979776
+Uploaded bytes 612368384
+Uploaded bytes 620756992
+Uploaded bytes 629145600
+Uploaded bytes 637534208
+Uploaded bytes 645922816
+Uploaded bytes 654311424
+Uploaded bytes 662700032
+Uploaded bytes 671088640
+Uploaded bytes 679477248
+Uploaded bytes 687865856
+Uploaded bytes 696254464
+Uploaded bytes 701665919
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact is 4482163998b3b3258444f2088bb9844c3d41909c8adb64643c22aff6037aad7b
+Finalizing artifact upload
+Artifact m2-captures successfully finalized. Artifact ID 15527786149
+Artifact m2-captures has been successfully uploaded! Final size is 701665919 bytes. Artifact ID is 15527786149
+Artifact download URL: https://github.com/TwistedGenetics/DSP-Lab/actions/runs/46722330710/artifacts/15527786149
+generate captures once (linux-x64)	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	﻿2026-12-01T19:07:04.8419767Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+with:
+  name: m2-generation
+  path: gen-out/
+  retention-days: 90
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+  archive: true
+env:
+  PROFILE: heldout
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+##[endgroup]
+With the provided path, there will be 5 files uploaded
+Artifact name is valid!
+Root directory input is valid!
+Uploading artifact: m2-generation.zip
+Beginning upload of artifact content to blob storage
+Uploaded bytes 1164884
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact is 624af81d30d32f89414f9d43c8caac62e8d53aca7ab924315bbd006d52516ecb
+Finalizing artifact upload
+Artifact m2-generation successfully finalized. Artifact ID 15527405515
+Artifact m2-generation has been successfully uploaded! Final size is 1164884 bytes. Artifact ID is 15527405515
+Artifact download URL: https://github.com/TwistedGenetics/DSP-Lab/actions/runs/46722330710/artifacts/15527405515
+generate captures once (linux-x64)	Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	﻿2026-12-01T19:07:05.9360005Z Post job cleanup.
+generate captures once (linux-x64)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-01T19:07:06.0997047Z Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/48e62995-8f5b-4c8f-b958-cbc223077dec' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/DSP-Lab/DSP-Lab
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+generate captures once (linux-x64)	Complete job	﻿2026-12-01T19:07:06.5062578Z Cleaning up orphan processes

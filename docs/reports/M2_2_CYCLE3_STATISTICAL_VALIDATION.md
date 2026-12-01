@@ -27,7 +27,9 @@ reproducibility (the same specification gives the same bytes on another machine)
 reproducibility (the same bytes give the same results on another platform):
 
 - generation: the routine archive generated in the development container (Python 3.13.18) and by CI on Linux x64
-  (Python 3.13.17) were **bit-identical, 387 of 387 captures** (run 46715519135, `results/m2.2/cycle3/ci/`);
+  (Python 3.13.17) were **bit-identical, 387 of 387 captures** (run 46715519135, `results/m2.2/cycle3/ci/`); the
+  held-out archive was not: every sweep capture (3134) differed at rounding level on the CI runner of run
+  46722330710 (CPU-dependent SIMD transcendental functions in the sweep stimulus; direct captures identical; LIM-94);
 - analysis: the CI archive was analysed on macOS ARM64, Windows x64 and Linux x64 (§6).
 
 Archive sizes: routine ≈ 38 MB, calibration and held-out 668 MB each. The full archives are not committed (LIM-92);
@@ -104,7 +106,9 @@ FP-U 376 (9.4 %); runtime 493 s, p99 1.18 s, max 33.2 s.
   pooled only for ASSOC-1.
 - LOC-1 is conditional on detection (only associated TPs are standardised): a selection effect, reported not
   corrected.
-- The binding runs are on one platform; cross-platform agreement on identical inputs is §6.
+- The binding runs are on one platform; cross-platform agreement on identical inputs is §6 (0 outcome differences
+  on three platforms for the CI-generated held-out archive, whose sweep captures differ from the local archive at
+  rounding level).
 
 ## 5. Reproduction
 
@@ -127,5 +131,22 @@ errors); identical verdicts; arrival/main estimates differ in 380 of 387 capture
 (samples or relative amplitude); 21 rows bitwise identical; diagnostics (noise scale, residual metrics) differ at
 rounding level in 532 platform pairs. Raw logs: `results/m2.2/cycle3/ci/run-46715519135-*.log`.
 
-**Held-out (run 46722330710).** Recorded in `results/m2.2/cycle3/ci/` when the run completes; see the final
-acceptance package §4 for the outcome. A duplicate dispatch (46722330051) started by the same push was cancelled.
+**Held-out (run 46722330710, `[statistics-heldout]` on `0616867`).** The CI generate job derived the same root
+(6811335227627918038) from the freeze commit and regenerated the 7174 held-out captures; the 668 MB archive was uploaded
+as one artifact and analysed on the three platforms.
+- *Generation reproducibility (development container vs CI Linux x64):* **not bit-identical** — 4040 captures
+  identical (every direct-mode capture: FP 2000, FN 1800, resolution 240), **3134 different (every sweep capture)**.
+  The routine run's sweeps had been identical (387/387); the sweep stimulus uses NumPy transcendental functions whose
+  SIMD implementation depends on the CPU features of the runner, so the last bits of the stimulus differ between
+  machine types. The binding local held-out and the CI held-out therefore analysed inputs that differ at rounding
+  level in the sweep captures (LIM-94).
+- *Analyser reproducibility (identical archive on macOS ARM64, Windows x64, Linux x64):* identical inputs; **0 outcome
+  differences in 7174 captures**; **identical verdicts — all 14 criteria PASS on every platform**, trusted false
+  arrivals 2/4000 on every platform (as in the local run); 532 rows bitwise identical; estimate differences in 7079
+  captures, typically ≤ 2 × 10⁻⁵, largest 0.054 (fp-02140, macOS) and 0.047 (fp-03935): both are untrusted pairs of
+  nearly coincident arrivals of opposite sign (0.14 and 0.66 samples apart, amplitudes ±0.055 and −10.4 / +11.5
+  relative to the main arrival) — ill-conditioned joint fits whose estimates move with rounding (LIM-93); their
+  classification is identical on every platform.
+- Runtime of the held-out analysis (2 workers per runner): Linux 1356 s, macOS 559 s, Windows 1057 s.
+Raw logs: `results/m2.2/cycle3/ci/run-46722330710-*.log`. A duplicate dispatch (46722330051) started by the same push
+was cancelled before analysing.

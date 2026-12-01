@@ -15,7 +15,7 @@ was touched.
 | Held-out result commit | `0616867` (`results/m2.2/cycle3/heldout.json`, run at `adfe0c2`, clean tree) |
 | Method revisions | `impulse.secondary-paths` 3 (selections absent from 5.0.0 / 6.0.0 reproduce revisions 1 / 2 bitwise); `transfer.h-estimate` 5 (unchanged in this cycle) |
 | Environment of the binding runs | Linux x86-64, CPython 3.13.18, NumPy 2.5.3, SciPy 1.18.1, 2 worker processes |
-| CI | m1-core on every code push; m2-statistics routine run 46715519135, held-out run 46722330710 |
+| CI | m1-core success on the code pushes of this cycle (runs 46693589320, 46715519008, 46722330717; the last on `0616867`, which contains every code change of the cycle); m2-statistics routine run 46715519135, held-out run 46722330710 |
 | Reports | `M2_2_CYCLE3_CORRECTIVE_REPORT.md`, `M2_2_CYCLE3_STATISTICAL_VALIDATION.md`, `M2_2_PERFORMANCE_REPORT.md`, `M2_2_MUTATION_VALIDATION.md`; `docs/M2_3_IMPLEMENTATION_PLAN.md`, `docs/MEASUREMENT_MATHEMATICS.md`, `docs/MEASUREMENT_CONFIGURATION.md`, `docs/LIMITATIONS_REGISTER.md` |
 
 ## 2. Mathematics and independent references
@@ -38,7 +38,7 @@ was touched.
 | Filter ringing and genuine arrivals distinguished | Ringing fixtures (11 families, 528 analyses): trusted false arrivals 4 → 2; genuine echoes detected 162 → 167 of 396; cycle-2 FIR end-tap false positives removed | **Improved, with bounded limitations** LIM-86, LIM-88 |
 | Required mutation defects exposed or individually justified | 7 of 10 exposed by deterministic counterexample tests; 3 not exposed, with evidence and a decision request; MUT-1 passes | **Decision requested** for 3 mutations |
 | Worst-case performance investigated and improved | Profiled (convergence cycling); 77 s → 21.3 s worst case; identical-output optimisations verified bitwise; budget proposal | **Improved**; budget is an owner decision |
-| Identical-input cross-platform comparisons established | Archive + hash verification + generate-once workflow; routine: generation bit-identical (387/387), 0 outcome differences on 3 platforms; held-out: §4 | **Established** (see §4) |
+| Identical-input cross-platform comparisons established | Archive + hash verification + generate-once workflow; routine: 0 outcome differences on 3 platforms; full held-out: 0 outcome differences in 7174 captures on 3 platforms, identical verdicts (all PASS) | **Established**; generation across machine types is not bit-identical for sweeps (LIM-94) |
 | Fresh held-out evidence preserved | Root from the freeze commit, run once, archive digests committed, result committed | **Preserved** |
 | Existing accepted measurements unchanged | 5.0.0 / 6.0.0 outputs bitwise identical before and after cycle 3 (14/14); M2.1 valid estimates bitwise identical to revision 4 (16/16); 28/28 injected evidence defects rejected; M1–M2.1 test suites pass | **Unchanged** |
 | M2.1 maintenance evidence complete | V-1 and V-2 items of §13 each tested or evidenced; original 28 injected defects retained | **Complete** (for review) |
@@ -49,8 +49,14 @@ was touched.
 
 Run 46722330710 (`[statistics-heldout]` on `0616867`): one Linux x64 job regenerated the held-out captures from the
 frozen root and compared them with the committed digests; macOS ARM64, Windows x64 and Linux x64 then analysed that
-archive. Outcome: recorded in `results/m2.2/cycle3/ci/` (see §6 of the statistical validation report and the
-addendum below).
+archive. Outcome (`results/m2.2/cycle3/ci/run-46722330710-*.log`):
+
+- the three platforms analysed one identical archive: **0 outcome differences in 7174 captures, all 14 criteria PASS
+  on every platform**, trusted false arrivals 2/4000 on each; estimates agree typically within 2 × 10⁻⁵, except two
+  untrusted ill-conditioned arrival pairs (largest difference 0.054; LIM-93);
+- generation was **not** bit-identical to the development container for the sweep captures (3134 of 7174 differ at
+  rounding level; all direct captures identical): the binding local held-out and the CI held-out analysed slightly
+  different sweep inputs, with the same verdicts and the same trusted false-positive count (LIM-94).
 
 ## 5. Failed cases and statistical limits
 
@@ -64,8 +70,9 @@ addendum below).
 ## 6. Reproduction
 
 See the statistical validation report §5 and each report's reproduction section. Unit and integration tests:
-`PYTHONPATH=src python -m pytest tests` (analytic + negative: 678+ passed; integration: 176+ passed in the development
-container at `2ef878b`; m1-core CI on three platforms for every code push).
+`PYTHONPATH=src python -m pytest tests` (development container: analytic + negative 678 passed and integration 176
+passed at `0a5407f`; the secondary-path, mutation-counterexample and M2.1 verification modules re-run at `2ef878b`;
+m1-core CI on macOS ARM64, Windows x64 and Linux x64 passed on `0616867`).
 
 ## 7. Open decisions (for the reviewer and the owner)
 
@@ -75,6 +82,7 @@ container at `2ef878b`; m1-core CI on three platforms for every code push).
 3. Runtime budget.
 4. Whether LIM-86 (sensitivity next to dispersive main paths) and LIM-88 (truncated FIR with a mirror-side echo) are
    acceptable bounded limitations for M2.2, or require further corrective work.
-5. Artifact storage policy for full-size archives (LIM-92).
+5. Artifact storage policy for full-size archives (LIM-92), and whether generation must be made bit-reproducible
+   across CPU types (LIM-94: e.g. a stored stimulus instead of regenerating it).
 6. Owner repository actions of §17 (`docs/governance/OWNER_REPOSITORY_PROTECTION.md`): `m2.1-baseline` tag, `main`
    ruleset with required checks, force-push and deletion prevention, dependency graph and Dependabot.

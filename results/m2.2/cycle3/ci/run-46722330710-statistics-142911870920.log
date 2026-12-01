@@ -1,0 +1,33 @@
+held-out root 6811335227627918038 from freeze commit adfe0c2dcccdaf1843af201b5e421b77e4a046ec
+{
+ "phase": "heldout",
+ "seconds": 1355.6,
+ "fpr_trusted": {
+  "count": 2,
+  "trials": 4000,
+  "rate": 0.0005,
+  "ci95": [
+   6.0558056420514547e-05,
+   0.0018049927162640356
+  ]
+ },
+ "verdicts": {
+  "FP-1": "PASS",
+  "FP-2": "PASS",
+  "FP-3": "PASS",
+  "FP-4": "PASS",
+  "PD-1": "PASS",
+  "PD-2": "PASS",
+  "PD-3": "PASS",
+  "ASSOC-1": "PASS",
+  "LOC-1": "PASS",
+  "LOC-2": "PASS",
+  "EST-1": "PASS",
+  "RES-1": "PASS",
+  "MUT-1": "PASS",
+  "FP-5": "PASS"
+ }
+}
+statistics linux-x64	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	﻿2026-12-01T19:30:54.0196226Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+with:
+  name: m2-statistics-linux-x64

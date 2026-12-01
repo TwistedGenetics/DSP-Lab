@@ -31,7 +31,8 @@ LOC-1 FAIL; configuration 6.0.0 frozen candidate; M2.1 V-1/V-2 delivered).
 | `fed0144` | Stage B calibration (all 14 criteria PASS); performance report |
 | `adfe0c2` | Stage C freeze |
 | `0616867` | Stage D held-out, run once (all 14 criteria PASS); cross-platform held-out run triggered |
-| this push | Reports, governance re-check, CI held-out evidence |
+| `4a6f727` | Reports, M2.3 specification readiness, governance re-check |
+| this push | CI held-out evidence (run 46722330710), LIM-93/94, report updates |
 
 Checkpoint pushes: `9e7057e`, `dd19478`, `0616867`, and this push.
 
@@ -123,7 +124,11 @@ typical 0.1–0.2 s. Budget proposal for an owner decision. Details: performance
 Archive, hash verification and the generate-once CI workflow are implemented (`detection_statistics_v3.py`,
 `capture_digests.py`, `compare_statistics_v3.py`, `.github/workflows/m2-statistics.yml`). Routine run: generation
 bit-identical between environments (387/387); identical inputs analysed on three platforms with 0 outcome
-differences and identical verdicts. Held-out: see the final acceptance package §4.
+differences and identical verdicts. Held-out (run 46722330710): the three platforms analysed one 668 MB archive
+with 0 outcome differences in 7174 captures and identical verdicts (all 14 PASS on each); generation differed from
+the development container in every sweep capture at rounding level (CPU-dependent SIMD transcendental functions;
+LIM-94), so the binding local held-out and the CI held-out are equivalent but not bit-identical evaluations; two
+ill-conditioned untrusted arrival pairs carry the largest estimate differences (LIM-93).
 
 ## 9. Stages (§11)
 

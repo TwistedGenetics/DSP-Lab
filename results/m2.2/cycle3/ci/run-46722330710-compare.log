@@ -1,0 +1,472 @@
+compare	Set up job	﻿2026-12-01T19:31:04.1840709Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {a2b38c99-db4b-467f-b975-39ccfd3b8bd4}
+Region: westus2
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261129.29.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+Download action repository 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Complete job name: compare
+compare	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-01T19:31:05.9007631Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+with:
+  persist-credentials: false
+  repository: TwistedGenetics/DSP-Lab
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+env:
+  PROFILE: heldout
+##[endgroup]
+Syncing repository: TwistedGenetics/DSP-Lab
+##[group]Getting Git version info
+Working directory is '/home/runner/work/DSP-Lab/DSP-Lab'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/b546fad1-8c01-4f56-9905-8ffc1b4dda4d' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/DSP-Lab/DSP-Lab
+Deleting the contents of '/home/runner/work/DSP-Lab/DSP-Lab'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/DSP-Lab/DSP-Lab
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/DSP-Lab/DSP-Lab/.git/
+[command]/usr/bin/git remote add origin https://github.com/TwistedGenetics/DSP-Lab
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-bb3c5795-1497-4fb1-91ae-25e2588495fa.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git.path /home/runner/work/_temp/git-credentials-bb3c5795-1497-4fb1-91ae-25e2588495fa.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-bb3c5795-1497-4fb1-91ae-25e2588495fa.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-bb3c5795-1497-4fb1-91ae-25e2588495fa.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-bb3c5795-1497-4fb1-91ae-25e2588495fa.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +06168678a58ac70cc6bad4dd423cee35d2c75b07:refs/remotes/origin/development/m2-advanced
+From https://github.com/TwistedGenetics/DSP-Lab
+ * [new ref]         06168678a58ac70cc6bad4dd423cee35d2c75b07 -> origin/development/m2-advanced
+[command]/usr/bin/git branch --list --remote origin/development/m2-advanced
+  origin/development/m2-advanced
+[command]/usr/bin/git rev-parse refs/remotes/origin/development/m2-advanced
+06168678a58ac70cc6bad4dd423cee35d2c75b07
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B development/m2-advanced refs/remotes/origin/development/m2-advanced
+Switched to a new branch 'development/m2-advanced'
+branch 'development/m2-advanced' set up to track 'origin/development/m2-advanced'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+06168678a58ac70cc6bad4dd423cee35d2c75b07
+##[group]Removing auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git.path
+includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git.path
+/home/runner/work/_temp/git-credentials-bb3c5795-1497-4fb1-91ae-25e2588495fa.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-bb3c5795\-1497\-4fb1\-91ae\-25e2588495fa\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-bb3c5795-1497-4fb1-91ae-25e2588495fa.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-bb3c5795\-1497\-4fb1\-91ae\-25e2588495fa\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-bb3c5795-1497-4fb1-91ae-25e2588495fa.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-bb3c5795\-1497\-4fb1\-91ae\-25e2588495fa\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-bb3c5795-1497-4fb1-91ae-25e2588495fa.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-bb3c5795\-1497\-4fb1\-91ae\-25e2588495fa\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-bb3c5795-1497-4fb1-91ae-25e2588495fa.config'
+##[endgroup]
+compare	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	﻿2026-12-01T19:31:08.3710074Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+with:
+  python-version-file: .python-version
+  check-latest: false
+  token: ***
+  mirror: https://raw.githubusercontent.com/actions/python-versions/main
+  update-environment: true
+  allow-prereleases: false
+  freethreaded: false
+env:
+  PROFILE: heldout
+##[endgroup]
+Resolved .python-version as 3.13.17
+##[group]Installed versions
+Version 3.13.17 was not found in the local cache
+Version 3.13.17 is available for downloading
+Download from "https://github.com/actions/python-versions/releases/download/3.13.17-39711892467/python-3.13.17-linux-24.04-x64.tar.gz"
+Extract downloaded archive
+[command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/4ff3e80d-e663-4e60-aac2-8bb29784ffc5 -f /home/runner/work/_temp/03c7f2fa-fbd5-4857-80bc-771c8036c48b
+Execute installation script
+Check if Python hostedtoolcache folder exist...
+Create Python 3.13.17 folder
+Copy Python binaries to hostedtoolcache folder
+Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+Upgrading pip...
+Collecting pip
+Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 16.2 MB/s  0:00:00
+
+Installing collected packages: pip
+Attempting uninstall: pip
+Found existing installation: pip 26.2.2
+Uninstalling pip-26.2.2:
+Successfully uninstalled pip-26.2.2
+Successfully installed pip-26.3
+Create complete file
+Successfully set up CPython (3.13.17)
+##[endgroup]
+compare	Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333	﻿2026-12-01T19:31:18.0360892Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+with:
+  pattern: m2-statistics-*
+  path: stats
+  merge-multiple: false
+  repository: TwistedGenetics/DSP-Lab
+  run-id: 46722330710
+  skip-decompress: false
+  digest-mismatch: error
+env:
+  PROFILE: heldout
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+##[endgroup]
+Found 5 artifact(s)
+Filtering artifacts by pattern 'm2-statistics-*'
+Preparing to download the following artifacts:
+- m2-statistics-windows-x64 (ID: 15530590780, Size: 1060555, Expected Digest: sha256:1b265bf63ed8aa8d69d63fc1b819ac4d88968d0e0f15335f10acb2c8a44a93fb)
+- m2-statistics-linux-x64 (ID: 15530532289, Size: 1058335, Expected Digest: sha256:a1273d50e84c40c44c2dce0893ecd9f49fd1fa4712f11c2a69a77c4dfe7da119)
+- m2-statistics-macos-arm64 (ID: 15527558639, Size: 1057185, Expected Digest: sha256:cc2f9246fd4278b414c26f78e22a5ef16efba13b32f8fe136e26e74f362711f4)
+Redirecting to blob download url: https://productionresultssa10.blob.core.windows.net/actions-results/2074c914-489c-84f2-bf31-ea087a7c2e5b/workflow-job-run-cef396d7-092d-5b21-b85d-47875107bad4/artifacts/52539db914e386ba729c5d1ec5ac40502bd44bc702bdc41564d635c44d37a56b.zip
+Starting download of artifact to: /home/runner/work/DSP-Lab/DSP-Lab/stats/m2-statistics-linux-x64
+Redirecting to blob download url: https://productionresultssa10.blob.core.windows.net/actions-results/2074c914-489c-84f2-bf31-ea087a7c2e5b/workflow-job-run-92a13184-4432-57ba-92dc-cd0f814ce2fd/artifacts/512f4fcd81ac8703ed6bc0e2d4f8e46832cd3ccdf8be9efb0153704b4af98151.zip
+Starting download of artifact to: /home/runner/work/DSP-Lab/DSP-Lab/stats/m2-statistics-windows-x64
+Redirecting to blob download url: https://productionresultssa10.blob.core.windows.net/actions-results/2074c914-489c-84f2-bf31-ea087a7c2e5b/workflow-job-run-cb20f26e-653b-5a06-b03f-30cf0100253c/artifacts/b22116e2fc48cccb8d4af080a26b8e249741d39cb7b13910d47ed31590a92e85.zip
+Starting download of artifact to: /home/runner/work/DSP-Lab/DSP-Lab/stats/m2-statistics-macos-arm64
+(node:2716) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+SHA256 digest of downloaded artifact is cc2f9246fd4278b414c26f78e22a5ef16efba13b32f8fe136e26e74f362711f4
+Artifact download completed successfully.
+SHA256 digest of downloaded artifact is 1b265bf63ed8aa8d69d63fc1b819ac4d88968d0e0f15335f10acb2c8a44a93fb
+Artifact download completed successfully.
+SHA256 digest of downloaded artifact is a1273d50e84c40c44c2dce0893ecd9f49fd1fa4712f11c2a69a77c4dfe7da119
+Artifact download completed successfully.
+Total of 3 artifact(s) downloaded
+Download artifact has finished successfully
+compare	Cross-platform comparison on identical inputs	﻿2026-12-01T19:31:19.8524322Z ##[group]Run python scripts/m2_2/compare_statistics_v3.py stats --out stats/statistics-comparison.json
+[36;1mpython scripts/m2_2/compare_statistics_v3.py stats --out stats/statistics-comparison.json[0m
+shell: /usr/bin/bash -e {0}
+env:
+  PROFILE: heldout
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+##[endgroup]
+{
+ "platforms": [
+  "linux-x64",
+  "macos-arm64",
+  "windows-x64"
+ ],
+ "identical_inputs": true,
+ "captures": {
+  "captures": 7174,
+  "bitwise_identical_rows": 532,
+  "outcome_differences": 0,
+  "estimate_differences": 7079,
+  "diagnostic_differences": 9652
+ },
+ "largest_estimate_difference": 0.05363109465845639,
+ "differences_total": 11533,
+ "verdicts_identical": true,
+ "summaries_identical": {
+  "fp": false,
+  "bandwidth": false,
+  "multi": false,
+  "fn": false,
+  "resolution": false,
+  "mutations": false
+ },
+ "runtime": {
+  "linux-x64": 1355.6,
+  "macos-arm64": 558.6,
+  "windows-x64": 1056.8
+ }
+}
+{
+ "largest_estimate_differences": [
+  {
+   "id": "fp-02140",
+   "family": "fp",
+   "platform": "macos-arm64",
+   "estimates_max_abs_diff": 0.05363109465845639,
+   "diagnostics": [
+    "noise_sigma_scale",
+    "residual"
+   ]
+  },
+  {
+   "id": "fp-03935",
+   "family": "fp",
+   "platform": "macos-arm64",
+   "estimates_max_abs_diff": 0.046528667604770035,
+   "diagnostics": [
+    "residual"
+   ]
+  },
+  {
+   "id": "fp-02140",
+   "family": "fp",
+   "platform": "windows-x64",
+   "estimates_max_abs_diff": 0.012075799655121955,
+   "diagnostics": [
+    "noise_sigma_scale",
+    "residual"
+   ]
+  },
+  {
+   "id": "fp-03935",
+   "family": "fp",
+   "platform": "windows-x64",
+   "estimates_max_abs_diff": 0.005074874960635967,
+   "diagnostics": [
+    "residual"
+   ]
+  },
+  {
+   "id": "fp-02336",
+   "family": "fp",
+   "platform": "macos-arm64",
+   "estimates_max_abs_diff": 0.00176885693508666,
+   "diagnostics": [
+    "residual"
+   ]
+  },
+  {
+   "id": "fp-02336",
+   "family": "fp",
+   "platform": "windows-x64",
+   "estimates_max_abs_diff": 0.00022817569515609648,
+   "diagnostics": [
+    "residual"
+   ]
+  },
+  {
+   "id": "fp-03563",
+   "family": "fp",
+   "platform": "windows-x64",
+   "estimates_max_abs_diff": 0.00012035767912355055,
+   "diagnostics": [
+    "residual"
+   ]
+  },
+  {
+   "id": "fp-03563",
+   "family": "fp",
+   "platform": "macos-arm64",
+   "estimates_max_abs_diff": 2.1589607164251845e-05,
+   "diagnostics": [
+    "noise_sigma_scale",
+    "residual"
+   ]
+  },
+  {
+   "id": "fp-03269",
+   "family": "fp",
+   "platform": "macos-arm64",
+   "estimates_max_abs_diff": 1.7393280790312105e-05,
+   "diagnostics": [
+    "residual"
+   ]
+  },
+  {
+   "id": "fp-02839",
+   "family": "fp",
+   "platform": "windows-x64",
+   "estimates_max_abs_diff": 1.6685485590528515e-05,
+   "diagnostics": [
+    "residual"
+   ]
+  }
+ ],
+ "captures_with_different_estimate_count": [],
+ "outcome_differences": []
+}
+{
+ "verdicts": {
+  "linux-x64": {
+   "FP-1": "PASS",
+   "FP-2": "PASS",
+   "FP-3": "PASS",
+   "FP-4": "PASS",
+   "PD-1": "PASS",
+   "PD-2": "PASS",
+   "PD-3": "PASS",
+   "ASSOC-1": "PASS",
+   "LOC-1": "PASS",
+   "LOC-2": "PASS",
+   "EST-1": "PASS",
+   "RES-1": "PASS",
+   "MUT-1": "PASS",
+   "FP-5": "PASS"
+  },
+  "macos-arm64": {
+   "FP-1": "PASS",
+   "FP-2": "PASS",
+   "FP-3": "PASS",
+   "FP-4": "PASS",
+   "PD-1": "PASS",
+   "PD-2": "PASS",
+   "PD-3": "PASS",
+   "ASSOC-1": "PASS",
+   "LOC-1": "PASS",
+   "LOC-2": "PASS",
+   "EST-1": "PASS",
+   "RES-1": "PASS",
+   "MUT-1": "PASS",
+   "FP-5": "PASS"
+  },
+  "windows-x64": {
+   "FP-1": "PASS",
+   "FP-2": "PASS",
+   "FP-3": "PASS",
+   "FP-4": "PASS",
+   "PD-1": "PASS",
+   "PD-2": "PASS",
+   "PD-3": "PASS",
+   "ASSOC-1": "PASS",
+   "LOC-1": "PASS",
+   "LOC-2": "PASS",
+   "EST-1": "PASS",
+   "RES-1": "PASS",
+   "MUT-1": "PASS",
+   "FP-5": "PASS"
+  }
+ }
+}
+compare	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	﻿2026-12-01T19:31:20.3368215Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+with:
+  name: m2-statistics-comparison
+  path: stats/statistics-comparison.json
+  retention-days: 90
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+  archive: true
+env:
+  PROFILE: heldout
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+##[endgroup]
+With the provided path, there will be 1 file uploaded
+Artifact name is valid!
+Root directory input is valid!
+Uploading artifact: m2-statistics-comparison.zip
+Beginning upload of artifact content to blob storage
+Uploaded bytes 6767
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact is a01deacc7e53a1ad3d63d3c53851e0fa901090ed75a22c8bbbe5b4fbaa1869a0
+Finalizing artifact upload
+Artifact m2-statistics-comparison successfully finalized. Artifact ID 15530407594
+Artifact m2-statistics-comparison has been successfully uploaded! Final size is 6767 bytes. Artifact ID is 15530407594
+Artifact download URL: https://github.com/TwistedGenetics/DSP-Lab/actions/runs/46722330710/artifacts/15530407594
+compare	Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	﻿2026-12-01T19:31:21.8721454Z Post job cleanup.
+compare	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-01T19:31:22.0221060Z Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/f9f2bbaa-a1e5-4251-978e-7ec56270076d' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/DSP-Lab/DSP-Lab
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+compare	Complete job	﻿2026-12-01T19:31:22.3458530Z Cleaning up orphan processes
