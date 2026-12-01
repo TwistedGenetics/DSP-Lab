@@ -1,0 +1,227 @@
+{
+  "biased_tanh": {
+    "b2": -0.22319002283954748,
+    "b4": 0.07390814927843473,
+    "beta": 0.3,
+    "d": 2.0,
+    "dc": -0.3203850684783689,
+    "max_abs_error_vs_quad": 1.9992688060632702e-16
+  },
+  "claim": "periodic trapezoidal quadrature converges geometrically for tanh saturation at the rate eta = asinh(pi/(2 d A)); successive differences estimate its error; odd symmetry removes even orders, a bias restores them with a DC shift",
+  "environment": {
+    "command": "python scripts/research/m2_5/smooth_saturation_quadrature.py",
+    "git_branch": "research/m2.5-nonlinear",
+    "git_commit": "4d9e57a7787079c3f34e0a41c2918996e79626b1",
+    "git_worktree_dirty": true,
+    "implementation": "CPython",
+    "imports_dsp_lab_analysis": false,
+    "machine": "x86_64",
+    "numpy": "2.5.3",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "thread_env": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "runtime_s": 0.291,
+  "summary": {
+    "decay_rate_vs_eta": [
+      {
+        "dA": 0.5,
+        "eta": 1.8622957433108482,
+        "fitted": 1.8624241860547086
+      },
+      {
+        "dA": 2.0,
+        "eta": 0.7212254887267798,
+        "fitted": 0.7212884828171143
+      },
+      {
+        "dA": 8.0,
+        "eta": 0.19510929097299515,
+        "fitted": 0.19527233162429933
+      }
+    ],
+    "max_abs_trap_vs_quad": 1.8326206732197067e-15,
+    "max_even_dc_symmetric_tanh": 7.59729124993813e-17
+  },
+  "tanh": [
+    {
+      "b_1": 0.47114282784804173,
+      "b_3": -0.00924018347054071,
+      "b_5": 0.00021967967764424076,
+      "convergence": [
+        {
+          "L": 64,
+          "max_abs_error_vs_L16384": 3.7449712731994495e-17,
+          "max_abs_error_vs_quad": 7.942346615109522e-16
+        },
+        {
+          "L": 128,
+          "max_abs_error_vs_L16384": 3.791442858245516e-17,
+          "max_abs_error_vs_quad": 7.881099214742084e-16,
+          "successive_difference": 1.3474864822717427e-17
+        },
+        {
+          "L": 256,
+          "max_abs_error_vs_L16384": 3.1305505270671926e-17,
+          "max_abs_error_vs_quad": 7.896347985553312e-16,
+          "successive_difference": 1.7591418476593725e-17
+        },
+        {
+          "L": 512,
+          "max_abs_error_vs_L16384": 4.0831964499989515e-18,
+          "max_abs_error_vs_quad": 7.884138867569971e-16,
+          "successive_difference": 2.872321767269574e-17
+        },
+        {
+          "L": 1024,
+          "max_abs_error_vs_L16384": 3.535886098753873e-18,
+          "max_abs_error_vs_quad": 7.886040561763123e-16,
+          "successive_difference": 4.267750031889403e-18
+        },
+        {
+          "L": 2048,
+          "max_abs_error_vs_L16384": 3.2382289353714193e-18,
+          "max_abs_error_vs_quad": 7.886881199498038e-16,
+          "successive_difference": 3.4203190410128648e-18
+        },
+        {
+          "L": 4096,
+          "max_abs_error_vs_L16384": 3.389746445572905e-18,
+          "max_abs_error_vs_quad": 7.892601226034449e-16,
+          "successive_difference": 1.950824867620981e-18
+        }
+      ],
+      "decay_fit_k_range": [
+        5,
+        15
+      ],
+      "decay_rate_fitted": 1.8624241860547086,
+      "drive_dA": 0.5,
+      "eta_predicted": 1.8622957433108482,
+      "max_abs_even_and_dc": 1.7975953360103038e-17,
+      "max_abs_trap_L16384_vs_quad": 7.891099382101621e-16,
+      "quad_warnings": 32
+    },
+    {
+      "b_1": 1.1179418373401746,
+      "b_3": -0.18874232477058694,
+      "b_5": 0.04300467596807177,
+      "convergence": [
+        {
+          "L": 64,
+          "max_abs_error_vs_L16384": 7.249268785683926e-11,
+          "max_abs_error_vs_quad": 7.249238405322484e-11
+        },
+        {
+          "L": 128,
+          "max_abs_error_vs_L16384": 8.66252819659215e-17,
+          "max_abs_error_vs_quad": 1.7382654223067813e-15,
+          "successive_difference": 7.249273660524521e-11
+        },
+        {
+          "L": 256,
+          "max_abs_error_vs_L16384": 8.46256357008011e-17,
+          "max_abs_error_vs_quad": 1.7394526711797878e-15,
+          "successive_difference": 5.551115123125783e-17
+        },
+        {
+          "L": 512,
+          "max_abs_error_vs_L16384": 1.6601781246096508e-17,
+          "max_abs_error_vs_quad": 1.7418499910135181e-15,
+          "successive_difference": 8.519212207150192e-17
+        },
+        {
+          "L": 1024,
+          "max_abs_error_vs_L16384": 1.694743520866404e-17,
+          "max_abs_error_vs_quad": 1.7430602602957342e-15,
+          "successive_difference": 1.4757533835440063e-17
+        },
+        {
+          "L": 2048,
+          "max_abs_error_vs_L16384": 2.7275307934535725e-17,
+          "max_abs_error_vs_quad": 1.743134171561525e-15,
+          "successive_difference": 1.417594340524797e-17
+        },
+        {
+          "L": 4096,
+          "max_abs_error_vs_L16384": 2.220446049250313e-16,
+          "max_abs_error_vs_quad": 1.7434532649156824e-15,
+          "successive_difference": 2.220446049250313e-16
+        }
+      ],
+      "decay_fit_k_range": [
+        5,
+        41
+      ],
+      "decay_rate_fitted": 0.7212884828171143,
+      "drive_dA": 2.0,
+      "eta_predicted": 0.7212254887267798,
+      "max_abs_even_and_dc": 5.196670939960176e-17,
+      "max_abs_trap_L16384_vs_quad": 1.7421500251921913e-15,
+      "quad_warnings": 32
+    },
+    {
+      "b_1": 1.2649398576282045,
+      "b_3": -0.40043944608702975,
+      "b_5": 0.217456610763548,
+      "convergence": [
+        {
+          "L": 64,
+          "max_abs_error_vs_L16384": 0.0007843426541431775,
+          "max_abs_error_vs_quad": 0.0007843426541430329
+        },
+        {
+          "L": 128,
+          "max_abs_error_vs_L16384": 2.9612089191312363e-09,
+          "max_abs_error_vs_quad": 2.9612087744986665e-09,
+          "successive_difference": 0.0007843396929342584
+        },
+        {
+          "L": 256,
+          "max_abs_error_vs_L16384": 9.8879238130678e-17,
+          "max_abs_error_vs_quad": 1.8335475029020225e-15,
+          "successive_difference": 2.9612088833525646e-09
+        },
+        {
+          "L": 512,
+          "max_abs_error_vs_L16384": 2.3418766925686896e-17,
+          "max_abs_error_vs_quad": 1.8325438727021512e-15,
+          "successive_difference": 9.454242944073599e-17
+        },
+        {
+          "L": 1024,
+          "max_abs_error_vs_L16384": 1.0408340855860843e-17,
+          "max_abs_error_vs_quad": 1.8332322673467713e-15,
+          "successive_difference": 2.1467203015212988e-17
+        },
+        {
+          "L": 2048,
+          "max_abs_error_vs_L16384": 1.3877787807814457e-17,
+          "max_abs_error_vs_quad": 1.832858663219763e-15,
+          "successive_difference": 1.3877787807814457e-17
+        },
+        {
+          "L": 4096,
+          "max_abs_error_vs_L16384": 1.0408340855860843e-17,
+          "max_abs_error_vs_quad": 1.8328832612741217e-15,
+          "successive_difference": 6.288372600415926e-18
+        }
+      ],
+      "decay_fit_k_range": [
+        5,
+        149
+      ],
+      "decay_rate_fitted": 0.19527233162429933,
+      "drive_dA": 8.0,
+      "eta_predicted": 0.19510929097299515,
+      "max_abs_even_and_dc": 7.59729124993813e-17,
+      "max_abs_trap_L16384_vs_quad": 1.8326206732197067e-15,
+      "quad_warnings": 32
+    }
+  ]
+}

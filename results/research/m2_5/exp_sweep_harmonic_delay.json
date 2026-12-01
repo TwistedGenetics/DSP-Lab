@@ -1,0 +1,284 @@
+{
+  "claim": "exponential-sweep harmonic delay Delta t_k = T ln k / ln(f2/f1) = L ln k; harmonic phases synchronised iff f1 L is an integer",
+  "deconvolution": {
+    "not_synchronised": {
+      "L_s": 0.43425,
+      "T_s": 1.999795153265329,
+      "a2": 0.1,
+      "a3": -0.2,
+      "analysis_band_hz": [
+        160.0,
+        3200.0
+      ],
+      "f1_L": 17.37,
+      "f1_hz": 40.0,
+      "f2_hz": 4000.0,
+      "harmonics": [
+        {
+          "gain_relative_error": 6.798148671884391e-06,
+          "k": 1,
+          "measured_complex_gain": {
+            "im": 4.367802688025277e-06,
+            "re": 0.850003783187942
+          },
+          "measured_peak_time_s": -1.6569997629671306e-10,
+          "peak_time_error_samples": -7.953598862242228e-06,
+          "phase_error_rad": 5.138568526842756e-06,
+          "predicted_complex_gain": {
+            "im": 0.0,
+            "re": 0.85
+          },
+          "predicted_peak_time_s": -0.0,
+          "predicted_phase_offset_from_sync_rad": -0.0
+        },
+        {
+          "gain_relative_error": 0.0004272560754099435,
+          "k": 2,
+          "measured_complex_gain": {
+            "im": 0.03424868169514655,
+            "re": -0.03644718473442697
+          },
+          "measured_peak_time_s": -0.3009992102362753,
+          "peak_time_error_samples": -0.0022597497126852772,
+          "phase_error_rad": -0.0003279033492855632,
+          "predicted_complex_gain": {
+            "im": 0.03422735529643471,
+            "re": -0.036448431371070324
+          },
+          "predicted_peak_time_s": -0.3009991631581563,
+          "predicted_phase_offset_from_sync_rad": -2.3247785636564586
+        },
+        {
+          "gain_relative_error": 1.340883126457869e-06,
+          "k": 3,
+          "measured_complex_gain": {
+            "im": 0.04990132618800401,
+            "re": -0.003139592235020784
+          },
+          "measured_peak_time_s": -0.4770723862571476,
+          "peak_time_error_samples": 4.654996388353538e-06,
+          "phase_error_rad": 1.3354075785176889e-06,
+          "predicted_complex_gain": {
+            "im": 0.049901336421413624,
+            "re": -0.0031395259764649235
+          },
+          "predicted_peak_time_s": -0.4770723863541267,
+          "predicted_phase_offset_from_sync_rad": 1.633628179866669
+        }
+      ],
+      "nfft": 524288,
+      "samples": 95990,
+      "taper_fraction": 0.15
+    },
+    "synchronised": {
+      "L_s": 0.425,
+      "T_s": 1.957197329044939,
+      "a2": 0.1,
+      "a3": -0.2,
+      "analysis_band_hz": [
+        160.0,
+        3200.0
+      ],
+      "f1_L": 17.0,
+      "f1_hz": 40.0,
+      "f2_hz": 4000.0,
+      "harmonics": [
+        {
+          "gain_relative_error": 7.944224764387444e-06,
+          "k": 1,
+          "measured_complex_gain": {
+            "im": -4.878267241938878e-06,
+            "re": 0.8500046690464338
+          },
+          "measured_peak_time_s": -2.632941314370556e-10,
+          "peak_time_error_samples": -1.2638118308978667e-05,
+          "phase_error_rad": -5.739106406742373e-06,
+          "predicted_complex_gain": {
+            "im": 0.0,
+            "re": 0.85
+          },
+          "predicted_peak_time_s": -0.0,
+          "predicted_phase_offset_from_sync_rad": -0.0
+        },
+        {
+          "gain_relative_error": 0.0005636174980484877,
+          "k": 2,
+          "measured_complex_gain": {
+            "im": -0.05000832368977219,
+            "re": -2.6923556578062257e-05
+          },
+          "measured_peak_time_s": -0.2945876292632038,
+          "peak_time_error_samples": -0.0037212108994211235,
+          "phase_error_rad": -0.0005383814531423337,
+          "predicted_complex_gain": {
+            "im": -0.05,
+            "re": 5.634613237351002e-16
+          },
+          "predicted_peak_time_s": -0.29458755173797674,
+          "predicted_phase_offset_from_sync_rad": 7.105427357601002e-15
+        },
+        {
+          "gain_relative_error": 1.1099789709276577e-06,
+          "k": 3,
+          "measured_complex_gain": {
+            "im": -5.5498041173016374e-08,
+            "re": 0.05000000031716026
+          },
+          "measured_peak_time_s": -0.4669102227613167,
+          "peak_time_error_samples": -3.713762630752626e-06,
+          "phase_error_rad": -1.1099608389576154e-06,
+          "predicted_complex_gain": {
+            "im": 1.1269226474702005e-15,
+            "re": 0.05
+          },
+          "predicted_peak_time_s": -0.46691022268394666,
+          "predicted_phase_offset_from_sync_rad": 1.4210854715202004e-14
+        }
+      ],
+      "nfft": 524288,
+      "samples": 93945,
+      "taper_fraction": 0.15
+    }
+  },
+  "environment": {
+    "command": "python scripts/research/m2_5/exp_sweep_harmonic_delay.py",
+    "git_branch": "research/m2.5-nonlinear",
+    "git_commit": "4d9e57a7787079c3f34e0a41c2918996e79626b1",
+    "git_worktree_dirty": true,
+    "implementation": "CPython",
+    "imports_dsp_lab_analysis": false,
+    "machine": "x86_64",
+    "numpy": "2.5.3",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "thread_env": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "identity": {
+    "not_synchronised": [
+      {
+        "delta_t_s": 0.3009991631581563,
+        "delta_t_samples": 14447.959831591501,
+        "k": 2,
+        "max_abs_identity_with_phase_term": 2.1796481286529e-11,
+        "max_abs_identity_without_phase_term": 1.8355092506729629,
+        "predicted_phase_offset_rad": -2.3247785636564586
+      },
+      {
+        "delta_t_s": 0.4770723863541267,
+        "delta_t_samples": 22899.47454499808,
+        "k": 3,
+        "max_abs_identity_with_phase_term": 4.359306665646656e-11,
+        "max_abs_identity_without_phase_term": 1.4579372548135843,
+        "predicted_phase_offset_rad": 1.633628179866669
+      },
+      {
+        "delta_t_s": 0.6019983263163126,
+        "delta_t_samples": 28895.919663183002,
+        "k": 4,
+        "max_abs_identity_with_phase_term": 5.0911337645676014e-11,
+        "max_abs_identity_without_phase_term": 0.6774758403992714,
+        "predicted_phase_offset_rad": -0.6911503837897897
+      },
+      {
+        "delta_t_s": 0.6988984134745081,
+        "delta_t_samples": 33547.12384677639,
+        "k": 5,
+        "max_abs_identity_with_phase_term": 5.972616845539847e-11,
+        "max_abs_identity_without_phase_term": 1.9960534568404895,
+        "predicted_phase_offset_rad": -3.0159289474462483
+      }
+    ],
+    "synchronised": [
+      {
+        "delta_t_s": 0.29458755173797674,
+        "delta_t_samples": 14140.202483422883,
+        "k": 2,
+        "max_abs_identity_with_phase_term": 2.1825440760236958e-11,
+        "max_abs_identity_without_phase_term": 2.2125391796468108e-11,
+        "predicted_phase_offset_rad": 7.105427357601002e-15
+      },
+      {
+        "delta_t_s": 0.46691022268394666,
+        "delta_t_samples": 22411.69068882944,
+        "k": 3,
+        "max_abs_identity_with_phase_term": 4.280781285004309e-11,
+        "max_abs_identity_without_phase_term": 4.3426734430696e-11,
+        "predicted_phase_offset_rad": 1.4210854715202004e-14
+      },
+      {
+        "delta_t_s": 0.5891751034759535,
+        "delta_t_samples": 28280.404966845766,
+        "k": 4,
+        "max_abs_identity_with_phase_term": 4.9177495409225e-11,
+        "max_abs_identity_without_phase_term": 5.0091653047701357e-11,
+        "predicted_phase_offset_rad": 7.105427357601002e-15
+      },
+      {
+        "delta_t_s": 0.6840111127844926,
+        "delta_t_samples": 32832.53341365564,
+        "k": 5,
+        "max_abs_identity_with_phase_term": 5.819881729318688e-11,
+        "max_abs_identity_without_phase_term": 5.946094658315637e-11,
+        "predicted_phase_offset_rad": 2.842170943040401e-14
+      }
+    ]
+  },
+  "repository_generator": {
+    "checked_parameters": {
+      "L_s": 0.1139398658373407,
+      "f1_hz": 50.0,
+      "f2_hz": 20000.0,
+      "n": 32768
+    },
+    "m2_1_fixture_sweeps": [
+      {
+        "f1_L": 29.64783663126199,
+        "f1_hz": 100.0,
+        "f2_hz": 10000.0,
+        "n": 65536,
+        "synchronised": false,
+        "where": "cases_m2_1._sweep default (LAB-TF-019 ff.)"
+      },
+      {
+        "f1_L": 5.6969932918670345,
+        "f1_hz": 50.0,
+        "f2_hz": 20000.0,
+        "n": 32768,
+        "synchronised": false,
+        "where": "cases_m2_1._sweep_level_stimuli / _sweep_pair"
+      },
+      {
+        "f1_L": 2.8484966459335173,
+        "f1_hz": 50.0,
+        "f2_hz": 20000.0,
+        "n": 16384,
+        "synchronised": false,
+        "where": "cases_m2_1_ca._sweep"
+      },
+      {
+        "f1_L": 0.9882612210420663,
+        "f1_hz": 20.0,
+        "f2_hz": 20000.0,
+        "n": 16384,
+        "synchronised": false,
+        "where": "cases.py exponential sweep 20 Hz-20 kHz"
+      }
+    ],
+    "max_abs_difference_vs_farina_form": 0.0
+  },
+  "runtime_s": 2.368,
+  "summary": {
+    "max_abs_identity_with_phase_term": 5.972616845539847e-11,
+    "max_abs_peak_time_error_samples": 0.0037212108994211235,
+    "not_synchronised_max_abs_phase_error_rad_after_predicted_offset": 0.0003279033492855632,
+    "not_synchronised_min_abs_identity_without_phase_term": 0.6774758403992714,
+    "synchronised_max_abs_identity_without_phase_term": 5.946094658315637e-11,
+    "synchronised_max_abs_phase_error_rad": 0.0005383814531423337,
+    "synchronised_max_gain_relative_error": 0.0005636174980484877
+  }
+}
