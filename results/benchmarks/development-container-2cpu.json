@@ -1,0 +1,47 @@
+{
+ "purpose": "Measure the scaling of archived secondary-path analysis with the number of worker processes.",
+ "commit": "4d9e57a7787079c3f34e0a41c2918996e79626b1",
+ "machine": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "machine": "x86_64",
+  "logical_cpus": 2,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1"
+ },
+ "archive": {
+  "path": "/tmp/f6/arch_routine",
+  "manifest_sha256": "b85f18c5cb7b34503b286f3755e24c15ea8af4b9a861b4e4f65fb75f79c97089",
+  "limit": 0
+ },
+ "thread_pinning": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "VECLIB_MAXIMUM_THREADS": "1",
+  "NUMEXPR_NUM_THREADS": "1"
+ },
+ "runs": [
+  {
+   "captures": 387,
+   "wall_s": 54.01951967199966,
+   "outcome_digest": "4685d79a78e8f798891d27dee67fd7a2193bfb4ccdac9a28ef188b542f315162",
+   "per_capture_median_s": 0.0223,
+   "workers": 1,
+   "captures_per_s": 7.164077029003955,
+   "speedup_vs_first": 1.0
+  },
+  {
+   "captures": 387,
+   "wall_s": 31.437618925000606,
+   "outcome_digest": "4685d79a78e8f798891d27dee67fd7a2193bfb4ccdac9a28ef188b542f315162",
+   "per_capture_median_s": 0.0227,
+   "workers": 2,
+   "captures_per_s": 12.310092597128602,
+   "speedup_vs_first": 1.7183082408649248
+  }
+ ],
+ "outcomes_identical_across_worker_counts": true,
+ "conditions": "measured while three research agents were active on the same 2-CPU container; timings are indicative only and must not be used as a scaling result. The outcome identity across worker counts is the valid result of this run."
+}

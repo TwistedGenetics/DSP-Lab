@@ -1,0 +1,143 @@
+# Parallel research and development programme: dependency graph and roadmap
+
+This document implements owner directive 15 (`docs/governance/reviews/2026-12-01_15_OWNER_ACCELERATED_PARALLEL_PROGRAMME.txt`) §§3, 4, 11 and 12.
+
+- **Integration authority:** this session. It owns `development/m2-advanced`, the shared contracts and every merge.
+- **Production implementation of a new measurement milestone needs its authorisation.** Research, specification and reference preparation proceed concurrently.
+
+## 1. Workstreams and ownership
+
+| Workstream | Scope now | Branch / worktree | Production code allowed now |
+|---|---|---|---|
+| A: M2.2 closure | Targeted closure, baseline proposal (`docs/reports/M2_2_TARGETED_CLOSURE_REPORT.md`) | `development/m2-advanced` | Orchestration-layer gate and guard only (done); frozen method untouched |
+| B: M2.3 aliasing | Specification revision 3 (ready for an authorisation decision) | `development/m2-advanced` | **No.** Waits for M2.2 acceptance and M2.3 authorisation |
+| C: M2.4 resampling | Specification, references, verification scripts | `research/m2.4-resampling` (worktree `wt/m2.4`) | No |
+| D: M2.5 nonlinear | Specification, references, verification scripts | `research/m2.5-nonlinear` (worktree `wt/m2.5`) | No |
+| E: M2.6 oscillator | Specification, references, verification scripts | `research/m2.6-oscillator` (worktree `wt/m2.6`) | No |
+| F: Validation infrastructure | Shared contracts (`docs/MATHEMATICAL_CONTRACTS.md`), scaling benchmark, local compute guide, retained-fixture tooling | `development/m2-advanced` | Tools and scripts within authorised scope; shared-core changes need coordinated review |
+
+**Branch policy.**
+- Workstream branches are local. The standing instruction is to push only `development/m2-advanced`, so their results reach the remote only through integration commits there.
+- Workstreams add files only. They never edit shared files: contracts, error codes, configuration index, registers, inventory.
+
+## 2. Dependency graph
+
+```mermaid
+graph TD
+  FFT["C1/C5 FFT and windows (M1, implemented)"]
+  TF["M2.1 transfer function and impulse response (accepted)"]
+  SP["M2.2 detection, statistics workflow, gate (proposed for acceptance)"]
+  CON["Shared contracts C1-C13 (proposed)"]
+  FOLD["Fold calculator, exact rational plans (M2.3, planned)"]
+  LINES["Line estimator with covariance (M2.3, planned)"]
+  REF["Reference module: series, Bessel, kernels, quadrature (M2.3 R2, planned)"]
+  CONV["Reference convergence records (F)"]
+  PROF["Profile layer and finding classes (M2.3 R13, planned)"]
+  M23["M2.3 aliasing analyser"]
+  M24["M2.4 resampling characterisation"]
+  M25["M2.5 nonlinear analysis"]
+  M26["M2.6 oscillator analysis"]
+  FFT --> LINES
+  CON --> FOLD
+  CON --> LINES
+  CON --> REF
+  REF --> CONV
+  FOLD --> M23
+  LINES --> M23
+  REF --> M23
+  SP --> M23
+  PROF --> M23
+  TF --> M24
+  FOLD --> M24
+  LINES --> M24
+  TF --> M25
+  LINES --> M25
+  FOLD -. "aliased part" .-> M25
+  LINES --> M26
+  FOLD -. "aliased part" .-> M26
+  REF --> M26
+  PROF --> M24
+  PROF --> M25
+  PROF --> M26
+```
+
+### Classification of dependencies
+
+| Kind | Items |
+|---|---|
+| **Independent mathematical operations** (can proceed now, as research references and verification scripts) | Fourier series and tail bounds; Bessel J_n and Jacobi–Anger; Chebyshev and staircase expansions; interpolation-kernel spectra (ZOH, linear, Keys cubic, Lagrange, windowed sinc); polyphase and noble identities; L/M image and alias locations; exponential-sweep harmonic delays; two-tone IMD combinatorics; phase-accumulator arithmetic |
+| **Shared measurement primitives** (one owner each, `MATHEMATICAL_CONTRACTS.md` C13) | FFT and windows (existing); fold calculator; line estimator with covariance; reference convergence records; validity, trust and gate; profile layer |
+| **Required earlier capabilities** | M2.1 transfer and IR (accepted) for M2.4 and M2.5; M2.2 statistics workflow and gate (proposed) for every later milestone; M2.3 primitives for M2.4–M2.6 production |
+| **Configuration dependencies** | Candidate versions are sequential and immutable: 7.0.0 (M2.2) is a candidate; M2.3 proposes 8.0.0; M2.4–M2.6 propose keys for later versions. A version is fixed only when its milestone is authorised, so specifications do not fix numbers |
+| **Statistical dependencies** | Generate-once archives with stored stimuli (M2.3 R12); new pre-registered seed roots per phase; spent roots never reused as fresh evidence; Clopper–Pearson procedures shared |
+| **Shared source files** (single integration authority) | `src/dsp_lab/errors.py`, `config.py`, `configs/index.json`, `runner/measurement_gate.py`, `runner/policy.py`, `docs/MATHEMATICAL_CONTRACTS.md`, `docs/LIMITATIONS_REGISTER.md`, `docs/TEST_INVENTORY.md`, `docs/governance/ENGINEERING_APPROVALS.md` |
+
+### Provisional dependencies
+
+Where a later milestone needs a primitive that M2.3 has not yet produced, its research uses an **explicitly provisional reference implementation** in `scripts/research/`. That implementation is labelled as such and is not an accepted measurement method. It is replaced by the shared primitive when that primitive exists.
+
+### Integration order
+
+1. M2.2 acceptance decision.
+2. M2.3 authorisation.
+3. M2.3 shared primitives: contracts confirmed, reference module, fold calculator, line estimator, with their analytic tests.
+4. M2.3 analyser and profile layer.
+5. M2.4, M2.5 and M2.6 production, each separately authorised. These can proceed in parallel with each other once item 3 exists, because they depend on the primitives, not on the M2.3 analyser.
+
+### Critical path
+
+M2.2 acceptance → M2.3 authorisation → M2.3 shared primitives → (M2.3 analyser ∥ M2.4 ∥ M2.5 ∥ M2.6 production) → their held-out validations → reviews.
+
+Research and specification of M2.4–M2.6 are **off** the critical path in the parallel programme. In the sequential programme they were on it.
+
+## 3. Capacity and measured costs
+
+All figures below are measured; none is an estimate.
+
+| Resource | Measured |
+|---|---|
+| Development container | 2 CPUs, 7 GB RAM. One integration session plus three concurrent research agents ran in this session |
+| Full local regression suite | 397 s (999 tests, 2 CPUs) |
+| CI `m1-core` per push | 8–16 min per platform job (runs 46746182663–46758461987) |
+| Statistical phase, about 7000 captures | 493 s locally on 2 workers; CI 559–1356 s per platform |
+| Archive analysis scaling (387 captures, development container) | 1 worker 54.0 s; 2 workers 31.4 s; outcomes identical (indicative: measured under concurrent load) |
+| Owner i9 (64 GB) | **not measured**; `scripts/review/benchmark_scaling.py` measures it (`docs/governance/LOCAL_COMPUTE_ENVIRONMENT.md`) |
+| Research and specification wall time per workstream (C, D, E) | measured for this first parallel round; see §5 |
+
+## 4. Parallel versus sequential programme
+
+| | Sequential (existing `M2_IMPLEMENTATION_PLAN.md` §8) | Parallel (directive 15) |
+|---|---|---|
+| Order | M2.3 spec → impl → acceptance → M2.4 spec → impl → acceptance → M2.5 → M2.6 | Specs M2.3–M2.6 concurrently now; M2.3 primitives first after authorisation; M2.4–M2.6 production concurrently once the primitives exist |
+| Review checkpoints | one per milestone, in series | the same checkpoints (no review removed); specification reviews can be batched; production reviews stay per milestone |
+| Shared primitives | built inside M2.3 and reused later | the same, with contracts fixed up front, so later milestones do not diverge |
+| Compute | statistics per milestone in series on CI | per-milestone held-out runs stay mandatory; they can run concurrently on CI and the owner's machine once their milestones are authorised |
+| Elapsed-time reduction | — | The research and specification time of M2.4–M2.6 moves off the critical path. The size of the reduction is **not estimated**. It will be the measured specification time of each workstream (§5), minus any rework caused by changes in M2.3 primitives |
+
+**Not claimed.**
+- No production speed-up.
+- No completion dates.
+- No reduction in review effort.
+
+Independent review remains the limiting step for every acceptance.
+
+## 4a. Proposed infrastructure changes (Workstream F; for coordinated review, not applied)
+
+1. **Thread pinning in the statistics workflow.** `m2-statistics.yml` runs `detection_statistics_v3.py --workers 2` without pinning OpenBLAS threads. NumPy's OpenBLAS here is built with `MAX_THREADS=64`. Proposal: set `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` to 1 at job level, **from the next authorised statistics phase onwards**.
+   - It is not applied retroactively, because BLAS threading can change rounding and the cycle-3 evidence must stay comparable with its own runs.
+   - `scripts/review/benchmark_scaling.py` already pins threads.
+2. **Stored stimuli in archives** (LIM-94). A generator revision that stores each stimulus array in the archive. Planned for M2.3 (R12). It cannot be applied to the frozen v3 generator.
+3. **Shared reference utilities.** The independent references developed in workstreams C–E (`scripts/research/`) are candidates for `dsp_lab.reference` once M2.3 is authorised. They move there only by an integration commit that adds analytic tests and the import-independence check.
+
+## 5. First parallel round (this session)
+
+Workstreams C, D and E were started at the same time in separate worktrees, with identical rules:
+- specification only;
+- verification scripts with `OMP_NUM_THREADS=1`;
+- no edits to shared files.
+
+Their results, wall times and integration commits are recorded in §6 when they are merged.
+
+## 6. Integration record
+
+*(Filled in by the integration authority as each workstream is merged.)*
