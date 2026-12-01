@@ -1,0 +1,699 @@
+# TWISTED GENETICS — DSP-LAB
+## M2.2 Acceptance Transition, M2.3 Implementation and Accelerated Parallel Development
+
+**Issued by:** ChatGPT — Independent Engineering Authority  
+**Repository:** https://github.com/TwistedGenetics/DSP-Lab  
+**Authority:** Product-owner instruction to proceed
+
+---
+
+## 1. Latest engineering checkpoint
+
+The independent reviewer has examined the latest submitted engineering reports, parallel development integration record and GitHub Actions outcomes.
+
+Previously reviewed development head:
+
+`c52e4347eb34c1ef216b6b1fc43cb86bccfd2d6c`
+
+Development branch:
+
+`development/m2-advanced`
+
+The branch was 98 commits ahead of main.
+
+The submitted M2.2 evidence includes:
+
+- 14/14 statistical acceptance criteria passed.
+- 10/10 required mutations exposed.
+- 1,001 pytest tests passed on each of three platforms.
+- Four strict expected failures.
+- 146/146 laboratory validation cases passed.
+- 1,291 compatible cross-platform measurement checks.
+- Frozen configuration 7.0.0 preserved.
+- Proposed immutable M2.2 baseline.
+- Completed first parallel research round for M2.4, M2.5 and M2.6.
+
+GitHub Actions run 46758461987 was independently checked and its job outcomes confirmed.
+
+The objective is now to close M2.2 within its validated scope and progress towards the measurement capabilities required by Twisted Genetics products.
+
+## 2. Engineering decisions
+
+| Item | Direction |
+|---|---|
+| M2.2 statistical evidence | Accepted for bounded final acceptance review |
+| M2.2 mutation requirements | Submitted coverage satisfies the agreed classification and mathematical-contract approach |
+| Narrow-band defect F-M2.2-C1 | Retain as an open, scope-restricted defect |
+| M2.1 comparator findings | Targeted corrections authorised |
+| Configuration 7.0.0 | Preserve immutable candidate pending final gate verification |
+| M2.3 aliasing | Prepare and commence controlled production implementation following the transition checkpoint |
+| M2.4 resampling | Continue parallel research and independent reference development |
+| M2.5 nonlinear DSP | Continue parallel research and independent reference development |
+| M2.6 oscillator analysis | Continue parallel research and independent reference development |
+| Heritage DSP protection | Mandatory |
+| M3 product integration | Not authorised |
+
+No unrestricted M2.2 corrective cycle is authorised.
+
+## 3. Complete bounded M2.2 acceptance
+
+The proposed M2.2 acceptance scope is:
+
+- Configuration 7.0.0.
+- `impulse.secondary-paths` revision 3.
+- Validated measurement populations.
+- Upper valid frequency of at least 2.5 kHz.
+- Explicit measurement validity restrictions.
+- Documented sensitivity limitations.
+- Documented ambiguity and conditioning limitations.
+
+Before requesting formal acceptance, verify that the measurement-validity gate cannot be silently bypassed by supported reporting and automated acceptance workflows.
+
+Check:
+
+- CLI.
+- Python API acceptance entry points.
+- Report generation.
+- Batch validation.
+- Evidence comparison.
+- Future product validation adapters.
+
+Raw mathematical observations may remain accessible for research, provided that they cannot be represented as unrestricted accepted measurements.
+
+Any result outside the validated scope must clearly indicate that restriction.
+
+Do not represent an uncertain or invalid measurement as PASS.
+
+Provide a concise transition report identifying the exact source and configuration hashes.
+
+Do not rerun the entire statistical programme unless a material algorithm or acceptance-criteria change invalidates the frozen evidence.
+
+## 4. F-M2.2-C1 — Narrow-band limitation
+
+Retain the documented finding that strong secondary arrivals can be missed in narrow-band responses.
+
+The independent engineering direction is to defer the underlying algorithm correction.
+
+The current measurement scope must exclude unsupported bandwidths.
+
+Preserve:
+
+- Failed fixtures.
+- Root-cause analysis.
+- Expected-failure tests.
+- Reference captures.
+- Proposed future corrective approaches.
+
+Do not mark the underlying algorithm defect as corrected simply because a validity gate prevents unsupported acceptance claims.
+
+Future correction will require a separately controlled measurement revision and appropriate independent statistical validation.
+
+Do not allow this finding to delay unrelated aliasing, resampling or oscillator development.
+
+## 5. Correct M2.1 maintenance findings
+
+Authorise targeted corrections for:
+
+### F-M2.1-A1 — Duplicate evidence keys
+
+Reject duplicate JSON keys consistently throughout evidence documents, including nested objects and legacy evidence without manifests.
+
+Ensure that:
+
+- First and subsequent occurrences cannot conceal conflicts.
+- Duplicate fields cannot silently override required metadata.
+- Existing valid evidence remains compatible.
+- Failure diagnostics identify the affected field.
+
+### F-M2.1-A2 — Invalid field types
+
+Ensure malformed evidence is classified as invalid input rather than ordinary numerical disagreement.
+
+Verify:
+
+- Type validation.
+- Exception handling.
+- Stable diagnostic codes.
+- Documented exit codes.
+- Missing or malformed metadata.
+- Unexpected null values.
+- Invalid array and object structures.
+
+Preserve the accepted M2.1 numerical measurement baseline.
+
+These are evidence-handling corrections, not authorisation to redesign the transfer-function analyser.
+
+Run the existing comparator mutation and compatibility tests.
+
+Add targeted regression tests and remove the corresponding expected-failure markers only when the corrections are demonstrated.
+
+## 6. Review and consolidate shared mathematical contracts
+
+Review proposals P1–P13 in:
+
+`docs/MATHEMATICAL_CONTRACTS.md`
+
+Prioritise common contracts needed by M2.3–M2.6.
+
+### Shared error codes
+
+Use common error concepts where the meaning is genuinely identical.
+
+Do not merge codes merely because their names are similar.
+
+Maintain stable, documented error semantics.
+
+### Phase conventions
+
+Define:
+
+- Complex spectral amplitude.
+- Sine and cosine phase conventions.
+- Relative harmonic phase.
+- Phase wrapping.
+- Phase reference.
+- Time origin.
+- Alignment.
+
+Prevent inconsistent conventions between measurement modules.
+
+### Multirate timing
+
+Define consistent input-rate, output-rate and internal-rate sample coordinates.
+
+Use explicit units in all relevant fields.
+
+### Spectral references
+
+Establish common mathematical contracts for:
+
+- Zero-order hold.
+- Linear interpolation.
+- Cubic interpolation.
+- Lagrange interpolation.
+- Windowed-sinc interpolation.
+- Fractional-delay kernels.
+- Spectral folding.
+- Coherent component summation.
+
+### Reference convergence
+
+Do not treat successive numerical differences alone as sufficient evidence of convergence for discontinuous or poorly behaved signals.
+
+Use analytical bounds, certified numerical enclosures or independently justified convergence criteria where applicable.
+
+### Measurement uncertainty
+
+Use uncertainty models corresponding to the actual estimator.
+
+Do not substitute a theoretical lower bound for measured or derived estimator covariance.
+
+Preserve the distinction between estimator efficiency, confidence intervals and measurement accuracy.
+
+### Integration
+
+Record which proposals are:
+
+- Adopted for implementation.
+- Provisional.
+- Rejected.
+- Deferred.
+- Requiring further research.
+
+Resolve the shared reference-library ownership question before multiple production modules implement overlapping mathematical functions.
+
+## 7. Shared independent reference library
+
+Establish a reusable mathematical reference library, with clearly controlled module ownership.
+
+Suggested separation:
+
+- `reference/kernels.py`
+- `reference/series.py`
+- `reference/folding.py`
+- `reference/convergence.py`
+- `reference/phase.py`
+
+These names are provisional and may be adjusted to match the existing architecture.
+
+Requirements:
+
+- Independent from production algorithms.
+- Analytical references where available.
+- Explicit numerical uncertainty.
+- Deterministic fixtures.
+- Documented mathematical conventions.
+- Unit tests.
+- Boundary-condition tests.
+- Mutation tests.
+- Cross-platform validation.
+
+Do not duplicate reference calculations across aliasing, resampling and oscillator modules.
+
+Do not allow a shared defect to invalidate both the production analyser and its supposedly independent reference.
+
+Where practical, verify references through a second mathematically distinct implementation.
+
+## 8. M2.3 — Aliasing implementation
+
+M2.3 is the immediate production-development priority.
+
+Following documented completion of the M2.2 transition checkpoint, commence controlled implementation of the aliasing specification.
+
+Preserve configuration 7.0.0.
+
+Introduce a separate candidate configuration for new measurement functionality.
+
+Do not change the default accepted configuration automatically.
+
+### Stage A — Spectral folding primitives
+
+Implement and verify:
+
+- Nyquist folding.
+- Signed fold direction.
+- Positive and negative frequency representation.
+- Harmonic folding.
+- Inharmonic folding.
+- Frequency collisions.
+- Complex coherent summation.
+- Phase cancellation.
+- Exact boundary handling.
+
+Use independent analytical fixtures.
+
+### Stage B — Spectral component measurement
+
+Implement:
+
+- Coherent spectral measurement.
+- Non-coherent spectral measurement.
+- Leakage estimation.
+- Noise estimation.
+- Frequency uncertainty.
+- Complex amplitude estimation.
+- Component identification.
+- Resolution checks.
+
+Explicitly distinguish measured spectral components from inferred physical causes.
+
+### Stage C — Aliasing identification
+
+Support:
+
+- Known intended components.
+- Expected folded components.
+- Measured folded components.
+- Unresolved spectral collisions.
+- Identifiable alias power.
+- Alias-to-signal ratio.
+- Reference uncertainty.
+- Measurement validity.
+
+Do not classify every unexplained spectral component as aliasing.
+
+### Stage D — Oscillator reference cases
+
+Develop independent references for:
+
+- Sine.
+- Sawtooth.
+- Square.
+- Pulse.
+- Triangle.
+- Band-limited additive synthesis.
+- Wavetable oscillators.
+- Discontinuous oscillator transitions.
+
+Include deliberately defective implementations.
+
+### Stage E — Nonlinear and modulation reference cases
+
+Support initial validation fixtures for:
+
+- Hard clipping.
+- Soft clipping.
+- Polynomial waveshaping.
+- Saturation.
+- FM.
+- PM.
+- Oversampled processing.
+
+Preserve the milestone boundaries with M2.5 and M2.6.
+
+### Stage F — Acceptance
+
+Prepare:
+
+- Mathematical validation.
+- Independent reference comparisons.
+- Mutation verification.
+- Statistical criteria.
+- Cross-platform validation.
+- Configuration provenance.
+- Performance measurements.
+- Known limitations.
+- Reproduction instructions.
+
+Use fresh held-out populations where required.
+
+Do not self-certify final acceptance.
+
+## 9. Parallel M2.4 — Resampling
+
+Continue the work already delivered by the parallel research team.
+
+Investigate the three recorded failed research checks:
+
+- ZL-3.
+- FD-4a.
+- FD-5.
+
+Retain the original failures and their explanations.
+
+Develop independent reference utilities and deterministic fixtures for:
+
+- Rational-rate conversion.
+- Interpolation.
+- Decimation.
+- Polyphase processing.
+- Fractional delay.
+- Passband ripple.
+- Stopband rejection.
+- Spectral imaging.
+- Aliasing.
+- Time alignment.
+- Group delay.
+- Reconstruction accuracy.
+
+Coordinate shared kernel ownership with M2.3.
+
+Where a component is independently implementable without relying on an unaccepted analyser, prepare it in an isolated worktree with its own tests.
+
+Submit the production module boundary and acceptance specification before integration.
+
+## 10. Parallel M2.5 — Nonlinear DSP
+
+Continue the nonlinear measurement research programme.
+
+Prioritise:
+
+- THD.
+- THD+N.
+- Intermodulation distortion.
+- Harmonic amplitude and phase.
+- Static transfer curves.
+- Gain compression.
+- Clipping.
+- Saturation.
+- Waveshaping.
+- Oversampling.
+- Antiderivative antialiasing.
+
+Establish exact analytical references for polynomial and other tractable nonlinearities.
+
+For nonlinearities with discontinuities or kinks, quantify reference convergence uncertainty appropriately.
+
+Do not assume a high oversampling factor automatically produces a sufficiently accurate reference.
+
+Coordinate alias-related measurements with M2.3.
+
+Maintain the distinction between intentional distortion and unintended processing defects.
+
+## 11. Parallel M2.6 — Oscillator analysis
+
+Continue the oscillator research programme.
+
+Prioritise:
+
+- Frequency accuracy.
+- Phase accuracy.
+- Pitch tracking.
+- Harmonic consistency.
+- Spectral stability.
+- Band limitation.
+- Wavetable interpolation.
+- Wavetable morphing.
+- FM and PM.
+- Oscillator synchronisation.
+- Modulation discontinuities.
+- Numerical stability.
+- Reference convergence.
+
+Investigate the reported estimator efficiency findings.
+
+Do not change the accepted M1 frequency estimator without a separately controlled engineering justification.
+
+Develop independent references for:
+
+- Analytical oscillators.
+- Additive synthesis.
+- Bessel-function FM.
+- Band-limited waveforms.
+- Fractional phase increments.
+- Known phase and frequency deviations.
+
+Prepare fixtures relevant to perceived digital harshness without presuming its cause.
+
+## 12. Begin additional independent research
+
+Where genuine concurrent capacity remains available, prepare bounded research specifications for:
+
+- M2.7 stereo analysis.
+- M2.8 dynamics processing.
+- M2.9 reverberation.
+- M2.10 measurement uncertainty.
+
+Do not distract resources from M2.3–M2.6.
+
+Do not begin unauthorised production implementations.
+
+The purpose is to identify dependencies and prepare references so future milestones do not start from zero.
+
+## 13. Heritage DSP protection
+
+The owner-approved Heritage DSP Protection Policy remains mandatory.
+
+Maintain four validation profiles:
+
+1. Reference / High Fidelity.
+2. Heritage / 8-bit.
+3. Heritage / Vintage Sampler.
+4. Creative / Character.
+
+Measurements remain objective.
+
+Acceptance criteria depend on the intended processing behaviour.
+
+Do not automatically classify the following as defects:
+
+- Intentional aliasing.
+- Quantisation noise.
+- Spectral imaging.
+- Vintage interpolation.
+- Limited bandwidth.
+- Characteristic saturation.
+- Deliberate historical hardware inconsistencies.
+
+Preserve the distinction between:
+
+- Measured characteristic.
+- Intended behaviour.
+- Historically verified behaviour.
+- Unverified emulation behaviour.
+- Engineering defect.
+
+Paula now has 152 reference audio renders protecting its heritage engines.
+
+Future DSP-Lab product validation should incorporate this established regression evidence through separately authorised integration.
+
+Do not access or modify Paula or other product repositories as part of this task.
+
+## 14. Local Windows computing environment
+
+The owner intends to configure a Windows i9 computer with 64 GB RAM.
+
+Continue preparing the optional local validation environment.
+
+Reference:
+
+`docs/governance/LOCAL_COMPUTE_ENVIRONMENT.md`
+
+Ensure the setup instructions identify:
+
+- Exact supported Python version.
+- Dependency locks.
+- Repository checkout.
+- Source commit.
+- Configuration hashes.
+- Initial validation.
+- Statistical worker settings.
+- Numerical library thread settings.
+- Memory and storage requirements.
+- Evidence output locations.
+- Reproduction commands.
+
+Prepare scaling benchmarks for:
+
+- 1 worker.
+- 2 workers.
+- 4 workers.
+- 6 workers.
+- 8 workers.
+
+Higher worker counts may be evaluated after the actual CPU and memory utilisation are known.
+
+Prevent BLAS and FFT thread oversubscription.
+
+Use identical input archives when benchmarking worker scaling.
+
+Verify output equivalence independently of runtime.
+
+Do not assume the owner's computer has been configured.
+
+Do not connect a persistent self-hosted runner to the public repository.
+
+## 15. Evidence storage
+
+Implement the agreed tiered storage policy.
+
+Retain permanent compact fixtures and metadata within Git.
+
+Use approved external storage or release assets for large reference archives.
+
+The owner's Windows workstation may serve as a secondary evidence archive.
+
+Preserve:
+
+- Capture digests.
+- Source hashes.
+- Configuration hashes.
+- Manifest hashes.
+- Numerical references.
+- Failed-case evidence.
+- Statistical summaries.
+- Environment information.
+
+Never discard irreplaceable held-out inputs solely to reduce storage use.
+
+Do not silently replace exact reference archives with regenerated approximations.
+
+## 16. Parallel development management
+
+The first parallel round demonstrated useful results.
+
+Continue with controlled worktrees and clear module ownership.
+
+Assign separate responsibilities for:
+
+- M2.3 production implementation.
+- M2.4 independent reference development.
+- M2.5 independent reference development.
+- M2.6 independent reference development.
+- Shared mathematical infrastructure.
+- Statistical validation.
+- Integration.
+
+Avoid overlapping edits to shared files.
+
+Use one integration authority.
+
+Keep Git hooks and security checks enabled.
+
+Do not bypass permission controls.
+
+Measure:
+
+- Active agent effort.
+- Elapsed execution time.
+- Integration overhead.
+- Test execution time.
+- Resource contention.
+- Failed and repeated work.
+
+Do not present the sum of concurrent agent times as a proven sequential development baseline.
+
+## 17. Engineering review efficiency
+
+Continue using tiered review checkpoints.
+
+Routine reversible implementation decisions may proceed within authorised scope.
+
+Do not halt every workstream for an unrelated minor decision.
+
+Escalate when:
+
+- Mathematical contracts conflict.
+- Accepted baselines change.
+- Measurement validity is compromised.
+- Reference independence is threatened.
+- New significant defects are identified.
+- Frozen acceptance evidence becomes invalid.
+- Product integration is requested.
+- Final acceptance is required.
+
+Keep canonical documentation current.
+
+Avoid duplicating lengthy reports unnecessarily.
+
+## 18. Repository governance
+
+Outstanding owner actions remain:
+
+- Main branch protection.
+- Required CI checks.
+- Force-push prevention.
+- Branch deletion prevention.
+- M2.1 immutable baseline tag.
+- M2.2 baseline tag following acceptance.
+- Dependency graph and Dependabot verification.
+
+Prepare concise instructions where required.
+
+Do not change repository settings or visibility without authorisation.
+
+Do not merge into main without the established acceptance and owner approval.
+
+## 19. Immediate execution order
+
+1. Confirm latest repository state.
+2. Verify M2.2 validity-gate enforcement.
+3. Prepare bounded M2.2 acceptance transition.
+4. Correct the two M2.1 comparator findings.
+5. Consolidate shared mathematical contracts.
+6. Establish reference-library ownership.
+7. Commence controlled M2.3 implementation.
+8. Continue M2.4–M2.6 independent workstreams.
+9. Execute targeted and integrated validation.
+10. Prepare local Windows benchmark readiness.
+11. Publish meaningful implementation checkpoints.
+
+Do not return only another research roadmap.
+
+Produce actual authorised implementation and verification work.
+
+## 20. Required next report
+
+Provide one consolidated report containing:
+
+- Exact source commits.
+- M2.2 acceptance readiness.
+- M2.1 maintenance corrections.
+- Adopted and pending mathematical contracts.
+- M2.3 implementation progress.
+- M2.4–M2.6 parallel progress.
+- Actual test results.
+- Outstanding failures.
+- Cross-platform results.
+- Measured performance.
+- Local computing readiness.
+- Known limitations.
+- Remaining decisions.
+
+Clearly distinguish completed production implementation from research scripts and specifications.
+
+Stop before final configuration promotion, main-branch merging or product integration.
+
+**The primary objective is now to deliver useful, independently validated aliasing measurements while advancing resampling, nonlinear DSP and oscillator analysis in parallel.**
+
+**Claude implements. ChatGPT independently verifies. The product owner retains final approval authority.**

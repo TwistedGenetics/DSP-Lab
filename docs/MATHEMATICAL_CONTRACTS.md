@@ -1,6 +1,6 @@
 # Shared mathematical contracts (M2.3–M2.6 and later)
 
-**Status: proposed for coordinated review.** This document comes from the owner directive "Accelerated Parallel Research and Development Programme", §5 (`docs/governance/reviews/2026-12-01_15_OWNER_ACCELERATED_PARALLEL_PROGRAMME.txt`).
+**Status:** C1–C13 proposed 2026-12-01; consolidated with decisions on P1–P13 and new contracts C14–C18 under review document 16 (same day). This document comes from the owner directive "Accelerated Parallel Research and Development Programme", §5 (`docs/governance/reviews/2026-12-01_15_OWNER_ACCELERATED_PARALLEL_PROGRAMME.txt`).
 
 **Purpose.** One set of conventions for every measurement milestone, so that parallel workstreams cannot develop incompatible mathematics.
 
@@ -25,6 +25,7 @@ Each entry carries a status label:
 - **[implemented]** Hz as float64 for reporting; bins as integers on the analysis grid.
 - **[contract]** Frequency *plans*, folds and collision predictions use exact rational arithmetic (`fractions.Fraction` of fs). They are converted to float only for reporting.
   - Folding: f_a = |f − m·fs| with m = round(f/fs). The signed residual r = f − m·fs gives the fold direction (M2.3 §2.2).
+- **[contract, P5]** A plan component is a rational frequency together with its origin label, for example harmonic k, intermodulation product m₁f₁ + m₂f₂, or sideband fc + n·fm. The frequency is the one the device realises, such as the frequency of a phase-accumulator increment, not the nominal frequency. The fold applies to any such frequency.
 - **[contract]** Normalised frequency ν = f/fs ∈ [0, ½] in mathematics. Every report field carries an explicit unit (`_hz`, `_bins`, `_rad_per_sample`).
 
 ## C3. Complex amplitude and phase
@@ -98,6 +99,7 @@ Each entry carries a status label:
   - tail bound where analytic;
   - the declared accuracy ε_ref.
 - **[contract]** A reference is accepted when it is ≥ 20 dB more accurate than the device under test at every reported quantity, and ≥ 10× more accurate than the measurement tolerance (Proposed values, M2.3 §6.4).
+- **[contract, P6]** A convergence record states the **smoothness class** of the integrand or waveform: analytic, C^k, kink or jump. For kinks and jumps, successive differences alone are not accepted. An a-priori tail bound, a closed form or a **certified enclosure** (for example a Taylor–Bernstein bound on a grid) is required. A high oversampling factor is never accepted as accuracy by itself.
 - **[contract]** Production DSP is never its own reference (`CLAUDE.md`). `dsp_lab.reference` imports only NumPy and the standard library; this is enforced by an import test.
 
 ## C11. Configuration metadata
@@ -113,18 +115,85 @@ Each entry carries a status label:
   - Cents = 1200·log₂(f/f_ref) (`reference/analytic.cents`).
   - Every report field name carries its unit.
 
-## C13. Shared primitives and ownership
+## C13. Shared primitives and ownership (decided under review document 16 §§6–7)
 
-| Primitive | Owner (single integration authority) | Users |
-|---|---|---|
-| FFT and window conventions (C1, C5) | existing `analysis/spectrum.py` | all |
-| Fold calculator, exact rational plans (C2) | M2.3 (`reference/aliasing.py` planned) | M2.4–M2.6 |
-| Line estimator with covariance (C3, C8) | M2.3 (`analysis/lines.py` planned) | M2.4–M2.6 |
-| Reference convergence records (C10) | Workstream F | all |
-| Validity, trust and gate (C9) | `runner/measurement_gate.py` | all |
-| Profiles and finding classes | Heritage policy, evaluation layer | M2.3 onward |
+**Two separate implementations.** The *production* primitives live in `dsp_lab.analysis`. The *independent references* live in `dsp_lab.reference`. Each pair must use mathematically distinct derivations, so that one shared defect cannot invalidate both the analyser and its reference.
 
-Workstreams C–E may write **research and verification scripts** (`scripts/research/`) that use these contracts. They must not create parallel production implementations of the shared primitives.
+The rules are enforced by `tests/analytic/test_reference_independence.py`:
+- `reference` imports only NumPy and the standard library;
+- `analysis` never imports `reference`.
+
+| Module | Content | Owner | Users |
+|---|---|---|---|
+| `analysis/spectrum.py` (existing) | FFT, windows (C1, C5) | existing (M1) | all |
+| `analysis/folding.py` (production) | fold, fold direction, rational component plans, coherent collision summation | M2.3 production (integration authority) | M2.3–M2.6 analysers |
+| `analysis/lines.py` (production, planned M2.3 Stage B) | line estimator with covariance | M2.3 production | M2.3–M2.6 analysers |
+| `reference/folding.py` | independent folding by zone reflection, and brute-force sampled-DFT line prediction | shared infrastructure (integration authority) | tests of every milestone |
+| `reference/phase.py` | phase conventions (C3, C17): wrapping, sine/cosine conversion, relative harmonic phase, alignment | shared infrastructure | all |
+| `reference/convergence.py` | convergence records, smoothness classes, certified-bound type (C10) | shared infrastructure | all |
+| `reference/kernels.py` | interpolation and fractional-delay kernel spectra: ZOH, linear, Keys cubic, Lagrange, windowed sinc, Thiran, Farrow (C16) | **M2.4 workstream** | M2.3 (wavetable images), M2.4, M2.6 |
+| `reference/series.py` | Fourier series of oscillator waveforms, step-plus-ramp, Bessel J_n and Jacobi–Anger, phase-accumulator arithmetic | **M2.6 workstream** | M2.3 (oscillator and FM fixtures), M2.6 |
+| `reference/nonlinear.py` | Chebyshev expansions, closed-form clip harmonics, quantiser staircase, periodic quadrature of smooth nonlinearities, two-tone IMD combinatorics | **M2.5 workstream** | M2.3 (nonlinear fixtures), M2.5 |
+| `reference/analytic.py`, `reference/transfer.py` (existing) | M1 and M2.1 references | existing | unchanged |
+| validity, trust and gate (C9) | `runner/measurement_gate.py` | integration authority | all |
+| profiles and finding classes | evaluation layer (Heritage policy) | integration authority | M2.3 onward |
+
+**Ownership rules.**
+- A module's owner is the only writer.
+- Other workstreams request additions through the integration authority.
+- Every reference function carries:
+  - its convention (C3, C17);
+  - its exactness: *exact*, *certified bound* or *converged with record* (C10);
+  - unit tests, boundary tests and a mutation test;
+  - where practical, a check against a second, mathematically distinct computation in its tests.
+
+M2.3 plan R2's `reference/aliasing.py` is replaced by `folding.py`, `kernels.py`, `series.py` and `nonlinear.py`.
+
+## C14. Discontinuity sampling convention (adopted, from P7)
+
+A reference waveform sampled exactly at a jump takes the **half-jump value** (the mean of the one-sided limits). Its sampled spectrum then equals the folded Fourier series at O(M⁻²) when the jumps lie on the sampling grid; verified in `scripts/research/m2_6/trivial_waveform_series.py` (V-TW-3). A device's own convention is declared and modelled, never assumed. Fixtures choose frequencies so that no sample falls on a jump unless the convention itself is under test.
+
+## C15. Multirate time coordinates (adopted, from P4 and doc 16 §6)
+
+| Coordinate | Symbol | Unit suffix | Definition |
+|---|---|---|---|
+| input-rate sample | n_in | `_in_samples` | index at fs_in; time t = n_in / fs_in |
+| output-rate sample | n_out | `_out_samples` | index at fs_out; time t = n_out / fs_out |
+| internal (high-rate) sample | n_hi | `_high_rate_samples` | index at L·fs_in for an L/M converter |
+| seconds | t | `_s` | common physical time |
+
+- **Common time origin:** output sample n_out sits at input time n_out·M/L input samples (t = 0 is input sample 0).
+- **Delay:** the latency of a converter is reported in seconds and in the coordinate of the measurement, never as a bare number.
+- **Alignment model:** gain g and delay τ (in seconds) such that y(t) ≈ g·x(t − τ), fitted on declared components. *Provisional:* the estimator is defined in M2.4 Stage A.
+
+## C16. Spectral reference kernels and folding (adopted; implementations owned as in C13)
+
+| Reference | Contract |
+|---|---|
+| Zero-order hold, hold factor Q | continuous: H(f) = sinc(f/f_hold) e^{−jπ f/f_hold}. Discrete hold of a sampled table: the exact discrete form, where the continuous form errs by up to 10.2 dB at Q = 2 (M2.4 ZL-4) |
+| Linear interpolation | triangle kernel, H(ν) = sinc²(ν) on the table grid; images at multiples of the table rate |
+| Cubic (Keys, parameter a) | Park–Schowengerdt closed form (verified to 2.6 × 10⁻¹⁴ against quadrature, M2.6 V-WT-2; a = −0.5, −0.75, −1 in M2.4 KS-1) |
+| Lagrange (order N) | closed-form coefficients; error slope N+1 (M2.4 FD-1/FD-2) |
+| Windowed sinc | taps given; response by direct summation of the taps (exact); band figures by a certified bound (C10) |
+| Fractional delay (Thiran, Farrow) | Thiran closed form equals the exact rational solution (M2.4 FD-4x); Farrow in the centred variable (FD-5x) |
+| Folding | C2: f_a = \|f − m·fs\|, m = round(f/fs) with ties up; signed residual r gives the direction |
+| Coherent summation | C3: a component (A/2)e^{jφ} contributes s if r > 0 and its conjugate if r < 0. At f_a = 0 or fs/2 the line is real and receives A·cos φ. Lines at one f_a add as complex numbers (never as powers) |
+
+## C17. Phase conventions (adopted, from P3 and doc 16 §6)
+
+- **Complex spectral amplitude:** c in x(t) = Re{c·e^{j2πft}} (C3, cosine phase; |c| is the peak amplitude).
+- **Sine phase** (M1 harmonic fit): A·sin(2πft + φ_sin) with φ_sin = arg c + π/2. Fields state `phase_convention`.
+- **Wrapping:** phases are reported wrapped to (−π, π]. Unwrapped phase appears only in named fields (`_unwrapped_rad`) with its unwrapping rule.
+- **Phase reference:** t = 0 is the first sample of the analysed frame after declared settling (C3). Under multirate it is the common origin of C15.
+- **Relative harmonic (shape) phase:** ψ_k = arg c_k − k·arg c_1 (cosine phase), wrapped. It is invariant to time shift. For a memoryless device driven by a cosine it is 0 or π. In sine phase the same quantity carries an offset (k−1)π/2. The two are never mixed (field `relative_phase_cos_rad`).
+- **Alignment:** C15.
+
+## C18. Uncertainty from the actual estimator (adopted, from P8)
+
+- Intervals use the covariance of the estimator actually used: analytic, sandwich or bootstrap, as stated.
+- The Cramér–Rao bound is reported as an **efficiency ratio**, var/CRB. It is never substituted for the estimator covariance. The Hann-weighted M1 frequency fit has var/CRB ≈ 2.3–2.6, so a CRB interval would cover only about 78–80 % (M2.6 V-CRB-3/4).
+- Efficiency, confidence interval and measurement accuracy are separate fields.
+- The M1 frequency estimator is **not** changed by this contract. A change needs separate engineering justification.
 
 ## Open items
 
@@ -132,7 +201,35 @@ Workstreams C–E may write **research and verification scripts** (`scripts/rese
 - **[open]** The degrees of freedom of the reference-based noise estimate in coloured noise.
 - **[open]** Uncertainty-budget structure (M2.10).
 
-## Pending proposals from workstreams C–E (first parallel round; for coordinated review, NOT adopted)
+## Decisions on P1–P13 (review document 16 §6, consolidated by the integration authority)
+
+| # | Decision | Where |
+|---|---|---|
+| P1 | **Adopted.** `REFERENCE_NOT_CONVERGED` is shared, because the meaning is identical: a numerical reference failed its declared convergence or bound criterion. **Provisional:** `RESOLUTION_INSUFFICIENT` is shared only with the definition "components closer than the declared minimum separation of the estimator in use"; a milestone with a different meaning keeps its own code | C9 registry below |
+| P2 | **Adopted** as a mechanism: one registry, shared codes only where the meaning is identical, prefixed codes (`RESAMPLE_*`, `OSC_*`, M2.5) where it is milestone-specific. Each code is **provisional** until its milestone implements it | registry below |
+| P3 | **Adopted** | C17 |
+| P4 | **Adopted** (time coordinates); alignment estimator **provisional** | C15 |
+| P5 | Device-realised rational frequency and folding of integer combinations m₁f₁ + m₂f₂: **adopted** (C2, `analysis/folding.py`). Residue-class rule: **rejected as a shared contract**, retained as an M2.4 planning rule | C2; M2.4 plan |
+| P6 | **Adopted.** Successive differences alone never establish convergence for kinks or jumps; an a-priori tail bound, a closed form or a certified enclosure is required | C10 |
+| P7 | **Adopted** | C14 |
+| P8 | **Adopted** | C18 |
+| P9 | **Adopted** | C12, C15 |
+| P10 | **Requires further research** (depends on the M2.5 time-variance test) | M2.5 |
+| P11 | **Adopted:** ownership split | C13 |
+| P12 | **Adopted** as a reference-library implementation rule | C13 |
+| P13 | **Adopted** as a testing convention: line checks are per line and relative to each line's level | C13 |
+
+**Deferred:** none, except P10 as noted.
+
+**C9 code registry (provisional until implemented):**
+- shared: `REFERENCE_NOT_CONVERGED`, `RESOLUTION_INSUFFICIENT` (definition above), `PROFILE_UNDEFINED`;
+- M2.3: `ALIAS_PLAN_INFEASIBLE`;
+- M2.4: `RESAMPLE_RATIO_INVALID`, `RESAMPLE_PLAN_INFEASIBLE`, `RESAMPLE_PHASE_COVERAGE_INSUFFICIENT`, `RESAMPLE_RATIO_UNDETERMINED`;
+- M2.5 and M2.6: as listed in their plans, prefixed.
+
+Statuses: `collision_unresolved`, `not_identifiable`, `black_box_anomaly`, `below_noise_floor`, `time_variance_exceeds_frame`, `reference_limited`.
+
+## Pending proposals from workstreams C–E (first parallel round; for coordinated review, NOT adopted) — superseded by the decisions above
 
 These are the contract changes proposed in `docs/M2_4_IMPLEMENTATION_PLAN.md` (R17), `docs/M2_5_IMPLEMENTATION_PLAN.md` (N17) and `docs/M2_6_IMPLEMENTATION_PLAN.md` (R19). The integration authority consolidated them without adopting any. Where workstreams agree, the table says so. None takes effect until the independent reviewer and the owner have seen it.
 

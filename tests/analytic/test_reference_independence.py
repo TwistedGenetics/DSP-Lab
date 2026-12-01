@@ -24,3 +24,23 @@ def test_reference_modules_do_not_import_analyzers():
     for f in files:
         for name in _imports(f):
             assert not name.startswith(FORBIDDEN), f"{f.name} imports {name}"
+
+
+ANALYSIS_DIR = REF_DIR.parent / "analysis"
+
+
+def test_reference_modules_use_only_numpy_and_the_standard_library():
+    """C13 (review document 16 §7): the reference library uses NumPy and the standard library only; SciPy may be used
+    in tests as a second, independent check, never inside a reference."""
+    files = sorted(REF_DIR.glob("*.py"))
+    for f in files:
+        for name in _imports(f):
+            assert not name.startswith("scipy"), f"{f.name} imports {name}"
+
+
+def test_production_analysis_does_not_import_the_reference_library():
+    """C13: a production analyser never imports its independent reference, so one shared defect cannot invalidate
+    both."""
+    for f in sorted(ANALYSIS_DIR.glob("*.py")):
+        for name in _imports(f):
+            assert not name.startswith("dsp_lab.reference"), f"{f.name} imports {name}"
