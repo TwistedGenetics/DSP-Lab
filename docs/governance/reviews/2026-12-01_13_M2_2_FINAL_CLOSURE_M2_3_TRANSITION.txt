@@ -1,0 +1,760 @@
+# TWISTED GENETICS — DSP-LAB
+## M2.2 Final Closure and M2.3 Aliasing Development Transition
+
+**Issued by:** ChatGPT — Independent Engineering Authority  
+**Date:** 1 December 2026  
+**Repository:** https://github.com/TwistedGenetics/DSP-Lab  
+**Branch:** `development/m2-advanced`
+
+---
+
+## 1. Independent engineering review decision
+
+The independent reviewer has examined:
+
+- M2_2_CYCLE3_CORRECTIVE_REPORT.md
+- M2_2_CYCLE3_STATISTICAL_VALIDATION.md
+- M2_2_FINAL_ACCEPTANCE_PACKAGE.md
+- M2_2_PERFORMANCE_REPORT.md
+- M2_2_MUTATION_VALIDATION.md
+- M2_3_IMPLEMENTATION_PLAN.md, revision 2
+- Regression CI run 46722330717.
+- Full statistical CI run 46722330710.
+
+The CI job outcomes have been independently confirmed.
+
+The submitted evidence establishes substantial progress:
+
+- All 14 pre-registered statistical acceptance criteria passed.
+- Previous LOC-1 localisation efficiency failure resolved.
+- Trusted false-positive rate of 2/4000 responses.
+- One-sided 95% upper confidence bound of 0.157%.
+- Multi-arrival association of 207/207 reference arrivals.
+- Seven of ten required mutations exposed.
+- Substantial reduction in worst-case processing time.
+- Identical-input analysis across three operating systems.
+- No reported classification or verdict differences across 7,174 captures per platform.
+- Accepted historical measurement baselines preserved.
+- M2.3 mathematical specification substantially improved.
+
+The independent engineering direction is to complete targeted closure rather than undertake another unrestricted M2.2 corrective cycle.
+
+Formal acceptance remains subject to the final verification package.
+
+## 2. Establish the current baseline
+
+Confirm the latest repository state.
+
+Previously reviewed identifiers:
+
+- Main: `0195b443905586cc323fb379f30aa9e3769931aa`
+- M2.2 cycle-3 freeze: `adfe0c2`
+- Held-out result commit: `0616867`
+- Configuration: 7.0.0
+- Method: `impulse.secondary-paths`, revision 3
+- Configuration SHA-256:
+
+`c0db2209bba1ad3f3a6518cfc87594f0fdb0b39d503330378bcf1edd9ea26016`
+
+The development branch was 68 commits ahead of main.
+
+Confirm any subsequent changes before continuing.
+
+Preserve all accepted and frozen historical configurations, source baselines and statistical evidence.
+
+## 3. Engineering decision register
+
+| Decision | Direction |
+|---|---|
+| M2.1 maintenance | Complete final targeted verification package |
+| M2.2 LOC-1 | Submitted corrective evidence accepted for closure review |
+| M2.2 FP-5 | Statistical claim supported for the tested generator population |
+| Revision 3 weighted estimation | Approved as the proposed M2.2 implementation |
+| Configuration 7.0.0 | Preserve unchanged pending final approval |
+| Remaining three mutations | Targeted mathematical verification |
+| Additional full corrective cycle | Not authorised without demonstrated necessity |
+| Remaining sensitivity limitations | Acceptable in principle with enforceable scope restrictions |
+| Runtime budget | Adopt provisional engineering targets |
+| Reference capture retention | Implement an appropriate evidence-retention policy |
+| M2.3 specification | Final readiness review and implementation preparation |
+| M2.3 production implementation | Requires separate acceptance and authorisation |
+| M3 product integration | Not authorised |
+
+## 4. Close the three remaining mutation tests
+
+The previous requirement to demonstrate that every mutation changes the final detector classification is unnecessarily restrictive where a mutation directly corrupts an independently meaningful mathematical intermediate result.
+
+A mutation may therefore be exposed at an appropriate lower mathematical level, provided that:
+
+- The observable is part of the analyser's documented mathematical contract.
+- The expected value is independently derived.
+- The correct implementation satisfies that contract.
+- The mutant violates it.
+- The difference is materially meaningful.
+- The test is deterministic and reproducible.
+
+Do not accept a test that merely demonstrates that a variable changed.
+
+The remaining mutations are:
+
+- `ignore_amplitude`
+- `ignore_delay`
+- `ignore_M`
+
+### 4.1 Amplitude uncertainty
+
+Investigate the c₀ contribution to the measured mismatch model.
+
+Construct an independent fixture where amplitude mismatch is known analytically.
+
+Verify:
+
+- Correct basis evaluation.
+- Expected coefficient magnitude and sign.
+- Coefficient uncertainty.
+- Propagated mismatch contribution.
+- Resulting uncertainty envelope.
+- Interaction with higher-order terms.
+
+The correct analyser must reproduce an independently calculated expected contribution.
+
+The mutation must omit or incorrectly alter that contribution.
+
+Where other terms compensate at the final classification level, document that behaviour explicitly.
+
+Do not claim classification sensitivity where only mathematical intermediate sensitivity has been demonstrated.
+
+### 4.2 Delay uncertainty
+
+Investigate the c₁ contribution associated with delay mismatch.
+
+Use analytically defined fractional-delay and asymmetric composite-arrival fixtures.
+
+Verify:
+
+- Kernel derivative.
+- Derivative sign.
+- Delay coefficient.
+- Expected scaling.
+- Uncertainty contribution.
+- Propagated mismatch envelope.
+- Behaviour for positive and negative fractional delay.
+
+The test must demonstrate that ignoring delay uncertainty violates the documented mathematical model.
+
+Where the final classification remains unchanged because higher-order terms compensate, preserve that observation.
+
+### 4.3 Spectral mask M
+
+Construct a deterministic test with a deliberately extensive spectral mask and an independently calculated masked kernel.
+
+Verify the documented combined kernel:
+
+`K = M · W`
+
+Test:
+
+- Fully active frequency bins.
+- Inactive frequency bins.
+- Contiguous missing bands.
+- Discontinuous masks.
+- Deep spectral notches.
+- Asymmetric supported bands where applicable.
+- Combined regularisation and masking.
+
+Verify the kernel spectrum, impulse representation and applicable normalisation.
+
+The `ignore_M` mutation must fail the mathematical kernel contract.
+
+Where practical, include an end-to-end detector fixture with an observable classification difference.
+
+However, a mathematically demonstrated violation of the required kernel model is sufficient for this targeted verification requirement.
+
+### 4.4 Mutation closure report
+
+For all ten mutations, record:
+
+- Mutated mathematical operation.
+- Independent expected result.
+- Correct implementation result.
+- Mutant result.
+- Observable used.
+- Test identifier.
+- Whether sensitivity is demonstrated at the classification level or mathematical contract level.
+- Remaining limitations.
+
+Preserve previous unsuccessful mutation fixtures.
+
+Do not rewrite historical results.
+
+The objective is meaningful verification of all ten required mathematical failure modes, not an artificial 100% score.
+
+## 5. Final M2.1 maintenance verification
+
+Complete the final targeted closure package for V-1 and V-2.
+
+### V-1 — Transfer-function diagnostics
+
+Verify:
+
+- Stable error codes.
+- Correct diagnostic precedence.
+- Accurate validity-mask counts.
+- Multiple-cause reporting.
+- Appropriate non-stationarity classification.
+- Appropriate low-coherence classification.
+- Appropriate low-SNR classification.
+- Preservation of valid numerical estimates.
+
+Retain the reported 16/16 bitwise-equivalent valid estimates.
+
+### V-2 — Evidence comparator
+
+Verify:
+
+- Method metadata consistency.
+- Duplicate-key rejection.
+- Manifest integrity.
+- Configuration consistency.
+- Legacy evidence compatibility.
+- CRLF normalisation.
+- Rejection of substantive content changes.
+
+Retain all 28 injected evidence-defect scenarios.
+
+Ensure all previously accepted measurement outputs remain unchanged within their documented compatibility contracts.
+
+Do not reopen the accepted M2.1 milestone.
+
+Submit a targeted maintenance acceptance addendum.
+
+## 6. Acceptable bounded M2.2 limitations
+
+The following limitations may be retained for M2.2, subject to appropriate documentation and enforceable measurement-validity restrictions.
+
+### LIM-86 — Dispersive main-path sensitivity
+
+The detector may fail to identify weak genuine secondary arrivals near dispersive or resonant main responses.
+
+This is acceptable as a documented sensitivity limitation provided that:
+
+- Absence of a detected arrival is not represented as proof that no arrival exists.
+- The measurement identifies restricted sensitivity where supported by the evidence.
+- Applicable noise and mismatch thresholds remain visible.
+- The analyser does not produce an unjustified product acceptance verdict from an uncertain negative result.
+
+### LIM-88 — Truncated FIR and asymmetric mirror cases
+
+Symmetry is not proof of physical causation.
+
+Where truncated FIR responses and genuine secondary paths cannot be reliably distinguished:
+
+- Preserve ambiguous or untrusted classifications.
+- Document the relevant failure cases.
+- Restrict physical-cause claims.
+- Do not represent a possible filter feature as a confirmed physical echo.
+
+Where the existing implementation produces a trusted false arrival under a known limitation, document the affected measurement scope clearly.
+
+Determine whether an explicit validity warning can be added without altering the frozen measurement algorithm.
+
+### LIM-90 — Convergence limitation
+
+The analyser can reach its iteration limit on difficult resonant responses.
+
+Such results must not be represented as fully converged trusted measurements.
+
+Verify that:
+
+- Iteration-limit conditions are visible.
+- Non-convergence is reported.
+- Incomplete optimisation cannot silently produce an unrestricted trusted result.
+- Downstream automated acceptance cannot interpret an invalid measurement as a pass.
+
+### LIM-93 — Ill-conditioned arrival pairs
+
+Preserve the documented numerical differences associated with ill-conditioned, untrusted arrival pairs.
+
+Do not require bitwise equivalence for estimates already declared unreliable.
+
+Verify that trusted classifications remain consistent and that numerical instability is not concealed.
+
+### LIM-94 — Cross-machine capture generation
+
+The same seed does not guarantee bit-identical floating-point stimulus generation across different processors or mathematical libraries.
+
+Accept this distinction provided that:
+
+- Identical-input analyser testing is retained.
+- Input digests remain mandatory.
+- Different generated captures are not falsely described as identical.
+- Stored reference captures remain available where exact reproduction is required.
+
+## 7. Clarify statistical interpretation
+
+Preserve the successful cycle-3 held-out evidence.
+
+The reported result of 2/4000 trusted false-positive responses supports the pre-registered claim that the false-positive rate is below 1% for the tested generator population.
+
+It does not establish universal performance across every audio device or response class.
+
+Document:
+
+- Generator population.
+- Device families.
+- Noise distributions.
+- Tested bandwidths.
+- Sample sizes.
+- Statistical assumptions.
+- Confidence intervals.
+- Conditional detection limitations.
+- Ambiguous and untrusted report rates.
+
+The 9% overall untrusted or ambiguous reporting rate, and the approximately 26% rate for minimum-phase FIR responses, must remain visible.
+
+Do not conceal these observations behind the trusted false-positive result.
+
+No further formal held-out cycle is required solely to improve already passing numerical results.
+
+## 8. Provisional performance budgets
+
+Adopt the submitted performance proposal as an initial engineering planning budget, not a universal guarantee.
+
+| Measurement | Provisional target |
+|---|---|
+| Typical individual analysis | Median ≤ 1 second |
+| Dense or resonant responses | Representative p99 ≤ 10 seconds |
+| Difficult individual analysis | Proposed 60-second execution safeguard |
+| Approximately 7,000 statistical captures | ≤ 30 minutes on the specified two-core reference workload |
+
+Record:
+
+- Reference hardware.
+- Interpreter version.
+- Numerical library versions.
+- Worker count.
+- Capture lengths.
+- Frequency-bin counts.
+- Memory consumption.
+
+The current 21.3-second high-Q reference result is acceptable as an offline measurement limitation.
+
+Do not initiate another extensive optimisation programme unless future product workloads demonstrate a practical need.
+
+A runtime safeguard must report incomplete or unavailable measurement results accurately.
+
+Do not use wall-clock-dependent execution behaviour to make accepted deterministic measurements differ silently across platforms.
+
+Where possible, implement the runtime guard at the orchestration layer rather than changing the numerical analyser.
+
+## 9. Reference evidence-retention policy
+
+The complete statistical capture archives are approximately 668 MB each.
+
+Avoid committing large binary archives repeatedly into ordinary Git history.
+
+Establish a tiered evidence-retention policy.
+
+### Permanent Git evidence
+
+Retain:
+
+- Source commits.
+- Configuration hashes.
+- Generator specifications.
+- Reference seed identifiers.
+- Ground-truth metadata.
+- Per-capture SHA-256 digests.
+- Acceptance criteria.
+- Statistical summaries.
+- Failed-case metadata.
+- Reproduction instructions.
+
+### Essential permanent numerical fixtures
+
+Retain compact lossless reference inputs for:
+
+- Failed held-out cases.
+- Boundary cases.
+- Mutation counterexamples.
+- Numerical instability cases.
+- Representative calibration cases.
+- Cases that cannot be regenerated bit-identically.
+
+### Large capture archives
+
+Investigate appropriate storage through:
+
+- GitHub Actions artifacts.
+- Local engineering storage.
+- Owner-controlled external storage.
+- Other approved archival mechanisms.
+
+Record actual retention periods and costs.
+
+Do not rely solely on expiring CI artifacts for irreplaceable acceptance evidence.
+
+Before disposing of any full reference archive, establish whether exact replay remains possible.
+
+The owner has an available Windows i9 development computer with 64 GB RAM that may later serve as an engineering archive and extended test platform.
+
+Do not assume that this machine has already been configured.
+
+Do not install or configure a self-hosted runner without separate owner authorisation.
+
+## 10. Preserve the frozen cycle-3 implementation
+
+The accepted candidate under review remains:
+
+- Configuration 7.0.0.
+- `impulse.secondary-paths`, revision 3.
+- Freeze commit `adfe0c2`.
+- Held-out result `0616867`.
+
+Targeted tests and documentation may be added without changing the frozen measurement implementation.
+
+If closure work demonstrates that the numerical algorithm itself requires modification:
+
+1. Identify the exact defect.
+2. Explain its significance.
+3. Identify affected evidence.
+4. Request an engineering decision.
+5. Do not silently modify the frozen candidate.
+
+A new statistical cycle is only required if a material implementation or acceptance-criteria change invalidates the existing held-out evidence.
+
+Do not reuse previous held-out data as fresh independent acceptance evidence.
+
+## 11. Prepare the immutable M2.2 baseline
+
+Prepare an M2.2 baseline manifest for final acceptance.
+
+Include:
+
+- Exact source commit.
+- Source tree hash.
+- Configuration 7.0.0 hash.
+- Method revision registry.
+- Frozen acceptance criteria.
+- Statistical result hashes.
+- Test inventory.
+- Reference fixture hashes.
+- CI evidence.
+- Known limitations.
+- Mutation evidence.
+- Performance evidence.
+- Compatibility requirements.
+
+Use the established M2.1 baseline protection methodology.
+
+Do not modify existing M1 or M2.1 baseline manifests.
+
+Propose an appropriate immutable release tag.
+
+Tag creation, configuration promotion and merging remain subject to the established governance process.
+
+## 12. Final M2.2 closure package
+
+Create or update:
+
+`docs/reports/M2_2_TARGETED_CLOSURE_REPORT.md`
+
+The report must provide:
+
+- Results of all three remaining mutation investigations.
+- Final mutation coverage matrix.
+- M2.1 maintenance verification addendum.
+- Accepted-scope recommendations.
+- Known limitations.
+- Proposed runtime policy.
+- Evidence-retention policy.
+- Baseline manifest.
+- Final CI results.
+- Exact reproduction commands.
+- Outstanding owner actions.
+- Explicit final acceptance recommendation.
+
+Also update:
+
+- `docs/reports/M2_2_FINAL_ACCEPTANCE_PACKAGE.md`
+- `docs/LIMITATIONS_REGISTER.md`
+- `docs/MEASUREMENT_MATHEMATICS.md`
+- `docs/MEASUREMENT_CONFIGURATION.md`
+- `docs/M2_IMPLEMENTATION_PLAN.md`
+
+Do not duplicate conflicting sources of truth.
+
+## 13. M2.3 aliasing specification — final readiness
+
+Review revision 2 of:
+
+`docs/M2_3_IMPLEMENTATION_PLAN.md`
+
+The revised plan has addressed the previous mathematical concerns.
+
+Prepare it for implementation authorisation by establishing:
+
+- Final scope.
+- Module boundaries.
+- Independent reference methods.
+- Required fixtures.
+- Numerical algorithms.
+- Statistical validity criteria.
+- Error codes.
+- Configuration requirements.
+- Test architecture.
+- Mutation strategy.
+- Computational complexity.
+- Cross-platform validation.
+- Expected implementation sequence.
+- Proposed acceptance criteria.
+
+The specification must remain distinct from production implementation.
+
+## 14. M2.3 primary measurement capabilities
+
+Prioritise the following future capabilities.
+
+### A. Oscillator aliasing
+
+Measure unwanted folded spectral components in:
+
+- Sawtooth oscillators.
+- Square oscillators.
+- Pulse oscillators.
+- Triangle oscillators.
+- Band-limited oscillators.
+- Wavetable oscillators.
+
+### B. Wavetable interpolation
+
+Investigate the measurement requirements for:
+
+- Nearest-neighbour interpolation.
+- Linear interpolation.
+- Cubic interpolation.
+- Higher-order interpolation.
+- Band-limited interpolation.
+- Frame morphing.
+- Frame transitions.
+- Pitch-dependent harmonic content.
+
+### C. Nonlinear DSP
+
+Establish aliasing measurements for:
+
+- Hard clipping.
+- Soft clipping.
+- Waveshaping.
+- Saturation.
+- Distortion.
+- Oversampled nonlinear processing.
+- Antiderivative antialiasing.
+
+### D. FM and PM synthesis
+
+Establish measurements that distinguish:
+
+- Intended FM sidebands.
+- Intended PM sidebands.
+- Folded sidebands.
+- Spectral collisions.
+- High-index modulation.
+- Feedback FM.
+- Reference-model limitations.
+
+### E. Resampling-related artifacts
+
+Distinguish:
+
+- Interpolation images.
+- Decimation aliasing.
+- Spectral leakage.
+- Frequency-response errors.
+- Reconstruction artifacts.
+
+Leave comprehensive resampler characterisation to M2.4.
+
+## 15. Independent mathematical references
+
+Ensure M2.3 does not use production DSP as its own reference.
+
+Suitable independent references should include, where applicable:
+
+- Analytical Fourier series.
+- Band-limited additive synthesis.
+- Analytical polynomial harmonic expansions.
+- Bessel-function FM references.
+- Independently converged oversampled simulations.
+- Known anti-alias filter responses.
+- Synthetic spectra with precisely defined folded components.
+- Complex amplitude references for coherent spectral collisions.
+
+Verify the applicability and convergence limits of each reference.
+
+The specification should clearly identify where exact analytical ground truth is available and where numerical reference uncertainty must be characterised.
+
+## 16. M2.3 reporting requirements
+
+The future aliasing analyser should report, where valid:
+
+- Intended component frequencies.
+- Expected folded frequencies.
+- Measured folded frequencies.
+- Component amplitudes.
+- Component phases where meaningful.
+- Total identifiable alias power.
+- Alias-to-signal ratio.
+- Worst identifiable alias component.
+- Frequency-dependent alias behaviour.
+- Noise floor.
+- Leakage floor.
+- Reference uncertainty.
+- Identifiability.
+- Measurement validity.
+- Trust status.
+
+Report unresolved collisions explicitly.
+
+Do not classify unknown spectral content as aliasing merely because it is undesirable or unexpected.
+
+## 17. Future product relevance
+
+Prepare M2.3 so that its accepted capabilities can later support:
+
+### Paula's Revenge
+
+- Built-in oscillator quality.
+- Acid synthesiser behaviour.
+- Drive and saturation aliasing.
+- Wavetable and sample playback quality.
+- The held BLEP oscillator changes.
+- The held 4× drive oversampling changes.
+
+### CRAFTY
+
+- Wavetable behaviour.
+- Harmonic preservation.
+- Interpolation artifacts.
+- Pitch-dependent aliasing.
+- Sample-rate conversion investigation.
+
+### HELIX
+
+- Wavetable morphing.
+- FM and PM behaviour.
+- Oscillator spectral quality.
+
+### MUTATOR
+
+- Hybrid oscillator development.
+- Wavetable design.
+- Modulation-related spectral artifacts.
+- Nonlinear processing.
+- Embedded DSP performance constraints.
+
+This is future measurement planning only.
+
+Do not access or modify product repositories as part of this DSP-Lab task.
+
+## 18. Practical research priorities
+
+The owner's objective is to improve the audible quality of Twisted Genetics synthesisers and audio processing.
+
+Research should particularly support investigation of:
+
+- Excessively buzzy oscillator behaviour.
+- Unwanted digital harshness.
+- High-frequency aliasing.
+- Poor interpolation.
+- Insufficient band limitation.
+- Excessive modulation discontinuities.
+- Nonlinear processing artifacts.
+
+Do not assume that all perceived digital harshness is caused by aliasing.
+
+Potential causes must remain distinguishable through appropriate measurements and listening evidence.
+
+DSP-Lab should help establish which mechanisms are actually present.
+
+## 19. Repository governance
+
+Previous verification indicates that the following repository protections remain outstanding:
+
+- Main branch protection or ruleset.
+- Required CI checks.
+- Force-push prevention.
+- Branch deletion prevention.
+- M2.1 baseline tag.
+- Dependency graph verification.
+- Dependabot verification.
+
+Prepare concise owner instructions.
+
+Do not change repository visibility or settings without authorisation.
+
+Do not allow unrelated governance administration to halt authorised engineering work.
+
+No M2.2 merge into main is authorised by this instruction.
+
+## 20. Paula coordination
+
+Paula's Revenge is now undergoing owner testing on Private Beta 1.
+
+Its separate GUI programme is intended to deliver Private Beta 2 when the modern interface is complete.
+
+DSP-Lab continues independently.
+
+Do not delay Paula's GUI beta because M2.3 or future DSP measurement capabilities remain unfinished.
+
+The three experimental Paula DSP improvements remain held until appropriately validated:
+
+- `PRV_DSP_BLEP_OSC`
+- `PRV_DSP_CRAFTY_SRC`
+- `PRV_DSP_DRIVE_OS4`
+
+Formal product integration remains M3 and requires separate authorisation.
+
+## 21. Immediate execution order
+
+Proceed in this order:
+
+1. Confirm the latest repository baseline.
+2. Complete the three targeted mathematical mutation tests.
+3. Complete the M2.1 maintenance verification addendum.
+4. Confirm enforceable M2.2 limitation handling.
+5. Establish the runtime and evidence-retention policies.
+6. Run applicable regression tests.
+7. Prepare the immutable M2.2 baseline manifest.
+8. Produce the targeted closure report.
+9. Complete M2.3 specification readiness.
+10. Submit the final acceptance and transition package.
+
+Publish meaningful intermediate checkpoints to GitHub.
+
+Do not begin another unrestricted M2.2 corrective cycle.
+
+Do not return only another extensive proposed plan.
+
+## 22. Stopping point
+
+Stop at the final M2.2 independent acceptance checkpoint.
+
+Do not:
+
+- Self-certify M2.2.
+- Promote configuration 7.0.0 without owner approval.
+- Change the default configuration.
+- Merge into main.
+- Rewrite historical evidence.
+- Modify the frozen algorithm without authorisation.
+- Start M2.3 production implementation prematurely.
+- Start M3.
+- Modify product repositories.
+- Expand M2.2 into unrelated research.
+
+The final report should explicitly identify whether M2.2 is ready for acceptance and whether M2.3 can proceed immediately following independent approval.
+
+**The objective is to close M2.2 responsibly and move forward towards aliasing, resampling, nonlinear DSP and oscillator-quality measurements.**
+
+**Claude implements. ChatGPT independently verifies. The product owner retains final approval authority.**
