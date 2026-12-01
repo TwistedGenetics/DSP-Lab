@@ -89,3 +89,52 @@ def test_zero_noise_reference_power_falls_back_with_reason():
     an = S.analyse(ir, noise=np.zeros(DS.L), arrival_fit_weighting="noise_weighted")
     info = an.thresholds["arrival_fit_weighting"]
     assert info["applied"] is False and "not defensible" in info["reason"]
+
+
+# ------------------------------------------------------------------ symmetric-mirror rule (review document 12 s.6)
+
+def _fir_capture(seed: int, echo: tuple[int, float] | None = None, pre: tuple[int, float] | None = None):
+    h = P.hann_windowed_sinc(61, 0.311)
+    rng = np.random.default_rng(seed)
+
+    def dev(s):
+        y = P.delay(P.fir_filter(h, s), 200)                      # main arrival of the FIR at 230
+        if echo:
+            y = y + echo[1] * P.delay(s, 230 + echo[0])
+        if pre:
+            y = y + pre[1] * P.delay(s, 230 - pre[0])
+        return y
+    return DS.capture_sweep(dev, rng, 1e-5, "white", f2=10000.0)
+
+
+R3 = dict(arrival_fit_weighting="noise_weighted", paired_response_rule="symmetric_mirror")
+
+
+def test_fir_end_taps_are_not_trusted_secondary_arrivals_with_the_mirror_rule():
+    ir, est = _fir_capture(1)
+    an = S.analyse(ir, est, **R3)
+    assert not [a for a in an.detections() if a["trust"]["trusted"]]
+    assert an.settings["paired_response_rule"] == "symmetric_mirror"
+
+
+def test_genuine_echo_beyond_the_filter_extent_stays_a_secondary_arrival():
+    ir, est = _fir_capture(2, echo=(120, 0.01))
+    an = S.analyse(ir, est, **R3)
+    assert [a for a in an.detections() if abs(a["estimate"]["delay_samples"] - 120) <= 2 and a["trust"]["trusted"]]
+
+
+def test_genuine_echo_with_an_equal_symmetric_counterpart_is_ambiguous_not_dropped():
+    """Symmetry is not proof of filter ringing: an echo with an equal pre-echo is kept, as ambiguous, with both
+    hypotheses."""
+    ir, est = _fir_capture(3, echo=(120, 0.01), pre=(120, 0.01))
+    an = S.analyse(ir, est, **R3)
+    near = [a for a in an.arrivals if abs(abs(a["estimate"]["delay_samples"]) - 120) <= 2]
+    assert near and all(a["interpretation"]["class"] == S.AMBIGUOUS for a in near)
+    assert all(any("pre- and post-echo pair" in h for h in a["interpretation"]["hypotheses"]) for a in near)
+
+
+def test_mirror_rule_is_not_the_default_of_configuration_6():
+    ir, est = _fir_capture(1)
+    assert "paired_response_rule" not in S.analyse(ir, est).settings
+    with pytest.raises(MeasurementError):
+        S.analyse(ir, est, paired_response_rule="guess")

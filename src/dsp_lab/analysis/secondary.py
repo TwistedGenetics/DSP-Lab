@@ -90,6 +90,10 @@ METHOD_REVISION = 3
 # method_defaults.secondary_paths.arrival_fit_weighting: "uniform" (revisions 1 and 2, and every configuration
 # without the key, so 5.0.0 and 6.0.0 are unchanged) or "noise_weighted" (configuration 7.0.0; _fit_weights()).
 ARRIVAL_FIT_WEIGHTINGS = ("uniform", "noise_weighted")
+# Revision 3 also adds the symmetric-mirror test of isolated arrivals (review document 12 section 6), selected by
+# method_defaults.secondary_paths.paired_response_rule: "reported_pairs" (revision 2: only pairs among reported
+# arrivals, and mirrors outside the searched region) or "symmetric_mirror" (configuration 7.0.0).
+PAIRED_RESPONSE_RULES = ("reported_pairs", "symmetric_mirror")
 # Revision 2 (M2.2 corrective action F-M2.2-5, review document 11 section 5): the model-accuracy term of the
 # threshold is selected by method_defaults.secondary_paths.kernel_model_term. "fixed_margin" (the only rule of
 # revision 1, and the rule whenever the configuration has no such key, so configuration 5.0.0 gives the results of
@@ -774,7 +778,7 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             min_quiet_fraction: float | None = None, max_components: int | None = None,
             cluster_gap_samples: int | None = None, max_noise_passes: int | None = None,
             noise_scale_upper_k: float | None = None, kernel_model_term: str | None = None,
-            arrival_fit_weighting: str | None = None,
+            arrival_fit_weighting: str | None = None, paired_response_rule: str | None = None,
             _model_kernel: Kernel | None = None, _mismatch_variant: str | None = None) -> SecondaryPathAnalysis:
     """Detect, locate, quantify and classify secondary arrivals in ``ir``. ``noise``: a noise-only capture for a
     direct impulse (deconvolutions take the noise from ``est``). ``declared_paths``: expected parallel paths,
@@ -815,6 +819,16 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
                                                      f"{ARRIVAL_FIT_WEIGHTINGS}")
     if arrival_fit_weighting != "uniform":
         settings["arrival_fit_weighting"] = arrival_fit_weighting
+    if paired_response_rule is None:
+        try:
+            paired_response_rule = str(_method("paired_response_rule"))
+        except MeasurementError:
+            paired_response_rule = "reported_pairs"   # configurations before 7.0.0: the rule of revision 2
+    if paired_response_rule not in PAIRED_RESPONSE_RULES:
+        raise MeasurementError(errors.BAD_THRESHOLD, f"paired_response_rule {paired_response_rule!r} is not one of "
+                                                     f"{PAIRED_RESPONSE_RULES}")
+    if paired_response_rule != "reported_pairs":
+        settings["paired_response_rule"] = paired_response_rule
     if measured:
         settings["kernel_model_term"] = kernel_model_term
     if _mismatch_variant is not None and (_mismatch_variant not in MISMATCH_VARIANTS or not measured):
@@ -1627,6 +1641,51 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
                     f"({_db(abs(am / a0))} dB re main): consistent with paired echoes of main-path ripple; not "
                     "separable from one response")
                 xi["interpretation"]["hypotheses"] = ["paired echoes of main-path ripple", "pre- and post-echo pair"]
+                xi["trust"]["trusted"] = False
+                xi["trust"]["reasons"].append("ambiguous classification")
+    if measured and paired_response_rule == "symmetric_mirror":
+        # Symmetric mirror (revision 3, review document 12 section 6). A linear-phase main path (finite symmetric FIR,
+        # windowed-sinc resampler) has a response symmetric about its centre: its end taps and its passband ripple
+        # appear as features at +tau and -tau of EQUAL magnitude (same sign for a symmetric response, opposite sign for
+        # pure phase ripple - Wheeler 1939), whether or not the mirror feature was itself reported (it may lie inside
+        # the main-path cluster). For each isolated arrival still classified secondary, the content at the mirror
+        # position, x = observed - main arrival model, is fitted by one arrival there (one pre-located test, so its
+        # level is the single-test quantile z1 = Phi^-1(1 - P_FA), not the union bound of the search). The arrival is
+        # ambiguous when the mirror amplitude is significant (|a_m| / se_m > z1) and the two magnitudes are equal
+        # within z sqrt(se^2 + se_m^2), se = sigma / ||kappa||. Symmetry is not taken as proof of filter ringing: a
+        # genuine echo with an equal mirror feature is not separable from one response, hence ambiguous (both
+        # hypotheses), never dropped; an echo without such a mirror stays a secondary arrival.
+        z1 = NormalDist().inv_cdf(1.0 - pfa)
+        knorm = math.sqrt(mk.energy(0.0))
+        xo = h - a0 * np.fft.irfft(mk.spectrum(float(d0)), n)
+        XO = np.fft.rfft(xo)
+        for xi in arrivals:
+            if xi["interpretation"]["class"] != SECONDARY or xi["observation"]["cluster"] == main_ci:
+                continue
+            ti = float(xi["estimate"]["delay_samples"])
+            ki = int(xi["observation"]["peak_time_samples"])
+            ai = abs(float(xi["estimate"]["amplitude_rel"]) * a0)
+            cm = float(d0 - ti)
+            am, dm = mk.fit(XO, cm)
+            km_ = int(round(dm)) % n
+            sig_i = float(res["sigma"][ki])
+            sig_m = float(res["sigma"][km_]) if res["sigma"][km_] > 0.0 else sig_i
+            if sig_i <= 0.0 or knorm <= 0.0:
+                continue
+            se_i, se_m = sig_i / knorm, sig_m / knorm
+            rel_m = _signed_rel(dm, d0, n, circ)
+            tol = z * math.hypot(se_i / (ai * d1n) if ai > 0 else math.inf, se_m / (abs(am) * d1n) if am else math.inf) + 0.5
+            if (abs(abs(rel_m) - abs(ti)) <= tol and rel_m * ti < 0.0 and abs(am) / se_m > z1
+                    and abs(ai - abs(am)) <= z * math.hypot(se_i, se_m)):
+                kind = "symmetric" if am * float(xi["estimate"]["amplitude_rel"]) * a0 > 0 else "skew-symmetric"
+                xi["interpretation"]["class"] = AMBIGUOUS
+                xi["interpretation"]["reasons"].append(
+                    f"{kind} mirror feature at {rel_m:.6g} samples of equal magnitude within uncertainty "
+                    f"({_db(abs(am / a0))} vs {_db(ai / abs(a0))} dB re main): consistent with the end taps or the "
+                    "passband ripple of a linear-phase main path, or with a genuine pre- and post-echo pair; not "
+                    "separable from one response")
+                xi["interpretation"]["hypotheses"] = ["symmetric main-path response (linear-phase end taps or ripple)",
+                                                      "genuine pre- and post-echo pair"]
                 xi["trust"]["trusted"] = False
                 xi["trust"]["reasons"].append("ambiguous classification")
     if variant == "promote_ambiguous":
