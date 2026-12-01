@@ -1,0 +1,916 @@
+# TWISTED GENETICS — DSP-LAB
+## M2.2 Corrective Cycle 3 and M2.3 Specification Readiness
+
+**Issued by:** ChatGPT — Independent Engineering Authority  
+**Date:** 1 December 2026  
+**Repository:** https://github.com/TwistedGenetics/DSP-Lab  
+**Branch:** `development/m2-advanced`
+
+---
+
+## 1. Independent engineering decision
+
+The independent engineering review has examined:
+
+- `docs/reports/M2_1_MAINTENANCE_REPORT.md`
+- `docs/reports/M2_2_CORRECTIVE_ACTION_REPORT.md`
+- `docs/reports/M2_2_STATISTICAL_VALIDATION_REPORT.md`
+- `docs/M2_3_IMPLEMENTATION_PLAN.md`
+- GitHub Actions regression run `46672475909`.
+- GitHub Actions statistical validation run `46672475749`.
+
+The CI job outcomes have been independently confirmed.
+
+The latest submitted evidence reports:
+
+- 838 automated tests passing.
+- 146/146 laboratory cases passing.
+- 1,291 measurement checks.
+- 889 bitwise-identical cross-platform checks.
+- 884 accepted baseline checks preserved.
+- 599 baseline numerical measurements unchanged.
+- 12 of 13 cycle-2 held-out acceptance criteria passing.
+- 213/213 multi-arrival reference associations.
+- Improved narrow-band detection.
+- A failed localisation efficiency criterion.
+- Insufficient statistical mutation coverage.
+- Significant worst-case computational overhead.
+
+The corrective direction introduced in revision 2 is approved for further development.
+
+M2.2 does not receive final engineering acceptance.
+
+## 2. Formal engineering directions
+
+| Decision | Direction |
+|---|---|
+| M2.1 V-1 diagnostic correction | Accept corrective direction and submitted evidence, pending final targeted source verification |
+| M2.1 V-2 metadata guard | Accept corrective direction and submitted evidence, pending final targeted source verification |
+| F-M2.2-5 measured mismatch approach | Approved for further development |
+| LOC-1 failed criterion | Must be addressed |
+| Cycle 3 | Authorised |
+| Configuration 6.0.0 | Preserve as an immutable candidate |
+| Noise-weighted arrival fitting | Authorised for investigation and implementation |
+| Mutation-test expansion | Authorised |
+| Performance optimisation | Authorised |
+| Identical cross-platform input archive | Authorised |
+| M2.3 specification refinement | Authorised |
+| M2.3 implementation | Not yet authorised |
+| M3 product integration | Not authorised |
+
+The owner retains final approval authority.
+
+## 3. Establish the baseline
+
+Confirm the latest repository state before making changes.
+
+Previously reviewed identifiers include:
+
+- M1 merge: `0195b443905586cc323fb379f30aa9e3769931aa`
+- Accepted M2.1 implementation: `7349a3c`
+- M2.1 maintenance V-1: `40c6b85`
+- M2.1 maintenance V-2: `6075dfd`
+- M2.2 revision-2 implementation: `41432e0`
+- Cycle-2 freeze: `df920e31d5071f22bfbe95d09929ef6675fe4c43`
+- Reviewed CI source: `0dbf7f0`
+- Configuration 6.0.0 SHA-256: `8daa3a178dce5c50c966163542886045be7d21de6027ebc651837764e086cbd2`
+
+The development branch was 50 commits ahead of main at the previous review.
+
+Record any subsequent changes.
+
+Preserve all accepted and frozen historical evidence.
+
+## 4. Restrict the scope of corrective cycle 3
+
+The primary objectives are:
+
+1. Correct the localisation efficiency failure.
+2. Improve discrimination between filter ringing and genuine secondary arrivals.
+3. Demonstrate sufficient sensitivity to deliberately defective algorithms.
+4. Reduce worst-case computational overhead.
+5. Establish meaningful cross-platform statistical equivalence.
+6. Prepare M2.2 for final independent engineering acceptance.
+
+Do not expand M2.2 into unrelated measurement capabilities.
+
+Additional research should be included only where it directly supports these objectives.
+
+## 5. LOC-1 — Noise-weighted arrival estimation
+
+### 5.1 Confirmed problem
+
+The cycle-2 held-out data reported the following 95th-percentile standardised localisation errors:
+
+| Bandwidth | Observed | Required maximum |
+|---|---:|---:|
+| 1.25 kHz | 3.75 | 3.0 |
+| 2.5 kHz | 3.62 | 3.0 |
+| 5 kHz | 3.16 | 3.0 |
+| 10 kHz | 3.04 | 3.0 |
+
+The estimates reportedly remain unbiased within the tested conditions, but their variance exceeds the expected efficiency criterion.
+
+The submitted root-cause analysis identifies unweighted least-squares estimation applied to coloured reconstruction noise.
+
+This explanation is plausible and quantitatively supported by the reported evidence.
+
+It must nevertheless be verified against the actual estimator and its assumptions.
+
+### 5.2 Mathematical investigation
+
+For the reconstruction model:
+
+`y = m(θ) + n`
+
+investigate generalised least squares:
+
+`θ̂ = argmin (y − m(θ))ᵀ C⁻¹ (y − m(θ))`
+
+where C is the noise covariance matrix.
+
+For the frequency-domain form, investigate:
+
+`θ̂ = argmin Σₖ |Yₖ − Mₖ(θ)|² / Sₙ[k]`
+
+where `Sₙ[k]` is the appropriately estimated noise power spectrum.
+
+The objective is statistically efficient arrival estimation under defensible noise assumptions.
+
+Do not assume that the frequency-domain covariance is diagonal under every supported measurement condition.
+
+Investigate:
+
+- Direct impulse measurements.
+- Aperiodic deconvolution.
+- Periodic reconstruction.
+- White capture noise.
+- Coloured capture noise.
+- Spectrally masked measurements.
+- Regularised reconstruction.
+- Finite observation windows.
+- Correlated noise.
+- Heteroscedastic noise.
+- Incorrectly estimated noise spectra.
+- Noise-reference limitations.
+
+### 5.3 Numerical safeguards
+
+The implementation must address:
+
+- Zero or near-zero spectral weights.
+- Invalid frequency bins.
+- Singular covariance matrices.
+- Ill-conditioned parameter estimation.
+- Extreme weighting ratios.
+- Unexcited bins.
+- Response nulls.
+- Numerical overflow.
+- Numerical underflow.
+- Rank-deficient fits.
+- Convergence failure.
+
+Do not introduce arbitrary floors or clipping values without technical justification.
+
+Where weighting is not defensible, use an explicitly documented fallback or classify the estimate as not reliably assessable.
+
+### 5.4 Cramér–Rao bound verification
+
+Independently verify the theoretical bound used in LOC-1.
+
+Establish whether the bound accounts for:
+
+- Unknown amplitude.
+- Unknown delay.
+- Unknown polarity.
+- Multiple arrivals.
+- Main-path uncertainty.
+- Noise covariance.
+- Spectral masking.
+- Parameter correlations.
+- Nuisance parameters.
+- Integer-delay model selection.
+- Fractional-delay estimation.
+- Conditional detection and selection bias.
+
+For a parameter vector θ, investigate the Fisher information matrix and the applicable delay-variance bound.
+
+Do not assume that a single-parameter bound remains valid when other parameters are unknown or jointly fitted.
+
+Distinguish:
+
+- A theoretical lower bound.
+- A practically efficient estimator.
+- A biased estimator.
+- A conditionally selected estimate.
+- A measurement uncertainty statement.
+
+The fact that a weighted estimator may be maximum likelihood does not automatically establish finite-sample efficiency.
+
+### 5.5 Required evidence
+
+Compare:
+
+- Revision 1.
+- Revision 2.
+- The proposed weighted-fitting implementation.
+- An independent reference estimator.
+
+Report:
+
+- Bias.
+- Variance.
+- RMS error.
+- Median absolute error.
+- 95th-percentile error.
+- Maximum error.
+- Standardised error.
+- Convergence failures.
+- Computation time.
+- Sensitivity to noise-model errors.
+
+Preserve the existing LOC-1 acceptance criterion unless an independently justified specification defect is identified.
+
+Any proposed change to the acceptance criterion requires separate review before the next freeze.
+
+## 6. Trusted false positives and filter ringing
+
+Cycle-2 held-out validation reported nine trusted false-positive responses among 1,600 echo-free responses.
+
+Eight involved finite linear-phase FIR or resampling filters.
+
+Investigate why filter-end taps are classified as independent secondary arrivals.
+
+### Required fixture families
+
+- Linear-phase FIR filters.
+- Minimum-phase filters.
+- Symmetric impulse responses.
+- Asymmetric impulse responses.
+- High-Q resonant filters.
+- All-pass filters.
+- Oversampling filters.
+- Windowed-sinc filters.
+- Polyphase resamplers.
+- Truncated impulse responses.
+- Filters with weak outer taps.
+- Filters with asymmetric noise contamination.
+- Genuine secondary paths superimposed on filter ringing.
+
+### Required distinction
+
+Maintain separation between:
+
+1. A measured feature.
+2. An estimated arrival.
+3. A classified secondary-path candidate.
+4. A physical cause.
+
+A response feature that resembles an echo must not automatically be described as a physical echo.
+
+Conversely, genuine secondary arrivals must not be suppressed merely because they occur near filter ringing.
+
+Where the cause cannot be determined from the available evidence, retain an ambiguous or untrusted classification.
+
+### Paired-response limitations
+
+Investigate the current paired-echo rule.
+
+Test cases where:
+
+- Both symmetric features are separately reported.
+- One symmetric feature falls inside the main cluster.
+- One feature is below the detection threshold.
+- A genuine echo happens to have a symmetric counterpart.
+- A linear-phase response is superimposed with a genuine delayed path.
+
+Do not impose symmetry as universal proof of filter ringing.
+
+## 7. False-positive statistical interpretation
+
+The previous report recorded:
+
+- 9/1,600 trusted false-positive responses.
+- Observed rate: 0.56%.
+- 95% confidence interval: approximately 0.26–1.07%.
+
+The existing pre-registered statistical test passed.
+
+However, this result does not establish that the underlying false-positive rate is below 1% with 95% confidence.
+
+For cycle 3, distinguish explicitly between:
+
+- Failure to reject a null hypothesis.
+- Evidence that the false-positive rate is below a specified target.
+- An observed rate below the target.
+- A confidence interval consistent with the target.
+
+If the intended engineering claim is that the false-positive rate is below 1%, establish a statistically appropriate one-sided acceptance procedure and justify the required sample size before validation.
+
+Do not retrospectively redefine the previous cycle's acceptance result.
+
+Any new statistical criterion must be reviewed and frozen before held-out testing.
+
+Report trusted and untrusted false observations separately.
+
+Do not hide excessive ambiguous or untrusted reporting behind an apparently low trusted false-positive rate.
+
+## 8. Mutation-test effectiveness
+
+Cycle 2 reliably exposed only two of ten mutations in the statistical mutation panel.
+
+This is insufficient evidence for the outstanding requirement.
+
+### Required mutations
+
+Retain and investigate:
+
+- Disable the mismatch term.
+- Underestimate model uncertainty.
+- Overestimate model uncertainty.
+- Ignore amplitude-estimation uncertainty.
+- Ignore delay-estimation uncertainty.
+- Ignore regularisation weights.
+- Ignore spectral masks.
+- Promote sidelobes to arrivals.
+- Suppress genuine secondary paths.
+- Promote ambiguous observations to trusted detections.
+
+### Improve mutation methodology
+
+Do not merely enlarge the existing general-purpose random test panel.
+
+For each mutation:
+
+1. Identify the mathematical condition under which the defect becomes observable.
+2. Construct a targeted independent fixture.
+3. Establish the expected behaviour from analytical or otherwise independent ground truth.
+4. Demonstrate the correct implementation satisfies the fixture.
+5. Demonstrate the mutation violates it.
+6. Preserve the failing evidence.
+
+Use deterministic counterexamples where possible.
+
+Statistical mutation testing should complement rather than replace direct mathematical counterexamples.
+
+Where a mutation is functionally redundant or cannot produce a materially distinct outcome, provide evidence and request a specification decision rather than claiming it was successfully exposed.
+
+### Statistical mutation panels
+
+Where statistical testing remains appropriate:
+
+- Perform a prospective sample-size or power calculation.
+- Use targeted dispersive and composite-path families.
+- Use paired comparisons.
+- Pre-register the outcome metric.
+- Address multiple-comparison interpretation.
+- Report effect sizes as well as significance levels.
+
+The objective is to demonstrate meaningful defect sensitivity, not simply obtain small p-values.
+
+## 9. Performance optimisation
+
+Revision 2 introduced the following reported runtime overhead:
+
+| Case | Previous | Revision 2 |
+|---|---:|---:|
+| Direct single echo | 0.01 s | 0.03 s |
+| Dense direct response | 0.13 s | 1.1 s |
+| Dense sweep response | 1.0 s | 6–7 s |
+| High-Q filter worst case | 1.0 s | 67–77 s |
+
+This is a significant performance limitation for future automated product validation.
+
+### Investigate
+
+- Incremental mismatch-envelope updates.
+- Recalculation of affected arrival terms only.
+- Cached basis functions.
+- Cached kernel derivatives.
+- Reuse of FFT calculations.
+- Reduced duplicate correlations.
+- Efficient matrix factorisation.
+- Bounded candidate searches.
+- Stable update and downdate methods.
+- Early convergence.
+- Suitable vectorisation.
+
+Use profiling to establish where the time is actually spent.
+
+Do not optimise hypothetical bottlenecks without evidence.
+
+### Equivalence requirements
+
+For each optimisation:
+
+- Compare identical input captures.
+- Compare exact configurations.
+- Compare complete reported classifications.
+- Compare trusted and untrusted observations.
+- Compare arrival parameters.
+- Compare residuals.
+- Compare threshold arrays.
+- Compare numerical diagnostics.
+- Compare failure conditions.
+
+Preserve bitwise equivalence where feasible.
+
+Where floating-point operation ordering changes, establish defensible numerical tolerances and verify that classifications and verdicts remain unchanged.
+
+Do not remove mathematical safeguards merely to improve runtime.
+
+### Performance acceptance
+
+Report typical and worst-case runtimes before and after optimisation.
+
+Propose a practical runtime budget based on the intended future DSP-Lab product-testing workload.
+
+Do not invent a mandatory runtime threshold without justification.
+
+## 10. Identical cross-platform statistical fixtures
+
+The previous statistical workflow used matching seed roots but did not produce bit-identical captures on every platform.
+
+This prevented an unambiguous attribution of all observed differences to the analyser.
+
+Implement an identical-input validation mechanism.
+
+### Reference capture archive
+
+Generate the required reference captures once in a documented environment.
+
+Archive:
+
+- Input waveform.
+- Output waveform.
+- Noise reference.
+- Ground-truth parameters.
+- Sample rate.
+- Fixture identifier.
+- Capture mode.
+- Configuration identifier.
+- Random seed.
+- Generator revision.
+- Data type.
+- Array dimensions.
+- SHA-256 checksums.
+
+Use portable, lossless numerical representations.
+
+Verify every input hash before analysis.
+
+### Platform validation
+
+Run the same archived inputs on:
+
+- macOS ARM64.
+- Windows x64.
+- Linux x64.
+
+Compare:
+
+- Detector outcomes.
+- Classification.
+- Trust status.
+- Arrival estimates.
+- Amplitude estimates.
+- Residual metrics.
+- Noise estimates.
+- Error codes.
+- Statistical summaries.
+
+Separate fixture-generation reproducibility from analyser reproducibility.
+
+The full held-out validation should use the frozen reference captures across platforms where practical.
+
+If infrastructure limits prevent this, explicitly document the limitation and provide a dedicated reproducible extended-validation workflow.
+
+## 11. Fresh calibration and held-out validation
+
+The following previous held-out seed roots are spent:
+
+- `2026120199`
+- `8621589100574668733`
+
+They must not be reused as fresh independent acceptance evidence.
+
+Previously discovered failures may be retained as development regression fixtures.
+
+### Stage A — Corrective development
+
+Use previously inspected data and targeted development fixtures.
+
+Complete:
+
+- Noise-weighted fitting.
+- False-positive classification corrections.
+- Mutation tests.
+- Performance optimisation.
+- Identical-input platform infrastructure.
+
+### Stage B — New calibration
+
+Use a separately identified calibration dataset.
+
+Complete all engineering decisions before the freeze.
+
+Do not enter another formal held-out cycle while known mandatory acceptance failures remain unresolved in calibration.
+
+### Stage C — Freeze
+
+Freeze:
+
+- Source tree.
+- Configuration.
+- Analyser revisions.
+- Noise-weighting methodology.
+- Reference algorithms.
+- Fixture definitions.
+- Ground truth.
+- Association methodology.
+- Acceptance criteria.
+- Statistical procedures.
+- Sample sizes.
+- Mutation methodology.
+- Platform input archive.
+- Seed allocation.
+- Evidence format.
+
+Archive all hashes.
+
+### Stage D — Held-out validation
+
+Run once against a genuinely new independent dataset.
+
+Do not tune after examining the results.
+
+If acceptance fails, preserve the evidence and stop at an engineering decision checkpoint rather than automatically starting an unlimited sequence of corrective cycles.
+
+## 12. Configuration governance
+
+Preserve configurations 1.0.0 through 6.0.0 byte-for-byte.
+
+If the new estimator or validation settings require changed configuration values, create a separately versioned candidate in accordance with the existing governance rules.
+
+Document every change.
+
+Include:
+
+- Mathematical basis.
+- Previous value.
+- Proposed value.
+- Validation evidence.
+- Compatibility implications.
+- Known limitations.
+- Configuration hash.
+
+Do not approve the configuration on behalf of the owner.
+
+Do not automatically change the default configuration.
+
+## 13. M2.1 maintenance verification
+
+Complete the remaining targeted verification evidence for V-1 and V-2.
+
+Preserve the accepted historical M2.1 baseline.
+
+For V-1:
+
+- Confirm valid numerical estimates remain unchanged.
+- Confirm diagnostic precedence.
+- Confirm multiple-cause reporting.
+- Confirm new error codes remain stable.
+- Confirm diagnostic counts correspond to the measured validity masks.
+
+For V-2:
+
+- Confirm method-registry consistency enforcement.
+- Confirm duplicate-key rejection.
+- Confirm manifest integrity verification.
+- Confirm legacy evidence compatibility.
+- Confirm cross-platform newline handling.
+- Confirm that newline normalisation cannot conceal material content changes.
+
+Retain the original 28 injected evidence-defect tests.
+
+Do not reopen unrelated M2.1 engineering work.
+
+## 14. Strengthen the M2.3 aliasing specification
+
+Update:
+
+`docs/M2_3_IMPLEMENTATION_PLAN.md`
+
+This is specification work only.
+
+No M2.3 production analyser implementation is authorised.
+
+### 14.1 Correct alias-frequency reasoning
+
+Review the folding formula and its stated applicability.
+
+For an unfolded component frequency f:
+
+`f_alias = |f − fs · round(f/fs)|`
+
+Investigate:
+
+- Multiple Nyquist zones.
+- Negative frequencies.
+- DC.
+- Nyquist-bin edge cases.
+- Exact fold boundaries.
+- Signed frequency representations.
+- Fold direction under frequency sweeps.
+
+Do not infer fold direction from fold-index parity alone where the sign of the residual frequency is the relevant quantity.
+
+### 14.2 Coherent spectral collisions
+
+The existing specification needs stronger treatment of collisions.
+
+Two or more unfolded components may fold to the same observed frequency.
+
+The observed amplitude is determined by the coherent combination of complex component amplitudes, including phase and any conjugation required by negative-frequency folding.
+
+Do not simply sum powers or magnitudes when components are coherent.
+
+Investigate:
+
+- Harmonic collisions.
+- FM sideband collisions.
+- Intended harmonic and alias collisions.
+- Alias-to-alias collisions.
+- Constructive interference.
+- Destructive interference.
+- Phase-dependent cancellation.
+
+Report identifiability limitations explicitly.
+
+### 14.3 Rational frequency ratios
+
+Correct the overly broad interpretation of rational frequency ratios.
+
+A rational stimulus frequency relative to the sample rate does not automatically make every folded component indistinguishable from an intended harmonic of the oscillator.
+
+Derive the actual collision conditions.
+
+Define suitable frequency-selection strategies using:
+
+- Predicted harmonic orders.
+- FFT resolution.
+- Fold spacing.
+- Expected alias origins.
+- Capture duration.
+- Coherent measurement requirements.
+
+Do not rely on vague descriptions such as choosing an irrational-like frequency without defining a reproducible numerical procedure.
+
+### 14.4 Independent reference convergence
+
+A 64× oversampled reference must not automatically be treated as ground truth.
+
+Investigate convergence at progressively higher reference rates where necessary.
+
+Account for:
+
+- Reference oscillator band limitation.
+- Reference nonlinearity.
+- Anti-aliasing filter.
+- Resampling accuracy.
+- Reference numerical precision.
+- Residual reference aliasing.
+- Filter transient behaviour.
+- Reference phase alignment.
+
+Establish when the reference is demonstrably more accurate than the device under test and sufficiently accurate for the required measurement tolerance.
+
+### 14.5 Detection thresholds and estimator covariance
+
+Review the proposed spectral-line least-squares detector.
+
+The existing expression:
+
+`z = Φ⁻¹(1 − P_FA/(2M))`
+
+must be connected to the actual sampling distribution of the estimated quantity.
+
+Distinguish:
+
+- Signed scalar coefficients.
+- Complex Fourier coefficients.
+- Unknown-phase sinusoidal amplitude.
+- Amplitude squared.
+- Spectral power.
+- Multiple-frequency testing.
+- Correlated fitted components.
+
+An unknown-phase sinusoidal magnitude under Gaussian noise is not generally distributed as a signed normal variable.
+
+Investigate the relevant Rayleigh, Rice, chi-square or other applicable distributions.
+
+Account for covariance between fitted frequencies.
+
+### 14.6 Reference classification and unknown devices
+
+Clearly distinguish between:
+
+- Model-informed alias identification.
+- Reference-based spectral error.
+- Fold-origin attribution.
+- Black-box spectral anomaly detection.
+- Measurements where aliasing cannot be uniquely identified.
+
+For unknown or complex synthesisers, do not claim that an unexpected spectral component has been conclusively identified as aliasing without sufficient evidence.
+
+### 14.7 Computational complexity
+
+Review the current complexity claims for the arbitrary-frequency least-squares fit.
+
+A general dense joint least-squares solution does not necessarily cost O(NM).
+
+Account for matrix construction, factorisation, numerical rank and solver choice.
+
+Investigate efficient approaches while preserving numerical accuracy and identifiability.
+
+### 14.8 Fixture expansion
+
+Ensure the future M2.3 specification explicitly covers:
+
+- Naive sawtooth.
+- Naive square wave.
+- Pulse-width modulation.
+- Triangle wave.
+- Band-limited additive references.
+- BLIT.
+- PolyBLEP.
+- minBLEP.
+- DPW.
+- Wavetable interpolation.
+- Wavetable frame morphing.
+- Discontinuous wavetable transitions.
+- FM and PM.
+- Feedback FM.
+- Hard clipping.
+- Soft clipping.
+- Antiderivative antialiasing.
+- Oversampled nonlinear processing.
+- Sample-rate conversion.
+- Spectral imaging.
+- Time-varying pitch.
+
+Prioritise fixtures that will later support Paula, CRAFTY, HELIX and MUTATOR.
+
+### 14.9 Literature review
+
+Verify the bibliography against primary academic sources and authoritative technical references.
+
+Include working links and exact publication details.
+
+Clearly distinguish established equations from proposed engineering heuristics.
+
+## 15. Performance and scope boundaries between milestones
+
+M2.3 should establish reliable aliasing measurement capabilities.
+
+Avoid duplicating the intended responsibilities of:
+
+- M2.4 resampling.
+- M2.5 nonlinear processing.
+- M2.6 oscillators.
+- M2.10 uncertainty analysis.
+- M3 product integration.
+
+Shared mathematical infrastructure may be proposed where justified, but do not implement future stages prematurely.
+
+## 16. Paula's Revenge coordination
+
+Paula's Revenge is now pursuing a separate Private Beta 1 milestone.
+
+DSP-Lab must not become an unnecessary blocker to that programme.
+
+The following remain held for advanced measurement:
+
+- Paula BLEP oscillator changes.
+- CRAFTY band-limited sample-rate conversion.
+- Paula 4× drive oversampling.
+
+These changes will benefit from future M2.3 through M2.6 capabilities.
+
+Do not modify Paula's Revenge or other product repositories during this task.
+
+Do not start formal product adapters.
+
+M3 requires separate authorisation.
+
+## 17. Repository governance
+
+Preserve all existing branch and baseline protections that have been established.
+
+Provide updated owner instructions for outstanding actions:
+
+- M2.1 baseline tag.
+- Main branch ruleset.
+- Required CI checks.
+- Force-push prevention.
+- Branch deletion prevention.
+- Dependency graph.
+- Dependabot alerts.
+
+Do not claim protections have been configured when the relevant settings cannot be verified.
+
+## 18. Required deliverables
+
+Create or update:
+
+- `docs/reports/M2_2_CYCLE3_CORRECTIVE_REPORT.md`
+- `docs/reports/M2_2_CYCLE3_STATISTICAL_VALIDATION.md`
+- `docs/reports/M2_2_PERFORMANCE_REPORT.md`
+- `docs/reports/M2_2_MUTATION_VALIDATION.md`
+- `docs/reports/M2_2_FINAL_ACCEPTANCE_PACKAGE.md`
+- `docs/M2_3_IMPLEMENTATION_PLAN.md`
+- `docs/MEASUREMENT_MATHEMATICS.md`
+- `docs/MEASUREMENT_CONFIGURATION.md`
+- `docs/LIMITATIONS_REGISTER.md`
+
+Reuse existing canonical documentation where appropriate.
+
+Each report must identify:
+
+- Exact source commit.
+- Configuration hash.
+- Method revision.
+- Mathematical justification.
+- Independent reference.
+- Test results.
+- Raw evidence.
+- Failed cases.
+- Statistical limitations.
+- Platform results.
+- Performance results.
+- Reproduction commands.
+- Outstanding engineering decisions.
+
+## 19. Final acceptance requirements
+
+M2.2 may be submitted for final independent acceptance when:
+
+- LOC-1 has passed under a defensible statistical model, or an explicitly reviewed bounded limitation has been agreed.
+- The intended false-positive claims are supported by the statistical evidence.
+- Filter ringing and genuine secondary arrivals are appropriately distinguished.
+- Required mutation defects are exposed or individually justified.
+- Worst-case computational performance is investigated and improved where practical.
+- Identical-input cross-platform comparisons are established.
+- Fresh held-out evidence is preserved.
+- Existing accepted measurements remain unchanged.
+- M2.1 maintenance evidence is complete.
+- Configuration changes are traceable.
+- All remaining limitations are explicitly documented.
+
+Do not require mathematical perfection beyond the agreed scope.
+
+A documented, bounded limitation may be acceptable when the relevant measurement remains useful and the limitation cannot mislead subsequent product acceptance.
+
+## 20. Immediate execution order
+
+Proceed as follows:
+
+1. Confirm the latest baseline.
+2. Verify the localisation bound.
+3. Implement and validate the proposed weighted estimator.
+4. Investigate filter-end false positives.
+5. Establish targeted mutation fixtures.
+6. Profile and optimise performance.
+7. Implement identical-input cross-platform validation.
+8. Execute new calibration.
+9. Freeze the corrected candidate.
+10. Execute fresh held-out validation.
+11. Complete targeted M2.1 maintenance evidence.
+12. Strengthen the M2.3 specification.
+13. Publish the final M2.2 review package.
+
+Publish meaningful intermediate checkpoints to GitHub.
+
+Do not return only a proposed development plan.
+
+## 21. Explicit stopping point
+
+Complete corrective cycle 3 and stop at the next independent engineering review checkpoint.
+
+Do not:
+
+- Self-certify M2.2.
+- Approve the candidate configuration.
+- Merge M2.2 into main.
+- Begin M2.3 production implementation.
+- Begin M3.
+- Modify product repositories.
+- Rewrite historical evidence.
+- Reuse spent held-out datasets as independent evidence.
+- Change acceptance criteria after held-out testing.
+- Conceal failures.
+- Expand M2.2 beyond the defined corrective scope.
+
+**The objective is to complete a trustworthy and practically usable M2.2 measurement capability, then move forward with aliasing and resampling research.**
+
+**Claude implements. ChatGPT independently verifies. The product owner retains final approval authority.**
