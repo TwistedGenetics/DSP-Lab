@@ -71,7 +71,8 @@ legacy evidence and is noted), every method field embedded in a result must
 carry the registry's revision for that method, and a run manifest
 (MANIFEST.json in the parent directory listing this directory as a platform,
 as committed by CI) must record the report's commit and the SHA-256 of
-environment.json and validate-lab.json; manifests that also record
+environment.json and validate-lab.json (raw content, or content with CRLF
+normalised to LF, so a Windows checkout with autocrlf compares equal); manifests that also record
 analyzer_methods per platform must agree with them. Manifests written before
 file hashes were recorded are noted and not used.
 """
@@ -187,7 +188,11 @@ def load(d: Path) -> tuple[dict | None, list[Problem]]:
         "ci": ci,
         "freeze": freeze,
         "manifest": manifest,
-        "sha256": {n: hashlib.sha256((d / n).read_bytes()).hexdigest() for n in ("environment.json", "validate-lab.json")},
+        # raw content and content with CRLF normalised to LF: a Windows checkout (git autocrlf) turns stored LF into
+        # CRLF, while evidence produced on Windows is stored, and hashed in the manifest, with its CRLF
+        "sha256": {n: {hashlib.sha256((d / n).read_bytes()).hexdigest(),
+                       hashlib.sha256((d / n).read_bytes().replace(b"\r\n", b"\n")).hexdigest()}
+                   for n in ("environment.json", "validate-lab.json")},
     }, problems
 
 
@@ -453,7 +458,7 @@ def guard_method_metadata(plats: list[dict], ctx: dict) -> list[Problem]:
             want = hashes.get(f"{name}/{fn}")
             if hashes and want is None:
                 problems.append(Problem("METHOD_METADATA_INCONSISTENT", f"{d}: manifest does not list {fn}", dir=d))
-            elif want is not None and want != p["sha256"][fn]:
+            elif want is not None and want not in p["sha256"][fn]:
                 problems.append(Problem("METHOD_METADATA_INCONSISTENT",
                                         f"{d}/{fn}: content differs from the run manifest (SHA-256 {want[:12]}...)",
                                         dir=d))

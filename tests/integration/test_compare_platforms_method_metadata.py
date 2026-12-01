@@ -61,6 +61,18 @@ def test_committed_evidence_with_manifest_is_consistent(cp, run):
     assert not any("V-2" in n for n in out["notes"])
 
 
+def test_crlf_checkout_of_committed_evidence_is_consistent(cp, tmp_path):
+    """Regression (CI run 46640883585, Windows): git autocrlf turns LF into CRLF in the checked-out evidence; the
+    manifest hashes were computed on LF content, so the comparison normalises CRLF to LF before hashing."""
+    dirs = _copy_run(tmp_path)
+    for d in dirs:
+        for name in ("environment.json", "validate-lab.json"):
+            p = d / name
+            p.write_bytes(p.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+    rc, out = cp.run([str(d) for d in dirs])
+    assert rc == 0, out.get("problems")
+
+
 def test_evidence_without_manifest_is_checked_without_it(cp, tmp_path):
     rc, out = cp.run([str(d) for d in _copy_run(tmp_path, manifest=False)])
     assert rc == 0, out.get("problems")

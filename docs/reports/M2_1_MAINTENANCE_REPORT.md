@@ -113,6 +113,11 @@ The CI manifest writer now records `analyzer_methods` per platform. The new code
 | New tests | 23 passed. They cover: positive evidence with and without a manifest; legacy schema 1 and pre-registry schema 2; a mismatch in either file; a registry missing from either file; an extra method; duplicate keys; a duplicate embedded identifier; six unsupported revision values; an unsupported embedded revision; an embedded revision that disagrees with the registry; manifest hash, commit and registry mismatches; and the mutation test. | `tests/integration/test_compare_platforms_method_metadata.py` |
 | Mutation: guard removed | The V-2 defect is accepted again (exit 0) | same file, `test_disabling_the_method_metadata_guard_lets_the_defects_through` |
 
+**CI finding and fix (CI run 46640883585 for `6d29a67`, Windows x64 failed, Linux and macOS passed; evidence preserved in `ci-evidence/run-46640883585-…`).** On the Windows checkout, git autocrlf turns stored LF into CRLF, so the raw SHA-256 of committed evidence no longer matched its manifest. Two LAB-M1-013 positive tests were then rejected with `METHOD_METADATA_INCONSISTENT`. Evidence produced on Windows, on the other hand, is stored and hashed with its CRLF. The guard now accepts either the raw content hash or the content hash with CRLF normalised to LF. Regression test: `test_crlf_checkout_of_committed_evidence_is_consistent`. After the fix:
+- 71 comparator tests pass;
+- all 15 committed evidence sets give their recorded status;
+- 28 of 28 injected defects are still rejected.
+
 **One existing test fixture changed.** `test_analyzer_registry_mismatch_and_partial_presence` (LAB-M1-013) edited the report registry of pre-registry evidence without editing `environment.json`. Under V-2 that fixture is itself internally inconsistent. The test now edits both files together. Its assertions are unchanged, and it now also asserts that the new code is absent, so it still exercises the cross-platform guard alone.
 
 ## 4. Regression against the M2.1 baseline (§13)
