@@ -1,0 +1,322 @@
+{
+ "evidence": "run-46544972242-7349a3cfeae556eaab136eb15af413d25dab8e02",
+ "comparator": "scripts/review/compare_platforms.py at b4ea68b (unchanged since af2e0a9; M2.2 targeted closure)",
+ "cases": [
+  {
+   "defect": "config-hash",
+   "expected_code": "CONFIG_HASH_MISMATCH",
+   "exit": 2,
+   "codes": [
+    "CONFIG_HASH_MISMATCH"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "config-version",
+   "expected_code": "CONFIG_HASH_MISMATCH",
+   "exit": 2,
+   "codes": [
+    "CONFIG_HASH_MISMATCH"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "config-overrides",
+   "expected_code": "CONFIG_INCOMPATIBLE",
+   "exit": 2,
+   "codes": [
+    "CONFIG_INCOMPATIBLE"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "source-commit",
+   "expected_code": "COMMIT_MISMATCH",
+   "exit": 2,
+   "codes": [
+    "COMMIT_MISMATCH"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "working-tree",
+   "expected_code": "WORKING_TREE_MODIFIED",
+   "exit": 2,
+   "codes": [
+    "WORKING_TREE_MODIFIED"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "environment-file",
+   "expected_code": "INCONSISTENT_EVIDENCE",
+   "exit": 2,
+   "codes": [
+    "INCONSISTENT_EVIDENCE"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "freeze-vs-report",
+   "expected_code": "INCONSISTENT_EVIDENCE",
+   "exit": 2,
+   "codes": [
+    "INCONSISTENT_EVIDENCE"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "missing-check",
+   "expected_code": "MISSING_CHECKS",
+   "exit": 2,
+   "codes": [
+    "MISSING_CHECKS"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "value-status",
+   "expected_code": "VALUE_STATUS_MISMATCH",
+   "exit": 2,
+   "codes": [
+    "VALUE_STATUS_MISMATCH"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "expected-value",
+   "expected_code": "EXPECTED_MISMATCH",
+   "exit": 2,
+   "codes": [
+    "EXPECTED_MISMATCH"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "tolerance-kind",
+   "expected_code": "TOLERANCE_MISMATCH",
+   "exit": 2,
+   "codes": [
+    "TOLERANCE_MISMATCH"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "tolerance-bound",
+   "expected_code": "TOLERANCE_MISMATCH",
+   "exit": 2,
+   "codes": [
+    "TOLERANCE_MISMATCH"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "tolerance-category",
+   "expected_code": "TOLERANCE_MISMATCH",
+   "exit": 2,
+   "codes": [
+    "TOLERANCE_MISMATCH"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "unit",
+   "expected_code": "UNIT_MISMATCH",
+   "exit": 2,
+   "codes": [
+    "UNIT_MISMATCH"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "method-revision",
+   "expected_code": "METHOD_REVISION_MISMATCH",
+   "exit": 2,
+   "codes": [
+    "METHOD_METADATA_INCONSISTENT",
+    "METHOD_REVISION_MISMATCH"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "no-summary",
+   "expected_code": "INVALID_REPORT",
+   "exit": 2,
+   "codes": [
+    "INVALID_REPORT"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "summary-total",
+   "expected_code": "INVALID_REPORT",
+   "exit": 2,
+   "codes": [
+    "INVALID_REPORT"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "no-results",
+   "expected_code": "INVALID_REPORT",
+   "exit": 2,
+   "codes": [
+    "INVALID_REPORT"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "unknown-schema",
+   "expected_code": "INVALID_REPORT",
+   "exit": 2,
+   "codes": [
+    "INVALID_REPORT",
+    "SCHEMA_MISMATCH"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "not-json",
+   "expected_code": "INVALID_REPORT",
+   "exit": 2,
+   "codes": [
+    "INVALID_REPORT"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "nan-literal",
+   "expected_code": "INVALID_REPORT",
+   "exit": 2,
+   "codes": [
+    "INVALID_REPORT"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "no-junit",
+   "expected_code": "MISSING_EVIDENCE",
+   "exit": 2,
+   "codes": [
+    "MISSING_EVIDENCE"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "no-pip-freeze",
+   "expected_code": "MISSING_EVIDENCE",
+   "exit": 2,
+   "codes": [
+    "MISSING_EVIDENCE"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "M2.1 check expected value (LAB-TF-040)",
+   "expected_code": "EXPECTED_MISMATCH",
+   "exit": 2,
+   "codes": [
+    "EXPECTED_MISMATCH"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "M2.1 check tolerance (LAB-TF-N11)",
+   "expected_code": "TOLERANCE_MISMATCH",
+   "exit": 2,
+   "codes": [
+    "TOLERANCE_MISMATCH"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "M2.1 check missing (LAB-TF-040)",
+   "expected_code": "MISSING_CHECKS",
+   "exit": 2,
+   "codes": [
+    "MISSING_CHECKS"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "duplicate test identifiers",
+   "expected_code": "INVALID_REPORT",
+   "exit": 2,
+   "codes": [
+    "INVALID_REPORT"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  },
+  {
+   "defect": "transfer.h-estimate revision 4 -> 3 in one environment",
+   "expected_code": null,
+   "exit": 2,
+   "codes": [
+    "METHOD_METADATA_INCONSISTENT"
+   ],
+   "rejected": true,
+   "expected_code_reported": true,
+   "numerical_comparison_performed": false
+  }
+ ],
+ "unmodified": {
+  "exit": 0,
+  "status": "compatible; agreement within platform tolerance",
+  "checks_compared": 884
+ },
+ "all_rejected": true
+}
