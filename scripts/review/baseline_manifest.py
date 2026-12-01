@@ -14,8 +14,16 @@ working tree, so the manifest describes the commit exactly.
 Usage:
   python scripts/review/baseline_manifest.py write --commit SHA --implementation SHA --evidence-commit SHA \
       --ci-run ID --baseline-id ID --out MANIFEST.json
-  python scripts/review/baseline_manifest.py verify MANIFEST.json      (checks the working tree)
+  python scripts/review/baseline_manifest.py verify MANIFEST.json [--source head|worktree]
 Exit 0 = written / verified, 1 = verification differences, 2 = could not run.
+
+verify --source head (default) checks the files as committed at HEAD (git
+objects): the repository content that must stay immutable. CI writes its run
+evidence into results/m1/<platform-tag>/ of its own workspace, which on Linux
+is also the directory of committed local M1 evidence, so a working-tree check
+would report the CI run's own output as a change (LAB-M2-015); that output is
+never committed (the evidence job commits ci-evidence/ only). --source
+worktree checks the working tree (for a source archive without git).
 """
 
 from __future__ import annotations
@@ -114,19 +122,50 @@ def write(a: argparse.Namespace) -> int:
     return 0
 
 
-def verify(path: str) -> int:
+def committed_contents(paths: list[str], root: Path = ROOT, rev: str = "HEAD") -> dict[str, bytes | None]:
+    """Content of each path as committed at REV (None if absent), read with one `git cat-file --batch`."""
+    req = "".join(f"{rev}:{p}\n" for p in paths).encode("utf-8")
+    out = subprocess.run(["git", "cat-file", "--batch"], cwd=root, input=req, check=True, capture_output=True).stdout
+    res: dict[str, bytes | None] = {}
+    pos = 0
+    for p in paths:
+        end = out.index(b"\n", pos)
+        header = out[pos:end].split()
+        pos = end + 1
+        if len(header) == 2 and header[1] == b"missing":
+            res[p] = None
+            continue
+        size = int(header[2])
+        res[p] = out[pos:pos + size] if header[1] == b"blob" else None
+        pos += size + 1
+    return res
+
+
+def check_files(m: dict, source: str = "head", root: Path = ROOT) -> list[str]:
+    """Problems ('missing: path' / 'changed: path') of the manifest's files in SOURCE ('head' or 'worktree')."""
+    paths = [f["path"] for f in m["files"]]
+    if source == "head":
+        data = committed_contents(paths, root)
+    else:
+        data = {p: ((root / p).read_bytes() if (root / p).is_file() else None) for p in paths}
+    problems = []
+    for f in m["files"]:
+        d = data[f["path"]]
+        if d is None:
+            problems.append(f"missing: {f['path']}")
+        elif lf_sha256(d) != f["sha256_lf"]:
+            problems.append(f"changed: {f['path']}")
+    return problems
+
+
+def verify(path: str, source: str = "head") -> int:
     m = json.loads(Path(path).read_text(encoding="utf-8"))
     if m.get("schema") != SCHEMA:
         print(f"unexpected schema {m.get('schema')!r}", file=sys.stderr)
         return 2
-    problems = []
-    for f in m["files"]:
-        p = ROOT / f["path"]
-        if not p.is_file():
-            problems.append(f"missing: {f['path']}")
-        elif lf_sha256(p.read_bytes()) != f["sha256_lf"]:
-            problems.append(f"changed: {f['path']}")
-    print(json.dumps({"baseline_id": m["baseline_id"], "files": len(m["files"]), "problems": problems}, indent=1))
+    problems = check_files(m, source)
+    print(json.dumps({"baseline_id": m["baseline_id"], "source": source, "files": len(m["files"]),
+                      "problems": problems}, indent=1))
     return 1 if problems else 0
 
 
@@ -145,9 +184,10 @@ def main(argv: list[str] | None = None) -> int:
     w.add_argument("--out", required=True)
     v = sub.add_parser("verify")
     v.add_argument("manifest")
+    v.add_argument("--source", choices=["head", "worktree"], default="head")
     a = ap.parse_args(argv)
     try:
-        return write(a) if a.cmd == "write" else verify(a.manifest)
+        return write(a) if a.cmd == "write" else verify(a.manifest, a.source)
     except (subprocess.CalledProcessError, OSError, KeyError, IndexError) as exc:
         print(f"could not run: {exc}", file=sys.stderr)
         return 2

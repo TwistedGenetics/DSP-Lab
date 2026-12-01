@@ -12,6 +12,7 @@ overwritten silently. Hashes are of LF-normalised content (Windows autocrlf).
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import subprocess
 from pathlib import Path
@@ -19,6 +20,11 @@ from pathlib import Path
 import pytest
 
 from dsp_lab import config
+
+_spec = importlib.util.spec_from_file_location(
+    "baseline_manifest", Path(__file__).resolve().parents[2] / "scripts" / "review" / "baseline_manifest.py")
+BM = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(BM)
 
 REPO = Path(__file__).resolve().parents[2]
 MANIFEST = REPO / "docs" / "governance" / "baselines" / "M2_1_BASELINE_MANIFEST.json"
@@ -56,13 +62,49 @@ def test_manifest_identifies_the_accepted_baseline():
     assert sorted(m["platform_results"]) == ["linux-x64", "macos-arm64", "windows-x64"]
 
 
+def _git_ok(root: Path) -> bool:
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, timeout=30).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
 def test_every_baseline_evidence_file_is_preserved():
+    """Checks the committed content (HEAD) when git is available, else the working tree. CI writes its own run
+    output into results/m1/<platform-tag>/ of its workspace (LAB-M2-015); that output is never committed."""
     m = _manifest()
     assert len(m["files"]) == 636
-    missing = [f["path"] for f in m["files"] if not (REPO / f["path"]).is_file()]
-    changed = [f["path"] for f in m["files"]
-               if (REPO / f["path"]).is_file() and _lf_sha256(REPO / f["path"]) != f["sha256_lf"]]
-    assert missing == [] and changed == []
+    assert BM.check_files(m, "head" if _git_ok(REPO) else "worktree", REPO) == []
+
+
+def test_lab_m2_015_preservation_check_reads_commits_not_ci_output(tmp_path):
+    """Regression for LAB-M2-015: on Linux CI, scripts/run_m1_checks.sh writes environment.json, pip-freeze.txt and
+    pytest.log into results/m1/linux-x86_64/ - a directory of committed evidence - before pytest finishes, and the
+    working-tree check reported the run's own output as changed evidence. The HEAD check must ignore uncommitted
+    workspace output but still detect a committed change or removal."""
+    if not _git_ok(REPO):
+        pytest.skip("git is not available")
+    git = lambda *a: subprocess.run(["git", *a], cwd=tmp_path, check=True, capture_output=True)  # noqa: E731
+    git("init", "-q")
+    git("config", "user.email", "t@example.invalid")
+    git("config", "user.name", "t")
+    ev = tmp_path / "results" / "m1" / "linux-x86_64"
+    ev.mkdir(parents=True)
+    (ev / "environment.json").write_bytes(b"{}\r\n")
+    (ev / "pytest.log").write_bytes(b"1 passed\n")
+    git("add", "-A")
+    git("commit", "-q", "-m", "evidence")
+    m = {"files": [{"path": "results/m1/linux-x86_64/environment.json", "sha256_lf": BM.lf_sha256(b"{}\n")},
+                   {"path": "results/m1/linux-x86_64/pytest.log", "sha256_lf": BM.lf_sha256(b"1 passed\n")}]}
+    assert BM.check_files(m, "head", tmp_path) == [] and BM.check_files(m, "worktree", tmp_path) == []
+    (ev / "environment.json").write_text('{"ci": true}')            # CI workspace output, not committed
+    assert BM.check_files(m, "head", tmp_path) == []
+    assert BM.check_files(m, "worktree", tmp_path) == ["changed: results/m1/linux-x86_64/environment.json"]
+    git("commit", "-q", "-am", "overwrite")                         # a committed change is detected
+    git("rm", "-q", "results/m1/linux-x86_64/pytest.log")
+    git("commit", "-q", "-m", "remove")
+    assert BM.check_files(m, "head", tmp_path) == ["changed: results/m1/linux-x86_64/environment.json",
+                                                    "missing: results/m1/linux-x86_64/pytest.log"]
 
 
 def test_baseline_configurations_are_still_released_unchanged():
