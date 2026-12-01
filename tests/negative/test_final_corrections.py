@@ -59,10 +59,14 @@ def test_review_counterexample_reproduced_and_corrected():
 
 @pytest.mark.parametrize("d", [1023, 1024, -1023, -1024])
 def test_quarter_period_delays_never_change_sign(d):
+    """Inside N/4 every interior bin is reported; exactly at N/4 rounding decides acceptance per bin (LIM-64),
+    but no accepted value may be wrong or of the opposite sign (420ac01: both signs at D = +-1024)."""
     n = 4096
     tau = transfer.group_delay_phase_difference(_delay_spectrum(n, d), np.ones(n // 2 + 1, bool), n)
     v = tau[np.isfinite(tau)]
-    assert v.size > 0 and np.max(np.abs(v - d)) < 1e-6
+    if abs(d) < n // 4:
+        assert v.size == n // 2 - 1
+    assert np.all(np.abs(v - d) < 1e-6)
 
 
 @pytest.mark.parametrize("ms", [0.5, math.pi / 2, 2.0, 2.4, 3.0])
@@ -72,7 +76,8 @@ def test_values_immediately_around_a_configured_step_boundary(ms):
     n = 4096
     r = ms * n / (2.0 * math.pi)
     valid = np.ones(n // 2 + 1, bool)
-    for d in (math.floor(r), -math.floor(r)):
+    d_in = math.ceil(r) - 1                     # strictly inside (r itself is 1024 exactly at pi/2: rounding-bound)
+    for d in (d_in, -d_in):
         t = transfer.group_delay_phase_difference(_delay_spectrum(n, d), valid, n, ms)
         assert np.count_nonzero(np.isfinite(t)) > 0 and np.nanmax(np.abs(t - d)) < 1e-6
     for d in (math.floor(r) + 1, -(math.floor(r) + 1)):

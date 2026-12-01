@@ -952,11 +952,20 @@ def tf_phase_difference_boundary() -> CaseBody:
         v = g.samples[np.isfinite(g.samples)]
         meas[f"periodic D = {d}"] = {"bins_reported": int(v.size), "min": float(v.min()) if v.size else None,
                                      "max": float(v.max()) if v.size else None}
-        if abs(d) <= n // 4:
-            checks.append(exact(f"periodic D = {d}: reported on most bins (the boundary step may round out)",
-                                int(v.size) >= per // 2 - 8, True, "bins"))
-            checks.append(check(f"periodic D = {d}: every reported value equals {d} (never the opposite sign)",
-                                "samples", float(np.max(np.abs(v - d))), None, acc, "construction"))
+        if abs(d) < n // 4:
+            checks.append(exact(f"periodic D = {d} (inside N/4): reported on every interior bin", int(v.size),
+                                per // 2 - 1, "bins"))
+            checks.append(check(f"periodic D = {d}: every reported value equals {d}", "samples",
+                                float(np.max(np.abs(v - d))), None, acc, "construction"))
+        elif abs(d) == n // 4:
+            # Exactly at the boundary the adjacent step equals max_phase_step_rad, so rounding decides per bin
+            # whether it is accepted (LIM-64; macOS arm64 accepted 1985 and 2017 of 2047 bins, Linux 2047 and
+            # 2045). The property that matters is that no accepted value is wrong or of the opposite sign.
+            checks.append(exact(f"periodic D = {d} (exactly N/4): no reported value of the opposite sign",
+                                bool(np.all(np.sign(v) == np.sign(d))), True))
+            checks.append(check(f"periodic D = {d}: every reported value equals {d} (vacuous if rounding rejects "
+                                "every bin)", "samples", float(np.max(np.abs(v - d))) if v.size else 0.0, None, acc,
+                                "construction"))
         else:
             checks.append(exact(f"periodic D = {d}: beyond N/4, no value reported", int(v.size), 0, "bins"))
     # review counterexample and a configured boundary: the function with an explicit max_step
