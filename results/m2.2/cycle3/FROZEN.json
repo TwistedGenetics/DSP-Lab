@@ -1,0 +1,125 @@
+{
+  "stage": "C freeze (review document 12 section 11)",
+  "configuration": {
+    "version": "7.0.0",
+    "sha256": "c0db2209bba1ad3f3a6518cfc87594f0fdb0b39d503330378bcf1edd9ea26016"
+  },
+  "thresholds": {
+    "false_alarm_probability": 0.01,
+    "kernel_model_margin_db": -40.0,
+    "numerical_floor_rel": 1e-10,
+    "ringing_regrowth_margin_db": 6.0,
+    "ringing_continuation_margin_db": 6.0,
+    "min_arrival_shape_similarity": 0.8,
+    "min_quiet_fraction": 0.05,
+    "noise_scale_upper_k": 3.0
+  },
+  "method_defaults": {
+    "max_components": 64,
+    "cluster_gap_samples": 1,
+    "declared_path_tolerance_samples": 2.0,
+    "max_noise_passes": 4,
+    "kernel_model_term": "measured_mismatch",
+    "arrival_fit_weighting": "noise_weighted",
+    "paired_response_rule": "symmetric_mirror",
+    "pruned_arrival_reentry": "excluded_on_repeat"
+  },
+  "method": {
+    "id": "impulse.secondary-paths",
+    "revision": 3
+  },
+  "source_sha256_lf": {
+    "src/dsp_lab/analysis/secondary.py": "d2b1390b4e1076f9ef89222fcc2643ecf7a9625d585deab80d3e561e740007f0",
+    "src/dsp_lab/analysis/impulse.py": "22d7ce6d42a59b455ad098a115c27dffaf2b34782fd4e6b8fd151bfe7b96bdb5",
+    "src/dsp_lab/analysis/transfer.py": "42dae2c970a77aab9ad9a3f7768bb6b7cbbcae017bf2ce47c0a4dfcbc8c64c2f",
+    "src/dsp_lab/signals/generators.py": "b8debaaa628c749a3273297cac2f6aebcbd98acdc5f75f75892527bfb5858309",
+    "src/dsp_lab/signals/processors.py": "d6521baec73fab02dc72c0c3d4233abf971e426ba50f23eb89e46cd5d02639cb",
+    "src/dsp_lab/reference/transfer.py": "86f23ba6429774799cc3cb5fe59ef651973bbf58c8a4627fc10a5591e87955c4",
+    "scripts/m2_2/detection_statistics.py": "493d720eb0e2ab8e692cc551befb0f740340c0f00b52707952ac921b43e0d511",
+    "scripts/m2_2/detection_statistics_v2.py": "cfc1f8302ecded438b2ac5169d7d9e45796a31258440ae4f73f61fa731ca2f06",
+    "scripts/m2_2/detection_statistics_v3.py": "fa62fbd6b42060543680286d3523be1a5fa4229ca3179b4b24312eb2783149ce"
+  },
+  "criteria": {
+    "FP-1": "echo-free responses with a trusted false secondary arrival (all modes): count <= binomial (1 - alpha) quantile at P_FA",
+    "FP-2": "the same test per capture mode (direct, sweep) and per sweep bandwidth (2.5, 5, 10, 20 kHz)",
+    "FP-3": "the same test per noise kind (white, coloured, quantisation, hum, misestimated reference)",
+    "FP-4": "no analysis error in the echo-free family",
+    "PD-1": "direct (full band): detected count at every a/sigma within the two-sided 99.9 % binomial interval of the closed-form single-sample detection probability (cycle-1 family function, unchanged)",
+    "PD-2": "sweep 100 Hz - 10 kHz: pooled detection at a/sigma >= 8 has a Clopper-Pearson 95 % lower bound >= 0.95 (cycle-1 family function, unchanged)",
+    "PD-3": "bandwidth family (one echo, a/sigma = 10, 30 ... 1000 samples, either polarity): per bandwidth 2.5, 5, 10 and 20 kHz, reference arrivals associated with a secondary arrival (TP) have a Clopper-Pearson 95 % lower bound >= 0.85; 1.25 kHz is reported, not judged",
+    "ASSOC-1": "multi-arrival family (2-3 echoes, a/sigma 10-20, >= 40 samples apart, 2.5-20 kHz pooled): TP rate of the reference arrivals has a Clopper-Pearson 95 % lower bound >= 0.85, and no trusted false arrival in more than 2 % of the trials",
+    "LOC-1": "associated TPs of the bandwidth and multi families: the 95th percentile of |delay error| / its Cramer-Rao standard deviation <= 3 (errors consistent with an efficient estimator), per bandwidth",
+    "LOC-2": "no localisation bias: |mean standardised error| <= 3 / sqrt(n), per bandwidth",
+    "EST-1": "level error rms at every a/sigma >= 8 <= 1.5 x (20/ln 10) / (a/sigma) dB, direct and sweep (cycle-1 family function, unchanged)",
+    "RES-1": "resolution family: no secondary_arrival whose amplitude is more than 1 % wrong (cycle-1 family function, unchanged)",
+    "MUT-1": "the noise-reference-biased-low mutation is exposed (one-sided exact McNemar p <= 0.01; cycle-1 family function, unchanged)",
+    "FP-5": "one-sided test of H0: P(trusted false secondary arrival per echo-free response, all modes pooled) >= 1 % against H1: < 1 %: the one-sided 95 % Clopper-Pearson upper bound < 0.01 (n = 4000 responses at scale 1: at most 29 such responses)"
+  },
+  "characterisation": {
+    "FP-U": "echo-free responses with an untrusted secondary report or an ambiguous report (rate and Clopper-Pearson 95 % interval, overall and per device kind): reported, not judged"
+  },
+  "criteria_sha256": "8da41f76e05860afcf388b7a09d25c762cf4677a759fec46a3bc101a4bca0fdb",
+  "sample_sizes": {
+    "fp_direct": 2000,
+    "fp_sweep": 2000,
+    "bandwidth": 60,
+    "multi": 80,
+    "fn_direct": 200,
+    "fn_sweep": 40,
+    "resolution": 20,
+    "mutation": 150
+  },
+  "fp5": {
+    "target": 0.01,
+    "confidence": 0.95,
+    "k_max_at_full_size": 29
+  },
+  "bandwidths": [
+    1250.0,
+    2500.0,
+    5000.0,
+    10000.0,
+    20000.0
+  ],
+  "generator_revision": 1,
+  "association": "one-to-one Hungarian, gate = resolution half-width (>= 1 sample)",
+  "calibration_seed_root": 202612039001,
+  "spent_roots": [
+    2026120101,
+    2026120199,
+    2026120201,
+    8621589100574668733
+  ],
+  "calibration_result_sha256": "2d43eae678ef410909c5689aafcdadd65627b883ea2ff8317892928587eafe70",
+  "heldout_seed_rule": "int(sha256('DSP-LAB M2.2 cycle 3 held-out ' + commit)[:16], 16) mod 2**63, commit = the commit that adds this file",
+  "identical_inputs": "the held-out captures are generated once into an archive and every analysis verifies the archive hashes first",
+  "provenance": {
+    "commit": "fed01444bb592c7d61c630c1cd50e7d33bb1112a",
+    "worktree_clean": true,
+    "configuration": {
+      "version": "7.0.0",
+      "sha256": "c0db2209bba1ad3f3a6518cfc87594f0fdb0b39d503330378bcf1edd9ea26016"
+    },
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "linux-x86_64",
+    "processor": "x86_64",
+    "method": {
+      "id": "impulse.secondary-paths",
+      "revision": 3
+    },
+    "source_sha256_lf": {
+      "src/dsp_lab/analysis/secondary.py": "d2b1390b4e1076f9ef89222fcc2643ecf7a9625d585deab80d3e561e740007f0",
+      "src/dsp_lab/analysis/impulse.py": "22d7ce6d42a59b455ad098a115c27dffaf2b34782fd4e6b8fd151bfe7b96bdb5",
+      "src/dsp_lab/analysis/transfer.py": "42dae2c970a77aab9ad9a3f7768bb6b7cbbcae017bf2ce47c0a4dfcbc8c64c2f",
+      "src/dsp_lab/signals/generators.py": "b8debaaa628c749a3273297cac2f6aebcbd98acdc5f75f75892527bfb5858309",
+      "src/dsp_lab/signals/processors.py": "d6521baec73fab02dc72c0c3d4233abf971e426ba50f23eb89e46cd5d02639cb",
+      "src/dsp_lab/reference/transfer.py": "86f23ba6429774799cc3cb5fe59ef651973bbf58c8a4627fc10a5591e87955c4",
+      "scripts/m2_2/detection_statistics.py": "493d720eb0e2ab8e692cc551befb0f740340c0f00b52707952ac921b43e0d511",
+      "scripts/m2_2/detection_statistics_v2.py": "cfc1f8302ecded438b2ac5169d7d9e45796a31258440ae4f73f61fa731ca2f06",
+      "scripts/m2_2/detection_statistics_v3.py": "fa62fbd6b42060543680286d3523be1a5fa4229ca3179b4b24312eb2783149ce"
+    }
+  },
+  "rule": "the held-out phase runs once, only with this configuration hash and these source hashes; no change after the held-out result is inspected"
+}
