@@ -40,7 +40,7 @@
 | `ece4cb7` | scripts, results, docs | Final calibration run 3; `freeze_record.py`; configuration docs | (pushed with `3186c76`) |
 | `3186c76` | freeze record, test | `FROZEN_THRESHOLDS.json`; 5.0.0 hash added to `RELEASED` | 46624761693 success |
 | `dd039f7` | results, governance | Held-out result; documents 9 and 10 | docs/results only (CI paths-ignore) |
-| this submission | scripts, results, docs | Failed-case replay, test inventory, limitations, completion report `[evidence]` | §9 |
+| `8eab3f4` | scripts, results, docs | Failed-case replay, test inventory, limitations, completion report `[evidence]` | **46629162522 success**, evidence `9373c55` (§9) |
 
 The commit message of `4ae5dcd` says "Python 3.12 venv". The local interpreter was CPython **3.13.18** (NumPy 2.5.3, SciPy 1.18.1). This was corrected in the message of `bcbada3`; the pushed history was not rewritten.
 
@@ -330,12 +330,24 @@ The 9 bandwidth "misses" at 2.5 kHz fall into two groups (`heldout_failed_cases.
 
 ## 9. Cross-platform CI results
 
-The evidence commit is filled in below once the `[evidence]` run of this submission completes. The runs listed in §2 at the source commits (`bcbada3`, `1bd7993`, `3186c76`) were successful on macOS arm64, Windows x64 and Linux x64, including:
-- the cross-platform comparison of the LAB-SP checks;
-- the 5.0.0-versus-default equivalence;
-- the same-runner M2.1 baseline regression.
+**Run 46629162522** at `8eab3f4` (`src/` tree `aa59095f…`, the frozen tree): success on every job. Evidence commit **`9373c55`** (`ci-evidence/run-46629162522-8eab3f48b1815d2bde4e6ac6079f3934eac06e5b/`). Every platform used CPython 3.13.17 (the reference), the hash-locked dependencies, and a clean working tree at `8eab3f4`.
 
-The detection statistics were run on Linux only (LIM-75).
+| | macOS arm64 | Windows x64 | Linux x64 |
+|---|---|---|---|
+| pytest | 787 passed, 0 failed, 0 skipped | 787 / 0 / 0 | 787 / 0 / 0 |
+| `validate-lab` (default 4.0.0, `1ea98024…`) | 145/145 PASS, 1282 checks | same | same |
+| LAB-SP cases (pinned 5.0.0) | 28/28 PASS, 398 checks | same | same |
+| M1 + M2.1 under 5.0.0 vs default | 884 checks, 0 changed; 599 measured values, max difference 0.0 | same | same |
+| Same-runner regression vs `7349a3c` | 884 checks, 0 changed; 599 measured values identical | same | same |
+| M1 under 1.0.0 vs default | 296 checks, 0 changed, max difference 0.0 | same | same |
+| config verify, lock check, licence inventory | exit 0 | exit 0 | exit 0 |
+
+**Cross-platform comparison** (same-revision mode): compatible.
+- 1282 checks compared; 879 are bitwise identical.
+- No verdict disagreement.
+- The largest spread is 0.0111 of a tolerance, the same maximum as M2.1.
+
+Earlier successful runs at the source commits are listed in §2. The detection statistics were run on Linux only (LIM-75).
 
 ## 10. Regression against the M2.1 baseline
 
