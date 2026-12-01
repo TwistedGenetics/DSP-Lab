@@ -254,6 +254,18 @@ SHA-256 (canonical JSON) `c0db2209bba1ad3f3a6518cfc87594f0fdb0b39d503330378bcf1e
 
 **Status.** 7.0.0 is a candidate only: not approved, not the default (the default remains 4.0.0), and not promoted. Its freeze for the cycle-3 held-out validation is recorded in `results/m2.2/cycle3/FROZEN.json` (when created). Approval and promotion are owner decisions.
 
+**Targeted closure (review document 13).** 7.0.0 is unchanged: same file, same SHA-256 `c0db2209…6026`, still a candidate and not the default.
+
+The scope restrictions of the accepted limitations are enforced **outside** the configuration, by the orchestration-layer measurement gate (`src/dsp_lab/runner/measurement_gate.py`, gate revision 1). The gate constants are listed below. They are not measurement settings and do not change any result.
+
+| Constant | Value | Basis |
+|---|---|---|
+| `MIN_VALIDATED_UPPER_HZ` | 2500 Hz | lowest upper sweep frequency of the validated multi-arrival and false-positive populations; F-M2.2-C1 (LIM-95) |
+| `SENSITIVITY_RESTRICTION_DB` | 20 dB | threshold over noise threshold at which a negative result is withheld (LIM-86) |
+| `PAIR_SEPARATION_SAMPLES`, `PAIR_CANCELLATION` | 1 sample, 0.5 | ill-conditioned pair (LIM-93) |
+
+The provisional runtime budgets are in `docs/governance/RUNTIME_POLICY.md`. Moving any of these constants into a measurement configuration would need a new configuration version and owner approval.
+
 ## Using a configuration
 
 ```bash

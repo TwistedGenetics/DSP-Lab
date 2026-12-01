@@ -183,7 +183,7 @@ Analytic: 100; negative (defective input, device or threshold): 46.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 35 (333 test functions)
+## pytest modules: 41 (366 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -205,7 +205,11 @@ Analytic: 100; negative (defective input, device or threshold): 46.
 | `tests/integration/test_exit_codes.py` | 6 | Non-zero failure status (M1 exit criterion) and verdict semantics. |
 | `tests/integration/test_io_and_signals.py` | 6 | File I/O normalisation and generator determinism. |
 | `tests/integration/test_m2_1_baseline.py` | 6 | The accepted M2.1 baseline is immutable and its evidence is preserved |
+| `tests/integration/test_m2_1_closure_addendum.py` | 4 | M2.1 maintenance addendum (review document 13, section 5): duplicate-key rejection of the evidence comparator. |
 | `tests/integration/test_m2_1_maintenance_verification.py` | 5 | M2.1 maintenance: remaining targeted verification of V-1 and V-2 (review document 12, section 13). |
+| `tests/integration/test_measurement_gate.py` | 9 | Enforceable limitation handling at the orchestration layer (review document 13 section 6). |
+| `tests/integration/test_retained_fixtures.py` | 5 | Retained compact lossless fixtures (review document 13 section 9; docs/governance/EVIDENCE_RETENTION_POLICY.md). |
+| `tests/integration/test_runtime_guard.py` | 4 | Orchestration-layer runtime guard (review document 13 section 8): complete result or a visible timeout, never a |
 | `tests/integration/test_transfer_cli.py` | 5 | `dsp-lab transfer`: end-to-end from WAV files to a schema-valid report with |
 | `tests/integration/test_transfer_cli_corrective.py` | 14 | `dsp-lab transfer` after the M2.1 corrective actions: periodic stimulus |
 | `tests/negative/test_analyzer_mutations.py` | 1 | Mutation tests: deliberately defective ANALYZERS must be caught by the |
@@ -218,6 +222,8 @@ Analytic: 100; negative (defective input, device or threshold): 46.
 | `tests/negative/test_lab_registry_negative.py` | 2 | Every negative lab fixture (LAB-*-Nxx) must PASS, i.e. the analyzer must |
 | `tests/negative/test_latency_validity.py` | 12 | LAB-M1-002 and LAB-M1-004: pure-delay validity and peak ambiguity. |
 | `tests/negative/test_m2_1_maintenance.py` | 8 | M2.1 maintenance (review document 11, section 4): V-1 cause of too few usable bins, V-2 comparator method metadata. |
+| `tests/negative/test_mismatch_contract_mutations.py` | 8 | Contract-level exposure of ignore_amplitude, ignore_delay and ignore_M (review document 13, section 4; LIM-85). |
+| `tests/negative/test_narrowband_finding.py` | 3 | Finding F-M2.2-C1 (M2.2 targeted closure, review document 13 section 10): narrow-band self-masking. |
 | `tests/negative/test_secondary_paths.py` | 31 | M2.2 (secondary paths and residual echoes): unit tests and mutation tests. |
 | `tests/negative/test_secondary_paths_rev2.py` | 6 | impulse.secondary-paths revision 2 (M2.2 corrective action F-M2.2-5, review document 11 sections 5, 7 and 8). |
 | `tests/negative/test_secondary_paths_rev3.py` | 13 | impulse.secondary-paths revision 3: noise-weighted arrival fit (review document 12 section 5, LOC-1). |

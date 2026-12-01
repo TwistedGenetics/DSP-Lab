@@ -1,0 +1,7 @@
+# Full test run at 7a4e29e (working tree: documentation edits only), 2026-12-01T21:32Z
+# PYTHONPATH=src python -m pytest -q -p no:cacheprovider -rxX  (CPython 3.13.18, NumPy 2.5.3, SciPy 1.18.1, Linux x86-64)
+XFAIL tests/integration/test_m2_1_closure_addendum.py::test_f_m2_1_a1_duplicate_key_with_conflicting_first_value_without_manifest[environment.json-lab_revision] - F-M2.1-A1: duplicate keys outside the method registry are not rejected in evidence without a manifest; decision requested (closure report)
+XFAIL tests/integration/test_m2_1_closure_addendum.py::test_f_m2_1_a1_duplicate_key_with_conflicting_first_value_without_manifest[validate-lab.json-schema_version] - F-M2.1-A1: duplicate keys outside the method registry are not rejected in evidence without a manifest; decision requested (closure report)
+XFAIL tests/integration/test_m2_1_closure_addendum.py::test_f_m2_1_a2_wrong_typed_field_is_a_coded_rejection - F-M2.1-A2: a wrong-typed evidence field raises an uncaught exception instead of a coded rejection; decision requested (closure report)
+XFAIL tests/negative/test_narrowband_finding.py::test_f_m2_2_c1_strong_echo_in_narrow_band - F-M2.2-C1: narrow-band self-masking in the frozen analyser (configuration 7.0.0); owner decision requested in M2_2_TARGETED_CLOSURE_REPORT.md
+999 passed, 4 xfailed in 396.53s (0:06:36)

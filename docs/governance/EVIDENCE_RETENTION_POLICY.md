@@ -17,7 +17,7 @@ Review document 13 §9. This policy applies to DSP-Lab statistical and validatio
 
 ## Tier 2: compact lossless fixtures, in git (binary, small)
 
-`tests/fixtures/m2_2/retained/` holds 19 captures (4.0 MB) bit for bit, each with a manifest entry. An entry gives:
+`tests/fixtures/m2_2/retained/` holds 21 captures (4.5 MB) bit for bit, each with a manifest entry. An entry gives:
 - the source;
 - the reason the capture is retained;
 - per-array SHA-256;
@@ -33,6 +33,7 @@ The fixtures are built by `scripts/m2_2/retain_fixtures.py`.
 | Representative calibration cases | `fp-00000` (direct), `fp-02004`, `bandwidth-04120`, `multi-04342` |
 | Mutation counterexamples | `mutation-disable` (also underestimate, sidelobes), `mutation-overestimate`, `mutation-ignore_W`, `mutation-suppress_genuine`, `mutation-promote_ambiguous`, `contract-pos`, `contract-neg`, `contract-ignore-M` |
 | Closure finding | `finding-F-M2.2-C1` |
+| Limitation cases (LIM-88) | `ringing-truncated-inside`, `ringing-truncated-end` |
 | Not regenerable bit for bit | all sweep captures above, stored with their stimulus (LIM-94) |
 
 `tests/integration/test_retained_fixtures.py` makes three checks:

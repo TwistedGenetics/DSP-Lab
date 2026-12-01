@@ -1,11 +1,11 @@
 # M2.3 implementation plan: aliasing measurement (specification only)
 
-Status: **specification only** (review document 11 §14; revised for review document 12 §14). No M2.3 source code,
+Status: **specification only** (review document 11 §14; revised for review document 12 §14; final readiness revision 3 for review document 13 §§13–18 and the owner's Heritage DSP Protection Policy, Part B). No M2.3 source code,
 lab case, configuration or fixture generator exists or may be written until M2.3 is separately authorised. M2.2 is not
 finally accepted, and M3 is not authorised. This plan builds on the M2.1 transfer and impulse-response methods and on
 the M2.2 detection, statistics, identical-input and governance framework. It does not change them.
 
-Revision history: revision 1 (review document 11, commit 41432e0). Revision 2 (this text, review document 12 §14):
+Revision history: revision 3 (Part B: final scope, module boundaries, references and their limits, fixtures, algorithms, statistics, error codes, configuration, test architecture, mutations, reporting, cross-platform, heritage profiles, harshness causes, sequence, acceptance criteria). Revision 1 (review document 11, commit 41432e0). Revision 2 (review document 12 §14):
 the fold direction is the sign of the folded residual, not the parity of the nearest-multiple index; coherent
 collisions with conjugation; the rational-frequency claim corrected and replaced by a derived collision condition and
 a reproducible frequency-selection procedure; reference convergence; detection distributions (Rayleigh, Rice,
@@ -332,6 +332,267 @@ earlier setting unchanged; not the default until the owner approves it.
 - A single steady-state measurement cannot separate colliding contributions (§3.3).
 - Coherent selection requires a shared clock between stimulus and capture; otherwise windowed estimation with lower
   resolution applies.
+
+## Part B: final readiness (revision 3; review document 13 §§13–18, 20; Heritage DSP Protection Policy)
+
+Part B makes the specification ready for an implementation-authorisation decision. It does not authorise implementation. Sections 1–14 stay in force; R-sections refine them and take precedence where they are more specific. "Exact" marks analytic ground truth. "Converged" marks a numerical reference whose own uncertainty must be characterised by the §6 convergence record.
+
+### R1. Final scope
+
+| Capability | In M2.3 | Boundary |
+|---|---|---|
+| A. Oscillator aliasing: saw, square, pulse (duty-swept), triangle, band-limited (BLIT, PolyBLEP, minBLEP, DPW), wavetable | fold identification, alias-to-signal ratio, worst alias, pitch dependence | timbre and tuning quality other than aliasing: M2.6 |
+| B. Wavetable interpolation: nearest, linear, cubic (Hermite, Lagrange), higher-order and windowed-sinc, frame morphing, frame transitions, pitch-dependent content | interpolation images of the table, their folds, transition artifacts | wavetable design quality as such: M2.6 |
+| C. Nonlinear DSP: hard clip, soft clip, waveshaping, saturation, distortion, oversampled nonlinear processing, antiderivative antialiasing (ADAA) | folded harmonics of the nonlinearity; the oversampling and ADAA residual | static curves, IMD, system identification: M2.5 |
+| D. FM and PM: intended sidebands, folded sidebands, collisions, high index, feedback FM, reference-model limits | separating intended from folded sidebands, and reflection at 0 Hz from folding at fs/2 | operator-envelope behaviour: M2.6 |
+| E. Resampling-related artifacts: interpolation images, decimation aliasing, leakage, frequency-response error, reconstruction artifacts | **classification** of these mechanisms, so that none is reported as aliasing | full resampler characterisation: M2.4 |
+
+**Characterisation first (Heritage DSP Protection Policy).** Every M2.3 measurement is an objective characterisation: values, uncertainty, identifiability, validity and trust. A profile-specific evaluation (R13) is applied separately afterwards. Content is never classified as aliasing because it is undesirable or unexpected (§7 black-box level).
+
+### R2. Module boundaries
+
+| Module | Responsibility | May import | Must not import |
+|---|---|---|---|
+| `dsp_lab/reference/aliasing.py` | Independent references: exact fold calculator (integer and `fractions.Fraction` arithmetic), Fourier-series tables, Bessel J_n (series and backward recurrence, own code), Chebyshev expansions, staircase (quantiser) coefficients, interpolation-kernel spectra, periodic quadrature, convergence records | NumPy, standard library | `dsp_lab.analysis`, `dsp_lab.runner`, `dsp_lab.signals`, SciPy (the M2.1 independence rule, enforced by the existing import test) |
+| `dsp_lab/analysis/lines.py` | Shared line estimator: coherent DFT lines; known-frequency windowed least squares by QR / SVD with rank and condition; covariance; Rayleigh / Rice / F statistics | NumPy, SciPy, `dsp_lab.config`, `dsp_lab.errors` | `dsp_lab.reference` |
+| `dsp_lab/analysis/aliasing.py` | Frequency plan, prediction from a declared device model, detection, collisions, sweep-slope test, classification levels (§7), report record | `lines`, `transfer` (M2.1), `config`, `errors` | `dsp_lab.reference` |
+| `dsp_lab/signals/` (additions) | Coherent multi-tone and sweep stimuli, generators only | as today | analysis |
+| `dsp_lab/runner/cases_m2_3.py` | Lab cases: fixture → analysis → verdict | analysis, reference (for expected values), policy | — |
+| `dsp_lab/runner/measurement_gate.py` (extension) | Aliasing validity conditions; **profile layer** (R13) | analysis results only | analysis internals |
+| `scripts/m2_3/` | Reference convergence, statistics (calibration / held-out archives), mutation fixtures, performance | all | — |
+
+**Interfaces.** The analyser takes a capture, a stimulus plan and an optional declared device model: its type, parameters, and predicted unfolded components with complex amplitudes. It returns a record with the fields of R11. Expected values in tests come from `reference` or from independently converged simulations, never from the analyser.
+
+### R3. Independent references and their limits
+
+| Capability | Reference | Type | Applicability and convergence limit |
+|---|---|---|---|
+| A trivial saw / square / triangle / pulse | Fourier series: saw (2/π)(−1)^{k+1}/k; square (4/π)/k, k odd; triangle (8/π²)(−1)^{(k−1)/2}/k², k odd; unipolar (0/1) pulse of duty D, centred: (2/(πk)) sin(πkD) | exact | Truncation at K: the tail power is bounded by Σ_{k>K} c_k² (1/k² decay for jumps, so ≤ (2/π)²/K; 1/k⁴ for kinks). **Sampling convention:** a sample falling exactly on a discontinuity takes the half-jump value. The fixture chooses f0 so that no sample does, or models the convention. |
+| A band-limited oscillators | Additive band-limited synthesis (the ideal); device versus ideal | exact ideal; device error at level 2 of §7 | PolyBLEP, minBLEP and DPW are discrete-time corrections with no continuous-time spectrum, so their residual is a **reference-based spectral error**, not a fold attribution, unless a converged model of the correction is supplied |
+| B nearest / linear / cubic / windowed-sinc readout of a band-limited table | Table spectrum × kernel spectrum: rect → sinc; triangle → sinc²; Keys (1981) cubic and Lagrange closed forms; windowed-sinc by quadrature. Images at multiples of the table rate, then folded at fs | exact (closed-form kernels); converged (windowed sinc) | Holds for a constant phase increment. Frame morphing with a constant coefficient is linear (exact). Time-varying morphing produces modulation sidebands (converged reference). A frame jump is modelled as a step-plus-ramp (exact local model) |
+| C polynomial waveshapers, cubic soft clip | Chebyshev expansion: finite, exact | exact | finite order |
+| C hard clip of a sine | Closed-form Fourier coefficients of the clipped sine | exact | 1/k² decay; truncation bound as for A |
+| C tanh and other smooth saturation | Periodic trapezoidal quadrature of g(A cos θ) | converged (geometric convergence for analytic g) | §6.2 rule; reference accuracy ≥ 20 dB better than the device |
+| C quantiser (8-bit and other staircases) | Staircase coefficients by exact piecewise integration | exact | 1/k decay (jumps). The lines of a quantised periodic signal are deterministic and fold: they are **quantisation lines, explained**, not unexplained content |
+| C oversampled nonlinear | Unfolded spectrum × the declared decimation filter's response at each fold (from its taps) | exact given the taps | the filter must be declared; an undeclared filter drops to level 2 |
+| C ADAA (first and second order) | Converged band-limited ideal nonlinearity; the ADAA1 half-sample averaging approximation as a *Proposed* cross-check | converged | stateful: §6.3 |
+| D FM / PM | Jacobi–Anger: sidebands fc + n fm with J_n(β), J_{−n} = (−1)^n J_n | exact | Truncate at \|n\| ≤ β + K, with tail \|J_n(β)\| ≤ (β/2)^n / n! for n > β. Sidebands below 0 Hz **reflect** with a sign change: continuous-time theory, not aliasing. Only folds across fs/2 are aliasing |
+| D feedback FM, high index | Converged oversampled simulation (§6.3) | converged | uncertainty characterised; collisions limit identifiability (§3.3) |
+| E images, decimation aliasing, zero-order hold | Filter response at m fs_low ± f; ZOH sinc(f/fs) with images | exact given the declared filter | M2.4 characterises the converter itself |
+| Collisions | Complex amplitude sums with conjugation (§3.1) | exact | identifiability §3.3 |
+
+The reference module is checked against SciPy and published tables (DLMF 10.12 for J_n) **in tests only**, as an independent cross-check. The reference module itself never imports SciPy.
+
+### R4. Required fixtures (additions to §10)
+
+| Fixture | Purpose |
+|---|---|
+| Pulse duty sweep 1–50 %; triangle at f0 with no sample on a corner | A: the sampling convention and the 1/k² decay |
+| Table readout with nearest, linear, Catmull–Rom, Lagrange-4 and windowed-sinc kernels, at increments 0.37, 1, 2.71 table samples per output sample | B: exact image-and-fold prediction |
+| Frame jump at a non-zero sample; constant and swept morph | B: transitions and modulation sidebands |
+| 8-bit quantised sine, coherent and non-coherent, with and without dither | C: quantisation lines (explained) versus noise; a heritage-profile fixture |
+| FM with fc + n fm < 0 for some n | D: reflection is not aliasing (negative control for a mutation) |
+| ZOH reconstruction at a reduced playback rate | E: reconstruction images (heritage vintage-sampler model) |
+| One capture of an aliasing character model evaluated under P1 and P2 | R13: identical measured values, different verdicts |
+| Negative controls: white and shaped noise; leakage only; imaging-only upsampler; a linear filter with ripple; an intended bright spectrum (1/k harmonics all below fs/2) | No aliasing reported |
+
+### R5. Numerical algorithms
+
+1. **Frequency plan** (§4.2) in exact rational arithmetic. Folds (§2) are computed exactly; collisions are predicted before capture. The result is `ALIAS_PLAN_INFEASIBLE` when no plan within the constraints avoids an unresolved collision.
+2. **Line estimation.** Coherent frequencies use DFT bins (orthogonal, exact). Known non-coherent frequencies use windowed least squares by Householder QR, with SVD or pivoted QR when rank-deficient. The declared rank threshold, numerical rank and condition number are reported (§5.3, §8).
+3. **Detection.**
+   - Known-phase lines: Gaussian.
+   - Unknown phase: Rayleigh under H0, Rice under H1. Pd = Q₁(√(2·SNR), √(−2 ln P_FA)) (Marcum Q; SNR as defined in §5.1).
+   - Coloured noise: the noise spectrum is estimated from the noise reference.
+   - Multiple testing: union bound or Holm (§5.4).
+4. **Collisions:** coherent complex sums; not separable from one steady state (§3.3); separated by the sweep when the plan allows.
+5. **Sweep-slope test:** a fold of harmonic k moves at k · sign(r) times the fundamental's rate (§2.2).
+6. **Classification** into the §7 levels; a black-box anomaly is never upgraded without evidence.
+7. **Totals:** identifiable alias power is the sum over identified alias lines. Unidentified content is reported separately, never added in.
+
+### R6. Statistical validity criteria
+
+- **Pre-registration.** Calibration and held-out roots are pre-registered: new roots, derived from the freeze commit as in M2.2 cycle 3, with the spent M2.2 roots excluded.
+- **False positives:** for each control family, a one-sided Clopper–Pearson upper bound below 1 %, with a justified n (power stated).
+- **Detection:** Pd at a/σ = 3…20 lies inside the Marcum-Q theoretical interval.
+- **Amplitude and phase:** CI coverage of 95 % ± binomial interval; bias against the CRB-standardised error.
+- **Collisions:** every predicted collision is reported as not separable (0 attributions).
+- **Cross-platform:** 0 outcome differences on one identical archive analysed on three platforms.
+
+### R7. Error codes and statuses (proposed; stable literal strings, documented precedence as in V-1)
+
+**Exceptions** (the measurement cannot be made):
+- `ALIAS_PLAN_INFEASIBLE`
+- `ALIAS_REFERENCE_NOT_CONVERGED`
+- `ALIAS_RESOLUTION_INSUFFICIENT`
+- `PROFILE_UNDEFINED` (an evaluation under a profile that is not defined or not approved)
+
+Existing codes are reused where they fit: `NON_FINITE`, `TOO_SHORT`, `BAD_ARGUMENT`, `BAD_THRESHOLD`, `NON_STATIONARY`, `RANK_DEFICIENT`, `ILL_CONDITIONED`, `CONFIG_INVALID`, `INSUFFICIENT_OBSERVATIONS`.
+
+**Statuses** (the measurement is made; content is reported with a status):
+- `collision_unresolved`
+- `not_identifiable`
+- `black_box_anomaly`
+- `below_noise_floor`
+- `time_variance_exceeds_frame`
+- `reference_limited`
+
+**Precedence:** input validity > configuration > plan > reference > resolution > statistics.
+
+### R8. Configuration requirements
+
+Candidate **8.0.0** = 7.0.0 plus three blocks. Every earlier version stays byte-identical, 8.0.0 is not the default, and it needs owner approval.
+
+- **`measurement_validity.aliasing`:**
+  - `false_alarm_probability`
+  - `min_line_separation_bins` (Δ)
+  - `reference_margin_db` (20)
+  - `reference_tolerance_ratio` (10)
+  - `max_line_correlation`
+  - `sweep_slope_tolerance`
+- **`method_defaults.aliasing`:**
+  - `window`
+  - `settle_samples`
+  - `search_halfwidth_bins` (W)
+  - `max_analysis_length`
+  - `max_harmonic_order`
+  - `reference_oversampling_start` (64)
+  - `reference_oversampling_max`
+- **`product_acceptance.profiles`:** P1–P4 (R13) as owner-approvable data. Profiles are read only by the evaluation layer and never by the measurement.
+
+### R9. Test architecture
+
+| Layer | Content |
+|---|---|
+| `tests/analytic` | Reference module against closed forms. Fold calculator exhaustively against brute-force sampling and DFT for small N. Kernels and Bessel against SciPy and DLMF. Convergence records |
+| `tests/negative` | Defective processors; mutation counterexamples; contract-level tests where classification cannot expose a mutation (as in the M2.2 closure) |
+| `tests/integration` | End-to-end lab cases; profile layer (identical values, profile-dependent verdicts); gate conditions; identical-input cross-platform comparison; retained fixtures |
+| Independence | Import-graph tests: `reference` uses NumPy and the standard library only; `analysis` does not import `reference` |
+| Statistics | `scripts/m2_3/` archive, generate-once, analyse on three platforms (M2.2 workflow); the stimulus is stored in the archive (fixes LIM-94 for M2.3) |
+
+### R10. Mutation strategy (additions to §11)
+
+The additional mutations are:
+- omitting J_{−n} = (−1)^n J_n;
+- treating reflection below 0 Hz as aliasing;
+- omitting the interpolation-kernel response;
+- leaving quantisation lines unexplained;
+- adding unidentified content into the alias total;
+- letting the profile change a measured value;
+- making the sampling convention at discontinuities wrong;
+- ignoring the decimation filter in oversampled predictions.
+
+Each needs a targeted deterministic counterexample, or a contract-level test with an independent expected value and a material violation. An unexposed mutation is reported, never claimed.
+
+### R11. Reporting fields (review document 13 §16)
+
+Per condition:
+- intended component frequencies;
+- expected folded frequencies, as (k, m, sign r) and exact rational values;
+- measured folded frequencies;
+- amplitudes with CI;
+- phases where meaningful (coherent, aligned);
+- total identifiable alias power;
+- alias-to-signal ratio (full band and below a declared frequency);
+- worst identifiable alias component;
+- alias behaviour as a function of f0 (sweep);
+- noise floor;
+- leakage floor;
+- reference uncertainty (convergence record);
+- identifiability (status per line);
+- measurement validity (gate conditions);
+- trust status;
+- **unresolved collisions listed explicitly**;
+- profile, finding class and verdict, in a separate evaluation block (R13).
+
+### R12. Cross-platform validation
+
+As M2.2 cycle 3:
+- one generated archive with per-array and per-capture SHA-256;
+- analysis on macOS ARM64, Windows x64 and Linux x64;
+- comparison of outcomes with stated estimate tolerances.
+
+Two differences from M2.2:
+- the stimulus arrays are stored (generator revision with stored stimulus), so regeneration differences (LIM-94) cannot affect M2.3 inputs;
+- frequency plans are exact rationals, identical on every platform.
+
+### R13. Heritage DSP Protection Policy (owner, 2026-12-01; `docs/governance/HERITAGE_DSP_PROTECTION_POLICY.md`)
+
+- **Profiles.** P1 Reference / High Fidelity, P2 Heritage / 8-bit, P3 Heritage / Vintage Sampler, P4 Creative / Character DSP. Each has its own objectives, reference behaviour, acceptance criteria and permitted characteristics. All four are proposed for independent review; none is approved.
+- **Separation.** Measurement → characterisation record (profile-independent) → evaluation under a declared profile → verdict and finding class. A test proves the measured values are identical under every profile.
+- **Finding classes:**
+  - confirmed engineering defect;
+  - potential engineering defect;
+  - intentional DSP characteristic;
+  - historically documented hardware characteristic;
+  - unverified emulation characteristic;
+  - optional improvement;
+  - measurement limitation.
+
+  Intentional characteristics never enter the defect backlog because of inferior conventional fidelity.
+- **No automatic "fix" recommendations.** M2.3 reports never recommend band-limiting, oversampling, dithering, a higher bit depth or new interpolation for an engine under P2 or P3. Such options may appear only as *optional improvement*, flagged as a protected change needing justification and owner approval.
+- **Heritage fixtures** (R4: quantised playback, ZOH reconstruction, the dual-profile capture) are planned. No product code is read or changed. The reference measurements of Paula's protected engines follow the plan in the policy document and need product integration (M3) and owner authorisation.
+
+### R14. Distinguishing causes of harshness (review document 13 §18)
+
+DSP-Lab must not equate harshness with aliasing. Mechanisms and their discriminating measurements:
+
+| Mechanism | Signature | Measurement |
+|---|---|---|
+| Aliasing | lines at folded frequencies; a fold moves at k · sign(r) times the fundamental's rate under a pitch sweep (§2.2: the sign of the folded residual, not the parity of m) | M2.3 fold identification and sweep-slope test |
+| Insufficient band limitation, imaging | energy near fs/2; images at m fs_low ± f | M2.3 classification E; M2.4 |
+| Poor interpolation | images at multiples of the table rate; pitch-dependent | M2.3 B |
+| Modulation discontinuities | broadband, time-localised clicks at transitions | time-localised residual and step detection (M2.3 B transitions; M2.6) |
+| Nonlinear artifacts | harmonics and IMD growing with level | M2.5 (folded part in M2.3 C) |
+| Quantisation | level-dependent lines or noise | M2.3 C quantiser references |
+| Intended bright spectrum | strong harmonics below fs/2 | characterised, **not a defect** |
+| Frequency-response emphasis | linear high-frequency gain | M2.1 transfer function |
+
+A perceptual statement ("harsh", "buzzy") needs listening evidence. DSP-Lab reports the mechanisms that are present, with their levels, and makes no perceptual claim.
+
+### R15. Implementation sequence (each step a reviewable checkpoint, after authorisation)
+
+1. Reference module and fold calculator with analytic tests.
+2. Shared line estimator and statistics on synthetic spectra.
+3. A: oscillators.
+4. C: nonlinear and quantiser.
+5. D: FM / PM.
+6. B: wavetable interpolation.
+7. E: resampling-artifact classification.
+8. Profile layer, finding classes and gate extension.
+9. Mutation suite.
+10. Configuration 8.0.0 candidate.
+11. Pre-registration, calibration, freeze, held-out, cross-platform run.
+12. Completion report and independent review.
+
+### R16. Proposed acceptance criteria (to be pre-registered before calibration)
+
+1. Every exact fold of the fixtures is found with the correct (k, m, sign r) and classification level. Frequencies agree with the exact prediction within the estimator resolution; amplitudes lie within their CI, with coverage 95 % ± binomial.
+2. Negative controls: one-sided CP upper bound of trusted false alias reports < 1 % per control family. The intended bright spectrum, leakage, imaging, quantisation-explained lines and FM reflection are never reported as aliasing.
+3. Collisions: 100 % reported as not separable; 0 attributions.
+4. Detection: Pd within the Marcum-Q interval at each pre-registered a/σ.
+5. References: every converged reference meets the §6.4 margins, with a convergence record.
+6. Profile separation: identical characterisation under P1–P4. Verdicts follow only the profile.
+7. Mutations: every R10 and §11 mutation exposed, or justified at contract level.
+8. Cross-platform: 0 outcome differences on identical archived inputs.
+9. M1, M2.1 and M2.2 results and the default configuration unchanged. Runtime within the provisional budgets (`docs/governance/RUNTIME_POLICY.md`).
+
+### R17. Product relevance (planning only; review document 13 §17)
+
+| Product | M2.3 capabilities that could later support it |
+|---|---|
+| Paula's Revenge | A (built-in oscillators, acid synthesiser), C (drive and saturation; the held 4× drive oversampling), B and E (wavetable and sample playback, the held BLEP and SRC changes). The heritage engines are evaluated under P2 / P3 only |
+| CRAFTY | B (wavetable behaviour, harmonic preservation, interpolation), A (pitch-dependent aliasing), E (SRC investigation; characterisation in M2.4) |
+| HELIX | B (wavetable morphing), D (FM / PM), A (oscillator spectral quality) |
+| MUTATOR | A, B (hybrid oscillators, wavetable design), D (modulation artifacts), C (nonlinear); embedded performance is outside DSP-Lab's measurement scope |
+
+No product repository is read or modified for this specification.
+
+### R18. Paula coordination (review document 13 §20)
+
+Paula's Revenge is in owner testing (Private Beta 1); its GUI programme continues independently towards Private Beta 2. DSP-Lab work does not delay it.
+- `PRV_DSP_BLEP_OSC`, `PRV_DSP_CRAFTY_SRC` and `PRV_DSP_DRIVE_OS4` remain held until validated. Under the heritage policy, if any of them touches a protected engine it is a protected change.
+- Formal product integration is M3 and needs separate authorisation.
 
 ## 15. Bibliography (re-verified 2026-12-01 by web search; DOI or publisher links)
 

@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from dsp_lab import config  # noqa: E402
 from dsp_lab.analysis import impulse, transfer  # noqa: E402
+from dsp_lab.signals import processors as P  # noqa: E402
 
 OUT = ROOT / "tests" / "fixtures" / "m2_2" / "retained"
 COMMITTED = {"heldout": ROOT / "results" / "m2.2" / "cycle3" / "archive" / "heldout-captures.json",
@@ -161,6 +162,28 @@ def _generated() -> list[tuple[str, dict, dict]]:
                          "(regenerated)", "reason": "closure finding F-M2.2-C1 (narrow-band self-masking)",
                          "recorded": {k: r[k] for k in ("echo_detected", "main_correct", "analysis_trusted",
                                                         "main_amplitude", "main_delay", "arrivals")}}))
+        spec4 = importlib.util.spec_from_file_location("rf", ROOT / "scripts" / "m2_2" / "ringing_fixtures.py")
+        RF = importlib.util.module_from_spec(spec4)
+        spec4.loader.exec_module(RF)
+        RF.DS.transfer.estimate_aperiodic = spy
+        for pos, seed, f2 in (("inside", 2026120390, 5000.0), ("end", 2026120408, 10000.0)):
+            rng = np.random.default_rng(seed)
+            dev, centre, half = RF.family("truncated", rng)
+            peak, sv = RF.DS.sweep_profile(f2)
+            d = centre + {"inside": max(half - 3, 4), "end": half}[pos]
+            amp = 15.0 * RF.DS.SWEEP_SIGMA * float(sv[d]) / peak
+            seen.clear()
+            with config.use(config.load("6.0.0")):
+                RF.DS.capture_sweep(lambda s, dev=dev, amp=amp, d=d: dev(s) + amp * P.delay(s, d), rng,
+                                    RF.DS.SWEEP_SIGMA, "white", f2=f2)
+            x, y, ref = seen[0]
+            out.append((f"ringing-truncated-{pos}", {"x": x, "y": y, "ref": ref},
+                        {"id": f"ringing-truncated-{pos}", "fixture": {"family": "truncated", "echo": pos, "seed": seed,
+                                                                       "f2": f2, "truth": [float(d)]},
+                         "beta": 1e-3, "source": "scripts/m2_2/ringing_fixtures.py (regenerated)",
+                         "reason": "LIM-88 case: truncated FIR with a genuine echo; trusted arrival before the main "
+                                   "path (results/m2.2/cycle3/ringing_fixtures.json, revision 3)",
+                         "recorded": {"trusted_pre_main_arrival": True}}))
     finally:
         transfer.estimate_aperiodic = real
         MF.DS.transfer.estimate_aperiodic = real

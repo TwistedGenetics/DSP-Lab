@@ -1071,6 +1071,90 @@
      "sha256": "33adf89b1a507d21483cc03e724efbc705e4b2b3479c086743598f937616dab5"
     }
    }
+  },
+  {
+   "id": "ringing-truncated-inside",
+   "fixture": {
+    "family": "truncated",
+    "echo": "inside",
+    "seed": 2026120390,
+    "f2": 5000.0,
+    "truth": [
+     47.0
+    ]
+   },
+   "beta": 0.001,
+   "source": "scripts/m2_2/ringing_fixtures.py (regenerated)",
+   "reason": "LIM-88 case: truncated FIR with a genuine echo; trusted arrival before the main path (results/m2.2/cycle3/ringing_fixtures.json, revision 3)",
+   "recorded": {
+    "trusted_pre_main_arrival": true
+   },
+   "file": "ringing-truncated-inside.npz",
+   "arrays": {
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "3bb5c88ace2e02236b7f416d4240330e09eab894bf30fb8f32cad516d6fbb4ec"
+    },
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "728fcea048346115dee2f5cbb14ab41b18f3b547e4a90eff26714ff2b8b12bb0"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "f493790158d946275f2a410dc8b6c70e61624ec7aa0d2b76dc0c607c87c59c4e"
+    }
+   }
+  },
+  {
+   "id": "ringing-truncated-end",
+   "fixture": {
+    "family": "truncated",
+    "echo": "end",
+    "seed": 2026120408,
+    "f2": 10000.0,
+    "truth": [
+     46.0
+    ]
+   },
+   "beta": 0.001,
+   "source": "scripts/m2_2/ringing_fixtures.py (regenerated)",
+   "reason": "LIM-88 case: truncated FIR with a genuine echo; trusted arrival before the main path (results/m2.2/cycle3/ringing_fixtures.json, revision 3)",
+   "recorded": {
+    "trusted_pre_main_arrival": true
+   },
+   "file": "ringing-truncated-end.npz",
+   "arrays": {
+    "x": {
+     "shape": [
+      8192
+     ],
+     "dtype": "<f8",
+     "sha256": "2df2d15a88afb29f5686049b7d38695f8ea7d563e9da49ec3e7d6cabb957588c"
+    },
+    "y": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "b4104835f3d7c2913db82655ea47a328441d3c6006fac2f7c971e7f8d96272d1"
+    },
+    "ref": {
+     "shape": [
+      10240
+     ],
+     "dtype": "<f8",
+     "sha256": "60e953fccba1e61ab67a46859582e3e16b4b84c369fb1c1e91b6b75a32404a7a"
+    }
+   }
   }
  ]
 }

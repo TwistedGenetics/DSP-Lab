@@ -1,0 +1,248 @@
+{
+ "summary": {
+  "visibility": "private",
+  "default_branch": "main",
+  "main_branch_protected": false,
+  "main_branch_protection_endpoint": "HTTP/1.1 404 Not Found",
+  "rulesets": [],
+  "force_push_and_deletion_prevention": "not configured (no branch protection and no ruleset)",
+  "required_status_checks": {
+   "enforcement_level": "off",
+   "contexts": [],
+   "checks": []
+  },
+  "dependency_graph_and_dependabot": "not verifiable through this API access (see endpoint statuses)",
+  "actions_pinned_by_commit_sha": true,
+  "hash_verified_dependencies": true,
+  "licence": {
+   "spdx": "NOASSERTION",
+   "file_first_line": "Copyright (c) 2026 Twisted Genetics. All rights reserved."
+  },
+  "third_party_licence_inventory": "produced by CI on every platform (license-inventory.json in the evidence)"
+ },
+ "actions": [
+  {
+   "workflow": "locks.yml",
+   "action": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "locks.yml",
+   "action": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m1-ci.yml",
+   "action": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m1-ci.yml",
+   "action": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m1-ci.yml",
+   "action": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m1-ci.yml",
+   "action": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m1-ci.yml",
+   "action": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m1-ci.yml",
+   "action": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m1-ci.yml",
+   "action": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m1-ci.yml",
+   "action": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m1-ci.yml",
+   "action": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m1-ci.yml",
+   "action": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m2-statistics.yml",
+   "action": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m2-statistics.yml",
+   "action": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m2-statistics.yml",
+   "action": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m2-statistics.yml",
+   "action": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m2-statistics.yml",
+   "action": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m2-statistics.yml",
+   "action": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m2-statistics.yml",
+   "action": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m2-statistics.yml",
+   "action": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m2-statistics.yml",
+   "action": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m2-statistics.yml",
+   "action": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m2-statistics.yml",
+   "action": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+   "pinned_to_commit_sha": true
+  },
+  {
+   "workflow": "m2-statistics.yml",
+   "action": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+   "pinned_to_commit_sha": true
+  }
+ ],
+ "endpoints": {
+  "repository": {
+   "endpoint": "repos/TwistedGenetics/DSP-Lab",
+   "status": "HTTP/1.1 200 OK",
+   "body": {
+    "visibility": "private",
+    "private": true,
+    "default_branch": "main",
+    "license": {
+     "key": "other",
+     "name": "Other",
+     "spdx_id": "NOASSERTION",
+     "url": null,
+     "node_id": "MDc6TGljZW5zZTA="
+    },
+    "name": "DSP-Lab"
+   }
+  },
+  "main_branch": {
+   "endpoint": "repos/TwistedGenetics/DSP-Lab/branches/main",
+   "status": "HTTP/1.1 200 OK",
+   "body": {
+    "name": "main",
+    "protected": false,
+    "protection": {
+     "enabled": false,
+     "required_status_checks": {
+      "enforcement_level": "off",
+      "contexts": [],
+      "checks": []
+     }
+    }
+   }
+  },
+  "main_branch_protection": {
+   "endpoint": "repos/TwistedGenetics/DSP-Lab/branches/main/protection",
+   "status": "HTTP/1.1 404 Not Found",
+   "body": {
+    "message": "Branch not protected",
+    "documentation_url": "https://docs.github.com/rest/branches/branch-protection#get-branch-protection",
+    "status": "404"
+   }
+  },
+  "rulesets": {
+   "endpoint": "repos/TwistedGenetics/DSP-Lab/rulesets",
+   "status": "HTTP/1.1 200 OK",
+   "body": []
+  },
+  "vulnerability_alerts": {
+   "endpoint": "repos/TwistedGenetics/DSP-Lab/vulnerability-alerts",
+   "status": "HTTP/1.1 403 Forbidden",
+   "body": {
+    "message": "Access to this GitHub API path is not permitted through this proxy.",
+    "documentation_url": "https://docs.anthropic.com/en/docs/claude-code/github-actions"
+   }
+  },
+  "dependabot_alerts": {
+   "endpoint": "repos/TwistedGenetics/DSP-Lab/dependabot/alerts?per_page=1",
+   "status": "HTTP/1.1 403 Forbidden",
+   "body": {
+    "message": "Dependabot alerts are disabled for this repository.",
+    "documentation_url": "https://docs.github.com/rest/dependabot/alerts#list-dependabot-alerts-for-a-repository",
+    "status": "403"
+   }
+  },
+  "actions_permissions": {
+   "endpoint": "repos/TwistedGenetics/DSP-Lab/actions/permissions",
+   "status": "HTTP/1.1 403 Forbidden",
+   "body": {
+    "message": "Access to this GitHub Actions path is not permitted through this proxy.",
+    "documentation_url": "https://docs.anthropic.com/en/docs/claude-code/github-actions"
+   }
+  },
+  "license": {
+   "endpoint": "repos/TwistedGenetics/DSP-Lab/license",
+   "status": "HTTP/1.1 200 OK",
+   "body": {
+    "name": "LICENSE",
+    "path": "LICENSE",
+    "sha": "3951d445ec6773b8701e967f7ce12eb8a0df8db0",
+    "size": 1038,
+    "url": "https://api.github.com/repos/TwistedGenetics/DSP-Lab/contents/LICENSE?ref=main",
+    "html_url": "https://github.com/TwistedGenetics/DSP-Lab/blob/main/LICENSE",
+    "git_url": "https://api.github.com/repos/TwistedGenetics/DSP-Lab/git/blobs/3951d445ec6773b8701e967f7ce12eb8a0df8db0",
+    "download_url": "https://raw.githubusercontent.com/TwistedGenetics/DSP-Lab/main/LICENSE?token=AR4NLFRTLVYBYF4BLGNHJHTLB462A",
+    "type": "file",
+    "content": "Q29weXJpZ2h0IChjKSAyMDI2IFR3aXN0ZWQgR2VuZXRpY3MuIEFsbCByaWdo\ndHMgcmVzZXJ2ZWQuCgpQUk9QUklFVEFSWSBBTkQgQ09ORklERU5USUFMCgpU\nd2lzdGVkIEdlbmV0aWNzIERTUC1MYWIsIGluY2x1ZGluZyBpdHMgc291cmNl\nIGNvZGUsIG1lYXN1cmVtZW50CmNvbmZpZ3VyYXRpb25zLCBkb2N1bWVudGF0\naW9uLCB0ZXN0IGZpeHR1cmVzIGFuZCBnZW5lcmF0ZWQgZXZpZGVuY2UsIGlz\nIHRoZQpwcm9wcmlldGFyeSBwcm9wZXJ0eSBvZiBUd2lzdGVkIEdlbmV0aWNz\nLiBJdCBpcyBhbiBpbnRlcm5hbCBlbmdpbmVlcmluZwphcHBsaWNhdGlvbi4K\nCk5vIGxpY2VuY2Ugb3IgcmlnaHQgdG8gdXNlLCBjb3B5LCBtb2RpZnksIG1l\ncmdlLCBwdWJsaXNoLCBkaXN0cmlidXRlLApzdWJsaWNlbnNlIG9yIHNlbGwg\nYW55IHBhcnQgb2YgaXQgaXMgZ3JhbnRlZCwgd2hldGhlciBleHByZXNzbHks\nIGJ5CmltcGxpY2F0aW9uIG9yIG90aGVyd2lzZSwgZXhjZXB0IGJ5IHByaW9y\nIHdyaXR0ZW4gcGVybWlzc2lvbiBvZiBUd2lzdGVkCkdlbmV0aWNzLiBJdCBt\nYXkgbm90IGJlIHB1Ymxpc2hlZCwgY29tbWVyY2lhbGx5IGRpc3RyaWJ1dGVk\nIG9yIHJlbGVhc2VkIGluCnNvdXJjZSBvciBiaW5hcnkgZm9ybS4KClRoaXMg\nbm90aWNlIHdhcyBjb25maXJtZWQgYnkgdGhlIHByb2R1Y3Qgb3duZXIgb24g\nMjAyNi0xMS0zMCAoZGVjaXNpb25zCk9XTkVSLTAwMSBhbmQgT1dORVItMDE0\nLCBkb2NzL2dvdmVybmFuY2UvT1dORVJfREVDSVNJT05TLm1kKS4gTm8gb3Bl\nbi1zb3VyY2UKb3Igb3RoZXIgcGVybWlzc2l2ZSBsaWNlbmNlIGFwcGxpZXMs\nIGFuZCBub25lIG1heSBiZSBhcHBsaWVkIHdpdGhvdXQgdGhlCnByb2R1Y3Qg\nb3duZXIncyBmdXJ0aGVyIGV4cGxpY2l0IGFwcHJvdmFsLgoKVGhpcmQtcGFy\ndHkgY29tcG9uZW50cyB1c2VkIGJ5IHRoaXMgcmVwb3NpdG9yeSByZW1haW4g\ndW5kZXIgdGhlaXIgb3duCmxpY2VuY2VzLCB3aG9zZSBvYmxpZ2F0aW9ucyBh\ncmUgcHJlc2VydmVkOyBzZWUgZG9jcy9USElSRF9QQVJUWV9MSUNFTlNFUy5t\nZC4K\n",
+    "encoding": "base64",
+    "_links": {
+     "self": "https://api.github.com/repos/TwistedGenetics/DSP-Lab/contents/LICENSE?ref=main",
+     "git": "https://api.github.com/repos/TwistedGenetics/DSP-Lab/git/blobs/3951d445ec6773b8701e967f7ce12eb8a0df8db0",
+     "html": "https://github.com/TwistedGenetics/DSP-Lab/blob/main/LICENSE"
+    },
+    "license": {
+     "key": "other",
+     "name": "Other",
+     "spdx_id": "NOASSERTION",
+     "url": null,
+     "node_id": "MDc6TGljZW5zZTA="
+    }
+   }
+  }
+ }
+}

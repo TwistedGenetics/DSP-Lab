@@ -37,6 +37,35 @@ Required status checks to add for M2.2 work, in addition to the m1-core contexts
 contexts are `generate captures once (linux-x64)`, `statistics macos-arm64`, `statistics windows-x64`,
 `statistics linux-x64` and `compare`.
 
+## Concise checklist (review document 13 §19; state re-checked at the M2.2 targeted closure, `results/m2.2/closure/repo_governance.json`)
+
+The state is unchanged since cycle 3:
+- `main` is unprotected;
+- there are no rulesets and no required checks;
+- force-push and deletion prevention are not configured;
+- the `m2.1-baseline` tag is absent (only `v0.2.0-m1` exists);
+- the dependency graph and Dependabot cannot be verified with the session token (HTTP 403).
+
+The implementer changes no settings. Each item takes a few minutes in the web UI; sections 1–4 below give the steps.
+
+1. **Settings → Rules → Rulesets → New branch ruleset** for `main`:
+   - restrict deletions;
+   - block force pushes;
+   - require a pull request;
+   - require the status checks `m1-core` (all three platform jobs and `cross-platform comparison`).
+   
+   Section 1.
+2. **Settings → Code security:** enable the dependency graph, Dependabot alerts and Dependabot security updates. Section 2.
+3. **Tag the accepted M2.1 baseline** from a local clone. `7e2070371702822b2221e01a7bb9db6dc348d028` is the baseline commit recorded in `docs/governance/baselines/M2_1_BASELINE_MANIFEST.json`. Section 4.
+
+   ```
+   git tag -a m2.1-baseline 7e2070371702822b2221e01a7bb9db6dc348d028 -m "DSP-LAB-M2.1-BASELINE"
+   git push origin m2.1-baseline
+   ```
+4. **Later, only if M2.2 is accepted:** create the proposed M2.2 tag. The name and commit are in `docs/governance/baselines/M2_2_BASELINE_MANIFEST.proposed.json`. Do not create it before acceptance.
+
+None of these changes visibility, and none is a precondition for continuing authorised engineering work.
+
 ## 1. Protect `main` with a ruleset (web UI)
 
 Settings → Rules → Rulesets → New branch ruleset:

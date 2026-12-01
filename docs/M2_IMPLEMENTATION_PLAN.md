@@ -234,6 +234,20 @@ Configuration 3.0.0 approved (D7); bit-identical repeats stay unverified, no art
 
 Conditional acceptance of `420ac01`. Corrected: phase-difference boundary (LAB-M2-011), zero-mean periodic stationarity (LAB-M2-012), absent impulse-response peaks (LAB-M2-013, M2.1 part) and zero-valued arguments (LAB-M2-014). Configuration 4.0.0 unchanged. The M2.2 part of LAB-M2-013 is part of the M2.2 acceptance criteria in `docs/M2_2_IMPLEMENTATION_PLAN.md`. Report: `docs/reports/M2_1_FINAL_CORRECTIVE_ACTION_REPORT.md`.
 
+## 8d. M2.2 targeted closure (review document 13, 2026-12-01)
+
+The M2.2 candidate (configuration 7.0.0, `impulse.secondary-paths` revision 3, frozen at `adfe0c2`) is not modified.
+
+The closure adds the following:
+- contract-level tests for the three mutations not exposed at classification level;
+- the M2.1 maintenance addendum;
+- the orchestration-layer measurement gate and runtime guard (`src/dsp_lab/runner/`);
+- the runtime and evidence-retention policies;
+- retained compact fixtures (`tests/fixtures/m2_2/retained/`);
+- the proposed M2.2 baseline manifest.
+
+Three findings need decisions: F-M2.2-C1 (narrow-band self-masking, enforced as a scope restriction) and F-M2.1-A1 and F-M2.1-A2 (comparator gaps). Status and recommendation: `docs/reports/M2_2_TARGETED_CLOSURE_REPORT.md`. The M2.3 specification is `docs/M2_3_IMPLEMENTATION_PLAN.md` (final readiness revision); M2.3 production code is not authorised.
+
 ## 9. Risks and open decisions for the reviewer
 
 1. **Default configuration 2.0.0 on the M2 branch** (§4): proposed, with equivalence evidence. The alternative is to keep 1.0.0 as default and require `--config 2.0.0` for M2.1 cases.

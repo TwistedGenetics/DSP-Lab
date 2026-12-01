@@ -1,0 +1,79 @@
+TWISTED GENETICS — HERITAGE DSP PROTECTION POLICY
+Mandatory engineering requirement
+DSP-Lab is a measurement and validation framework, not an automatic audio-cleaning or DSP optimisation system.
+The presence of measurable aliasing, quantisation noise, nonlinear distortion, spectral imaging, limited bandwidth or interpolation artifacts does not automatically constitute an engineering defect.
+Protected implementations
+The following Paula's Revenge playback engines must be treated as protected heritage DSP implementations:
+
+* 8-bit playback engine.
+* Akai-style playback engine.
+* Associated intentional vintage playback characteristics.
+
+Extend this policy to future vintage hardware emulations and creative character processors.
+Measurement profiles
+Establish the following validation profiles:
+
+1. Reference / High Fidelity.
+2. Heritage / 8-bit.
+3. Heritage / Vintage Sampler.
+4. Creative / Character DSP.
+
+Each profile must have its own documented measurement objectives, reference behaviour, acceptance criteria and permitted sonic characteristics.
+Do not apply modern high-fidelity acceptance thresholds indiscriminately to vintage emulations.
+Classification requirements
+Every relevant DSP finding must be classified as one of the following:
+
+* Confirmed engineering defect.
+* Potential engineering defect.
+* Intentional DSP characteristic.
+* Historically documented hardware characteristic.
+* Unverified emulation characteristic.
+* Optional improvement.
+* Measurement limitation.
+
+Intentional sonic characteristics must not be entered into the defect correction backlog merely because they produce inferior conventional fidelity measurements.
+Heritage engine protection
+Do not automatically:
+
+* Introduce band-limited oscillators.
+* Replace vintage interpolation algorithms.
+* Increase effective bit depth.
+* Add dithering.
+* Introduce oversampling.
+* Remove quantisation artifacts.
+* Remove intentional aliasing.
+* Flatten characteristic frequency responses.
+* Remove spectral imaging.
+* Modernise vintage reconstruction filters.
+* Correct deliberately modelled historical playback inconsistencies.
+
+Such changes require explicit engineering justification and product-owner approval.
+Reference evidence
+Establish immutable reference measurements for each protected playback engine.
+Where practical, compare against original hardware recordings, published measurements, service documentation and independently verified historical implementations.
+Where historical accuracy has not been established, describe the engine as a character model rather than a verified hardware reproduction.
+Preserve the current approved sonic behaviour as a regression baseline.
+Genuine defects
+This policy does not protect unintended software defects, including:
+
+* Crashes.
+* Memory corruption.
+* Project corruption.
+* Non-finite numerical output.
+* Uncontrolled audio levels.
+* Unintended audio dropouts.
+* Accidental discontinuities.
+* Incorrect state restoration.
+* Unintended deviations from the documented heritage model.
+
+Reliability improvements must preserve the intended sonic characteristics.
+DSP-Lab M2.3 and subsequent milestones
+Aliasing, resampling, nonlinear DSP and oscillator measurements must support characterisation independently of pass/fail evaluation.
+Measurements must remain objective.
+Acceptance criteria must remain profile-specific.
+A heritage engine may exhibit substantial intentional aliasing and still satisfy its engineering acceptance requirements.
+Governance
+Do not modify Paula's existing heritage playback algorithms under this policy alone.
+First document the intended behaviour, establish reference measurements and submit the proposed validation profiles for independent engineering review.
+No intentional vintage characteristic may be removed without product-owner approval.
+Historical authenticity and musical character take precedence over conventional digital cleanliness for heritage DSP implementations.

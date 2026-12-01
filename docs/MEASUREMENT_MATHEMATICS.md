@@ -343,3 +343,45 @@ reported mismatch diagnostics computed once at the end; a per-refinement cache o
 per (d, window); and, when a candidate's fitted arrival is below the floor and the pass pruned nothing, the next
 candidate is taken from the same candidate array (the next pass would recompute identical arrays). Bitwise identity
 verified on the equivalence panel (`results/m2.2/cycle3/equivalence/`).
+
+### M2.2 targeted closure (review document 13): contract-level verification and validity gate
+
+The frozen method (revision 3, configuration 7.0.0) is unchanged. This section records how three of its documented contracts were verified independently, and how its accepted limitations are enforced after the measurement.
+
+**Derivative basis.** D_k(t) = ∂^k κ_d(t)/∂d^k is evaluated by direct cosine summation on the one-sided grid, with no FFT:
+- κ_d(t) = (1/n) Σ_m w_m K_m cos(ω_m(t − d));
+- ∂^k/∂d^k cos(ω(t − d)) = ω^k cos(ω(t − d) − kπ/2).
+
+This matches the analyser to 5 × 10⁻¹⁵ (relative) at d = 300.331, 299.669, 0.25 and −0.4, and central finite differences to 3 × 10⁻⁴, with the same sign. The Nyquist convention K π^k cos(πd + kπ/2) follows from the same formula at ω = π.
+
+**Measured-mismatch coefficients.** The fixture is a composite arrival: true arrivals b_j at d_j, modelled as one arrival a at a fractional delay d.
+- The local mismatch e is rebuilt from the true response.
+- It is projected on the direct-summation basis. The reported c_k agree within 2.5 standard errors.
+- Analytic check, the Taylor moments c_k ≈ Σ_j b_j (d_j − d)^k / k! − a δ_k0: agreement within 2.2 % for k = 0…3 (orders ≥ 4 are omitted). The sign of c₁ is the side of the weaker arrival.
+
+**Threshold contract.** θ(t) ≥ Σ_k u_k Env_k(t − d) outside the arrival's main lobe, for an arrival whose expansion is valid.
+- *Correct analyser:* holds within the tolerance Σ_k 4 se_k Env_k.
+- *Mutants:* with u₀ or u₁ removed, the threshold falls below the bound by ≥ 620 and ≥ 77 noise-detection thresholds (27.6 % and 4.4 % of the bound) 4–5 samples from the arrival, at 5 kHz.
+- *Compensation:* classification is unchanged, because the c₂ term dominates the bound (the amplitude term is 48 % and the delay term 4 % of the bound where the violation is largest). At 2.5 kHz, other threshold terms exceed the bound by ≥ 29 % and the omission is not observable.
+
+**Kernel contract.** For 8 masks × 2 regularisations, the analyser's kernel is K = M W exactly. The masks are all bins active, the default sweep mask, a contiguous hole, every fifth bin, a 21-bin notch, a band-pass, a low band only, and 30 % random.
+- The validated reconstruction of a pure delay equals irfft(K e^{−jωD}) to 4 × 10⁻¹⁰ and has no content in masked bins.
+- The ignore-M model (K = W) is wrong by 4–134 % whenever excited bins are masked.
+
+The script `scripts/m2_2/mutation_contract.py` derives every expected value independently of the analyser.
+
+**Validity gate** (`src/dsp_lab/runner/measurement_gate.py`, revision 1; orchestration layer). From a finished analysis the gate derives a status (valid, restricted or invalid) and the claims that remain permitted: absence, presence, estimates, cause.
+
+| Rule | Trigger | Effect |
+|---|---|---|
+| `PURSUIT_LIMIT` | the search stopped at its limit | invalid |
+| `ANALYSIS_UNTRUSTED` | the analysis is untrusted | invalid |
+| `OUTSIDE_VALIDATED_BANDWIDTH` | upper valid frequency < 2.5 kHz (LIM-95) | no claim |
+| `RESTRICTED_SENSITIVITY` | θ/max(zσ, numerical floor) ≥ 20 dB anywhere in the searched region outside the main lobe (LIM-86) | absence withheld; each region reported with its minimum detectable level 20 log₁₀(θ / (|a₀| κ(0))) |
+| `AMBIGUOUS_OR_UNTRUSTED_ARRIVALS` | ambiguous or untrusted arrivals present | absence withheld |
+| `PRE_MAIN_TRUSTED_ARRIVAL` | a trusted arrival before the main path (LIM-88) | cause withheld; the arrival supports no presence claim |
+| `ILL_CONDITIONED_PAIR` | two components < 1 sample apart, of opposite sign, with \|a_i + a_j\| < 0.5 max(\|a_i\|, \|a_j\|) (LIM-93) | estimates withheld |
+
+A policy verdict resting on a withheld claim, or on an invalid measurement, becomes ERROR.
+
+**Runtime guard** (`src/dsp_lab/runner/runtime_guard.py`). A run returns its complete result or a visible timeout. The analyser never reads the clock.

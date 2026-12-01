@@ -73,9 +73,11 @@ def run_case(f2: float, D: int, g: float, sigma: float) -> dict:
             "kernel_resolution_halfwidth": int(kern.resolution_halfwidth), **evaluate(an, D)}
 
 
-def mechanism() -> dict:
+def mechanism(captured=None) -> dict:
+    """Mechanism record of MECHANISM_CASE; ``captured`` = (ir, est) of a stored capture of that case (the retained
+    fixture), otherwise the capture is generated."""
     c = MECHANISM_CASE
-    ir, est = capture(c["f2"], c["D"], c["g"], c["sigma"])
+    ir, est = captured if captured is not None else capture(c["f2"], c["D"], c["g"], c["sigma"])
     an = S.analyse(ir, est)
     kern = S.kernel_for(ir, est)[0]
     n = kern.n

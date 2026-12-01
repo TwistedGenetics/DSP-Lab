@@ -118,25 +118,13 @@ def test_f_m2_2_c1_narrow_band_withholds_every_claim():
         assert G.gate_verdict(PASS, v, claim, an)[0] == ERROR
 
 
-def _ringing(fam: str, pos: str, seed: int, f2: float):
-    RF = _load("rf_gate", "scripts/m2_2/ringing_fixtures.py")
-    rng = np.random.default_rng(seed)
-    dev, centre, half = RF.family(fam, rng)
-    peak, sv = RF.DS.sweep_profile(f2)
-    d = centre + {"inside": max(half - 3, 4), "end": half, "beyond": half + 40}[pos]
-    amp = 15.0 * RF.DS.SWEEP_SIGMA * float(sv[d]) / peak
-    with config.use(config.load("6.0.0")):                      # capture generation as in the ringing fixtures
-        ir, est = RF.DS.capture_sweep(lambda s: dev(s) + amp * P.delay(s, d), rng, RF.DS.SWEEP_SIGMA, "white", f2=f2)
-    with config.use(config.load(CFG)):
-        return S.analyse(ir, est), est
-
-
-@pytest.mark.parametrize("pos,seed,f2", [("inside", 2026120390, 5000.0), ("end", 2026120408, 10000.0)])
-def test_lim88_pre_main_trusted_arrival_supports_no_cause_or_presence(pos, seed, f2):
-    """LAB-GATE-006 (LIM-88): a truncated FIR carrying a genuine echo; the analyser reports the filter's end feature
-    as a trusted arrival before the main path. The gate withholds physical-cause claims and does not let it support a
-    presence claim (the explicit validity warning, without changing the frozen algorithm)."""
-    an, est = _ringing("truncated", pos, seed, f2)
+@pytest.mark.parametrize("fid", ["ringing-truncated-inside", "ringing-truncated-end"])
+def test_lim88_pre_main_trusted_arrival_supports_no_cause_or_presence(fid):
+    """LAB-GATE-006 (LIM-88; stored captures of the two recorded ringing cases): a truncated FIR carrying a genuine
+    echo; the analyser reports the filter's end feature as a trusted arrival before the main path. The gate withholds
+    physical-cause claims and does not let it support a presence claim (the explicit validity warning, without changing
+    the frozen algorithm)."""
+    an, est = _retained(fid)
     pre = [a for a in an.arrivals if a["interpretation"]["class"] == S.SECONDARY and a["trust"]["trusted"]
            and a["estimate"]["delay_samples"] < 0]
     assert pre                                                     # the recorded LIM-88 behaviour
