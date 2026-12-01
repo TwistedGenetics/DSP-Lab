@@ -1,17 +1,23 @@
-# M2.2 statistical validation workflow (review document 11, section 11; decision D-M2.2-5).
+# M2.2 statistical validation on identical archived inputs (review document 12, section 10; cycle 3).
 #
-# Separate from m1-core so that routine pushes do not pay for statistics, and never run for documentation,
-# results or evidence commits (paths-ignore). Two profiles:
-#   routine   - small, deterministic subset of the cycle-2 calibration families (scale 0.05, the calibration seed
-#               root), on every non-documentation push to a development branch whose head commit message contains
-#               "[statistics]", and on manual dispatch;
-#   extended  - the full cycle-2 calibration phase (scale 1.0), manual dispatch only.
-# Both use the frozen candidate configuration 6.0.0 (the script refuses any other) and keep every artifact.
-# The comparison job compares the platforms twice, so that RNG and analyzer effects are separated:
-#   inputs  - the SHA-256 digest of every generated capture (per family): equal digests mean the random draws
-#             were identical, so any difference in outcomes is an analyzer (numerical) difference;
-#   outputs - per-trial outcomes and every pre-registered criterion verdict.
-# Platform differences are recorded, never hidden; a differing verdict fails the comparison job.
+# The cycle-2 version of this workflow (generation on every platform from the same seed root) is at commit 41432e0.
+# Cycle 3 separates fixture-generation reproducibility from analyser reproducibility:
+#   generate   - ONE job (Linux x64, the reference interpreter and the hashed locks) generates every capture of the
+#                profile once into a capture archive (manifest.json + .npz shards, float64, SHA-256 of every array
+#                and shard), verifies it, and compares its capture digests with the reference digests committed in
+#                results/m2.2/cycle3/archive/ (generated in the documented development environment): equal digests
+#                mean generation is reproducible across machines; a difference is recorded, never hidden, and does not
+#                affect the identity of the inputs analysed below;
+#   statistics - macOS ARM64, Windows x64 and Linux x64 download that one archive, verify every hash before analysing
+#                (detection_statistics_v3.py refuses an archive that does not verify), and analyse it with the
+#                candidate configuration 7.0.0;
+#   compare    - per capture: outcomes, classifications, trust, arrival and amplitude estimates, residual metrics,
+#                noise estimates and error codes; per profile: summaries and every pre-registered verdict. Because the
+#                inputs are identical, every difference is an analyser difference. A differing verdict fails the job.
+# Profiles: routine (scale 0.05, calibration root) on pushes whose head commit message contains "[statistics]", and on
+# dispatch; calibration (scale 1) and heldout (scale 1, root derived from the committed freeze record; refused unless
+# the configuration and every frozen source are unchanged) on dispatch or "[statistics-calibration]" /
+# "[statistics-heldout]". The archive artifact is kept 3 days (it is reproducible from the generator); results 90 days.
 name: m2-statistics
 
 on:
@@ -21,19 +27,67 @@ on:
   workflow_dispatch:
     inputs:
       profile:
-        description: "routine (scale 0.05) or extended (full calibration phase)"
+        description: "routine (scale 0.05), calibration (scale 1) or heldout (scale 1, frozen)"
         type: choice
-        options: [routine, extended]
+        options: [routine, calibration, heldout]
         default: routine
 
 permissions:
   contents: read
 
+env:
+  PROFILE: >-
+    ${{ github.event.inputs.profile
+        || (contains(github.event.head_commit.message, '[statistics-heldout]') && 'heldout')
+        || (contains(github.event.head_commit.message, '[statistics-calibration]') && 'calibration')
+        || 'routine' }}
+
 jobs:
-  statistics:
+  generate:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      contains(github.event.head_commit.message, '[statistics]')
+      contains(github.event.head_commit.message, '[statistics')
+    name: generate captures once (linux-x64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0          # the held-out root is derived from the commit that added the freeze record
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version-file: .python-version
+      - name: Verify interpreter (reference patch release)
+        run: python -c "import platform, sys; ref = open('.python-version').read().strip(); v = platform.python_version(); print('python', v, 'reference', ref, platform.machine()); sys.exit(0 if v == ref else 1)"
+      - name: Fresh install from hashed locks
+        run: PYTHON="$(command -v python)" scripts/bootstrap.sh
+      - name: Generate, verify and compare with the reference digests
+        env:
+          PYTHONPATH: src
+        run: |
+          mkdir -p gen-out
+          .venv/bin/python scripts/m2_2/detection_statistics_v3.py generate "$PROFILE" --archive captures \
+            2>&1 | tee gen-out/generate.log
+          .venv/bin/python scripts/m2_2/detection_statistics_v3.py verify --archive captures | tee gen-out/verify.json
+          .venv/bin/python scripts/m2_2/capture_digests.py captures --out gen-out/digests.json \
+            --reference "results/m2.2/cycle3/archive/$PROFILE-captures.json" | tee gen-out/generation-reproducibility.json
+          cp captures/manifest.json gen-out/manifest.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: m2-captures
+          path: captures/
+          retention-days: 3
+          compression-level: 0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: m2-generation
+          path: gen-out/
+          retention-days: 90
+
+  statistics:
+    needs: generate
     name: statistics ${{ matrix.label }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 360
@@ -54,6 +108,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version-file: .python-version
@@ -69,17 +124,19 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: .\scripts\bootstrap.ps1 -Python python
-      - name: Statistics (${{ github.event.inputs.profile || 'routine' }})
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: m2-captures
+          path: captures
+      - name: Analyse the archived captures (${{ env.PROFILE }})
         shell: bash
         env:
-          PROFILE: ${{ github.event.inputs.profile || 'routine' }}
           PYTHONPATH: src
         run: |
           PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
           mkdir -p stats-out
-          if [ "$PROFILE" = "extended" ]; then PHASE=calibration; else PHASE=routine; fi
-          "$PY" scripts/m2_2/detection_statistics_v2.py "$PHASE" --out "stats-out/statistics-$PROFILE.json" --workers 2 \
-            2>&1 | tee "stats-out/statistics-$PROFILE.log"
+          "$PY" scripts/m2_2/detection_statistics_v3.py analyse "$PROFILE" --archive captures \
+            --out "stats-out/statistics-$PROFILE.json" --workers 2 2>&1 | tee "stats-out/statistics-$PROFILE.log"
           "$PY" -c "import json, platform, sys; json.dump({'platform': '${{ matrix.label }}', 'machine': platform.machine(), 'python': sys.version, 'sha': '${{ github.sha }}', 'profile': '$PROFILE'}, open('stats-out/platform.json', 'w'))"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: always()
@@ -103,8 +160,8 @@ jobs:
         with:
           pattern: m2-statistics-*
           path: stats
-      - name: Cross-platform comparison of inputs (RNG) and outputs (analyzer)
-        run: python scripts/m2_2/compare_statistics.py stats --out stats/statistics-comparison.json
+      - name: Cross-platform comparison on identical inputs
+        run: python scripts/m2_2/compare_statistics_v3.py stats --out stats/statistics-comparison.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: always()
         with:

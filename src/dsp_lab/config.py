@@ -163,6 +163,12 @@ REQUIRED_FROM_MAJOR: dict[int, dict[tuple[str, ...], Any]] = {
     6: {  # M2.2 corrective actions (review document 11, F-M2.2-5): selection of the model-accuracy term
         ("method_defaults", "secondary_paths", "kernel_model_term"): _in_choices("fixed_margin", "measured_mismatch"),
     },
+    7: {  # M2.2 corrective cycle 3 (review document 12): impulse.secondary-paths revision 3 selections
+        ("method_defaults", "secondary_paths", "arrival_fit_weighting"): _in_choices("uniform", "noise_weighted"),
+        ("method_defaults", "secondary_paths", "paired_response_rule"): _in_choices("reported_pairs",
+                                                                                   "symmetric_mirror"),
+        ("method_defaults", "secondary_paths", "pruned_arrival_reentry"): _in_choices("allowed", "excluded_on_repeat"),
+    },
 }
 
 

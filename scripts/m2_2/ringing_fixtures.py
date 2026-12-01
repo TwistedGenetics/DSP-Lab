@@ -43,7 +43,8 @@ DS = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(DS)
 
 ANALYSERS = {"rev2": dict(arrival_fit_weighting="uniform", paired_response_rule="reported_pairs"),
-             "rev3": dict(arrival_fit_weighting="noise_weighted", paired_response_rule="symmetric_mirror")}
+             "rev3": dict(arrival_fit_weighting="noise_weighted", paired_response_rule="symmetric_mirror",
+                          pruned_arrival_reentry="excluded_on_repeat")}     # the selections of 7.0.0
 
 
 def _sinc(taps: int, fc: float, window: str) -> np.ndarray:

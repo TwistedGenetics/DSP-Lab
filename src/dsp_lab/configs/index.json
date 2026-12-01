@@ -44,6 +44,13 @@
       "sha256": "8daa3a178dce5c50c966163542886045be7d21de6027ebc651837764e086cbd2",
       "status": "candidate (M2.2 corrective development, review document 11, D-M2.2-2): every 5.0.0 setting unchanged; one added setting selects the measured model-mismatch term (F-M2.2-5); not approved; not the default; not promoted",
       "summary": "M2.2 corrective actions. Strict superset of 5.0.0 with every 5.0.0 value unchanged; adds method_defaults.secondary_paths.kernel_model_term = measured_mismatch (impulse.secondary-paths revision 2: per-arrival model mismatch measured from the residual, derivative expansion with a validity test, paired-echo rule) in place of the fixed -40 dB kernel-model margin, which stays in the file unused."
+    },
+    {
+      "version": "7.0.0",
+      "file": "measurement-config-7.0.0.json",
+      "sha256": "c0db2209bba1ad3f3a6518cfc87594f0fdb0b39d503330378bcf1edd9ea26016",
+      "status": "candidate (M2.2 corrective cycle 3, review document 12): every 6.0.0 setting unchanged; three added method settings select the revision-3 behaviour (noise-weighted arrival fit, symmetric-mirror rule, bounded pursuit search); not approved; not the default; not promoted",
+      "summary": "M2.2 corrective cycle 3. Strict superset of 6.0.0 with every 6.0.0 value unchanged; adds method_defaults.secondary_paths.arrival_fit_weighting = noise_weighted, paired_response_rule = symmetric_mirror and pruned_arrival_reentry = excluded_on_repeat (impulse.secondary-paths revision 3). Same thresholds and tolerances as 6.0.0."
     }
   ]
 }

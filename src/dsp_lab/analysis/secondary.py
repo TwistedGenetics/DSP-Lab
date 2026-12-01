@@ -94,6 +94,17 @@ ARRIVAL_FIT_WEIGHTINGS = ("uniform", "noise_weighted")
 # method_defaults.secondary_paths.paired_response_rule: "reported_pairs" (revision 2: only pairs among reported
 # arrivals, and mirrors outside the searched region) or "symmetric_mirror" (configuration 7.0.0).
 PAIRED_RESPONSE_RULES = ("reported_pairs", "symmetric_mirror")
+# Revision 3 also bounds the candidate search of the matching pursuit (review document 12 section 9, "bounded candidate
+# searches"; a convergence safeguard of section 5), selected by method_defaults.secondary_paths.pruned_arrival_reentry:
+# "allowed" (revisions 1 and 2: a pruned arrival excludes only the sample nearest to its delay, so the pursuit can
+# select it again from a neighbouring sample; development finding: a high-Q response cycled add -> prune -> re-add 248
+# times until the iteration limit, 46 s, reported as the component limit) or "excluded_on_repeat" (configuration
+# 7.0.0: when an arrival is pruned - the floor and the other arrivals' model terms explain it - within the resolution
+# lobe, +/- the resolution half-width, of an arrival pruned before, the pursuit is cycling there, and that lobe is
+# excluded from the further search; a first prune is handled as in revision 2. An iteration-limit stop is reported as
+# such). Development finding: excluding the lobe of every pruned arrival changed the main-path model of a converging
+# minimum-phase response and produced a trusted false arrival (fp-00703 of the inspected cycle-2 calibration root).
+PRUNED_ARRIVAL_REENTRY = ("allowed", "excluded_on_repeat")
 # Revision 2 (M2.2 corrective action F-M2.2-5, review document 11 section 5): the model-accuracy term of the
 # threshold is selected by method_defaults.secondary_paths.kernel_model_term. "fixed_margin" (the only rule of
 # revision 1, and the rule whenever the configuration has no such key, so configuration 5.0.0 gives the results of
@@ -785,7 +796,8 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             cluster_gap_samples: int | None = None, max_noise_passes: int | None = None,
             noise_scale_upper_k: float | None = None, kernel_model_term: str | None = None,
             arrival_fit_weighting: str | None = None, paired_response_rule: str | None = None,
-            _model_kernel: Kernel | None = None, _mismatch_variant: str | None = None) -> SecondaryPathAnalysis:
+            pruned_arrival_reentry: str | None = None, _model_kernel: Kernel | None = None,
+            _mismatch_variant: str | None = None) -> SecondaryPathAnalysis:
     """Detect, locate, quantify and classify secondary arrivals in ``ir``. ``noise``: a noise-only capture for a
     direct impulse (deconvolutions take the noise from ``est``). ``declared_paths``: expected parallel paths,
     each {"name": str, "relative_delay_samples": float, "tolerance_samples": float (optional)}.
@@ -835,6 +847,16 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
                                                      f"{PAIRED_RESPONSE_RULES}")
     if paired_response_rule != "reported_pairs":
         settings["paired_response_rule"] = paired_response_rule
+    if pruned_arrival_reentry is None:
+        try:
+            pruned_arrival_reentry = str(_method("pruned_arrival_reentry"))
+        except MeasurementError:
+            pruned_arrival_reentry = "allowed"        # configurations before 7.0.0: the search of revisions 1 and 2
+    if pruned_arrival_reentry not in PRUNED_ARRIVAL_REENTRY:
+        raise MeasurementError(errors.BAD_THRESHOLD, f"pruned_arrival_reentry {pruned_arrival_reentry!r} is not one "
+                                                     f"of {PRUNED_ARRIVAL_REENTRY}")
+    if pruned_arrival_reentry != "allowed":
+        settings["pruned_arrival_reentry"] = pruned_arrival_reentry
     if measured:
         settings["kernel_model_term"] = kernel_model_term
     if _mismatch_variant is not None and (_mismatch_variant not in MISMATCH_VARIANTS or not measured):
@@ -1203,8 +1225,12 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
         dense_anchors: list[float] = []
         main_anchor = d_main0
         limited = False
+        limit_kind: str | None = None
         settled = False
         reach = 2 * hw + 3
+        reentry_lobe = max(1, hl) if pruned_arrival_reentry == "excluded_on_repeat" else 0
+        pruned_positions: list[int] = []
+        cycle_exclusions = 0
         ring_cache: dict[str, Any] = {}
         exhausted: set[int] = set()
         iterations = 0
@@ -1212,6 +1238,7 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             r = np.fft.irfft(R, n)
             # prune modelled arrivals that no longer stand above the floor and the others' model terms
             start = 1 if main_modelled else 0
+            pruned = False
             if len(cs) > start:
                 if measured:
                     terms = model_terms(cs, r, sig)
@@ -1232,8 +1259,15 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
                 for j in reversed(drop):
                     R = R + cs[j][0] * S(cs[j][1])
                     exhausted.add(int(round(cs[j][1])) % n)
+                    if reentry_lobe:
+                        c0 = int(round(cs[j][1]))
+                        if any(_cdist(float(c0), float(p_), n, circ) <= reentry_lobe for p_ in pruned_positions):
+                            exhausted.update((c0 + o) % n for o in range(-reentry_lobe, reentry_lobe + 1))
+                            cycle_exclusions += 1
+                        pruned_positions.append(c0)
                     del cs[j]
                 if drop:
+                    pruned = True
                     r = np.fft.irfft(R, n)
             tk_run = threshold_term(cs, model_terms(cs, r, sig)) if measured else km * comp_term(cs)
             occ_thr = np.maximum(floor, tk_run)
@@ -1280,8 +1314,34 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             cand = np.where(search & ~dmask & (np.abs(r) > theta), np.abs(r), 0.0)
             if exhausted:
                 cand[list(exhausted)] = 0.0
-            k = int(np.argmax(cand))
-            if cand[k] <= 0.0:
+            # A candidate whose fitted arrival is below the floor changes nothing but the exhausted set. When this pass
+            # pruned nothing, the next pass would recompute identical arrays (residual, model terms, layout,
+            # threshold), so the next candidate is taken from the same array (performance, review document 12
+            # section 9: identical results, the same iteration count; when this pass pruned, the next pass may prune
+            # again, so it is recomputed as before).
+            outcome = None
+            while outcome is None:
+                k = int(np.argmax(cand))
+                if cand[k] <= 0.0:
+                    outcome = "none"
+                    break
+                settled = False
+                iterations += 1
+                if len(cs) + (0 if main_modelled else 1) >= max_comp or iterations > 4 * max_comp:
+                    limited = True
+                    limit_kind = "components" if len(cs) + (0 if main_modelled else 1) >= max_comp else "iterations"
+                    outcome = "limit"
+                    break
+                a, d = mk.select(R, r, k)
+                if abs(a) * mk.peak <= float(floor[k]):
+                    exhausted.add(k)      # the residual there is not an arrival of the kernel's shape above the floor
+                    if pruned:
+                        outcome = "recompute"
+                    else:
+                        cand[k] = 0.0
+                    continue
+                outcome = "add"
+            if outcome == "none":
                 if settled or len(cs) <= 1:
                     break
                 R = refine(cs, R, list(range(len(cs))), _REFINE_ITERS)
@@ -1289,14 +1349,9 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
                     main_anchor = cs[0][1]
                 settled = True
                 continue
-            settled = False
-            iterations += 1
-            if len(cs) + (0 if main_modelled else 1) >= max_comp or iterations > 4 * max_comp:
-                limited = True
+            if outcome == "limit":
                 break
-            a, d = mk.select(R, r, k)
-            if abs(a) * mk.peak <= float(floor[k]):
-                exhausted.add(k)          # the residual there is not an arrival of the kernel's shape above the floor
+            if outcome == "recompute":
                 continue
             cs.append([a, d])
             R = R - a * S(d)
@@ -1340,7 +1395,9 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
         return {"main": (a0, d0), "main_modelled": main_modelled, "others": [list(c) for c in others],
                 "R": R, "r": r, "theta": theta, "thr_noise": z * sig, "thr_num": num, "thr_kernel": tk,
                 "thr_dense": td, "thr_background": tb, "thr_leak": tl, "floor": floor, "limited": limited,
-                "sigma": sig, "layout": lay, "dense_clusters": sorted(dense_lab), "dense_mask": dmask,
+                "limit_kind": limit_kind, "iterations": iterations,
+                "cycle_exclusions": cycle_exclusions, "sigma": sig, "layout": lay,
+                "dense_clusters": sorted(dense_lab), "dense_mask": dmask,
                 "mismatch": mm_info}
 
     def mad_scale(resid: np.ndarray, occ: np.ndarray) -> float | None:
@@ -1470,7 +1527,11 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
                                  "period (the response may be longer than the period)")
     if s_noise is None:
         trust_reasons.append("noise floor not estimable (too few samples outside the explained regions)")
-    if res["limited"]:
+    if res["limited"] and pruned_arrival_reentry == "excluded_on_repeat" and res["limit_kind"] == "iterations":
+        trust_reasons.append(f"matching-pursuit iteration limit ({4 * max_comp}) reached before convergence: content "
+                             "above the threshold remains unmodelled; its leakage through the kernel is bounded like a "
+                             "dense region")
+    elif res["limited"]:
         trust_reasons.append(f"component limit ({max_comp}) reached: content above the threshold remains unmodelled; "
                              "its leakage through the kernel is bounded like a dense region")
 
@@ -1771,6 +1832,9 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             "acausal_region": ("not searched: negative time of an aperiodic deconvolution holds non-causal content "
                                "(nonlinear products under sweeps), not arrivals of a causal device"
                                if ir.method == "deconvolution" else None)}
+    if pruned_arrival_reentry == "excluded_on_repeat":
+        diag["pursuit"] = {"iterations": res["iterations"], "limit": res["limit_kind"],
+                           "lobes_excluded_after_repeated_prune": res["cycle_exclusions"]}
     comps = [(float(a0), float(d0))] + [(float(a), float(d)) for a, d in others]
     return SecondaryPathAnalysis("assessed", main=main, arrivals=arrivals, ringing=ringing, noise=noise_info,
                                  thresholds=thr_summary, trust=trust, reconstruction_artifacts=artifacts,

@@ -3,8 +3,8 @@
 
 For each of the ten mutations this script states the mathematical condition under which the defect becomes
 observable, builds deterministic fixtures in which that condition holds (ground truth = the device definition, never
-the analyser), and checks a pre-registered expectation with the correct candidate analyser (revision 3 settings:
-measured mismatch, noise-weighted final refinement, symmetric mirror) and with the mutant. Every candidate fixture of
+the analyser), and checks a pre-registered expectation with the correct candidate analyser (configuration 7.0.0:
+measured mismatch, noise-weighted final refinement, symmetric mirror, bounded pursuit search) and with the mutant. Every candidate fixture of
 the defined set is run and recorded - not only the one that exposes the mutation - so that the choice of
 counterexample is visible. A mutation is EXPOSED by a fixture when the correct analyser meets the expectation and
 the mutant violates it. A mutation no fixture of its set exposes is reported as such, with the reason, for a
@@ -39,8 +39,8 @@ _spec = importlib.util.spec_from_file_location("ds", ROOT / "scripts" / "m2_2" /
 DS = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(DS)
 
-CANDIDATE = dict(kernel_model_term="measured_mismatch", arrival_fit_weighting="noise_weighted",
-                 paired_response_rule="symmetric_mirror")
+CFG = "7.0.0"
+CANDIDATE: dict = {}             # the selections of configuration 7.0.0 (recorded in the output)
 
 CONDITIONS = {
     "disable": "an arrival with a measured (significant) mismatch whose sub-components the term prunes: without the "
@@ -168,7 +168,9 @@ def main(argv=None) -> int:
     ap.add_argument("--only", nargs="*", default=None)
     a = ap.parse_args(argv)
     rows = []
-    with config.use(config.load("6.0.0")):
+    with config.use(config.load(CFG)):
+        cfg_rec = {"version": CFG, "sha256": config.active().sha256,
+                   "method_defaults": config.active().get("method_defaults", "secondary_paths")}
         for m, fid, build, truth, kind, tol in fixtures():
             if a.only and m not in a.only:
                 continue
@@ -190,7 +192,7 @@ def main(argv=None) -> int:
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps({"purpose": __doc__.splitlines()[0], "commit": commit,
-                                       "method_revision": S.METHOD_REVISION, "candidate_settings": CANDIDATE,
+                                       "method_revision": S.METHOD_REVISION, "configuration": cfg_rec,
                                        "summary": summary, "rows": rows}, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({m: v["exposed"] for m, v in summary.items()}))
     return 0

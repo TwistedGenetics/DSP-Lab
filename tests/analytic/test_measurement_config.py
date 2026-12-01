@@ -42,6 +42,9 @@ RELEASED = {
     # 6.0.0: candidate of the M2.2 corrective actions (review document 11): 5.0.0 plus kernel_model_term; not the
     # default, not approved, not promoted.
     "6.0.0": "8daa3a178dce5c50c966163542886045be7d21de6027ebc651837764e086cbd2",
+    # 7.0.0: candidate of M2.2 corrective cycle 3 (review document 12): 6.0.0 plus the three revision-3 selections;
+    # not the default, not approved, not promoted.
+    "7.0.0": "c0db2209bba1ad3f3a6518cfc87594f0fdb0b39d503330378bcf1edd9ea26016",
 }
 
 # Hard-coded defaults of commit 614ab90 (before configuration support), i.e. the
@@ -184,6 +187,35 @@ def test_configuration_6_0_0_is_5_0_0_plus_the_kernel_model_term():
     assert sp.pop("kernel_model_term") == "measured_mismatch"
     assert c6 == c5, "6.0.0 must keep every 5.0.0 value and add only method_defaults.secondary_paths.kernel_model_term"
     assert config.default_version() == "4.0.0"
+
+
+def test_configuration_7_0_0_is_6_0_0_plus_the_revision_3_selections():
+    c6, c7 = config.load("6.0.0").data["sections"], config.load("7.0.0").data["sections"]
+    sp = c7["method_defaults"]["secondary_paths"]
+    assert sp.pop("arrival_fit_weighting") == "noise_weighted"
+    assert sp.pop("paired_response_rule") == "symmetric_mirror"
+    assert sp.pop("pruned_arrival_reentry") == "excluded_on_repeat"
+    assert c7 == c6, "7.0.0 must keep every 6.0.0 value and add only the three revision-3 selections"
+    assert config.default_version() == "4.0.0"
+
+
+@pytest.mark.parametrize("key", ["arrival_fit_weighting", "paired_response_rule", "pruned_arrival_reentry"])
+def test_revision_3_selections_are_required_and_validated_from_major_7(tmp_path, key):
+    data = json.loads((config.CONFIG_DIR / "measurement-config-7.0.0.json").read_text(encoding="utf-8"))
+    data["sections"]["method_defaults"]["secondary_paths"][key] = "sometimes"
+    p = tmp_path / "v7.json"
+    p.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(MeasurementError) as ei:
+        config.load(p)
+    assert ei.value.code == errors.CONFIG_INVALID and key in ei.value.message
+    del data["sections"]["method_defaults"]["secondary_paths"][key]
+    p.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(MeasurementError) as ei:
+        config.load(p)
+    assert ei.value.code == errors.CONFIG_INVALID
+    data["version"] = "6.9.0"          # a 6.x file does not need the revision-3 selections
+    p.write_text(json.dumps(data), encoding="utf-8")
+    assert config.load(p).version == "6.9.0"
 
 
 def test_no_numeric_tolerance_literals_remain_in_lab_cases():

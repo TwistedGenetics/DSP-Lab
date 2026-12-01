@@ -55,7 +55,7 @@ def cases():
 TERMS = {"rev1": dict(kernel_model_term="fixed_margin"),
          "rev2": dict(kernel_model_term="measured_mismatch"),
          "rev3": dict(kernel_model_term="measured_mismatch", arrival_fit_weighting="noise_weighted",
-                      paired_response_rule="symmetric_mirror")}
+                      paired_response_rule="symmetric_mirror", pruned_arrival_reentry="excluded_on_repeat")}
 
 
 def measure(mode, dev, f2, term):

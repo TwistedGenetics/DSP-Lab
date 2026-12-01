@@ -138,3 +138,55 @@ def test_mirror_rule_is_not_the_default_of_configuration_6():
     assert "paired_response_rule" not in S.analyse(ir, est).settings
     with pytest.raises(MeasurementError):
         S.analyse(ir, est, paired_response_rule="guess")
+
+
+# ------------------------------------------------------------------ configuration 7.0.0 and the bounded pursuit search
+
+def _v3():
+    spec = importlib.util.spec_from_file_location("v3_rev3", REPO / "scripts" / "m2_2" / "detection_statistics_v3.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _cycling_capture():
+    """Development fixture fp-00727 of the inspected cycle-2 calibration root (2026120201, scale 0.25): an echo-free
+    minimum-phase FIR (5 taps), 2.5 kHz sweep, 16-bit quantisation. Under revision 2 the matching pursuit prunes and
+    re-adds an arrival in the same resolution lobe until the component limit (20 s); review document 12 section 9."""
+    v3 = _v3()
+    meta, x, y, ref = v3.generate_one({"id": "fp-00727", "family": "fp", "seed": 1698313930033831325, "mode": "sweep"})
+    assert meta["device"] == "minimum-phase FIR 5 taps" and meta["noise"] == "quantisation"
+    est = v3.transfer.estimate_aperiodic(x, y, v3.FS, noise=ref, strict=False)
+    return v3.impulse.deconvolve(est, beta=1e-3), est
+
+
+def test_configuration_7_selects_the_revision_3_behaviour():
+    ir, est, _ = _capture(5)
+    with config.use(config.load("7.0.0")):
+        a = S.analyse(ir, est)
+    b = S.analyse(ir, est, **R3, pruned_arrival_reentry="excluded_on_repeat")
+    assert {k: a.settings[k] for k in ("arrival_fit_weighting", "paired_response_rule", "pruned_arrival_reentry")} == {
+        "arrival_fit_weighting": "noise_weighted", "paired_response_rule": "symmetric_mirror",
+        "pruned_arrival_reentry": "excluded_on_repeat"}
+    assert np.array_equal(a.threshold, b.threshold) and a.components == b.components
+    assert a.diagnostics["pursuit"]["limit"] is None
+
+
+def test_repeat_prune_guard_is_not_the_default_of_configuration_6():
+    ir, est, _ = _capture(6)
+    an = S.analyse(ir, est)
+    assert "pruned_arrival_reentry" not in an.settings and "pursuit" not in an.diagnostics
+    with pytest.raises(MeasurementError):
+        S.analyse(ir, est, pruned_arrival_reentry="excluded")
+
+
+@pytest.mark.slow
+def test_repeat_prune_guard_bounds_a_cycling_pursuit():
+    ir, est = _cycling_capture()
+    old = S.analyse(ir, est, **R3)                                  # revision-2 search: cycles to the limit
+    assert old.diagnostics["residual_summary"]["component_limit_reached"]
+    new = S.analyse(ir, est, **R3, pruned_arrival_reentry="excluded_on_repeat")
+    p = new.diagnostics["pursuit"]
+    assert p["limit"] is None and p["lobes_excluded_after_repeated_prune"] >= 1 and p["iterations"] < 4 * 64
+    assert not new.diagnostics["residual_summary"]["component_limit_reached"]
+    assert not [a for a in new.detections() if a["trust"]["trusted"]]          # echo-free: nothing trusted

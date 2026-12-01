@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import importlib.util
+import inspect
 import json
 import sys
 import time
@@ -46,14 +47,18 @@ def run(tree: Path, out: Path) -> int:
     many = [(int(d), float(a)) for d, a in zip(rng0.choice(np.arange(40, 1500, 7), 30, replace=False),
                                                  rng0.uniform(0.01, 0.3, 30))]
     fir = P.hann_windowed_sinc(61, 0.311)
+    bq, aq = ds.R.rbj_biquad("peaking", 1000.0, ds.FS, 30.0, 15.0)
     cases = [("sweep 2.5 kHz echo", 2500.0, lambda s: P.echoes(s, [(300, 0.01)]), "white"),
              ("sweep 10 kHz echo", 10000.0, lambda s: P.echoes(s, [(300, 0.01)]), "white"),
              ("sweep 10 kHz dense", 10000.0, lambda s: P.echoes(s, many), "white"),
              ("sweep 10 kHz FIR 61", 10000.0, lambda s: P.fir_filter(fir, s), "white"),
              ("sweep 5 kHz dispersive", 5000.0, lambda s: s + 0.5 * P.fir_filter([0.5, 0.3, 0.15, 0.05], P.delay(s, 300)), "white"),
-             ("sweep 10 kHz coloured", 10000.0, lambda s: P.echoes(s, [(500, 0.003)]), "coloured")]
-    settings = [("5.0.0", {}), ("6.0.0", {}),
-                ("6.0.0", {"arrival_fit_weighting": "noise_weighted", "paired_response_rule": "symmetric_mirror"})]
+             ("sweep 10 kHz coloured", 10000.0, lambda s: P.echoes(s, [(500, 0.003)]), "coloured"),
+             ("sweep 10 kHz high-Q Q 30", 10000.0, lambda s: P.iir_filter(bq, aq, s), "white")]
+    rev3 = {"arrival_fit_weighting": "noise_weighted", "paired_response_rule": "symmetric_mirror"}
+    settings = [("5.0.0", {}), ("6.0.0", {}), ("6.0.0", rev3)]
+    if "pruned_arrival_reentry" in inspect.signature(S.analyse).parameters:    # trees from revision 3 with the guard
+        settings.append(("6.0.0", {**rev3, "pruned_arrival_reentry": "excluded_on_repeat"}))
     res = {}
     for name, f2, dev, nk in cases:
         rng = np.random.default_rng(7)
@@ -72,6 +77,7 @@ def run(tree: Path, out: Path) -> int:
             res[key] = {"threshold": _digest(an.threshold), "residual": _digest(an.residual), "model": _digest(an.model),
                         "noise_sigma": _digest(an.noise_sigma), "components": _jdigest(an.components),
                         "arrivals": _jdigest(an.arrivals), "thresholds": _jdigest(thr), "trust": _jdigest(an.trust),
+                        "diagnostics": _jdigest(an.diagnostics),
                         "classes": [a["interpretation"]["class"] for a in an.arrivals],
                         "trusted": [a["trust"]["trusted"] for a in an.arrivals], "seconds": round(dt, 3),
                         "_arrays": {"threshold": an.threshold.tolist(), "residual": an.residual.tolist()}}
@@ -83,9 +89,12 @@ def run(tree: Path, out: Path) -> int:
 def compare(a: Path, b: Path) -> int:
     A, B = json.loads(a.read_text()), json.loads(b.read_text())
     report, ok = {}, True
-    for k in A:
+    for k in sorted(set(A) | set(B)):
+        if k not in A or k not in B:                              # a setting one of the trees does not support
+            report[k] = {"identical": None, "only_in": "first" if k in A else "second"}
+            continue
         diffs = [f for f in ("error", "threshold", "residual", "model", "noise_sigma", "components", "arrivals",
-                             "thresholds", "trust") if A[k].get(f) != B[k].get(f)]
+                             "thresholds", "trust", "diagnostics") if A[k].get(f) != B[k].get(f)]
         entry = {"identical": not diffs, "differs": diffs, "seconds": [A[k].get("seconds"), B[k].get("seconds")]}
         if diffs and "_arrays" in A[k] and "_arrays" in B[k]:
             for f in ("threshold", "residual"):
