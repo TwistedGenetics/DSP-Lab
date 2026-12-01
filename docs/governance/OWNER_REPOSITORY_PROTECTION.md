@@ -18,6 +18,25 @@ Nothing below has been changed by the implementer.
 | Actions pinned by SHA | yes (`.github/workflows/*.yml`) |
 | Installs | `--require-hashes --only-binary=:all:` (bootstrap) |
 
+## Re-check for review document 12 §17 (2026-12-01, M2.2 cycle 3; `results/m2.2/cycle3/repo_governance.json`)
+
+Nothing below has been configured by the implementer, and nothing is claimed as configured that the API did not show.
+
+| Outstanding owner action | Verified state now | Instruction |
+|---|---|---|
+| M2.1 baseline tag `m2.1-baseline` | **absent** (`git ls-remote --tags`: only `v0.2.0-m1`) | §4 below |
+| `main` ruleset | **none** (`rulesets: []`; `branches/main/protection`: 404 "Branch not protected") | §1 |
+| Required CI checks | **none enforced** (no ruleset or protection) | §1 (m1-core contexts) |
+| Force-push prevention | **not configured** | §1 (`non_fast_forward`) |
+| Branch deletion prevention | **not configured** | §1 (`deletion`) |
+| Dependency graph | **not verifiable** (HTTP 403 through the proxy) | §2 |
+| Dependabot alerts | **not verifiable** (HTTP 403) | §2 |
+
+Required status checks to add for M2.2 work, in addition to the m1-core contexts of §1: none are mandatory for
+`main` yet (the m2-statistics workflow runs only on demand); if the owner wants them on development branches, the
+contexts are `generate captures once (linux-x64)`, `statistics macos-arm64`, `statistics windows-x64`,
+`statistics linux-x64` and `compare`.
+
 ## 1. Protect `main` with a ruleset (web UI)
 
 Settings → Rules → Rulesets → New branch ruleset:

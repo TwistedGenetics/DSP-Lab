@@ -183,7 +183,7 @@ Analytic: 100; negative (defective input, device or threshold): 46.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 33 (316 test functions)
+## pytest modules: 35 (333 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -191,7 +191,7 @@ Analytic: 100; negative (defective input, device or threshold): 46.
 | `tests/analytic/test_band_power_endpoints.py` | 8 | Band power at the spectrum endpoints (M1 acceptance response, additional |
 | `tests/analytic/test_fundamental_inference.py` | 10 | LAB-M1-001: dominant frequency vs inferred musical fundamental. |
 | `tests/analytic/test_lab_registry_analytic.py` | 2 | Every analytic lab case (LAB-*-NNN) must PASS against its independent reference. |
-| `tests/analytic/test_measurement_config.py` | 34 | LAB-M1-012: versioned measurement configuration. |
+| `tests/analytic/test_measurement_config.py` | 36 | LAB-M1-012: versioned measurement configuration. |
 | `tests/analytic/test_reference_independence.py` | 1 | dsp_lab.reference must not depend on the analyzers it is used to check. |
 | `tests/analytic/test_reference_selfcheck.py` | 8 | Check the closed-form references themselves against brute-force summation |
 | `tests/analytic/test_thd_order_limit.py` | 9 | LAB-M1-005: limited-order THD is labelled as such and the excluded orders are reported. |
@@ -205,6 +205,7 @@ Analytic: 100; negative (defective input, device or threshold): 46.
 | `tests/integration/test_exit_codes.py` | 6 | Non-zero failure status (M1 exit criterion) and verdict semantics. |
 | `tests/integration/test_io_and_signals.py` | 6 | File I/O normalisation and generator determinism. |
 | `tests/integration/test_m2_1_baseline.py` | 6 | The accepted M2.1 baseline is immutable and its evidence is preserved |
+| `tests/integration/test_m2_1_maintenance_verification.py` | 5 | M2.1 maintenance: remaining targeted verification of V-1 and V-2 (review document 12, section 13). |
 | `tests/integration/test_transfer_cli.py` | 5 | `dsp-lab transfer`: end-to-end from WAV files to a schema-valid report with |
 | `tests/integration/test_transfer_cli_corrective.py` | 14 | `dsp-lab transfer` after the M2.1 corrective actions: periodic stimulus |
 | `tests/negative/test_analyzer_mutations.py` | 1 | Mutation tests: deliberately defective ANALYZERS must be caught by the |
@@ -213,10 +214,11 @@ Analytic: 100; negative (defective input, device or threshold): 46.
 | `tests/negative/test_e2_e3_thresholds.py` | 12 | Engineering decisions E2 and E3 (configuration 4.0.0, owner decision OWNER-023): the two new thresholds are |
 | `tests/negative/test_final_corrections.py` | 16 | M2.1 acceptance review (2026-12-01): regression and mutation tests for LAB-M2-011 (phase-difference |
 | `tests/negative/test_fit_conditioning.py` | 10 | LAB-M1-003: harmonic model observation count, effective observations, rank and conditioning. |
+| `tests/negative/test_kernel_model_mutation_fixtures.py` | 2 | Targeted deterministic counterexamples for the model-accuracy term mutations (review document 12 section 8). |
 | `tests/negative/test_lab_registry_negative.py` | 2 | Every negative lab fixture (LAB-*-Nxx) must PASS, i.e. the analyzer must |
 | `tests/negative/test_latency_validity.py` | 12 | LAB-M1-002 and LAB-M1-004: pure-delay validity and peak ambiguity. |
 | `tests/negative/test_m2_1_maintenance.py` | 8 | M2.1 maintenance (review document 11, section 4): V-1 cause of too few usable bins, V-2 comparator method metadata. |
 | `tests/negative/test_secondary_paths.py` | 31 | M2.2 (secondary paths and residual echoes): unit tests and mutation tests. |
 | `tests/negative/test_secondary_paths_rev2.py` | 6 | impulse.secondary-paths revision 2 (M2.2 corrective action F-M2.2-5, review document 11 sections 5, 7 and 8). |
-| `tests/negative/test_secondary_paths_rev3.py` | 5 | impulse.secondary-paths revision 3: noise-weighted arrival fit (review document 12 section 5, LOC-1). |
+| `tests/negative/test_secondary_paths_rev3.py` | 13 | impulse.secondary-paths revision 3: noise-weighted arrival fit (review document 12 section 5, LOC-1). |
 | `tests/negative/test_transfer_mutations.py` | 3 | M2.1 mutation tests: deliberately defective transfer-function, group-delay, |
