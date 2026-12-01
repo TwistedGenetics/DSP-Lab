@@ -294,3 +294,52 @@ References: S. M. Kay, *Fundamentals of Statistical Signal Processing, Vol. I: E
 ### Detection statistics (M2.2 authorisation §6)
 
 `scripts/m2_2/detection_statistics.py`, two phases with independent `numpy.random.SeedSequence` roots: **calibration** 2026120101 (used to establish the thresholds and the pre-registered criteria) and **held-out** 2026120199 (final validation set, run once after `freeze`; it refuses to run unless configuration 5.0.0 and the analyzer and script sources are byte-identical, LF-normalised SHA-256, to the frozen ones). Families: echo-free responses (7 device types × 4 noise kinds × direct capture and masked-band sweep) for the false-positive rate; one echo of known delay and polarity at a/σ = 3…20 for the detection probability, delay and level error (direct: compared with the closed-form single-sample detector Pd = Q(z − a/σ) + Q(z + a/σ)); two arrivals 1…12 samples apart for the resolution limit; sweeps of upper frequency 2.5–20 kHz for the bandwidth dependence; three detector mutations on echo-free sweeps. Confidence intervals are Clopper–Pearson (95 %). The criteria and their results are in `docs/reports/M2_2_COMPLETION_REPORT.md`.
+
+### Revision 3 (M2.2 corrective cycle 3; review document 12 §§5, 6, 9; configuration 7.0.0)
+
+Three selections, each absent from 5.0.0 and 6.0.0 (which therefore keep revisions 1 and 2 bitwise).
+
+**1. Noise-weighted re-estimation (`arrival_fit_weighting = noise_weighted`).** *Established:* for a deconvolved
+response H_k = Σ_i a_i K_k e^{−jω_k d_i} + G_k N_k with Gaussian capture noise of spectrum P_k, the maximum-likelihood
+estimate of (a_i, d_i) minimises Σ_k q_k |R_k|² with q_k = 1/(|G_k|² P_k) (frequency-domain generalised least
+squares; Kay 1993, Pintelon and Schoukens 2012), and its covariance attains the Cramér–Rao bound asymptotically. The
+uniform fit (q_k = 1) of revisions 1–2 is unbiased but inefficient when |G_k|² P_k varies across the band; for white
+capture noise through a sweep deconvolution the ratio of the uniform fit's delay variance to the bound is
+(Σ w²|K|²/|G|² · Σ w²|K|²|G|²) / (Σ w²|K|²)² ≥ 1 (Cauchy–Schwarz), the observed LOC-1 inefficiency of cycle 2.
+*Verified here* (`scripts/m2_2/crb_verification.py`, 200 trials per condition, full four-parameter Fisher matrix
+with main amplitude and delay as nuisance parameters): the full bound is within 5.6 % of the single-parameter
+bound; an independent capture-domain weighted estimator attains it (sd/bound 0.94–1.10, white and AR(1) noise,
+1.25–10 kHz, delays 40 and 300); unweighted reconstruction-domain least squares gives 1.06–2.26; a weighting
+spectrum that is wrong (white instead of AR(1)) costs 0–4 %. *Proposed (implementation):* q_k from the noise
+reference, smoothed over ±16 independent bins, bins treated as independent (exact for periodic data, approximate for
+zero-padded aperiodic buffers); the weighted fit is a Gauss–Newton refinement started at the converged uniform
+solution and gives the **reported** amplitudes and delays only; detection, thresholds and classification use the
+uniform fit, whose residual the thresholds (noise, background, leakage, model terms) are defined for. Safeguards:
+non-positive or non-finite noise power → uniform fit with the reason recorded; inactive bins (K_k = 0) carry no
+weight; the weight dynamic range is reported. Distinctions kept: the bound (Fisher), the efficient estimator (the
+weighted fit at high SNR), the conditionally selected estimates (only reported secondary arrivals enter LOC-1: a
+selection effect that is reported, not corrected), and the uncertainty statement (the CRB standard deviation at the
+true amplitude is used to standardise errors, not as a per-measurement interval).
+
+**2. Symmetric-mirror rule (`paired_response_rule = symmetric_mirror`).** *Established:* a linear-phase response
+is symmetric about its centre; passband ripple of period 1/τ produces paired echoes at ±τ (Wheeler 1939): equal
+magnitude, same sign for amplitude ripple, opposite sign for phase ripple. *Proposed (rule):* for an isolated
+arrival at τ still classified secondary, fit one arrival at −τ to x = h − a₀ κ_{d₀}; if |a_m|/se_m > z₁ =
+Φ⁻¹(1 − P_FA) (one pre-located test) and ||a| − |a_m|| ≤ z √(se² + se_m²) (se = σ/‖κ‖), the arrival is ambiguous
+with both hypotheses. Symmetry is not taken as proof: a genuine echo with an equal pre-echo is kept, as ambiguous.
+Limitation (ringing fixtures): a genuine echo superimposed on the mirror side of a truncated (rectangular) FIR breaks
+the equality, and the FIR's own end feature can then be reported as a trusted arrival (2 of 528 fixtures).
+
+**3. Bounded search (`pruned_arrival_reentry = excluded_on_repeat`).** *Proposed (safeguard):* the admission test of
+the matching pursuit (|r| above θ, own lobe excluded from θ) is weaker than its retention test (the full model terms),
+which can cycle: add → prune → re-add one sample away. An arrival pruned a second time within the resolution lobe of
+an earlier pruned arrival excludes that lobe from the further search; the stop at the iteration limit is reported as
+such. This bounds the search without changing a converging pursuit's first prunes; excluding the lobe of every pruned
+arrival was rejected (development fixture fp-00703: it changed a converging main-path model and produced a trusted
+false arrival).
+
+**Performance changes with identical outputs (all revisions).** Active-bin spectrum and derivative evaluation;
+reported mismatch diagnostics computed once at the end; a per-refinement cache of S(d); a cache of the mismatch basis
+per (d, window); and, when a candidate's fitted arrival is below the floor and the pass pruned nothing, the next
+candidate is taken from the same candidate array (the next pass would recompute identical arrays). Bitwise identity
+verified on the equivalence panel (`results/m2.2/cycle3/equivalence/`).

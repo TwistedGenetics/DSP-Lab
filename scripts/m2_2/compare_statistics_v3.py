@@ -102,6 +102,11 @@ def compare(res: dict[str, dict]) -> tuple[dict[str, Any], int]:
             tot["bitwise_identical_rows"] += identical
     rep["captures"] = tot
     rep["largest_estimate_difference"] = max_est
+    rep["largest_estimate_differences"] = sorted(
+        (d for d in details if d.get("estimates_max_abs_diff") is not None),
+        key=lambda d: -d["estimates_max_abs_diff"])[:10]
+    rep["captures_with_different_estimate_count"] = [d for d in details if "estimates_max_abs_diff" in d
+                                                     and d["estimates_max_abs_diff"] is None][:20]
     rep["differences"] = details[:500]
     rep["differences_total"] = len(details)
     verdicts = {p: {c: v["verdict"] for c, v in res[p]["acceptance"]["criteria"].items()} for p in plats}
@@ -132,7 +137,9 @@ def main(argv: list[str] | None = None) -> int:
     print(json.dumps({k: rep[k] for k in ("platforms", "identical_inputs", "captures", "largest_estimate_difference",
                                           "differences_total", "verdicts_identical", "summaries_identical",
                                           "runtime")}, indent=1))
-    print(json.dumps({"first_differences": rep["differences"][:20]}, indent=1))
+    print(json.dumps({"largest_estimate_differences": rep["largest_estimate_differences"],
+                      "captures_with_different_estimate_count": rep["captures_with_different_estimate_count"],
+                      "outcome_differences": [d for d in rep["differences"] if "outcome" in d][:50]}, indent=1))
     print(json.dumps({"verdicts": rep["verdicts"]}, indent=1))
     return code
 

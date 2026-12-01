@@ -1,0 +1,31 @@
+ "phase": "routine",
+ "seconds": 77.8,
+ "fpr_trusted": {
+  "count": 0,
+  "trials": 200,
+  "rate": 0.0,
+  "ci95": [
+   0.0,
+   0.018275340355136237
+  ]
+ },
+ "verdicts": {
+  "FP-1": "PASS",
+  "FP-2": "PASS",
+  "FP-3": "PASS",
+  "FP-4": "PASS",
+  "PD-1": "PASS",
+  "PD-2": "FAIL",
+  "PD-3": "FAIL",
+  "ASSOC-1": "FAIL",
+  "LOC-1": "PASS",
+  "LOC-2": "PASS",
+  "EST-1": "PASS",
+  "RES-1": "PASS",
+  "MUT-1": "FAIL",
+  "FP-5": "FAIL"
+ }
+}
+statistics windows-x64	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	﻿2026-12-01T18:33:01.2798463Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+with:
+  name: m2-statistics-windows-x64

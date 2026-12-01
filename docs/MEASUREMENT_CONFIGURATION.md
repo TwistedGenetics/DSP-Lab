@@ -236,6 +236,24 @@ SHA-256 (canonical JSON) `8daa3a178dce5c50c966163542886045be7d21de6027ebc6518377
 
 **Status.** 6.0.0 is a candidate only: it is not approved, not the default (the default remains 4.0.0), and not promoted. Its freeze for the cycle-2 held-out validation is recorded in `results/m2.2/cycle2/FROZEN.json`.
 
+## Version 7.0.0 (M2.2 corrective cycle 3 candidate — not the default, not approved, not promoted)
+
+SHA-256 (canonical JSON) `c0db2209bba1ad3f3a6518cfc87594f0fdb0b39d503330378bcf1edd9ea26016`. Review document 12, §§5, 6, 9 and 12.
+
+**Relation to 6.0.0.** 7.0.0 is a strict superset of 6.0.0: every 6.0.0 value is unchanged, and 1.0.0–6.0.0 are byte-for-byte unchanged (`test_configuration_7_0_0_is_6_0_0_plus_the_revision_3_selections`, `RELEASED` hashes). It adds exactly three method settings, each selecting a behaviour of `impulse.secondary-paths` revision 3. Every configuration without a key keeps the earlier behaviour, so 5.0.0 and 6.0.0 reproduce revisions 1 and 2 bitwise (`results/m2.2/cycle3/equivalence/`). `config.REQUIRED_FROM_MAJOR[7]` requires and validates the three keys from major version 7 on.
+
+| Setting | Previous behaviour (no key; 5.0.0, 6.0.0) | 7.0.0 value | Mathematical basis and evidence |
+|---|---|---|---|
+| `method_defaults.secondary_paths.arrival_fit_weighting` | `uniform` | `noise_weighted` | The reported amplitudes and delays of the converged arrivals are re-estimated by frequency-domain generalised least squares with weights q_k = 1/(\|G_k\|² P_k) (deconvolution) or 1/P_k (direct), P_k the smoothed noise-reference spectrum. Detection, thresholds and classification stay on the uniform fit. Basis: the full-Fisher Cramér–Rao bound (`results/m2.2/cycle3/crb_verification.json`: an independent weighted estimator attains it, sd/bound 0.94–1.10, while unweighted reconstruction-domain least squares gives 1.06–2.26). Falls back to the uniform fit, with the reason recorded, when the noise power is unusable. LOC-1 finding of cycle 2. |
+| `method_defaults.secondary_paths.paired_response_rule` | `reported_pairs` | `symmetric_mirror` | An isolated secondary arrival whose mirror position about the main arrival holds a significant fitted arrival (\|a_m\|/se_m > Φ⁻¹(1 − P_FA)) of equal magnitude within z√(se² + se_m²) is classified ambiguous (symmetric response or a genuine pre/post-echo pair; never dropped). Paired-echo theory (Wheeler 1939). Evidence: the 8 cycle-2 held-out FIR/resampler false positives (LIM-84) each had such a mirror. |
+| `method_defaults.secondary_paths.pruned_arrival_reentry` | `allowed` | `excluded_on_repeat` | An arrival pruned a second time within the resolution lobe of an earlier pruned arrival excludes that lobe from the further search; an iteration-limit stop is reported as such. A convergence safeguard (review document 12 §5) and a bounded candidate search (§9): the high-Q worst case cycled 248 times. Development data (1797 inspected captures): no trusted outcome changed. |
+
+**Compatibility.** No validity threshold, analyzer tolerance or other method default is added or changed (`analyzer_tolerances` identical to 6.0.0). Results of 6.0.0 are reproduced by the same code (selections absent from 6.0.0).
+
+**Limitations.** See `docs/LIMITATIONS_REGISTER.md`, "Added by M2.2 corrective cycle 3".
+
+**Status.** 7.0.0 is a candidate only: not approved, not the default (the default remains 4.0.0), and not promoted. Its freeze for the cycle-3 held-out validation is recorded in `results/m2.2/cycle3/FROZEN.json` (when created). Approval and promotion are owner decisions.
+
 ## Using a configuration
 
 ```bash
