@@ -1,0 +1,3233 @@
+{
+ "purpose": "Targeted mutation counterexamples for the model-accuracy term (review document 12, section 8).",
+ "commit": "2ef878bba3ed09bc59c3071245c7d8da175484c2",
+ "method_revision": 3,
+ "configuration": {
+  "version": "7.0.0",
+  "sha256": "c0db2209bba1ad3f3a6518cfc87594f0fdb0b39d503330378bcf1edd9ea26016",
+  "method_defaults": {
+   "max_components": 64,
+   "cluster_gap_samples": 1,
+   "declared_path_tolerance_samples": 2.0,
+   "max_noise_passes": 4,
+   "kernel_model_term": "measured_mismatch",
+   "arrival_fit_weighting": "noise_weighted",
+   "paired_response_rule": "symmetric_mirror",
+   "pruned_arrival_reentry": "excluded_on_repeat"
+  }
+ },
+ "summary": {
+  "disable": {
+   "condition": "an arrival with a measured (significant) mismatch whose sub-components the term prunes: without the term the dispersive echo is split into fragments",
+   "fixtures": 28,
+   "correct_meets": 10,
+   "exposing_fixtures": [
+    "dispersive 3 taps #0 5000 Hz sigma 0.0001",
+    "dispersive 4 taps #2 5000 Hz sigma 0.0001",
+    "dispersive 3 taps #3 5000 Hz sigma 0.0001",
+    "dispersive 3 taps #4 5000 Hz sigma 0.0001",
+    "dispersive 3 taps #0 10000 Hz sigma 0.0001",
+    "dispersive 4 taps #2 10000 Hz sigma 0.0001",
+    "dispersive 3 taps #3 10000 Hz sigma 0.0001",
+    "dispersive 3 taps #4 10000 Hz sigma 0.0001"
+   ],
+   "exposed": true,
+   "fixtures_with_detected_c0": 28,
+   "fixtures_with_detected_c1": 24
+  },
+  "underestimate": {
+   "condition": "a measured mismatch large enough that one tenth of its envelope no longer covers the fragments",
+   "fixtures": 28,
+   "correct_meets": 10,
+   "exposing_fixtures": [
+    "dispersive 3 taps #0 5000 Hz sigma 0.0001",
+    "dispersive 4 taps #2 5000 Hz sigma 0.0001",
+    "dispersive 3 taps #3 5000 Hz sigma 0.0001",
+    "dispersive 3 taps #4 5000 Hz sigma 0.0001",
+    "dispersive 3 taps #0 10000 Hz sigma 0.0001",
+    "dispersive 3 taps #3 10000 Hz sigma 0.0001",
+    "dispersive 3 taps #4 10000 Hz sigma 0.0001"
+   ],
+   "exposed": true,
+   "fixtures_with_detected_c0": 28,
+   "fixtures_with_detected_c1": 24
+  },
+  "overestimate": {
+   "condition": "a genuine weak echo next to an arrival with a non-zero measured mismatch: ten times the term masks it",
+   "fixtures": 40,
+   "correct_meets": 19,
+   "exposing_fixtures": [
+    "dispersive #0 + echo 0.005 60 later 5000 Hz",
+    "dispersive #1 + echo 0.005 60 later 5000 Hz",
+    "dispersive #2 + echo 0.005 60 later 5000 Hz",
+    "dispersive #2 + echo 0.002 120 later 5000 Hz",
+    "dispersive #3 + echo 0.005 60 later 5000 Hz",
+    "dispersive #3 + echo 0.002 120 later 5000 Hz",
+    "dispersive #4 + echo 0.005 60 later 5000 Hz",
+    "dispersive #4 + echo 0.002 120 later 5000 Hz",
+    "dispersive #0 + echo 0.005 60 later 10000 Hz",
+    "dispersive #0 + echo 0.002 120 later 10000 Hz",
+    "dispersive #1 + echo 0.002 60 later 10000 Hz",
+    "dispersive #1 + echo 0.005 60 later 10000 Hz",
+    "dispersive #1 + echo 0.002 120 later 10000 Hz",
+    "dispersive #2 + echo 0.005 60 later 10000 Hz",
+    "dispersive #3 + echo 0.005 60 later 10000 Hz",
+    "dispersive #3 + echo 0.002 120 later 10000 Hz",
+    "dispersive #4 + echo 0.005 60 later 10000 Hz"
+   ],
+   "exposed": true,
+   "fixtures_with_detected_c0": 40,
+   "fixtures_with_detected_c1": 29
+  },
+  "ignore_amplitude": {
+   "condition": "a detected amplitude-error coefficient c_0, i.e. a weaker neighbour inside the arrival's window that is its model error (composite arrival)",
+   "fixtures": 12,
+   "correct_meets": 11,
+   "exposing_fixtures": [],
+   "exposed": false,
+   "fixtures_with_detected_c0": 12,
+   "fixtures_with_detected_c1": 12
+  },
+  "ignore_delay": {
+   "condition": "a detected delay-error coefficient c_1 (an asymmetric composite arrival)",
+   "fixtures": 12,
+   "correct_meets": 11,
+   "exposing_fixtures": [],
+   "exposed": false,
+   "fixtures_with_detected_c0": 12,
+   "fixtures_with_detected_c1": 12
+  },
+  "ignore_W": {
+   "condition": "strong regularisation (beta = 0.1): the arrival model without W has the wrong shape",
+   "fixtures": 4,
+   "correct_meets": 4,
+   "exposing_fixtures": [
+    "beta 0.1, echo at 250",
+    "beta 0.1, echo at 400",
+    "beta 0.1, echo at 550",
+    "beta 0.1, echo at 700"
+   ],
+   "exposed": true,
+   "fixtures_with_detected_c0": 0,
+   "fixtures_with_detected_c1": 0
+  },
+  "ignore_M": {
+   "condition": "masked bins (a deep notch): the arrival model with the masked bins has the wrong shape",
+   "fixtures": 4,
+   "correct_meets": 3,
+   "exposing_fixtures": [],
+   "exposed": false,
+   "fixtures_with_detected_c0": 4,
+   "fixtures_with_detected_c1": 4
+  },
+  "sidelobes_as_arrivals": {
+   "condition": "a measured mismatch whose leakage beyond the main lobe exceeds the noise threshold",
+   "fixtures": 28,
+   "correct_meets": 10,
+   "exposing_fixtures": [
+    "dispersive 3 taps #0 5000 Hz sigma 0.0001",
+    "dispersive 4 taps #2 5000 Hz sigma 0.0001",
+    "dispersive 3 taps #3 5000 Hz sigma 0.0001",
+    "dispersive 3 taps #4 5000 Hz sigma 0.0001",
+    "dispersive 3 taps #0 10000 Hz sigma 0.0001",
+    "dispersive 4 taps #2 10000 Hz sigma 0.0001",
+    "dispersive 3 taps #4 10000 Hz sigma 0.0001"
+   ],
+   "exposed": true,
+   "fixtures_with_detected_c0": 28,
+   "fixtures_with_detected_c1": 24
+  },
+  "suppress_genuine": {
+   "condition": "a genuine echo inside the kernel envelope of a stronger arrival",
+   "fixtures": 3,
+   "correct_meets": 3,
+   "exposing_fixtures": [
+    "2.5 kHz weak echo at 60",
+    "2.5 kHz weak echo at 95",
+    "2.5 kHz weak echo at 121"
+   ],
+   "exposed": true,
+   "fixtures_with_detected_c0": 0,
+   "fixtures_with_detected_c1": 0
+  },
+  "promote_ambiguous": {
+   "condition": "an ambiguous observation (symmetric FIR end taps, resolution limit)",
+   "fixtures": 3,
+   "correct_meets": 3,
+   "exposing_fixtures": [
+    "FIR 61 taps, seed 60",
+    "FIR 61 taps, seed 61",
+    "FIR 61 taps, seed 62"
+   ],
+   "exposed": true,
+   "fixtures_with_detected_c0": 3,
+   "fixtures_with_detected_c1": 3
+  }
+ },
+ "rows": [
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 3 taps #0 5000 Hz sigma 0.0001",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 3 taps #1 5000 Hz sigma 0.0001",
+   "truth": [
+    300.5
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 1,
+   "mutant_detections": [
+    [
+     300.494,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 4 taps #2 5000 Hz sigma 0.0001",
+   "truth": [
+    300.75
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 3 taps #3 5000 Hz sigma 0.0001",
+   "truth": [
+    300.8
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 3 taps #4 5000 Hz sigma 0.0001",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 6 taps #5 5000 Hz sigma 0.0001",
+   "truth": [
+    300.9432465923172
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 8 taps #6 5000 Hz sigma 0.0001",
+   "truth": [
+    301.69321189207767
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 3 taps #0 10000 Hz sigma 0.0001",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 3 taps #1 10000 Hz sigma 0.0001",
+   "truth": [
+    300.5
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.058,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 4 taps #2 10000 Hz sigma 0.0001",
+   "truth": [
+    300.75
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 3 taps #3 10000 Hz sigma 0.0001",
+   "truth": [
+    300.8
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 3 taps #4 10000 Hz sigma 0.0001",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 6 taps #5 10000 Hz sigma 0.0001",
+   "truth": [
+    300.9432465923172
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.312,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 8 taps #6 10000 Hz sigma 0.0001",
+   "truth": [
+    301.69321189207767
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 3 taps #0 5000 Hz sigma 1e-06",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 3 taps #1 5000 Hz sigma 1e-06",
+   "truth": [
+    300.5
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 4 taps #2 5000 Hz sigma 1e-06",
+   "truth": [
+    300.75
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 3 taps #3 5000 Hz sigma 1e-06",
+   "truth": [
+    300.8
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 3 taps #4 5000 Hz sigma 1e-06",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 6 taps #5 5000 Hz sigma 1e-06",
+   "truth": [
+    300.9432465923172
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 8 taps #6 5000 Hz sigma 1e-06",
+   "truth": [
+    301.69321189207767
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 3 taps #0 10000 Hz sigma 1e-06",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 3 taps #1 10000 Hz sigma 1e-06",
+   "truth": [
+    300.5
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 4 taps #2 10000 Hz sigma 1e-06",
+   "truth": [
+    300.75
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 3 taps #3 10000 Hz sigma 1e-06",
+   "truth": [
+    300.8
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 3 taps #4 10000 Hz sigma 1e-06",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 6 taps #5 10000 Hz sigma 1e-06",
+   "truth": [
+    300.9432465923172
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "disable",
+   "fixture": "dispersive 8 taps #6 10000 Hz sigma 1e-06",
+   "truth": [
+    301.69321189207767
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 3 taps #0 5000 Hz sigma 0.0001",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 3 taps #1 5000 Hz sigma 0.0001",
+   "truth": [
+    300.5
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 1,
+   "mutant_detections": [
+    [
+     300.494,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 4 taps #2 5000 Hz sigma 0.0001",
+   "truth": [
+    300.75
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 3 taps #3 5000 Hz sigma 0.0001",
+   "truth": [
+    300.8
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 3 taps #4 5000 Hz sigma 0.0001",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 6 taps #5 5000 Hz sigma 0.0001",
+   "truth": [
+    300.9432465923172
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 8 taps #6 5000 Hz sigma 0.0001",
+   "truth": [
+    301.69321189207767
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 3 taps #0 10000 Hz sigma 0.0001",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 3 taps #1 10000 Hz sigma 0.0001",
+   "truth": [
+    300.5
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.085,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 4 taps #2 10000 Hz sigma 0.0001",
+   "truth": [
+    300.75
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.191,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 3 taps #3 10000 Hz sigma 0.0001",
+   "truth": [
+    300.8
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 3 taps #4 10000 Hz sigma 0.0001",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 6 taps #5 10000 Hz sigma 0.0001",
+   "truth": [
+    300.9432465923172
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.312,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 8 taps #6 10000 Hz sigma 0.0001",
+   "truth": [
+    301.69321189207767
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.267,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 3 taps #0 5000 Hz sigma 1e-06",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 3 taps #1 5000 Hz sigma 1e-06",
+   "truth": [
+    300.5
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 4 taps #2 5000 Hz sigma 1e-06",
+   "truth": [
+    300.75
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 3 taps #3 5000 Hz sigma 1e-06",
+   "truth": [
+    300.8
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 3 taps #4 5000 Hz sigma 1e-06",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 6 taps #5 5000 Hz sigma 1e-06",
+   "truth": [
+    300.9432465923172
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 8 taps #6 5000 Hz sigma 1e-06",
+   "truth": [
+    301.69321189207767
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 3 taps #0 10000 Hz sigma 1e-06",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 3 taps #1 10000 Hz sigma 1e-06",
+   "truth": [
+    300.5
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.086,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 4 taps #2 10000 Hz sigma 1e-06",
+   "truth": [
+    300.75
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 3 taps #3 10000 Hz sigma 1e-06",
+   "truth": [
+    300.8
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 3 taps #4 10000 Hz sigma 1e-06",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 6 taps #5 10000 Hz sigma 1e-06",
+   "truth": [
+    300.9432465923172
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.097,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "underestimate",
+   "fixture": "dispersive 8 taps #6 10000 Hz sigma 1e-06",
+   "truth": [
+    301.69321189207767
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 3 taps #0 5000 Hz sigma 0.0001",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 3 taps #1 5000 Hz sigma 0.0001",
+   "truth": [
+    300.5
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 1,
+   "mutant_detections": [
+    [
+     300.494,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 4 taps #2 5000 Hz sigma 0.0001",
+   "truth": [
+    300.75
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 3 taps #3 5000 Hz sigma 0.0001",
+   "truth": [
+    300.8
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 3 taps #4 5000 Hz sigma 0.0001",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 6 taps #5 5000 Hz sigma 0.0001",
+   "truth": [
+    300.9432465923172
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 8 taps #6 5000 Hz sigma 0.0001",
+   "truth": [
+    301.69321189207767
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 3 taps #0 10000 Hz sigma 0.0001",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 3 taps #1 10000 Hz sigma 0.0001",
+   "truth": [
+    300.5
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.086,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 4 taps #2 10000 Hz sigma 0.0001",
+   "truth": [
+    300.75
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.191,
+     false
+    ]
+   ]
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 3 taps #3 10000 Hz sigma 0.0001",
+   "truth": [
+    300.8
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.789,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 3 taps #4 10000 Hz sigma 0.0001",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 6 taps #5 10000 Hz sigma 0.0001",
+   "truth": [
+    300.9432465923172
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.312,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 8 taps #6 10000 Hz sigma 0.0001",
+   "truth": [
+    301.69321189207767
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 3 taps #0 5000 Hz sigma 1e-06",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 3 taps #1 5000 Hz sigma 1e-06",
+   "truth": [
+    300.5
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 4 taps #2 5000 Hz sigma 1e-06",
+   "truth": [
+    300.75
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 3 taps #3 5000 Hz sigma 1e-06",
+   "truth": [
+    300.8
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 3 taps #4 5000 Hz sigma 1e-06",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 6 taps #5 5000 Hz sigma 1e-06",
+   "truth": [
+    300.9432465923172
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 8 taps #6 5000 Hz sigma 1e-06",
+   "truth": [
+    301.69321189207767
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 3 taps #0 10000 Hz sigma 1e-06",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 3 taps #1 10000 Hz sigma 1e-06",
+   "truth": [
+    300.5
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.086,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 4 taps #2 10000 Hz sigma 1e-06",
+   "truth": [
+    300.75
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 3 taps #3 10000 Hz sigma 1e-06",
+   "truth": [
+    300.8
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 3 taps #4 10000 Hz sigma 1e-06",
+   "truth": [
+    301.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 6 taps #5 10000 Hz sigma 1e-06",
+   "truth": [
+    300.9432465923172
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "sidelobes_as_arrivals",
+   "fixture": "dispersive 8 taps #6 10000 Hz sigma 1e-06",
+   "truth": [
+    301.69321189207767
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #0 + echo 0.005 30 later 5000 Hz",
+   "truth": [
+    301.0,
+    330.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     301.002,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #0 + echo 0.002 60 later 5000 Hz",
+   "truth": [
+    301.0,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     301.0,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #0 + echo 0.005 60 later 5000 Hz",
+   "truth": [
+    301.0,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     301.0,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #0 + echo 0.002 120 later 5000 Hz",
+   "truth": [
+    301.0,
+    420.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     301.0,
+     true
+    ],
+    [
+     420.669,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #1 + echo 0.005 30 later 5000 Hz",
+   "truth": [
+    300.5,
+    330.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.496,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #1 + echo 0.002 60 later 5000 Hz",
+   "truth": [
+    300.5,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.494,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #1 + echo 0.005 60 later 5000 Hz",
+   "truth": [
+    300.5,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.493,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #1 + echo 0.002 120 later 5000 Hz",
+   "truth": [
+    300.5,
+    420.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.494,
+     true
+    ],
+    [
+     420.932,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #2 + echo 0.005 30 later 5000 Hz",
+   "truth": [
+    300.75,
+    330.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.739,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #2 + echo 0.002 60 later 5000 Hz",
+   "truth": [
+    300.75,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.737,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #2 + echo 0.005 60 later 5000 Hz",
+   "truth": [
+    300.75,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     300.738,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #2 + echo 0.002 120 later 5000 Hz",
+   "truth": [
+    300.75,
+    420.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     300.736,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #3 + echo 0.005 30 later 5000 Hz",
+   "truth": [
+    300.8,
+    330.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.8,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #3 + echo 0.002 60 later 5000 Hz",
+   "truth": [
+    300.8,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.797,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #3 + echo 0.005 60 later 5000 Hz",
+   "truth": [
+    300.8,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 2,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     300.797,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #3 + echo 0.002 120 later 5000 Hz",
+   "truth": [
+    300.8,
+    420.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     300.797,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #4 + echo 0.005 30 later 5000 Hz",
+   "truth": [
+    301.0,
+    330.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     301.001,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #4 + echo 0.002 60 later 5000 Hz",
+   "truth": [
+    301.0,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     301.0,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #4 + echo 0.005 60 later 5000 Hz",
+   "truth": [
+    301.0,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     301.001,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #4 + echo 0.002 120 later 5000 Hz",
+   "truth": [
+    301.0,
+    420.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     301.0,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #0 + echo 0.005 30 later 10000 Hz",
+   "truth": [
+    301.0,
+    330.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     301.0,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #0 + echo 0.002 60 later 10000 Hz",
+   "truth": [
+    301.0,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     301.0,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #0 + echo 0.005 60 later 10000 Hz",
+   "truth": [
+    301.0,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     301.0,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #0 + echo 0.002 120 later 10000 Hz",
+   "truth": [
+    301.0,
+    420.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     301.0,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #1 + echo 0.005 30 later 10000 Hz",
+   "truth": [
+    300.5,
+    330.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.478,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #1 + echo 0.002 60 later 10000 Hz",
+   "truth": [
+    300.5,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     300.477,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #1 + echo 0.005 60 later 10000 Hz",
+   "truth": [
+    300.5,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     300.477,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #1 + echo 0.002 120 later 10000 Hz",
+   "truth": [
+    300.5,
+    420.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     300.478,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #2 + echo 0.005 30 later 10000 Hz",
+   "truth": [
+    300.75,
+    330.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.702,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #2 + echo 0.002 60 later 10000 Hz",
+   "truth": [
+    300.75,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.701,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #2 + echo 0.005 60 later 10000 Hz",
+   "truth": [
+    300.75,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     300.701,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #2 + echo 0.002 120 later 10000 Hz",
+   "truth": [
+    300.75,
+    420.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.7,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #3 + echo 0.005 30 later 10000 Hz",
+   "truth": [
+    300.8,
+    330.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.79,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #3 + echo 0.002 60 later 10000 Hz",
+   "truth": [
+    300.8,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.789,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #3 + echo 0.005 60 later 10000 Hz",
+   "truth": [
+    300.8,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     300.789,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #3 + echo 0.002 120 later 10000 Hz",
+   "truth": [
+    300.8,
+    420.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     300.789,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #4 + echo 0.005 30 later 10000 Hz",
+   "truth": [
+    301.0,
+    330.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     301.0,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #4 + echo 0.002 60 later 10000 Hz",
+   "truth": [
+    301.0,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     301.0,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #4 + echo 0.005 60 later 10000 Hz",
+   "truth": [
+    301.0,
+    360.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 3,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 3,
+   "mutant_detections": [
+    [
+     301.0,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "overestimate",
+   "fixture": "dispersive #4 + echo 0.002 120 later 10000 Hz",
+   "truth": [
+    301.0,
+    420.0
+   ],
+   "expectation": "detected_last",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     301.0,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_amplitude",
+   "fixture": "composite gap 1 ratio 0.3 5000 Hz",
+   "truth": [
+    300.2307692307692
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 1,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 1,
+   "mutant_detections": [
+    [
+     300.229,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_amplitude",
+   "fixture": "composite gap 1 ratio 0.5 5000 Hz",
+   "truth": [
+    300.3333333333333
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 1,
+   "mutant_detections": [
+    [
+     300.332,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_amplitude",
+   "fixture": "composite gap 1 ratio 0.8 5000 Hz",
+   "truth": [
+    300.44444444444446
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.444,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_amplitude",
+   "fixture": "composite gap 2 ratio 0.3 5000 Hz",
+   "truth": [
+    300.46153846153845
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.446,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_amplitude",
+   "fixture": "composite gap 2 ratio 0.5 5000 Hz",
+   "truth": [
+    300.6666666666667
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.654,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_amplitude",
+   "fixture": "composite gap 2 ratio 0.8 5000 Hz",
+   "truth": [
+    300.8888888888889
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.884,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_amplitude",
+   "fixture": "composite gap 1 ratio 0.3 10000 Hz",
+   "truth": [
+    300.2307692307692
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 1,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 1,
+   "mutant_detections": [
+    [
+     300.224,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_amplitude",
+   "fixture": "composite gap 1 ratio 0.5 10000 Hz",
+   "truth": [
+    300.3333333333333
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.328,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_amplitude",
+   "fixture": "composite gap 1 ratio 0.8 10000 Hz",
+   "truth": [
+    300.44444444444446
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.442,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_amplitude",
+   "fixture": "composite gap 2 ratio 0.3 10000 Hz",
+   "truth": [
+    300.46153846153845
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.401,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_amplitude",
+   "fixture": "composite gap 2 ratio 0.5 10000 Hz",
+   "truth": [
+    300.6666666666667
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.617,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_amplitude",
+   "fixture": "composite gap 2 ratio 0.8 10000 Hz",
+   "truth": [
+    300.8888888888889
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "ignore_delay",
+   "fixture": "composite gap 1 ratio 0.3 5000 Hz",
+   "truth": [
+    300.2307692307692
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 1,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 1,
+   "mutant_detections": [
+    [
+     300.229,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_delay",
+   "fixture": "composite gap 1 ratio 0.5 5000 Hz",
+   "truth": [
+    300.3333333333333
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 1,
+   "mutant_detections": [
+    [
+     300.332,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_delay",
+   "fixture": "composite gap 1 ratio 0.8 5000 Hz",
+   "truth": [
+    300.44444444444446
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.444,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_delay",
+   "fixture": "composite gap 2 ratio 0.3 5000 Hz",
+   "truth": [
+    300.46153846153845
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.446,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_delay",
+   "fixture": "composite gap 2 ratio 0.5 5000 Hz",
+   "truth": [
+    300.6666666666667
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.654,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_delay",
+   "fixture": "composite gap 2 ratio 0.8 5000 Hz",
+   "truth": [
+    300.8888888888889
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.884,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_delay",
+   "fixture": "composite gap 1 ratio 0.3 10000 Hz",
+   "truth": [
+    300.2307692307692
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 1,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 1,
+   "mutant_detections": [
+    [
+     300.224,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_delay",
+   "fixture": "composite gap 1 ratio 0.5 10000 Hz",
+   "truth": [
+    300.3333333333333
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.328,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_delay",
+   "fixture": "composite gap 1 ratio 0.8 10000 Hz",
+   "truth": [
+    300.44444444444446
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.442,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_delay",
+   "fixture": "composite gap 2 ratio 0.3 10000 Hz",
+   "truth": [
+    300.46153846153845
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.401,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_delay",
+   "fixture": "composite gap 2 ratio 0.5 10000 Hz",
+   "truth": [
+    300.6666666666667
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     300.617,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "ignore_delay",
+   "fixture": "composite gap 2 ratio 0.8 10000 Hz",
+   "truth": [
+    300.8888888888889
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "ignore_W",
+   "fixture": "beta 0.1, echo at 250",
+   "truth": [
+    250.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 0,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 0,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "ignore_M",
+   "fixture": "notch 3 kHz, echo at 250",
+   "truth": [
+    250.0
+   ],
+   "expectation": "no_trusted_false",
+   "tolerance": 3.0,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 5,
+   "arrivals_with_detected_c1": 5,
+   "arrivals_with_detected_c2_c3": 5,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "ignore_W",
+   "fixture": "beta 0.1, echo at 400",
+   "truth": [
+    400.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 0,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 0,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "ignore_M",
+   "fixture": "notch 3 kHz, echo at 400",
+   "truth": [
+    400.0
+   ],
+   "expectation": "no_trusted_false",
+   "tolerance": 3.0,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 6,
+   "arrivals_with_detected_c1": 6,
+   "arrivals_with_detected_c2_c3": 6,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "ignore_W",
+   "fixture": "beta 0.1, echo at 550",
+   "truth": [
+    550.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 0,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 0,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "ignore_M",
+   "fixture": "notch 3 kHz, echo at 550",
+   "truth": [
+    550.0
+   ],
+   "expectation": "no_trusted_false",
+   "tolerance": 3.0,
+   "correct_meets": true,
+   "mutant_meets": true,
+   "exposes": false,
+   "arrivals_with_detected_c0": 5,
+   "arrivals_with_detected_c1": 5,
+   "arrivals_with_detected_c2_c3": 5,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "ignore_W",
+   "fixture": "beta 0.1, echo at 700",
+   "truth": [
+    700.0
+   ],
+   "expectation": "one_secondary",
+   "tolerance": 1.5,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 0,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 0,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "ignore_M",
+   "fixture": "notch 3 kHz, echo at 700",
+   "truth": [
+    700.0
+   ],
+   "expectation": "no_trusted_false",
+   "tolerance": 3.0,
+   "correct_meets": false,
+   "mutant_meets": false,
+   "exposes": false,
+   "arrivals_with_detected_c0": 6,
+   "arrivals_with_detected_c1": 6,
+   "arrivals_with_detected_c2_c3": 6,
+   "mutant_detections": [
+    [
+     699.865,
+     true
+    ],
+    [
+     708.13,
+     true
+    ],
+    [
+     716.438,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "suppress_genuine",
+   "fixture": "2.5 kHz weak echo at 60",
+   "truth": [
+    60.0
+   ],
+   "expectation": "detected",
+   "tolerance": 9.0,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 0,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 0,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "suppress_genuine",
+   "fixture": "2.5 kHz weak echo at 95",
+   "truth": [
+    95.0
+   ],
+   "expectation": "detected",
+   "tolerance": 9.0,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 0,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 0,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "suppress_genuine",
+   "fixture": "2.5 kHz weak echo at 121",
+   "truth": [
+    121.0
+   ],
+   "expectation": "detected",
+   "tolerance": 9.0,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 0,
+   "arrivals_with_detected_c1": 0,
+   "arrivals_with_detected_c2_c3": 0,
+   "mutant_detections": []
+  },
+  {
+   "mutation": "promote_ambiguous",
+   "fixture": "FIR 61 taps, seed 60",
+   "truth": [],
+   "expectation": "no_trusted_false",
+   "tolerance": 2.0,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     31.628,
+     true
+    ],
+    [
+     -26.926,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "promote_ambiguous",
+   "fixture": "FIR 61 taps, seed 61",
+   "truth": [],
+   "expectation": "no_trusted_false",
+   "tolerance": 2.0,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     31.538,
+     true
+    ],
+    [
+     -26.933,
+     true
+    ]
+   ]
+  },
+  {
+   "mutation": "promote_ambiguous",
+   "fixture": "FIR 61 taps, seed 62",
+   "truth": [],
+   "expectation": "no_trusted_false",
+   "tolerance": 2.0,
+   "correct_meets": true,
+   "mutant_meets": false,
+   "exposes": true,
+   "arrivals_with_detected_c0": 2,
+   "arrivals_with_detected_c1": 1,
+   "arrivals_with_detected_c2_c3": 2,
+   "mutant_detections": [
+    [
+     31.629,
+     true
+    ],
+    [
+     -26.998,
+     true
+    ]
+   ]
+  }
+ ]
+}

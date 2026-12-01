@@ -1,0 +1,198 @@
+{
+ "sweep 10 kHz FIR 61 | 5.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.09,
+   0.09
+  ]
+ },
+ "sweep 10 kHz FIR 61 | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\", \"pruned_arrival_reentry\": \"excluded_on_repeat\"}": {
+  "identical": null,
+  "only_in": "second"
+ },
+ "sweep 10 kHz FIR 61 | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\"}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.137,
+   0.14
+  ]
+ },
+ "sweep 10 kHz FIR 61 | 6.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.124,
+   0.142
+  ]
+ },
+ "sweep 10 kHz coloured | 5.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.145,
+   0.127
+  ]
+ },
+ "sweep 10 kHz coloured | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\", \"pruned_arrival_reentry\": \"excluded_on_repeat\"}": {
+  "identical": null,
+  "only_in": "second"
+ },
+ "sweep 10 kHz coloured | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\"}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.233,
+   0.221
+  ]
+ },
+ "sweep 10 kHz coloured | 6.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.197,
+   0.196
+  ]
+ },
+ "sweep 10 kHz dense | 5.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.809,
+   0.788
+  ]
+ },
+ "sweep 10 kHz dense | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\", \"pruned_arrival_reentry\": \"excluded_on_repeat\"}": {
+  "identical": null,
+  "only_in": "second"
+ },
+ "sweep 10 kHz dense | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\"}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   5.966,
+   6.074
+  ]
+ },
+ "sweep 10 kHz dense | 6.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   4.14,
+   4.425
+  ]
+ },
+ "sweep 10 kHz echo | 5.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.165,
+   0.119
+  ]
+ },
+ "sweep 10 kHz echo | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\", \"pruned_arrival_reentry\": \"excluded_on_repeat\"}": {
+  "identical": null,
+  "only_in": "second"
+ },
+ "sweep 10 kHz echo | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\"}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.24,
+   0.203
+  ]
+ },
+ "sweep 10 kHz echo | 6.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.245,
+   0.17
+  ]
+ },
+ "sweep 10 kHz high-Q Q 30 | 5.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.923,
+   0.762
+  ]
+ },
+ "sweep 10 kHz high-Q Q 30 | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\", \"pruned_arrival_reentry\": \"excluded_on_repeat\"}": {
+  "identical": null,
+  "only_in": "second"
+ },
+ "sweep 10 kHz high-Q Q 30 | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\"}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   53.872,
+   47.641
+  ]
+ },
+ "sweep 10 kHz high-Q Q 30 | 6.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   52.253,
+   45.528
+  ]
+ },
+ "sweep 2.5 kHz echo | 5.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.113,
+   0.129
+  ]
+ },
+ "sweep 2.5 kHz echo | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\", \"pruned_arrival_reentry\": \"excluded_on_repeat\"}": {
+  "identical": null,
+  "only_in": "second"
+ },
+ "sweep 2.5 kHz echo | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\"}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.166,
+   0.166
+  ]
+ },
+ "sweep 2.5 kHz echo | 6.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.142,
+   0.148
+  ]
+ },
+ "sweep 5 kHz dispersive | 5.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.138,
+   0.137
+  ]
+ },
+ "sweep 5 kHz dispersive | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\", \"pruned_arrival_reentry\": \"excluded_on_repeat\"}": {
+  "identical": null,
+  "only_in": "second"
+ },
+ "sweep 5 kHz dispersive | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\"}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.263,
+   0.231
+  ]
+ },
+ "sweep 5 kHz dispersive | 6.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.191,
+   0.196
+  ]
+ }
+}

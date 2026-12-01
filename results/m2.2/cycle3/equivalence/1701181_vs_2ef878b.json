@@ -1,0 +1,271 @@
+{
+ "sweep 10 kHz FIR 61 | 5.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.09,
+   0.08
+  ]
+ },
+ "sweep 10 kHz FIR 61 | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\", \"pruned_arrival_reentry\": \"excluded_on_repeat\"}": {
+  "identical": null,
+  "only_in": "second"
+ },
+ "sweep 10 kHz FIR 61 | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\"}": {
+  "identical": false,
+  "differs": [
+   "residual",
+   "model",
+   "components",
+   "thresholds",
+   "diagnostics"
+  ],
+  "seconds": [
+   0.137,
+   0.118
+  ],
+  "max_abs_diff_threshold": 0.0,
+  "max_abs_diff_residual": 1.9376349240160995e-07,
+  "classes_equal": true
+ },
+ "sweep 10 kHz FIR 61 | 6.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.124,
+   0.112
+  ]
+ },
+ "sweep 10 kHz coloured | 5.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.145,
+   0.128
+  ]
+ },
+ "sweep 10 kHz coloured | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\", \"pruned_arrival_reentry\": \"excluded_on_repeat\"}": {
+  "identical": null,
+  "only_in": "second"
+ },
+ "sweep 10 kHz coloured | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\"}": {
+  "identical": false,
+  "differs": [
+   "residual",
+   "model",
+   "components",
+   "arrivals",
+   "thresholds",
+   "diagnostics"
+  ],
+  "seconds": [
+   0.233,
+   0.204
+  ],
+  "max_abs_diff_threshold": 0.0,
+  "max_abs_diff_residual": 1.6281127587562001e-06,
+  "classes_equal": true
+ },
+ "sweep 10 kHz coloured | 6.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.197,
+   0.181
+  ]
+ },
+ "sweep 10 kHz dense | 5.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.809,
+   0.846
+  ]
+ },
+ "sweep 10 kHz dense | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\", \"pruned_arrival_reentry\": \"excluded_on_repeat\"}": {
+  "identical": null,
+  "only_in": "second"
+ },
+ "sweep 10 kHz dense | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\"}": {
+  "identical": false,
+  "differs": [
+   "threshold",
+   "residual",
+   "model",
+   "components",
+   "arrivals",
+   "thresholds",
+   "diagnostics"
+  ],
+  "seconds": [
+   5.966,
+   5.804
+  ],
+  "max_abs_diff_threshold": 0.01768504243975602,
+  "max_abs_diff_residual": 0.022287596889148435,
+  "classes_equal": true
+ },
+ "sweep 10 kHz dense | 6.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   4.14,
+   4.477
+  ]
+ },
+ "sweep 10 kHz echo | 5.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.165,
+   0.131
+  ]
+ },
+ "sweep 10 kHz echo | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\", \"pruned_arrival_reentry\": \"excluded_on_repeat\"}": {
+  "identical": null,
+  "only_in": "second"
+ },
+ "sweep 10 kHz echo | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\"}": {
+  "identical": false,
+  "differs": [
+   "residual",
+   "model",
+   "components",
+   "arrivals",
+   "thresholds",
+   "diagnostics"
+  ],
+  "seconds": [
+   0.24,
+   0.192
+  ],
+  "max_abs_diff_threshold": 0.0,
+  "max_abs_diff_residual": 2.3829652376628226e-06,
+  "classes_equal": true
+ },
+ "sweep 10 kHz echo | 6.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.245,
+   0.189
+  ]
+ },
+ "sweep 10 kHz high-Q Q 30 | 5.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.923,
+   0.769
+  ]
+ },
+ "sweep 10 kHz high-Q Q 30 | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\", \"pruned_arrival_reentry\": \"excluded_on_repeat\"}": {
+  "identical": null,
+  "only_in": "second"
+ },
+ "sweep 10 kHz high-Q Q 30 | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\"}": {
+  "identical": false,
+  "differs": [
+   "threshold",
+   "residual",
+   "model",
+   "components",
+   "arrivals",
+   "thresholds",
+   "diagnostics"
+  ],
+  "seconds": [
+   53.872,
+   49.161
+  ],
+  "max_abs_diff_threshold": 0.0005634957398542237,
+  "max_abs_diff_residual": 0.004508171343840958,
+  "classes_equal": false
+ },
+ "sweep 10 kHz high-Q Q 30 | 6.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   52.253,
+   46.415
+  ]
+ },
+ "sweep 2.5 kHz echo | 5.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.113,
+   0.139
+  ]
+ },
+ "sweep 2.5 kHz echo | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\", \"pruned_arrival_reentry\": \"excluded_on_repeat\"}": {
+  "identical": null,
+  "only_in": "second"
+ },
+ "sweep 2.5 kHz echo | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\"}": {
+  "identical": false,
+  "differs": [
+   "threshold",
+   "residual",
+   "model",
+   "components",
+   "arrivals",
+   "thresholds",
+   "diagnostics"
+  ],
+  "seconds": [
+   0.166,
+   0.171
+  ],
+  "max_abs_diff_threshold": 7.67312946329741e-07,
+  "max_abs_diff_residual": 1.2247643596908207e-06,
+  "classes_equal": true
+ },
+ "sweep 2.5 kHz echo | 6.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.142,
+   0.154
+  ]
+ },
+ "sweep 5 kHz dispersive | 5.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.138,
+   0.116
+  ]
+ },
+ "sweep 5 kHz dispersive | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\", \"pruned_arrival_reentry\": \"excluded_on_repeat\"}": {
+  "identical": null,
+  "only_in": "second"
+ },
+ "sweep 5 kHz dispersive | 6.0.0 {\"arrival_fit_weighting\": \"noise_weighted\", \"paired_response_rule\": \"symmetric_mirror\"}": {
+  "identical": false,
+  "differs": [
+   "threshold",
+   "residual",
+   "model",
+   "components",
+   "arrivals",
+   "thresholds",
+   "diagnostics"
+  ],
+  "seconds": [
+   0.263,
+   0.246
+  ],
+  "max_abs_diff_threshold": 0.001388419632669172,
+  "max_abs_diff_residual": 0.002222824732083068,
+  "classes_equal": true
+ },
+ "sweep 5 kHz dispersive | 6.0.0 {}": {
+  "identical": true,
+  "differs": [],
+  "seconds": [
+   0.191,
+   0.177
+  ]
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "cases": 16,
+ "identical": 16,
+ "all_identical": true,
+ "cases_detail": {
+  "allpass / aperiodic": {
+   "identical": true,
+   "differs": [],
+   "error": null,
+   "valid_bins": 13257,
+   "revisions": [
+    4,
+    5
+   ]
+  },
+  "allpass / cross_spectral": {
+   "identical": true,
+   "differs": [],
+   "error": null,
+   "valid_bins": 2049,
+   "revisions": [
+    4,
+    5
+   ]
+  },
+  "allpass / periodic": {
+   "identical": true,
+   "differs": [],
+   "error": null,
+   "valid_bins": 1025,
+   "revisions": [
+    4,
+    5
+   ]
+  },
+  "allpass / periodic_noisy": {
+   "identical": true,
+   "differs": [],
+   "error": null,
+   "valid_bins": 1025,
+   "revisions": [
+    4,
+    5
+   ]
+  },
+  "echo / aperiodic": {
+   "identical": true,
+   "differs": [],
+   "error": null,
+   "valid_bins": 13257,
+   "revisions": [
+    4,
+    5
+   ]
+  },
+  "echo / cross_spectral": {
+   "identical": true,
+   "differs": [],
+   "error": null,
+   "valid_bins": 2049,
+   "revisions": [
+    4,
+    5
+   ]
+  },
+  "echo / periodic": {
+   "identical": true,
+   "differs": [],
+   "error": null,
+   "valid_bins": 1025,
+   "revisions": [
+    4,
+    5
+   ]
+  },
+  "echo / periodic_noisy": {
+   "identical": true,
+   "differs": [],
+   "error": null,
+   "valid_bins": 1025,
+   "revisions": [
+    4,
+    5
+   ]
+  },
+  "fir31 / aperiodic": {
+   "identical": true,
+   "differs": [],
+   "error": null,
+   "valid_bins": 13257,
+   "revisions": [
+    4,
+    5
+   ]
+  },
+  "fir31 / cross_spectral": {
+   "identical": true,
+   "differs": [],
+   "error": null,
+   "valid_bins": 1797,
+   "revisions": [
+    4,
+    5
+   ]
+  },
+  "fir31 / periodic": {
+   "identical": true,
+   "differs": [],
+   "error": null,
+   "valid_bins": 1025,
+   "revisions": [
+    4,
+    5
+   ]
+  },
+  "fir31 / periodic_noisy": {
+   "identical": true,
+   "differs": [],
+   "error": null,
+   "valid_bins": 562,
+   "revisions": [
+    4,
+    5
+   ]
+  },
+  "identity / aperiodic": {
+   "identical": true,
+   "differs": [],
+   "error": null,
+   "valid_bins": 13257,
+   "revisions": [
+    4,
+    5
+   ]
+  },
+  "identity / cross_spectral": {
+   "identical": true,
+   "differs": [],
+   "error": null,
+   "valid_bins": 2049,
+   "revisions": [
+    4,
+    5
+   ]
+  },
+  "identity / periodic": {
+   "identical": true,
+   "differs": [],
+   "error": null,
+   "valid_bins": 1025,
+   "revisions": [
+    4,
+    5
+   ]
+  },
+  "identity / periodic_noisy": {
+   "identical": true,
+   "differs": [],
+   "error": null,
+   "valid_bins": 1025,
+   "revisions": [
+    4,
+    5
+   ]
+  }
+ }
+}
