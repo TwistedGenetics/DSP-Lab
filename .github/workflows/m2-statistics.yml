@@ -1,0 +1,113 @@
+# M2.2 statistical validation workflow (review document 11, section 11; decision D-M2.2-5).
+#
+# Separate from m1-core so that routine pushes do not pay for statistics, and never run for documentation,
+# results or evidence commits (paths-ignore). Two profiles:
+#   routine   - small, deterministic subset of the cycle-2 calibration families (scale 0.05, the calibration seed
+#               root), on every non-documentation push to a development branch whose head commit message contains
+#               "[statistics]", and on manual dispatch;
+#   extended  - the full cycle-2 calibration phase (scale 1.0), manual dispatch only.
+# Both use the frozen candidate configuration 6.0.0 (the script refuses any other) and keep every artifact.
+# The comparison job compares the platforms twice, so that RNG and analyzer effects are separated:
+#   inputs  - the SHA-256 digest of every generated capture (per family): equal digests mean the random draws
+#             were identical, so any difference in outcomes is an analyzer (numerical) difference;
+#   outputs - per-trial outcomes and every pre-registered criterion verdict.
+# Platform differences are recorded, never hidden; a differing verdict fails the comparison job.
+name: m2-statistics
+
+on:
+  push:
+    branches: ["development/**"]
+    paths-ignore: ["ci-evidence/**", "results/**", "docs/**", "*.md"]
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "routine (scale 0.05) or extended (full calibration phase)"
+        type: choice
+        options: [routine, extended]
+        default: routine
+
+permissions:
+  contents: read
+
+jobs:
+  statistics:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.head_commit.message, '[statistics]')
+    name: statistics ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            label: macos-arm64
+            expect_machine: arm64
+          - os: windows-2022
+            label: windows-x64
+            expect_machine: AMD64
+          - os: ubuntu-24.04
+            label: linux-x64
+            expect_machine: x86_64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version-file: .python-version
+      - name: Verify interpreter (architecture and reference patch release)
+        shell: bash
+        run: |
+          python -c "import platform, sys; m = platform.machine(); print(sys.version, m); sys.exit(0 if m == '${{ matrix.expect_machine }}' else 1)"
+          python -c "import platform, sys; ref = open('.python-version').read().strip(); v = platform.python_version(); print('python', v, 'reference', ref); sys.exit(0 if v == ref else 1)"
+      - name: Fresh install from hashed locks (macOS / Linux)
+        if: runner.os != 'Windows'
+        run: PYTHON="$(command -v python)" scripts/bootstrap.sh
+      - name: Fresh install from hashed locks (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\scripts\bootstrap.ps1 -Python python
+      - name: Statistics (${{ github.event.inputs.profile || 'routine' }})
+        shell: bash
+        env:
+          PROFILE: ${{ github.event.inputs.profile || 'routine' }}
+          PYTHONPATH: src
+        run: |
+          PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
+          mkdir -p stats-out
+          if [ "$PROFILE" = "extended" ]; then PHASE=calibration; else PHASE=routine; fi
+          "$PY" scripts/m2_2/detection_statistics_v2.py "$PHASE" --out "stats-out/statistics-$PROFILE.json" --workers 2 \
+            2>&1 | tee "stats-out/statistics-$PROFILE.log"
+          "$PY" -c "import json, platform, sys; json.dump({'platform': '${{ matrix.label }}', 'machine': platform.machine(), 'python': sys.version, 'sha': '${{ github.sha }}', 'profile': '$PROFILE'}, open('stats-out/platform.json', 'w'))"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: m2-statistics-${{ matrix.label }}
+          path: stats-out/
+          retention-days: 90
+
+  compare:
+    needs: statistics
+    if: always() && needs.statistics.result != 'skipped'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version-file: .python-version
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          pattern: m2-statistics-*
+          path: stats
+      - name: Cross-platform comparison of inputs (RNG) and outputs (analyzer)
+        run: python scripts/m2_2/compare_statistics.py stats --out stats/statistics-comparison.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: m2-statistics-comparison
+          path: stats/statistics-comparison.json
+          retention-days: 90

@@ -37,6 +37,13 @@
       "sha256": "199dcff0b42fc6e561c65090a0aee332a75b24509ccf8dc990df435ebe8c41f4",
       "status": "candidate (M2.2 development, authorised 2026-12-01 as a strict superset of 4.0.0): every 4.0.0 setting unchanged; the M2.2 secondary-path settings are proposed values awaiting owner approval of the final values; not the default",
       "summary": "M2.2 secondary paths and residual echoes. Strict superset of 4.0.0 with every 4.0.0 value unchanged; adds measurement_validity.secondary_paths (detection thresholds: false-alarm probability, kernel-model margin, numerical floor, ringing regrowth and continuation margins, arrival shape similarity, periodic quiet fraction, noise upper-bound factor), method_defaults.secondary_paths and five LAB-SP analyzer tolerances. Not the default (promotion needs owner approval, M2.2 authorisation section 7)."
+    },
+    {
+      "version": "6.0.0",
+      "file": "measurement-config-6.0.0.json",
+      "sha256": "8daa3a178dce5c50c966163542886045be7d21de6027ebc651837764e086cbd2",
+      "status": "candidate (M2.2 corrective development, review document 11, D-M2.2-2): every 5.0.0 setting unchanged; one added setting selects the measured model-mismatch term (F-M2.2-5); not approved; not the default; not promoted",
+      "summary": "M2.2 corrective actions. Strict superset of 5.0.0 with every 5.0.0 value unchanged; adds method_defaults.secondary_paths.kernel_model_term = measured_mismatch (impulse.secondary-paths revision 2: per-arrival model mismatch measured from the residual, derivative expansion with a validity test, paired-echo rule) in place of the fixed -40 dB kernel-model margin, which stays in the file unused."
     }
   ]
 }

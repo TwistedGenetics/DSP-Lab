@@ -249,6 +249,48 @@ The support is the region around the main arrival where the local excess b² exc
 
 Every arrival keeps four layers apart: **observation** (cluster, peak sample, level over the noise threshold, threshold basis, shape similarity); **estimate** (relative delay and its absolute/modulo-P status, amplitude ratio, level, polarity, arrival and cluster energy); **interpretation** (class, model, hypotheses, reasons); **physical cause** — `not_established` from one response, `consistent_with_declaration` when a declared parallel path matches within its tolerance, `confirmed_by_comparison` only through `compare_for_cause` with an independent measurement in which the suspected path is absent and the main path is unchanged. **Trust** is withheld (with reasons, never by dropping) for: time variance (periodic stationarity or external evidence), truncated capture, suspected circular aliasing (no quiet interval of `min_quiet_fraction` of the period), noise not estimable, an arrival below the noise trust floor σ + `transfer.min_snr_db`, and for the classes ringing and ambiguous. Periodic delays are modulo P (`delay_absolute: false`). Declared paths are reported as matched, `not_detected` with an upper bound (θ at the expected delay), `inside_main_path_response`, or `outside_analysed_range`. A silent response is `not_assessable` and no arrival is invented. The raw reconstruction, observed (validated) response, model, residual, threshold, noise σ(t) and search region are preserved; observed = model + residual exactly (LAB-SP-025).
 
+### Revision 2: measured model mismatch (F-M2.2-5; review document 11 §5; configuration 6.0.0)
+
+**Problem.** Revision 1 bounded the model error of every modelled arrival by a fixed fraction of its kernel envelope, km·Σ_i |a_i| E_i(t − d_i), with km = −40 dB. In a narrow-band reconstruction, the envelope E of a strong main arrival stays high for many samples: about −30 dB at 100 samples for 2.5 kHz. The fixed term therefore exceeded genuine echoes at a/σ = 10: four held-out misses at 31–121 samples (`results/m2.2/statistics/heldout_failed_cases.json`). Removing the term is not acceptable either. It protects against the leakage of real model error, and without it dispersive echoes split into fragments (development fixtures in `tests/negative/test_secondary_paths_rev2.py`).
+
+**Research of alternatives.** Each candidate was checked against its validity per capture mode.
+1. *Covariance J Σ Jᵀ.* Under a correct model the least-squares residual is r = (I − P)n (Kay 1993, ch. 8). The estimation error of (a, d) is absorbed by the projection. The residual variance is diag((I − P)C(I − P)), which for white noise is σ²(1 − P_tt) ≤ σ². J Σ Jᵀ therefore predicts a *reduction* near an arrival, not an extra margin. For the coloured noise of a deconvolution (C circulant), the excess over C_tt is at most 2|u_t||(Cu)_t| + u_t² uᵀCu for P = uuᵀ, which is of sidelobe order. It does not justify a model-accuracy margin; the noise term z σ(t) already covers it.
+2. *Residual-dependent.* The model error that matters is in the data: the part of the residual near an arrival that the arrival's model does not explain.
+3. *Bandwidth- and position-dependent envelopes.* Leakage is propagated through the actual envelopes of the kernel and of its derivatives, not through a single global ratio.
+4. *Noise-aware.* A mismatch is used only when it is distinguishable from noise at the detection level of the analysis.
+
+Revision 2 combines 2, 3 and 4.
+
+**Rule** (`mismatch_one` in `secondary.py`). Each modelled arrival i (a_i, d_i) has a window t ∈ [d_i − w, d_i + w], with w = h_l + 2 and h_l the −20 dB resolution half-width. The window covers every sample of the analysed buffer, including the unsearched acausal part.
+1. **Local data of arrival i alone.** e = r + Σ_j a_j κ_{d_j}, summed over the weaker modelled arrivals within w. These may be the model error of i.
+2. **Fit.** e is fitted by least squares as Σ_{k=0..3} c_k D_k, where D_k = ∂^k κ_d / ∂d^k (spectrum (−jω)^k K e^{−jωd}; the Nyquist term K π^k cos(πd + kπ/2)). This is the Taylor expansion of a short dispersion g of the path: κ ∗ g = Σ_k (−1)^k m_k/k! · ∂^k κ, with m_k the moments of g. c_0 and c_1 are amplitude and delay errors; c_2 and c_3 are the second and third moments.
+3. **Standard errors.** se_k = σ_W √[(BᵀB)⁻¹]_kk, with σ_W the largest σ(t) in the window.
+4. **Detection test.** A coefficient is a measured mismatch when |c_k| > z se_k, where z is the union-bound detection quantile of the analysis. It then contributes u_k = |c_k| + z se_k (its upper confidence bound); otherwise u_k = 0.
+5. **Validity of the expansion.** It is tested with the fit residual q: Σ q² ≤ σ_W² (m + z√(2m)), m = window samples − 4.
+6. **Term.** If the expansion is valid, M_i(t) = Σ_k u_k Env_k(t − d_i), where Env_k is the shift envelope of D_k (maximum over sub-sample shifts, dilated by ±1). If it is not valid, the dispersion is not small, and M_i is the dense-region leakage bound applied to the local mismatch |e − c_0 κ_d − c_1 D_1| on the window.
+7. **Pruning.** A modelled arrival j is pruned when |a_j| κ(0) ≤ max(floor, Σ_{i≠j} M_i(d_j)), so it is not separate from the model error of the others.
+8. **Threshold.** The threshold uses Σ_i M_i outside each arrival's own main lobe (±h_w). Inside its own lobe no further arrival is resolvable, and an arrival is not tested against its own noise-limited bound.
+9. **Undetected mismatch.** A mismatch below the detection level is not bounded. Its largest possible leakage, Σ_k z se_k Env_k, is reported relative to the noise threshold (`undetected_bound_max_rel_noise_threshold`).
+
+**Paired echoes** (Wheeler 1939). Passband ripple of the main path, of amplitude α and phase β, at a ripple period of 1/τ in frequency, produces echoes at ±τ about the main arrival. Amplitude ripple gives a symmetric pair; phase ripple gives a skew-symmetric pair. Under revision 2, an isolated arrival is classified *ambiguous* (with both hypotheses) when:
+- another reported arrival lies at the mirror delay within the combined delay uncertainty z√(σ_{d,1}² + σ_{d,2}²) + 0.5, with σ_d = σ/(|a|‖D_1‖) (the Cramér–Rao standard deviation of a single delay); or
+- the mirror delay lies outside the searched region, and a kernel-shaped component above z σ is found there in the residual.
+
+Development finding: the end taps of linear-phase FIRs, exposed once the fixed margin no longer masked them, appeared as such pairs.
+
+**Validity per capture mode.**
+- *Direct (K = 1).* The basis is the band-limited interpolator and its derivatives. The term is zero for exact arrivals on the sample grid.
+- *Aperiodic deconvolution.* σ(t) varies, and σ_W is its maximum in the window (conservative). The acausal part enters the fit but is not searched.
+- *Periodic deconvolution.* Circular indexing, with σ constant.
+- *All modes.* The Taylor model holds for dispersion widths that are small compared with the kernel's main lobe. Wider dispersion falls back to the dense-region bound.
+
+**Limitations.**
+- The dense-region bound Σ|m||κ| is an engineering envelope, not a proven bound: the leakage of a band-limited mismatch outside a finite window is not bounded by its values inside the window.
+- An undetected mismatch is reported, not bounded.
+- Echoes of a strongly dispersive main path (deep notch) are not kernel-shaped and are not reported as secondary arrivals. They are classified ambiguous.
+
+References: S. M. Kay, *Fundamentals of Statistical Signal Processing, Vol. I: Estimation Theory* (Prentice Hall, 1993); S. Mallat and Z. Zhang, "Matching pursuits with time-frequency dictionaries", IEEE Trans. Signal Processing 41(12), 1993; H. A. Wheeler, "The Interpretation of Amplitude and Phase Distortion in Terms of Paired Echoes", Proc. IRE 27(6):359–384, June 1939; O. Kirkeby and P. A. Nelson, "Digital Filter Design for Inversion Problems in Sound Reproduction", J. Audio Eng. Soc. 47(7/8):583–595, 1999 (the regularised inverse, W); A. Farina, "Simultaneous measurement of impulse response and distortion with a swept-sine technique", AES 108th Convention, 2000 (the acausal content of sweep deconvolutions); J. S. Bendat and A. G. Piersol, *Random Data*, 4th ed. (Wiley, 2010); R. Pintelon and J. Schoukens, *System Identification: A Frequency Domain Approach*, 2nd ed. (Wiley-IEEE, 2012).
+
 ### Detection statistics (M2.2 authorisation §6)
 
 `scripts/m2_2/detection_statistics.py`, two phases with independent `numpy.random.SeedSequence` roots: **calibration** 2026120101 (used to establish the thresholds and the pre-registered criteria) and **held-out** 2026120199 (final validation set, run once after `freeze`; it refuses to run unless configuration 5.0.0 and the analyzer and script sources are byte-identical, LF-normalised SHA-256, to the frozen ones). Families: echo-free responses (7 device types × 4 noise kinds × direct capture and masked-band sweep) for the false-positive rate; one echo of known delay and polarity at a/σ = 3…20 for the detection probability, delay and level error (direct: compared with the closed-form single-sample detector Pd = Q(z − a/σ) + Q(z + a/σ)); two arrivals 1…12 samples apart for the resolution limit; sweeps of upper frequency 2.5–20 kHz for the bandwidth dependence; three detector mutations on echo-free sweeps. Confidence intervals are Clopper–Pearson (95 %). The criteria and their results are in `docs/reports/M2_2_COMPLETION_REPORT.md`.

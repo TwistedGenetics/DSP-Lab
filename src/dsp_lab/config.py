@@ -160,6 +160,9 @@ REQUIRED_FROM_MAJOR: dict[int, dict[tuple[str, ...], Any]] = {
         ("analyzer_tolerances", "values", "ringing_decay_rel"): _in(0.0, 1.0, lo_open=True),
         ("analyzer_tolerances", "values", "detection_test_alpha"): _in(0.0, 0.5, lo_open=True),
     },
+    6: {  # M2.2 corrective actions (review document 11, F-M2.2-5): selection of the model-accuracy term
+        ("method_defaults", "secondary_paths", "kernel_model_term"): _in_choices("fixed_margin", "measured_mismatch"),
+    },
 }
 
 

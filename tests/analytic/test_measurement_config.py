@@ -39,6 +39,9 @@ RELEASED = {
     # 5.0.0: candidate, frozen for the M2.2 held-out validation (results/m2.2/statistics/FROZEN_THRESHOLDS.json);
     # not the default and not approved - owner approval of its final values is outstanding.
     "5.0.0": "199dcff0b42fc6e561c65090a0aee332a75b24509ccf8dc990df435ebe8c41f4",
+    # 6.0.0: candidate of the M2.2 corrective actions (review document 11): 5.0.0 plus kernel_model_term; not the
+    # default, not approved, not promoted.
+    "6.0.0": "8daa3a178dce5c50c966163542886045be7d21de6027ebc651837764e086cbd2",
 }
 
 # Hard-coded defaults of commit 614ab90 (before configuration support), i.e. the
@@ -170,6 +173,17 @@ def test_analyzer_tolerance_keys_match_the_lab_cases():
     used5 = _used_tolerance_keys(CASE_MODULES + M2_2_MODULES)
     assert used5 - configured5 == set(), "lab cases use tolerances missing from configuration 5.0.0"
     assert configured5 - used5 == set(), "configuration 5.0.0 holds analyzer tolerances no case uses"
+    # M2.2 corrective actions: 6.0.0 is 5.0.0 plus one method setting; same tolerances, no tolerance added
+    assert config.load("6.0.0").get("analyzer_tolerances", "values") == config.load("5.0.0").get(
+        "analyzer_tolerances", "values")
+
+
+def test_configuration_6_0_0_is_5_0_0_plus_the_kernel_model_term():
+    c5, c6 = config.load("5.0.0").data["sections"], config.load("6.0.0").data["sections"]
+    sp = c6["method_defaults"]["secondary_paths"]
+    assert sp.pop("kernel_model_term") == "measured_mismatch"
+    assert c6 == c5, "6.0.0 must keep every 5.0.0 value and add only method_defaults.secondary_paths.kernel_model_term"
+    assert config.default_version() == "4.0.0"
 
 
 def test_no_numeric_tolerance_literals_remain_in_lab_cases():

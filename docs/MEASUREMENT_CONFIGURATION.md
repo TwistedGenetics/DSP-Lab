@@ -222,6 +222,20 @@ File `measurement-config-5.0.0.json`, SHA-256 `199dcff0b42fc6e561c65090a0aee332a
 
 **Effect on earlier methods.** None: no M1 or M2.1 analyzer reads the new keys, and the equivalence above is checked on every CI platform.
 
+## Version 6.0.0 (M2.2 corrective-action candidate — not the default, not approved, not promoted)
+
+SHA-256 (canonical JSON) `8daa3a178dce5c50c966163542886045be7d21de6027ebc651837764e086cbd2`. Review document 11, decision D-M2.2-2 (F-M2.2-5).
+
+**Relation to 5.0.0.** 6.0.0 is a strict superset of 5.0.0: every 5.0.0 value is unchanged, and 1.0.0–5.0.0 are byte-for-byte unchanged (`tests/analytic/test_measurement_config.py` checks both). It adds exactly one setting:
+
+| Setting | Value | Meaning |
+|---|---|---|
+| `method_defaults.secondary_paths.kernel_model_term` | `measured_mismatch` | Selects the model-accuracy term of `impulse.secondary-paths` revision 2: the per-arrival model mismatch measured from the residual (`docs/MEASUREMENT_MATHEMATICS.md`, "Revision 2"). The alternative, `fixed_margin`, is the revision-1 rule. It also applies when a configuration has no such key, so 5.0.0 reproduces revision 1 exactly. |
+
+`measurement_validity.secondary_paths.kernel_model_margin_db` (−40 dB) remains in the file, because it is required from major version 5. It is **not used** under `measured_mismatch`, and reports say so (`thresholds.kernel_model_margin_db_unused`).
+
+**Status.** 6.0.0 is a candidate only: it is not approved, not the default (the default remains 4.0.0), and not promoted. Its freeze for the cycle-2 held-out validation is recorded in `results/m2.2/cycle2/FROZEN.json`.
+
 ## Using a configuration
 
 ```bash

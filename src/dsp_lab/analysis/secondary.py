@@ -83,7 +83,17 @@ from dsp_lab.analysis.validation import as_mono_float64
 from dsp_lab.errors import MeasurementError
 
 METHOD_ID = "impulse.secondary-paths"
-METHOD_REVISION = 1
+METHOD_REVISION = 2
+# Revision 2 (M2.2 corrective action F-M2.2-5, review document 11 section 5): the model-accuracy term of the
+# threshold is selected by method_defaults.secondary_paths.kernel_model_term. "fixed_margin" (the only rule of
+# revision 1, and the rule whenever the configuration has no such key, so configuration 5.0.0 gives the results of
+# revision 1 unchanged): kernel_model_margin_db x sum_i |a_i| E_i(t - d_i). "measured_mismatch" (configuration
+# 6.0.0): a per-arrival model mismatch measured from the residual (mismatch_one in analyse()).
+KERNEL_MODEL_TERMS = ("fixed_margin", "measured_mismatch")
+MISMATCH_VARIANTS = ("disable", "underestimate", "overestimate", "ignore_amplitude", "ignore_delay",
+                     "sidelobes_as_arrivals", "suppress_genuine", "promote_ambiguous")
+_MISMATCH_ORDERS = 4               # local mismatch basis: kappa_d and its first three derivatives in d
+_MISMATCH_GUARD = 2                # local window: resolution half-width + this many samples each side
 
 SECONDARY = "secondary_arrival"
 RINGING = "ringing"
@@ -188,6 +198,28 @@ class Kernel:
         if self.n % 2 == 0:
             S[-1] = self.K[-1] * math.cos(math.pi * d)
         return S
+
+    def derivative(self, d: float, k: int) -> np.ndarray:
+        """One-sided spectrum of the k-th derivative of kappa_d with respect to d: (-j w)^k K e^{-j w d}; the real
+        Nyquist term K cos(pi d) has the derivative K pi^k cos(pi d + k pi / 2)."""
+        S = self.K * (-1j * self.omega) ** k * np.exp(-1j * self.omega * d)
+        if self.n % 2 == 0:
+            S[-1] = self.K[-1] * math.pi ** k * math.cos(math.pi * d + k * math.pi / 2.0)
+        return S
+
+    def derivative_envelope(self, k: int) -> np.ndarray:
+        """Shift envelope of the k-th derivative: max over sub-sample shifts s in [-1/2, 1/2] of the magnitude of
+        the k-th derivative of kappa_s in s, dilated by one sample (k = 0: the shift envelope of kappa itself)."""
+        cache = self.__dict__.setdefault("_denv", {})
+        if k not in cache:
+            if k == 0:
+                cache[k] = self.envelope
+            else:
+                env = np.zeros(self.n)
+                for sh in np.linspace(-0.5, 0.5, 9):
+                    env = np.maximum(env, np.abs(np.fft.irfft(self.derivative(float(sh), k), self.n)))
+                cache[k] = np.maximum(np.maximum(env, np.roll(env, 1)), np.roll(env, -1))
+        return cache[k]
 
     def energy(self, d: float) -> float:
         return self._e0 + self._kn2 * math.cos(math.pi * d) ** 2
@@ -650,12 +682,16 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             ringing_continuation_margin_db: float | None = None, min_arrival_shape_similarity: float | None = None,
             min_quiet_fraction: float | None = None, max_components: int | None = None,
             cluster_gap_samples: int | None = None, max_noise_passes: int | None = None,
-            noise_scale_upper_k: float | None = None, _model_kernel: Kernel | None = None) -> SecondaryPathAnalysis:
+            noise_scale_upper_k: float | None = None, kernel_model_term: str | None = None,
+            _model_kernel: Kernel | None = None, _mismatch_variant: str | None = None) -> SecondaryPathAnalysis:
     """Detect, locate, quantify and classify secondary arrivals in ``ir``. ``noise``: a noise-only capture for a
     direct impulse (deconvolutions take the noise from ``est``). ``declared_paths``: expected parallel paths,
     each {"name": str, "relative_delay_samples": float, "tolerance_samples": float (optional)}.
     ``time_variance_detected``: external evidence (for example a linearity assessment). ``_model_kernel`` exists
-    only for mutation tests (an arrival model that differs from the true measurement kernel)."""
+    only for mutation tests (an arrival model that differs from the true measurement kernel), and so does
+    ``_mismatch_variant`` (one of MISMATCH_VARIANTS: a deliberately wrong model-mismatch term, review document 11
+    section 8). ``kernel_model_term``: "fixed_margin" or "measured_mismatch" (default: the configuration's
+    method_defaults.secondary_paths.kernel_model_term; "fixed_margin" when the configuration has none)."""
     settings: dict[str, Any] = {}
     pfa = _setting(false_alarm_probability, "false_alarm_probability", settings, _validity)
     km_db = _setting(kernel_model_margin_db, "kernel_model_margin_db", settings, _validity)
@@ -668,6 +704,20 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
     gap = int(_setting(cluster_gap_samples, "cluster_gap_samples", settings, _method))
     passes = int(_setting(max_noise_passes, "max_noise_passes", settings, _method))
     k_up = _setting(noise_scale_upper_k, "noise_scale_upper_k", settings, _validity)
+    if kernel_model_term is None:
+        try:
+            kernel_model_term = str(_method("kernel_model_term"))
+        except MeasurementError:
+            kernel_model_term = "fixed_margin"        # configurations before 6.0.0: the rule of revision 1
+    if kernel_model_term not in KERNEL_MODEL_TERMS:
+        raise MeasurementError(errors.BAD_THRESHOLD, f"kernel_model_term {kernel_model_term!r} is not one of "
+                                                     f"{KERNEL_MODEL_TERMS}")
+    measured = kernel_model_term == "measured_mismatch"
+    if measured:
+        settings["kernel_model_term"] = kernel_model_term
+    if _mismatch_variant is not None and (_mismatch_variant not in MISMATCH_VARIANTS or not measured):
+        raise MeasurementError(errors.BAD_ARGUMENT, f"mismatch variant {_mismatch_variant!r}: one of "
+                                                    f"{MISMATCH_VARIANTS}, with the measured mismatch term only")
     trust_db = float(config.active().validity("transfer", "min_snr_db"))
     settings["trust_margin_db (transfer.min_snr_db)"] = trust_db
     if not 0.0 < pfa < 0.5 or km_db > 0.0 or nf_rel <= 0.0 or regrow_db < 0.0 or cont_db < 0.0 \
@@ -739,6 +789,103 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
         if not np.any(mask):
             return np.zeros(n)
         return np.maximum(np.fft.irfft(np.fft.rfft(np.where(mask, np.abs(r), 0.0)) * np.fft.rfft(kdil), n), 0.0)
+
+    mw = (hl if hl > 0 else 0) + _MISMATCH_GUARD          # half-width of the local mismatch window
+    variant = _mismatch_variant
+    env_k = [mk.derivative_envelope(k) for k in range(_MISMATCH_ORDERS)] if measured else []
+    if variant == "sidelobes_as_arrivals":
+        lobe = np.zeros(n, dtype=bool)
+        lobe[np.arange(-hw - 1, hw + 2) % n] = True
+        env_k = [np.where(lobe, e, 0.0) for e in env_k]
+    mm_scale = {"underestimate": 0.1, "overestimate": 10.0}.get(variant or "", 1.0)
+    own_lobe = np.arange(-hw, hw + 1)
+
+    def mismatch_one(i: int, cs: list[list[float]], r: np.ndarray, sig: np.ndarray) -> tuple[np.ndarray, dict]:
+        """Measured model-mismatch envelope of modelled arrival i (configuration 6.0.0, F-M2.2-5). The local data of
+        arrival i alone, e = r + the weaker modelled arrivals within +/- mw samples (they may be its model error), is
+        fitted on t in [d_i - mw, d_i + mw] (every sample of the analysed buffer: the window models arrival i, it does
+        not search) by sum_k c_k D_k, D_k the k-th derivative of kappa_d in d (k = 0..3). For an exact arrival e is
+        noise and every c_k is zero in expectation: c_0 and c_1 are amplitude and delay errors (zero after the
+        least-squares fit of an isolated arrival), c_2 and c_3 the second and third moments of a short dispersion of
+        the path. se_k = sigma_W sqrt([(B^T B)^-1]_kk), sigma_W the largest sigma(t) in the window. A coefficient is a
+        measured mismatch when |c_k| > z se_k (the detection level of the analysis); it is then raised to its upper
+        confidence bound u_k = |c_k| + z se_k, otherwise u_k = 0, and the leakage of the mismatch is
+        sum_k u_k Env_k(t - d_i), Env_k the shift envelope of D_k. A mismatch below the detection level is not
+        bounded by the term; its largest possible leakage, sum_k z se_k Env_k, is reported (undetected bound).
+        The derivative expansion holds for a short dispersion only. Its validity is tested: when the residual of
+        the four-term fit, q, exceeds the noise (sum q^2 > sigma_W^2 (m + z sqrt(2 m)), m = window samples - 4), the
+        mismatch is not small and the term is instead the leakage bound used for dense regions, applied to the local
+        mismatch e - c_0 kappa_d - c_1 D_1 on the window: sum_s |.|(s) |kappa|(t - s)."""
+        a, d = cs[i]
+        c = int(round(d))
+        t = np.arange(c - mw, c + mw + 1)
+        tm = t % n
+        e = r[tm].copy()
+        if variant == "suppress_genuine":         # mutation: the arrival's whole kernel envelope is "model error"
+            return np.abs(a) * np.roll(env_k[0], c % n), {"delay": float(d), "amplitude": float(a),
+                                                           "variant": "suppress_genuine"}
+        reach = mw
+        for j, (aj, dj) in enumerate(cs):
+            if j != i and abs(aj) <= abs(a) and _cdist(dj, d, n, circ) <= reach:
+                e += aj * mk.local(dj, t)
+        B = np.stack([np.fft.irfft(mk.derivative(float(d), k), n)[tm] for k in range(_MISMATCH_ORDERS)], axis=1)
+        try:
+            coef = np.linalg.lstsq(B, e, rcond=None)[0]
+            G = np.linalg.pinv(B.T @ B)
+        except np.linalg.LinAlgError:
+            return np.zeros(n), {"samples": int(t.size), "fit": "failed"}
+        sw = float(np.max(sig[tm])) if np.ndim(sig) else float(sig)
+        se = sw * np.sqrt(np.maximum(np.diag(G), 0.0))
+        detected = np.abs(coef) > z * se
+        u = np.where(detected, np.abs(coef) + z * se, 0.0)
+        q = e - B @ coef
+        dof = max(t.size - _MISMATCH_ORDERS, 1)
+        taylor_valid = float(q @ q) <= sw * sw * (dof + z * math.sqrt(2.0 * dof))
+        if variant == "ignore_amplitude":
+            u[0] = 0.0
+        if variant == "ignore_delay":
+            u[1] = 0.0
+        out = np.zeros(n)
+        if taylor_valid or variant in ("ignore_amplitude", "ignore_delay"):
+            for k in range(_MISMATCH_ORDERS):
+                if u[k] > 0.0:
+                    out += u[k] * np.roll(env_k[k], c % n)
+        else:
+            mloc = np.zeros(n)
+            mloc[tm] = np.abs(e - B[:, :2] @ coef[:2])
+            kd = kdil if variant != "sidelobes_as_arrivals" else np.where(np.abs(np.fft.fftfreq(n) * n) <= hw + 1,
+                                                                            kdil, 0.0)
+            out = np.maximum(np.fft.irfft(np.fft.rfft(mloc) * np.fft.rfft(kd), n), 0.0)
+        und = sum(z * se[k] * np.roll(env_k[k], c % n) for k in range(_MISMATCH_ORDERS))
+        far = np.ones(n, dtype=bool)
+        far[(c + own_lobe) % n] = False
+        far &= search & (sig > 0.0) if np.ndim(sig) else search
+        sig_far = sig if np.ndim(sig) else np.full(n, float(sig))
+        und_rel = float(np.max(und[far] / (z * sig_far[far]))) if np.any(far) and float(sw) > 0.0 else None
+        return mm_scale * out, {"delay": float(d), "amplitude": float(a), "coefficients": coef.tolist(),
+                                "standard_errors": se.tolist(), "detected": detected.tolist(),
+                                "upper_bounds": u.tolist(), "sigma_window": sw, "samples": int(t.size),
+                                "undetected_bound_max_rel_noise_threshold": und_rel,
+                                "derivative_model_valid": bool(taylor_valid),
+                                "fit_residual_rel_noise": float(q @ q) / (sw * sw * dof) if sw > 0.0 else None}
+
+    def model_terms(cs: list[list[float]], r: np.ndarray, sig: np.ndarray) -> list[np.ndarray]:
+        """Per-arrival model-accuracy terms (measured mismatch); all zero for the 'disable' mutation."""
+        if variant == "disable":
+            return [np.zeros(n) for _ in cs]
+        return [mismatch_one(i, cs, r, sig)[0] for i in range(len(cs))]
+
+    def threshold_term(cs: list[list[float]], terms: list[np.ndarray]) -> np.ndarray:
+        """Threshold contribution of the measured terms: each arrival's term outside its own main lobe. Inside it no
+        further arrival can be resolved, and the arrival itself is tested against the other arrivals' terms only (its
+        own noise-limited bound z se_k would otherwise mask a weak arrival); sub-components inside the lobe are
+        handled by the pruning rule, which uses the full terms."""
+        out = np.zeros(n)
+        for (_a, d), m in zip(cs, terms):
+            m = m.copy()
+            m[(int(round(d)) + own_lobe) % n] = 0.0
+            out += m
+        return out
 
     def layout(r: np.ndarray, anchors: list[float], floor: np.ndarray) -> dict[str, Any]:
         """Occupancy: residual above the noise/numerical floor plus the main lobes at the anchors (arrivals, dense
@@ -902,13 +1049,20 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             # prune modelled arrivals that no longer stand above the floor and the others' model terms
             start = 1 if main_modelled else 0
             if len(cs) > start:
-                total = comp_term(cs)
+                if measured:
+                    terms = model_terms(cs, r, sig)
+                    total = np.sum(terms, axis=0)
+                else:
+                    total = comp_term(cs)
                 drop = []
                 for j in range(start, len(cs)):
                     a, d = cs[j]
                     k_ = int(round(d)) % n
-                    own = abs(a) * float((mk.envelope if not isinstance(d, int) else kdil)[0])
-                    lim = max(float(floor[k_]), km * max(float(total[k_]) - own, 0.0))
+                    if measured:
+                        lim = max(float(floor[k_]), float(total[k_]) - float(terms[j][k_]))
+                    else:
+                        own = abs(a) * float((mk.envelope if not isinstance(d, int) else kdil)[0])
+                        lim = max(float(floor[k_]), km * max(float(total[k_]) - own, 0.0))
                     if abs(a) * mk.peak <= lim:
                         drop.append(j)
                 for j in reversed(drop):
@@ -917,7 +1071,8 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
                     del cs[j]
                 if drop:
                     r = np.fft.irfft(R, n)
-            occ_thr = np.maximum(floor, km * comp_term(cs))
+            tk_run = threshold_term(cs, model_terms(cs, r, sig)) if measured else km * comp_term(cs)
+            occ_thr = np.maximum(floor, tk_run)
             anchors = [main_anchor] + [d for _a, d in (cs[1:] if main_modelled else cs)] + dense_anchors
             lay = layout(r, anchors, occ_thr)
             cl = lay["anchor_cluster"]
@@ -947,7 +1102,7 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             if not main_modelled and mc is not None:
                 dense_lab.add(mc)
             dmask = np.isin(lay["label"], list(dense_lab)) if dense_lab else np.zeros(n, dtype=bool)
-            theta = np.maximum(np.maximum(floor, km * comp_term(cs)), dense_term(r, dmask))
+            theta = np.maximum(np.maximum(floor, tk_run), dense_term(r, dmask))
             theta = np.maximum(theta, background(r, sig, floor, main_anchor))
             theta = np.maximum(theta, leak_term(r, sig, floor, main_anchor))
             if not main_modelled and mc is not None:
@@ -999,14 +1154,18 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             a0, d0 = mk.select(Rm, np.fft.irfft(Rm, n), int(round(main_anchor)))
         anchors = [d0] + [d for _a, d in others] + dense_anchors
         modelled_ = ([[a0, d0]] if main_modelled else []) + [list(c) for c in others]
-        lay = layout(r, anchors, np.maximum(floor, km * comp_term(modelled_)))
+        tk_fin = (threshold_term(modelled_, model_terms(modelled_, r, sig)) if measured else
+                  km * comp_term(modelled_))
+        lay = layout(r, anchors, np.maximum(floor, tk_fin))
         cl = lay["anchor_cluster"]
         dense_lab = {cl[i] for i in range(1 + len(others), len(cl)) if cl[i] is not None}
         if not main_modelled and cl[0] is not None:
             dense_lab.add(cl[0])
         dmask = np.isin(lay["label"], list(dense_lab)) if dense_lab else np.zeros(n, dtype=bool)
         modelled = ([[a0, d0]] if main_modelled else []) + [list(c) for c in others]
-        tk = km * comp_term(modelled)
+        tk = threshold_term(modelled, model_terms(modelled, r, sig)) if measured else km * comp_term(modelled)
+        mm_info = ([mismatch_one(i, modelled, r, sig)[1] for i in range(len(modelled))]
+                   if measured and variant != "disable" else None)
         td = dense_term(r, dmask)
         tb = background(r, sig, floor, d0)
         theta = np.maximum(np.maximum(np.maximum(floor, tk), td), tb)
@@ -1015,7 +1174,8 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
         return {"main": (a0, d0), "main_modelled": main_modelled, "others": [list(c) for c in others],
                 "R": R, "r": r, "theta": theta, "thr_noise": z * sig, "thr_num": num, "thr_kernel": tk,
                 "thr_dense": td, "thr_background": tb, "thr_leak": tl, "floor": floor, "limited": limited,
-                "sigma": sig, "layout": lay, "dense_clusters": sorted(dense_lab), "dense_mask": dmask}
+                "sigma": sig, "layout": lay, "dense_clusters": sorted(dense_lab), "dense_mask": dmask,
+                "mismatch": mm_info}
 
     def mad_scale(resid: np.ndarray, occ: np.ndarray) -> float | None:
         ns = use & ~_dilate(occ, hw + gap, circ)
@@ -1295,6 +1455,65 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             "trust": {"trusted": not t_res, "reasons": t_res, "assumptions": assumptions,
                       "scope": ("relative delay modulo the period" if circ else "relative and absolute delay")}})
 
+    if measured:
+        # Paired echoes (configuration 6.0.0): arrivals at +tau and -tau about the main arrival are what passband
+        # amplitude or phase ripple of the main path produces (paired-echo theory: a ripple of period 1/tau in
+        # frequency gives echoes at +/- tau). An isolated arrival with a mirror partner, within the combined delay
+        # uncertainty, is not claimed as a secondary arrival: ambiguous, with both hypotheses (F-M2.2-5 development:
+        # the end taps of linear-phase FIR responses, exposed once the fixed margin no longer masked them).
+        d1n = float(np.linalg.norm(np.fft.irfft(mk.derivative(0.0, 1), n)))
+        R_fin = np.fft.rfft(r)
+        cand = [i for i, x in enumerate(arrivals) if x["interpretation"]["class"] in (SECONDARY, AMBIGUOUS)
+                and x["observation"]["cluster"] != main_ci]
+
+        def dse(x: dict[str, Any]) -> float:
+            k_ = int(x["observation"]["peak_time_samples"])
+            a_ = abs(float(x["estimate"]["amplitude_rel"]) * a0)
+            return float(res["sigma"][k_]) / (a_ * d1n) if a_ > 0.0 and d1n > 0.0 else math.inf
+        for i in cand:
+            xi = arrivals[i]
+            ti = float(xi["estimate"]["delay_samples"])
+            for j in cand:
+                xj = arrivals[j]
+                tj = float(xj["estimate"]["delay_samples"])
+                if j == i or ti * tj >= 0.0:
+                    continue
+                tol = z * math.hypot(dse(xi), dse(xj)) + 0.5
+                if abs(abs(ti) - abs(tj)) <= tol and xi["interpretation"]["class"] == SECONDARY:
+                    xi["interpretation"]["class"] = AMBIGUOUS
+                    xi["interpretation"]["reasons"].append(
+                        f"paired with the arrival at {tj:.6g} samples (symmetric about the main arrival within "
+                        f"{tol:.3g} samples, the combined delay uncertainty): consistent with passband amplitude or "
+                        "phase ripple of the main path (paired echoes) or with a genuine pre- and post-echo pair; "
+                        "not separable from one response")
+                    xi["interpretation"]["hypotheses"] = ["paired echoes of main-path ripple",
+                                                          "pre- and post-echo pair"]
+                    xi["trust"]["trusted"] = False
+                    xi["trust"]["reasons"].append("ambiguous classification")
+                    break
+            if xi["interpretation"]["class"] != SECONDARY:
+                continue
+            km_ = int(round(d0 - ti)) % n        # the mirror position: probed when it lies outside the searched region
+            if search[km_]:
+                continue
+            ki = int(xi["observation"]["peak_time_samples"])
+            am, dm = mk.fit(R_fin, float(km_))
+            if abs(am) * mk.peak > z * float(res["sigma"][ki]):
+                xi["interpretation"]["class"] = AMBIGUOUS
+                xi["interpretation"]["reasons"].append(
+                    f"its mirror position about the main arrival ({-ti:.6g} samples) lies outside the searched region "
+                    f"and holds an arrival-shaped component above the noise threshold there "
+                    f"({_db(abs(am / a0))} dB re main): consistent with paired echoes of main-path ripple; not "
+                    "separable from one response")
+                xi["interpretation"]["hypotheses"] = ["paired echoes of main-path ripple", "pre- and post-echo pair"]
+                xi["trust"]["trusted"] = False
+                xi["trust"]["reasons"].append("ambiguous classification")
+    if variant == "promote_ambiguous":
+        for x in arrivals:                     # mutation: ambiguous arrivals reported as trusted secondary arrivals
+            if x["interpretation"]["class"] == AMBIGUOUS:
+                x["interpretation"]["class"] = SECONDARY
+                x["trust"]["reasons"] = [q for q in x["trust"]["reasons"] if q != "ambiguous classification"]
+                x["trust"]["trusted"] = not x["trust"]["reasons"]
     artifacts = _raw_only(ir, kern, search, theta, a0, d0, n, circ, max_comp)
     declared = _declared(declared_paths, arrivals, theta, r, a0, d0, n, circ, main_ci, clusters, fs, settings)
     for dp in declared:
@@ -1316,6 +1535,17 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
                    "numerical_db_re_main": _db(res["thr_num"] / abs(a0)), "kernel_model_margin_db": km_db,
                    "rule": "theta(t) = max(z sigma(t), numerical floor, margin x sum_i |a_i| E(t - d_i), "
                            "sum over dense regions |r(s)| |kappa|(t - s))"}
+    if measured:
+        thr_summary.update({
+            "kernel_model_term": "measured_mismatch", "kernel_model_margin_db": None,
+            "kernel_model_margin_db_unused": km_db,
+            "rule": "theta(t) = max(z sigma(t), numerical floor, sum_i sum_k u_ik Env_k(t - d_i) outside the main "
+                    "lobe of arrival i (measured mismatch, u_ik the upper confidence bound of the k-th derivative "
+                    "coefficient of the local residual of arrival i), sum over dense regions |r(s)| |kappa|(t - s), "
+                    "main-path background and leakage)",
+            "measured_mismatch": res["mismatch"], "mismatch_window_halfwidth_samples": mw,
+            "mismatch_variant": variant,
+            "kernel_derivative_norm": float(np.linalg.norm(np.fft.irfft(mk.derivative(0.0, 1), n)))})
     resid = {"max_abs_db_re_main": _db(float(np.max(np.abs(r[search]))) / abs(a0)),
              "rms_db_re_main": _db(float(np.sqrt(np.mean(r[search] ** 2))) / abs(a0)),
              "component_limit_reached": res["limited"]}
