@@ -9,6 +9,7 @@ reported as ERROR with the traceback; nothing is ever silently dropped.
 
 from __future__ import annotations
 
+import contextlib
 import math
 import time
 import traceback
@@ -17,6 +18,7 @@ from typing import Any, Callable
 
 import numpy as np
 
+from dsp_lab import config as mconfig
 from dsp_lab.errors import MeasurementError
 from dsp_lab.io import sha256_samples
 from dsp_lab.runner import policy
@@ -89,6 +91,9 @@ class CaseSpec:
     provenance: str
     func: Callable[[], CaseBody]
     mandatory: bool = True
+    # A case may be pinned to a built-in configuration version (M2.2 cases run under the candidate 5.0.0 while
+    # 4.0.0 stays the default). The version and hash are recorded in the case result.
+    config: str | None = None
 
 
 REGISTRY: list[CaseSpec] = []
@@ -114,7 +119,8 @@ IMPLEMENTED_DSP_IDS: dict[str, str] = {
 
 
 def case(case_id: str, title: str, *, area: str, kind: str, dsp_ids: tuple[str, ...] = (),
-         provenance: str, mandatory: bool = True) -> Callable[[Callable[[], CaseBody]], Callable[[], CaseBody]]:
+         provenance: str, mandatory: bool = True, config: str | None = None
+         ) -> Callable[[Callable[[], CaseBody]], Callable[[], CaseBody]]:
     if kind not in ("analytic", "negative"):
         raise ValueError(kind)
 
@@ -125,7 +131,7 @@ def case(case_id: str, title: str, *, area: str, kind: str, dsp_ids: tuple[str, 
     def deco(fn: Callable[[], CaseBody]) -> Callable[[], CaseBody]:
         if any(c.case_id == case_id for c in REGISTRY):
             raise ValueError(f"duplicate case id {case_id}")
-        REGISTRY.append(CaseSpec(case_id, title, area, kind, tuple(dsp_ids), provenance, fn, mandatory))
+        REGISTRY.append(CaseSpec(case_id, title, area, kind, tuple(dsp_ids), provenance, fn, mandatory, config))
         return fn
     return deco
 
@@ -174,7 +180,16 @@ def run_case(spec: CaseSpec) -> dict[str, Any]:
         "mandatory": spec.mandatory,
     }
     try:
-        body = spec.func()
+        pinned = None
+        if spec.config is not None:
+            cfg = mconfig.load(spec.config)
+            pinned = {"version": cfg.version, "sha256": cfg.sha256, "status": cfg.status,
+                      "note": "case pinned to this configuration (not the run's default)"}
+            ctx = mconfig.use(cfg)
+        else:
+            ctx = contextlib.nullcontext()
+        with ctx:
+            body = spec.func()
         checks = [c.to_dict() for c in body.checks]
         verdict = policy.combine([c["verdict"] for c in checks])
         base.update({
@@ -182,8 +197,9 @@ def run_case(spec: CaseSpec) -> dict[str, Any]:
             "stimulus": body.stimulus,
             "stimulus_artifacts": stimulus_hashes(body.arrays),
             "checks": checks,
-            "measurements": body.measurements,
-            "notes": body.notes,
+            "measurements": ({**body.measurements, "pinned_configuration": pinned} if pinned else body.measurements),
+            "notes": (body.notes + [f"run under configuration {pinned['version']} ({pinned['sha256'][:12]}), "
+                                    "pinned by the case"] if pinned else body.notes),
             "error": None,
         })
     except Exception as exc:  # any unexpected failure is an ERROR, never a pass

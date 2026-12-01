@@ -28,6 +28,14 @@ M2.1 corrective actions:
   supplied and the applied settings.
 * D6 (OWNER-020): both group-delay methods are reported where applicable, each
   with its validity range, modulus and absolute/ambiguous status.
+
+M2.2 (opt-in, needs configuration 5.0.0 or later): ``--secondary-paths`` runs
+dsp_lab.analysis.secondary on the impulse response (impulse, aperiodic and
+periodic modes) and adds measurements.secondary_paths with every arrival's
+observation, estimate, interpretation, physical-cause status and trust, the
+ringing characterisation, the noise model and the thresholds; the model,
+residual and threshold arrays are saved beside the other arrays.
+``--declared-path NAME=DELAY[:TOL]`` declares an expected parallel path.
 """
 
 from __future__ import annotations
@@ -41,7 +49,7 @@ from typing import Any
 import numpy as np
 
 from dsp_lab import errors
-from dsp_lab.analysis import impulse, linearity, transfer
+from dsp_lab.analysis import impulse, linearity, secondary, transfer
 from dsp_lab.errors import MeasurementError
 from dsp_lab.io import AudioFile
 from dsp_lab.runner.analyse import _record, metric
@@ -50,9 +58,11 @@ MODES = ("aperiodic", "periodic", "cross-spectral", "impulse")
 
 # Options applied in each mode (LAB-M2-010). Anything supplied outside this table is rejected.
 SUPPORTED: dict[str, frozenset[str]] = {
-    "aperiodic": frozenset({"noise", "repeat", "level", "beta", "sweep_harmonics", "group_delay_method"}),
-    "impulse": frozenset({"noise", "repeat", "level", "group_delay_method"}),
-    "periodic": frozenset({"period", "noise", "repeat", "level", "beta", "group_delay_method"}),
+    "aperiodic": frozenset({"noise", "repeat", "level", "beta", "sweep_harmonics", "group_delay_method",
+                            "secondary_paths", "declared_paths"}),
+    "impulse": frozenset({"noise", "repeat", "level", "group_delay_method", "secondary_paths", "declared_paths"}),
+    "periodic": frozenset({"period", "noise", "repeat", "level", "beta", "group_delay_method", "secondary_paths",
+                           "declared_paths"}),
     "cross-spectral": frozenset({"repeat", "level", "group_delay_method"}),
 }
 UNSUPPORTED_WHY = {
@@ -62,10 +72,13 @@ UNSUPPORTED_WHY = {
     "beta": "regularisation applies only to deconvolved impulse responses (aperiodic and periodic modes); impulse "
             "mode reads the response directly and cross-spectral mode computes none",
     "sweep_harmonics": "the negative-time harmonic test needs an exponential-sweep stimulus in aperiodic mode",
+    "secondary_paths": "cross-spectral mode computes no impulse response",
+    "declared_paths": "cross-spectral mode computes no impulse response",
 }
 OPTION_FLAGS = {"period": "--period", "noise": "--noise", "repeat": "--repeat",
                 "level": "--level-stimulus/--level-capture", "beta": "--beta",
-                "sweep_harmonics": "--sweep-harmonics", "group_delay_method": "--group-delay-method"}
+                "sweep_harmonics": "--sweep-harmonics", "group_delay_method": "--group-delay-method",
+                "secondary_paths": "--secondary-paths", "declared_paths": "--declared-path"}
 
 
 def _channel(af: AudioFile, ch: int, name: str) -> np.ndarray:
@@ -121,6 +134,22 @@ def check_supported(mode: str, supplied: dict[str, Any]) -> None:
                                    "integer number of samples >= 2", period=per)
 
 
+def _secondary_note(an: secondary.SecondaryPathAnalysis) -> str:
+    if an.status != "assessed":
+        return "Secondary paths: not assessable (" + "; ".join(an.trust.get("reasons", [])) + ")."
+    parts = []
+    for a in an.arrivals:
+        c = a["interpretation"]["class"]
+        if c in (secondary.SECONDARY, secondary.AMBIGUOUS):
+            e = a["estimate"]
+            parts.append(f"{c.replace('_', ' ')} at {e['delay_samples']:+.3f} samples, {e['level_db_re_main']:.1f} dB "
+                         f"re main ({'trusted' if a['trust']['trusted'] else 'diagnostic only'})")
+    head = ("Secondary paths: " + ("; ".join(parts[:8]) + (" ..." if len(parts) > 8 else "") if parts else
+                                  "no secondary arrival above the detection threshold"))
+    return head + (". The physical cause of an arrival is not established from one measurement (echo, reflection "
+                   "and delayed parallel path give the same impulse response).")
+
+
 def _stimulus(mode: str, x: np.ndarray, period: int | None, capture_len: int) -> np.ndarray:
     """The stimulus the estimator uses: periodic mode -> the validated one-period template (LAB-M2-004)."""
     if mode == "periodic":
@@ -155,7 +184,8 @@ def analyse_transfer(stim: AudioFile, cap: AudioFile, *, mode: str = "aperiodic"
                      period: int | None = None, noise: AudioFile | None = None, repeat: AudioFile | None = None,
                      level_stimulus: AudioFile | None = None, level_capture: AudioFile | None = None,
                      beta: float | None = None, group_delay_method: str | None = None,
-                     sweep_harmonics: bool = False, out_dir: str | Path | None = None,
+                     sweep_harmonics: bool = False, secondary_paths: bool = False,
+                     declared_paths: list[dict[str, Any]] | None = None, out_dir: str | Path | None = None,
                      stem: str = "transfer") -> list[dict[str, Any]]:
     out = Path(out_dir) if out_dir is not None else None
 
@@ -164,7 +194,10 @@ def analyse_transfer(stim: AudioFile, cap: AudioFile, *, mode: str = "aperiodic"
                     "repeat": repeat.path if repeat is not None else None,
                     "level": ([level_stimulus.path, level_capture.path]
                               if level_stimulus is not None and level_capture is not None else None),
-                    "beta": beta, "sweep_harmonics": bool(sweep_harmonics), "group_delay_method": group_delay_method}
+                    "beta": beta, "sweep_harmonics": bool(sweep_harmonics), "group_delay_method": group_delay_method,
+                    "secondary_paths": bool(secondary_paths), "declared_paths": declared_paths or None}
+        if declared_paths and not secondary_paths:
+            raise MeasurementError(errors.BAD_ARGUMENT, "--declared-path needs --secondary-paths")
         if (level_stimulus is None) != (level_capture is None):
             raise MeasurementError(errors.BAD_ARGUMENT, "--level-stimulus and --level-capture must be given together")
         check_supported(mode, supplied)
@@ -208,6 +241,7 @@ def analyse_transfer(stim: AudioFile, cap: AudioFile, *, mode: str = "aperiodic"
             provenance["level"] = {"stimulus_file_sha256": level_stimulus.file_sha256,
                                    "capture_file_sha256": level_capture.file_sha256}
         ir = None
+        sp_note = None
         if mode == "impulse":
             ir = impulse.direct_impulse(x, y, fs, capture_fs=cfs, noise=nz)
         elif mode in ("aperiodic", "periodic"):
@@ -306,12 +340,37 @@ def analyse_transfer(stim: AudioFile, cap: AudioFile, *, mode: str = "aperiodic"
             if "invalid_bin_contribution_max_abs" in dg:
                 ms.append(metric("ir_trust_floor", "signal units", dg["invalid_bin_contribution_max_abs"], MI, RI))
             extra["impulse_response"] = ir.summary()
+            if secondary_paths:
+                an = secondary.analyse(ir, est if mode != "impulse" else None, noise=nz if mode == "impulse" else None,
+                                       declared_paths=declared_paths,
+                                       time_variance_detected=True if assessment.diagnostic_only else None)
+                MS, RS = secondary.METHOD_ID, secondary.METHOD_REVISION
+                summ = an.summary()
+                cc = summ["class_counts"]
+                trusted = [a for a in an.detections() if a["trust"]["trusted"]]
+                ms += [metric("secondary_paths_status", "", an.status, MS, RS),
+                       metric("secondary_arrivals", "arrivals", cc[secondary.SECONDARY], MS, RS),
+                       metric("secondary_arrivals_trusted", "arrivals", len(trusted), MS, RS),
+                       metric("ambiguous_arrivals", "arrivals", cc[secondary.AMBIGUOUS], MS, RS),
+                       metric("reconstruction_artifacts", "features", cc[secondary.ARTIFACT], MS, RS)]
+                if an.main is not None:
+                    st = max((a for a in an.detections()), key=lambda a: abs(a["estimate"]["amplitude_rel"]),
+                             default=None)
+                    ms.append(metric("strongest_secondary_arrival_db_re_main", "dB",
+                                     st["estimate"]["level_db_re_main"] if st else None, MS, RS))
+                    ms.append(metric("strongest_secondary_arrival_delay_samples", "samples",
+                                     st["estimate"]["delay_samples"] if st else None, MS, RS))
+                    for name, arr in (("model", an.model), ("residual", an.residual), ("threshold", an.threshold)):
+                        _save(out, stem, f"secondary_{name}", arr, listing,
+                              content=f"secondary-path analysis {name} on the analysis buffer", **tag)
+                extra["secondary_paths"] = summ
+                sp_note = _secondary_note(an)
         ms += [metric("applicability", "", assessment.classification, linearity.METHOD_ID, linearity.METHOD_REVISION),
                metric("result_interpretation", "", interp, linearity.METHOD_ID, linearity.METHOD_REVISION),
                metric("diagnostic_only", "", diag_only, linearity.METHOD_ID, linearity.METHOD_REVISION)]
         extra["applicability"] = {**assessment.to_dict(), "evidence_provenance": provenance}
         extra["settings"] = {"supplied": supplied, "applied": applied}
-        notes = [assessment.statement]
+        notes = [assessment.statement] + ([sp_note] if sp_note else [])
         if diag_only:
             notes.insert(0, "DIAGNOSTIC ONLY: the device is time-varying; H, phase, group delay and impulse "
                             "response describe this capture only and are not a transfer function of the device.")

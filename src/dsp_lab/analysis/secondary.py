@@ -1,0 +1,1586 @@
+"""Secondary paths and residual echoes in a measured impulse response (M2.2).
+
+Method ``impulse.secondary-paths`` revision 1. Derivations and limits:
+docs/MEASUREMENT_MATHEMATICS.md, "M2.2".
+
+Input: an M2.1 :class:`~dsp_lab.analysis.impulse.ImpulseResponse` (direct
+capture, aperiodic or periodic deconvolution) and, for a deconvolution, the
+:class:`~dsp_lab.analysis.transfer.TransferEstimate` it came from.
+
+1. **Combined measurement kernel.** The validated reconstruction is
+   h_v = IDFT(H_reg M) with H_reg = Y X* / (|X|^2 + beta max|X|^2) = H W,
+   W = |X|^2 / (|X|^2 + beta max|X|^2). So h_v = h ⊛ kappa with
+   kappa = IDFT(K), **K[k] = M[k] W[k]** (the frequency validity mask and the
+   regularisation weight acting together; a direct capture has K = 1). One
+   arrival of amplitude a at (fractional) delay d is reconstructed as
+   a kappa_d, kappa_d = IDFT(K e^{-j w d}). Masking and regularisation are
+   never applied as separate scalar amplitude corrections: their combined
+   time-domain effect (main lobe, sidelobes, pre-ringing) is the arrival model.
+2. **Components** (matching pursuit with exact refinement, "CLEAN"). The main
+   arrival is the strongest; (a, d) maximise <h, kappa_d>^2 / ||kappa_d||^2,
+   located on a grid and refined by a root of the exact derivative. Further
+   components are taken from the residual r = h_v - sum a_i kappa_{d_i} while
+   |r| exceeds the threshold, up to ``max_components``; neighbouring
+   components are refitted jointly.
+3. **Threshold** at time t: the largest of
+   * the noise term z sigma(t): sigma(t) = s sqrt(rho(t)) with rho the
+     variance profile of capture noise through the same reconstruction, s from
+     a noise reference (RMS) or the residual (MAD, iterated outside the
+     explained regions); z = Phi^-1(1 - P_FA / (2 M)) bounds the probability of
+     a false detection in one response by P_FA over M searched samples (union
+     bound; Gaussian marginals);
+   * the kernel-model term: margin x sum_i |a_i| |kappa|(t - d_i) (the model is
+     trusted to the margin relative to the modelled sidelobe envelope);
+   * the numerical floor: numerical_floor_rel x |a_0| max |kappa|.
+4. **Clusters**: component main lobes and above-threshold residual, joined
+   across gaps of at most ``cluster_gap_samples``. The cluster of the main
+   arrival is the main-path response; the others are isolated.
+5. **Classification** (observation-level; never a physical claim):
+   * ``secondary_arrival``: an isolated cluster dominated by one arrival of the
+     kernel's shape, not explained by continued main-path ringing;
+   * ``ringing``: main-cluster energy consistent with one dispersive response
+     (at least two outward-decaying peaks, no regrowth);
+   * ``ambiguous``: ringing, an overlapping arrival or a parallel path cannot be
+     told apart (inside the kernel main lobe, a single bump beside the main
+     arrival, regrowth, continuation of ringing, or a shape not dominated by
+     one arrival);
+   * ``reconstruction_artifact``: content of masked bins (raw reconstruction
+     only) or circular time aliasing;
+   * ``noise``: below the noise-dependent threshold (summarised, not listed).
+6. **Layers** kept apart for every arrival: observation (energy, peak,
+   margin over the threshold), estimate (delay, amplitude, level, polarity),
+   interpretation (class, hypotheses, reasons), physical cause (not
+   established from one response; "consistent with declaration" when a
+   declared path matches; "confirmed by comparison" only with an independent
+   measurement in which the suspected path is absent), and trust.
+
+Results whose trust cannot be established are kept, marked
+``trusted: false`` with reasons (diagnostic only), never dropped or promoted.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from statistics import NormalDist
+from typing import Any, Sequence
+
+import numpy as np
+from scipy.optimize import brentq
+
+from dsp_lab import config, errors
+from dsp_lab.analysis import impulse, transfer
+from dsp_lab.analysis.validation import as_mono_float64
+from dsp_lab.errors import MeasurementError
+
+METHOD_ID = "impulse.secondary-paths"
+METHOD_REVISION = 1
+
+SECONDARY = "secondary_arrival"
+RINGING = "ringing"
+AMBIGUOUS = "ambiguous"
+ARTIFACT = "reconstruction_artifact"
+NOISE = "noise"
+CLASSES = (SECONDARY, RINGING, AMBIGUOUS, ARTIFACT, NOISE)
+
+_MAD_TO_SIGMA = 1.482602218505602    # 1 / Phi^-1(3/4): MAD of a Gaussian times this is sigma
+_MAD_SE = 1.1664                     # standard error of the MAD scale x sqrt(N) for Gaussian data (sqrt(1.36))
+_GRID_POINTS = 41                    # coarse search over [-1, +1] sample before the exact refinement
+_MIN_NOISE_SAMPLES = 64
+_PSD_SMOOTH_BINS = 16              # noise-reference power smoothed over +/- this many bins
+_NOISE_BANDS = 32                  # logarithmic bands of the aperiodic noise variance profile
+_REFINE_ITERS = 40                 # Gauss-Newton iterations of the final joint refinement
+_CLUSTER_COMPONENTS = 8            # components per cluster besides its first; beyond, the cluster is dense
+_SELECT_WINDOW = 8                 # full-band model selection window (samples each side)
+_FRACTIONAL_GAIN = 0.1             # fractional delay kept only if it leaves < this x the integer residual energy
+_REGROWTH_LOOKBACK = 3             # regrowth is judged against the preceding three ringing peaks
+_BG_WINDOW = 32                    # half-width of the local background window inside the main path's support
+_GLOBAL_REFINE_MAX = 16            # all components are refitted jointly after each addition up to this count
+
+
+def _validity(key: str) -> Any:
+    return config.active().validity("secondary_paths", key)
+
+
+def _method(key: str) -> Any:
+    return config.active().method("secondary_paths", key)
+
+
+def _setting(value: Any, key: str, settings: dict[str, Any], getter) -> float:
+    try:
+        v = getter(key) if value is None else value
+    except MeasurementError as exc:
+        raise MeasurementError(errors.CONFIG_INVALID,
+                               f"secondary-path analysis needs configuration 5.0.0 or later (setting {key}): "
+                               f"{exc.message}") from None
+    return transfer._threshold(v, key, settings, getter)
+
+
+# ============================================================================ kernel and spectral model
+
+@dataclass
+class Kernel:
+    """The combined measurement kernel K = M W on the one-sided grid of length N."""
+    n: int
+    K: np.ndarray                     # real, >= 0
+    source: str
+    beta: float | None
+    masked_bins: int
+
+    def __post_init__(self) -> None:
+        n = self.n
+        w = np.full(n // 2 + 1, 2.0)
+        w[0] = 1.0
+        if n % 2 == 0:
+            w[-1] = 1.0
+        self.weights = w
+        self.omega = 2.0 * math.pi * np.arange(n // 2 + 1) / n
+        self.active = np.nonzero(self.K > 0.0)[0]
+        self._wk = (w * self.K)[self.active]
+        self._om = self.omega[self.active]
+        self._wko = self._wk * self._om
+        self._wko2 = self._wk * self._om * self._om
+        self._nyq = (n % 2 == 0) and self.K[-1] > 0.0
+        self._e0 = float(np.sum((w * self.K * self.K)[:-1] if n % 2 == 0 else w * self.K * self.K)) / n
+        self._kn2 = float(self.K[-1] ** 2) / n if n % 2 == 0 else 0.0
+        self.time = np.fft.irfft(self.K, n)
+        a = np.abs(self.time)
+        self.peak = float(a[0])
+        self.main_lobe_halfwidth = _main_lobe_halfwidth(a)
+        # Shift envelope: max over sub-sample shifts s in [-1/2, 1/2] of |kappa_s|, dilated by one sample. An arrival
+        # at fractional delay d modelled at the nearest integer position is bounded by it; for a full-band kernel it
+        # carries the 1/(pi n) tails of the band-limited interpolator.
+        env = a.copy()
+        for sh in np.linspace(-0.5, 0.5, 9):
+            env = np.maximum(env, np.abs(np.fft.irfft(self.spectrum(float(sh)), n)))
+        self.envelope = np.maximum(np.maximum(env, np.roll(env, 1)), np.roll(env, -1))
+
+    def spectrum(self, d: float) -> np.ndarray:
+        """One-sided spectrum of kappa_d (irfft convention: real Nyquist term K cos(pi d)). Integer delays are
+        cached (read-only arrays)."""
+        if isinstance(d, int):
+            cache = self.__dict__.setdefault("_cache", {})
+            S = cache.get(d)
+            if S is None:
+                S = self._spectrum(float(d))
+                S.setflags(write=False)
+                if len(cache) < 4096:
+                    cache[d] = S
+            return S
+        return self._spectrum(d)
+
+    def _spectrum(self, d: float) -> np.ndarray:
+        S = self.K * np.exp(-1j * self.omega * d)
+        if self.n % 2 == 0:
+            S[-1] = self.K[-1] * math.cos(math.pi * d)
+        return S
+
+    def energy(self, d: float) -> float:
+        return self._e0 + self._kn2 * math.cos(math.pi * d) ** 2
+
+    def _energy3(self, d: float) -> tuple[float, float, float]:
+        cs = math.cos(math.pi * d)
+        return (self._e0 + self._kn2 * cs * cs, -math.pi * self._kn2 * math.sin(2.0 * math.pi * d),
+                -2.0 * math.pi * math.pi * self._kn2 * math.cos(2.0 * math.pi * d))
+
+    def correlate(self, R: np.ndarray, d: np.ndarray | float) -> tuple[np.ndarray, np.ndarray]:
+        """<r, kappa_d> and its derivative in d, for real r with one-sided spectrum R (Parseval)."""
+        dd = np.atleast_1d(np.asarray(d, dtype=np.float64))
+        z = R[self.active][None, :] * np.exp(1j * np.outer(dd, self._om))      # R e^{j w d}
+        return (z.real @ self._wk) / self.n, -(z.imag @ (self._wk * self._om)) / self.n
+
+    def _c3(self, Ra: np.ndarray, d: float) -> tuple[float, float, float]:
+        z = Ra * np.exp(1j * self._om * d)
+        return (float(z.real @ self._wk) / self.n, -float(z.imag @ self._wko) / self.n,
+                -float(z.real @ self._wko2) / self.n)
+
+    def fit(self, R: np.ndarray, centre: float) -> tuple[float, float]:
+        """(amplitude, delay) of the single arrival best explaining R within +/- 1 sample of ``centre``: the maximum
+        of J(d) = <r, kappa_d>^2 / ||kappa_d||^2, from a coarse grid refined by Newton's method on the exact
+        stationarity condition g(d) = 2 c c' e - c^2 e' = 0 (bisection safeguard)."""
+        Ra = R[self.active]
+        grid = centre + np.array([-1.0, -0.5, 0.0, 0.5, 1.0])
+        c, _ = self.correlate(R, grid)
+        e = np.array([self.energy(g) for g in grid])
+        i = int(np.argmax(c * c / e))
+        d = float(grid[i])
+        lo, hi = centre - 1.0, centre + 1.0
+
+        def gfun(x: float) -> tuple[float, float, float]:
+            c0, c1, c2 = self._c3(Ra, x)
+            e0, e1, e2 = self._energy3(x)
+            return 2.0 * c0 * c1 * e0 - c0 * c0 * e1, 2.0 * c1 * c1 * e0 + 2.0 * c0 * c2 * e0 - c0 * c0 * e2, c0
+
+        ok = False
+        x = d
+        for _ in range(12):
+            g, gp, _c = gfun(x)
+            if g == 0.0:
+                ok = True
+                break
+            if not gp < 0.0:
+                break
+            step = -g / gp
+            step = max(-0.5, min(0.5, step))
+            xn = min(hi, max(lo, x + step))
+            if abs(xn - x) <= 4.0 * np.finfo(float).eps * max(1.0, abs(x)):
+                x = xn
+                ok = True
+                break
+            x = xn
+        if ok and lo <= x <= hi:
+            d = x
+        else:  # safeguard: bracket the stationary point next to the best grid point and bisect (Brent)
+            a_lo, a_hi = grid[max(i - 1, 0)], grid[min(i + 1, grid.size - 1)]
+            g_lo, g_hi = gfun(float(a_lo))[0], gfun(float(a_hi))[0]
+            if g_lo > 0.0 > g_hi:
+                d = float(brentq(lambda v: gfun(v)[0], a_lo, a_hi, xtol=1e-14, rtol=4.0 * np.finfo(float).eps,
+                                 maxiter=200))
+        c0, _, _ = self._c3(Ra, d)
+        return float(c0 / self.energy(d)), d
+
+    def amplitude_at(self, R: np.ndarray, d: float) -> float:
+        c0, _, _ = self._c3(R[self.active], float(d))
+        return c0 / self.energy(float(d))
+
+    def local(self, d: float | int, t: np.ndarray) -> np.ndarray:
+        """kappa_d at the integer times t."""
+        if isinstance(d, int):
+            return self.time[(t - d) % self.n]
+        return np.fft.irfft(self.spectrum(d), self.n)[t % self.n]
+
+    def select(self, R: np.ndarray, r: np.ndarray, k: int) -> tuple[float, float | int]:
+        """Arrival near sample k. For a band-limited kernel: the fractional fit. For a full-band kernel (one-sample
+        main lobe) every response is exact on the sample grid, so a fractional delay is kept only when it leaves less
+        than _FRACTIONAL_GAIN of the integer arrival's residual energy within +/- _SELECT_WINDOW samples (a genuine
+        band-limited arrival); otherwise the arrival is placed on the sample (an int delay, never refitted in time),
+        so a dense response is not given interpolation tails it does not have."""
+        a_f, d_f = self.fit(R, float(k))
+        if self.main_lobe_halfwidth > 0:
+            return a_f, d_f
+        k = int(k)
+        a_i = self.amplitude_at(R, k)
+        t = np.arange(k - _SELECT_WINDOW, k + _SELECT_WINDOW + 1)
+        rl = r[t % self.n]
+        e_f = float(np.sum((rl - a_f * self.local(d_f, t)) ** 2))
+        e_i = float(np.sum((rl - a_i * self.local(int(k), t)) ** 2))
+        return (a_f, d_f) if e_f < _FRACTIONAL_GAIN * e_i else (a_i, int(k))
+
+    def summary(self) -> dict[str, Any]:
+        return {"source": self.source, "n_fft": self.n, "regularization_beta": self.beta,
+                "masked_bins": self.masked_bins, "active_bins": int(self.active.size),
+                "main_lobe_halfwidth_samples": self.main_lobe_halfwidth,
+                "peak_sidelobe_db": impulse._kernel_sidelobe_db(self.time),
+                "regularization_weight_min_valid": (float(np.min(self.K[self.active])) if self.active.size else None),
+                "definition": "K[k] = M[k] W[k], W = |X|^2 / (|X|^2 + beta max|X|^2); kappa = IDFT(K); one arrival "
+                              "(a, d) is reconstructed as a kappa_d, kappa_d = IDFT(K e^{-j w d})"}
+
+
+def _main_lobe_halfwidth(a: np.ndarray) -> int:
+    """Half-width of the kernel main lobe at half amplitude (-6 dB): the last lag, moving out from 0 while |kappa|
+    does not increase, at which |kappa| is still at least half its peak. A full-band kernel gives 0. (A first-null
+    rule would count the broad shallow skirt of a high-pass kernel -- low-frequency bins masked -- as main lobe.)"""
+    if a.size < 3 or a[0] <= 0.0:
+        return 0
+    i = 1
+    while i < a.size // 2 and a[i] >= 0.5 * a[0] and a[i] <= a[i - 1]:
+        i += 1
+    return i - 1
+
+
+def kernel_for(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None) -> tuple[Kernel, np.ndarray,
+                                                                                         np.ndarray]:
+    """(kernel, analysed buffer h, search mask). Deconvolutions use the validated reconstruction on the DFT buffer;
+    a direct capture uses its causal part, zero-padded to twice its length, with K = 1."""
+    if ir.method == "direct-impulse":
+        L = int(ir.causal.size)
+        n = transfer.next_pow2(max(8, 2 * L))
+        h = np.zeros(n)
+        h[:L] = ir.causal
+        search = np.zeros(n, dtype=bool)
+        search[:L] = True
+        return Kernel(n, np.ones(n // 2 + 1), "direct capture (no reconstruction): K = 1", None, 0), h, search
+    if est is None:
+        raise MeasurementError(errors.BAD_ARGUMENT, "a deconvolved impulse response needs its transfer estimate "
+                                                    "(stimulus spectrum and validity masks) for the kernel model")
+    if ir.validated is None or est.stimulus_spectrum is None or est.n_fft != ir.raw.size:
+        raise MeasurementError(errors.BAD_ARGUMENT, "the transfer estimate does not belong to this impulse response "
+                                                    "(DFT length or spectra differ)")
+    beta = float(ir.settings.get("regularization_beta", 0.0))
+    p = np.abs(est.stimulus_spectrum) ** 2
+    pmax = float(np.max(p))
+    M = est.magnitude_valid.astype(np.float64)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        W = np.where(p > 0.0, p / (p + beta * pmax), 0.0)
+    K = M * W
+    n = int(est.n_fft)
+    search = np.zeros(n, dtype=bool)
+    if ir.circular:
+        search[:] = True
+    else:
+        search[:ir.causal.size] = True
+    src = ("validated periodic deconvolution (circular, modulo the period)" if ir.circular
+           else "validated aperiodic deconvolution (causal region)")
+    return Kernel(n, K, src + ": K = M W", beta, int(np.count_nonzero(M == 0.0))), ir.validated.copy(), search
+
+
+# ============================================================================ noise model
+
+def _inverse_filter(est: transfer.TransferEstimate, kern: Kernel) -> np.ndarray:
+    """G = X* M / (|X|^2 + beta max|X|^2): what the validated reconstruction applies to the capture spectrum."""
+    X = est.stimulus_spectrum
+    p = np.abs(X) ** 2
+    denom = p + kern.beta * float(np.max(p))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return np.where(denom > 0.0, np.conj(X) / denom, 0.0) * est.magnitude_valid
+
+
+def noise_profile(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None, kern: Kernel,
+                  search: np.ndarray) -> np.ndarray:
+    """v1(t): variance at time t of unit-variance white capture noise after the reconstruction. Constant (1) for
+    direct captures and periodic data; for an aperiodic deconvolution the noise in the capture window [0, len y) is
+    filtered by g = IDFT(G), so v1(t) = sum_{s in [0, len y)} g(t - s)^2 (circular)."""
+    n = kern.n
+    if ir.method == "direct-impulse" or ir.circular:
+        return np.where(search, 1.0, 0.0)
+    g = np.fft.irfft(_inverse_filter(est, kern), n)
+    win = np.zeros(n)
+    win[:int(est.diagnostics.get("capture_samples", ir.causal.size))] = 1.0
+    return np.maximum(np.fft.irfft(np.fft.rfft(g * g) * np.fft.rfft(win), n), 0.0)
+
+
+def _smoothed_power(N: np.ndarray, half: int) -> np.ndarray:
+    """|N_k|^2 averaged over k-half..k+half (edges reflected): the expected noise power per bin, independent of the
+    particular realisation that the per-bin SNR mask was selected on."""
+    p = np.abs(N) ** 2
+    pad = np.concatenate([p[half:0:-1], p, p[-2:-half - 2:-1]])
+    c = np.cumsum(np.concatenate([[0.0], pad]))
+    return (c[2 * half + 1:] - c[:-2 * half - 1]) / (2 * half + 1)
+
+
+def _reference_sigma(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None, kern: Kernel, noise: Any,
+                     search: np.ndarray, k_up: float) -> tuple[np.ndarray, dict[str, Any]] | None:
+    """Upper confidence bound of sigma(t), the capture noise after the reconstruction, from a noise-only capture;
+    None without one. The estimate of each noise power is raised by ``k_up`` of its standard errors (from its
+    effective number of independent observations), so a short or strongly coloured reference does not lower the
+    threshold by its own estimation error.
+
+    Direct capture: RMS of the noise segment aligned with the response (constant); N_eff = N / (1 + 2 sum rho_k)
+    from its autocorrelation, sigma raised by k / sqrt(2 N_eff). Periodic: var = (1/N^2) sum_k w_k |G_k|^2 P_k
+    (constant, circular), N_eff = (sum c_k |N_k|^2)^2 / sum (c_k |N_k|^2)^2 over the independent bins, sigma raised
+    by k / (2 sqrt(N_eff)). Aperiodic: the noise lives in the capture window [0, len y) and the reconstruction
+    filter G maps frequency to time (strongly so for sweeps), so the variance is resolved in _NOISE_BANDS
+    logarithmic bands: var(t) = sum_b P_b (1 + k / sqrt(m_b)) / len y (g_b^2 * w)(t), g_b = IDFT(G B_b), P_b the
+    band's mean power per bin, m_b its number of independent periodogram values. P_k is the reference's power
+    spectrum smoothed over +/- _PSD_SMOOTH_BINS independent bins: the reference is never passed through the per-bin
+    SNR mask itself, which was selected on that same reference and would bias it low."""
+    n = kern.n
+    if ir.method == "direct-impulse":
+        if noise is None:
+            return None
+        nz = as_mono_float64(noise, name="noise capture", min_length=1)
+        n0 = int(ir.settings["stimulus_index"])
+        amp = float(ir.settings["stimulus_amplitude"])
+        seg = nz[n0:n0 + ir.causal.size] / amp
+        if seg.size == 0:
+            return None
+        sd = float(np.sqrt(np.mean(seg * seg)))
+        neff = _effective_samples(seg)
+        up = sd * (1.0 + k_up / math.sqrt(2.0 * neff))
+        return np.where(search, up, 0.0), {"estimate": sd, "effective_observations": neff, "upper": up}
+    if noise is not None:
+        raise MeasurementError(errors.UNSUPPORTED_ARGUMENT, "for a deconvolution, pass the noise capture to the "
+                                                            "transfer estimate (its noise spectrum is used)")
+    if est is None or est.noise_spectrum is None:
+        return None
+    G = _inverse_filter(est, kern)
+    if ir.circular:
+        Pk = _smoothed_power(est.noise_spectrum, _PSD_SMOOTH_BINS)
+        c = kern.weights * np.abs(G) ** 2
+        var = float(np.sum(c * Pk)) / (n * n)
+        raw = c * np.abs(est.noise_spectrum) ** 2
+        neff = float(np.sum(raw) ** 2 / np.sum(raw * raw)) if np.sum(raw * raw) > 0 else 1.0
+        sd = math.sqrt(var)
+        up = sd * (1.0 + k_up / (2.0 * math.sqrt(neff)))
+        return np.where(search, up, 0.0), {"estimate": sd, "effective_observations": neff, "upper": up}
+    ny = int(est.diagnostics.get("capture_samples", ir.causal.size))
+    ratio = max(1, int(math.ceil(n / ny)))                   # zero-padded grid: adjacent bins are not independent
+    Pk = _smoothed_power(est.noise_spectrum, _PSD_SMOOTH_BINS * ratio)
+    win = np.zeros(n)
+    win[:ny] = 1.0
+    Wf = np.fft.rfft(win)
+    edges = np.unique(np.round(np.logspace(0.0, math.log10(G.size), _NOISE_BANDS)).astype(int))
+    edges = np.concatenate([[0], edges[edges < G.size], [G.size]])
+    var = np.zeros(n)
+    var0 = np.zeros(n)
+    m_min = math.inf
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        if not np.any(G[lo:hi] != 0.0):
+            continue
+        band = np.zeros(G.size)
+        band[lo:hi] = 1.0
+        g = np.fft.irfft(G * band, n)
+        m_b = max(hi - lo, 2 * _PSD_SMOOTH_BINS * ratio + 1) / ratio
+        m_min = min(m_min, m_b)
+        pb = float(np.mean(Pk[lo:hi])) / ny
+        prof = np.maximum(np.fft.irfft(np.fft.rfft(g * g) * Wf, n), 0.0)
+        var0 += pb * prof
+        var += pb * (1.0 + k_up / math.sqrt(m_b)) * prof
+    sd = np.where(search, np.sqrt(var), 0.0)
+    return sd, {"estimate_max": float(np.max(np.sqrt(var0[search]))) if np.any(search) else 0.0,
+                "upper_max": float(np.max(sd[search])) if np.any(search) else 0.0,
+                "fewest_independent_observations_per_band": m_min}
+
+
+def _effective_samples(x: np.ndarray) -> float:
+    """N / (1 + 2 sum_k rho_k), the autocorrelation summed up to its first non-positive value."""
+    nx = x.size
+    if nx < 4:
+        return float(nx)
+    xc = x - np.mean(x)
+    f = np.fft.rfft(xc, 2 * nx)
+    ac = np.fft.irfft(np.abs(f) ** 2, 2 * nx)[:nx]
+    if ac[0] <= 0.0:
+        return float(nx)
+    rho = ac / ac[0]
+    s = 0.0
+    for k in range(1, min(nx - 1, 4096)):
+        if rho[k] <= 0.0:
+            break
+        s += rho[k]
+    return max(1.0, nx / (1.0 + 2.0 * s))
+
+
+# ============================================================================ helpers
+
+def _runs(mask: np.ndarray, circular: bool) -> list[tuple[int, int]]:
+    """Half-open runs [a, b) of True; a circular run that wraps is returned as (a, b) with b > n."""
+    n = mask.size
+    if not np.any(mask):
+        return []
+    if np.all(mask):
+        return [(0, n)]
+    idx = np.flatnonzero(np.diff(np.concatenate(([0], mask.astype(np.int8), [0]))))
+    runs = [(int(idx[i]), int(idx[i + 1])) for i in range(0, idx.size, 2)]
+    if circular and len(runs) > 1 and runs[0][0] == 0 and runs[-1][1] == n:
+        first = runs.pop(0)
+        last = runs.pop()
+        runs.append((last[0], n + first[1]))
+    return runs
+
+
+def _rel_times(t: np.ndarray, centre: float, n: int, circular: bool) -> np.ndarray:
+    """Signed times of the samples t relative to ``centre`` (modulo n, in (-n/2, n/2], when circular)."""
+    r = np.asarray(t, dtype=np.float64) - centre
+    if circular:
+        r = (r + n / 2.0) % n - n / 2.0
+        r = np.where(r == -n / 2.0, n / 2.0, r)
+    return r
+
+
+def _peaks(m: np.ndarray) -> list[int]:
+    """Indices of local maxima of a non-negative sequence (not below the inner neighbour, above the outer one)."""
+    if m.size == 0:
+        return []
+    inner = np.concatenate([[True], m[1:] >= m[:-1]])
+    outer = np.concatenate([m[:-1] > m[1:], [True]])
+    return np.flatnonzero((m > 0.0) & inner & outer).tolist()
+
+
+def _dilate(mask: np.ndarray, w: int, circular: bool) -> np.ndarray:
+    """True within w samples of any True sample (moving window by cumulative sums; circular for periodic data)."""
+    n = mask.size
+    if w <= 0 or not np.any(mask):
+        return mask.copy()
+    if w >= n:
+        return np.ones(n, dtype=bool)
+    m = mask.astype(np.int64)
+    ext = np.concatenate([m[-w:], m, m[:w]]) if circular else np.concatenate([np.zeros(w, np.int64), m,
+                                                                                np.zeros(w, np.int64)])
+    c = np.concatenate([[0], np.cumsum(ext)])
+    return (c[2 * w + 1:] - c[:-2 * w - 1]) > 0
+
+
+def _bridge_oscillation(mask: np.ndarray, x: np.ndarray, gap: int, circular: bool) -> np.ndarray:
+    """Join two neighbouring occupied runs across a zero crossing of the response: the sign of x at the end of the
+    first run differs from the sign at the start of the second, and the gap is no longer than the shorter run. A
+    slowly oscillating response dips below the floor around every zero crossing for several samples; those dips
+    are not gaps between arrivals. Isolated arrivals (short runs, longer gaps) stay separate."""
+    runs = _runs(mask, circular)
+    if len(runs) < 2:
+        return mask
+    n = mask.size
+    out = mask.copy()
+    pairs = list(zip(range(len(runs) - 1), range(1, len(runs))))
+    if circular:
+        pairs.append((len(runs) - 1, 0))
+    for i, j in pairs:
+        (a0, a1), (b0, b1) = runs[i], runs[j]
+        start = b0 + (n if j == 0 and i == len(runs) - 1 else 0)
+        g = start - a1
+        if g <= gap or g > min(a1 - a0, b1 - b0):
+            continue
+        if np.sign(x[(a1 - 1) % n]) * np.sign(x[start % n]) < 0.0:
+            out[np.arange(a1, start) % n] = True
+    return out
+
+
+def _bridge(mask: np.ndarray, gap: int, circular: bool) -> np.ndarray:
+    """Fill False runs of length <= gap that lie between True samples."""
+    out = mask.copy()
+    if gap <= 0 or not np.any(mask):
+        return out
+    n = mask.size
+    for a, b in _runs(~mask, circular):
+        length = b - a
+        if length > gap:
+            continue
+        if not circular and (a == 0 or b == n):
+            continue
+        out[np.arange(a, b) % n] = True
+    return out
+
+
+def _cdist(a: float, b: float, n: int, circular: bool) -> float:
+    d = a - b
+    if circular:
+        d = (d + n / 2.0) % n - n / 2.0
+    return abs(d)
+
+
+def _signed_rel(d: float, d0: float, n: int, circular: bool) -> float:
+    r = d - d0
+    if circular:
+        r = (r + n / 2.0) % n - n / 2.0
+        if r == -n / 2.0:
+            r = n / 2.0
+    return r
+
+
+def _db(x: float) -> float | None:
+    if x is None or not math.isfinite(x):
+        return None
+    return 20.0 * math.log10(x) if x > 0.0 else -math.inf
+
+
+def _edb(x: float) -> float | None:
+    if x is None or not math.isfinite(x):
+        return None
+    return 10.0 * math.log10(x) if x > 0.0 else -math.inf
+
+
+# ============================================================================ result
+
+@dataclass
+class SecondaryPathAnalysis:
+    status: str                                   # "assessed" | "not_assessable"
+    sample_rate: float
+    circular: bool
+    period: int | None
+    settings: dict[str, Any]
+    kernel: dict[str, Any]
+    main: dict[str, Any] | None
+    arrivals: list[dict[str, Any]]                # every non-main component, classified, with trust
+    ringing: dict[str, Any]
+    noise: dict[str, Any]
+    thresholds: dict[str, Any]
+    trust: dict[str, Any]
+    reconstruction_artifacts: list[dict[str, Any]]
+    declared_paths: list[dict[str, Any]]
+    diagnostics: dict[str, Any] = field(default_factory=dict)
+    # Preserved arrays (raw measurement, analysed reconstruction, model and residual), on the analysis buffer.
+    raw: np.ndarray | None = None
+    observed: np.ndarray | None = None
+    model: np.ndarray | None = None
+    residual: np.ndarray | None = None
+    threshold: np.ndarray | None = None
+    noise_sigma: np.ndarray | None = None        # sigma(t) used by the noise term (0 where noise-free)
+    search: np.ndarray | None = None
+    components: list[tuple[float, float]] = field(default_factory=list)   # (amplitude, delay) incl. main first
+
+    def by_class(self, cls: str) -> list[dict[str, Any]]:
+        return [a for a in self.arrivals if a["interpretation"]["class"] == cls]
+
+    def detections(self) -> list[dict[str, Any]]:
+        """Reported secondary arrivals (class secondary_arrival), trusted or not."""
+        return self.by_class(SECONDARY)
+
+    def summary(self) -> dict[str, Any]:
+        counts = {c: len(self.by_class(c)) for c in (SECONDARY, RINGING, AMBIGUOUS)}
+        counts[ARTIFACT] = len(self.reconstruction_artifacts) + len(self.by_class(ARTIFACT))
+        return {"status": self.status, "method_id": {"id": METHOD_ID, "revision": METHOD_REVISION},
+                "circular": self.circular, "period": self.period, "settings": self.settings,
+                "kernel": self.kernel, "main_arrival": self.main, "class_counts": counts,
+                "arrivals": self.arrivals, "ringing": self.ringing, "noise": self.noise,
+                "thresholds": self.thresholds, "trust": self.trust,
+                "reconstruction_artifacts": self.reconstruction_artifacts,
+                "declared_paths": self.declared_paths, "diagnostics": self.diagnostics,
+                "residual": self.diagnostics.get("residual_summary")}
+
+
+# ============================================================================ analysis
+
+def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None = None, *, noise: Any = None,
+            declared_paths: Sequence[dict[str, Any]] | None = None, time_variance_detected: bool | None = None,
+            false_alarm_probability: float | None = None, kernel_model_margin_db: float | None = None,
+            numerical_floor_rel: float | None = None, ringing_regrowth_margin_db: float | None = None,
+            ringing_continuation_margin_db: float | None = None, min_arrival_shape_fraction: float | None = None,
+            min_quiet_fraction: float | None = None, max_components: int | None = None,
+            cluster_gap_samples: int | None = None, max_noise_passes: int | None = None,
+            noise_scale_upper_k: float | None = None, _model_kernel: Kernel | None = None) -> SecondaryPathAnalysis:
+    """Detect, locate, quantify and classify secondary arrivals in ``ir``. ``noise``: a noise-only capture for a
+    direct impulse (deconvolutions take the noise from ``est``). ``declared_paths``: expected parallel paths,
+    each {"name": str, "relative_delay_samples": float, "tolerance_samples": float (optional)}.
+    ``time_variance_detected``: external evidence (for example a linearity assessment). ``_model_kernel`` exists
+    only for mutation tests (an arrival model that differs from the true measurement kernel)."""
+    settings: dict[str, Any] = {}
+    pfa = _setting(false_alarm_probability, "false_alarm_probability", settings, _validity)
+    km_db = _setting(kernel_model_margin_db, "kernel_model_margin_db", settings, _validity)
+    nf_rel = _setting(numerical_floor_rel, "numerical_floor_rel", settings, _validity)
+    regrow_db = _setting(ringing_regrowth_margin_db, "ringing_regrowth_margin_db", settings, _validity)
+    cont_db = _setting(ringing_continuation_margin_db, "ringing_continuation_margin_db", settings, _validity)
+    shape_min = _setting(min_arrival_shape_fraction, "min_arrival_shape_fraction", settings, _validity)
+    quiet_frac = _setting(min_quiet_fraction, "min_quiet_fraction", settings, _validity)
+    max_comp = int(_setting(max_components, "max_components", settings, _method))
+    gap = int(_setting(cluster_gap_samples, "cluster_gap_samples", settings, _method))
+    passes = int(_setting(max_noise_passes, "max_noise_passes", settings, _method))
+    k_up = _setting(noise_scale_upper_k, "noise_scale_upper_k", settings, _validity)
+    trust_db = float(config.active().validity("transfer", "min_snr_db"))
+    settings["trust_margin_db (transfer.min_snr_db)"] = trust_db
+    if not 0.0 < pfa < 0.5 or km_db > 0.0 or nf_rel <= 0.0 or regrow_db < 0.0 or cont_db < 0.0 \
+            or not 0.0 < shape_min <= 1.0 or not 0.0 < quiet_frac < 0.5 or max_comp < 1 or gap < 0 or passes < 1 \
+            or k_up < 0.0:
+        raise MeasurementError(errors.BAD_THRESHOLD, "secondary-path settings out of range: "
+                                                     + ", ".join(f"{k}={v}" for k, v in settings.items()))
+
+    kern, h, search = kernel_for(ir, est)
+    mk = _model_kernel or kern
+    n = kern.n
+    circ = bool(ir.circular)
+    fs = float(ir.sample_rate)
+    P = n if circ else None
+    base = dict(sample_rate=fs, circular=circ, period=P, settings=settings, kernel=kern.summary(),
+                raw=ir.raw.copy(), observed=h.copy(), search=search)
+    if not np.any(np.isfinite(h[search]) & (h[search] != 0.0)) or kern.active.size == 0:
+        why = ("no non-zero sample: the impulse response has no arrival (absent peak, LAB-M2-013); nothing is "
+               "assessed and no arrival is reported" if kern.active.size else "no valid frequency bin")
+        return SecondaryPathAnalysis("not_assessable", main=None, arrivals=[], ringing={}, noise={},
+                                     thresholds={}, trust={"trusted": False, "reasons": [why]},
+                                     reconstruction_artifacts=[], declared_paths=[], diagnostics={"reason": why},
+                                     model=np.zeros(n), residual=h.copy(), **base)
+
+    H = np.fft.rfft(h)
+    v1 = noise_profile(ir, est, kern, search)
+    vmax = float(np.max(v1[search])) if np.any(search) else 0.0
+    rho = np.where(search, v1 / vmax, 0.0) if vmax > 0.0 else np.where(search, 1.0, 0.0)
+    sref_rec = _reference_sigma(ir, est, kern, noise, search, k_up)
+    sref, sref_info = (sref_rec if sref_rec is not None else (None, None))
+    m_search = int(np.count_nonzero(search & (rho > 0.0))) or int(np.count_nonzero(search))
+    z = NormalDist().inv_cdf(1.0 - pfa / (2.0 * m_search))
+    km = 10.0 ** (km_db / 20.0)
+    sq = np.sqrt(rho)
+    use = search & (rho > 1e-6)
+    hw = mk.main_lobe_halfwidth
+    kabs = np.abs(mk.time)
+    kdil = np.maximum(np.maximum(kabs, np.roll(kabs, 1)), np.roll(kabs, -1))    # true-kernel envelope (+/- 1)
+    idx_search = np.flatnonzero(search)
+    n_pk = int(idx_search[np.argmax(np.abs(h[idx_search]))])
+    a_main0, d_main0 = mk.select(H, h, n_pk)
+
+    def S(d: float) -> np.ndarray:
+        return mk.spectrum(d)
+
+    def comp_term(cs: list[list[float]]) -> np.ndarray:
+        """sum_i |a_i| E_i(t - d_i): model accuracy of the modelled arrivals. E_i is the shift envelope of kappa for a
+        fractional arrival (its delay is estimated) and the dilated kernel envelope for an arrival placed on the
+        sample grid (its delay is exact)."""
+        frac = [(a, d) for a, d in cs if not isinstance(d, int)]
+        ints = [(a, d) for a, d in cs if isinstance(d, int)]
+        out = np.zeros(n)
+        for group, envl in ((frac, mk.envelope), (ints, kdil)):
+            if not group:
+                continue
+            if len(group) <= 8:
+                for a, d in group:
+                    out += abs(a) * np.roll(envl, int(round(d)) % n)
+            else:
+                train = np.zeros(n)
+                for a, d in group:
+                    train[int(round(d)) % n] += abs(a)
+                out += np.maximum(np.fft.irfft(np.fft.rfft(train) * np.fft.rfft(envl), n), 0.0)
+        return out
+
+    def dense_term(r: np.ndarray, mask: np.ndarray) -> np.ndarray:
+        """Leakage bound of unmodelled (dense) content: sum_s |r(s)| |kappa|(t - s) over the dense regions."""
+        if not np.any(mask):
+            return np.zeros(n)
+        return np.maximum(np.fft.irfft(np.fft.rfft(np.where(mask, np.abs(r), 0.0)) * np.fft.rfft(kdil), n), 0.0)
+
+    def layout(r: np.ndarray, anchors: list[float], floor: np.ndarray) -> dict[str, Any]:
+        """Occupancy: residual above the noise/numerical floor plus the main lobes at the anchors (arrivals, dense
+        regions), joined across gaps of at most ``gap``; its clusters and the cluster of each anchor."""
+        occ = search & (np.abs(r) > floor)        # ``floor`` here: noise/numerical floor and model-accuracy term
+        for d in anchors:
+            c = int(round(d))
+            occ[np.arange(c - hw, c + hw + 1) % n] = True
+        occ = _bridge(occ & search, gap, circ) & search
+        occ = _bridge_oscillation(occ, h, gap, circ) & search
+        runs = _runs(occ, circ)
+        lab = np.full(n, -1)
+        for ci, (a_, b_) in enumerate(runs):
+            lab[np.arange(a_, b_) % n] = ci
+        cl = [int(lab[int(round(d)) % n]) if lab[int(round(d)) % n] >= 0 else None for d in anchors]
+        return {"occ": occ, "runs": runs, "label": lab, "anchor_cluster": cl}
+
+    def refine(cs: list[list[float]], R: np.ndarray, which: list[int], iters: int) -> np.ndarray:
+        """Joint least-squares refinement of the listed arrivals (damped Gauss-Newton on amplitudes and fractional
+        delays; integer-placed arrivals keep their delay). R is the residual spectrum; the error is
+        sum_k w_k |R_k|^2 / N (Parseval). Converges when no delay moves by more than 1e-13 samples."""
+        if not which:
+            return R
+        wt = mk.weights / n
+
+        def contrib(params: list[list[float]]) -> np.ndarray:
+            out = np.zeros_like(R)
+            for a, d in params:
+                out = out + a * S(d)
+            return out
+
+        cur = [list(cs[j]) for j in which]
+        base = R + contrib(cur)                         # residual without the group
+        err = float(np.sum(wt * np.abs(R) ** 2))
+        for _it in range(iters):
+            cols = []
+            kinds = []
+            for gi, (a, d) in enumerate(cur):
+                Sd = S(d)
+                cols.append(Sd)
+                kinds.append((gi, 0))
+                if not isinstance(d, int):
+                    dS = -1j * mk.omega * Sd
+                    if n % 2 == 0:
+                        dS[-1] = -math.pi * mk.K[-1] * math.sin(math.pi * d)
+                    cols.append(a * dS)
+                    kinds.append((gi, 1))
+            Jm = np.array(cols)
+            Jw = Jm.conj() * wt
+            A = np.real(Jw @ Jm.T)
+            b = np.real(Jw @ R)
+            try:
+                delta = np.linalg.lstsq(A, b, rcond=None)[0]
+            except np.linalg.LinAlgError:
+                break
+            step = 1.0
+            accepted = False
+            for _half in range(12):
+                new = [list(c) for c in cur]
+                for (gi, kind), dv in zip(kinds, delta):
+                    if kind == 0:
+                        new[gi][0] = float(new[gi][0] + step * dv)
+                    else:
+                        new[gi][1] = float(new[gi][1] + max(-0.5, min(0.5, step * dv)))
+                Rn = base - contrib(new)
+                en = float(np.sum(wt * np.abs(Rn) ** 2))
+                if en <= err * (1.0 + 1e-12) + 1e-300:
+                    accepted = True
+                    break
+                step *= 0.5
+            if not accepted:
+                break
+            dmax = max((abs(new[gi][1] - cur[gi][1]) for gi, kind in kinds if kind == 1), default=0.0)
+            amax = max(abs(new[gi][0] - cur[gi][0]) for gi in range(len(cur)))
+            cur, R, err = new, Rn, en
+            if dmax <= 1e-13 and amax <= 1e-15 * max(abs(c[0]) for c in cur):
+                break
+        for gi, j in enumerate(which):
+            cs[j] = cur[gi]
+        return R
+
+    def background(r: np.ndarray, sig: np.ndarray, floor: np.ndarray, anchor: float) -> np.ndarray:
+        """Threshold inside the main path's support: z sqrt(sigma^2 + b^2), b^2 = max(0, local mean square of the
+        residual - sigma^2) over +/- _BG_WINDOW samples outside a +/- (main-lobe + 2) guard (a CFAR-style background).
+        The support is the region around the main arrival where b exceeds the noise/numerical floor's rms: there
+        the main path's own sub-threshold ringing adds to the noise. Zero elsewhere, so isolated arrivals are judged
+        against the noise alone."""
+        g = hw + 2
+        w = max(_BG_WINDOW, 2 * g)
+        r2 = np.where(search, r * r, 0.0)
+        m1 = search.astype(np.float64)
+
+        def wsum(v: np.ndarray) -> np.ndarray:
+            ext = np.concatenate([v[-w:], v, v[:w]]) if circ else np.concatenate([np.zeros(w), v, np.zeros(w)])
+            c = np.concatenate([[0.0], np.cumsum(ext)])
+            idx = np.arange(n) + w
+            return (c[idx + w + 1] - c[idx - w]) - (c[idx + g + 1] - c[idx - g])
+        cnt = wsum(m1)
+        ms = np.where(cnt > 0.0, wsum(r2) / np.maximum(cnt, 1.0), 0.0)       # mean over searched samples only
+        base = np.maximum(sig, floor / max(z, 1.0))
+        b2 = np.maximum(ms - sig * sig, 0.0)
+        hot = search & (b2 > base * base)
+        if not np.any(hot):
+            return np.zeros(n)
+        runs = _runs(_dilate(hot, w, circ), circ)
+        ka = int(round(anchor)) % n
+        sup = np.zeros(n, dtype=bool)
+        for a_, b_ in runs:
+            ix = np.arange(a_, b_) % n
+            if ka in set(ix.tolist()):
+                sup[ix] = True
+        return np.where(sup & search, z * np.sqrt(sig * sig + b2), 0.0)
+
+    def run(s: float | np.ndarray) -> dict[str, Any]:
+        """Matching pursuit. ``cs`` are the modelled arrivals (cs[0] the main arrival while it is modelled); a cluster
+        that needs more than _CLUSTER_COMPONENTS further arrivals is dense: its arrivals are returned to the data,
+        it is no longer searched, and its leakage is bounded by the true kernel envelope."""
+        cs: list[list[float]] = [[a_main0, d_main0]]
+        main_modelled = True
+        R = H - a_main0 * S(d_main0)
+        sig = s if isinstance(s, np.ndarray) else s * sq
+        num = nf_rel * abs(a_main0) * mk.peak
+        floor = np.maximum(z * sig, num)
+        dense_anchors: list[float] = []
+        main_anchor = d_main0
+        limited = False
+        settled = False
+        reach = 2 * hw + 3
+        ring_cache: dict[str, Any] = {}
+        exhausted: set[int] = set()
+        iterations = 0
+        while True:
+            r = np.fft.irfft(R, n)
+            # prune modelled arrivals that no longer stand above the floor and the others' model terms
+            start = 1 if main_modelled else 0
+            if len(cs) > start:
+                total = comp_term(cs)
+                drop = []
+                for j in range(start, len(cs)):
+                    a, d = cs[j]
+                    k_ = int(round(d)) % n
+                    own = abs(a) * float((mk.envelope if not isinstance(d, int) else kdil)[0])
+                    lim = max(float(floor[k_]), km * max(float(total[k_]) - own, 0.0))
+                    if abs(a) * mk.peak <= lim:
+                        drop.append(j)
+                for j in reversed(drop):
+                    R = R + cs[j][0] * S(cs[j][1])
+                    exhausted.add(int(round(cs[j][1])) % n)
+                    del cs[j]
+                if drop:
+                    r = np.fft.irfft(R, n)
+            occ_thr = np.maximum(floor, km * comp_term(cs))
+            anchors = [main_anchor] + [d for _a, d in (cs[1:] if main_modelled else cs)] + dense_anchors
+            lay = layout(r, anchors, occ_thr)
+            cl = lay["anchor_cluster"]
+            mc = cl[0]
+            own = cs[1:] if main_modelled else cs
+            ocl = cl[1:1 + len(own)]
+            counts: dict[int, int] = {}
+            for c in ocl:
+                if c is not None:
+                    counts[c] = counts.get(c, 0) + 1
+            newly = [c for c, m in counts.items() if m >= _CLUSTER_COMPONENTS]
+            if newly:
+                keep = []
+                for (a, d), c in zip(own, ocl):
+                    if c in newly:
+                        R = R + a * S(d)
+                        dense_anchors.append(d)
+                    else:
+                        keep.append([a, d])
+                if main_modelled and mc in newly:
+                    R = R + cs[0][0] * S(cs[0][1])
+                    main_modelled = False
+                cs = ([cs[0]] + keep) if main_modelled else keep
+                settled = False
+                continue
+            dense_lab = {cl[i] for i in range(1 + len(own), len(cl)) if cl[i] is not None}
+            if not main_modelled and mc is not None:
+                dense_lab.add(mc)
+            dmask = np.isin(lay["label"], list(dense_lab)) if dense_lab else np.zeros(n, dtype=bool)
+            theta = np.maximum(np.maximum(floor, km * comp_term(cs)), dense_term(r, dmask))
+            theta = np.maximum(theta, background(r, sig, floor, main_anchor))
+            if not main_modelled and mc is not None:
+                key = tuple(lay["runs"][mc])
+                if ring_cache.get("key") != key:
+                    ring_cache["key"] = key
+                    ring_cache["env"] = _decay_envelope(r, floor, lay["label"] == mc, float(round(main_anchor)),
+                                                        a_main0, n, circ, hw, 10.0 ** (regrow_db / 20.0))
+                theta = np.maximum(theta, ring_cache["env"] + z * sig)     # ringing envelope plus noise threshold
+            # matching pursuit: the largest residual magnitude among the samples above the threshold
+            cand = np.where(search & ~dmask & (np.abs(r) > theta), np.abs(r), 0.0)
+            if exhausted:
+                cand[list(exhausted)] = 0.0
+            k = int(np.argmax(cand))
+            if cand[k] <= 0.0:
+                if settled or len(cs) <= 1:
+                    break
+                R = refine(cs, R, list(range(len(cs))), _REFINE_ITERS)
+                if main_modelled:
+                    main_anchor = cs[0][1]
+                settled = True
+                continue
+            settled = False
+            iterations += 1
+            if len(cs) + (0 if main_modelled else 1) >= max_comp or iterations > 4 * max_comp:
+                limited = True
+                break
+            a, d = mk.select(R, r, k)
+            if abs(a) * mk.peak <= float(floor[k]):
+                exhausted.add(k)          # the residual there is not an arrival of the kernel's shape above the floor
+                continue
+            cs.append([a, d])
+            R = R - a * S(d)
+            which = (list(range(len(cs))) if len(cs) <= _GLOBAL_REFINE_MAX else
+                     sorted(({0} if main_modelled else set()) |
+                            {j for j in range(len(cs)) if _cdist(cs[j][1], d, n, circ) <= reach}))
+            R = refine(cs, R, which, 8)
+            if main_modelled:
+                main_anchor = cs[0][1]
+        r = np.fft.irfft(R, n)
+        if main_modelled:
+            a0, d0 = cs[0]
+            others = cs[1:]
+        else:
+            others = cs
+            Rm = H.copy()
+            for a, d in others:
+                Rm = Rm - a * S(d)
+            a0, d0 = mk.select(Rm, np.fft.irfft(Rm, n), int(round(main_anchor)))
+        anchors = [d0] + [d for _a, d in others] + dense_anchors
+        modelled_ = ([[a0, d0]] if main_modelled else []) + [list(c) for c in others]
+        lay = layout(r, anchors, np.maximum(floor, km * comp_term(modelled_)))
+        cl = lay["anchor_cluster"]
+        dense_lab = {cl[i] for i in range(1 + len(others), len(cl)) if cl[i] is not None}
+        if not main_modelled and cl[0] is not None:
+            dense_lab.add(cl[0])
+        dmask = np.isin(lay["label"], list(dense_lab)) if dense_lab else np.zeros(n, dtype=bool)
+        modelled = ([[a0, d0]] if main_modelled else []) + [list(c) for c in others]
+        tk = km * comp_term(modelled)
+        td = dense_term(r, dmask)
+        tb = background(r, sig, floor, d0)
+        theta = np.maximum(np.maximum(np.maximum(floor, tk), td), tb)
+        return {"main": (a0, d0), "main_modelled": main_modelled, "others": [list(c) for c in others],
+                "R": R, "r": r, "theta": theta, "thr_noise": z * sig, "thr_num": num, "thr_kernel": tk,
+                "thr_dense": td, "thr_background": tb, "floor": floor, "limited": limited, "sigma": sig, "layout": lay,
+                "dense_clusters": sorted(dense_lab), "dense_mask": dmask}
+
+    def mad_scale(resid: np.ndarray, occ: np.ndarray) -> float | None:
+        ns = use & ~_dilate(occ, hw + gap, circ)
+        if np.count_nonzero(ns) < _MIN_NOISE_SAMPLES:
+            return None
+        u = resid[ns] / sq[ns]
+        est_ = float(_MAD_TO_SIGMA * np.median(np.abs(u - np.median(u))))
+        # upper confidence bound: the MAD scale of N_eff Gaussian samples has a standard error of about 1.17/sqrt(N_eff)
+        return est_ * (1.0 + k_up * _MAD_SE / math.sqrt(_effective_samples(u)))
+
+    # Noise scale: from the reference, or a robust estimate of the residual iterated outside the explained regions
+    # (first pass: residual after the main arrival alone, its main lobe excluded).
+    if sref is not None:
+        s_noise: float | None = float(np.max(sref[search])) if np.any(search) else 0.0
+        noise_method = ("noise reference: smoothed power spectrum propagated through the reconstruction (band-resolved "
+                        "time profile)" if ir.method != "direct-impulse" else "noise reference: RMS of the noise capture")
+        res = run(sref)
+        passes_done = 1
+    else:
+        noise_method = "robust residual (MAD), iterated outside the explained regions"
+        occ0 = np.zeros(n, dtype=bool)
+        occ0[np.arange(int(round(d_main0)) - hw, int(round(d_main0)) + hw + 1) % n] = True
+        s_noise = mad_scale(np.fft.irfft(H - a_main0 * S(d_main0), n), occ0)
+        res = run(s_noise or 0.0)
+        passes_done = 1
+        num_floor = nf_rel * abs(a_main0) * mk.peak
+        smax = float(np.max(sq[use])) if np.any(use) else 0.0
+        while s_noise is not None and passes_done < passes:
+            s_new = mad_scale(res["r"], res["layout"]["occ"])
+            if s_new is None or abs(s_new - s_noise) <= 0.01 * s_noise:
+                break
+            if z * max(s_new, s_noise) * smax <= num_floor:      # both below the numerical floor: no change
+                s_noise = s_new
+                break
+            s_noise = s_new
+            res = run(s_noise)
+            passes_done += 1
+
+    a0, d0 = res["main"]
+    main_modelled = res["main_modelled"]
+    others = res["others"]
+    r, theta, floor, lay = res["r"], res["theta"], res["floor"], res["layout"]
+    occ, clusters = lay["occ"], lay["runs"]
+    cl = lay["anchor_cluster"]
+    main_ci = cl[0]
+    oth_cl = cl[1:1 + len(others)]
+    dense = set(res["dense_clusters"])
+    model = h - r
+
+    def arrival(a: float, d: float) -> np.ndarray:
+        return a * np.fft.irfft(S(d), n)
+
+    def region(ci: int) -> np.ndarray:
+        a_, b_ = clusters[ci]
+        return np.arange(a_, b_) % n
+
+    def cluster_signal(ci: int) -> np.ndarray:
+        """Reconstruction-domain content of a cluster: residual plus its modelled arrivals (main included)."""
+        t = region(ci)
+        x = r[t].copy()
+        if main_modelled and ci == main_ci:
+            x += arrival(a0, d0)[t]
+        for (a, d), c in zip(others, oth_cl):
+            if c == ci:
+                x += arrival(a, d)[t]
+        return x
+
+    if main_modelled:
+        main_energy = a0 * a0 * mk.energy(d0)
+    else:
+        t = region(main_ci)
+        tp = int(round(d0))
+        lobe = np.abs(_rel_times(t, float(tp), n, circ)) <= hw
+        main_energy = float(np.dot(r[t][lobe], r[t][lobe])) or a0 * a0 * mk.energy(d0)
+
+    noise_info = {"method": noise_method, "sigma_scale": s_noise, "estimable": s_noise is not None,
+                  "reference_estimate": sref_info,
+                  "z": z, "searched_samples": m_search, "false_alarm_probability": pfa,
+                  "threshold_rule": "z sigma(t), z = Phi^-1(1 - P_FA / (2 M)) (union bound over the M searched "
+                                    "samples; Gaussian marginals)",
+                  "variance_profile": ("constant" if ir.method == "direct-impulse" or circ else
+                                       "white capture noise through the reconstruction filter (aperiodic)"),
+                  "passes": passes_done}
+    if s_noise is not None and np.any(search):
+        smax = float(np.max(res["sigma"][search]))
+        noise_info.update({"sigma_max": smax, "sigma_max_db_re_main": _db(smax / abs(a0)),
+                           "threshold_max_db_re_main": _db(z * smax / abs(a0))})
+    sub = search & ~occ
+    if np.any(sub):
+        k = int(np.flatnonzero(sub)[np.argmax((np.abs(r) / theta)[sub])])
+        noise_info["largest_sub_threshold_residual"] = {
+            "time_samples": k, "level_db_re_main": _db(abs(r[k]) / abs(a0)),
+            "margin_to_threshold_db": _db(abs(r[k]) / theta[k]), "class": NOISE,
+            "note": "below the detection threshold: not distinguishable from noise or model error"}
+
+    # ------------------------------------------------------------------ main-path response
+    ringing, flags, extra = _ringing(main_modelled, others, oth_cl, main_ci, clusters, r, floor, cluster_signal,
+                                     arrival, a0, d0, main_energy, hw, n, circ, fs, regrow_db, mk)
+    ringing["main_path_model"] = (
+        "sparse: the main-path response is explained by the main arrival and at most "
+        f"{_CLUSTER_COMPONENTS - 1} further arrivals, estimated jointly" if main_modelled else
+        "dense: more than a few arrivals would be needed; the main arrival is the best single arrival of the "
+        "main-path response (reported, not subtracted) and pre/post-ringing is measured on the response itself "
+        "around its peak (it includes the measurement kernel's own ringing)")
+
+    # ------------------------------------------------------------------ trust (global)
+    trust_reasons: list[str] = []
+    assumptions: list[str] = []
+    tv = _time_variance(ir, est, time_variance_detected)
+    if tv["status"] == "violated":
+        trust_reasons.append("time variance detected: " + tv["evidence"])
+    elif tv["status"] == "not_assessed":
+        assumptions.append("time invariance assumed: " + tv["evidence"])
+    if est is not None and est.diagnostics.get("tail", {}).get("truncated"):
+        trust_reasons.append("capture truncated: response energy near the end of the capture")
+    aliasing = None
+    if circ:
+        quiet = _runs(~occ, True)
+        longest = max((b_ - a_ for a_, b_ in quiet), default=0)
+        aliasing = {"longest_quiet_interval_samples": int(longest),
+                    "required_samples": int(math.ceil(quiet_frac * n)), "suspected": bool(longest < quiet_frac * n),
+                    "rule": "periodic data: the response must leave a quiet interval of at least min_quiet_fraction "
+                            "of the period; otherwise it may be longer than the period and wrap onto itself"}
+        if aliasing["suspected"]:
+            trust_reasons.append("circular time aliasing suspected: no quiet interval of min_quiet_fraction of the "
+                                 "period (the response may be longer than the period)")
+    if s_noise is None:
+        trust_reasons.append("noise floor not estimable (too few samples outside the explained regions)")
+
+    # ------------------------------------------------------------------ arrivals
+    entries: list[tuple[float, float, int | None, str | None]] = []   # (a, d, cluster, origin)
+    for (a, d), c in zip(others, oth_cl):
+        entries.append((a, d, c, "modelled"))
+    entries += extra                                                     # regrowth peaks of a dense main response
+    isolated_dense = [c for c in dense if c != main_ci]
+    for c in isolated_dense:                                             # one estimate per dense isolated cluster
+        t = region(c)
+        k = int(t[np.argmax(np.abs(r[t]))])
+        rc = np.where(lay["label"] == c, r, 0.0)
+        a, d = mk.select(np.fft.rfft(rc), rc, k)
+        entries.append((a, d, c, "dense"))
+
+    arrivals: list[dict[str, Any]] = []
+    for a, d, ci, origin in entries:
+        rel = _signed_rel(d, d0, n, circ)
+        k = int(round(d)) % n
+        thr_nf = max(float(res["thr_noise"][k]), float(res["thr_num"]))
+        obs: dict[str, Any] = {"cluster": ci, "origin": origin,
+                               "cluster_samples": None if ci is None else [int(clusters[ci][0]),
+                                                                          int(clusters[ci][1] - 1)],
+                               "peak_time_samples": k,
+                               "level_over_noise_threshold_db": _db(abs(a) * mk.peak / thr_nf),
+                               "threshold_basis": _basis(res, k)}
+        e_ = {"delay_samples": rel, "delay_s": rel / fs, "time_samples": (d % n) if circ else d,
+              "amplitude_rel": a / a0, "level_db_re_main": _db(abs(a / a0)),
+              "polarity": "same" if a / a0 > 0 else "inverted",
+              "arrival_energy_db_re_main": _edb(a * a * mk.energy(d) / main_energy),
+              "delay_absolute": not circ, "delay_modulus_samples": P}
+        reasons: list[str] = []
+        if ci is not None and ci == main_ci:
+            cls = flags.get((round(d, 9)), RINGING)
+            if cls == AMBIGUOUS:
+                reasons.append(flags.get(("why", round(d, 9)), "not separable from the main-path response"))
+                hyps = ["overlapping arrival (echo or parallel path)", "dispersion of the main path (ringing)"]
+            else:
+                hyps = ["dispersion of the main path (filter ringing)", "arrivals too close to be resolved"]
+        else:
+            x = cluster_signal(ci) if ci is not None else np.zeros(0)
+            e_cl = float(np.dot(x, x))
+            members = [(aa, dd) for aa, dd, cc, _o in entries if cc == ci]
+            sa, sd = max(members, key=lambda m: abs(m[0]))
+            frac = (sa * sa * mk.energy(sd) / e_cl) if e_cl > 0 else 0.0
+            e_["cluster_energy_db_re_main"] = _edb(e_cl / main_energy)
+            obs["kernel_explained_fraction"] = frac
+            if (a, d) != (sa, sd):
+                cls = RINGING
+                reasons.append(f"dispersion of the isolated arrival at {_signed_rel(sd, d0, n, circ):.6g} samples "
+                               "(same cluster)")
+                hyps = ["dispersion of a secondary arrival"]
+            else:
+                cls = SECONDARY
+                side_rec = ringing.get("post" if rel > 0 else "pre", {})
+                ext = side_rec.get("decay_extrapolation")
+                edge = side_rec.get("edge")
+                if edge is not None and abs(rel) <= 2.0 * edge["distance_samples"]:
+                    # within the main-path response's own extent beyond its edge: a fragment of that response if not
+                    # stronger than its outermost peaks plus the noise threshold
+                    lim_e = abs(a0) * 10.0 ** (edge["peak_level_db"] / 20.0) + float(res["thr_noise"][k])
+                    if abs(a) <= lim_e:
+                        cls = RINGING
+                        reasons.append(f"within the main-path response's extent beyond its edge and not above its "
+                                       f"outermost peaks plus the noise threshold ({_db(lim_e / abs(a0)):.1f} dB): a "
+                                       "fragment of that response near the floor")
+                    elif _db(abs(a) / lim_e) <= cont_db:
+                        cls = AMBIGUOUS
+                        reasons.append(f"within {cont_db:g} dB above the outermost peaks of the adjacent main-path "
+                                       "response plus the noise threshold: a fragment of it or a weak arrival")
+                if cls == SECONDARY and ext is not None:
+                    # the ringing envelope plus the noise threshold at that time: a fragment of ringing with noise
+                    # can reach it; an arrival must exceed it
+                    lim = abs(a0) * 10.0 ** (_envelope_db(ext, abs(rel)) / 20.0) + float(res["thr_noise"][k])
+                    lvl = _db(lim / abs(a0))
+                    lev = _db(abs(a / a0))
+                    if abs(a) <= lim:
+                        cls = RINGING
+                        reasons.append(f"level {lev:.1f} dB re main does not exceed the extrapolated decay envelope of "
+                                       f"the main-path ringing plus the noise threshold ({lvl:.1f} dB): continuation "
+                                       "of that ringing")
+                    elif lev <= lvl + cont_db:
+                        cls = AMBIGUOUS
+                        reasons.append(f"level {lev:.1f} dB re main is within {cont_db:g} dB above the extrapolated "
+                                       f"decay envelope of the main-path ringing plus the noise threshold "
+                                       f"({lvl:.1f} dB): continuation of ringing or a weak arrival")
+                if cls == SECONDARY and frac < shape_min:
+                    cls = AMBIGUOUS
+                    reasons.append(f"isolated energy not dominated by one arrival of the kernel's shape (explained "
+                                   f"fraction {frac:.3f} < {shape_min:g}): a dispersive echo, a delayed resonance or "
+                                   "interference")
+                if cls == RINGING:
+                    hyps = ["continuation or fragment of the main-path ringing"]
+                elif cls == SECONDARY:
+                    hyps = (["echo or reflection (delayed copy)", "delayed parallel path"] if rel > 0 else
+                            ["faster parallel path (arrives before the main path, for example leakage around a "
+                             "processing path with latency)", "pre-echo"])
+                else:
+                    hyps = ["secondary arrival", "continuation of main-path ringing", "interference"]
+        if circ:
+            reasons.append(f"periodic data: delay known only modulo the period ({P} samples); representatives "
+                           f"{rel:.6g} + k x {P}")
+        t_res = list(trust_reasons)
+        sig_k = float(res["sigma"][k])
+        if cls in (SECONDARY, AMBIGUOUS) and sig_k > 0.0 and abs(a) < sig_k * 10.0 ** (trust_db / 20.0):
+            t_res.append(f"below the noise trust floor (sigma + {trust_db:g} dB)")
+        if cls == RINGING:
+            t_res.append("class ringing: not a reported secondary arrival")
+        if cls == AMBIGUOUS:
+            t_res.append("ambiguous classification")
+        if origin != "modelled":
+            t_res.append("estimate from a dense (unmodelled) region: parameters are indicative")
+        arrivals.append({
+            "observation": obs, "estimate": e_,
+            "interpretation": {"class": cls, "model": "single arrival through the measurement kernel (a kappa_d)",
+                               "hypotheses": hyps, "reasons": reasons},
+            "physical_cause": {"status": "not_established",
+                               "note": "echo, reflection and delayed parallel path give the same impulse response; "
+                                       "a cause is confirmed only by independent evidence (compare_for_cause)"},
+            "trust": {"trusted": not t_res, "reasons": t_res, "assumptions": assumptions,
+                      "scope": ("relative delay modulo the period" if circ else "relative and absolute delay")}})
+
+    artifacts = _raw_only(ir, kern, search, theta, a0, d0, n, circ, max_comp)
+    declared = _declared(declared_paths, arrivals, theta, r, a0, d0, n, circ, main_ci, clusters, fs, settings)
+    for dp in declared:
+        if dp.get("matched_arrival") is not None:
+            arr = arrivals[dp["matched_arrival"]]
+            arr["physical_cause"] = {"status": "consistent_with_declaration", "declared_path": dp["name"],
+                                     "misalignment_samples": dp["misalignment_samples"],
+                                     "note": "the arrival is where a declared parallel path is expected: consistency "
+                                             "with a declaration, not confirmation"}
+            if arr["interpretation"]["class"] == SECONDARY:
+                arr["interpretation"]["hypotheses"] = ([f"delayed parallel-path leakage ({dp['name']})"]
+                                                       + arr["interpretation"]["hypotheses"])
+
+    main = {"time_samples": (d0 % n) if circ else d0, "time_s": ((d0 % n) if circ else d0) / fs,
+            "amplitude": a0, "polarity": "positive" if a0 > 0 else "negative",
+            "time_absolute": not circ, "time_modulus_samples": P, "energy": main_energy,
+            "kernel_peak_value": a0 * mk.peak, "modelled": main_modelled}
+    thr_summary = {"noise_max_db_re_main": _db(float(np.max(res["thr_noise"][search])) / abs(a0)),
+                   "numerical_db_re_main": _db(res["thr_num"] / abs(a0)), "kernel_model_margin_db": km_db,
+                   "rule": "theta(t) = max(z sigma(t), numerical floor, margin x sum_i |a_i| E(t - d_i), "
+                           "sum over dense regions |r(s)| |kappa|(t - s))"}
+    resid = {"max_abs_db_re_main": _db(float(np.max(np.abs(r[search]))) / abs(a0)),
+             "rms_db_re_main": _db(float(np.sqrt(np.mean(r[search] ** 2))) / abs(a0)),
+             "component_limit_reached": res["limited"]}
+    trusted_any = any(a["trust"]["trusted"] for a in arrivals if a["interpretation"]["class"] == SECONDARY)
+    trust = {"trusted": not trust_reasons, "reasons": trust_reasons, "assumptions": assumptions,
+             "time_variance": tv, "time_aliasing": aliasing, "any_trusted_secondary_arrival": trusted_any}
+    diag = {"modelled_arrivals": len(others) + (1 if main_modelled else 0), "clusters": len(clusters),
+            "dense_clusters": len(dense), "main_cluster": main_ci, "residual_summary": resid,
+            "noise_passes": passes_done,
+            "acausal_region": ("not searched: negative time of an aperiodic deconvolution holds non-causal content "
+                               "(nonlinear products under sweeps), not arrivals of a causal device"
+                               if ir.method == "deconvolution" else None)}
+    comps = [(float(a0), float(d0))] + [(float(a), float(d)) for a, d in others]
+    return SecondaryPathAnalysis("assessed", main=main, arrivals=arrivals, ringing=ringing, noise=noise_info,
+                                 thresholds=thr_summary, trust=trust, reconstruction_artifacts=artifacts,
+                                 declared_paths=declared, diagnostics=diag, model=model, residual=r.copy(),
+                                 threshold=theta, noise_sigma=res["sigma"].copy(), components=comps, **base)
+
+
+def _regrowth(mag: np.ndarray, peaks: list[int], gain: float) -> list[int]:
+    """Peaks (indices into ``peaks``' positions) that exceed every one of the preceding _REGROWTH_LOOKBACK peaks by
+    the factor ``gain``: energy re-appearing in a decaying response."""
+    out = []
+    for j in range(1, len(peaks)):
+        prev = max(mag[peaks[i]] for i in range(max(0, j - _REGROWTH_LOOKBACK), j))
+        if mag[peaks[j]] > gain * prev:
+            out.append(peaks[j])
+    return out
+
+
+def _envelope_db(ext: dict[str, Any], dist: np.ndarray | float) -> np.ndarray | float:
+    """Decay envelope (dB re main) at distance ``dist`` from the main arrival: the fitted main-path decay, and the same
+    decay restarted at every regrowth peak, raised by the largest peak deviation above the fit."""
+    b0, b1, dev = ext["intercept_db"], ext["slope_db_per_sample"], ext["max_peak_above_fit_db"]
+    lvl = b0 + b1 * np.asarray(dist, dtype=np.float64)
+    for d_a, l_a in ext.get("regrowth_anchors", []):
+        lvl = np.where(np.asarray(dist) >= d_a, np.maximum(lvl, l_a + b1 * (np.asarray(dist) - d_a)), lvl)
+    out = lvl + dev
+    return float(out) if np.ndim(out) == 0 else out
+
+
+def _decay_envelope(r: np.ndarray, floor: np.ndarray, region: np.ndarray, centre: float, a0: float, n: int,
+                    circ: bool, hw: int, gain: float) -> np.ndarray:
+    """Extrapolated decay envelope of a dense main-path response beyond its region, on each side with at least three
+    outward peaks above the floor: 20 log10 |peak / a0| fitted linearly against distance, raised by the largest
+    peak deviation above the fit. Zero where no decay model exists."""
+    env = np.zeros(n)
+    tau_all = (np.arange(n) - centre + n / 2.0) % n - n / 2.0 if circ else np.arange(n) - centre
+    tau = tau_all[region]
+    mag = np.where(np.abs(r[region]) > floor[region], np.abs(r[region]), 0.0)
+    for sign in (-1.0, 1.0):
+        sel = np.flatnonzero((sign * tau) > hw + 0.5)
+        if sel.size < 3:
+            continue
+        order = sel[np.argsort(np.abs(tau[sel]), kind="stable")]
+        m = mag[order]
+        pk = _peaks(m)
+        rg = _regrowth(m, pk, gain)
+        anchors = [(float(abs(tau[order[i]])), float(20.0 * np.log10(m[i] / abs(a0)))) for i in rg]
+        if rg:
+            pk = [i for i in pk if i < rg[0]]
+        if len(pk) < 3:
+            continue
+        dist = np.abs(tau[order[pk]])
+        lv = 20.0 * np.log10(m[pk] / abs(a0))
+        A = np.vstack([np.ones_like(dist), dist]).T
+        (b0, b1), *_ = np.linalg.lstsq(A, lv, rcond=None)
+        if not b1 < 0.0:
+            continue
+        dev = float(np.max(lv - (b0 + b1 * dist)))
+        level = _envelope_db({"intercept_db": float(b0), "slope_db_per_sample": float(b1), "max_peak_above_fit_db": dev,
+                              "regrowth_anchors": anchors}, np.abs(tau_all))
+        beyond = (sign * tau_all) > float(np.max(np.abs(tau[order])))
+        env = np.where(beyond, np.maximum(env, abs(a0) * 10.0 ** (level / 20.0)), env)
+    return env
+
+
+def _basis(res: dict[str, Any], k: int) -> str:
+    terms = {"noise": float(res["thr_noise"][k]), "numerical floor": float(res["thr_num"]),
+             "kernel model": float(res["thr_kernel"][k]), "dense-region leakage": float(res["thr_dense"][k]),
+             "main-path background": float(res["thr_background"][k])}
+    return max(terms, key=terms.get)
+
+
+def _time_variance(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None,
+                   external: bool | None) -> dict[str, Any]:
+    if external is True:
+        return {"status": "violated", "evidence": "declared by the caller (for example a linearity assessment)"}
+    if est is not None and est.estimator == "periodic":
+        st = est.diagnostics.get("stationarity", {})
+        pb = est.diagnostics.get("per_bin_stationarity", {})
+        if st.get("global_state") == "zero_mean_with_variation" or pb.get("bins_non_stationary", 0) > 0:
+            return {"status": "violated",
+                    "evidence": f"periodic estimate: {pb.get('bins_non_stationary', 0)} non-stationary bins, global "
+                                f"state {st.get('global_state')}"}
+        return {"status": "verified_over_analysed_periods",
+                "evidence": f"periodic estimate: no non-stationary bin over {pb.get('periods_analysed')} periods"}
+    if external is False:
+        return {"status": "verified_externally", "evidence": "declared by the caller"}
+    return {"status": "not_assessed", "evidence": "a single aperiodic or direct capture carries no repeat evidence"}
+
+
+def _ringing(main_modelled, others, oth_cl, main_ci, clusters, r, floor, cluster_signal, arrival, a0, d0,
+             main_energy, hw, n, circ, fs, regrow_db, mk) -> tuple[dict[str, Any], dict[Any, Any], list[Any]]:
+    """Pre- and post-ringing of the main-path response (the main cluster), ambiguity flags, and (dense case)
+    indicative entries for regrowth peaks.
+
+    Sparse main response: x = cluster content minus the main arrival model a0 kappa_d0. Dense: x = the response
+    itself around its peak sample (nothing is subtracted). pre / post: before / after the main arrival outside the
+    kernel main lobe; energies relative to the main arrival's energy. Peaks come from the deconvolved
+    (component-domain) sequence -- modelled arrivals at their times plus residual samples above the noise floor --
+    taken outward from the main arrival on each side: two or more peaks without regrowth are one dispersive
+    response (ringing); a single bump separated from the main lobe by a dip, a regrowth by more than ``regrow_db``
+    over every earlier peak, or a modelled arrival inside the kernel main lobe (resolution limit) is ambiguous."""
+    flags: dict[Any, Any] = {}
+    extra: list[Any] = []
+    out: dict[str, Any] = {"definition": "sparse: x = main-cluster content minus the main arrival model a0 kappa_d0; "
+                                         "dense: x = the response itself around its peak sample. pre: before the "
+                                         "main arrival, post: after it, outside the kernel main lobe; energies "
+                                         "relative to the main arrival energy"}
+    if main_ci is None:
+        return out, flags, extra
+    a_, b_ = clusters[main_ci]
+    t = np.arange(a_, b_)
+    if main_modelled:
+        x = cluster_signal(main_ci) - arrival(a0, d0)[t % n]
+        centre = d0
+    else:
+        x = r[t % n].copy()
+        centre = float(round(d0))
+    tau = _rel_times(t, centre, n, circ)
+    lobe = np.abs(tau) <= hw + 0.5
+    pre = (tau < 0) & ~lobe
+    post = (tau > 0) & ~lobe
+    above = np.abs(x) > floor[t % n]
+
+    def side_stats(m: np.ndarray) -> dict[str, Any]:
+        e = float(np.dot(x[m], x[m]))
+        d: dict[str, Any] = {"energy_rel": e / main_energy, "energy_db_re_main": _edb(e / main_energy),
+                             "samples": int(np.count_nonzero(m))}
+        mm = m & above
+        d["extent_samples"] = float(np.max(np.abs(tau[mm]))) if np.any(mm) else 0.0
+        d["peak_db_re_main"] = _db(float(np.max(np.abs(x[mm]))) / abs(a0)) if np.any(mm) else None
+        return d
+
+    out["pre"] = side_stats(pre)
+    out["post"] = side_stats(post)
+    if main_modelled:
+        el = float(np.dot(x[lobe], x[lobe]))
+        out["main_lobe_residual_energy_db_re_main"] = _edb(el / main_energy)
+    else:
+        out["main_lobe_residual_energy_db_re_main"] = None
+    out["main_lobe_halfwidth_samples"] = hw
+    ep, eq = out["pre"]["energy_rel"], out["post"]["energy_rel"]
+    out["pre_to_post_energy_db"] = (10.0 * math.log10(ep / eq)) if ep > 0 and eq > 0 else None
+    if ep > 0 and eq > 0 and abs(10.0 * math.log10(ep / eq)) <= 3.0:
+        note = "pre- and post-ringing of similar energy: consistent with linear-phase filtering"
+    elif ep == 0 and eq > 0:
+        note = "post-ringing only: consistent with causal minimum-phase or recursive filtering"
+    elif ep > 0:
+        note = "pre-ringing present: consistent with linear- or mixed-phase filtering"
+    else:
+        note = "no ringing above the threshold"
+    out["interpretation"] = note + " (model-based; the physical cause is not established)"
+
+    # deconvolved (component-domain) sequence of the main cluster
+    zseq = np.where(np.abs(r[t % n]) > floor[t % n], r[t % n], 0.0)
+    pos_of: dict[int, list[float]] = {}
+    for (a, d), c in zip(others, oth_cl):
+        if c != main_ci:
+            continue
+        pos = (int(round(d)) - a_) % n
+        if pos < zseq.size:
+            zseq[pos] += a
+            pos_of.setdefault(pos, []).append(round(d, 9))
+        if hw >= 1 and abs(_signed_rel(d, d0, n, circ)) <= hw + 0.5:
+            flags[round(d, 9)] = AMBIGUOUS
+            flags[("why", round(d, 9))] = ("inside the measurement kernel's main lobe of the main arrival: an "
+                                           "overlapping arrival cannot be separated from main-path dispersion "
+                                           "(resolution limit)")
+    gain = 10.0 ** (regrow_db / 20.0)
+    for side, sel in (("pre", pre), ("post", post)):
+        order = np.flatnonzero(sel)
+        order = order[np.argsort(np.abs(tau[order]), kind="stable")]       # outward
+        mag = np.abs(zseq[order])
+        peaks = _peaks(mag)
+        flagged: list[int] = []
+        why = ""
+        if len(peaks) == 1:
+            i = peaks[0]
+            # sparse main path: one modelled arrival on this side; dense: a bump separated from the main lobe by a dip
+            if main_modelled or (i > 0 and float(np.min(mag[:i])) < mag[i] / gain):
+                flagged.append(i)
+                why = ("a single arrival beside the main arrival: an overlapping arrival (echo or parallel path) or "
+                       "short main-path dispersion; not separable")
+        elif len(peaks) >= 2:
+            flagged = _regrowth(mag, peaks, gain)
+            why = (f"regrowth of more than {regrow_db:g} dB over the preceding {side}-ringing peaks: an arrival "
+                   "overlapping the main-path response (its own dispersion overlaps that response), or a multi-mode "
+                   "response; not separable")
+        for i in flagged:
+            pos = int(order[i])
+            ds = pos_of.get(pos, [])
+            if not ds and not main_modelled:                 # dense: indicative entry at the regrowth peak
+                d = float(t[pos])
+                extra.append((float(zseq[pos]), d, main_ci, "dense-regrowth"))
+                ds = [round(d, 9)]
+            for key in ds:
+                flags[key] = AMBIGUOUS
+                flags[("why", key)] = why
+        keep = [i for i in peaks if not flagged or i < flagged[0]]          # the main path's own decay
+        anchors = [(float(abs(tau[order[i]])), float(20.0 * np.log10(mag[i] / abs(a0)))) for i in flagged]
+        if keep:
+            outer = keep[-3:]
+            out[side]["edge"] = {"distance_samples": float(np.max(np.abs(tau[order[peaks]]))),
+                                 "peak_level_db": float(20.0 * np.log10(float(np.max(mag[outer])) / abs(a0)))}
+        out[side]["peaks"] = len(peaks)
+        out[side]["regrowth_peaks"] = len(flagged)
+        if len(keep) >= 3:
+            dist = np.abs(tau[order[keep]])
+            lv = 20.0 * np.log10(mag[keep] / abs(a0))
+            A = np.vstack([np.ones_like(dist), dist]).T
+            (b0, b1), *_ = np.linalg.lstsq(A, lv, rcond=None)
+            if b1 < 0.0:
+                out[side]["decay_extrapolation"] = {
+                    "intercept_db": float(b0), "slope_db_per_sample": float(b1),
+                    "max_peak_above_fit_db": float(np.max(lv - (b0 + b1 * dist))), "regrowth_anchors": anchors,
+                    "decay_db_per_ms": float(b1) * fs / 1000.0, "t60_ms": -60.0 / float(b1) / fs * 1000.0,
+                    "peaks_used": len(keep),
+                    "fit": "least squares of 20 log10 |peak / a0| against distance from the main arrival"}
+    return out, flags, extra
+
+
+def _raw_only(ir, kern, search, theta, a0, d0, n, circ, max_comp) -> list[dict[str, Any]]:
+    """Features of the raw reconstruction that come from masked bins (raw - validated) and exceed the threshold."""
+    c = ir.invalid_contribution
+    if c is None or c.size != n:
+        return []
+    a = np.abs(c)
+    lm = search & (a > theta) & (a >= np.roll(a, 1)) & (a > np.roll(a, -1))
+    idx = np.flatnonzero(lm)
+    if idx.size == 0:
+        return []
+    order = idx[np.argsort(-(a[idx] / theta[idx]))][:max_comp]
+    out = []
+    for k in order:
+        rel = _signed_rel(float(k), d0, n, circ)
+        out.append({
+            "observation": {"time_samples": int(k), "level_db_re_main": _db(a[k] / abs(a0)),
+                            "level_over_threshold_db": _db(a[k] / theta[k]), "source": "raw reconstruction only"},
+            "estimate": {"delay_samples": rel, "delay_s": rel / ir.sample_rate},
+            "interpretation": {"class": ARTIFACT, "hypotheses": ["content of masked frequency bins"],
+                               "reasons": ["present only in the raw reconstruction (raw - validated): masked bins are "
+                                           "not validly measured (LAB-M2-008); not a physical arrival"]},
+            "physical_cause": {"status": "not_established"},
+            "trust": {"trusted": False, "reasons": ["reconstruction artifact"]}})
+    return out
+
+
+def _declared(declared_paths, arrivals, theta, r, a0, d0, n, circ, main_ci, clusters, fs, settings
+              ) -> list[dict[str, Any]]:
+    if not declared_paths:
+        return []
+    tol_default = float(_setting(None, "declared_path_tolerance_samples", settings, _method))
+    out = []
+    for dp in declared_paths:
+        try:
+            name = str(dp["name"])
+            want = float(dp["relative_delay_samples"])
+            tol = float(dp.get("tolerance_samples", tol_default))
+        except (KeyError, TypeError, ValueError):
+            raise MeasurementError(errors.BAD_ARGUMENT, f"declared path {dp!r} needs name, relative_delay_samples "
+                                                        "and optionally tolerance_samples") from None
+        if not (math.isfinite(want) and math.isfinite(tol) and tol >= 0.0):
+            raise MeasurementError(errors.BAD_ARGUMENT, f"declared path {name!r}: non-finite delay or tolerance")
+        best = None
+        for i, a in enumerate(arrivals):
+            if a["interpretation"]["class"] not in (SECONDARY, AMBIGUOUS):
+                continue
+            dd = a["estimate"]["delay_samples"] - want
+            if circ:
+                dd = (dd + n / 2.0) % n - n / 2.0
+            if abs(dd) <= tol and (best is None or abs(dd) < abs(best[1])):
+                best = (i, dd)
+        rec: dict[str, Any] = {"name": name, "declared_delay_samples": want, "tolerance_samples": tol}
+        if best is not None:
+            a = arrivals[best[0]]
+            rec.update({"status": "detected", "matched_arrival": best[0], "misalignment_samples": best[1],
+                        "misalignment_s": best[1] / fs, "level_db_re_main": a["estimate"]["level_db_re_main"],
+                        "class": a["interpretation"]["class"], "trusted": a["trust"]["trusted"]})
+        else:
+            t0 = d0 + want
+            ks = np.arange(int(math.floor(t0 - tol)), int(math.ceil(t0 + tol)) + 1)
+            if not circ and (np.any(ks < 0) or np.any(ks >= n)):
+                rec.update({"status": "outside_analysed_range", "matched_arrival": None})
+            else:
+                ks = ks % n
+                inside_main = main_ci is not None and any(
+                    clusters[main_ci][0] <= kk < clusters[main_ci][1] or
+                    clusters[main_ci][0] <= kk + n < clusters[main_ci][1] for kk in ks)
+                if inside_main:
+                    rec.update({"status": "inside_main_path_response", "matched_arrival": None,
+                                "note": "the declared delay falls inside the main-path response: a path there "
+                                        "cannot be separated from ringing"})
+                else:
+                    ub = float(np.max(theta[ks])) / abs(a0)
+                    rec.update({"status": "not_detected", "matched_arrival": None,
+                                "upper_bound_db_re_main": _db(ub),
+                                "note": "no arrival above the detection threshold within the tolerance: the path's "
+                                        "level is below this bound (or the path is absent)"})
+        out.append(rec)
+    return out
+
+
+def compare_for_cause(with_path: SecondaryPathAnalysis, without_path: SecondaryPathAnalysis, arrival_index: int, *,
+                      tolerance_samples: float | None = None) -> dict[str, Any]:
+    """Independent evidence for the physical cause of one arrival: a second measurement of the same device with the
+    suspected path disabled. Confirmed only when the arrival is a trusted secondary arrival in ``with_path``, the
+    main arrival is unchanged (delay within the tolerance, level within transfer.max_level_deviation), and
+    ``without_path`` shows no arrival there although its detection threshold at that delay lies below the arrival's
+    level by at least the trust margin (so the absence is measured, not a loss of sensitivity)."""
+    settings: dict[str, Any] = {}
+    tol = float(_setting(tolerance_samples, "declared_path_tolerance_samples", settings, _method))
+    lvl_dev = float(config.active().validity("transfer", "max_level_deviation"))
+    trust_db = float(config.active().validity("transfer", "min_snr_db"))
+    reasons: list[str] = []
+    if with_path.status != "assessed" or without_path.status != "assessed":
+        return {"status": "not_confirmed", "reasons": ["both analyses must be assessed"]}
+    if not 0 <= arrival_index < len(with_path.arrivals):
+        raise MeasurementError(errors.BAD_ARGUMENT, f"no arrival {arrival_index}")
+    arr = with_path.arrivals[arrival_index]
+    if arr["interpretation"]["class"] != SECONDARY or not arr["trust"]["trusted"]:
+        reasons.append("the arrival is not a trusted secondary arrival in the measurement with the path")
+    m1, m2 = with_path.main, without_path.main
+    if abs(m1["time_samples"] - m2["time_samples"]) > tol:
+        reasons.append("the main arrival moved between the measurements")
+    if abs(m2["amplitude"] / m1["amplitude"] - 1.0) > lvl_dev:
+        reasons.append(f"the main arrival level changed by more than {lvl_dev:g}")
+    rel = arr["estimate"]["delay_samples"]
+    for b in without_path.arrivals:
+        if b["interpretation"]["class"] in (SECONDARY, AMBIGUOUS) and abs(b["estimate"]["delay_samples"] - rel) <= tol:
+            reasons.append("an arrival is still present at that delay without the path")
+            break
+    d0 = m2["time_samples"]
+    n = without_path.threshold.size
+    ks = np.arange(int(math.floor(d0 + rel - tol)), int(math.ceil(d0 + rel + tol)) + 1) % n
+    thr = float(np.max(without_path.threshold[ks])) / abs(m2["amplitude"])
+    if abs(arr["estimate"]["amplitude_rel"]) < thr * 10.0 ** (trust_db / 20.0):
+        reasons.append("the measurement without the path is not sensitive enough at that delay to show the absence")
+    return {"status": "not_confirmed" if reasons else "confirmed_by_comparison", "reasons": reasons,
+            "evidence": {"arrival_delay_samples": rel, "arrival_level_db_re_main": arr["estimate"]["level_db_re_main"],
+                         "threshold_without_path_db_re_main": _db(thr)}}

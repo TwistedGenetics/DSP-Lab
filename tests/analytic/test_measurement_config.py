@@ -129,6 +129,7 @@ def test_sections_separate_the_five_threshold_categories():
 
 
 CASE_MODULES = ("cases.py", "cases_m2_1.py", "cases_m2_1_ca.py")
+M2_2_MODULES = ("cases_m2_2.py",)          # pinned to configuration 5.0.0
 
 
 def _used_tolerance_keys(modules=("cases.py",)) -> set[str]:
@@ -161,13 +162,18 @@ def test_analyzer_tolerance_keys_match_the_lab_cases():
     used2 = _used_tolerance_keys(CASE_MODULES)
     assert used2 - configured2 == set(), "lab cases use tolerances missing from the default configuration"
     assert configured2 - used2 == set(), "default configuration holds analyzer tolerances no case uses"
+    # M2.2: the candidate 5.0.0 (pinned by the LAB-SP cases) holds exactly the tolerances of all cases
+    configured5 = set(config.load("5.0.0").get("analyzer_tolerances", "values"))
+    used5 = _used_tolerance_keys(CASE_MODULES + M2_2_MODULES)
+    assert used5 - configured5 == set(), "lab cases use tolerances missing from configuration 5.0.0"
+    assert configured5 - used5 == set(), "configuration 5.0.0 holds analyzer tolerances no case uses"
 
 
 def test_no_numeric_tolerance_literals_remain_in_lab_cases():
     """Every non-exact lab tolerance bound must come from the configuration
     (fixtures that test the policy engine with defective thresholds excepted)."""
     offenders = []
-    for name in CASE_MODULES:
+    for name in CASE_MODULES + M2_2_MODULES:
         tree = ast.parse((REPO / "src" / "dsp_lab" / "runner" / name).read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "T" \

@@ -1067,3 +1067,7 @@ def tfn_absent_peak() -> CaseBody:
                      0, "samples")]
     return CaseBody({"captures": "silent (all zeros); identity control", "fs": FS}, checks, {"x": x},
                     measurements=meas)
+
+
+# M2.2 secondary paths and residual echoes (LAB-SP-*), pinned to configuration 5.0.0
+from dsp_lab.runner import cases_m2_2 as _cases_m2_2  # noqa: E402,F401

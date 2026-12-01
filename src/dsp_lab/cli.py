@@ -199,6 +199,21 @@ def cmd_latency(args: argparse.Namespace, argv: list[str]) -> int:
     return report["summary"]["exit_code"]
 
 
+def _declared_path(text: str) -> dict[str, Any]:
+    """NAME=DELAY[:TOLERANCE] (samples, relative to the main arrival; negative = earlier)."""
+    try:
+        name, rest = text.split("=", 1)
+        delay, _, tol = rest.partition(":")
+        out: dict[str, Any] = {"name": name.strip(), "relative_delay_samples": float(delay)}
+        if tol:
+            out["tolerance_samples"] = float(tol)
+        if not name.strip():
+            raise ValueError
+        return out
+    except ValueError:
+        raise MeasurementError("BAD_ARGUMENT", f"--declared-path {text!r}: expected NAME=DELAY[:TOLERANCE]") from None
+
+
 def cmd_transfer(args: argparse.Namespace, argv: list[str]) -> int:
     from dsp_lab.io import read_wav
     from dsp_lab.reporting.report import build_report, utc_now
@@ -211,9 +226,11 @@ def cmd_transfer(args: argparse.Namespace, argv: list[str]) -> int:
         raise MeasurementError("BAD_ARGUMENT", "--level-stimulus and --level-capture must be given together")
     out = Path(args.out_dir) if args.out_dir else (Path(args.json).parent if args.json else None)
     stem = Path(args.json).stem if args.json else "transfer"
+    declared = [_declared_path(v) for v in (args.declared_path or [])]
     results = analyse_transfer(stim, cap, mode=args.mode, channel=args.channel, period=args.period,
                                beta=args.beta, group_delay_method=args.group_delay_method,
-                               sweep_harmonics=args.sweep_harmonics, out_dir=out, stem=stem, **opt)
+                               sweep_harmonics=args.sweep_harmonics, secondary_paths=args.secondary_paths,
+                               declared_paths=declared or None, out_dir=out, stem=stem, **opt)
     inputs = {"stimulus": _file_input(stim), "capture": _file_input(cap)}
     inputs.update({k: _file_input(v) for k, v in opt.items() if v is not None})
     report = build_report("analyse", results, argv=argv, started_utc=started, inputs=inputs)
@@ -363,6 +380,11 @@ def build_parser() -> argparse.ArgumentParser:
     tr.add_argument("--beta", type=_nonneg_float,
                     help="deconvolution regularisation (default: configuration method_defaults.transfer)")
     tr.add_argument("--group-delay-method", choices=["phase-difference", "ir-ramp"])
+    tr.add_argument("--secondary-paths", action="store_true",
+                    help="M2.2: detect and classify secondary arrivals (echoes, parallel paths) in the impulse "
+                         "response; needs --config 5.0.0 (candidate) or later")
+    tr.add_argument("--declared-path", action="append", metavar="NAME=DELAY[:TOL]",
+                    help="expected parallel path, delay in samples relative to the main arrival (repeatable)")
     tr.add_argument("--out-dir", help="write transfer.json, transfer.html and the .npy arrays here")
     tr.add_argument("--json")
     tr.add_argument("--html")

@@ -141,6 +141,25 @@ REQUIRED_FROM_MAJOR: dict[int, dict[tuple[str, ...], Any]] = {
         ("measurement_validity", "transfer", "max_ir_ramp_wrap_sensitivity_samples"): _in(0.0, 1.0e6),
         ("analyzer_tolerances", "values", "gd_absolute_numerical_accuracy_samples"): _in(0.0, 1.0, lo_open=True),
     },
+    5: {  # M2.2 secondary paths and residual echoes (candidate; owner approval of the final values pending)
+        ("measurement_validity", "secondary_paths", "false_alarm_probability"): _in(0.0, 0.5, lo_open=True),
+        ("measurement_validity", "secondary_paths", "kernel_model_margin_db"): _in(-200.0, 0.0),
+        ("measurement_validity", "secondary_paths", "numerical_floor_rel"): _in(0.0, 1e-3, lo_open=True),
+        ("measurement_validity", "secondary_paths", "ringing_regrowth_margin_db"): _in(0.0, 60.0),
+        ("measurement_validity", "secondary_paths", "ringing_continuation_margin_db"): _in(0.0, 60.0),
+        ("measurement_validity", "secondary_paths", "min_arrival_shape_fraction"): _in(0.0, 1.0, lo_open=True),
+        ("measurement_validity", "secondary_paths", "min_quiet_fraction"): _in(0.0, 0.5, lo_open=True),
+        ("measurement_validity", "secondary_paths", "noise_scale_upper_k"): _in(0.0, 10.0),
+        ("method_defaults", "secondary_paths", "max_components"): _int_in(1, 4096),
+        ("method_defaults", "secondary_paths", "cluster_gap_samples"): _int_in(0, 1024),
+        ("method_defaults", "secondary_paths", "declared_path_tolerance_samples"): _in(0.0, 1e6),
+        ("method_defaults", "secondary_paths", "max_noise_passes"): _int_in(1, 32),
+        ("analyzer_tolerances", "values", "arrival_delay_numerical_samples"): _in(0.0, 1.0, lo_open=True),
+        ("analyzer_tolerances", "values", "arrival_amplitude_numerical_rel"): _in(0.0, 1.0, lo_open=True),
+        ("analyzer_tolerances", "values", "ringing_energy_rel"): _in(0.0, 1.0, lo_open=True),
+        ("analyzer_tolerances", "values", "ringing_decay_rel"): _in(0.0, 1.0, lo_open=True),
+        ("analyzer_tolerances", "values", "detection_test_alpha"): _in(0.0, 0.5, lo_open=True),
+    },
 }
 
 
