@@ -1074,11 +1074,23 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
         if not which:
             return R
         wt = (mk.fit_w if wvec is None else wvec) / n
+        cache: dict[tuple[type, float], np.ndarray] = {}
+
+        def Sc(d: float) -> np.ndarray:
+            """S(d), reused within this refinement (performance: the spectra of an accepted step are those of the
+            next Jacobian; identical values)."""
+            key = (type(d), d)
+            v = cache.get(key)
+            if v is None:
+                v = S(d)
+                if len(cache) < 512:
+                    cache[key] = v
+            return v
 
         def contrib(params: list[list[float]]) -> np.ndarray:
             out = np.zeros_like(R)
             for a, d in params:
-                out = out + a * S(d)
+                out = out + a * Sc(d)
             return out
 
         cur = [list(cs[j]) for j in which]
@@ -1088,7 +1100,7 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             cols = []
             kinds = []
             for gi, (a, d) in enumerate(cur):
-                Sd = S(d)
+                Sd = Sc(d)
                 cols.append(Sd)
                 kinds.append((gi, 0))
                 if not isinstance(d, int):

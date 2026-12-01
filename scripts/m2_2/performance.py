@@ -5,8 +5,8 @@ For each representative and worst-case response it records:
 - wall time (median of 3 runs) and peak Python heap (tracemalloc) of one analysis;
 - the FFT size and the number of modelled components, clusters and dense clusters;
 - the noise passes (the outer convergence loop) and the measured-mismatch windows using the dense-region fallback.
-It records them for the revision-1 rule (fixed_margin) and for the measured mismatch, on identical inputs. No
-dependency is added.
+It records them for revision 1 (fixed margin), revision 2 (measured mismatch) and revision 3 (measured mismatch,
+noise-weighted final refinement, symmetric-mirror rule), on identical inputs. No dependency is added.
 
   python scripts/m2_2/performance.py --out results/m2.2/cycle2/performance.json
 """
@@ -49,6 +49,13 @@ def cases():
     yield "sweep 10 kHz, high-Q peaking Q 30", "sweep", lambda s: P.iir_filter(b, a, s), 10000.0
     yield "sweep 10 kHz, linear-phase FIR 81 taps", "sweep", lambda s: P.fir_filter(P.hann_windowed_sinc(81, 0.3), s), 10000.0
     yield "sweep 2.5 kHz, dispersive echo", "sweep", lambda s: s + 0.5 * P.fir_filter([0.5, 0.3, 0.15, 0.05], P.delay(s, 300)), 2500.0
+    yield "sweep 10 kHz, coloured noise with a white reference (misestimated)", "misestimated", lambda s: P.echoes(s, [(300, 0.003)]), 10000.0
+
+
+TERMS = {"rev1": dict(kernel_model_term="fixed_margin"),
+         "rev2": dict(kernel_model_term="measured_mismatch"),
+         "rev3": dict(kernel_model_term="measured_mismatch", arrival_fit_weighting="noise_weighted",
+                      paired_response_rule="symmetric_mirror")}
 
 
 def measure(mode, dev, f2, term):
@@ -58,10 +65,19 @@ def measure(mode, dev, f2, term):
         y = dev(x) + DS.noise(rng, DS.L, 1e-4, "white")
         ref = DS.noise(rng, DS.L, 1e-4, "white")
         ir = impulse.direct_impulse(x, y, DS.FS, noise=ref, strict=False)
-        run = lambda: S.analyse(ir, noise=ref, kernel_model_term=term)      # noqa: E731
+        run = lambda: S.analyse(ir, noise=ref, **TERMS[term])               # noqa: E731
+    elif mode == "misestimated":
+        from scipy.signal import lfilter
+        x = DS.sweep_stimulus(f2)
+        xp = np.concatenate([x, np.zeros(DS.SW_PAD)])
+        e = lfilter([1.0], [1.0, -0.8], rng.standard_normal(xp.size + 1024))[1024:] * 0.6
+        y = dev(xp) + 1e-4 * e
+        est = DS.transfer.estimate_aperiodic(x, y, DS.FS, noise=1e-4 * rng.standard_normal(xp.size), strict=False)
+        ir = impulse.deconvolve(est, beta=1e-3)
+        run = lambda: S.analyse(ir, est, **TERMS[term])                     # noqa: E731
     else:
         ir, est = DS.capture_sweep(dev, rng, 1e-4, "white", f2=f2)
-        run = lambda: S.analyse(ir, est, kernel_model_term=term)            # noqa: E731
+        run = lambda: S.analyse(ir, est, **TERMS[term])                     # noqa: E731
     times = []
     for _ in range(3):
         t0 = time.perf_counter()
@@ -90,16 +106,16 @@ def main(argv=None) -> int:
     with config.use(config.load("6.0.0")):
         for name, mode, dev, f2 in cases():
             row = {"case": name}
-            for term in ("fixed_margin", "measured_mismatch"):
+            for term in TERMS:
                 row[term] = measure(mode, dev, f2, term)
             rows.append(row)
-            print(name, {t: round(row[t]["seconds_median"], 3) for t in ("fixed_margin", "measured_mismatch")})
-    worst = max(rows, key=lambda r: r["measured_mismatch"]["seconds_median"])
+            print(name, {t: round(row[t]["seconds_median"], 3) for t in TERMS}, flush=True)
+    worst = max(rows, key=lambda r: r["rev3"]["seconds_median"])
     out = {"purpose": __doc__.splitlines()[0],
            "commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
            "python": sys.version.split()[0], "numpy": np.__version__, "machine": platform.machine(),
            "platform": platform.platform(), "rows": rows,
-           "worst_case_measured": {"case": worst["case"], **worst["measured_mismatch"]}}
+           "worst_case_rev3": {"case": worst["case"], **worst["rev3"]}}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     return 0
