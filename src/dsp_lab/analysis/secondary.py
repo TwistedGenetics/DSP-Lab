@@ -798,6 +798,7 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
         lobe[np.arange(-hw - 1, hw + 2) % n] = True
         env_k = [np.where(lobe, e, 0.0) for e in env_k]
     mm_scale = {"underestimate": 0.1, "overestimate": 10.0}.get(variant or "", 1.0)
+    basis_cache: dict[tuple[float, int], tuple[np.ndarray, np.ndarray | None]] = {}
     own_lobe = np.arange(-hw, hw + 1)
 
     def mismatch_one(i: int, cs: list[list[float]], r: np.ndarray, sig: np.ndarray) -> tuple[np.ndarray, dict]:
@@ -828,10 +829,23 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
         for j, (aj, dj) in enumerate(cs):
             if j != i and abs(aj) <= abs(a) and _cdist(dj, d, n, circ) <= reach:
                 e += aj * mk.local(dj, t)
-        B = np.stack([np.fft.irfft(mk.derivative(float(d), k), n)[tm] for k in range(_MISMATCH_ORDERS)], axis=1)
+        key = (float(d), c)
+        cached = basis_cache.get(key)
+        if cached is None:        # the basis depends on the delay only (performance: identical values, review s.12)
+            B = np.stack([np.fft.irfft(mk.derivative(float(d), k), n)[tm] for k in range(_MISMATCH_ORDERS)],
+                         axis=1)
+            try:
+                G = np.linalg.pinv(B.T @ B)
+            except np.linalg.LinAlgError:
+                G = None
+            cached = (B, G)
+            if len(basis_cache) < 8192:
+                basis_cache[key] = cached
+        B, G = cached
+        if G is None:
+            return np.zeros(n), {"samples": int(t.size), "fit": "failed"}
         try:
             coef = np.linalg.lstsq(B, e, rcond=None)[0]
-            G = np.linalg.pinv(B.T @ B)
         except np.linalg.LinAlgError:
             return np.zeros(n), {"samples": int(t.size), "fit": "failed"}
         sw = float(np.max(sig[tm])) if np.ndim(sig) else float(sig)

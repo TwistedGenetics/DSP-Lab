@@ -1,0 +1,335 @@
+{
+ "purpose": "Performance of impulse.secondary-paths, revision 2 (review document 11, section 12).",
+ "commit": "41432e0bedf4d88fa39a8b6d0e822cea5f82bf4b",
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "machine": "x86_64",
+ "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+ "rows": [
+  {
+   "case": "direct, 4096 samples, one echo",
+   "fixed_margin": {
+    "seconds_median": 0.010309903999768721,
+    "seconds_max": 0.01228991199968732,
+    "peak_heap_mib": 2.7459325790405273,
+    "n_fft": 8192,
+    "modelled_arrivals": 2,
+    "clusters": 2,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 0,
+    "mismatch_fallback_windows": 0,
+    "detections": 1
+   },
+   "measured_mismatch": {
+    "seconds_median": 0.025828619999629154,
+    "seconds_max": 0.026059955000164337,
+    "peak_heap_mib": 2.9379796981811523,
+    "n_fft": 8192,
+    "modelled_arrivals": 2,
+    "clusters": 2,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 2,
+    "mismatch_fallback_windows": 0,
+    "detections": 1
+   }
+  },
+  {
+   "case": "direct, dense (30 echoes)",
+   "fixed_margin": {
+    "seconds_median": 0.12821818700012955,
+    "seconds_max": 0.12965911100036465,
+    "peak_heap_mib": 9.534839630126953,
+    "n_fft": 8192,
+    "modelled_arrivals": 31,
+    "clusters": 31,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 0,
+    "mismatch_fallback_windows": 0,
+    "detections": 30
+   },
+   "measured_mismatch": {
+    "seconds_median": 1.119904545999816,
+    "seconds_max": 1.1569888610001726,
+    "peak_heap_mib": 11.661881446838379,
+    "n_fft": 8192,
+    "modelled_arrivals": 31,
+    "clusters": 31,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 31,
+    "mismatch_fallback_windows": 0,
+    "detections": 30
+   }
+  },
+  {
+   "case": "sweep 1250 Hz, one echo",
+   "fixed_margin": {
+    "seconds_median": 0.0833136020000893,
+    "seconds_max": 0.08404091500051436,
+    "peak_heap_mib": 18.351119995117188,
+    "n_fft": 65536,
+    "modelled_arrivals": 1,
+    "clusters": 10,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 0,
+    "mismatch_fallback_windows": 0,
+    "detections": 0
+   },
+   "measured_mismatch": {
+    "seconds_median": 0.14351247700051317,
+    "seconds_max": 0.14486126500014507,
+    "peak_heap_mib": 19.852359771728516,
+    "n_fft": 65536,
+    "modelled_arrivals": 1,
+    "clusters": 10,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 1,
+    "mismatch_fallback_windows": 0,
+    "detections": 0
+   }
+  },
+  {
+   "case": "sweep 2500 Hz, one echo",
+   "fixed_margin": {
+    "seconds_median": 0.1364669029999277,
+    "seconds_max": 0.13926317100049346,
+    "peak_heap_mib": 23.102886199951172,
+    "n_fft": 65536,
+    "modelled_arrivals": 2,
+    "clusters": 2,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 0,
+    "mismatch_fallback_windows": 0,
+    "detections": 1
+   },
+   "measured_mismatch": {
+    "seconds_median": 0.26198413299971435,
+    "seconds_max": 0.2643592220001665,
+    "peak_heap_mib": 24.60366439819336,
+    "n_fft": 65536,
+    "modelled_arrivals": 2,
+    "clusters": 2,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 2,
+    "mismatch_fallback_windows": 0,
+    "detections": 1
+   }
+  },
+  {
+   "case": "sweep 10000 Hz, one echo",
+   "fixed_margin": {
+    "seconds_median": 0.13420107399997505,
+    "seconds_max": 0.13605335900047066,
+    "peak_heap_mib": 23.475282669067383,
+    "n_fft": 65536,
+    "modelled_arrivals": 2,
+    "clusters": 2,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 0,
+    "mismatch_fallback_windows": 0,
+    "detections": 1
+   },
+   "measured_mismatch": {
+    "seconds_median": 0.26478736300032324,
+    "seconds_max": 0.26690104299996165,
+    "peak_heap_mib": 24.976024627685547,
+    "n_fft": 65536,
+    "modelled_arrivals": 2,
+    "clusters": 2,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 2,
+    "mismatch_fallback_windows": 0,
+    "detections": 1
+   }
+  },
+  {
+   "case": "sweep 20000 Hz, one echo",
+   "fixed_margin": {
+    "seconds_median": 0.12940085500031273,
+    "seconds_max": 0.13285788700068224,
+    "peak_heap_mib": 20.779951095581055,
+    "n_fft": 65536,
+    "modelled_arrivals": 2,
+    "clusters": 2,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 0,
+    "mismatch_fallback_windows": 0,
+    "detections": 1
+   },
+   "measured_mismatch": {
+    "seconds_median": 0.2589327369996681,
+    "seconds_max": 0.2614864030001627,
+    "peak_heap_mib": 23.28224277496338,
+    "n_fft": 65536,
+    "modelled_arrivals": 2,
+    "clusters": 2,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 2,
+    "mismatch_fallback_windows": 0,
+    "detections": 1
+   }
+  },
+  {
+   "case": "sweep 10 kHz, dense (30 echoes)",
+   "fixed_margin": {
+    "seconds_median": 1.0344498290005504,
+    "seconds_max": 1.0486432779998722,
+    "peak_heap_mib": 59.010183334350586,
+    "n_fft": 65536,
+    "modelled_arrivals": 0,
+    "clusters": 39,
+    "dense_clusters": 1,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 0,
+    "mismatch_fallback_windows": 0,
+    "detections": 0
+   },
+   "measured_mismatch": {
+    "seconds_median": 7.422176821999528,
+    "seconds_max": 7.7132491149995985,
+    "peak_heap_mib": 114.60333633422852,
+    "n_fft": 65536,
+    "modelled_arrivals": 18,
+    "clusters": 306,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 18,
+    "mismatch_fallback_windows": 18,
+    "detections": 5
+   }
+  },
+  {
+   "case": "sweep 10 kHz, high-Q peaking Q 30",
+   "fixed_margin": {
+    "seconds_median": 1.0254662099996494,
+    "seconds_max": 1.1275459839998803,
+    "peak_heap_mib": 58.98613452911377,
+    "n_fft": 65536,
+    "modelled_arrivals": 1,
+    "clusters": 7,
+    "dense_clusters": 1,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 0,
+    "mismatch_fallback_windows": 0,
+    "detections": 0
+   },
+   "measured_mismatch": {
+    "seconds_median": 77.4384757150001,
+    "seconds_max": 78.34666549399935,
+    "peak_heap_mib": 77.11171054840088,
+    "n_fft": 65536,
+    "modelled_arrivals": 9,
+    "clusters": 21,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": true,
+    "mismatch_windows": 9,
+    "mismatch_fallback_windows": 9,
+    "detections": 0
+   }
+  },
+  {
+   "case": "sweep 10 kHz, linear-phase FIR 81 taps",
+   "fixed_margin": {
+    "seconds_median": 0.10688342100002046,
+    "seconds_max": 0.11521579100008239,
+    "peak_heap_mib": 18.78584861755371,
+    "n_fft": 65536,
+    "modelled_arrivals": 1,
+    "clusters": 1,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 0,
+    "mismatch_fallback_windows": 0,
+    "detections": 0
+   },
+   "measured_mismatch": {
+    "seconds_median": 0.15755351400002837,
+    "seconds_max": 0.16069614000116417,
+    "peak_heap_mib": 20.287328720092773,
+    "n_fft": 65536,
+    "modelled_arrivals": 1,
+    "clusters": 1,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 1,
+    "mismatch_fallback_windows": 0,
+    "detections": 0
+   }
+  },
+  {
+   "case": "sweep 2.5 kHz, dispersive echo",
+   "fixed_margin": {
+    "seconds_median": 0.14568928600056097,
+    "seconds_max": 0.15220647400019516,
+    "peak_heap_mib": 23.10299587249756,
+    "n_fft": 65536,
+    "modelled_arrivals": 2,
+    "clusters": 18,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 0,
+    "mismatch_fallback_windows": 0,
+    "detections": 1
+   },
+   "measured_mismatch": {
+    "seconds_median": 0.2814897400003247,
+    "seconds_max": 0.28438660799838544,
+    "peak_heap_mib": 24.603883743286133,
+    "n_fft": 65536,
+    "modelled_arrivals": 2,
+    "clusters": 7,
+    "dense_clusters": 0,
+    "noise_passes": 1,
+    "component_limit_reached": false,
+    "mismatch_windows": 2,
+    "mismatch_fallback_windows": 0,
+    "detections": 1
+   }
+  }
+ ],
+ "worst_case_measured": {
+  "case": "sweep 10 kHz, high-Q peaking Q 30",
+  "seconds_median": 77.4384757150001,
+  "seconds_max": 78.34666549399935,
+  "peak_heap_mib": 77.11171054840088,
+  "n_fft": 65536,
+  "modelled_arrivals": 9,
+  "clusters": 21,
+  "dense_clusters": 0,
+  "noise_passes": 1,
+  "component_limit_reached": true,
+  "mismatch_windows": 9,
+  "mismatch_fallback_windows": 9,
+  "detections": 0
+ }
+}
