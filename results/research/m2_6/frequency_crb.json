@@ -1,0 +1,193 @@
+{
+  "claims": [
+    "V-CRB-1",
+    "V-CRB-2",
+    "V-CRB-3",
+    "V-CRB-4"
+  ],
+  "seed_label": "DSP-LAB M2.6 research frequency-CRB exploratory (not pre-registered)",
+  "seed_root": 8688658170942165211,
+  "seed_status": "exploratory research root; spent; must be refused by pre-registered M2.6 statistics",
+  "estimator": "harmonic NLS: 21-point grid over +-0.5 bin around the nominal f0, then bounded Brent (xatol 1e-7 bin); linear parameters by least squares; written independently of dsp_lab.analysis",
+  "rows": [
+    {
+      "model": "single_tone",
+      "harmonics": 1,
+      "weighting": "none",
+      "trials": 300,
+      "f0_hz": 441.3,
+      "fs_hz": 48000.0,
+      "N": 4096,
+      "sigma": 0.07071067811865475,
+      "amplitudes": [
+        1.0
+      ],
+      "crb_std_hz_exact_mean": 0.010096440275152779,
+      "crb_std_hz_asymptotic": 0.010095133884021135,
+      "crb_exact_over_asymptotic": 1.0001294080045546,
+      "predicted_std_hz_of_estimator": 0.010096440275152779,
+      "empirical_std_hz": 0.009943674547555669,
+      "empirical_mean_error_hz": 0.00043463240040371903,
+      "variance_ratio_empirical_over_crb": 0.9699676319754122,
+      "variance_ratio_empirical_over_crb_95ci": [
+        0.8314937805547619,
+        1.1463596006426724
+      ],
+      "variance_ratio_empirical_over_predicted": 0.9699676319754122,
+      "variance_ratio_empirical_over_predicted_95ci": [
+        0.8314937805547619,
+        1.1463596006426724
+      ],
+      "standardised_error_std": 0.9850261450253978,
+      "coverage_95_plug_in": 0.9533333333333334,
+      "coverage_clopper_pearson_95": [
+        0.9229401618936413,
+        0.974255350532769
+      ],
+      "empirical_std_cents": 0.039009354066546216,
+      "crb_std_cents": 0.03960865891392119
+    },
+    {
+      "model": "single_tone",
+      "harmonics": 1,
+      "weighting": "hann",
+      "trials": 300,
+      "f0_hz": 441.3,
+      "fs_hz": 48000.0,
+      "N": 4096,
+      "sigma": 0.07071067811865475,
+      "amplitudes": [
+        1.0
+      ],
+      "crb_std_hz_exact_mean": 0.010094887235792731,
+      "crb_std_hz_asymptotic": 0.010095133884021135,
+      "crb_exact_over_asymptotic": 0.9999755676119566,
+      "predicted_std_hz_of_estimator": 0.015451795630486181,
+      "empirical_std_hz": 0.0162292604617185,
+      "empirical_mean_error_hz": -0.0016797138500781253,
+      "variance_ratio_empirical_over_crb": 2.584607001198827,
+      "variance_ratio_empirical_over_crb_95ci": [
+        2.2156251155498308,
+        3.054626723655093
+      ],
+      "variance_ratio_empirical_over_predicted": 1.1031626506531955,
+      "variance_ratio_empirical_over_predicted_95ci": [
+        0.9456737036578655,
+        1.303776594143882
+      ],
+      "standardised_error_std": 1.0503156170303614,
+      "coverage_95_plug_in": 0.9366666666666666,
+      "coverage_clopper_pearson_95": [
+        0.9028618033928799,
+        0.961441980171624
+      ],
+      "empirical_std_cents": 0.06366790913777459,
+      "crb_std_cents": 0.03960256629071779
+    },
+    {
+      "model": "harmonic_8",
+      "harmonics": 8,
+      "weighting": "none",
+      "trials": 300,
+      "f0_hz": 441.3,
+      "fs_hz": 48000.0,
+      "N": 4096,
+      "sigma": 0.07071067811865475,
+      "amplitudes": [
+        1.0,
+        0.5,
+        0.3333333333333333,
+        0.25,
+        0.2,
+        0.16666666666666666,
+        0.14285714285714285,
+        0.125
+      ],
+      "crb_std_hz_exact_mean": 0.0035693798668640403,
+      "crb_std_hz_asymptotic": 0.003569168813188717,
+      "crb_exact_over_asymptotic": 1.0000591324440984,
+      "predicted_std_hz_of_estimator": 0.0035693798668640403,
+      "empirical_std_hz": 0.0036797029722063553,
+      "empirical_mean_error_hz": 0.0002935170452514058,
+      "variance_ratio_empirical_over_crb": 1.0627717159846413,
+      "variance_ratio_empirical_over_crb_95ci": [
+        0.9110490318022711,
+        1.2560404283071627
+      ],
+      "variance_ratio_empirical_over_predicted": 1.0627717159846413,
+      "variance_ratio_empirical_over_predicted_95ci": [
+        0.9110490318022711,
+        1.2560404283071627
+      ],
+      "standardised_error_std": 1.0304082304353013,
+      "coverage_95_plug_in": 0.9433333333333334,
+      "coverage_clopper_pearson_95": [
+        0.910819595565837,
+        0.9666466884833154
+      ],
+      "empirical_std_cents": 0.014435592739487392,
+      "crb_std_cents": 0.014002791660023547
+    },
+    {
+      "model": "harmonic_8",
+      "harmonics": 8,
+      "weighting": "hann",
+      "trials": 300,
+      "f0_hz": 441.3,
+      "fs_hz": 48000.0,
+      "N": 4096,
+      "sigma": 0.07071067811865475,
+      "amplitudes": [
+        1.0,
+        0.5,
+        0.3333333333333333,
+        0.25,
+        0.2,
+        0.16666666666666666,
+        0.14285714285714285,
+        0.125
+      ],
+      "crb_std_hz_exact_mean": 0.003568350448858445,
+      "crb_std_hz_asymptotic": 0.003569168813188717,
+      "crb_exact_over_asymptotic": 0.9997707129101744,
+      "predicted_std_hz_of_estimator": 0.005463035592283709,
+      "empirical_std_hz": 0.005418336427760326,
+      "empirical_mean_error_hz": -0.00039825330359235525,
+      "variance_ratio_empirical_over_crb": 2.3056688609683604,
+      "variance_ratio_empirical_over_crb_95ci": [
+        1.9765085500941457,
+        2.7249627178702975
+      ],
+      "variance_ratio_empirical_over_predicted": 0.9837027246098605,
+      "variance_ratio_empirical_over_predicted_95ci": [
+        0.8432680333487735,
+        1.1625924673777717
+      ],
+      "standardised_error_std": 0.9918173787590794,
+      "coverage_95_plug_in": 0.9466666666666667,
+      "coverage_clopper_pearson_95": [
+        0.9148332350904858,
+        0.9692116802265219
+      ],
+      "empirical_std_cents": 0.0212563075301097,
+      "crb_std_cents": 0.013998753220182148
+    }
+  ],
+  "provenance": {
+    "script": "scripts/research/m2_6/frequency_crb.py",
+    "script_sha256": "1de678b58a7abf57e28fd8dab8c34d0d3ba9231bf92f80e4bd2ced0a00cef6e5",
+    "common_sha256": "508ef5c7c74a4ec11fc32f570ddcfc906a3a32fadc3850a8a84630b9997cb662",
+    "command": "python scripts/research/m2_6/frequency_crb.py",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-x86_64",
+    "git_head": "4d9e57a7787079c3f34e0a41c2918996e79626b1",
+    "git_branch": "research/m2.6-oscillator",
+    "worktree_clean": false,
+    "omp_num_threads": "1",
+    "utc_finished": "2026-12-01T23:00:54+00:00",
+    "wall_time_s": 31.664,
+    "note": "research verification evidence only; not a lab case, not calibration or held-out data"
+  }
+}
