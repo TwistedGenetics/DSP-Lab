@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.17, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/runner/work/DSP-Lab/DSP-Lab
+configfile: pyproject.toml
+testpaths: tests
+collected 838 items
+
+tests/analytic/test_band_power_edges.py ................................ [  3%]
+..                                                                       [  4%]
+tests/analytic/test_band_power_endpoints.py ............................ [  7%]
+...............................                                          [ 11%]
+tests/analytic/test_fundamental_inference.py ........................... [ 14%]
+......................                                                   [ 16%]
+tests/analytic/test_lab_registry_analytic.py ........................... [ 20%]
+........................................................................ [ 28%]
+..                                                                       [ 28%]
+tests/analytic/test_measurement_config.py .............................. [ 32%]
+.............................................                            [ 37%]
+tests/analytic/test_reference_independence.py .                          [ 38%]
+tests/analytic/test_reference_selfcheck.py ............                  [ 39%]
+tests/analytic/test_thd_order_limit.py ...........                       [ 40%]
+tests/analytic/test_transfer_reference.py .............................. [ 44%]
+.                                                                        [ 44%]
+tests/integration/test_cli.py ..............                             [ 46%]
+tests/integration/test_compare_platforms.py ............................ [ 49%]
+...................                                                      [ 51%]
+tests/integration/test_compare_platforms_method_metadata.py ............ [ 53%]
+............                                                             [ 54%]
+tests/integration/test_config_cli.py .....                               [ 55%]
+tests/integration/test_dependency_locks.py .........                     [ 56%]
+tests/integration/test_dsp_id_audit.py ...                               [ 56%]
+tests/integration/test_exit_codes.py .............................       [ 60%]
+tests/integration/test_io_and_signals.py .......                         [ 60%]
+tests/integration/test_m2_1_baseline.py ......                           [ 61%]
+tests/integration/test_transfer_cli.py ......                            [ 62%]
+tests/integration/test_transfer_cli_corrective.py ...................... [ 65%]
+....                                                                     [ 65%]
+tests/negative/test_analyzer_mutations.py ..........................     [ 68%]
+tests/negative/test_corrective_mutations.py ...............              [ 70%]
+tests/negative/test_defective_signals.py ..........................      [ 73%]
+tests/negative/test_e2_e3_thresholds.py ...................              [ 75%]
+tests/negative/test_final_corrections.py ..............................  [ 79%]
+tests/negative/test_fit_conditioning.py ..............                   [ 81%]
+tests/negative/test_lab_registry_negative.py ........................... [ 84%]
+....................                                                     [ 86%]
+tests/negative/test_latency_validity.py ..............................   [ 90%]
+tests/negative/test_m2_1_maintenance.py ...............                  [ 92%]
+tests/negative/test_secondary_paths.py ................................  [ 95%]
+tests/negative/test_secondary_paths_rev2.py .........                    [ 96%]
+tests/negative/test_transfer_mutations.py ..........................     [100%]
+
+- generated xml file: /home/runner/work/DSP-Lab/DSP-Lab/results/m1/linux-x86_64/pytest-junit.xml -
+======================= 838 passed in 307.05s (0:05:07) ========================
