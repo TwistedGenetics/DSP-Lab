@@ -164,7 +164,7 @@ The frozen implementation was not modified.
 
 The policy records hardware, interpreter, libraries, workers, capture lengths, bins and peak heap memory (3–371 MiB).
 
-The guard (`src/dsp_lab/runner/runtime_guard.py`) returns either the complete result, identical to a direct run, or a visible `timeout` or `error` with no result. It has been checked under fork and spawn.
+The guard (`src/dsp_lab/runner/runtime_guard.py`) returns either the complete result or a visible `timeout` or `error` with no result. It has been checked under fork and spawn. The result has the same outcome as a direct run, with arrays equal to rounding. It is not bit-identical: on macOS ARM64 the child process's residual differed at rounding level (LIM-98, §9).
 
 **Retention** (`docs/governance/EVIDENCE_RETENTION_POLICY.md`).
 - **Tier 1** (git): commits, hashes, generator specifications, seeds, truth, digests, criteria, summaries, failed-case metadata, reproduction.

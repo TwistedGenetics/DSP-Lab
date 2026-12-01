@@ -33,12 +33,12 @@ Per-case timings and peak heap are in the `rows` of `results/m2.2/cycle3/perform
 The guard sits at the orchestration layer, in `src/dsp_lab/runner/runtime_guard.py`; it is not part of the analyser.
 
 - **How it runs.** One measurement runs in a child process with a wall-clock budget. The default budget is the 60 s safeguard.
-- **Outcome.** The complete result is returned unchanged. Otherwise the run is reported as `timeout` or `error`, with no result.
+- **Outcome.** The child process's complete result is returned. Otherwise the run is reported as `timeout` or `error`, with no result. The child computes the same outcome as a direct run. Its arrays agree to rounding, not necessarily bit for bit, because NumPy SIMD reductions can round differently for differently aligned arrays (macOS ARM64, CI run 46755003723; LIM-98).
 - **No silent fallback.** The analyser never reads the clock, so no wall-clock-dependent result can arise. There is no partial or fallback result.
 
 Tests in `tests/integration/test_runtime_guard.py`:
 - **LAB-RT-001:** a run over budget gives a visible timeout and no result.
-- **LAB-RT-002:** the guarded result is identical to the direct result for budgets of 60 s and 600 s.
+- **LAB-RT-002:** for budgets of 60 s and 600 s, the guarded result has the same classes, trust and arrivals as the direct result. Arrays and estimates agree within 10⁻⁹ (relative).
 - **LAB-RT-003:** errors are reported, not swallowed.
 - **LAB-RT-004:** the budgets are as listed above.
 

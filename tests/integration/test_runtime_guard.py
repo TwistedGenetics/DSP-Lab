@@ -1,5 +1,5 @@
-"""Orchestration-layer runtime guard (review document 13 section 8): complete result or a visible timeout, never a
-different result."""
+"""Orchestration-layer runtime guard (review document 13 section 8): the complete result (same outcome as a direct
+run) or a visible timeout; never a partial or budget-dependent result."""
 from __future__ import annotations
 
 import json
@@ -31,9 +31,17 @@ def test_budget_exceeded_is_a_visible_timeout_without_result():
     assert g.as_record()["status"] == "timeout"
 
 
-def test_guarded_result_is_identical_to_the_direct_result_for_any_budget():
-    """LAB-RT-002: the guard returns the complete analysis, identical to the direct call, whatever the budget (no
-    wall-clock-dependent difference)."""
+def _max_rel(a: np.ndarray, b: np.ndarray) -> float:
+    scale = max(float(np.max(np.abs(a))), 1e-300)
+    return float(np.max(np.abs(a - b))) / scale
+
+
+def test_guarded_result_equals_the_direct_result_for_any_budget():
+    """LAB-RT-002: the guard returns the complete analysis, with the same outcome as the direct call whatever the
+    budget (no wall-clock-dependent difference): identical classes, trust and arrival count; arrays and estimates
+    equal to rounding. Bitwise identity across processes is NOT asserted: NumPy's SIMD reductions can round
+    differently for differently aligned arrays (macOS ARM64, CI run 46755003723: identical threshold, residual
+    different at rounding level; LIM-98)."""
     ir, est = _capture("fp-03002")
     with config.use(config.load("7.0.0")):
         direct = S.analyse(ir, est)
@@ -41,10 +49,16 @@ def test_guarded_result_is_identical_to_the_direct_result_for_any_budget():
         g = R.run_guarded("dsp_lab.analysis.secondary:analyse", (ir, est), budget_s=budget, config_version="7.0.0")
         assert g.status == R.COMPLETED, g.error
         an = g.result
-        assert np.array_equal(an.threshold, direct.threshold) and np.array_equal(an.residual, direct.residual)
-        assert json.dumps(an.arrivals, sort_keys=True, default=str) == json.dumps(direct.arrivals, sort_keys=True,
-                                                                                  default=str)
-        assert an.components == direct.components
+        assert an.status == direct.status and an.trust["trusted"] == direct.trust["trusted"]
+        assert [(a["interpretation"]["class"], a["trust"]["trusted"]) for a in an.arrivals] == \
+            [(a["interpretation"]["class"], a["trust"]["trusted"]) for a in direct.arrivals]
+        for got, ref in ((an.threshold, direct.threshold), (an.residual, direct.residual)):
+            assert _max_rel(got, ref) <= 1e-9, _max_rel(got, ref)
+        for a, b in zip(an.arrivals, direct.arrivals):
+            assert abs(a["estimate"]["delay_samples"] - b["estimate"]["delay_samples"]) <= 1e-9
+        assert len(an.components) == len(direct.components)
+        for (a1, d1), (a2, d2) in zip(an.components, direct.components):
+            assert abs(a1 - a2) <= 1e-9 * max(abs(a2), 1.0) and abs(d1 - d2) <= 1e-9
 
 
 def test_errors_are_reported_not_swallowed():

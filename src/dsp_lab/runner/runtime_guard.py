@@ -1,9 +1,11 @@
 """Orchestration-layer runtime guard (M2.2 targeted closure, review document 13 section 8).
 
-One measurement runs in a separate process with a wall-clock budget. Either the complete result comes back
-unchanged, or the process is stopped and the run is reported as ``timeout`` with no result. The measurement never
-reads the clock, so the guard cannot make a result differ: it can only withhold it, visibly. No partial or fallback
-result is produced (no wall-clock-dependent silent differences).
+One measurement runs in a separate process with a wall-clock budget. Either the child's complete result comes
+back, or the process is stopped and the run is reported as ``timeout`` with no result. The measurement never reads
+the clock, so the budget cannot change a result: it can only withhold it, visibly. No partial or fallback result is
+produced (no wall-clock-dependent silent differences). The child computes the same outcome as a direct call; its
+arrays agree to rounding, not necessarily bit for bit, because NumPy's SIMD reductions may round differently for
+differently aligned arrays in another process (macOS ARM64; LIM-98).
 
 Provisional budgets (owner-adopted targets, docs/governance/RUNTIME_POLICY.md): median <= 1 s, p99 <= 10 s per
 capture, 60 s safeguard per capture, about 7000 captures in <= 30 min on two cores.
