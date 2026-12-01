@@ -1,0 +1,258 @@
+# TWISTED GENETICS — DSP-LAB
+## Accelerated Parallel Research and Development Programme
+
+### 1. Owner objective
+
+Accelerate DSP-Lab development through parallel research, independent algorithm development, automated testing and efficient computational resource utilisation.
+
+Preserve all existing mathematical, statistical and engineering acceptance requirements.
+
+The objective is to reduce elapsed development time without compromising measurement validity.
+
+### 2. Preserve accepted baselines
+
+Preserve M1, M2.1 and all frozen M2.2 configurations, measurement implementations and evidence.
+
+Complete the currently authorised M2.2 targeted closure programme.
+
+Do not reopen previously accepted milestones without evidence of a material defect.
+
+Do not modify frozen acceptance data.
+
+### 3. Establish parallel development workstreams
+
+Where the development environment supports concurrent agents or sessions, establish independent Git worktrees and controlled branches for:
+
+**Workstream A — M2.2 closure**
+
+Complete the remaining targeted verification, mutation tests, limitation handling and baseline acceptance package.
+
+**Workstream B — M2.3 aliasing**
+
+Prepare the final specification and proceed with production implementation only after the established M2.2 acceptance and M2.3 authorisation checkpoint.
+
+Develop independent analytical references, spectral folding calculations, coherent collision analysis and statistically valid alias measurements.
+
+**Workstream C — M2.4 resampling**
+
+Begin independent specification, research, mathematical references and fixture preparation for:
+
+- Interpolation.
+- Decimation.
+- Polyphase filters.
+- Fractional-delay filters.
+- Sample-rate conversion.
+- Spectral imaging.
+- Passband and stopband errors.
+- Pitch-dependent reconstruction artifacts.
+
+**Workstream D — M2.5 nonlinear DSP**
+
+Begin independent specification and research into:
+
+- Harmonic distortion.
+- Intermodulation distortion.
+- Waveshaping.
+- Saturation.
+- Clipping.
+- Oversampling.
+- Antiderivative antialiasing.
+- Nonlinear measurement validity.
+
+**Workstream E — M2.6 oscillator analysis**
+
+Begin independent specification and research into:
+
+- Oscillator frequency accuracy.
+- Phase accuracy.
+- Harmonic preservation.
+- Band limitation.
+- Wavetable interpolation.
+- Frame morphing.
+- FM and PM synthesis.
+- Modulation discontinuities.
+- Pitch-dependent artifacts.
+- Numerical stability.
+
+**Workstream F — Validation infrastructure**
+
+Develop reusable testing infrastructure, mathematical reference utilities, deterministic fixture generation and performance improvements within authorised scope.
+
+Do not duplicate measurement infrastructure across workstreams.
+
+### 4. Dependency management
+
+Produce a dependency graph identifying:
+
+- Independent mathematical operations.
+- Shared measurement primitives.
+- Required earlier capabilities.
+- Configuration dependencies.
+- Statistical dependencies.
+- Shared source files.
+- Integration order.
+- Actual critical path.
+
+Do not impose an artificial sequential dependency where independent research or reference development can proceed safely.
+
+Where a later measurement depends on an unfinished earlier capability, develop and test its independent components using explicitly identified reference implementations.
+
+Do not represent provisional dependencies as accepted measurement methods.
+
+### 5. Common mathematical contracts
+
+Establish shared contracts for:
+
+- FFT normalisation.
+- Frequency representation.
+- Complex amplitude.
+- Phase conventions.
+- Window functions.
+- Noise estimation.
+- Spectral power.
+- Measurement uncertainty.
+- Validity classification.
+- Reference convergence.
+- Configuration metadata.
+- Units and logarithmic conversions.
+
+Shared-core modifications require coordinated review.
+
+Prevent incompatible mathematical conventions from developing independently.
+
+### 6. Parallel statistical validation
+
+Where practical:
+
+- Distribute independent trials across worker processes.
+- Parallelise independent fixture families.
+- Cache immutable reference calculations.
+- Reuse verified input archives.
+- Separate capture generation from analysis.
+- Preserve deterministic seed assignment.
+- Preserve per-capture provenance.
+- Preserve cross-platform identical-input testing.
+
+Do not compromise reproducibility.
+
+Do not inspect held-out results and subsequently present the same population as fresh independent evidence.
+
+Prevent numerical library thread oversubscription when multiple worker processes are active.
+
+### 7. Computational performance
+
+Profile computational bottlenecks before modifying implementations.
+
+Evaluate:
+
+- NumPy vectorisation.
+- FFT reuse.
+- Cached mathematical bases.
+- Batched calculations.
+- Independent worker processes.
+- Efficient memory usage.
+- Reusable intermediate results.
+- Appropriate BLAS thread configuration.
+- Incremental test execution.
+
+Optimisations must preserve the documented numerical contracts.
+
+Do not relax measurement tolerances merely to obtain faster execution.
+
+### 8. Tiered testing
+
+Use targeted tests during implementation, component suites at workstream checkpoints and complete applicable validation at integration and acceptance checkpoints.
+
+Avoid repeatedly running every unrelated statistical test after minor changes.
+
+Full held-out statistical validation remains mandatory wherever required by the approved measurement specification.
+
+Do not omit final regression testing.
+
+### 9. Heritage DSP protection
+
+The Heritage DSP Protection Policy remains mandatory.
+
+Support distinct measurement profiles for:
+
+- Modern high-fidelity processing.
+- Vintage 8-bit processing.
+- Vintage sampler emulation.
+- Creative character processing.
+
+Do not treat intentional aliasing, quantisation noise, spectral imaging, limited bandwidth or historical hardware inconsistencies as automatic engineering defects.
+
+Keep objective measurement separate from profile-specific acceptance decisions.
+
+### 10. Available local computational hardware
+
+The owner has an available Windows i9 computer with 64 GB RAM.
+
+Prepare an optional local DSP-Lab testing environment for:
+
+- Extended statistical validation.
+- Parallel numerical workloads.
+- Large fixture generation.
+- Mutation testing.
+- Performance benchmarking.
+- Reference archive storage.
+
+Provide reproducible setup and execution instructions.
+
+Benchmark actual scaling at different worker counts.
+
+Do not assume the machine has been configured.
+
+Do not connect a persistent self-hosted runner to a public repository without an independently reviewed security architecture and explicit authorisation.
+
+Continue using GitHub-hosted runners for routine cross-platform validation.
+
+### 11. Engineering governance
+
+Use independent branches or worktrees with clear ownership.
+
+Coordinate changes to shared numerical infrastructure.
+
+Maintain a single integration authority.
+
+Consolidate routine engineering reports.
+
+Reserve formal acceptance reviews for meaningful measurement and integration checkpoints.
+
+Do not stop progress across every workstream because an unrelated milestone is awaiting review.
+
+Production implementation of new measurement milestones requires their appropriate authorisation.
+
+Independent research, specification development and reference preparation may proceed concurrently.
+
+### 12. Revised roadmap
+
+Provide a realistic parallel development schedule containing:
+
+- Available concurrent development capacity.
+- Workstream dependencies.
+- Active engineering effort.
+- Computational testing effort.
+- Estimated elapsed duration.
+- Integration requirements.
+- Required independent review checkpoints.
+
+Compare the proposed schedule with the existing sequential programme.
+
+Do not invent performance improvements or completion estimates.
+
+### 13. Immediate action
+
+Continue the authorised M2.2 closure work.
+
+Prepare the parallel M2.3–M2.6 research and specification programme.
+
+Identify independent development opportunities.
+
+Establish shared mathematical contracts and a coordinated integration strategy.
+
+Begin authorised work rather than returning only another roadmap.
+
+Do not promote unaccepted configurations, merge into main, modify product repositories or begin M3 without approval.
+
+Claude implements. ChatGPT independently verifies. The product owner retains final approval
