@@ -10,7 +10,7 @@ Captures: 100 Hz - f2 faded exponential sweep (detection_statistics.py generator
 Estimators (production, configuration 6.0.0 plus keyword selection):
   rev1   kernel_model_term fixed_margin, uniform fit;
   rev2   measured_mismatch, uniform fit;
-  rev3   measured_mismatch, noise_weighted fit;
+  rev3   the selections of configuration 7.0.0 (noise_weighted estimates, symmetric mirror, bounded search);
   ref    independent capture-domain weighted least squares (scipy least_squares over main and echo amplitude and
          delay, weights from the true noise spectrum), started at the truth: the attainable spread.
 The error of the relative delay is standardised by the full-Fisher bound (all four parameters unknown, true noise
@@ -52,7 +52,8 @@ DS = CRB.DS
 POLE = 0.8
 ESTIMATORS = {"rev1": dict(kernel_model_term="fixed_margin", arrival_fit_weighting="uniform"),
               "rev2": dict(kernel_model_term="measured_mismatch", arrival_fit_weighting="uniform"),
-              "rev3": dict(kernel_model_term="measured_mismatch", arrival_fit_weighting="noise_weighted")}
+              "rev3": dict(kernel_model_term="measured_mismatch", arrival_fit_weighting="noise_weighted",
+                           paired_response_rule="symmetric_mirror", pruned_arrival_reentry="excluded_on_repeat")}
 
 
 def _noise(rng, n, sigma, coloured):
@@ -130,9 +131,10 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--trials", type=int, default=60)
     ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--bands", type=float, nargs="*", default=[1250.0, 2500.0, 5000.0, 10000.0])
     a = ap.parse_args(argv)
     jobs, seed = [], 2026120310
-    for f2 in (1250.0, 2500.0, 5000.0, 10000.0):
+    for f2 in a.bands:
         for d1 in (60, 300):
             for cond in ("white", "coloured", "misestimated"):
                 for _ in range(a.trials):

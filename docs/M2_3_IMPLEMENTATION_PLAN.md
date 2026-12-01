@@ -1,204 +1,396 @@
 # M2.3 implementation plan: aliasing measurement (specification only)
 
-Status: **specification preparation only** (review document 11, §14). No M2.3 source code, lab case or configuration exists or may be written until M2.3 is separately authorised. M2.2 is not finally accepted, and M3 is not authorised. This plan builds on the M2.1 transfer and impulse-response methods and on the M2.2 detection, statistics and governance framework. It does not change them.
+Status: **specification only** (review document 11 §14; revised for review document 12 §14). No M2.3 source code,
+lab case, configuration or fixture generator exists or may be written until M2.3 is separately authorised. M2.2 is not
+finally accepted, and M3 is not authorised. This plan builds on the M2.1 transfer and impulse-response methods and on
+the M2.2 detection, statistics, identical-input and governance framework. It does not change them.
+
+Revision history: revision 1 (review document 11, commit 41432e0). Revision 2 (this text, review document 12 §14):
+the fold direction is the sign of the folded residual, not the parity of the nearest-multiple index; coherent
+collisions with conjugation; the rational-frequency claim corrected and replaced by a derived collision condition and
+a reproducible frequency-selection procedure; reference convergence; detection distributions (Rayleigh, Rice,
+chi-square, F) with covariance; classification levels for unknown devices; complexity corrected; fixture list
+expanded; bibliography re-verified, with established results separated from engineering proposals.
+
+Notation: fs sample rate, N analysis length (samples), f a continuous-time (unfolded) frequency, f0 a fundamental, k
+a harmonic order, m an integer multiple of fs. "**Established**" marks a standard mathematical result with a cited
+source; "**Proposed**" marks an engineering choice of this plan that needs validation before it is relied on;
+"**Verified here**" marks a statement checked numerically in this cycle (script and output recorded in
+`docs/reports/M2_2_CYCLE3_CORRECTIVE_REPORT.md` §11).
 
 ## 1. Scope
 
-M2.3 measures **aliasing**: spectral content that a discrete-time process has folded across the Nyquist frequency fs/2. The goal is to separate that content from components the device intends, and from everything else that can look similar.
+M2.3 measures **aliasing**: spectral content that a discrete-time process has folded across fs/2, and separates it
+from intended components and from everything else that can look similar.
 
-Processes in scope:
-- Nyquist folding of static nonlinearities and of harmonic and inharmonic generators;
-- wavetable oscillators;
-- interpolation (fractional delay, resampling, pitch shifting);
-- FM and PM;
-- waveshaping;
-- oversampling stages and anti-aliasing (decimation) filters;
-- time-varying processes (swept pitch, modulated drive).
+In scope: Nyquist folding of static nonlinearities and of harmonic and inharmonic generators; trivial and band-limited
+oscillators; wavetable oscillators (interpolation, frame morphing, discontinuous transitions); FM and PM including
+feedback FM; waveshaping with and without antialiasing; oversampling stages and their decimation filters; sample-rate
+conversion and spectral imaging; time-varying pitch.
 
-Out of scope for M2.3:
-- perceptual weighting beyond reporting a masking reference (M2.4);
-- product thresholds and their acceptance (M2.6);
-- hardware capture chains: the analogue anti-alias filter of an interface is characterised only as part of the measurement chain;
-- non-audio rates.
+Out of scope (milestone boundaries, review document 12 §15): resampler characterisation as such (M2.4); nonlinear
+system identification beyond the aliasing it produces (M2.5); oscillator quality metrics other than aliasing (M2.6);
+measurement uncertainty budgets beyond the per-measurement confidence intervals defined here (M2.10); product
+thresholds and integration (M3, not authorised). Shared infrastructure (the fold calculator, the line estimator, the
+reference generator) is specified here once and reused, not reimplemented, by those milestones.
 
-## 2. What must be distinguished
+## 2. Folding (review document 12 §14.1)
 
-For a stimulus with known components, every measured spectral line or band is attributed to one of these classes. If no class can be established, the item is reported as **not identifiable**.
+### 2.1 Fold formula and its domain — Established
 
-| Class | Definition | Discriminating evidence |
+A real component cos(2π f t + φ), f ≥ 0, sampled at fs, is indistinguishable from the component at the folded
+residual. Define
+
+- m = round(f / fs) (nearest integer; the tie f = (m + ½) fs is treated in §2.3),
+- r = f − m fs, the **signed residual**, −fs/2 ≤ r ≤ fs/2,
+- f_a = |r| = |f − fs · round(f / fs)|, the observed frequency in [0, fs/2].
+
+This is the formula of review document 12 §14.1. It holds for any f ≥ 0 (every Nyquist zone, not only the first) for
+an ideal sampler (Shannon 1949). For a negative frequency f < 0 of a complex exponential, the same definition gives a
+signed r; for real signals a component at −f is the conjugate of the component at +f and needs no separate entry.
+
+### 2.2 Fold direction under a sweep — Established; correction of revision 1
+
+With f = k f0 and f0 swept, d f_a / d f0 = k · sign(r) wherever r ≠ 0 and |r| ≠ fs/2. The direction is therefore the
+sign of the residual. Equivalently it is the parity of the **Nyquist-zone index** z = floor(2 f / fs) (even z: +k, odd
+z: −k). It is **not** the parity of m = round(f / fs): revision 1 stated "the fold index m and the parity of the fold
+give the direction", which is wrong. Verified here: over 31 133 (f0, k) pairs (801 values of f0 from 1 to 9 kHz,
+k ≤ 39, fs 48 kHz; 106 pairs within 0.001 of a zone width from a zone edge excluded) the parity of round(f / fs)
+disagreed with the measured slope sign 12 814 times; the sign of r and the zone parity disagreed 0 times.
+
+### 2.3 Edge cases — Established
+
+| Case | Condition | Observed | Consequence |
+|---|---|---|---|
+| DC | r = 0 (f = m fs) | a real constant A cos φ | the phase is not observable separately from the amplitude; the slope is undefined (|r| has a corner) |
+| Nyquist | \|r\| = fs/2 (f = (m + ½) fs) | A cos φ · (−1)ⁿ | only the cosine part survives: amplitude and phase are confounded; the sine part is lost entirely (sin(π n) = 0) |
+| Fold boundary | r changes sign | f_a passes through 0 or fs/2 | sweep tracking must not fit a slope across the boundary; it splits the track at the boundary |
+| Even-N DFT | bin N/2 | real | a line at Nyquist is a real coefficient: one degree of freedom (χ²₁, §5) |
+
+Exact boundaries are decided with exact rational arithmetic when f0 / fs is rational (fixtures are defined with
+integer bin numbers, §4), never by floating-point comparison with a tolerance.
+
+### 2.4 Signed representations — Established
+
+For complex (analytic or I/Q) signals the observed frequency is r itself (signed, in [−fs/2, fs/2)); there is no
+folding about 0. The analyser therefore keeps r, not only f_a, for every predicted component: the sign is needed for
+the direction (§2.2) and for the conjugation of collisions (§3).
+
+## 3. Coherent spectral collisions (review document 12 §14.2)
+
+### 3.1 Combination rule — Established
+
+Write a real component as (A/2) e^{jφ} e^{j2πft} + c.c. After sampling, the positive-frequency line at f_a receives
+the complex amplitude s = (A/2) e^{jφ} if r > 0, and its conjugate (A/2) e^{−jφ} if r < 0 (the negative-frequency
+image folds onto f_a). Components that fold to the same observed frequency add as complex numbers:
+
+C(f_a) = Σ_i s_i,   observed line amplitude 2 |C|.
+
+Powers or magnitudes add only in expectation, and only when the phases are independent and uniformly distributed
+(E|C|² = Σ|s_i|²). For deterministic sources (harmonics of one oscillator, sidebands of one FM pair) the phases are
+fixed, so the combination is coherent: |Σ|s_i|| ≥ 2|C| ≥ 0 with every value in between reachable, including exact
+cancellation. Verified here: a component at bin 1000 (r > 0, A 1, φ 0.3) and one at fs − f (r < 0, A 0.7, φ 1.1) gave
+the DFT value 0.63643 − 0.16416 j; the conjugated sum predicts the same to 3 × 10⁻¹³, the power sum predicts a
+magnitude of 0.610 instead of 0.657; equal amplitudes with φ₂ = π − φ₁ cancelled to 6 × 10⁻¹³.
+
+### 3.2 Collision classes
+
+- **Harmonic collisions**: folds of different harmonics k₁, k₂ of one f0 coincide when k₁ ≡ ±k₂ (mod q) for
+  f0/fs = p/q in lowest terms (§4.1).
+- **FM sideband collisions**: sidebands fc + n fm (amplitude J_n(β), Jacobi–Anger, DLMF 10.12) that fold onto each other
+  or onto in-band sidebands; their relative phases are fixed by the Bessel signs ((−1)ⁿ J_n for negative n).
+- **Intended–alias collisions**: a fold landing on an in-band intended component (§4.1, condition p | m).
+- **Alias–alias collisions**: two folds from different zones.
+- **Constructive / destructive interference and phase-dependent cancellation**: consequences of §3.1; a measured line
+  can be smaller than either contribution.
+
+### 3.3 Identifiability — Proposed (rule); Established (counting)
+
+One observed complex line gives two real numbers; k colliding contributions have 2k unknowns (amplitude and phase
+each). A single steady-state measurement therefore cannot separate colliding contributions. They become separable
+only with additional conditions that move them apart: a change of f0 separates contributions whose slopes k · sign(r)
+differ (§2.2); a change of the device's internal phase relation (where the device exposes it) separates them in phase;
+a change of drive level separates contributions with different level dependence. The analyser reports a colliding
+line as "**collision: contributions not separable**" with the list of predicted contributors, and gives the bound
+||s₁| − |s₂|| ≤ |C| ≤ |s₁| + |s₂| when predicted amplitudes are available. It never attributes the full observed level to
+one contributor.
+
+## 4. Rational frequency ratios and frequency selection (review document 12 §14.3)
+
+### 4.1 Collision conditions — Established (derivation here; verified here)
+
+Let f0 / fs = p / q with gcd(p, q) = 1. Then every fold of every harmonic lies on the grid fs / q, and:
+
+1. **Fold onto an intended harmonic.** The fold of harmonic k with nearest multiple m, f_a = |kp − mq| fs / q,
+   coincides with an intended harmonic j f0 = j p fs / q (0 ≤ j f0 ≤ fs/2) if and only if p divides |kp − mq|, that is
+   if and only if **p | m**. (m = 0 is the intended harmonic itself.)
+2. **Fold onto another fold.** Harmonics k₁ ≠ k₂ fold to the same frequency if and only if q | (k₁ − k₂) or
+   q | (k₁ + k₂).
+
+So revision 1's statement that "with rational f0/fs every fold lands on the harmonic grid" is true only for p = 1
+(f0 an integer fraction fs/q). For p > 1 a fold collides with an intended harmonic only when its zone multiple m is a
+multiple of p. Verified here: the rule "collision ⇔ p | m" agreed with a direct check in all 1995 cases (p/q = 1/37,
+3/100, 7/480, 5/96, 11/300; k = 1…399).
+
+### 4.2 Frequency-selection procedure — Proposed (reproducible)
+
+Inputs: fs; capture length N; target fundamental f_target; K_max, the highest harmonic order whose predicted level
+exceeds the measurement floor (from the device model, e.g. 1/k for a sawtooth, or from a reference, §6); the minimum
+bin separation Δ required by the analysis (Δ = 1 for a rectangular-window coherent analysis of steady-state data; at
+least the main-lobe half-width in bins for a windowed analysis); the duration T_settle of the device's start-up
+transient.
+
+1. Use coherent sampling: f0 = c fs / N for an integer c. Every component of the periodic steady state then lies on
+   a DFT bin and leakage is zero for a rectangular window (Harris 1978).
+2. Require gcd(c, N) = 1 and K_max < N / 2. Then (from §4.1 with p = c, q = N) the folded bins
+   b_k = min(kc mod N, N − (kc mod N)), k = 1 … K_max, are all distinct, none equals an intended harmonic bin, and none
+   is DC or Nyquist. (Verified here for N = 4096, c ∈ {93, 255, 1001, 2047}, all K_max = N/2 − 1.)
+3. Compute the minimum separation d(c) = min over pairs of |b_k − b_l| (including the intended bins). Among the c with
+   |c − N f_target / fs| ≤ W (a declared search half-width in bins) and d(c) ≥ Δ, choose the c closest to
+   N f_target / fs; ties go to the smaller c. If none qualifies, increase N (longer capture) and repeat; if N is at its
+   declared maximum, report "frequency selection infeasible" with the best d(c) found.
+4. Record c, N, f0 = c fs / N exactly (as the rational c/N), K_max, Δ, d(c), and the predicted (k, m, sign r, bin)
+   table in the measurement record.
+5. Discard T_settle at the start of the capture and analyse an integer number of periods N after it; the stimulus and
+   capture clocks must be the same (a digital loop or a locked interface); otherwise coherence is not achievable and
+   the analysis falls back to windowed estimation with the separation Δ of the chosen window.
+
+Where the device fixes f0 (a pitch table), the same procedure chooses N instead of c. A non-coherent ("irrational")
+f0 is never chosen as such: it does not remove collisions (they become near-collisions within the resolution), and it
+introduces leakage.
+
+## 5. Detection thresholds and estimator covariance (review document 12 §14.5)
+
+### 5.1 Estimated quantities and their distributions — Established
+
+For a line at a known frequency, white Gaussian noise of variance σ², and N samples of a coherent (or orthogonal)
+design, the least-squares estimates of the cosine and sine coefficients (a, b) are independent normal with variance
+2σ²/N each (Rife and Boorstyn 1974; Kay 1993). The quantities that can be tested differ in distribution:
+
+| Quantity | Distribution under H0 (no line) | Under H1 (line amplitude A) | Threshold for false-alarm P per test |
+|---|---|---|---|
+| a signed real coefficient (DC, Nyquist, or a known-phase component) | N(0, s²) | N(A, s²) | s · Φ⁻¹(1 − P/2) (two-sided) |
+| complex coefficient (a, b) | bivariate normal | bivariate normal, mean (A cos φ, A sin φ) | as below |
+| unknown-phase amplitude Â = √(a² + b²) | Rayleigh(s) | Rice(A, s) (Rice 1944) | s √(2 ln(1/P)) |
+| Â² / s² | χ²₂ (exponential) | non-central χ²₂(λ = A²/s²) | 2 ln(1/P) |
+| periodogram bin (white noise) | (σ²) · χ²₂ / 2 | non-central | as above |
+| averaged periodogram, K independent segments | χ²_{2K} / 2K (Welch 1967; overlap reduces the effective K) | non-central | from the χ²_{2K} quantile |
+| unknown σ (estimated from N − p residual degrees of freedom) | (Â²/2)/(σ̂² · 2/N) ~ F(2, N − p) | non-central F | F quantile |
+
+with s² = 2σ²/N. The M2.2 threshold z = Φ⁻¹(1 − P_FA/(2M)) belongs to the first row only (a signed scalar, two-sided,
+union bound over M tests). Applied to an unknown-phase amplitude it **understates the false-alarm probability**:
+verified here (N = 4800, 20 000 trials) P(Â > 4s) = 4.0 × 10⁻⁴ against the Rayleigh value 3.4 × 10⁻⁴ and the
+signed-normal two-sided value 6.3 × 10⁻⁵ — a factor of about 5. M2.3 uses the Rayleigh / χ²₂ threshold
+t = s √(2 ln(M / P_FA)) for unknown-phase lines (union bound over M tested frequencies).
+
+### 5.2 Coloured noise — Established
+
+For a noise power spectral density S(f) the variance of each coefficient at f is approximately S(f) · (fs/N) ×
+(window noise-equivalent bandwidth factor) for N large (Kay 1993). The noise level per frequency comes from the
+noise-reference capture smoothed over independent bins, as in M2.1/M2.2; the threshold is then per frequency.
+
+### 5.3 Correlated fitted components — Established
+
+When the fitted frequencies are not orthogonal over N samples (non-coherent frequencies, spacing below a few bins, a
+window), the estimate θ̂ of all 2M coefficients has covariance Σ = σ² (XᵀX)⁻¹ (Gaussian linear model). The test for
+line i uses its 2 × 2 block: T_i = θ̂_iᵀ Σ_ii⁻¹ θ̂_i ~ χ²₂ under H0 (F(2, N − 2M) with σ estimated). The
+union bound over M lines remains valid (conservative) under correlation. Confidence intervals of each amplitude use
+the same block (delta method for the magnitude, exact Rice inversion when the SNR is low). A pair whose correlation
+coefficient exceeds a declared limit (Proposed: |ρ| > 0.9) is reported as "not separately resolvable" rather than as
+two lines.
+
+### 5.4 Multiple testing — Proposed
+
+M (number of tested frequencies) includes every predicted fold and every bin searched for unexpected lines; the
+union bound (Bonferroni) is used and recorded. Statistical validation of the false-positive rate follows the M2.2
+cycle-3 procedure (one-sided Clopper–Pearson; pre-registered sample size with power).
+
+## 6. Independent reference convergence (review document 12 §14.4)
+
+A 64× oversampled simulation is **not** ground truth by assumption. Reference requirements:
+
+1. **Closed form first** — Established where available: additive (band-limited) synthesis with exact harmonic
+   amplitudes; Bessel amplitudes for FM/PM (Jacobi–Anger; Chowning 1973); Chebyshev expansion for polynomial
+   waveshaping; Fourier series of trivial waveforms (sawtooth 1/k, square odd 1/k, triangle odd 1/k²). The folded
+   spectrum is then computed by §2–§3 exactly (rational arithmetic for frequencies, float64 for amplitudes).
+2. **Periodic steady state by quadrature** — Established: for a memoryless nonlinearity g of a sinusoid, the unfolded
+   harmonic amplitudes are the Fourier coefficients of g(A cos θ) over one period; computed with an L-point DFT, they
+   carry an aliasing error equal to the sum of the coefficients beyond L/2 folded back. Proposed convergence rule:
+   double L until max_k |a_k(L) − a_k(2L)| ≤ ε_ref for all k ≤ K_max, with ε_ref at most one tenth of the measurement
+   tolerance, and bound the tail by the known decay of the waveform (1/k for a jump, 1/k² for a kink).
+3. **Stateful systems** (filters with nonlinearities, oscillators with internal state, feedback FM) — Proposed:
+   simulate at L · fs with L = 64, 128, 256 …; band-limit to fs/2 with a decimation filter whose stopband
+   attenuation at every fold of interest is below ε_ref; require convergence of every reported line between successive
+   L (same rule as 2), and of the reference's own residual aliasing estimate. Account for: band limitation of the
+   reference oscillator (its own aliasing at L fs), reference nonlinearity, the anti-alias filter's passband ripple
+   and group delay, resampling accuracy (kernel length and window), float64 precision (accumulation over N L
+   operations), filter transients (discard the start-up), and phase alignment (fit a common delay before comparing
+   complex amplitudes).
+4. A reference is accepted for a fixture only when the convergence record shows it is more accurate than the device
+   under test by at least 20 dB at every reported line, and more accurate than the measurement tolerance by a factor
+   of 10 (Proposed values, to be justified with the first fixtures).
+
+## 7. Classification levels and unknown devices (review document 12 §14.6)
+
+| Level | Claim | Evidence required |
 |---|---|---|
-| Intended harmonic or sideband | A component at a frequency the device model predicts *without* folding (k f0 < fs/2; FM sidebands fc ± n fm inside the band) | Frequency equals the predicted unfolded frequency; follows f0 with slope k under a pitch sweep |
-| Folded component (aliasing) | A component at \|k f0 − m fs\| with k f0 > fs/2 | Frequency equals a predicted fold. Under a sweep of f0 it moves with slope −k (odd folds) or +k (even folds), at a frequency no unfolded harmonic of the same f0 can reach. |
-| Spectral leakage | Window sidelobes of real components | Disappears with a coherent (bin-centred) stimulus or a lower-sidelobe window; level tracks the window, not the device |
-| Noise | Stochastic floor | Varies between repeats; follows the noise model of M2.1 |
-| Imaging | Spectral images created by upsampling without adequate interpolation filtering | At m fs_low ± f in an upsampled stream; present without any nonlinearity |
-| Reconstruction artefact | Content created by the analysis itself (deconvolution or reconstruction kernel, M2.2) | Present in the analysis of a known linear reference |
-| Intermodulation | Sum and difference products of two or more stimulus tones inside the band | Frequencies predicted by p f1 ± q f2 without folding |
+| Model-informed alias identification | "this line is the fold of harmonic k from zone m" | device model predicts the unfolded component; frequency within resolution of the prediction; level consistent with the reference; sweep slope k · sign(r) confirmed |
+| Reference-based spectral error | "the device output differs from the reference by E at f" | a converged reference (§6) of the same intended signal; aligned in time and level |
+| Fold-origin attribution | "(k, m) is the origin" | as model-informed, plus no other candidate (k′, m′) within the resolution, or the sweep separating candidates |
+| Black-box spectral anomaly | "an unexplained line at f, level L" | line detected (§5); not explained by the intended model, leakage, noise, imaging or the reconstruction; **no claim of aliasing** |
+| Not uniquely identifiable | "collision / insufficient evidence" | §3.3, §2.3 edge cases, unresolved pairs, or time variance faster than the frame |
 
-**When aliasing cannot be identified uniquely** (this is reported, not decided):
-1. A folded frequency coincides with an intended component. With rational f0/fs, every fold of a harmonic of f0 lands on the harmonic grid. A single steady-state measurement then cannot separate the two. The stimulus must use an irrational-like or swept f0.
-2. Two different (k, m) pairs predict the same frequency within the frequency resolution.
-3. The component is below the noise or leakage floor.
-4. Inharmonic or chaotic sources (noise-driven, feedback FM at high index), whose unfolded spectrum is not predictable.
-5. Time variance faster than the analysis frame.
+For unknown or complex synthesisers (wavetable morphing, feedback FM at high index, chaotic or noise-driven
+generators), an unexpected line is reported at the black-box level unless the evidence of a higher level exists. The
+analyser never upgrades a black-box anomaly to "aliasing" without the sweep or model evidence.
 
-## 3. Mathematics
+## 8. Computational complexity (review document 12 §14.7)
 
-### 3.1 Folding
+Revision 1 stated O(N log N + M N). That is incorrect for a general dense joint least-squares fit. With p = 2M real
+parameters (Golub and Van Loan 2013):
 
-A real continuous-time component at frequency f sampled at fs appears at
+- forming XᵀX: O(N p²); Xᵀy: O(N p); Cholesky of XᵀX: O(p³) — total O(N M² + M³); numerically the normal equations
+  square the condition number, so the default solver is QR of X (Householder, O(N p²)) or, for rank-deficient or
+  ill-conditioned designs, SVD / column-pivoted QR (O(N p²) as well) with a declared rank threshold; the numerical
+  rank and condition number are reported (§5.3);
+- coherent frequencies on DFT bins: the design is orthogonal and the fit is the DFT itself — O(N log N) total, exact;
+- known non-coherent frequencies: the entries of XᵀX have closed forms (Dirichlet kernels), so forming it costs
+  O(M²) instead of O(N M²); Xᵀy costs O(N M) directly or O(N log N + M) with a non-uniform FFT; the solve stays
+  O(M³) or less with banded structure when the frequencies are well separated and a window makes XᵀX near-banded —
+  a Proposed optimisation that must be checked against the exact dense solve on every fixture class before use.
 
-f_a = |f − fs · round(f / fs)|, in [0, fs/2].
+Memory: O(N p) for X with QR, O(p²) with closed-form normal equations. The oversampled references (§6) dominate
+fixture generation, not analysis.
 
-For a harmonic series of f0, harmonic k folds to f_a(k f0). The fold index m = round(k f0 / fs) and the parity of the fold give the direction of motion under a sweep of f0: d f_a / d f0 = ±k. This is the basis of the sweep discrimination. It is exact for an ideal sampler and for every memoryless nonlinearity driven at the sample rate.
+## 9. Measurements and records
 
-### 3.2 Static nonlinearity
+Per stimulus condition: the predicted table (k, m, sign r, f_a, bin, predicted amplitude) and the measured table
+(amplitude with confidence interval, phase where meaningful, test statistic and threshold, class level of §7,
+evidence); total folded power relative to intended power in the full band and below a declared frequency; the worst
+fold; folded power as a function of f0 (sweep); noise and leakage floors used; trust and validity flags
+(time variance, insufficient resolution, collision, not identifiable, frequency selection infeasible).
 
-A polynomial y = Σ_p c_p x^p driven by a band-limited x of bandwidth B has an output bandwidth of P·B. Aliasing occurs when P·B > fs/2. For a sine input, the amplitude of harmonic k follows from the Chebyshev expansion of the nonlinearity. These are the predicted *unfolded* amplitudes against which the measured folds are reported. For non-polynomial nonlinearities (hard clip, tanh), the expansion is computed numerically on a densely oversampled reference.
+## 10. Fixtures (review document 12 §14.8)
 
-### 3.3 Oscillators
+Every fixture's ground truth is analytic or a converged independent reference (§6); production DSP is never its own
+reference. Fixture IDs are planned, not implemented.
 
-Trivial waveforms are non-band-limited. A sawtooth has harmonics in 1/k, so the folded spectrum is predictable. The reference methods for comparison are listed in §5. The quantity reported is the folded power relative to the intended power, in the band up to a declared frequency.
+| Group | Fixture | Ground truth | Priority |
+|---|---|---|---|
+| Trivial oscillators | naive sawtooth; naive square; PWM (duty 10 %, 25 %, 50 %, swept); triangle | Fourier series, folds §2–§4 | high (Paula BLEP oscillator change) |
+| Band-limited references | additive band-limited saw/square/triangle | exact sums below fs/2 | high (reference for all oscillator fixtures) |
+| Band-limited oscillators | BLIT (Stilson and Smith 1996); PolyBLEP (Välimäki and Huovilainen 2007); minBLEP (Brandt 2001); DPW (Välimäki et al. 2010) | converged reference (§6.3) | high (Paula BLEP) |
+| Wavetables | interpolation (truncation, linear, cubic, windowed-sinc); frame morphing (crossfade between frames); discontinuous wavetable transitions (frame jump at a non-zero sample) | converged reference; the jump as a step-plus-ramp model | high (HELIX and MUTATOR wavetable engines, to be confirmed by the owner) |
+| FM / PM | sine carrier and modulator, β = 1, 5, 10, rational and coherent-selected ratios | Bessel J_n(β) (Chowning 1973; DLMF 10.12) | high (MUTATOR / HELIX FM, to be confirmed) |
+| Feedback FM | single-operator self-feedback (Tomisawa 1981) | converged reference only (no closed form) | medium |
+| Waveshaping | hard clipping; soft clipping (tanh, cubic) at 3 drives | quadrature reference (§6.2); Esqueda et al. 2016 | high (Paula 4× drive) |
+| Antialiased waveshaping | first- and second-order ADAA (Parker et al. 2016; Bilbao et al. 2017); stateful ADAA (Holters 2019/2020) | quadrature / converged reference | medium |
+| Oversampled nonlinear | 2×, 4×, 8× with known decimation filters | product of the unfolded spectrum and the filter's stopband at each fold (§6.3) | high (Paula 4× drive) |
+| Sample-rate conversion | windowed-sinc and polyphase converters, 44.1↔48 kHz, 2×, 3/2 | the kernel's frequency response (Smith; Crochiere and Rabiner 1981) | high (CRAFTY band-limited SRC) — the converter's own characterisation is M2.4; M2.3 uses it only as an aliasing / imaging source |
+| Spectral imaging | zero-stuffed upsampling without / with interpolation filter | images at m fs_low ± f | medium |
+| Time-varying pitch | linear and exponential glides; vibrato | instantaneous-frequency fold tracks (§2.2), frame-wise steady state only where the frame condition holds | medium |
+| Negative controls | noise only; a linear device; leakage only (non-coherent sine through a linear device); imaging-only upsampler; a time-varying gain | no alias may be reported | high |
 
-### 3.4 FM and PM
+Product links (Paula's Revenge, its CRAFTY sample-rate conversion, HELIX, MUTATOR) record which future product
+measurements each fixture supports; they are taken from review document 12 §14.8 and §16 and the product owner's
+descriptions, not from product code, and no product repository is read or modified for M2.3 specification work.
 
-For a sine carrier fc and modulator fm with index β, the sidebands are J_n(β) at fc + n fm (Chowning). Sidebands beyond fs/2 fold. Carson's rule bounds the significant bandwidth: 2(β + 1) fm. For feedback FM the spectrum is not closed-form, and the reference is a densely oversampled simulation (rule 4 of §2).
+## 11. Mutation strategy
 
-### 3.5 Interpolation, resampling and oversampling
+Each mutation must change a fixture outcome in its direction, with a targeted deterministic counterexample where
+possible (as in M2.2 cycle 3): fold formula sign; nearest-multiple off by one; fold direction from the parity of m
+(the revision-1 error, §2.2); conjugation omitted in collisions (power sum instead of the coherent sum, §3.1);
+signed-normal threshold for unknown-phase amplitudes (§5.1); covariance ignored for close lines (§5.3); leakage floor
+ignored; noise floor underestimated by 6 dB; sweep-slope test disabled; collision check disabled (§4.1); images
+classified as aliases; the Nyquist bin treated as a two-degree-of-freedom line (§2.3). A mutation that no fixture can
+expose is reported with evidence for a specification decision, not claimed as exposed.
 
-Fractional-delay and resampling filters have a non-ideal stopband. Images and aliases are predicted from the interpolation kernel's frequency response (J. O. Smith, bandlimited interpolation). For an oversampled nonlinearity the residual alias is the product of:
-- the nonlinearity's spectrum above the original Nyquist frequency;
-- the decimation filter's stopband attenuation, evaluated at the fold.
+## 12. Configuration
 
-The analyser reports both factors when the stage structure is declared.
+A new candidate configuration (next major version after the then-current M2.2 candidate) would add
+`measurement_validity.aliasing` (false-alarm probability, minimum separation Δ, reference accuracy ratios of §6.4,
+correlation limit of §5.3) and `method_defaults.aliasing` (window, settle time, search half-width W, maximum N). Every
+earlier setting unchanged; not the default until the owner approves it.
 
-### 3.6 Estimation
+## 13. Acceptance criteria (proposed; to be pre-registered before any calibration)
 
-Line components are estimated with the M1 harmonic least-squares method (`distortion.harmonic-ls`), extended to arbitrary known frequencies. Each component's amplitude has a noise-based confidence interval, as in the M2.2 statistics.
+1. Every analytic fold of the fixtures is found within its confidence interval with the correct (k, m, sign r) and
+   class level.
+2. Zero aliases in the negative controls; the false-positive rate per control response tested by a pre-registered
+   one-sided procedure with a justified sample size.
+3. Collisions are reported as not separable, never attributed to one contributor; rational p = 1 coincidences are
+   reported as not identifiable.
+4. Every mutation exposed by a targeted fixture, or documented as redundant for a specification decision.
+5. Identical archived inputs give identical classifications on the three CI platforms.
+6. The default configuration and the M1, M2.1 and M2.2 results are unchanged.
 
-A component is *detected* when its amplitude exceeds z·σ. Here z = Φ⁻¹(1 − P_FA/(2M)) is the union bound over the M tested frequencies, as in M2.2.
+## 14. Limitations (expected)
 
-Its *class* is then decided by the evidence of §2. A sweep-tracking test fits the slope df_a/df0 and its confidence interval. The fitted slope must exclude every class except one, or the component is not identifiable.
+- Inharmonic and chaotic generators have only converged simulated references, no closed form.
+- Perceptual relevance is not assessed here.
+- Folds below the noise floor are bounded, not measured.
+- A single steady-state measurement cannot separate colliding contributions (§3.3).
+- Coherent selection requires a shared clock between stimulus and capture; otherwise windowed estimation with lower
+  resolution applies.
 
-## 4. Measurements
+## 15. Bibliography (re-verified 2026-12-01 by web search; DOI or publisher links)
 
-Each measurement reports, per stimulus condition:
-1. the intended and folded component tables (frequency, predicted origin (k, m), amplitude with CI, class, evidence);
-2. the total folded power relative to the intended power, in the full band and below a declared frequency;
-3. the worst single fold;
-4. the folded power as a function of f0 (sweep);
-5. the noise floor and leakage floor used;
-6. the trust and validity flags (time variance, insufficient resolution, not identifiable).
+Sampling, spectral analysis and estimation:
+- C. E. Shannon, "Communication in the Presence of Noise", *Proc. IRE* 37(1):10–21, 1949.
+  https://doi.org/10.1109/JRPROC.1949.232969
+- S. O. Rice, "Mathematical Analysis of Random Noise", *Bell System Technical Journal* 23(3):282–332, 1944 (concluded
+  in 24(1):46–156, 1945). https://doi.org/10.1002/j.1538-7305.1944.tb00874.x
+- D. C. Rife and R. R. Boorstyn, "Single-Tone Parameter Estimation from Discrete-Time Observations", *IEEE Trans.
+  Information Theory* 20(5):591–598, 1974. https://doi.org/10.1109/TIT.1974.1055282
+- F. J. Harris, "On the Use of Windows for Harmonic Analysis with the Discrete Fourier Transform", *Proc. IEEE*
+  66(1):51–83, 1978. https://doi.org/10.1109/PROC.1978.10837
+- P. D. Welch, "The Use of Fast Fourier Transform for the Estimation of Power Spectra", *IEEE Trans. Audio and
+  Electroacoustics* 15(2):70–73, 1967. https://doi.org/10.1109/TAU.1967.1161901 (standard reference; DOI not
+  re-checked in this revision)
+- S. M. Kay, *Fundamentals of Statistical Signal Processing, Vol. I: Estimation Theory*, Prentice Hall, 1993,
+  ISBN 0-13-345711-7; *Vol. II: Detection Theory*, Prentice Hall, 1998, ISBN 0-13-504135-X.
+- C. J. Clopper and E. S. Pearson, "The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial",
+  *Biometrika* 26(4):404–413, 1934. https://doi.org/10.1093/biomet/26.4.404 (JSTOR: https://doi.org/10.2307/2331986)
+- G. H. Golub and C. F. Van Loan, *Matrix Computations*, 4th ed., Johns Hopkins University Press, 2013,
+  ISBN 978-1-4214-0794-4.
+- NIST Digital Library of Mathematical Functions, §10.12 (Bessel generating function and Jacobi–Anger expansions).
+  https://dlmf.nist.gov/10.12
 
-## 5. Reference methods for validation (independent analytic or simulated references)
+Resampling and multirate:
+- R. E. Crochiere and L. R. Rabiner, "Interpolation and Decimation of Digital Signals — A Tutorial Review", *Proc.
+  IEEE* 69(3):300–331, 1981. https://doi.org/10.1109/PROC.1981.11969
+- J. O. Smith III, *Digital Audio Resampling Home Page*, CCRMA, Stanford University. https://ccrma.stanford.edu/~jos/resample/
 
-- **Trivial versus band-limited oscillators.** Fixtures: trivial sawtooth; BLIT (Stilson and Smith 1996); polyBLEP and minBLEP (Brandt 2001; Välimäki and Huovilainen 2007); DPW (Välimäki, Nam, Smith and Abel 2010); integrated-polynomial correction (Välimäki, Pekonen and Nam 2012). The aliasing of each is computed analytically or with a 64× oversampled reference.
-- **Waveshaping.** Fixtures: hard and soft clipping, with and without antiderivative antialiasing (Parker, Zavalishin and Le Bivic 2016; Bilbao, Esqueda, Parker and Välimäki 2017).
-- **Distortion synthesis and phase distortion** (Lazzarini and Timoney 2010).
-- **Resampling.** Windowed-sinc resamplers with known kernels (J. O. Smith, Digital Audio Resampling).
+Synthesis and antialiasing:
+- J. M. Chowning, "The Synthesis of Complex Audio Spectra by Means of Frequency Modulation", *J. Audio Eng. Soc.*
+  21(7):526–534, 1973. https://www.aes.org/e-lib/browse.cfm?elib=1954
+- N. Tomisawa, "Tone Production Method for an Electronic Musical Instrument" (feedback FM), US Patent 4,249,447,
+  granted 1981-02-10. https://patents.google.com/patent/US4249447
+- T. Stilson and J. O. Smith, "Alias-Free Digital Synthesis of Classic Analog Waveforms", *Proc. ICMC* 1996.
+  https://quod.lib.umich.edu/i/icmc/bbp2372.1996.101
+- E. Brandt, "Hard Sync Without Aliasing", *Proc. ICMC* 2001, pp. 365–368. http://www.cs.cmu.edu/~eli/papers/icmc01-hardsync.pdf
+- V. Välimäki and A. Huovilainen, "Antialiasing Oscillators in Subtractive Synthesis", *IEEE Signal Processing
+  Magazine* 24(2):116–125, 2007. https://doi.org/10.1109/MSP.2007.323276
+- V. Välimäki and A. Huovilainen, "Oscillator and Filter Algorithms for Virtual Analog Synthesis", *Computer Music
+  Journal* 30(2):19 ff., 2006. https://doi.org/10.1162/comj.2006.30.2.19
+- V. Välimäki, J. Nam, J. O. Smith and J. S. Abel, "Alias-Suppressed Oscillators Based on Differentiated Polynomial
+  Waveforms", *IEEE Trans. Audio, Speech, and Language Processing* 18(4):786 ff., 2010.
+  https://doi.org/10.1109/TASL.2009.2026507
+- J. Nam, V. Välimäki, J. S. Abel and J. O. Smith, "Efficient Antialiasing Oscillator Algorithms Using Low-Order
+  Fractional Delay Filters", *IEEE Trans. Audio, Speech, and Language Processing* 18(4):773 ff., 2010.
+  https://doi.org/10.1109/TASL.2009.2035039
+- V. Lazzarini and J. Timoney, "New Perspectives on Distortion Synthesis for Virtual Analog Oscillators", *Computer
+  Music Journal* 34(1):28–40, 2010. https://mural.maynoothuniversity.ie/4104/1/VL_New_perspectives.pdf
+- J. D. Parker, V. Zavalishin and E. Le Bivic, "Reducing the Aliasing of Nonlinear Waveshaping Using Continuous-Time
+  Convolution", *Proc. DAFx-16*, Brno, 2016. https://dafx.de/paper-archive/details/vem_XXF5qBbfiWOH2RVVAA
+- S. Bilbao, F. Esqueda, J. D. Parker and V. Välimäki, "Antiderivative Antialiasing for Memoryless Nonlinearities",
+  *IEEE Signal Processing Letters* 24(7):1049–1053, 2017. https://doi.org/10.1109/LSP.2017.2675541
+- F. Esqueda, S. Bilbao and V. Välimäki, "Aliasing Reduction in Clipped Signals", *IEEE Trans. Signal Processing*
+  64(20):5255–5267, 2016. https://doi.org/10.1109/TSP.2016.2585091
+- M. Holters, "Antiderivative Antialiasing for Stateful Systems", *Proc. DAFx-19*, Birmingham, 2019
+  (https://dafx.de/paper-archive/details/lp5GcJOo79OBkfcMfN3N_g); extended in *Applied Sciences* 10(1):20, 2020.
+  https://doi.org/10.3390/app10010020
 
-The production DSP is never its own reference (CLAUDE.md). Every expected value comes from an analytic expansion or an independent oversampled simulation.
-
-## 6. Validity conditions and failure modes
-
-| Condition | Failure mode | Detection |
-|---|---|---|
-| Steady state per frame | Folds smeared by modulation | Frame-to-frame consistency test (M2.1 non-stationarity rule) |
-| f0/fs not a simple rational | Folds coincide with harmonics | Rationality check of f0/fs; reported as not identifiable |
-| Frequency resolution below the minimum fold spacing | Unresolved pairs | Resolution check against the predicted fold set |
-| Window leakage below the required floor | Leakage counted as alias | Window sidelobe level recorded; coherent stimulus preferred |
-| Capture chain anti-alias filter | Real alias attenuated or images added | Characterised by a loopback measurement (M2.1) |
-| Clipping of the capture | Spurious harmonics | M1 integrity checks |
-
-## 7. Fixtures (planned)
-
-1. Trivial sawtooth at 997 Hz and 4.1 kHz, fs 48 kHz: analytic fold table.
-2. BLIT, polyBLEP and DPW sawtooth: the oversampled reference gives the residual folds.
-3. Sine through a cubic, through tanh, and through a hard clip at 3 drive levels: Chebyshev and oversampled references.
-4. The same nonlinearities with ADAA (first and second order).
-5. FM: β = 1, 5, 10; fm/fc rational and irrational.
-6. Linear-interpolation and windowed-sinc pitch shift: images and folds predicted from the kernel.
-7. 2× and 4× oversampled nonlinearity, with decimation filters of known stopband.
-8. A pitch sweep (glide) for the slope discrimination.
-9. Rational f0/fs coincidence (not-identifiable expected).
-10. A purely linear device with leakage only: no alias may be reported (false-positive control).
-
-**Negative fixtures:** noise only; a linear device; an imaging-only upsampler; a time-varying gain.
-
-## 8. Mutation strategy
-
-A wrong analyser must fail the fixtures. Planned mutations:
-- fold formula sign;
-- fold index off by one;
-- leakage floor ignored;
-- noise floor underestimated by 6 dB;
-- slope test disabled;
-- rational-coincidence check disabled;
-- images classified as aliases;
-- the Nyquist bin treated as folded.
-
-Each mutation must change a fixture outcome in its direction. Both permissive and conservative mutations are included, as in M2.2 §8.
-
-## 9. Configuration
-
-A new candidate configuration (next major version after the M2.2 candidate). It would add:
-- `measurement_validity.aliasing`: false-alarm probability, minimum fold spacing in bins, leakage floor, sweep-slope confidence;
-- `method_defaults.aliasing`: window, frame length, sweep resolution;
-- the M2.3 analyzer tolerances.
-
-Every earlier setting is unchanged. The candidate is not the default until the owner approves it.
-
-## 10. Complexity
-
-- One analysis frame of N samples costs O(N log N) for the FFT plus O(M·N) for the least-squares fit of M known components.
-- A sweep of F frames costs F times that.
-- The oversampled references (64×) dominate fixture generation, not analysis.
-
-Memory is O(N·M) for the design matrix. It is bounded by fitting in bands where M is large.
-
-## 11. Acceptance criteria (proposed, to be pre-registered before any calibration)
-
-1. Every analytic fold of the fixtures is found within its CI, with the correct (k, m) and class.
-2. Zero aliases are reported in the linear and leakage-only controls. The false-positive rate is at or below P_FA, with a CI, over a randomised control family.
-3. Rational coincidences are reported as not identifiable, never as intended or alias.
-4. All mutations are exposed.
-5. The results are identical across the three CI platforms within the platform tolerance.
-6. The default configuration is unchanged.
-7. M1, M2.1 and M2.2 results are unchanged.
-
-## 12. Limitations (expected)
-
-- Inharmonic and chaotic generators have no closed-form unfolded reference; only an oversampled simulation is available.
-- Perceptual relevance is not assessed (M2.4).
-- Folds below the noise floor are not measured.
-- A single measurement cannot separate a fold from a coincident intended harmonic (§2, rule 1).
-
-## 13. Milestone boundaries
-
-| Milestone | Owns |
-|---|---|
-| M2.3 | Physical measurement and classification of folded content, as specified here |
-| M2.4 | Perceptual weighting and masking of the measured aliasing (not here) |
-| M2.6 | Product acceptance thresholds per profile, and owner approval (not here) |
-| M3 | Product integration (not authorised) |
-
-## 14. Bibliography (verified 2026-12-01 by web search; links checked)
-
-- J. O. Smith III, *Digital Audio Resampling Home Page*, CCRMA, Stanford University (rev. 2020-09-17). https://ccrma.stanford.edu/~jos/resample/
-- T. Stilson and J. O. Smith, "Alias-Free Digital Synthesis of Classic Analog Waveforms", *Proc. International Computer Music Conference* 1996 (Hong Kong). https://quod.lib.umich.edu/i/icmc/bbp2372.1996.101
-- E. Brandt, "Hard Sync Without Aliasing", *Proc. International Computer Music Conference* 2001, pp. 365–368. http://www.cs.cmu.edu/~eli/papers/icmc01-hardsync.pdf
-- V. Välimäki and A. Huovilainen, "Antialiasing Oscillators in Subtractive Synthesis", *IEEE Signal Processing Magazine* 24(2):116–125, March 2007.
-- V. Välimäki and A. Huovilainen, "Oscillator and Filter Algorithms for Virtual Analog Synthesis", *Computer Music Journal* 30(2), 2006, doi:10.1162/comj.2006.30.2.19.
-- V. Välimäki, J. Nam, J. O. Smith and J. S. Abel, "Alias-Suppressed Oscillators Based on Differentiated Polynomial Waveforms", *IEEE Trans. Audio, Speech, and Language Processing* 18(4):786–, May 2010, doi:10.1109/TASL.2009.2026507.
-- J. Nam, V. Välimäki, J. S. Abel and J. O. Smith, "Efficient Antialiasing Oscillator Algorithms Using Low-Order Fractional Delay Filters", *IEEE Trans. Audio, Speech, and Language Processing* 18(4):773–, May 2010, doi:10.1109/TASL.2009.2035039.
-- V. Välimäki, J. Pekonen and J. Nam, "Perceptually informed synthesis of bandlimited classical waveforms using integrated polynomial interpolation", *J. Acoust. Soc. Am.* 131(1), 2012, doi:10.1121/1.3651227.
-- J. Pekonen, J. Nam, J. O. Smith and V. Välimäki, "Optimized Polynomial Spline Basis Function Design for Quasi-Bandlimited Classical Waveform Synthesis", *IEEE Signal Processing Letters* 19(3):159–162, March 2012.
-- J. Pekonen and M. Holters, "Nonlinear-Phase Basis Functions in Quasi-Bandlimited Oscillator Algorithms", *Proc. DAFx-12*, York, 2012.
-- V. Lazzarini and J. Timoney, "New Perspectives on Distortion Synthesis for Virtual Analog Oscillators", *Computer Music Journal* 34(1):28–40, 2010.
-- J. D. Parker, V. Zavalishin and E. Le Bivic, "Reducing the Aliasing of Nonlinear Waveshaping Using Continuous-Time Convolution", *Proc. DAFx-16*, Brno, 2016 (first antiderivative antialiasing method, as stated by Bilbao et al. 2017).
-- S. Bilbao, F. Esqueda, J. D. Parker and V. Välimäki, "Antiderivative Antialiasing for Memoryless Nonlinearities", *IEEE Signal Processing Letters* 24(7):1049–1053, 2017, doi:10.1109/LSP.2017.2675541.
-- F. Esqueda, S. Bilbao and V. Välimäki, "Aliasing Reduction in Clipped Signals", *IEEE Trans. Signal Processing* 64(20):5255–5267, 2016, doi:10.1109/TSP.2016.2585091.
-- M. Holters, "Antiderivative Antialiasing for Stateful Systems", *Proc. DAFx-19*, Birmingham, 2019; extended in *Applied Sciences* 10(1):20, 2020.
-- J. Chowning, "The Synthesis of Complex Audio Spectra by Means of Frequency Modulation", *J. Audio Eng. Soc.* 21(7), 1973. (Classical reference, cited from the literature above; not separately re-verified.)
-
-Items marked as not separately re-verified are cited as standard references. Their details must be checked before the M2.3 specification is frozen.
+Items whose details were not re-checked in this revision are marked; every other entry was matched against a
+publisher, DOI registry or indexing record on 2026-12-01. Page ranges that the records did not show are given as in
+revision 1 and must be confirmed before the specification is frozen.

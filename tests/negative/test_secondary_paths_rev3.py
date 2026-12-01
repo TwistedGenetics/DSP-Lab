@@ -190,3 +190,34 @@ def test_repeat_prune_guard_bounds_a_cycling_pursuit():
     assert p["limit"] is None and p["lobes_excluded_after_repeated_prune"] >= 1 and p["iterations"] < 4 * 64
     assert not new.diagnostics["residual_summary"]["component_limit_reached"]
     assert not [a for a in new.detections() if a["trust"]["trusted"]]          # echo-free: nothing trusted
+
+
+def _allpass_capture(seed: int, f2: float):
+    """Ringing fixture 'allpass / beyond' (scripts/m2_2/ringing_fixtures.py, development seeds 2026120750...): a
+    first-order all-pass main path and a genuine echo (a/sigma 15) 50 samples after it, bypassing the all-pass."""
+    spec = importlib.util.spec_from_file_location("ringing_rev3", REPO / "scripts" / "m2_2" / "ringing_fixtures.py")
+    rf = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rf)
+    rng = np.random.default_rng(seed)
+    dev, centre, half = rf.family("allpass", rng)
+    d = centre + half + 40
+    peak, sv = DS.sweep_profile(f2)
+    amp = 15.0 * DS.SWEEP_SIGMA * float(sv[d]) / peak
+    return DS.capture_sweep(lambda s: dev(s) + amp * P.delay(s, d), rng, DS.SWEEP_SIGMA, "white", f2=f2), d
+
+
+@pytest.mark.parametrize("seed", [2026120750, 2026120751])
+def test_weighted_estimates_do_not_change_the_classification(seed):
+    """Cycle-3 development finding: classifying on the residual of the noise-weighted fit raised the main-path
+    background term and turned genuine echoes beyond an all-pass response into ambiguous (5 of 12). The weighted fit
+    now gives the reported estimates only; detection and classification use the uniform fit."""
+    (ir, est), d = _allpass_capture(seed, 5000.0)
+    with config.use(config.load("7.0.0")):
+        an = S.analyse(ir, est)
+    uni = S.analyse(ir, est, **{**R3, "arrival_fit_weighting": "uniform"}, pruned_arrival_reentry="excluded_on_repeat")
+    hit = [a for a in an.detections() if abs(a["estimate"]["delay_samples"] - d) <= 2 and a["trust"]["trusted"]]
+    assert hit and hit[0]["estimate"]["fit"] == "noise_weighted"
+    assert [a["interpretation"]["class"] for a in an.arrivals] == [a["interpretation"]["class"] for a in uni.arrivals]
+    assert [a["trust"]["trusted"] for a in an.arrivals] == [a["trust"]["trusted"] for a in uni.arrivals]
+    assert np.array_equal(an.threshold, uni.threshold) and an.components == uni.components
+    assert an.thresholds["arrival_fit_weighting"]["stage"].startswith("final joint re-estimation")

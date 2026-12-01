@@ -882,7 +882,9 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
         q, fit_info = _fit_weights(ir, est, kern, noise)
         if q is not None:
             fit_wvec = kern.weights * q
-            fit_info["stage"] = "final joint refinement of the converged arrivals"
+            fit_info["stage"] = ("final joint re-estimation of the converged arrivals: the reported amplitudes and "
+                                 "delays (main arrival and modelled arrivals); detection, thresholds and "
+                                 "classification use the uniform fit")
     mk = _model_kernel or kern
     n = kern.n
     circ = bool(ir.circular)
@@ -1361,8 +1363,15 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             R = refine(cs, R, which, 8)
             if main_modelled:
                 main_anchor = cs[0][1]
+        fit_est: list[list[float]] | None = None
         if fit_wvec is not None and cs:
-            R = refine(cs, R, list(range(len(cs))), _REFINE_ITERS, wvec=fit_wvec)
+            # Noise-weighted re-estimation of the converged arrivals, on a copy: the reported amplitudes and delays
+            # come from it; detection, thresholds and classification stay on the uniform fit, whose residual is the
+            # one the thresholds (background, leakage, model terms) are defined for. Development finding (cycle 3,
+            # ringing fixtures): classifying on the weighted fit's residual raised the main-path background term
+            # and turned 5 of 12 genuine echoes 40 samples beyond an all-pass response into ambiguous.
+            fit_est = [list(c) for c in cs]
+            refine(fit_est, R, list(range(len(fit_est))), _REFINE_ITERS, wvec=fit_wvec)
         r = np.fft.irfft(R, n)
         if main_modelled:
             a0, d0 = cs[0]
@@ -1396,7 +1405,7 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
                 "R": R, "r": r, "theta": theta, "thr_noise": z * sig, "thr_num": num, "thr_kernel": tk,
                 "thr_dense": td, "thr_background": tb, "thr_leak": tl, "floor": floor, "limited": limited,
                 "limit_kind": limit_kind, "iterations": iterations,
-                "cycle_exclusions": cycle_exclusions, "sigma": sig, "layout": lay,
+                "cycle_exclusions": cycle_exclusions, "fit_estimates": fit_est, "sigma": sig, "layout": lay,
                 "dense_clusters": sorted(dense_lab), "dense_mask": dmask,
                 "mismatch": mm_info}
 
@@ -1549,7 +1558,9 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
         entries.append((a, d, c, "dense"))
 
     arrivals: list[dict[str, Any]] = []
-    for a, d, ci, origin in entries:
+    fit_index: list[int | None] = []                    # index into `others` of each arrival (modelled ones only)
+    for ei, (a, d, ci, origin) in enumerate(entries):
+        fit_index.append(ei if ei < len(others) and origin == "modelled" else None)
         rel = _signed_rel(d, d0, n, circ)
         k = int(round(d)) % n
         thr_nf = max(float(res["thr_noise"][k]), float(res["thr_num"]))
@@ -1799,10 +1810,33 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
                 arr["interpretation"]["hypotheses"] = ([f"delayed parallel-path leakage ({dp['name']})"]
                                                        + arr["interpretation"]["hypotheses"])
 
-    main = {"time_samples": (d0 % n) if circ else d0, "time_s": ((d0 % n) if circ else d0) / fs,
-            "amplitude": a0, "polarity": "positive" if a0 > 0 else "negative",
-            "time_absolute": not circ, "time_modulus_samples": P, "energy": main_energy,
-            "kernel_peak_value": a0 * mk.peak, "modelled": main_modelled}
+    a0m, d0m, energy_m = a0, d0, main_energy          # the main arrival as reported
+    fe = res.get("fit_estimates")
+    if fe is not None:
+        # reported estimates from the noise-weighted fit (classification above used the uniform fit)
+        if main_modelled:
+            a0w, d0w = fe[0]
+            oth_w = fe[1:]
+        else:
+            a0w, d0w = a0, d0
+            oth_w = fe
+        main_energy_w = a0w * a0w * mk.energy(d0w)
+        for xi, fi in zip(arrivals, fit_index):
+            if fi is None:
+                continue
+            aw, dw = oth_w[fi]
+            relw = _signed_rel(dw, d0w, n, circ)
+            xi["estimate"].update({"delay_samples": relw, "delay_s": relw / fs,
+                                   "time_samples": (dw % n) if circ else dw, "amplitude_rel": aw / a0w,
+                                   "level_db_re_main": _db(abs(aw / a0w)),
+                                   "polarity": "same" if aw / a0w > 0 else "inverted",
+                                   "arrival_energy_db_re_main": _edb(aw * aw * mk.energy(dw) / main_energy_w),
+                                   "fit": "noise_weighted"})
+        a0m, d0m, energy_m = a0w, d0w, main_energy_w
+    main = {"time_samples": (d0m % n) if circ else d0m, "time_s": ((d0m % n) if circ else d0m) / fs,
+            "amplitude": a0m, "polarity": "positive" if a0m > 0 else "negative",
+            "time_absolute": not circ, "time_modulus_samples": P, "energy": energy_m,
+            "kernel_peak_value": a0m * mk.peak, "modelled": main_modelled}
     thr_summary = {"noise_max_db_re_main": _db(float(np.max(res["thr_noise"][search])) / abs(a0)),
                    "numerical_db_re_main": _db(res["thr_num"] / abs(a0)), "kernel_model_margin_db": km_db,
                    "rule": "theta(t) = max(z sigma(t), numerical floor, margin x sum_i |a_i| E(t - d_i), "
