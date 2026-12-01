@@ -83,7 +83,13 @@ from dsp_lab.analysis.validation import as_mono_float64
 from dsp_lab.errors import MeasurementError
 
 METHOD_ID = "impulse.secondary-paths"
-METHOD_REVISION = 2
+METHOD_REVISION = 3
+# Revision 3 (M2.2 corrective cycle 3, review document 12 section 5, LOC-1): the arrival fit (amplitude and fractional
+# delay, matching pursuit and joint refinement) can be weighted by the inverse noise power spectrum of the analysed
+# reconstruction (frequency-domain generalised least squares), selected by
+# method_defaults.secondary_paths.arrival_fit_weighting: "uniform" (revisions 1 and 2, and every configuration
+# without the key, so 5.0.0 and 6.0.0 are unchanged) or "noise_weighted" (configuration 7.0.0; _fit_weights()).
+ARRIVAL_FIT_WEIGHTINGS = ("uniform", "noise_weighted")
 # Revision 2 (M2.2 corrective action F-M2.2-5, review document 11 section 5): the model-accuracy term of the
 # threshold is selected by method_defaults.secondary_paths.kernel_model_term. "fixed_margin" (the only rule of
 # revision 1, and the rule whenever the configuration has no such key, so configuration 5.0.0 gives the results of
@@ -145,6 +151,7 @@ class Kernel:
     source: str
     beta: float | None
     masked_bins: int
+    fit_weights: np.ndarray | None = None   # per-bin inverse noise power (revision 3); None: uniform fit
 
     def __post_init__(self) -> None:
         n = self.n
@@ -162,6 +169,18 @@ class Kernel:
         self._nyq = (n % 2 == 0) and self.K[-1] > 0.0
         self._e0 = float(np.sum((w * self.K * self.K)[:-1] if n % 2 == 0 else w * self.K * self.K)) / n
         self._kn2 = float(self.K[-1] ** 2) / n if n % 2 == 0 else 0.0
+        q = self.fit_weights
+        if q is None:                          # uniform fit: the fit uses the physical kernel energy (revisions 1-2)
+            self._fe0, self._fkn2, self.fit_w = self._e0, self._kn2, w
+        else:                                  # noise-weighted fit: sum_k w_k q_k |R_k - a S_k(d)|^2
+            q = np.asarray(q, dtype=np.float64)
+            self._wk = (w * self.K * q)[self.active]
+            self._wko = self._wk * self._om
+            self._wko2 = self._wk * self._om * self._om
+            wkq = w * self.K * self.K * q
+            self._fe0 = float(np.sum(wkq[:-1] if n % 2 == 0 else wkq)) / n
+            self._fkn2 = float(self.K[-1] ** 2 * q[-1]) / n if n % 2 == 0 else 0.0
+            self.fit_w = w * q
         self.time = np.fft.irfft(self.K, n)
         a = np.abs(self.time)
         self.peak = float(a[0])
@@ -224,6 +243,15 @@ class Kernel:
     def energy(self, d: float) -> float:
         return self._e0 + self._kn2 * math.cos(math.pi * d) ** 2
 
+    def fit_energy(self, d: float) -> float:
+        """Energy of kappa_d in the fit metric (the physical energy for a uniform fit)."""
+        return self._fe0 + self._fkn2 * math.cos(math.pi * d) ** 2
+
+    def _fit_energy3(self, d: float) -> tuple[float, float, float]:
+        cs = math.cos(math.pi * d)
+        return (self._fe0 + self._fkn2 * cs * cs, -math.pi * self._fkn2 * math.sin(2.0 * math.pi * d),
+                -2.0 * math.pi * math.pi * self._fkn2 * math.cos(2.0 * math.pi * d))
+
     def _energy3(self, d: float) -> tuple[float, float, float]:
         cs = math.cos(math.pi * d)
         return (self._e0 + self._kn2 * cs * cs, -math.pi * self._kn2 * math.sin(2.0 * math.pi * d),
@@ -247,14 +275,14 @@ class Kernel:
         Ra = R[self.active]
         grid = centre + np.array([-1.0, -0.5, 0.0, 0.5, 1.0])
         c, _ = self.correlate(R, grid)
-        e = np.array([self.energy(g) for g in grid])
+        e = np.array([self.fit_energy(g) for g in grid])
         i = int(np.argmax(c * c / e))
         d = float(grid[i])
         lo, hi = centre - 1.0, centre + 1.0
 
         def gfun(x: float) -> tuple[float, float, float]:
             c0, c1, c2 = self._c3(Ra, x)
-            e0, e1, e2 = self._energy3(x)
+            e0, e1, e2 = self._fit_energy3(x)
             return 2.0 * c0 * c1 * e0 - c0 * c0 * e1, 2.0 * c1 * c1 * e0 + 2.0 * c0 * c2 * e0 - c0 * c0 * e2, c0
 
         ok = False
@@ -283,11 +311,11 @@ class Kernel:
                 d = float(brentq(lambda v: gfun(v)[0], a_lo, a_hi, xtol=1e-14, rtol=4.0 * np.finfo(float).eps,
                                  maxiter=200))
         c0, _, _ = self._c3(Ra, d)
-        return float(c0 / self.energy(d)), d
+        return float(c0 / self.fit_energy(d)), d
 
     def amplitude_at(self, R: np.ndarray, d: float) -> float:
         c0, _, _ = self._c3(R[self.active], float(d))
-        return c0 / self.energy(float(d))
+        return c0 / self.fit_energy(float(d))
 
     def local(self, d: float | int, t: np.ndarray) -> np.ndarray:
         """kappa_d at the integer times t."""
@@ -477,6 +505,69 @@ def _reference_sigma(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate
     return sd, {"estimate_max": float(np.max(np.sqrt(var0[search]))) if np.any(search) else 0.0,
                 "upper_max": float(np.max(sd[search])) if np.any(search) else 0.0,
                 "fewest_independent_observations_per_band": m_min}
+
+
+def _fit_weights(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None, kern: Kernel,
+                 noise: Any) -> tuple[np.ndarray | None, dict[str, Any]]:
+    """Per-bin weights of the noise-weighted arrival fit (revision 3; review document 12 section 5): q_k = 1 / S_k,
+    S_k the noise power of the analysed buffer in bin k, normalised to median 1 over the active bins (the scale does
+    not change the minimiser). Deconvolution: S_k = |G_k|^2 P_k, G the inverse filter actually applied and P_k the
+    capture noise power - the reference's power spectrum smoothed over +/- _PSD_SMOOTH_BINS independent bins when a
+    noise capture was given, otherwise white (P_k constant). Since K = G X M on the active bins, K_k^2 q_k =
+    M_k |X_k|^2 / P_k: the fit is the capture-domain weighted least squares, whose relative-delay bound is the one
+    verified by scripts/m2_2/crb_verification.py. Direct capture (K = 1): S_k = P_k from the aligned noise segment;
+    without a reference white noise is assumed, for which the uniform fit already is the maximum-likelihood fit.
+
+    Assumptions (documented, not hidden): stationary capture noise, independent between bins - exact for periodic
+    (circular) data, approximate for zero-padded aperiodic buffers and for coloured noise in finite windows, where
+    neighbouring bins are correlated (the weighted fit stays unbiased; its efficiency is measured, not assumed).
+    Safeguards: only active bins (K > 0: excited, valid, not masked) carry weight; a non-finite or non-positive noise
+    power on an active bin means the weighting is not defensible, and the uniform fit is used with the reason
+    recorded - no floor or clipping value is introduced."""
+    n = kern.n
+    act = kern.K > 0.0
+    info: dict[str, Any] = {"method": "noise_weighted"}
+    if ir.method == "direct-impulse":
+        if noise is None:
+            info.update(applied=False, noise_spectrum="none",
+                        reason="no noise reference: white capture noise is assumed, for which the uniform fit is the "
+                               "maximum-likelihood fit")
+            return None, info
+        nz = as_mono_float64(noise, name="noise capture", min_length=1)
+        n0 = int(ir.settings["stimulus_index"])
+        seg = nz[n0:n0 + ir.causal.size] / float(ir.settings["stimulus_amplitude"])
+        if seg.size == 0:
+            info.update(applied=False, noise_spectrum="none", reason="empty noise segment")
+            return None, info
+        ratio = max(1, int(math.ceil(n / seg.size)))
+        S = _smoothed_power(np.fft.rfft(seg, n), _PSD_SMOOTH_BINS * ratio)
+        source = f"noise reference (smoothed over +/- {_PSD_SMOOTH_BINS} independent bins)"
+    else:
+        G = _inverse_filter(est, kern)
+        if est.noise_spectrum is None:
+            P = np.ones(G.size)
+            source = "white capture noise assumed (no noise reference)"
+        else:
+            ny = int(est.diagnostics.get("capture_samples", ir.causal.size))
+            ratio = max(1, int(math.ceil(n / ny)))
+            P = _smoothed_power(est.noise_spectrum, _PSD_SMOOTH_BINS * ratio)
+            source = f"noise reference (smoothed over +/- {_PSD_SMOOTH_BINS} independent bins)"
+        S = np.abs(G) ** 2 * P
+    Sa = S[act]
+    if not np.all(np.isfinite(Sa)) or not np.all(Sa > 0.0):
+        bad = int(np.count_nonzero(~(np.isfinite(Sa) & (Sa > 0.0))))
+        info.update(applied=False, noise_spectrum=source,
+                    reason=f"noise power not positive and finite on {bad} active bins: weighting not defensible; "
+                           "uniform fit used")
+        return None, info
+    q = np.zeros(S.size)
+    q[act] = 1.0 / Sa
+    q[act] /= float(np.median(q[act]))
+    info.update(applied=True, noise_spectrum=source, active_bins=int(np.count_nonzero(act)),
+                weight_dynamic_range_db=float(10.0 * math.log10(float(np.max(q[act])) / float(np.min(q[act])))),
+                assumption="stationary capture noise, bins treated as independent (exact for periodic data, "
+                           "approximate for zero-padded aperiodic buffers)")
+    return q, info
 
 
 def _effective_samples(x: np.ndarray) -> float:
@@ -683,6 +774,7 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
             min_quiet_fraction: float | None = None, max_components: int | None = None,
             cluster_gap_samples: int | None = None, max_noise_passes: int | None = None,
             noise_scale_upper_k: float | None = None, kernel_model_term: str | None = None,
+            arrival_fit_weighting: str | None = None,
             _model_kernel: Kernel | None = None, _mismatch_variant: str | None = None) -> SecondaryPathAnalysis:
     """Detect, locate, quantify and classify secondary arrivals in ``ir``. ``noise``: a noise-only capture for a
     direct impulse (deconvolutions take the noise from ``est``). ``declared_paths``: expected parallel paths,
@@ -713,6 +805,16 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
         raise MeasurementError(errors.BAD_THRESHOLD, f"kernel_model_term {kernel_model_term!r} is not one of "
                                                      f"{KERNEL_MODEL_TERMS}")
     measured = kernel_model_term == "measured_mismatch"
+    if arrival_fit_weighting is None:
+        try:
+            arrival_fit_weighting = str(_method("arrival_fit_weighting"))
+        except MeasurementError:
+            arrival_fit_weighting = "uniform"         # configurations before 7.0.0: the fit of revisions 1 and 2
+    if arrival_fit_weighting not in ARRIVAL_FIT_WEIGHTINGS:
+        raise MeasurementError(errors.BAD_THRESHOLD, f"arrival_fit_weighting {arrival_fit_weighting!r} is not one of "
+                                                     f"{ARRIVAL_FIT_WEIGHTINGS}")
+    if arrival_fit_weighting != "uniform":
+        settings["arrival_fit_weighting"] = arrival_fit_weighting
     if measured:
         settings["kernel_model_term"] = kernel_model_term
     if _mismatch_variant is not None and (_mismatch_variant not in MISMATCH_VARIANTS or not measured):
@@ -727,6 +829,11 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
                                                      + ", ".join(f"{k}={v}" for k, v in settings.items()))
 
     kern, h, search = kernel_for(ir, est)
+    fit_info: dict[str, Any] | None = None
+    if arrival_fit_weighting == "noise_weighted":
+        q, fit_info = _fit_weights(ir, est, kern, noise)
+        if q is not None:
+            kern = Kernel(kern.n, kern.K, kern.source, kern.beta, kern.masked_bins, fit_weights=q)
     mk = _model_kernel or kern
     n = kern.n
     circ = bool(ir.circular)
@@ -935,7 +1042,7 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
         sum_k w_k |R_k|^2 / N (Parseval). Converges when no delay moves by more than 1e-13 samples."""
         if not which:
             return R
-        wt = mk.weights / n
+        wt = mk.fit_w / n
 
         def contrib(params: list[list[float]]) -> np.ndarray:
             out = np.zeros_like(R)
@@ -1549,6 +1656,8 @@ def analyse(ir: impulse.ImpulseResponse, est: transfer.TransferEstimate | None =
                    "numerical_db_re_main": _db(res["thr_num"] / abs(a0)), "kernel_model_margin_db": km_db,
                    "rule": "theta(t) = max(z sigma(t), numerical floor, margin x sum_i |a_i| E(t - d_i), "
                            "sum over dense regions |r(s)| |kappa|(t - s))"}
+    if fit_info is not None:
+        thr_summary["arrival_fit_weighting"] = fit_info
     if measured:
         thr_summary.update({
             "kernel_model_term": "measured_mismatch", "kernel_model_margin_db": None,
