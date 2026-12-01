@@ -11,7 +11,8 @@ Families: linear-phase windowed-sinc FIR (Hann), truncated (rectangular) sinc FI
 minimum-phase FIR, short symmetric IR, asymmetric (exponential) IR, high-Q peaking (Q 10-20), first-order all-pass,
 2x oversampling round trip, 3/2 polyphase resampling round trip (scipy.signal.resample_poly), and the linear-phase
 FIR with coloured (AR(1)) noise and a noise reference of the same kind (asymmetric noise contamination).
-Analysers: revision 2 (configuration 6.0.0 defaults) and revision 3 (noise-weighted fit and symmetric-mirror rule).
+Analysers: revision 2 (configuration 6.0.0 defaults) and revision 3 with the selections of configuration 7.0.0
+(noise-weighted fit, symmetric-mirror rule, bounded pursuit search).
 A detection is a reported secondary arrival; a trusted false positive is a trusted secondary arrival farther than
 the resolution half-width from every genuine arrival.
 
