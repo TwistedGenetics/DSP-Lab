@@ -183,7 +183,7 @@ Analytic: 100; negative (defective input, device or threshold): 46.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 32 (310 test functions)
+## pytest modules: 33 (316 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -198,7 +198,7 @@ Analytic: 100; negative (defective input, device or threshold): 46.
 | `tests/analytic/test_transfer_reference.py` | 20 | M2.1 reference and independence tests. |
 | `tests/integration/test_cli.py` | 14 | End-to-end CLI tests: real files, real exit codes, schema-valid reports. |
 | `tests/integration/test_compare_platforms.py` | 15 | LAB-M1-013: the cross-platform comparator rejects incompatible evidence. |
-| `tests/integration/test_compare_platforms_method_metadata.py` | 16 | M2.1 maintenance V-2 (review document 11 section 4.2, decision Q-2): the comparator cross-checks method |
+| `tests/integration/test_compare_platforms_method_metadata.py` | 17 | M2.1 maintenance V-2 (review document 11 section 4.2, decision Q-2): the comparator cross-checks method |
 | `tests/integration/test_config_cli.py` | 5 | CLI behaviour of the versioned measurement configuration (LAB-M1-012). |
 | `tests/integration/test_dependency_locks.py` | 7 | LAB-M1-009 / LAB-M1-010: Python policy, hashed locks and pinned CI actions. |
 | `tests/integration/test_dsp_id_audit.py` | 3 | LAB-M1-007: every DSP-0xx claimed by a lab case or a measurement record exists in |
@@ -218,4 +218,5 @@ Analytic: 100; negative (defective input, device or threshold): 46.
 | `tests/negative/test_m2_1_maintenance.py` | 8 | M2.1 maintenance (review document 11, section 4): V-1 cause of too few usable bins, V-2 comparator method metadata. |
 | `tests/negative/test_secondary_paths.py` | 31 | M2.2 (secondary paths and residual echoes): unit tests and mutation tests. |
 | `tests/negative/test_secondary_paths_rev2.py` | 6 | impulse.secondary-paths revision 2 (M2.2 corrective action F-M2.2-5, review document 11 sections 5, 7 and 8). |
+| `tests/negative/test_secondary_paths_rev3.py` | 5 | impulse.secondary-paths revision 3: noise-weighted arrival fit (review document 12 section 5, LOC-1). |
 | `tests/negative/test_transfer_mutations.py` | 3 | M2.1 mutation tests: deliberately defective transfer-function, group-delay, |

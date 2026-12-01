@@ -40,7 +40,7 @@ def _near(an, d, tol):
 
 
 def test_revision_and_configuration_selection():
-    assert S.METHOD_REVISION == 2
+    assert S.METHOD_REVISION >= 2          # revision 3 keeps the revision-2 behaviour under 6.0.0
     ir, est = _weak_echo(300, 10000.0)
     an6 = S.analyse(ir, est)
     assert an6.settings["kernel_model_term"] == "measured_mismatch"
