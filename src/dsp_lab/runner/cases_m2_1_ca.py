@@ -23,7 +23,7 @@ from dsp_lab import config, errors
 from dsp_lab.analysis import impulse, linearity, transfer
 from dsp_lab.reference import transfer as R
 from dsp_lab.runner.cases import K, T, TK
-from dsp_lab.runner.cases_m2_1 import (FS, J_CPLX, J_IR, J_RAMP, conditioned, exact, ir_check,
+from dsp_lab.runner.cases_m2_1 import (FS, PER, REPEATS, J_CPLX, J_IR, J_RAMP, conditioned, exact, ir_check,
                                        multisine_period, tf_checks)
 from dsp_lab.runner.framework import CaseBody, case, check, expect_error
 from dsp_lab.signals import generators as gen
@@ -1067,6 +1067,55 @@ def tfn_absent_peak() -> CaseBody:
                      0, "samples")]
     return CaseBody({"captures": "silent (all zeros); identity control", "fs": FS}, checks, {"x": x},
                     measurements=meas)
+
+
+@case("LAB-TF-N13", "Cause of too few usable bins (M2.1 maintenance V-1): a non-strict periodic estimate whose "
+      "excited bins all vary between periods is NON_STATIONARY, not INSUFFICIENT_EXCITATION; a capture buried in the "
+      "noise reference is LOW_SNR; an output unrelated to the input is LOW_COHERENCE (Welch); an unexcited stimulus "
+      "is still INSUFFICIENT_EXCITATION; with a gap and time variance together the excited bins decide; a silent "
+      "capture is not an error", area="TF", kind="negative", dsp_ids=("DSP-001",),
+      provenance="construction: sign-alternating and amplitude-modulated periods, independent noise, a single tone")
+def tf_loss_diagnostics() -> CaseBody:
+    per = PER
+    _, _, xp = multisine_period(per)
+    _, _, xg = multisine_period(per, gap=(300, 600))
+    _, _, xt = multisine_period(per, k_only=100)
+    rng = np.random.default_rng(1313)
+    alt = np.repeat([1.0, 1.0, -1.0, 1.0, -1.0], per)
+    am = np.repeat([1.0, 1.0, 0.9, 1.1, 1.0], per)
+    ref = "construction; precedence transfer.DIAGNOSTIC_PRECEDENCE"
+    xn = 0.25 * rng.standard_normal(1 << 15)
+    yn = 0.25 * rng.standard_normal(1 << 15)
+    checks = [
+        expect_error("non-strict, periods of alternating sign", lambda: transfer.estimate_periodic(
+            xp, np.tile(xp, REPEATS) * alt, FS, strict=False), errors.NON_STATIONARY, ref),
+        expect_error("non-strict, amplitude-modulated periods", lambda: transfer.estimate_periodic(
+            xp, np.tile(xp, REPEATS) * am, FS, strict=False), errors.NON_STATIONARY, ref),
+        expect_error("strict, periods of alternating sign (unchanged)", lambda: transfer.estimate_periodic(
+            xp, np.tile(xp, REPEATS) * alt, FS), errors.NON_STATIONARY, ref),
+        expect_error("capture 80 dB below its noise reference", lambda: transfer.estimate_periodic(
+            xp, np.tile(xp, REPEATS) * 1e-4, FS, noise=rng.standard_normal(REPEATS * per)), errors.LOW_SNR, ref),
+        expect_error("Welch, output independent of the input", lambda: transfer.estimate_cross_spectral(
+            xn, yn, FS), errors.LOW_COHERENCE, ref),
+        expect_error("single tone (one excited bin, unchanged)", lambda: transfer.estimate_periodic(
+            xt, np.tile(xt, REPEATS), FS), errors.INSUFFICIENT_EXCITATION, ref),
+        expect_error("non-strict, gap 300..599 and alternating sign", lambda: transfer.estimate_periodic(
+            xg, np.tile(xg, REPEATS) * alt, FS, strict=False), errors.NON_STATIONARY, ref)]
+    meas: dict[str, Any] = {}
+    try:
+        transfer.estimate_periodic(xg, np.tile(xg, REPEATS) * alt, FS, strict=False)
+    except Exception as exc:                                             # recorded for the report
+        d = getattr(exc, "details", {})
+        meas["gap + alternating sign"] = {"reason_counts": d.get("reason_counts"), "primary": d.get("primary_reason")}
+        cnt = d.get("reason_counts") or {}
+        checks.append(exact("gap + alternating sign: 300 bins not excited, the rest non-stationary, none valid",
+                            (cnt.get("not_excited"), cnt.get("non_stationary"), cnt.get("valid"))
+                            == (300, per // 2 + 1 - 300, 0), True))
+    silent = transfer.estimate_periodic(xp, np.zeros(REPEATS * per), FS)
+    checks.append(exact("silent capture: no error, stationarity 'silent'",
+                        silent.diagnostics["stationarity"]["global_state"], "silent"))
+    return CaseBody({"stimulus": "multisine period 4096 (full, gap 300..599, single tone at 100); white noise",
+                     "fs": FS}, checks, {"x_period": xp}, measurements=meas)
 
 
 # M2.2 secondary paths and residual echoes (LAB-SP-*), pinned to configuration 5.0.0

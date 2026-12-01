@@ -41,6 +41,9 @@ NOT_APPLICABLE = "NOT_APPLICABLE"
 STIMULUS_NOT_PERIODIC = "STIMULUS_NOT_PERIODIC"
 INVALID_EVIDENCE = "INVALID_EVIDENCE"
 UNSUPPORTED_ARGUMENT = "UNSUPPORTED_ARGUMENT"
+# Added by the M2.1 maintenance revision (V-1): the cause when too few frequency bins remain usable
+LOW_SNR = "LOW_SNR"
+LOW_COHERENCE = "LOW_COHERENCE"
 
 
 class MeasurementError(Exception):

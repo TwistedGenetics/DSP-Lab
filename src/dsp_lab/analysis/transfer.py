@@ -94,8 +94,14 @@ Revision 4 (M2.1 acceptance review, LAB-M2-011, LAB-M2-012):
 
 Thresholds and method parameters come from the active measurement
 configuration (measurement_validity.transfer, method_defaults.transfer;
-configuration 3.0.0 for revision 2, 4.0.0 for revisions 3 and 4); explicit
+configuration 3.0.0 for revision 2, 4.0.0 for revisions 3 to 5); explicit
 arguments override them and every value used is recorded in ``settings``.
+
+Revision 5 (M2.1 maintenance V-1, diagnostics only; every measured value and
+every valid-bin decision is that of revision 4): when fewer usable bins than
+``min_valid_bins`` remain, the error names the cause with per-reason bin counts
+and a primary reason chosen by a documented precedence (``_require_valid_bins``),
+instead of always reporting INSUFFICIENT_EXCITATION.
 """
 
 from __future__ import annotations
@@ -111,7 +117,7 @@ from dsp_lab.analysis.validation import as_mono_float64, require_sample_rate
 from dsp_lab.errors import MeasurementError
 
 METHOD_ID = "transfer.h-estimate"
-METHOD_REVISION = 4
+METHOD_REVISION = 5
 
 # Per-bin reason codes (uint8). 0 = valid for magnitude AND phase.
 VALID = 0
@@ -588,12 +594,48 @@ def _response_null(H: np.ndarray, reasons: np.ndarray, null_db: float) -> None:
     reasons[idx[mag < lim]] = RESPONSE_NULL
 
 
+# Loss reasons of excited bins, in tie-break order (V-1): time variance invalidates the estimator's model of a
+# periodic steady state; low coherence means noise or non-linearity the estimate cannot separate; low SNR means the
+# excitation is weak relative to the noise reference.
+_LOSS_PRECEDENCE = (NON_STATIONARY, LOW_COHERENCE, LOW_SNR)
+_LOSS_CODES = {NON_STATIONARY: errors.NON_STATIONARY, LOW_COHERENCE: errors.LOW_COHERENCE, LOW_SNR: errors.LOW_SNR}
+_LOSS_TEXT = {NON_STATIONARY: "vary between the analysed periods (time variance, clock offset, unsettled response "
+                              "or excessive noise)",
+              LOW_COHERENCE: "are below the coherence limit (noise or non-linearity the estimate cannot separate)",
+              LOW_SNR: "are below the SNR limit against the noise reference (excitation too weak relative to the "
+                       "noise)"}
+DIAGNOSTIC_PRECEDENCE = (
+    "1 non-finite input: NON_FINITE (input validation, before estimation); 2 stimulus without energy: "
+    "INSUFFICIENT_EXCITATION; 3 silent capture: no error, H = 0 with response nulls and the 'silent' stationarity "
+    "state; 4 fewer excited bins than min_valid_bins: INSUFFICIENT_EXCITATION; 5 otherwise the reason that removed "
+    "the most excited bins: NON_STATIONARY, LOW_COHERENCE or LOW_SNR, ties broken in that order. Response-null bins "
+    "are usable (magnitude valid) and never a cause")
+
+
+def bin_reason_counts(reasons: np.ndarray) -> dict[str, int]:
+    return {name: int(np.count_nonzero(reasons == code)) for code, name in REASONS.items()}
+
+
 def _require_valid_bins(reasons: np.ndarray, min_bins: int) -> None:
+    """ERROR when fewer than ``min_bins`` bins are usable (valid or response null), naming the cause (V-1)."""
     n = int(np.count_nonzero((reasons == VALID) | (reasons == RESPONSE_NULL)))
-    if n < min_bins:
+    if n >= min_bins:
+        return
+    counts = bin_reason_counts(reasons)
+    excited = int(reasons.size - counts["not_excited"])
+    lost = {r: int(np.count_nonzero(reasons == r)) for r in _LOSS_PRECEDENCE}
+    details = {"valid_bins": n, "minimum": min_bins, "excited_bins": excited, "reason_counts": counts,
+               "precedence": DIAGNOSTIC_PRECEDENCE}
+    if excited < min_bins or not any(lost.values()):
         raise MeasurementError(errors.INSUFFICIENT_EXCITATION,
-                               f"only {n} valid frequency bins (minimum {min_bins}); the stimulus does not "
-                               "excite the device adequately", valid_bins=n, minimum=min_bins)
+                               f"only {n} valid frequency bins (minimum {min_bins}); the stimulus excites only "
+                               f"{excited} bins: it does not excite the device adequately",
+                               primary_reason=REASONS[NOT_EXCITED], **details)
+    primary = max(_LOSS_PRECEDENCE, key=lambda r: (lost[r], -_LOSS_PRECEDENCE.index(r)))
+    raise MeasurementError(_LOSS_CODES[primary],
+                           f"only {n} valid frequency bins (minimum {min_bins}): {lost[primary]} of the {excited} "
+                           f"excited bins {_LOSS_TEXT[primary]}; the stimulus itself excites enough bins",
+                           primary_reason=REASONS[primary], **details)
 
 
 def check_rates(fs: Any, capture_fs: Any | None) -> float:

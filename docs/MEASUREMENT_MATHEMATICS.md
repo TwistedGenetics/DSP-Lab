@@ -37,7 +37,8 @@ Coherence is a validity indicator only. It falls with noise, nonlinearity, time 
 | `low_snr` | With a noise-only capture: 10·log10(\|Y\|²/\|N\|²) < `min_snr_db` (20) | As above |
 | `low_coherence` | γ² < `min_coherence` (0.5) | As above |
 | `response_null` | \|H\| < max\|H\| · 10^(`response_null_db`/20) (−120 dB) | Magnitude kept as an upper bound; phase and group delay masked |
-| (ERROR) `INSUFFICIENT_EXCITATION` | Fewer than `min_valid_bins` (16) valid bins, or no stimulus energy | Measurement invalid |
+| (ERROR) `INSUFFICIENT_EXCITATION` | No stimulus energy, or fewer than `min_valid_bins` (16) excited bins (revision 5: see the M2.1 maintenance section) | Measurement invalid |
+| (ERROR) `NON_STATIONARY` / `LOW_COHERENCE` / `LOW_SNR` (revision 5) | Enough excited bins, but fewer than `min_valid_bins` usable bins remain; the code names the reason that removed the most excited bins | Measurement invalid; the cause is named |
 | (ERROR) `NON_STATIONARY` | Periodic mode: max over periods of RMS(y_p − ȳ)/RMS(ȳ) > `max_period_deviation_db` (−40 dB) | Not in steady state: time variance, clock offset, unsettled response or excessive noise |
 | (ERROR) `CAPTURE_TRUNCATED` | RMS of the last `tail_fraction` (5 %) of the capture > `capture_tail_max_db` (−100 dB) re peak; with a noise capture, > noise RMS + `tail_above_noise_max_db` (6 dB) | Response not complete in the capture |
 | (ERROR) `RATE_MISMATCH` | Declared capture rate ≠ stimulus rate | Never resampled |
@@ -145,6 +146,22 @@ Each accepted d_j is the true adjacent increment of any response whose true step
 | `silent` | every analysed period exactly 0 | no value (not assessable) | `bins_silent`, not assessable |
 
 **Absent impulse-response peaks (LAB-M2-013, M2.1 part).** `argmax` of an all-zero response is 0, so a silent capture reported an arrival at t = 0 with value 0. A response with no non-zero finite sample now has `peak_present: false` and no peak time or value, in direct, aperiodic and periodic reconstruction, for the raw and the validated response alike. A genuine arrival at t = 0 is still reported. The CLI reports the metric `ir_peak_present` and a note. Secondary-path trust is M2.2 (`docs/M2_2_IMPLEMENTATION_PLAN.md`).
+
+### M2.1 maintenance (review document 11 §4.1, decision Q-1; `transfer.h-estimate` revision 5)
+
+Revision 5 changes **diagnostics only**. Every per-bin decision, every estimate and every value is that of revision 4: the masks are applied first, unchanged, and only the error raised when fewer than `min_valid_bins` usable bins remain is new. Configuration 4.0.0 (the default) is unchanged and covers revisions 3 to 5.
+
+Usable bins are `valid` plus `response_null` (the magnitude of a response-null bin is a valid upper bound). With N_b bins, the counts n_r of every reason r sum to N_b and are reported as `reason_counts`; the excited bins are E = N_b − n_not_excited. Precedence (`transfer.DIAGNOSTIC_PRECEDENCE`, reported with the error):
+
+1. a non-finite input: `NON_FINITE` (input validation, before estimation);
+2. a stimulus without energy: `INSUFFICIENT_EXCITATION`;
+3. a silent capture: no error; H = 0 with response nulls and the `silent` stationarity state;
+4. E < `min_valid_bins`, or no excited bin removed by any other reason: `INSUFFICIENT_EXCITATION` (`primary_reason` `not_excited`);
+5. otherwise the reason r ∈ {`non_stationary`, `low_coherence`, `low_snr`} with the largest n_r is primary, ties broken in that order: `NON_STATIONARY`, `LOW_COHERENCE` or `LOW_SNR`.
+
+Rule 5 names the cause that, if removed, would restore the most bins; it says nothing about the physical mechanism (time variance, a clock offset and noise all remove bins as `non_stationary`). The tie order puts time variance first because a periodic estimate that fails it is not a steady-state measurement at all. Strict periodic mode (the default) still stops earlier, at the global period-consistency check, with its own `NON_STATIONARY` message; that path is unchanged.
+
+Before revision 5 every shortfall was `INSUFFICIENT_EXCITATION` ("the stimulus does not excite the device adequately"), which was wrong when the stimulus excited every bin and the bins were removed by time variance, coherence or SNR (V-1, LIM-77). The exact differences against the accepted baseline 7349a3c, scenario by scenario, are in `results/m2.1/maintenance/diagnostic_differences.json` (`scripts/review/m2_1_maintenance_diff.py`).
 
 ### References and independence
 
