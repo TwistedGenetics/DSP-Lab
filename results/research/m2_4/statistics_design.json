@@ -1,0 +1,100 @@
+{
+  "purpose": "M2.4 research verification: sample sizes and power for the pre-registered statistical criteria (plan R6).",
+  "claims": [
+    {
+      "id": "ST-1",
+      "statement": "Smallest n with CP95 upper bound < 1 % at zero failures is 299",
+      "metric": "n_min",
+      "value": 299.0,
+      "tolerance": 299.0,
+      "comparison": "<=",
+      "verified": true,
+      "beta_quantile_check": true
+    },
+    {
+      "id": "ST-1b",
+      "statement": "Beta-quantile form agrees (n_min passes, n_min - 1 fails)",
+      "metric": "disagreements",
+      "value": 0.0,
+      "tolerance": 0.0,
+      "comparison": "<=",
+      "verified": true
+    }
+  ],
+  "fp_power": [
+    {
+      "n": 299,
+      "x_max": 0,
+      "cp_upper_at_x_max": 0.009969146792899269,
+      "power_true_rate_0.001": 0.7414484806367362,
+      "power_true_rate_0.003": 0.4072417876546918
+    },
+    {
+      "n": 500,
+      "x_max": 1,
+      "cp_upper_at_x_max": 0.00945228220807518,
+      "power_true_rate_0.001": 0.9098719102571734,
+      "power_true_rate_0.003": 0.5575740330078218
+    },
+    {
+      "n": 1000,
+      "x_max": 4,
+      "cp_upper_at_x_max": 0.009129952563871467,
+      "power_true_rate_0.001": 0.9963631219704782,
+      "power_true_rate_0.003": 0.8155159864239889
+    },
+    {
+      "n": 2000,
+      "x_max": 12,
+      "cp_upper_at_x_max": 0.009703194529571085,
+      "power_true_rate_0.001": 0.9999997983747457,
+      "power_true_rate_0.003": 0.9912737102531666
+    }
+  ],
+  "coverage_bands": [
+    {
+      "n": 500,
+      "accept_count_lo": 462,
+      "accept_count_hi": 487,
+      "accept_fraction": [
+        0.924,
+        0.974
+      ]
+    },
+    {
+      "n": 1000,
+      "accept_count_lo": 931,
+      "accept_count_hi": 967,
+      "accept_fraction": [
+        0.931,
+        0.967
+      ]
+    },
+    {
+      "n": 2000,
+      "accept_count_lo": 1874,
+      "accept_count_hi": 1924,
+      "accept_fraction": [
+        0.937,
+        0.962
+      ]
+    }
+  ],
+  "provenance": {
+    "script": "statistics_design.py",
+    "command": "OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_4/statistics_design.py",
+    "git_head": "95d9404e643d9947cf3c234a0bec9e95de3c1edd",
+    "scripts_differ_from_git_head": false,
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "runtime_s": 0.18,
+    "status": "research verification (provisional references; not an accepted measurement method)"
+  }
+}

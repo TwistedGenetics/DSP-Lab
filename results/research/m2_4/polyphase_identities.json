@@ -1,0 +1,319 @@
+{
+  "purpose": "M2.4 research verification: polyphase and noble identities, the Nyquist(L) property, and prototype recovery.",
+  "tolerance_declared_before_run": 1e-12,
+  "seed": 2026120401,
+  "claims": [
+    {
+      "id": "PP-1",
+      "statement": "Polyphase direct sum == zero-stuff, convolve, decimate == scipy.signal.upfirdn",
+      "metric": "max relative difference",
+      "value": 4.4100418605190475e-16,
+      "tolerance": 1e-12,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "PP-2",
+      "statement": "Noble identities for decimation and interpolation",
+      "metric": "max relative difference",
+      "value": 4.0691253716300875e-16,
+      "tolerance": 1e-12,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "PP-3",
+      "statement": "Up L, H, G, down L is LTI with p[m] = (h*g)[mL]; P = (1/L) sum_k Q((w - 2 pi k)/L)",
+      "metric": "max relative difference (time and frequency)",
+      "value": 1.9990523654194298e-14,
+      "tolerance": 1e-12,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "PP-4",
+      "statement": "Nyquist(L) property of a windowed sinc with cutoff 1/(2L) and centre tap 1",
+      "metric": "max of zero-tap magnitude, frequency-identity error, passed-sample error",
+      "value": 2.0384130109046534e-13,
+      "tolerance": 1e-12,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "PP-5",
+      "statement": "Prototype recovered exactly (bitwise) from M impulse phases",
+      "metric": "number of failures",
+      "value": 0.0,
+      "tolerance": 0.0,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "PP-6",
+      "statement": "Round-trip taps (h*g)[mL] of symmetric h, g are symmetric (exact linear phase) iff L divides lh + lg - 2 (or lh + lg - 1 <= L, a single tap)",
+      "metric": "number of disagreements (exhaustive small parameters)",
+      "value": 0.0,
+      "tolerance": 0.0,
+      "comparison": "<=",
+      "verified": true,
+      "checked": 2420
+    }
+  ],
+  "PP-1": {
+    "rows": [
+      {
+        "L": 2,
+        "M": 1,
+        "taps": 31,
+        "n_out": 630,
+        "direct_vs_stuff_convolve": 2.6022769858361583e-16,
+        "direct_vs_scipy_upfirdn": 2.6022769858361583e-16,
+        "length_scipy": 629
+      },
+      {
+        "L": 1,
+        "M": 2,
+        "taps": 31,
+        "n_out": 165,
+        "direct_vs_stuff_convolve": 1.8440078666526496e-16,
+        "direct_vs_scipy_upfirdn": 3.6880157333052993e-16,
+        "length_scipy": 165
+      },
+      {
+        "L": 3,
+        "M": 2,
+        "taps": 49,
+        "n_out": 474,
+        "direct_vs_stuff_convolve": 2.9400279070126987e-16,
+        "direct_vs_scipy_upfirdn": 4.4100418605190475e-16,
+        "length_scipy": 473
+      },
+      {
+        "L": 2,
+        "M": 3,
+        "taps": 37,
+        "n_out": 212,
+        "direct_vs_stuff_convolve": 2.9187921300387363e-16,
+        "direct_vs_scipy_upfirdn": 2.918792130038736e-16,
+        "length_scipy": 212
+      },
+      {
+        "L": 5,
+        "M": 7,
+        "taps": 71,
+        "n_out": 225,
+        "direct_vs_stuff_convolve": 1.4395448613637e-16,
+        "direct_vs_scipy_upfirdn": 1.9193931484849334e-16,
+        "length_scipy": 224
+      },
+      {
+        "L": 160,
+        "M": 147,
+        "taps": 2561,
+        "n_out": 344,
+        "direct_vs_stuff_convolve": 2.250084028415871e-16,
+        "direct_vs_scipy_upfirdn": 2.2500840284158705e-16,
+        "length_scipy": 343
+      },
+      {
+        "L": 147,
+        "M": 160,
+        "taps": 2561,
+        "n_out": 292,
+        "direct_vs_stuff_convolve": 2.8848926358850185e-16,
+        "direct_vs_scipy_upfirdn": 2.884892635885019e-16,
+        "length_scipy": 291
+      }
+    ],
+    "max": 4.4100418605190475e-16
+  },
+  "PP-2": {
+    "rows": [
+      {
+        "R": 2,
+        "taps": 17,
+        "decimation": 2.0645951584082834e-16,
+        "interpolation": 1.397760825704972e-16
+      },
+      {
+        "R": 3,
+        "taps": 25,
+        "decimation": 2.0259478879704074e-16,
+        "interpolation": 1.9278522962835695e-16
+      },
+      {
+        "R": 7,
+        "taps": 40,
+        "decimation": 1.551244561572306e-16,
+        "interpolation": 4.0691253716300875e-16
+      }
+    ],
+    "max": 4.0691253716300875e-16
+  },
+  "PP-3": {
+    "rows": [
+      {
+        "L": 2,
+        "taps_h": 31,
+        "taps_g": 33,
+        "time_domain_rel": 3.364956178033942e-16,
+        "spectral_identity_rel": 4.768807260685249e-15,
+        "observation": {
+          "expected_round_trip_delay_input_samples": 15.5,
+          "passband_w_max_rad": 2.512674122871834,
+          "max_abs_group_delay_deviation_samples": 1.0658141036401503e-14,
+          "max_aliased_term_rel_db": -113.22235489254125
+        }
+      },
+      {
+        "L": 2,
+        "taps_h": 31,
+        "taps_g": 31,
+        "time_domain_rel": 4.0474554455216325e-16,
+        "spectral_identity_rel": 5.025775413532676e-15,
+        "observation": {
+          "expected_round_trip_delay_input_samples": 15.0,
+          "passband_w_max_rad": 2.512674122871834,
+          "max_abs_group_delay_deviation_samples": 1.2434497875801753e-14,
+          "max_aliased_term_rel_db": -103.21990273289171
+        }
+      },
+      {
+        "L": 4,
+        "taps_h": 63,
+        "taps_g": 65,
+        "time_domain_rel": 5.204553811416798e-16,
+        "spectral_identity_rel": 1.9990523654194298e-14,
+        "observation": {
+          "expected_round_trip_delay_input_samples": 15.75,
+          "passband_w_max_rad": 2.512674122871834,
+          "max_abs_group_delay_deviation_samples": 0.00036549190506285356,
+          "max_aliased_term_rel_db": -97.22908013679529
+        }
+      },
+      {
+        "L": 3,
+        "taps_h": 49,
+        "taps_g": 52,
+        "time_domain_rel": 2.7443291613241315e-16,
+        "spectral_identity_rel": 1.1452659029161362e-14,
+        "observation": {
+          "expected_round_trip_delay_input_samples": 16.5,
+          "passband_w_max_rad": 2.512674122871834,
+          "max_abs_group_delay_deviation_samples": 1.0658141036401503e-14,
+          "max_aliased_term_rel_db": -143.51033492698892
+        }
+      }
+    ],
+    "max": 1.9990523654194298e-14
+  },
+  "PP-4": {
+    "rows": [
+      {
+        "L": 2,
+        "taps": 97,
+        "centre_tap": 1.0,
+        "max_abs_zero_tap": 6.191849296449909e-17,
+        "frequency_identity_rel": 2.316006126277208e-14,
+        "input_samples_passed_max_abs_error": 4.440892098500626e-16
+      },
+      {
+        "L": 3,
+        "taps": 145,
+        "centre_tap": 1.0,
+        "max_abs_zero_tap": 6.191849296449909e-17,
+        "frequency_identity_rel": 5.6182355664560975e-14,
+        "input_samples_passed_max_abs_error": 4.996003610813204e-16
+      },
+      {
+        "L": 4,
+        "taps": 257,
+        "centre_tap": 1.0,
+        "max_abs_zero_tap": 8.996666634654972e-17,
+        "frequency_identity_rel": 5.605628633721084e-14,
+        "input_samples_passed_max_abs_error": 5.551115123125783e-16
+      },
+      {
+        "L": 8,
+        "taps": 641,
+        "centre_tap": 1.0,
+        "max_abs_zero_tap": 1.0630071171303415e-16,
+        "frequency_identity_rel": 2.0384130109046534e-13,
+        "input_samples_passed_max_abs_error": 8.257283745649602e-16
+      }
+    ],
+    "max": 2.0384130109046534e-13
+  },
+  "PP-5": {
+    "rows": [
+      {
+        "L": 3,
+        "M": 2,
+        "taps": 49,
+        "separate_captures_bitwise_equal": true,
+        "single_capture_spacing_S": 21,
+        "single_capture_bitwise_equal": true,
+        "taps_recovered": 49
+      },
+      {
+        "L": 2,
+        "M": 3,
+        "taps": 37,
+        "separate_captures_bitwise_equal": true,
+        "single_capture_spacing_S": 25,
+        "single_capture_bitwise_equal": true,
+        "taps_recovered": 37
+      },
+      {
+        "L": 160,
+        "M": 147,
+        "taps": 2561,
+        "separate_captures_bitwise_equal": true,
+        "single_capture_spacing_S": 295,
+        "single_capture_bitwise_equal": true,
+        "taps_recovered": 2561
+      },
+      {
+        "L": 147,
+        "M": 160,
+        "taps": 2561,
+        "separate_captures_bitwise_equal": true,
+        "single_capture_spacing_S": 321,
+        "single_capture_bitwise_equal": true,
+        "taps_recovered": 2561
+      },
+      {
+        "L": 5,
+        "M": 7,
+        "taps": 71,
+        "separate_captures_bitwise_equal": true,
+        "single_capture_spacing_S": 29,
+        "single_capture_bitwise_equal": true,
+        "taps_recovered": 71
+      }
+    ],
+    "failures": 0
+  },
+  "PP-6": {
+    "checked": 2420,
+    "disagreements": 0,
+    "scope": "L = 2..6; lh, lg = 3..24; random symmetric taps (seeded)"
+  },
+  "provenance": {
+    "script": "polyphase_identities.py",
+    "command": "OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_4/polyphase_identities.py",
+    "git_head": "95d9404e643d9947cf3c234a0bec9e95de3c1edd",
+    "scripts_differ_from_git_head": false,
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "runtime_s": 0.492,
+    "status": "research verification (provisional references; not an accepted measurement method)"
+  }
+}

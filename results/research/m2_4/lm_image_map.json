@@ -1,0 +1,1440 @@
+{
+  "purpose": "M2.4 research verification: exact image and alias map of an L/M rational converter.",
+  "tolerances_declared_before_run": {
+    "abs_rel_A": 1e-11,
+    "line_rel": 1e-06,
+    "mutation_min_error_rel_A": 0.001
+  },
+  "claims": [
+    {
+      "id": "LM-1",
+      "statement": "Every predicted line (exact rational fold, coherent sum with conjugation) matches the DFT of the direct-sum converter output",
+      "metric": "max |measured - predicted| / A over all cases",
+      "value": 2.9504581591051765e-16,
+      "tolerance": 1e-11,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "LM-2",
+      "statement": "No content outside the predicted bins",
+      "metric": "max |measured| / A on other bins",
+      "value": 1.5258555995074125e-16,
+      "tolerance": 1e-11,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "LM-3",
+      "statement": "Predicted lines down to 1e-6 A are right in relative terms",
+      "metric": "max relative line error",
+      "value": 6.175845627778553e-11,
+      "tolerance": 1e-06,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "LM-4",
+      "statement": "Two-stage fold (L fs_in, then fs_out) equals the direct fold at fs_out",
+      "metric": "number of inconsistent components",
+      "value": 0.0,
+      "tolerance": 0.0,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "LM-5",
+      "statement": "Collision rule: with u = N_in/M, tones c1, c2 share an output bin iff c1 = +-c2 (mod u); a tone meets itself (or DC/Nyquist) iff 2c = 0 (mod u). Checked on the six cases and exhaustively for small parameters",
+      "metric": "number of disagreements",
+      "value": 0.0,
+      "tolerance": 0.0,
+      "comparison": "<=",
+      "verified": true,
+      "exhaustive_checked": 53679
+    },
+    {
+      "id": "LM-6",
+      "statement": "Mutations fold-at-fs_in, omit-1/L and power-sum are exposed by a per-line relative comparison wherever applicable (power-sum needs a collision)",
+      "metric": "number of unexposed applicable mutations (per-line criterion)",
+      "value": 0.0,
+      "tolerance": 0.0,
+      "comparison": "<=",
+      "verified": true
+    }
+  ],
+  "findings": {
+    "F-LM-1 unplanned multitone collision": "case 5 (147/160, tones 401 and 601 of 1280): u = 8 and 401 = 601 = 1 (mod 8), so every component of the second tone shares a bin with one of the first (147 shared bins). The coherent prediction is still exact (LM-1); the stimulus is simply not separable. A multitone plan must give each tone its own class pair {c, -c} mod u (plan R5.1).",
+    "F-LM-2 mutations invisible at an absolute tolerance": [
+      "2/1 interpolation, Kaiser sinc 49 taps: fold_at_fs_in max error 4.26e-06 A",
+      "3/2 rational, Kaiser sinc 49 taps: fold_at_fs_in max error 1.32e-04 A",
+      "160/147 (44.1 -> 48 kHz), Kaiser sinc 2561 taps: fold_at_fs_in max error 4.57e-05 A",
+      "147/160 (48 -> 44.1 kHz), Kaiser sinc 2561 taps, tone above fs_out/2: power_sum max error 2.53e-07 A"
+    ]
+  },
+  "exhaustive_collision_rule": {
+    "checked": 53679,
+    "disagreements": 0,
+    "scope": "L, M in 1..7 coprime; u = n_in/M in 2..12; every tone c and tone pair (c1, c2), 1 <= c < n_in/2"
+  },
+  "cases": [
+    {
+      "case": "2/1 interpolation, Kaiser sinc 49 taps",
+      "L": 2,
+      "M": 1,
+      "fs_in_hz": "48000/1",
+      "fs_out_hz": "96000/1",
+      "n_in": 256,
+      "n_out": 512,
+      "taps": 49,
+      "tap_support": [
+        -24,
+        24
+      ],
+      "tones": [
+        {
+          "bin_in": 37,
+          "f_hz": "13875/2",
+          "amplitude": 1.0,
+          "phase_rad": 0.3
+        }
+      ],
+      "n_components": 2,
+      "n_output_bins_predicted": 2,
+      "collision_bins": [],
+      "collision_expected": false,
+      "classes": {
+        "intended": 1,
+        "decimation_alias": 0,
+        "image": 1,
+        "folded_image": 0
+      },
+      "two_stage_fold_all_consistent": true,
+      "max_abs_error_predicted_bins_rel_A": 2.0014830212433605e-16,
+      "max_abs_other_bins_rel_A": 8.395825043138774e-17,
+      "max_rel_error_lines_ge_1e-6A": 4.5566122513499586e-11,
+      "n_lines_ge_1e-6A": 2,
+      "largest_non_intended_line_db_re_A": -107.41425126670727,
+      "component_table_head": [
+        {
+          "tone_bin_in": 37,
+          "i": 0,
+          "g_hz": "13875/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "13875/2"
+          },
+          "output_fold": {
+            "m": 0,
+            "r_hz": "13875/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 0,
+          "decimation_fold_m": 0,
+          "class": "intended",
+          "output_bin": 37,
+          "abs_amplitude": 1.0000021139453208
+        },
+        {
+          "tone_bin_in": 37,
+          "i": 1,
+          "g_hz": "109875/2",
+          "high_rate_fold": {
+            "m": 1,
+            "r_hz": "-82125/2"
+          },
+          "output_fold": {
+            "m": 1,
+            "r_hz": "-82125/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 1,
+          "decimation_fold_m": 0,
+          "class": "image",
+          "output_bin": 219,
+          "abs_amplitude": 4.258801875636033e-06
+        }
+      ],
+      "collision_rule": {
+        "u": 256,
+        "tone_classes_mod_u": [
+          37
+        ],
+        "rule_predicts_collision": false,
+        "component_on_dc_or_nyquist": false,
+        "agrees_with_direct_count": true
+      },
+      "mutations": {
+        "fold_at_fs_in": {
+          "applicable": true,
+          "max_error_rel_A": 4.258801875536094e-06,
+          "max_per_line_rel_error": 1.0,
+          "exposed_absolute": false,
+          "exposed_per_line": true
+        },
+        "omit_1_over_L": {
+          "applicable": true,
+          "max_error_rel_A": 1.0000021139453208,
+          "max_per_line_rel_error": 1.000000000046933,
+          "exposed_absolute": true,
+          "exposed_per_line": true
+        },
+        "power_sum": {
+          "applicable": false,
+          "max_error_rel_A": 2.220446049250313e-16,
+          "max_per_line_rel_error": 2.3466430059067476e-11,
+          "exposed_absolute": false,
+          "exposed_per_line": false
+        }
+      }
+    },
+    {
+      "case": "3/2 rational, Kaiser sinc 49 taps",
+      "L": 3,
+      "M": 2,
+      "fs_in_hz": "48000/1",
+      "fs_out_hz": "72000/1",
+      "n_in": 256,
+      "n_out": 384,
+      "taps": 49,
+      "tap_support": [
+        -24,
+        24
+      ],
+      "tones": [
+        {
+          "bin_in": 37,
+          "f_hz": "13875/2",
+          "amplitude": 1.0,
+          "phase_rad": -1.1
+        },
+        {
+          "bin_in": 101,
+          "f_hz": "37875/2",
+          "amplitude": 0.5,
+          "phase_rad": 0.4
+        }
+      ],
+      "n_components": 6,
+      "n_output_bins_predicted": 6,
+      "collision_bins": [],
+      "collision_expected": false,
+      "classes": {
+        "intended": 2,
+        "decimation_alias": 0,
+        "image": 1,
+        "folded_image": 3
+      },
+      "two_stage_fold_all_consistent": true,
+      "max_abs_error_predicted_bins_rel_A": 2.0014830212433605e-16,
+      "max_abs_other_bins_rel_A": 1.3430793847601713e-16,
+      "max_rel_error_lines_ge_1e-6A": 1.063547152352583e-11,
+      "n_lines_ge_1e-6A": 6,
+      "largest_non_intended_line_db_re_A": -77.58110240773871,
+      "component_table_head": [
+        {
+          "tone_bin_in": 37,
+          "i": 0,
+          "g_hz": "13875/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "13875/2"
+          },
+          "output_fold": {
+            "m": 0,
+            "r_hz": "13875/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 0,
+          "decimation_fold_m": 0,
+          "class": "intended",
+          "output_bin": 37,
+          "abs_amplitude": 0.9999702938544643
+        },
+        {
+          "tone_bin_in": 37,
+          "i": 1,
+          "g_hz": "109875/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "109875/2"
+          },
+          "output_fold": {
+            "m": 1,
+            "r_hz": "-34125/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 1,
+          "decimation_fold_m": 1,
+          "class": "folded_image",
+          "output_bin": 91,
+          "abs_amplitude": 1.5034455128652699e-05
+        },
+        {
+          "tone_bin_in": 37,
+          "i": 2,
+          "g_hz": "205875/2",
+          "high_rate_fold": {
+            "m": 1,
+            "r_hz": "-82125/2"
+          },
+          "output_fold": {
+            "m": 1,
+            "r_hz": "61875/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 1,
+          "decimation_fold_m": 1,
+          "class": "folded_image",
+          "output_bin": 165,
+          "abs_amplitude": 2.8012273894865073e-05
+        },
+        {
+          "tone_bin_in": 101,
+          "i": 0,
+          "g_hz": "37875/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "37875/2"
+          },
+          "output_fold": {
+            "m": 0,
+            "r_hz": "37875/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 0,
+          "decimation_fold_m": 0,
+          "class": "intended",
+          "output_bin": 101,
+          "abs_amplitude": 0.41880311760232947
+        },
+        {
+          "tone_bin_in": 101,
+          "i": 1,
+          "g_hz": "133875/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "133875/2"
+          },
+          "output_fold": {
+            "m": 1,
+            "r_hz": "-10125/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 1,
+          "decimation_fold_m": 1,
+          "class": "folded_image",
+          "output_bin": 27,
+          "abs_amplitude": 4.811313660363588e-06
+        },
+        {
+          "tone_bin_in": 101,
+          "i": 2,
+          "g_hz": "229875/2",
+          "high_rate_fold": {
+            "m": 1,
+            "r_hz": "-58125/2"
+          },
+          "output_fold": {
+            "m": 2,
+            "r_hz": "-58125/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 1,
+          "decimation_fold_m": 0,
+          "class": "image",
+          "output_bin": 155,
+          "abs_amplitude": 0.0001321127946803814
+        }
+      ],
+      "collision_rule": {
+        "u": 128,
+        "tone_classes_mod_u": [
+          37,
+          101
+        ],
+        "rule_predicts_collision": false,
+        "component_on_dc_or_nyquist": false,
+        "agrees_with_direct_count": true
+      },
+      "mutations": {
+        "fold_at_fs_in": {
+          "applicable": true,
+          "max_error_rel_A": 0.0001321127946802631,
+          "max_per_line_rel_error": 1.0,
+          "exposed_absolute": false,
+          "exposed_per_line": true
+        },
+        "omit_1_over_L": {
+          "applicable": true,
+          "max_error_rel_A": 1.9999405877089287,
+          "max_per_line_rel_error": 2.0000000000026867,
+          "exposed_absolute": true,
+          "exposed_per_line": true
+        },
+        "power_sum": {
+          "applicable": false,
+          "max_error_rel_A": 2.220446049250313e-16,
+          "max_per_line_rel_error": 1.0357219304414066e-11,
+          "exposed_absolute": false,
+          "exposed_per_line": false
+        }
+      }
+    },
+    {
+      "case": "2/3 rational down, short sinc 13 taps, tone above fs_out/2",
+      "L": 2,
+      "M": 3,
+      "fs_in_hz": "48000/1",
+      "fs_out_hz": "32000/1",
+      "n_in": 384,
+      "n_out": 256,
+      "taps": 13,
+      "tap_support": [
+        -6,
+        6
+      ],
+      "tones": [
+        {
+          "bin_in": 151,
+          "f_hz": "18875/1",
+          "amplitude": 1.0,
+          "phase_rad": 0.9
+        },
+        {
+          "bin_in": 40,
+          "f_hz": "5000/1",
+          "amplitude": 0.8,
+          "phase_rad": 0.0
+        }
+      ],
+      "n_components": 4,
+      "n_output_bins_predicted": 4,
+      "collision_bins": [],
+      "collision_expected": false,
+      "classes": {
+        "intended": 1,
+        "decimation_alias": 1,
+        "image": 0,
+        "folded_image": 2
+      },
+      "two_stage_fold_all_consistent": true,
+      "max_abs_error_predicted_bins_rel_A": 1.7290856246798827e-16,
+      "max_abs_other_bins_rel_A": 8.679713874558331e-17,
+      "max_rel_error_lines_ge_1e-6A": 3.9211628588927207e-13,
+      "n_lines_ge_1e-6A": 4,
+      "largest_non_intended_line_db_re_A": -13.22792449191763,
+      "component_table_head": [
+        {
+          "tone_bin_in": 151,
+          "i": 0,
+          "g_hz": "18875/1",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "18875/1"
+          },
+          "output_fold": {
+            "m": 1,
+            "r_hz": "-13125/1"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 0,
+          "decimation_fold_m": 1,
+          "class": "decimation_alias",
+          "output_bin": 105,
+          "abs_amplitude": 0.21807394263230662
+        },
+        {
+          "tone_bin_in": 151,
+          "i": 1,
+          "g_hz": "66875/1",
+          "high_rate_fold": {
+            "m": 1,
+            "r_hz": "-29125/1"
+          },
+          "output_fold": {
+            "m": 2,
+            "r_hz": "2875/1"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 1,
+          "decimation_fold_m": 1,
+          "class": "folded_image",
+          "output_bin": 23,
+          "abs_amplitude": 0.0016719579006802706
+        },
+        {
+          "tone_bin_in": 40,
+          "i": 0,
+          "g_hz": "5000/1",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "5000/1"
+          },
+          "output_fold": {
+            "m": 0,
+            "r_hz": "5000/1"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 0,
+          "decimation_fold_m": 0,
+          "class": "intended",
+          "output_bin": 40,
+          "abs_amplitude": 0.7669667777890701
+        },
+        {
+          "tone_bin_in": 40,
+          "i": 1,
+          "g_hz": "53000/1",
+          "high_rate_fold": {
+            "m": 1,
+            "r_hz": "-43000/1"
+          },
+          "output_fold": {
+            "m": 2,
+            "r_hz": "-11000/1"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 1,
+          "decimation_fold_m": 1,
+          "class": "folded_image",
+          "output_bin": 88,
+          "abs_amplitude": 0.00034177592796764945
+        }
+      ],
+      "collision_rule": {
+        "u": 128,
+        "tone_classes_mod_u": [
+          23,
+          40
+        ],
+        "rule_predicts_collision": false,
+        "component_on_dc_or_nyquist": false,
+        "agrees_with_direct_count": true
+      },
+      "mutations": {
+        "fold_at_fs_in": {
+          "exposed_absolute": true,
+          "exposed_per_line": true,
+          "applicable": true,
+          "how": "a mutated prediction lies beyond the output Nyquist frequency"
+        },
+        "omit_1_over_L": {
+          "applicable": true,
+          "max_error_rel_A": 0.7669667777890701,
+          "max_per_line_rel_error": 1.0000000000007296,
+          "exposed_absolute": true,
+          "exposed_per_line": true
+        },
+        "power_sum": {
+          "applicable": false,
+          "max_error_rel_A": 1.24683249835833e-16,
+          "max_per_line_rel_error": 3.648099226218188e-13,
+          "exposed_absolute": false,
+          "exposed_per_line": false
+        }
+      }
+    },
+    {
+      "case": "160/147 (44.1 -> 48 kHz), Kaiser sinc 2561 taps",
+      "L": 160,
+      "M": 147,
+      "fs_in_hz": "44100/1",
+      "fs_out_hz": "48000/1",
+      "n_in": 1176,
+      "n_out": 1280,
+      "taps": 2561,
+      "tap_support": [
+        -1280,
+        1280
+      ],
+      "tones": [
+        {
+          "bin_in": 401,
+          "f_hz": "30075/2",
+          "amplitude": 1.0,
+          "phase_rad": 0.25
+        }
+      ],
+      "n_components": 160,
+      "n_output_bins_predicted": 160,
+      "collision_bins": [],
+      "collision_expected": false,
+      "classes": {
+        "intended": 1,
+        "decimation_alias": 0,
+        "image": 0,
+        "folded_image": 159
+      },
+      "two_stage_fold_all_consistent": true,
+      "max_abs_error_predicted_bins_rel_A": 2.9504581591051765e-16,
+      "max_abs_other_bins_rel_A": 6.94865164706257e-17,
+      "max_rel_error_lines_ge_1e-6A": 6.175845627778553e-11,
+      "n_lines_ge_1e-6A": 19,
+      "largest_non_intended_line_db_re_A": -88.41619792279306,
+      "component_table_head": [
+        {
+          "tone_bin_in": 401,
+          "i": 0,
+          "g_hz": "30075/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "30075/2"
+          },
+          "output_fold": {
+            "m": 0,
+            "r_hz": "30075/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 0,
+          "decimation_fold_m": 0,
+          "class": "intended",
+          "output_bin": 401,
+          "abs_amplitude": 0.9745973060602542
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 1,
+          "g_hz": "118275/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "118275/2"
+          },
+          "output_fold": {
+            "m": 1,
+            "r_hz": "22275/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 1,
+          "decimation_fold_m": 1,
+          "class": "folded_image",
+          "output_bin": 297,
+          "abs_amplitude": 9.79030340148082e-06
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 2,
+          "g_hz": "206475/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "206475/2"
+          },
+          "output_fold": {
+            "m": 2,
+            "r_hz": "14475/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 2,
+          "decimation_fold_m": 2,
+          "class": "folded_image",
+          "output_bin": 193,
+          "abs_amplitude": 4.782926355702613e-06
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 3,
+          "g_hz": "294675/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "294675/2"
+          },
+          "output_fold": {
+            "m": 3,
+            "r_hz": "6675/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 3,
+          "decimation_fold_m": 3,
+          "class": "folded_image",
+          "output_bin": 89,
+          "abs_amplitude": 3.1595081002862986e-06
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 4,
+          "g_hz": "382875/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "382875/2"
+          },
+          "output_fold": {
+            "m": 4,
+            "r_hz": "-1125/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 4,
+          "decimation_fold_m": 4,
+          "class": "folded_image",
+          "output_bin": 15,
+          "abs_amplitude": 2.373277147587824e-06
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 5,
+          "g_hz": "471075/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "471075/2"
+          },
+          "output_fold": {
+            "m": 5,
+            "r_hz": "-8925/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 5,
+          "decimation_fold_m": 5,
+          "class": "folded_image",
+          "output_bin": 119,
+          "abs_amplitude": 1.9064292701025805e-06
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 6,
+          "g_hz": "559275/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "559275/2"
+          },
+          "output_fold": {
+            "m": 6,
+            "r_hz": "-16725/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 6,
+          "decimation_fold_m": 6,
+          "class": "folded_image",
+          "output_bin": 223,
+          "abs_amplitude": 1.5956704717431242e-06
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 7,
+          "g_hz": "647475/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "647475/2"
+          },
+          "output_fold": {
+            "m": 7,
+            "r_hz": "-24525/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 7,
+          "decimation_fold_m": 7,
+          "class": "folded_image",
+          "output_bin": 327,
+          "abs_amplitude": 1.3732062813427011e-06
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 8,
+          "g_hz": "735675/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "735675/2"
+          },
+          "output_fold": {
+            "m": 8,
+            "r_hz": "-32325/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 8,
+          "decimation_fold_m": 8,
+          "class": "folded_image",
+          "output_bin": 431,
+          "abs_amplitude": 1.2057100094896995e-06
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 9,
+          "g_hz": "823875/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "823875/2"
+          },
+          "output_fold": {
+            "m": 9,
+            "r_hz": "-40125/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 9,
+          "decimation_fold_m": 9,
+          "class": "folded_image",
+          "output_bin": 535,
+          "abs_amplitude": 1.07482895149863e-06
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 10,
+          "g_hz": "912075/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "912075/2"
+          },
+          "output_fold": {
+            "m": 10,
+            "r_hz": "-47925/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 10,
+          "decimation_fold_m": 10,
+          "class": "folded_image",
+          "output_bin": 639,
+          "abs_amplitude": 9.695978701998455e-07
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 11,
+          "g_hz": "1000275/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "1000275/2"
+          },
+          "output_fold": {
+            "m": 10,
+            "r_hz": "40275/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 11,
+          "decimation_fold_m": 10,
+          "class": "folded_image",
+          "output_bin": 537,
+          "abs_amplitude": 8.830500790733138e-07
+        }
+      ],
+      "collision_rule": {
+        "u": 8,
+        "tone_classes_mod_u": [
+          1
+        ],
+        "rule_predicts_collision": false,
+        "component_on_dc_or_nyquist": false,
+        "agrees_with_direct_count": true
+      },
+      "mutations": {
+        "fold_at_fs_in": {
+          "applicable": true,
+          "max_error_rel_A": 4.566656481549697e-05,
+          "max_per_line_rel_error": 1.0,
+          "exposed_absolute": false,
+          "exposed_per_line": true
+        },
+        "omit_1_over_L": {
+          "applicable": true,
+          "max_error_rel_A": 154.9609716635804,
+          "max_per_line_rel_error": 159.00000147837073,
+          "exposed_absolute": true,
+          "exposed_per_line": true
+        },
+        "power_sum": {
+          "applicable": false,
+          "max_error_rel_A": 2.220446049250313e-16,
+          "max_per_line_rel_error": 6.074461086827416e-11,
+          "exposed_absolute": false,
+          "exposed_per_line": false
+        }
+      }
+    },
+    {
+      "case": "147/160 (48 -> 44.1 kHz), Kaiser sinc 2561 taps, tone above fs_out/2",
+      "L": 147,
+      "M": 160,
+      "fs_in_hz": "48000/1",
+      "fs_out_hz": "44100/1",
+      "n_in": 1280,
+      "n_out": 1176,
+      "taps": 2561,
+      "tap_support": [
+        -1280,
+        1280
+      ],
+      "tones": [
+        {
+          "bin_in": 401,
+          "f_hz": "30075/2",
+          "amplitude": 1.0,
+          "phase_rad": 0.25
+        },
+        {
+          "bin_in": 601,
+          "f_hz": "45075/2",
+          "amplitude": 0.5,
+          "phase_rad": -0.6
+        }
+      ],
+      "n_components": 294,
+      "n_output_bins_predicted": 147,
+      "collision_bins": [
+        1,
+        7,
+        9,
+        15,
+        17,
+        23,
+        25,
+        31,
+        33,
+        39,
+        41,
+        47,
+        49,
+        55,
+        57,
+        63,
+        65,
+        71,
+        73,
+        79,
+        81,
+        87,
+        89,
+        95,
+        97,
+        103,
+        105,
+        111,
+        113,
+        119,
+        121,
+        127,
+        129,
+        135,
+        137,
+        143,
+        145,
+        151,
+        153,
+        159,
+        161,
+        167,
+        169,
+        175,
+        177,
+        183,
+        185,
+        191,
+        193,
+        199,
+        201,
+        207,
+        209,
+        215,
+        217,
+        223,
+        225,
+        231,
+        233,
+        239,
+        241,
+        247,
+        249,
+        255,
+        257,
+        263,
+        265,
+        271,
+        273,
+        279,
+        281,
+        287,
+        289,
+        295,
+        297,
+        303,
+        305,
+        311,
+        313,
+        319,
+        321,
+        327,
+        329,
+        335,
+        337,
+        343,
+        345,
+        351,
+        353,
+        359,
+        361,
+        367,
+        369,
+        375,
+        377,
+        383,
+        385,
+        391,
+        393,
+        399,
+        401,
+        407,
+        409,
+        415,
+        417,
+        423,
+        425,
+        431,
+        433,
+        439,
+        441,
+        447,
+        449,
+        455,
+        457,
+        463,
+        465,
+        471,
+        473,
+        479,
+        481,
+        487,
+        489,
+        495,
+        497,
+        503,
+        505,
+        511,
+        513,
+        519,
+        521,
+        527,
+        529,
+        535,
+        537,
+        543,
+        545,
+        551,
+        553,
+        559,
+        561,
+        567,
+        569,
+        575,
+        577,
+        583,
+        585
+      ],
+      "collision_expected": false,
+      "classes": {
+        "intended": 1,
+        "decimation_alias": 1,
+        "image": 0,
+        "folded_image": 292
+      },
+      "two_stage_fold_all_consistent": true,
+      "max_abs_error_predicted_bins_rel_A": 2.0014830212433605e-16,
+      "max_abs_other_bins_rel_A": 1.2084060131974492e-16,
+      "max_rel_error_lines_ge_1e-6A": 5.2050191751388345e-11,
+      "n_lines_ge_1e-6A": 18,
+      "largest_non_intended_line_db_re_A": -22.647956901185463,
+      "component_table_head": [
+        {
+          "tone_bin_in": 401,
+          "i": 0,
+          "g_hz": "30075/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "30075/2"
+          },
+          "output_fold": {
+            "m": 0,
+            "r_hz": "30075/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 0,
+          "decimation_fold_m": 0,
+          "class": "intended",
+          "output_bin": 401,
+          "abs_amplitude": 0.9745973060602543
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 1,
+          "g_hz": "126075/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "126075/2"
+          },
+          "output_fold": {
+            "m": 1,
+            "r_hz": "37875/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 1,
+          "decimation_fold_m": 1,
+          "class": "folded_image",
+          "output_bin": 505,
+          "abs_amplitude": 6.287670175579186e-06
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 2,
+          "g_hz": "222075/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "222075/2"
+          },
+          "output_fold": {
+            "m": 3,
+            "r_hz": "-42525/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 2,
+          "decimation_fold_m": 3,
+          "class": "folded_image",
+          "output_bin": 567,
+          "abs_amplitude": 3.34061606773671e-06
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 3,
+          "g_hz": "318075/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "318075/2"
+          },
+          "output_fold": {
+            "m": 4,
+            "r_hz": "-34725/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 3,
+          "decimation_fold_m": 4,
+          "class": "folded_image",
+          "output_bin": 463,
+          "abs_amplitude": 2.337479380110841e-06
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 4,
+          "g_hz": "414075/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "414075/2"
+          },
+          "output_fold": {
+            "m": 5,
+            "r_hz": "-26925/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 4,
+          "decimation_fold_m": 5,
+          "class": "folded_image",
+          "output_bin": 359,
+          "abs_amplitude": 8.867402659672126e-07
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 5,
+          "g_hz": "510075/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "510075/2"
+          },
+          "output_fold": {
+            "m": 6,
+            "r_hz": "-19125/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 5,
+          "decimation_fold_m": 6,
+          "class": "folded_image",
+          "output_bin": 255,
+          "abs_amplitude": 1.7292698789221316e-06
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 6,
+          "g_hz": "606075/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "606075/2"
+          },
+          "output_fold": {
+            "m": 7,
+            "r_hz": "-11325/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 6,
+          "decimation_fold_m": 7,
+          "class": "folded_image",
+          "output_bin": 151,
+          "abs_amplitude": 8.850746144525383e-08
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 7,
+          "g_hz": "702075/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "702075/2"
+          },
+          "output_fold": {
+            "m": 8,
+            "r_hz": "-3525/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 7,
+          "decimation_fold_m": 8,
+          "class": "folded_image",
+          "output_bin": 47,
+          "abs_amplitude": 1.2071154474630484e-06
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 8,
+          "g_hz": "798075/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "798075/2"
+          },
+          "output_fold": {
+            "m": 9,
+            "r_hz": "4275/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 8,
+          "decimation_fold_m": 9,
+          "class": "folded_image",
+          "output_bin": 57,
+          "abs_amplitude": 5.758360314428786e-07
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 9,
+          "g_hz": "894075/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "894075/2"
+          },
+          "output_fold": {
+            "m": 10,
+            "r_hz": "12075/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 9,
+          "decimation_fold_m": 10,
+          "class": "folded_image",
+          "output_bin": 161,
+          "abs_amplitude": 6.978202016805665e-07
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 10,
+          "g_hz": "990075/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "990075/2"
+          },
+          "output_fold": {
+            "m": 11,
+            "r_hz": "19875/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 10,
+          "decimation_fold_m": 11,
+          "class": "folded_image",
+          "output_bin": 265,
+          "abs_amplitude": 7.680824983862485e-07
+        },
+        {
+          "tone_bin_in": 401,
+          "i": 11,
+          "g_hz": "1086075/2",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "1086075/2"
+          },
+          "output_fold": {
+            "m": 12,
+            "r_hz": "27675/2"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 11,
+          "decimation_fold_m": 12,
+          "class": "folded_image",
+          "output_bin": 369,
+          "abs_amplitude": 2.3585474834917607e-07
+        }
+      ],
+      "collision_rule": {
+        "u": 8,
+        "tone_classes_mod_u": [
+          1,
+          1
+        ],
+        "rule_predicts_collision": true,
+        "component_on_dc_or_nyquist": false,
+        "agrees_with_direct_count": true
+      },
+      "mutations": {
+        "fold_at_fs_in": {
+          "exposed_absolute": true,
+          "exposed_per_line": true,
+          "applicable": true,
+          "how": "a mutated prediction lies beyond the output Nyquist frequency"
+        },
+        "omit_1_over_L": {
+          "applicable": true,
+          "max_error_rel_A": 142.29121915550286,
+          "max_per_line_rel_error": 146.0000001599379,
+          "exposed_absolute": true,
+          "exposed_per_line": true
+        },
+        "power_sum": {
+          "applicable": true,
+          "max_error_rel_A": 2.5312539756480366e-07,
+          "max_per_line_rel_error": 0.12545688341517777,
+          "exposed_absolute": false,
+          "exposed_per_line": true
+        }
+      }
+    },
+    {
+      "case": "3/2 collision at f = fs_in/4, triangle prototype",
+      "L": 3,
+      "M": 2,
+      "fs_in_hz": "48000/1",
+      "fs_out_hz": "72000/1",
+      "n_in": 256,
+      "n_out": 384,
+      "taps": 5,
+      "tap_support": [
+        -2,
+        2
+      ],
+      "tones": [
+        {
+          "bin_in": 64,
+          "f_hz": "12000/1",
+          "amplitude": 1.0,
+          "phase_rad": 0.7
+        }
+      ],
+      "n_components": 3,
+      "n_output_bins_predicted": 2,
+      "collision_bins": [
+        64
+      ],
+      "collision_expected": true,
+      "classes": {
+        "intended": 1,
+        "decimation_alias": 0,
+        "image": 0,
+        "folded_image": 2
+      },
+      "two_stage_fold_all_consistent": true,
+      "max_abs_error_predicted_bins_rel_A": 1.3877787807814457e-17,
+      "max_abs_other_bins_rel_A": 1.5258555995074125e-16,
+      "max_rel_error_lines_ge_1e-6A": 1.6330177956550484e-16,
+      "n_lines_ge_1e-6A": 2,
+      "largest_non_intended_line_db_re_A": -19.084850188786497,
+      "component_table_head": [
+        {
+          "tone_bin_in": 64,
+          "i": 0,
+          "g_hz": "12000/1",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "12000/1"
+          },
+          "output_fold": {
+            "m": 0,
+            "r_hz": "12000/1"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 0,
+          "decimation_fold_m": 0,
+          "class": "intended",
+          "output_bin": 64,
+          "abs_amplitude": 0.8293446239041948
+        },
+        {
+          "tone_bin_in": 64,
+          "i": 1,
+          "g_hz": "60000/1",
+          "high_rate_fold": {
+            "m": 0,
+            "r_hz": "60000/1"
+          },
+          "output_fold": {
+            "m": 1,
+            "r_hz": "-12000/1"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 1,
+          "decimation_fold_m": 1,
+          "class": "folded_image",
+          "output_bin": 64,
+          "abs_amplitude": 0.05954426498469397
+        },
+        {
+          "tone_bin_in": 64,
+          "i": 2,
+          "g_hz": "108000/1",
+          "high_rate_fold": {
+            "m": 1,
+            "r_hz": "-36000/1"
+          },
+          "output_fold": {
+            "m": 2,
+            "r_hz": "-36000/1"
+          },
+          "two_stage_fold_consistent": true,
+          "image_order_k": 1,
+          "decimation_fold_m": 1,
+          "class": "folded_image",
+          "output_bin": 192,
+          "abs_amplitude": 0.1111111111111111
+        }
+      ],
+      "collision_rule": {
+        "u": 128,
+        "tone_classes_mod_u": [
+          64
+        ],
+        "rule_predicts_collision": true,
+        "component_on_dc_or_nyquist": true,
+        "agrees_with_direct_count": true
+      },
+      "mutations": {
+        "fold_at_fs_in": {
+          "applicable": true,
+          "max_error_rel_A": 0.17092254972067458,
+          "max_per_line_rel_error": 1.0,
+          "exposed_absolute": true,
+          "exposed_per_line": true
+        },
+        "omit_1_over_L": {
+          "applicable": true,
+          "max_error_rel_A": 1.6830269195737695,
+          "max_per_line_rel_error": 2.0000000000000004,
+          "exposed_absolute": true,
+          "exposed_per_line": true
+        },
+        "power_sum": {
+          "applicable": true,
+          "max_error_rel_A": 0.02612864585727906,
+          "max_per_line_rel_error": 0.30745925973359384,
+          "exposed_absolute": true,
+          "exposed_per_line": true
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "script": "lm_image_map.py",
+    "command": "OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_4/lm_image_map.py",
+    "git_head": "95d9404e643d9947cf3c234a0bec9e95de3c1edd",
+    "scripts_differ_from_git_head": false,
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "runtime_s": 0.251,
+    "status": "research verification (provisional references; not an accepted measurement method)"
+  }
+}
