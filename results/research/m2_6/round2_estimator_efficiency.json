@@ -1,0 +1,654 @@
+{
+  "claims": [
+    "E-1",
+    "E-2",
+    "E-3",
+    "E-4",
+    "E-5",
+    "E-6"
+  ],
+  "review_document": "docs/governance/reviews/2026-12-01_16_M2_2_ACCEPTANCE_TRANSITION_M2_3_IMPLEMENTATION.txt \u00a711",
+  "seed_label": "DSP-LAB M2.6 research round 2 estimator efficiency (review document 16 section 11; exploratory, not pre-registered)",
+  "seed_root": 1309319215251134699,
+  "seed_derivation": "int(sha256(seed_label).hexdigest()[:16], 16) mod 2^63; families: SeedSequence(root).spawn(6) in the order of 'families'; trials: family.spawn(trials)",
+  "seed_status": "exploratory research root; spent by this run; must be refused by pre-registered M2.6 statistics",
+  "refused_roots_checked": [
+    1295146805,
+    2026120101,
+    2026120199,
+    2026120201,
+    2026120260,
+    202612039001,
+    6811335227627918038,
+    8621589100574668733,
+    8688658170942165211
+  ],
+  "device_under_study": {
+    "function": "dsp_lab.analysis.frequency.estimate_frequency (read-only)",
+    "method_id": "frequency.weighted-vp-sine-fit",
+    "method_revision": 1,
+    "source_sha256": "d609a9fcc2296f7d42bd624d2652f32bbd8f10628c8700ceb11302ecbca38403",
+    "active_configuration": {
+      "version": "4.0.0",
+      "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"
+    },
+    "weighting_passed_explicitly": true
+  },
+  "independent_predictions": "design, Jacobian, sandwich, CRB, plug-in refit and effective dof written in this script; reference.analytic.weighted_sine_fit_frequency_std_hz as a cross-check",
+  "interval_rule": "f_hat +- 1.959964 * std (nominal 95 %); plug-in std from an independent refit at f_hat with sigma-hat from the unweighted residual over the effective dof; oracle std at the true parameters (CRB of the true model; sandwich of the fitted model)",
+  "derivation": {
+    "formula": "R(w) = int w^2 u^2 dt * int (t-1/2)^2 dt / (int w u^2 dt)^2, u = t - weighted centroid, t in [0,1]",
+    "hann_closed_form": "3 pi^2 (2 pi^2 - 15) / (4 (pi^2 - 6)^2)",
+    "hann_integrals": "int w u^2 = 1/24 - 1/(4 pi^2); int w^2 u^2 = 1/32 - 15/(64 pi^2); int u^2 = 1/12",
+    "R_hann_closed_form": 2.3427919095394945,
+    "R_hann_quadrature": 2.3427919095393066,
+    "closed_minus_quadrature": 1.8784973576657649e-13,
+    "std_ratio_sqrt_R_hann": 1.5306181462205048,
+    "finite_N_periodic_hann_decoupled": [
+      {
+        "N": 64,
+        "R_N_decoupled": 2.3422227549066457,
+        "R_N_minus_R_inf": -0.0005691546328487895
+      },
+      {
+        "N": 256,
+        "R_N_decoupled": 2.3427561723577988,
+        "R_N_minus_R_inf": -3.5737181695694176e-05
+      },
+      {
+        "N": 1024,
+        "R_N_decoupled": 2.3427896753219315,
+        "R_N_minus_R_inf": -2.2342175629574967e-06
+      },
+      {
+        "N": 4096,
+        "R_N_decoupled": 2.3427917698983824,
+        "R_N_minus_R_inf": -1.3964111200692741e-07
+      },
+      {
+        "N": 16384,
+        "R_N_decoupled": 2.342791900811915,
+        "R_N_minus_R_inf": -8.727579547951336e-09
+      },
+      {
+        "N": 65536,
+        "R_N_decoupled": 2.3427919089940197,
+        "R_N_minus_R_inf": -5.454747764588319e-10
+      }
+    ],
+    "other_weightings_R": {
+      "rectangular": 1.0,
+      "hann": 2.3427919095393066,
+      "blackman_harris_4": 4.656052628450579,
+      "tukey_alpha_0.25 (piecewise; quadrature on 400 nodes, converged to ~1e-6 only)": 1.3188936898672659,
+      "tukey_alpha_0.5 (piecewise; quadrature on 400 nodes, converged to ~1e-6 only)": 1.6976820730669586
+    },
+    "crb_interval_coverage_at_nominal_95_hann_asymptotic": 0.7996323655743974,
+    "crb_interval_coverage_by_level_hann_asymptotic": {
+      "0.6827": {
+        "z": 1.0000217133229992,
+        "crb_interval_coverage_hann_asymptotic": 0.4864661124628585
+      },
+      "0.9": {
+        "z": 1.6448536269514722,
+        "crb_interval_coverage_hann_asymptotic": 0.7174611794113088
+      },
+      "0.95": {
+        "z": 1.959963984540054,
+        "crb_interval_coverage_hann_asymptotic": 0.7996323655743974
+      },
+      "0.99": {
+        "z": 2.5758293035489004,
+        "crb_interval_coverage_hann_asymptotic": 0.9075994795909194
+      }
+    },
+    "assumptions": "white Gaussian noise; harmonics resolved and away from 0 and fs/2 (cross terms of the Fisher and meat matrices negligible); linearisation valid (above threshold SNR)"
+  },
+  "families": [
+    {
+      "family": "single_tone_hann",
+      "N": 4096,
+      "fs_hz": 48000.0,
+      "f0_hz": 441.3,
+      "f0_bins": 37.6576,
+      "harmonics_true": 1,
+      "harmonics_fitted_by_M1": 1,
+      "weighting": "hann",
+      "amplitudes": [
+        1.0
+      ],
+      "per_sample_snr_db_fundamental": 20.0,
+      "sigma": 0.07071067811865475,
+      "trials": 2000,
+      "estimates": 2000,
+      "estimator_failures_by_code": {},
+      "mean_error_hz": -0.0004884222137924325,
+      "mean_error_standard_error_hz": 0.0003474547942151338,
+      "mean_error_z": -1.4057144178877434,
+      "empirical_var_hz2": 0.00024144966804616195,
+      "empirical_std_hz": 0.015538650779464798,
+      "empirical_std_cents": 0.060958625211799566,
+      "sandwich_std_hz_true_params_mean": 0.015451795777075434,
+      "crb_std_hz_true_model_mean": 0.010094987976423858,
+      "R_exact_sandwich_over_crb_true_params": 2.342992382391408,
+      "var_over_sandwich": 1.0112736552978436,
+      "var_over_sandwich_chi2_95ci": [
+        0.9513955574299053,
+        1.0770169273783887
+      ],
+      "var_over_crb": 2.3692724290211067,
+      "var_over_crb_chi2_95ci": [
+        2.228986438540172,
+        2.523299700589051
+      ],
+      "plug_in_sigma_over_true_sigma_mean": 0.9999381232999615,
+      "effective_dof_mean": 4094.5000004827352,
+      "coverage_nominal_95": {
+        "sandwich_plug_in": {
+          "covered": 1904,
+          "trials": 2000,
+          "coverage": 0.952,
+          "clopper_pearson_95": [
+            0.9416975076588543,
+            0.9609496629444231
+          ],
+          "cp_contains_0.95": true
+        },
+        "crb_plug_in": {
+          "covered": 1587,
+          "trials": 2000,
+          "coverage": 0.7935,
+          "clopper_pearson_95": [
+            0.7750852330287561,
+            0.8110501505563976
+          ],
+          "cp_contains_0.95": false
+        },
+        "sandwich_oracle": {
+          "covered": 1905,
+          "trials": 2000,
+          "coverage": 0.9525,
+          "clopper_pearson_95": [
+            0.9422429973496298,
+            0.961402453675573
+          ],
+          "cp_contains_0.95": true
+        },
+        "crb_oracle": {
+          "covered": 1588,
+          "trials": 2000,
+          "coverage": 0.794,
+          "clopper_pearson_95": [
+            0.7756003758685431,
+            0.8115335207441604
+          ],
+          "cp_contains_0.95": false,
+          "predicted_coverage": 0.7996174432723323,
+          "cp_contains_prediction": true
+        }
+      },
+      "wall_time_s": 14.35,
+      "jacobian_finite_difference_max_rel_diff": 3.855726846384601e-08,
+      "sandwich_vs_reference_analytic_max_rel_diff": 6.616929226765933e-14
+    },
+    {
+      "family": "harmonic8_hann_fit8",
+      "N": 4096,
+      "fs_hz": 48000.0,
+      "f0_hz": 441.3,
+      "f0_bins": 37.6576,
+      "harmonics_true": 8,
+      "harmonics_fitted_by_M1": 8,
+      "weighting": "hann",
+      "amplitudes": [
+        1.0,
+        0.5,
+        0.3333333333333333,
+        0.25,
+        0.2,
+        0.16666666666666666,
+        0.14285714285714285,
+        0.125
+      ],
+      "per_sample_snr_db_fundamental": 20.0,
+      "sigma": 0.07071067811865475,
+      "trials": 2000,
+      "estimates": 2000,
+      "estimator_failures_by_code": {},
+      "mean_error_hz": 2.7318818087394446e-05,
+      "mean_error_standard_error_hz": 0.00012147241409461695,
+      "mean_error_z": 0.2248973010951717,
+      "empirical_var_hz2": 2.9511094771948186e-05,
+      "empirical_std_hz": 0.005432411506131341,
+      "empirical_std_cents": 0.021311524513837745,
+      "sandwich_std_hz_true_params_mean": 0.005463033224841723,
+      "crb_std_hz_true_model_mean": 0.003570244685229021,
+      "R_exact_sandwich_over_crb_true_params": 2.3417155695592164,
+      "var_over_sandwich": 0.9888208999966698,
+      "var_over_sandwich_chi2_95ci": [
+        0.9302722427527262,
+        1.0531045102013321
+      ],
+      "var_over_crb": 2.3152045013645663,
+      "var_over_crb_chi2_95ci": [
+        2.178119904143284,
+        2.465716797079898
+      ],
+      "plug_in_sigma_over_true_sigma_mean": 0.9997732461090247,
+      "effective_dof_mean": 4087.5000039724873,
+      "coverage_nominal_95": {
+        "sandwich_plug_in": {
+          "covered": 1908,
+          "trials": 2000,
+          "coverage": 0.954,
+          "clopper_pearson_95": [
+            0.9438811694565636,
+            0.962759097965631
+          ],
+          "cp_contains_0.95": true
+        },
+        "crb_plug_in": {
+          "covered": 1597,
+          "trials": 2000,
+          "coverage": 0.7985,
+          "clopper_pearson_95": [
+            0.7802385325324424,
+            0.8158819763215825
+          ],
+          "cp_contains_0.95": false
+        },
+        "sandwich_oracle": {
+          "covered": 1906,
+          "trials": 2000,
+          "coverage": 0.953,
+          "clopper_pearson_95": [
+            0.942788768038537,
+            0.9618549593358195
+          ],
+          "cp_contains_0.95": true
+        },
+        "crb_oracle": {
+          "covered": 1597,
+          "trials": 2000,
+          "coverage": 0.7985,
+          "clopper_pearson_95": [
+            0.7802385325324424,
+            0.8158819763215825
+          ],
+          "cp_contains_0.95": false,
+          "predicted_coverage": 0.7997467366678198,
+          "cp_contains_prediction": true
+        }
+      },
+      "wall_time_s": 48.37,
+      "jacobian_finite_difference_max_rel_diff": 2.9039760869177277e-08
+    },
+    {
+      "family": "single_tone_unweighted",
+      "N": 4096,
+      "fs_hz": 48000.0,
+      "f0_hz": 441.3,
+      "f0_bins": 37.6576,
+      "harmonics_true": 1,
+      "harmonics_fitted_by_M1": 1,
+      "weighting": "none",
+      "amplitudes": [
+        1.0
+      ],
+      "per_sample_snr_db_fundamental": 20.0,
+      "sigma": 0.07071067811865475,
+      "trials": 2000,
+      "estimates": 2000,
+      "estimator_failures_by_code": {},
+      "mean_error_hz": 0.00022437029885520588,
+      "mean_error_standard_error_hz": 0.00022202759655877655,
+      "mean_error_z": 1.0105514014146848,
+      "empirical_var_hz2": 9.85925072673337e-05,
+      "empirical_std_hz": 0.009929375975726455,
+      "empirical_std_cents": 0.03895326031081596,
+      "sandwich_std_hz_true_params_mean": 0.010095694961241622,
+      "crb_std_hz_true_model_mean": 0.010095694961241622,
+      "R_exact_sandwich_over_crb_true_params": 1.0,
+      "var_over_sandwich": 0.9673229042643345,
+      "var_over_sandwich_chi2_95ci": [
+        0.9100471557782546,
+        1.030208921863659
+      ],
+      "var_over_crb": 0.9673229042643345,
+      "var_over_crb_chi2_95ci": [
+        0.9100471557782546,
+        1.030208921863659
+      ],
+      "plug_in_sigma_over_true_sigma_mean": 1.0001319670250848,
+      "effective_dof_mean": 4093.0,
+      "coverage_nominal_95": {
+        "sandwich_plug_in": {
+          "covered": 1911,
+          "trials": 2000,
+          "coverage": 0.9555,
+          "clopper_pearson_95": [
+            0.9455219886425167,
+            0.964113055495469
+          ],
+          "cp_contains_0.95": true
+        },
+        "crb_plug_in": {
+          "covered": 1911,
+          "trials": 2000,
+          "coverage": 0.9555,
+          "clopper_pearson_95": [
+            0.9455219886425167,
+            0.964113055495469
+          ],
+          "cp_contains_0.95": true
+        },
+        "sandwich_oracle": {
+          "covered": 1913,
+          "trials": 2000,
+          "coverage": 0.9565,
+          "clopper_pearson_95": [
+            0.9466174011066275,
+            0.9650141371532314
+          ],
+          "cp_contains_0.95": true
+        },
+        "crb_oracle": {
+          "covered": 1913,
+          "trials": 2000,
+          "coverage": 0.9565,
+          "clopper_pearson_95": [
+            0.9466174011066275,
+            0.9650141371532314
+          ],
+          "cp_contains_0.95": true,
+          "predicted_coverage": 0.9499999999999997,
+          "cp_contains_prediction": true
+        }
+      },
+      "wall_time_s": 10.38,
+      "jacobian_finite_difference_max_rel_diff": 3.782266699146154e-08,
+      "sandwich_vs_reference_analytic_max_rel_diff": 1.3322676295501878e-14
+    },
+    {
+      "family": "harmonic8_hann_fit1_default",
+      "N": 4096,
+      "fs_hz": 48000.0,
+      "f0_hz": 441.3,
+      "f0_bins": 37.6576,
+      "harmonics_true": 8,
+      "harmonics_fitted_by_M1": 1,
+      "weighting": "hann",
+      "amplitudes": [
+        1.0,
+        0.5,
+        0.3333333333333333,
+        0.25,
+        0.2,
+        0.16666666666666666,
+        0.14285714285714285,
+        0.125
+      ],
+      "per_sample_snr_db_fundamental": 20.0,
+      "sigma": 0.07071067811865475,
+      "trials": 1000,
+      "estimates": 1000,
+      "estimator_failures_by_code": {},
+      "mean_error_hz": 0.00019906244983667422,
+      "mean_error_standard_error_hz": 0.0004822767248365665,
+      "mean_error_z": 0.41275566409333214,
+      "empirical_var_hz2": 0.00023259083931908526,
+      "empirical_std_hz": 0.015250929129698467,
+      "empirical_std_cents": 0.0598298839547655,
+      "sandwich_std_hz_true_params_mean": 0.015451793663144128,
+      "crb_std_hz_true_model_mean": 0.003569914021495796,
+      "R_exact_sandwich_over_crb_true_params": 18.737165378922974,
+      "var_over_sandwich": 0.9741701221976712,
+      "var_over_sandwich_chi2_95ci": [
+        0.8940813179422262,
+        1.0655807383159646
+      ],
+      "var_over_crb": 18.250597727726273,
+      "var_over_crb_chi2_95ci": [
+        16.750173401774564,
+        19.96313062604079
+      ],
+      "plug_in_sigma_over_true_sigma_mean": 7.332908731256299,
+      "effective_dof_mean": 4094.5000004826447,
+      "coverage_nominal_95": {
+        "sandwich_plug_in": {
+          "covered": 1000,
+          "trials": 1000,
+          "coverage": 1.0,
+          "clopper_pearson_95": [
+            0.9963179161031344,
+            1.0
+          ],
+          "cp_contains_0.95": false
+        },
+        "crb_plug_in": {
+          "covered": 1000,
+          "trials": 1000,
+          "coverage": 1.0,
+          "clopper_pearson_95": [
+            0.9963179161031344,
+            1.0
+          ],
+          "cp_contains_0.95": false
+        },
+        "sandwich_oracle": {
+          "covered": 950,
+          "trials": 1000,
+          "coverage": 0.95,
+          "clopper_pearson_95": [
+            0.9346095120845064,
+            0.9626646023953382
+          ],
+          "cp_contains_0.95": true
+        },
+        "crb_oracle": {
+          "covered": 370,
+          "trials": 1000,
+          "coverage": 0.37,
+          "clopper_pearson_95": [
+            0.33999623003117235,
+            0.4007717103821986
+          ],
+          "cp_contains_0.95": false,
+          "predicted_coverage": 0.3493156609825296,
+          "cp_contains_prediction": true
+        }
+      },
+      "wall_time_s": 7.08,
+      "jacobian_finite_difference_max_rel_diff": 3.8715442363480355e-08
+    },
+    {
+      "family": "short_record_hann",
+      "N": 512,
+      "fs_hz": 48000.0,
+      "f0_hz": 597.1875,
+      "f0_bins": 6.37,
+      "harmonics_true": 1,
+      "harmonics_fitted_by_M1": 1,
+      "weighting": "hann",
+      "amplitudes": [
+        1.0
+      ],
+      "per_sample_snr_db_fundamental": 20.0,
+      "sigma": 0.07071067811865475,
+      "trials": 2000,
+      "estimates": 2000,
+      "estimator_failures_by_code": {},
+      "mean_error_hz": -0.020147130130764197,
+      "mean_error_standard_error_hz": 0.007936787980251547,
+      "mean_error_z": -2.5384488260105518,
+      "empirical_var_hz2": 0.12598520688693085,
+      "empirical_std_hz": 0.35494394893691433,
+      "empirical_std_cents": 1.0289750704925975,
+      "sandwich_std_hz_true_params_mean": 0.3496309032232191,
+      "crb_std_hz_true_model_mean": 0.2289001468796851,
+      "R_exact_sandwich_over_crb_true_params": 2.3364761901926965,
+      "var_over_sandwich": 1.0306232349591162,
+      "var_over_sandwich_chi2_95ci": [
+        0.9695994372911374,
+        1.0976244303264504
+      ],
+      "var_over_crb": 2.4045145577938447,
+      "var_over_crb_chi2_95ci": [
+        2.2621418604906034,
+        2.560832933108501
+      ],
+      "plug_in_sigma_over_true_sigma_mean": 0.9986836312077848,
+      "effective_dof_mean": 510.5007107286467,
+      "coverage_nominal_95": {
+        "sandwich_plug_in": {
+          "covered": 1881,
+          "trials": 2000,
+          "coverage": 0.9405,
+          "clopper_pearson_95": [
+            0.9292204627311629,
+            0.9504653327666379
+          ],
+          "cp_contains_0.95": true
+        },
+        "crb_plug_in": {
+          "covered": 1603,
+          "trials": 2000,
+          "coverage": 0.8015,
+          "clopper_pearson_95": [
+            0.7833325356969099,
+            0.8187790428080745
+          ],
+          "cp_contains_0.95": false
+        },
+        "sandwich_oracle": {
+          "covered": 1885,
+          "trials": 2000,
+          "coverage": 0.9425,
+          "clopper_pearson_95": [
+            0.9313816645287246,
+            0.9522975226197493
+          ],
+          "cp_contains_0.95": true
+        },
+        "crb_oracle": {
+          "covered": 1606,
+          "trials": 2000,
+          "coverage": 0.803,
+          "clopper_pearson_95": [
+            0.7848801164990198,
+            0.8202269952187673
+          ],
+          "cp_contains_0.95": false,
+          "predicted_coverage": 0.8003537851565379,
+          "cp_contains_prediction": true
+        }
+      },
+      "wall_time_s": 4.1,
+      "jacobian_finite_difference_max_rel_diff": 3.774865425304382e-08,
+      "sandwich_vs_reference_analytic_max_rel_diff": 2.6978419498391304e-14
+    },
+    {
+      "family": "single_tone_hann_0db",
+      "N": 4096,
+      "fs_hz": 48000.0,
+      "f0_hz": 441.3,
+      "f0_bins": 37.6576,
+      "harmonics_true": 1,
+      "harmonics_fitted_by_M1": 1,
+      "weighting": "hann",
+      "amplitudes": [
+        1.0
+      ],
+      "per_sample_snr_db_fundamental": 0.0,
+      "sigma": 0.7071067811865476,
+      "trials": 1000,
+      "estimates": 1000,
+      "estimator_failures_by_code": {},
+      "mean_error_hz": 0.00804906861839953,
+      "mean_error_standard_error_hz": 0.0048471087575766274,
+      "mean_error_z": 1.6605917096078866,
+      "empirical_var_hz2": 0.023494463307776037,
+      "empirical_std_hz": 0.15327903740491078,
+      "empirical_std_cents": 0.601318578208834,
+      "sandwich_std_hz_true_params_mean": 0.15451794693163518,
+      "crb_std_hz_true_model_mean": 0.10095675525306107,
+      "R_exact_sandwich_over_crb_true_params": 2.342671288293881,
+      "var_over_sandwich": 0.9840284856929613,
+      "var_over_sandwich_chi2_95ci": [
+        0.9031292023166086,
+        1.076364154900534
+      ],
+      "var_over_crb": 2.305126486469689,
+      "var_over_crb_chi2_95ci": [
+        2.1156166465020743,
+        2.521426522323216
+      ],
+      "plug_in_sigma_over_true_sigma_mean": 1.0005359461593435,
+      "effective_dof_mean": 4094.5000004810404,
+      "coverage_nominal_95": {
+        "sandwich_plug_in": {
+          "covered": 953,
+          "trials": 1000,
+          "coverage": 0.953,
+          "clopper_pearson_95": [
+            0.9379873693066949,
+            0.9652649377332041
+          ],
+          "cp_contains_0.95": true
+        },
+        "crb_plug_in": {
+          "covered": 806,
+          "trials": 1000,
+          "coverage": 0.806,
+          "clopper_pearson_95": [
+            0.7801050610268592,
+            0.8300788590524634
+          ],
+          "cp_contains_0.95": false
+        },
+        "sandwich_oracle": {
+          "covered": 953,
+          "trials": 1000,
+          "coverage": 0.953,
+          "clopper_pearson_95": [
+            0.9379873693066949,
+            0.9652649377332041
+          ],
+          "cp_contains_0.95": true
+        },
+        "crb_oracle": {
+          "covered": 803,
+          "trials": 1000,
+          "coverage": 0.803,
+          "clopper_pearson_95": [
+            0.7769717429246101,
+            0.8272302494643351
+          ],
+          "cp_contains_0.95": false,
+          "predicted_coverage": 0.7996482308997735,
+          "cp_contains_prediction": true
+        }
+      },
+      "wall_time_s": 6.29,
+      "jacobian_finite_difference_max_rel_diff": 3.898616686722334e-08,
+      "sandwich_vs_reference_analytic_max_rel_diff": 6.250555628639631e-14
+    }
+  ],
+  "provenance": {
+    "script": "scripts/research/m2_6/round2_estimator_efficiency.py",
+    "script_sha256": "d92fb1091d6e2b77f3c095c92a8f3fb9d87543e463001089b08181c1dfe88508",
+    "common_sha256": "508ef5c7c74a4ec11fc32f570ddcfc906a3a32fadc3850a8a84630b9997cb662",
+    "command": "python scripts/research/m2_6/round2_estimator_efficiency.py",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-x86_64",
+    "git_head": "1cef54d69d8ca3f67a87126763c701257e0852f3",
+    "git_branch": "research/m2.6-round2",
+    "worktree_clean": false,
+    "omp_num_threads": "1",
+    "utc_finished": "2026-12-02T00:13:43+00:00",
+    "wall_time_s": 103.522,
+    "note": "research verification evidence only; not a lab case, not calibration or held-out data"
+  }
+}
