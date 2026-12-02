@@ -88,6 +88,10 @@ Platform-specific problems therefore show up at the next binding run, which must
 1. **Batch commits.** Push only when a CI result is needed. Documentation, results and evidence pushes cost nothing.
 2. **Before a binding run,** complete the full local regression on the committed head (checkpoint 17 §8). Do not use a
    binding run to discover failures.
+   - Also run `scripts/review/crlf_suite.sh` (checkpoint 18). It runs the suite on a checkout with CRLF line endings,
+     which reproduces a Windows checkout's bytes on Linux.
+   - Tests that hashed raw checkout bytes failed two binding runs on Windows only (46874452029, 46895070009).
+   - The macOS-only defect class (process priority) has no local reproduction; it is confirmed only by a binding run.
 3. **Use `[full-ci]`** only when a platform-specific change needs early macOS or Windows evidence. **Use `[evidence]`**
    for the binding run of a submission.
 4. **Run `scripts/review/ci_usage.py`** at each checkpoint and report the month's estimate in the checkpoint report.
