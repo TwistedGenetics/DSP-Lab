@@ -217,3 +217,34 @@ def test_mutation_without_the_shape_check_loses_the_coded_rejection(cp, tmp_path
     monkeypatch.setattr(cp, "_shape_problems", lambda *a, **k: [])
     rc, out = cp.run([str(d) for d in dirs])
     assert "MALFORMED_EVIDENCE" not in _codes(out) and rc == 2 and "INTERNAL_ERROR" in _codes(out)
+
+
+@pytest.mark.parametrize("keys,value,field", [
+    (("schema_version",), ["dsp-lab.report/2"], None),
+    (("environment", "platform", "platform_tag"), None, "$.environment.platform.platform_tag"),
+    (("environment", "platform", "platform_tag"), 3.5, "$.environment.platform.platform_tag"),
+    (("environment", "python", "version"), ["3.13"], "$.environment.python.version"),
+    (("environment", "packages", "numpy"), 2, "$.environment.packages.numpy"),
+    (("environment", "analyzer_methods"), "x", "$.environment.analyzer_methods"),
+    (("measurement_config", "settings", "platform_numerical", "max_spread_fraction_of_tolerance"), "0.1",
+     "$.measurement_config.settings.platform_numerical.max_spread_fraction_of_tolerance"),
+])
+def test_report_fields_the_schema_leaves_untyped_are_checked(cp, tmp_path, keys, value, field):
+    """LAB-CMP-MAL-007: fields the comparator reads but the report schema does not type (found by the exploratory
+    sweep, where they ended as INTERNAL_ERROR) are INVALID_REPORT naming the field."""
+    dirs = _copy(tmp_path, manifest=False)
+    _edit(dirs[1] / "validate-lab.json", _set(keys, value))
+    _rejected(cp, dirs, "INVALID_REPORT", field)
+
+
+@pytest.mark.parametrize("edit,field", [
+    (lambda m: {**m, "files": [m["files"][0]["path"], *m["files"][1:]]}, "$.files"),
+    (lambda m: {**m, "files": [{**m["files"][0], "bytes": "12"}, *m["files"][1:]]}, "$.files[0].bytes"),
+    (lambda m: {**m, "files": [{**m["files"][0], "bytes": -1}, *m["files"][1:]]}, "$.files[0].bytes"),
+])
+def test_manifest_file_entries_are_homogeneous_and_typed(cp, tmp_path, edit, field):
+    """LAB-CMP-MAL-008: a hashed manifest entry replaced by a bare path (losing its hash), or a wrong-typed or negative
+    byte count, is MALFORMED_EVIDENCE (found by the exploratory sweep, where it was accepted)."""
+    dirs = _copy(tmp_path, manifest=True)
+    _edit(dirs[0].parent / "MANIFEST.json", edit)
+    _rejected(cp, dirs, "MALFORMED_EVIDENCE", field)

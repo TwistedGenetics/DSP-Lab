@@ -1,0 +1,220 @@
+{
+ "purpose": "Exploratory sweep of the evidence comparator (F-M2.1-A2, review document 16 section 19 step 4): every field path of the four evidence files of CI run 46629162522 (environment.json depth 5, ci-run.json depth 3, MANIFEST.json depth 4, validate-lab.json depth 4 on the first result and check) replaced by each JSON type different from its own (string, null, array, object, number, boolean); run() exit code and problem codes recorded.",
+ "script": "scripts/review/comparator_field_sweep.py (committed; this record is from its exploratory predecessor, same procedure)",
+ "comparator_state": "after the A1/A2 correction and the null-file distinction, before the last two fixes",
+ "counts_by_file_and_exit": {
+  "environment.json|2": 187,
+  "ci-run.json|2": 80,
+  "MANIFEST.json|2": 89,
+  "MANIFEST.json|0": 14,
+  "validate-lab.json|2": 685
+ },
+ "not_rejected_or_internal_error": [
+  [
+   "MANIFEST.json",
+   "('files', 0)",
+   "str",
+   "0",
+   "[]",
+   "[]"
+  ],
+  [
+   "MANIFEST.json",
+   "('files', 0, 'bytes')",
+   "str",
+   "0",
+   "[]",
+   "[]"
+  ],
+  [
+   "MANIFEST.json",
+   "('files', 0, 'bytes')",
+   "NoneType",
+   "0",
+   "[]",
+   "[]"
+  ],
+  [
+   "MANIFEST.json",
+   "('files', 0, 'bytes')",
+   "list",
+   "0",
+   "[]",
+   "[]"
+  ],
+  [
+   "MANIFEST.json",
+   "('files', 0, 'bytes')",
+   "dict",
+   "0",
+   "[]",
+   "[]"
+  ],
+  [
+   "MANIFEST.json",
+   "('files', 0, 'bytes')",
+   "float",
+   "0",
+   "[]",
+   "[]"
+  ],
+  [
+   "MANIFEST.json",
+   "('files', 0, 'bytes')",
+   "bool",
+   "0",
+   "[]",
+   "[]"
+  ],
+  [
+   "MANIFEST.json",
+   "('files', 1)",
+   "str",
+   "0",
+   "[]",
+   "[]"
+  ],
+  [
+   "MANIFEST.json",
+   "('files', 1, 'bytes')",
+   "str",
+   "0",
+   "[]",
+   "[]"
+  ],
+  [
+   "MANIFEST.json",
+   "('files', 1, 'bytes')",
+   "NoneType",
+   "0",
+   "[]",
+   "[]"
+  ],
+  [
+   "MANIFEST.json",
+   "('files', 1, 'bytes')",
+   "list",
+   "0",
+   "[]",
+   "[]"
+  ],
+  [
+   "MANIFEST.json",
+   "('files', 1, 'bytes')",
+   "dict",
+   "0",
+   "[]",
+   "[]"
+  ],
+  [
+   "MANIFEST.json",
+   "('files', 1, 'bytes')",
+   "float",
+   "0",
+   "[]",
+   "[]"
+  ],
+  [
+   "MANIFEST.json",
+   "('files', 1, 'bytes')",
+   "bool",
+   "0",
+   "[]",
+   "[]"
+  ],
+  [
+   "validate-lab.json",
+   "('schema_version',)",
+   "list",
+   "2",
+   "['INTERNAL_ERROR']",
+   "[\"comparator raised TypeError: unhashable type: 'list'; nothing was compared\"]"
+  ],
+  [
+   "validate-lab.json",
+   "('schema_version',)",
+   "dict",
+   "2",
+   "['INTERNAL_ERROR']",
+   "[\"comparator raised TypeError: unhashable type: '_Obj'; nothing was compared\"]"
+  ],
+  [
+   "validate-lab.json",
+   "('environment', 'platform', 'platform_tag')",
+   "NoneType",
+   "2",
+   "['INTERNAL_ERROR']",
+   "[\"comparator raised TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'; nothing was compared\"]"
+  ],
+  [
+   "validate-lab.json",
+   "('environment', 'platform', 'platform_tag')",
+   "list",
+   "2",
+   "['INTERNAL_ERROR']",
+   "['comparator raised TypeError: can only concatenate list (not \"str\") to list; nothing was compared']"
+  ],
+  [
+   "validate-lab.json",
+   "('environment', 'platform', 'platform_tag')",
+   "dict",
+   "2",
+   "['INTERNAL_ERROR']",
+   "[\"comparator raised TypeError: unsupported operand type(s) for +: '_Obj' and 'str'; nothing was compared\"]"
+  ],
+  [
+   "validate-lab.json",
+   "('environment', 'platform', 'platform_tag')",
+   "float",
+   "2",
+   "['INTERNAL_ERROR']",
+   "[\"comparator raised TypeError: unsupported operand type(s) for +: 'float' and 'str'; nothing was compared\"]"
+  ],
+  [
+   "validate-lab.json",
+   "('environment', 'platform', 'platform_tag')",
+   "bool",
+   "2",
+   "['INTERNAL_ERROR']",
+   "[\"comparator raised TypeError: unsupported operand type(s) for +: 'bool' and 'str'; nothing was compared\"]"
+  ],
+  [
+   "validate-lab.json",
+   "('environment', 'analyzer_methods')",
+   "str",
+   "2",
+   "['INTERNAL_ERROR']",
+   "['comparator raised ValueError: dictionary update sequence element #0 has length 1; 2 is required; nothing was compared']"
+  ],
+  [
+   "validate-lab.json",
+   "('environment', 'analyzer_methods')",
+   "list",
+   "2",
+   "['INTERNAL_ERROR']",
+   "[\"comparator raised AttributeError: 'list' object has no attribute 'get'; nothing was compared\"]"
+  ],
+  [
+   "validate-lab.json",
+   "('environment', 'analyzer_methods')",
+   "float",
+   "2",
+   "['INTERNAL_ERROR']",
+   "[\"comparator raised TypeError: 'float' object is not iterable; nothing was compared\"]"
+  ],
+  [
+   "validate-lab.json",
+   "('environment', 'analyzer_methods')",
+   "bool",
+   "2",
+   "['INTERNAL_ERROR']",
+   "[\"comparator raised TypeError: 'bool' object is not iterable; nothing was compared\"]"
+  ]
+ ],
+ "resolution": {
+  "MANIFEST.json files[i] string / bytes wrong type (exit 0)": "MALFORMED_EVIDENCE: homogeneous files list, typed bytes (LAB-CMP-MAL-008)",
+  "validate-lab.json schema_version, platform_tag, analyzer_methods (INTERNAL_ERROR)": "INVALID_REPORT naming the field: fields the comparator reads but the schema leaves untyped (LAB-CMP-MAL-007)"
+ },
+ "first_sweep": "an earlier sweep found ci-run.json and MANIFEST.json set to null (INTERNAL_ERROR / accepted) and wrong types in CI fields not read by the comparator (accepted); fixed before this sweep",
+ "date_utc": "2026-12-02"
+}

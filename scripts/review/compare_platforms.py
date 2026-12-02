@@ -14,7 +14,10 @@ below rejects the comparison explicitly (exit code 2, problem code in the
 output); nothing is substituted silently:
 
   INVALID_REPORT          report missing, unparsable, not valid against the JSON
-                          schema of its own version, or internally inconsistent
+                          schema of its own version, internally inconsistent, or with a
+                          wrong-typed field that the comparator reads and the schema
+                          leaves untyped (platform tag, versions, analyzer_methods,
+                          platform tolerance setting; the problem names the field)
   MISSING_EVIDENCE        a mandatory evidence file is missing or unreadable
   INCONSISTENT_EVIDENCE   files in one directory come from different runs/commits
   TOO_FEW_PLATFORMS       fewer than two evidence directories
@@ -247,10 +250,19 @@ def _shape_problems(env: Any, ci: Any, manifest: Any, d: str) -> list[Problem]:
             out.append(Problem("MALFORMED_EVIDENCE", "MANIFEST.json: $.total_bytes is negative", dir=d,
                                file="MANIFEST.json", field="$.total_bytes"))
         if "files" in manifest and _expect(manifest["files"], "$.files", (list,), "MANIFEST.json", d, out):
+            kinds = {type(f) for f in manifest["files"] if isinstance(f, (dict, str))}
+            if len(kinds) > 1:
+                out.append(Problem("MALFORMED_EVIDENCE", "MANIFEST.json: $.files mixes path strings and {path, sha256} "
+                                   "objects (a hashed entry replaced by a bare path loses its hash)", dir=d,
+                                   file="MANIFEST.json", field="$.files"))
             for i, f in enumerate(manifest["files"]):
                 # an entry is a path (manifests written before hashes were recorded) or {path, sha256}
                 if _expect(f, f"$.files[{i}]", (dict, str), "MANIFEST.json", d, out) and isinstance(f, dict):
                     _expect(f.get("path"), f"$.files[{i}].path", _STR, "MANIFEST.json", d, out)
+                    if "bytes" in f and _expect(f["bytes"], f"$.files[{i}].bytes", (int,), "MANIFEST.json", d, out) \
+                            and f["bytes"] < 0:
+                        out.append(Problem("MALFORMED_EVIDENCE", f"MANIFEST.json: $.files[{i}].bytes is negative",
+                                           dir=d, file="MANIFEST.json", field=f"$.files[{i}].bytes"))
                     if "sha256" in f and not _hex(f["sha256"], _HEX64):
                         out.append(Problem("MALFORMED_EVIDENCE", f"MANIFEST.json: $.files[{i}].sha256 is "
                                            f"{f['sha256']!r}; expected a 64-digit hexadecimal SHA-256", dir=d,
@@ -434,6 +446,42 @@ def _num(v: Any) -> bool:
 
 # ------------------------------------------------------------------ guards
 
+def _report_shape_problems(rep: dict, d: str) -> list[Problem]:
+    """Report fields the comparator reads that the JSON schema leaves untyped (F-M2.1-A2, review document 16):
+    INVALID_REPORT naming the field."""
+    out: list[Problem] = []
+
+    def need(obj: Any, keys: tuple, types: tuple, required: bool = True) -> None:
+        cur, path = obj, "$"
+        for k in keys:
+            path += f".{k}"
+            if not isinstance(cur, dict) or k not in cur:
+                if required:
+                    out.append(Problem("INVALID_REPORT", f"{d}/validate-lab.json: {path} is missing", dir=d,
+                                       field=path))
+                return
+            cur = cur[k]
+        if not isinstance(cur, types) or (isinstance(cur, bool) and bool not in types):
+            out.append(Problem("INVALID_REPORT", f"{d}/validate-lab.json: {path} is {type(cur).__name__}; expected "
+                               f"{_type_name(types)}", dir=d, field=path))
+
+    env = ("environment",)
+    for keys in (("platform", "platform_tag"), ("platform", "system"), ("python", "version"),
+                 ("packages", "numpy"), ("packages", "scipy")):
+        need(rep, env + keys, _STR)
+    need(rep, env + ("platform", "release"), _STR, required=False)
+    need(rep, env + ("analyzer_methods",), (dict,), required=False)
+    if rep.get("schema_version") == "dsp-lab.report/2":
+        pn = (((rep.get("measurement_config") or {}).get("settings") or {}).get("platform_numerical") or {})
+        v = pn.get("max_spread_fraction_of_tolerance") if isinstance(pn, dict) else None
+        if not (isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v >= 0):
+            out.append(Problem("INVALID_REPORT", f"{d}/validate-lab.json: measurement_config.settings."
+                               f"platform_numerical.max_spread_fraction_of_tolerance is {v!r}; expected a finite "
+                               "number >= 0", dir=d,
+                               field="$.measurement_config.settings.platform_numerical.max_spread_fraction_of_tolerance"))
+    return out
+
+
 def guard_report_validity(plats: list[dict], ctx: dict) -> list[Problem]:
     problems = []
     try:
@@ -443,7 +491,7 @@ def guard_report_validity(plats: list[dict], ctx: dict) -> list[Problem]:
     for p in plats:
         rep = p["report"]
         sv = rep.get("schema_version") if isinstance(rep, dict) else None
-        if sv not in SCHEMAS:
+        if not isinstance(sv, str) or sv not in SCHEMAS:
             problems.append(Problem("INVALID_REPORT", f"{p['dir']}: unknown schema_version {sv!r}", dir=p["dir"]))
             continue
         validator = jsonschema.Draft202012Validator(_json(SCHEMAS[sv]))
@@ -451,6 +499,10 @@ def guard_report_validity(plats: list[dict], ctx: dict) -> list[Problem]:
         if errs:
             problems.append(Problem("INVALID_REPORT", f"{p['dir']}: not valid against {sv}: {errs[0].message}",
                                     dir=p["dir"], errors=len(errs)))
+            continue
+        shape = _report_shape_problems(rep, p["dir"])
+        if shape:
+            problems += shape
             continue
         results, summ = rep["results"], rep["summary"]
         if not results:
