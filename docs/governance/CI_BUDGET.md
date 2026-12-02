@@ -1,4 +1,20 @@
-# GitHub Actions budget (checkpoint 17, section 7)
+# GitHub Actions budget (checkpoint 17, section 7; updated for checkpoint 18, section 9)
+
+## 0. Checkpoint 18 update
+
+- **Budget enforcement.** The owner has configured a **$60 additional monthly Actions budget** with spending
+  protection and email notifications. GitHub therefore enforces the cap; this document only tracks usage.
+- **Estimated gross usage vs actual charges.** Every figure below and in `results/ci/ci_usage_*.json` is
+  **estimated gross usage**: job minutes, rounded up per job, times the published rates, before the plan's included
+  allowance. It is **not** the charge. The actual charges are in the owner's GitHub billing record, which the
+  development session cannot read. `ci_usage.py` labels its output that way (`definitions`).
+- **Visibility.** It was verified without being changed: `gh api repos/TwistedGenetics/DSP-Lab` reports
+  `visibility: private` (2026-12-02). Checkpoint 18 notes that the owner's earlier direction was to keep the
+  repository **public**. That is a discrepancy for the owner to resolve. Standard GitHub-hosted runners are free for
+  public repositories, so the visibility decides whether these minutes are billed at all. Nothing here changes
+  repository settings.
+- **Coverage.** Tiered CI continues (§3). Every acceptance and checkpoint submission still has a full binding
+  three-platform run.
 
 The repository is **private** (`gh api repos/TwistedGenetics/DSP-Lab` gives `visibility: private`), so GitHub-hosted
 minutes are billed. The owner allows **$60 per month on top of the plan's included allowance**.

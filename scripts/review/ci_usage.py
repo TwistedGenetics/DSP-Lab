@@ -98,7 +98,18 @@ def main(argv=None) -> int:
         xs = list(xs)
         return round(sum(xs) / len(xs), 4) if xs else None
 
+    repo = gh(f"repos/{REPO}")
     rec = {"purpose": __doc__.splitlines()[0], "repository": REPO, "estimated": True,
+           "visibility": repo.get("visibility"), "visibility_checked_utc": dt.datetime.now(dt.timezone.utc).strftime(
+               "%Y-%m-%dT%H:%M:%SZ"),
+           "definitions": {
+               "usd": "ESTIMATED GROSS USAGE at list rates (job minutes rounded up x published rate), before the "
+                      "plan's included allowance; this is NOT the actual charge",
+               "actual_charges": "not readable from the development session; the owner's GitHub billing page is the "
+                                 "record (spending protection and email notifications configured by the owner, "
+                                 "checkpoint 18 section 9)",
+               "public_repositories": "standard GitHub-hosted runners are free for public repositories; this "
+                                      "repository's visibility is recorded above and is never changed here"},
            "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "rates_usd_per_min": RATES_USD_PER_MIN, "rates_source": RATES_SOURCE,
            "included_compute_usd_per_month": INCLUDED_USD, "rounding": "each job rounded up to a whole minute",
