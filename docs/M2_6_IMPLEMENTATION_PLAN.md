@@ -723,3 +723,365 @@ Arithmetic:
 Already re-verified in `docs/M2_3_IMPLEMENTATION_PLAN.md` §15 and used here without change: Shannon 1949; Rice 1944;
 Harris 1978; Welch 1967; Clopper and Pearson 1934; Golub and Van Loan 2013; Tomisawa (US 4,249,447); Esqueda,
 Bilbao and Välimäki 2016.
+
+## Round 2 (review document 16)
+
+**Authority.** Review document 16 (`docs/governance/reviews/2026-12-01_16_M2_2_ACCEPTANCE_TRANSITION_M2_3_IMPLEMENTATION.txt`), §7 (shared
+independent reference library) and §11 (M2.6 research), together with contract C13, which makes the M2.6 workstream
+the owner of `reference/series.py`.
+
+**Branch.** `research/m2.6-round2`, worktree `/home/claude/wt/m2.6-r2`, from commit `1cef54d`.
+
+**Status.** This round adds an independent reference module with its tests, plus research evidence. It adds **no**
+M2.6 production measurement code: no `dsp_lab.analysis` or `dsp_lab.runner` code, no lab case and no configuration.
+The accepted M1 frequency estimator is unchanged; it was only imported read-only, as the device under study, in one
+research script. This round edits no other existing file (contracts, `errors.py`, configurations, `TEST_INVENTORY.md`,
+registers, other reference modules); the integration authority decides what to carry into them (§2.9).
+
+### 2.1 Files
+
+| File | Kind |
+|---|---|
+| `src/dsp_lab/reference/series.py` | new independent reference module (C13 owner: M2.6) |
+| `tests/analytic/test_reference_series.py` | new: 57 tests (45 functions) |
+| `scripts/research/m2_6/round2_estimator_efficiency.py` | new research script (§11 efficiency investigation) |
+| `results/research/m2_6/round2_estimator_efficiency.json` | its result (seed root 1309319215251134699) |
+| `results/research/m2_6/round2_estimator_efficiency_run1_superseded.log` | console output of a superseded first run, kept for traceability (§2.4.5) |
+| `docs/M2_6_IMPLEMENTATION_PLAN.md` | this section, appended |
+
+### 2.2 `reference/series.py`: contents and exactness classes
+
+**Conventions (module docstring, binding for every function):**
+- **Phase.** Period 1 in phi (cycles), with phi = 0 at time zero, the first sample of the frame (C3, C17).
+- **Complex amplitude.** Cosine phase: x = c₀ + Σ Re{c_k e^{j2πkφ}}, with c_k = 2a_k and |c_k| the peak amplitude
+  (C3).
+- **Frequencies.** Exact `Fraction` (C2, P5); floats are converted exactly.
+- **Jumps.** The half-jump value at a sample exactly on a jump (C14), unless a device convention (`right` or `left`)
+  is declared.
+- **Argument reduction.** Trigonometric arguments are reduced exactly, in integers, to the first octant before
+  conversion to float (P12).
+- **Folding.** None at fs/2; that belongs to `reference/folding.py`. Reflection below 0 Hz with conjugation is
+  implemented, as continuous-time theory.
+
+The module imports only NumPy and the standard library (`bisect`, `dataclasses`, `decimal`, `fractions`, `functools`,
+`math`, `typing`). It is deterministic: no random numbers; the only state is an LRU cache of exact Bessel values.
+
+| Public item | Content | Exactness (C10) | Smoothness | Second computation in the tests |
+|---|---|---|---|---|
+| `saw_series`, `square_series`, `triangle_series` | closed forms 2j/(πk); −4j/(πk), k odd; 8/(π²k²), k odd | exact (≤ 3 ulp) | jump, jump, kink | Gauss–Legendre quadrature of the pointwise definition; step-plus-ramp; Parseval |
+| `pulse_series(orders, D, unipolar)` | (4/(πk)) sin(πkD) e^{−jπkD}; D exact, πkD reduced exactly | exact (≤ 4 ulp relative, including D → 0⁺ and 1⁻) | jump (analytic at D ∈ {0, 1}) | quadrature; O(ε²) expansion at D = 10⁻¹², 1 − 10⁻¹² |
+| `waveform_tail_bound` | a-priori bounds beyond K: \|c_k\| ≤ C/k^q; power ≤ C²/(2(K+½)) (jump) or uniform ≤ C/(K+½) (kink), via Σ_{k>K} k⁻² < 1/(K+½) | certified bound | jump, kink | exact tails (π²/6 − partial sums); tight to ≤ 1.25× |
+| `PiecewiseLinear`, `piecewise_linear`, `saw_waveform`, `square_waveform`, `triangle_waveform`, `pulse_waveform` | exact rational representation; jumps, slope changes, mean; `value` and `sample` with the C14 convention | exact (sample values correctly rounded) | from data | quadrature; folded closed forms (C14 test) |
+| `hard_sync(slave, ratio)` | slave(frac(rφ)) with reset at φ = 0, for any rational r > 0 and any piecewise-linear slave | exact | jump | quadrature of the definition for r = 17/10, 5/2, 2/3 (saw), 10/3 (triangle), 7/3 (pulse) |
+| `step_ramp_series` | c_k = Σ_i [ΔJ_i/(jπk) − ΔS_i/(2π²k²)] e^{−j2πkt_i}, with kt_i reduced exactly | exact | jump or kink | quadrature |
+| `step_ramp_tail_bound` | \|c_k\| ≤ ΣΔJ/(πk) + ΣΔS/(2π²k²) | certified bound | jump or kink | 4000 coefficients beyond K; exact triangle tail |
+| `naive_saw_dft(N, P, bins, start_index, convention)` | X[b] = e^{j2πk₀q/N} j cot(πk₀/N) plus the convention impulse; k₀ = bP⁻¹ mod N reduced to (−N/2, N/2] | exact (a few ulp relative) | jump (folded) | direct DFT with exact integer reduction; Decimal Taylor series of cot at N = 2²⁰ (P12) |
+| `bessel_j_with_bound`, `bessel_j` | power series in exact integer arithmetic; certified alternating tail plus exact conversion error; J_{−n} = (−1)ⁿJ_n | exact with certified bound (relative 2⁻⁶⁴) | analytic | `scipy.special.jv` (91 orders × 9 arguments); trapezoid quadrature of the Bessel integral; Miller recurrence |
+| `bessel_j_sequence` | Miller backward recurrence, normalised by J₀ + 2ΣJ_{2k} = 1; runs from start orders M and 2M | converged with record (\|Δ\| ≤ 1e-14, else ArithmeticError `REFERENCE_NOT_CONVERGED`) | analytic | exact series |
+| `bessel_omitted_bound` | Σ_{\|n\|>n_max} \|J_n(β)\| ≤ 2Σ (\|β\|/2)ⁿ/n! (DLMF 10.14.4), exact rational, rounded up | certified bound | — | SciPy tail sums |
+| `pm_sidebands`, `fm_sidebands` → `SidebandSet`; `Sideband`; `Line`; `reflect_and_sum` | Jacobi–Anger with exact `Fraction` frequencies fc + n·fm; FM keeps the integration constant −β sin φ_m; reflection below 0 Hz with conjugation; a line at 0 Hz is real; coherent complex sums | exact (Bessel bound per line, certified truncation) | analytic | direct DFT of coherently sampled PM/FM signals (4 fixtures, including reflection and collisions) |
+| `feedback_fm_series`, `feedback_fm_tail_bound` | Kepler–Bessel c_n = −j·2J_n(nβ)/(nβ), 0 ≤ β < 1, evaluated as the exact series of 2J_n(x)/x (exact at β = 0); tail bound from DLMF 10.14.5 | exact series with certified tail. **Verified numerically; primary source unconfirmed** | analytic | Newton solution of Kepler's equation and direct DFT; the defining equation y = sin(θ + βy); SciPy |
+| `accumulator_increment` (`nearest_even`, `nearest_half_up`, `floor`, `ceil`), `accumulator_frequency`, `accumulator_period`, `accumulator_state`, `accumulator_states`, `accumulator_tuning` → `AccumulatorTuning`, `rational_cents`, `equal_tempered_hz` | I = round(f·2^N/fs), exact; f_q = I·fs/2^N; period 2^N/gcd and wraps I/gcd; (φ₀ + nI) mod 2^N with wrap count; uint64 vectorised states; cents by exact scaling by 2^e plus log1p | exact (cents to a few ulp) | — | sequential register simulation (N = 1, 2, 3, 8, 12 for full periods; 24, 32, 64 over 2¹⁴ samples); brute-force argmin; 60-digit Decimal logarithms; `reference/analytic.cents`; round-1 V-ACC-2 anchors |
+| `additive_samples`, `band_limited_orders` | x[n] = c₀ + Σ Re{c_k e^{j2πkνn}} with kνn reduced exactly in integers; harmonic orders k·f0 < fs/2, or ≤ with declared inclusion | exact phases; evaluation ≤ (K + 2)ε Σ\|c_k\| | analytic | direct DFT; naive evaluation at small n; bit-exact periodicity at n = 48000·2⁴⁰ |
+
+Not in this round, but in the C13 scope of `series.py`: the float32 and float64 accumulator emulation (REF-OSC-14,
+round-1 script `phase_accumulator.py`) and the Gibbs limit (REF-OSC-6). Both are planned for the next round.
+
+### 2.3 Test results
+
+**Command.** `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q tests/analytic/test_reference_series.py`.
+
+**Environment.** Linux x86-64, CPython 3.13.18, NumPy 2.5.3, SciPy 1.18.1 (tests only), pytest 9.1.1. The
+project's `filterwarnings = error` is in force.
+
+**Result.** **57 passed, 0 failed, 0 skipped**, 1.61 s in pytest (1.94 s wall-clock including interpreter start;
+budget 60 s). The existing `tests/analytic/test_reference_independence.py` passes as well: 3 tests, now also covering
+`series.py`. The full suite was not run, as instructed.
+
+**Coverage per C13.**
+- **Unit tests** against closed forms, for every function.
+- **Boundary tests:**
+  - duty 0, 10⁻¹², 1 − 10⁻¹² and 1;
+  - order n = 0 (DC) and k = 1;
+  - β = 0, for both the sidebands and feedback FM;
+  - x = 0 for the Bessel functions;
+  - sync ratio 1, integer ratio 3 and ratio 2/3 < 1;
+  - N = 1 and 2 for the naive saw, and gcd ≠ 1;
+  - accumulator widths of 1 bit (fs/2 and the tie at fs/4) and 64 bits; increment 0; a target at fs.
+- **A second, distinct computation** for every function (table in §2.2).
+- **Determinism**: identical results after clearing the cache.
+- **Docstrings**: every public item states its units, convention and exactness (tested).
+- **Imports**: a NumPy and standard-library allow-list, checked by AST.
+
+**Mutation tests.** Each mutation is applied to the module's own helper by monkeypatching, so it runs through the real
+code path. The independent check that passes for the correct code must then fail. Line checks are per line and
+relative to the line's level (P13): violation = max |meas − pred|/(rel·|pred| + floor), passing at ≤ 1.
+
+| Mutation (task list) | Helper patched | Check that catches it | Correct code | Mutant |
+|---|---|---|---|---|
+| J_{−n} sign omitted | `_negative_order_sign` → +1 | SciPy `jv(−n)` per value; PM fixture B against a direct DFT | 0.246; 0.022 | 4.0 × 10¹²; 1.9 × 10¹² |
+| conjugation omitted at reflection | `_reflect_below_zero` | fixture B (sine carrier, fc = 3fm) against a direct DFT | 0.022 | 1.8 × 10¹² |
+| power sum instead of complex sum | `_coherent_sum` (magnitude √Σ\|s\|², phase kept) | fixture B per line; magnitude-only check | 0.022 | 2.7 × 10¹¹ |
+| half-jump replaced by the one-sided value | `_jump_sample_value` → right limit | C14 folded series (saw, triangle; M = 64, 256, 1024); naive saw against a direct DFT | 0.33; 3 × 10⁻⁴ | 1.6 × 10¹³; 9.1 × 10⁹ |
+| accumulator increment rounded the wrong way (truncated) | `_round_rational` → floor | brute-force argmin (4 bit widths × 25 targets × 4 modes); \|f_q − f\| ≤ fs/2^{N+1} over 256 12-TET notes | 0 mismatches; 0 violations | 191 mismatches; 118 violations |
+
+The tests also demonstrate the precision rule P12. Without exact reduction:
+- the pulse at D = 1 − 10⁻¹² loses more than 10⁻⁶ relative accuracy;
+- cot at N = 2²⁰ near π loses more than 10⁻¹² (the reduced value is within 4 × 10⁻¹⁶ of a 50-digit Taylor reference);
+- additive synthesis at n = 48000·2⁴⁰ drifts by more than 10⁻⁶. The reduced version is bit-identical to n = 5.
+
+### 2.4 Estimator-efficiency investigation (review document 16 §11)
+
+**Device under study.** `dsp_lab.analysis.frequency.estimate_frequency`, method `frequency.weighted-vp-sine-fit`
+revision 1, source SHA-256 `d609a9fc…a38403`. It was imported read-only and is **not modified**. The weighting was
+passed explicitly; the active configuration was 4.0.0 (`1ea98024…db14`).
+
+**Independent predictions.** Every prediction is written in the script, not taken from `dsp_lab.analysis`:
+- the design matrix, the Jacobian, the sandwich covariance and the CRB;
+- the plug-in refit with effective degrees of freedom N − 2p + tr(M⁻¹AᵀAM⁻¹AᵀW²A).
+
+The Jacobian is guarded by a finite-difference check (≤ 3.9 × 10⁻⁸). The single-tone sandwich agrees with
+`reference/analytic.weighted_sine_fit_frequency_std_hz` to ≤ 6.6 × 10⁻¹⁴.
+
+**Seed root.** **1309319215251134699** (new; the round-1 root 8688658170942165211 is spent). It is
+int(SHA-256("DSP-LAB M2.6 research round 2 estimator efficiency (review document 16 section 11; exploratory, not
+pre-registered)")[:16 hex], 16) mod 2⁶³. It was checked against every refused root listed in this plan and in the
+contracts, and is now spent: it must be refused by pre-registered M2.6 statistics.
+
+#### 2.4.1 Derivation (E-1)
+
+For a weighted least-squares fit of a harmonic model in white Gaussian noise, the frequency variance is
+
+> var(f̂_w) ∝ Σ w²(n − n̄_w)² / (Σ w(n − n̄_w)²)², with n̄_w the weighted centroid.
+
+This assumes resolved harmonics away from 0 and fs/2 (cross terms negligible) and the linearised regime. Each
+harmonic k contributes k²A_k²/2 times the *same* time sums to both the Fisher information and the "meat". The ratio to
+the CRB is therefore independent of the amplitudes, the number of harmonics, the SNR, N and f0:
+
+> R(w) = ∫w²u² · ∫(t − ½)² / (∫wu²)², with u = t − t̄_w and t ∈ [0, 1].
+
+For the periodic Hann weight sin²(πt):
+- ∫wu² = 1/24 − 1/(4π²);
+- ∫w²u² = 1/32 − 15/(64π²);
+- ∫(t − ½)² = 1/12.
+
+These give
+
+> **R_Hann = 3π²(2π² − 15) / (4(π² − 6)²) = 2.3427919095**, so the std ratio is √R = 1.5306.
+
+**Checks.**
+- The closed form equals Gauss–Legendre quadrature to all printed digits.
+- The exact discrete sums R_N converge to it: 2.34222 at N = 64, 2.342792 at N = 4096, 2.3427919090 at N = 65536.
+- It also agrees with the M1 report's LAB-FRQ-004 figure of "std 1.53 × CRLB".
+
+**Consequence.** An interval built from the CRB around a Hann estimate has coverage 2Φ(z/√R) − 1. At nominal 95 % that
+is **0.7996**. At nominal 68.27, 90 and 99 % it is 0.486, 0.717 and 0.908.
+
+**Other weightings** (information for Q2 only, no recommendation): rectangular 1, Tukey(0.25) 1.319, Tukey(0.5) 1.698,
+Hann 2.343, 4-term Blackman–Harris 4.656.
+
+#### 2.4.2 Monte Carlo of the M1 estimator (E-2 to E-6)
+
+**Setup.** fs = 48 kHz. A unit fundamental with harmonic amplitudes 1/k and phases uniform per trial. The per-sample
+SNR is that of the fundamental. Intervals are f̂ ± 1.959964·std (nominal 95 %).
+- *Plug-in*: from the data only, via an independent refit at f̂, with σ̂ from the residual.
+- *Oracle*: at the true parameters and σ. The CRB is that of the true model; the sandwich is that of the fitted model.
+- Coverage is reported with Clopper–Pearson 95 % intervals; variance ratios with χ² 95 % intervals.
+- There were no estimator failures (0 `MeasurementError`) in 10 000 trials.
+
+| Family (N, f0, fit) | Trials | var / sandwich | var / CRB | Exact R at truth | Sandwich plug-in coverage | CRB plug-in coverage | CRB oracle coverage (predicted) |
+|---|---|---|---|---|---|---|---|
+| Single tone, Hann (4096, 441.3 Hz, K = 1) | 2000 | 1.011 [0.951, 1.077] | 2.369 [2.229, 2.523] | 2.3430 | 0.9520 [0.9417, 0.9609] | 0.7935 [0.7751, 0.8111] | 0.7940 (0.7996) |
+| 8 harmonics, Hann, K = 8 | 2000 | 0.989 [0.930, 1.053] | 2.315 [2.178, 2.466] | 2.3417 | 0.9540 [0.9439, 0.9628] | 0.7985 [0.7802, 0.8159] | 0.7985 (0.7997) |
+| Single tone, unweighted (control) | 2000 | 0.967 [0.910, 1.030] | 0.967 [0.910, 1.030] | 1.0000 | 0.9555 [0.9455, 0.9641] | 0.9555 [0.9455, 0.9641] | 0.9565 (0.95) |
+| 8 harmonics, Hann, **K = 1 (M1 default call)** | 1000 | 0.974 [0.894, 1.066] (oracle σ) | 18.25 [16.75, 19.96] against the 8-harmonic CRB | 18.737 | **1.0000** [0.9963, 1] | 1.0000 [0.9963, 1] | 0.3700 (0.3493) |
+| Short record, Hann (512, 6.37 bins) | 2000 | 1.031 [0.970, 1.098] | 2.405 [2.262, 2.561] | 2.3365 | 0.9405 [0.9292, 0.9505] | 0.8015 [0.7833, 0.8188] | 0.8030 (0.8004) |
+| Single tone, Hann, 0 dB per-sample SNR | 1000 | 0.984 [0.903, 1.076] | 2.305 [2.116, 2.521] | 2.3427 | 0.9530 [0.9380, 0.9653] | 0.8060 [0.7801, 0.8301] | 0.8030 (0.7996) |
+
+**Standard deviations** (cents at f0): 0.0610 (single-tone Hann, 20 dB), 0.0213 (8 harmonics), 0.0390 (unweighted),
+1.03 (short record), 0.601 (0 dB).
+
+#### 2.4.3 Conclusions
+
+1. **The round-1 range "2.3–2.6" is Monte Carlo scatter around one constant.** For the Hann-weighted fit the ratio
+   var/CRB is a deterministic property of the weighting, R_Hann = 2.3428. It does not depend on SNR (verified at 0
+   and 20 dB), on the harmonic content (1 and 8 harmonics), or on N down to a 512-sample record of 6.4 periods
+   (exact R_N = 2.3365). With 2000 trials, every Monte Carlo χ² interval of var/CRB contains 2.3428 (the 0 dB family
+   used 1000).
+2. **The sandwich covariance predicts the M1 variance.** All six χ² intervals of var/sandwich contain 1, including
+   the unweighted control, the short record and the misspecified default call. Intervals built from the sandwich
+   cover nominally: every Clopper–Pearson interval contains 0.95, except the default call, where the residual-based σ̂
+   is invalid (item 4).
+3. **Intervals built from the CRB cover about 80 %, not 95 %.** The measured plug-in values are 0.7935–0.8060 in the
+   four Hann families with complete models, against the predicted 0.7996, and every CP interval excludes 0.95. Under
+   C18 the CRB is an efficiency ratio and never an interval. The round-1 statement "about 78–80 %" can be replaced by
+   the derived value, 0.7996 at nominal 95 % (§2.9, CQ-1).
+4. **New finding (E-5): the M1 default call on a harmonic signal.** That call is `n_harmonics = 1`, Hann.
+   - With the true σ, the variance is the 1-harmonic sandwich. That is R·Σk²A_k²/A₁² = 18.7 times the CRB of the full
+     harmonic model, because only the fundamental carries frequency information.
+   - The residual-based σ̂ is inflated 7.33× by the unmodelled harmonics, so plug-in intervals cover 100 %. They are
+     valid but uninformative.
+   - Production tuning intervals (R5.1 step 3) must therefore either model every in-band harmonic, or take σ from a
+     noise reference (C6). "σ̂ from the residual on N − p degrees of freedom" is valid only when the model is
+     complete.
+5. **An unresolved observation (E-6).** The short-record family shows a mean error of −0.0201 ± 0.0079 Hz (z = −2.54,
+   0.057 σ). It is not significant after a Bonferroni correction over the six families (two-sided critical
+   z = 2.64), and its plug-in coverage CP interval only just contains 0.95 (upper 0.9505). It is recorded for the
+   pre-registered ST-3 bias criterion, with short records included. **It is not claimed as a defect.**
+6. **No change to the M1 estimator is proposed** (doc 16 §11; C18). Q2 (default weighting) stays an owner and
+   reviewer decision. The weighting table in §2.4.1 quantifies the trade-off only.
+
+#### 2.4.4 Cost
+
+- Monte Carlo: 10 000 M1 estimates plus independent predictions, 103.5 s single-threaded (`OMP_NUM_THREADS=1`), on a
+  shared 2-CPU machine.
+- Superseded first run: 83.9 s.
+
+#### 2.4.5 Correction made during the investigation (kept for traceability)
+
+**Defect.** In run 1 the script's `jacobian()` used −a·cos + b·sin for the frequency column instead of −a·sin + b·cos.
+It was a transcription error from the round-1 script.
+
+**How it was caught.** The planned cross-check against `reference/analytic.weighted_sine_fit_frequency_std_hz`
+disagreed: up to 5.9 × 10⁻³ relative unweighted, and 5.3 × 10⁻⁶ with Hann.
+
+**Effect.**
+- The faulty column is still n times a unit sinusoid at f, so the asymptotic constant and the conclusions were
+  unchanged. Run 1 gave var/sandwich 1.011, 0.989, 0.968, 0.974, 1.031, 0.984.
+- The exact finite-N predictions carried a phase-dependent error. The exact-R values shifted in the fourth digit,
+  for example 2.3396 → 2.3365 (short record).
+
+**Fix and guards.** The column was fixed. The script now asserts the finite-difference check and the reference
+cross-check (≤ 10⁻⁹), and was rerun. The run-1 console output is kept in
+`round2_estimator_efficiency_run1_superseded.log`, and the JSON comes from the corrected run (script SHA-256
+`d92fb109…e88508`, recorded in the JSON).
+
+### 2.5 Proposed production module boundary for M2.6 (supersedes R2 where they differ)
+
+This round settles the reference side (C13): R2's planned `reference/oscillator.py` is replaced by
+`reference/series.py`. The kernel spectra come from `reference/kernels.py` (M2.4), folds from `reference/folding.py`
+(integration authority), and nonlinear and quantiser references from `reference/nonlinear.py` (M2.5).
+
+| Module (production, after authorisation) | Responsibility | May import | Must not import |
+|---|---|---|---|
+| `analysis/oscillator.py` | O1 tuning, with the covariance of the estimator used (sandwich or Fisher) and the CRB as efficiency ratio; O2 alignment and shape phase; O3–O4 harmonic tables and band-limitation metrics; O9 FM/PM index fit; O12 unison | `analysis.frequency` and `analysis.fundamental` (M1, called unchanged), `analysis.lines` and `analysis.folding` (M2.3), `spectrum`, `config`, `errors` | `dsp_lab.reference` (C13), SciPy special functions as a reference substitute |
+| `analysis/oscillator_events.py` | O10 discontinuity GLRT (step, ramp, phase jump); O8 sync reset timing; O6 mipmap switch events | `spectrum`, `config`, `errors`, `oscillator` | `dsp_lab.reference` |
+| `analysis/oscillator_tracking.py` | O13 drift and Allan deviation; O7 morph and scan trajectories; O11 pitch sweeps; O9 index trajectories | `oscillator`, `lines`, `config`, `errors` | `dsp_lab.reference` |
+| `analysis/oscillator_arith.py` | O13 device-arithmetic emulation for `design_quantisation_explained`: a **sequential register simulation** of the declared arithmetic. This differs in derivation from the closed-form modular arithmetic of `series.accumulator_*`, so one defect cannot reach both (C13) | NumPy | `dsp_lab.reference` |
+| `signals/oscillators.py` | Mock oscillators (correct, defective, heritage), computed sample by sample from the declared arithmetic, never from the `series.py` formulas | NumPy | `analysis`, `reference` |
+| `runner/cases_m2_6.py`; gate extension | Lab cases (expected values from `reference` only); oscillator validity conditions | `analysis`, `reference`, policy | — |
+
+**Interface rule.** Every oscillator analysis takes a capture, a stimulus or control plan, and an optional declared
+model. The model may include the waveform or harmonic table, the accumulator (bits, rounding, initial state), the
+table and kernel, the mipmap rule, the FM graph with its phase origin, the jump convention, and the noise source.
+Without a declared model, the analysis returns characterisation only. Frequencies in plans are the device-realised
+rationals (C2, P5): `series.accumulator_frequency` in references, and the emulation in production.
+
+**Sequence after authorisation** (critical path unchanged from R15). O1 and O13 depend only on M1 plus `series.py`,
+and come first. Next comes O10 and O8. O3–O5, O9 and O12 wait for M2.3 Stage B (`lines`, `folding`).
+
+### 2.6 Proposed acceptance specification (prioritised; thresholds Proposed and pre-registered before calibration)
+
+| Priority | Capability | Exact references (fixtures) | Acceptance (in addition to R17) | Mutations that must be exposed |
+|---|---|---|---|---|
+| 1 | Frequency accuracy (O1) | `additive_samples` at `accumulator_tuning` frequencies; `rational_cents` | Exact-truth fixtures inside their intervals. ST-1: sandwich or Fisher interval coverage CP contains 0.95 per family, n ≥ 1000, **with σ from a noise reference or a complete harmonic model**. ST-2: var/predicted χ² interval contains 1. The reported efficiency ratio is consistent with R(w) (Hann 2.3428). `design_quantisation_explained` on the N = 16 fixture (MIDI 21: +20.78 cents) | MU-7 (CRB as interval: coverage CP must exclude 0.95; this round 0.79–0.81); MU-8; MU-12 |
+| 2 | Phase accuracy (O2) | `additive_samples` with declared phases and delays; series c_k | ST-4 coverage of shape-phase intervals ψ_k = arg c_k − k arg c₁ (C17); reset classification (wrong phase, wrong time, no reset) | MU-9, MU-10 |
+| 3 | Pitch tracking (O11, tracking) | stepped and glided plans at exact realised frequencies | Per-step coverage as ST-1; trajectory RMS error inside its interval; no smoothing across declared switch points | MU-14 |
+| 4 | Harmonic consistency (O3) | `saw/square/triangle/pulse_series`, `step_ramp_series` | Per-line relative checks (P13) on exact fixtures; ST-4; harmonic error ratio inside its interval; polarity and −1 dB defects detected | MU-19, defective-harmonic fixtures |
+| 5 | Spectral stability (O13 drift, O11 trends) | declared drift laws; stationary controls | ST-7: false drift claims CP upper < 1 %; drift-slope coverage | MU-14 |
+| 6 | Band limitation (O4) | `band_limited_orders` and the series as the ideal; `waveform_tail_bound` for the ideal's truncation power; Gibbs at the same harmonic count | Droop profile and missing or unexpected harmonics on exact fixtures; no line classified as an alias (M2.3 owns aliasing) | MU-19 |
+| 7 | Wavetable interpolation and morphing (O5, O7) | `reference/kernels.py` G_p = T̂_{p mod L} H(p/L) (M2.4); linear morph Σa_jC_j | Conformance per line (P13) on correct tables; each defective wavetable fixture detected with its status; ST-10 | MU-4, MU-5, MU-15 |
+| 8 | FM/PM (O9) | `pm_sidebands`, `fm_sidebands` (reflection with conjugation), folded by `reference/folding.py`; `feedback_fm_series` (β < 1, design character) and the declared recursion (implementation) | ST-8 index coverage; `index_ambiguous` near zeros of J_n; reflection never reported as aliasing | MU-1, MU-2, MU-3, MU-17, MU-20 |
+| 9 | Sync (O8) | `hard_sync` + `step_ramp_series` | Reset time and jump size ΔJ inside their intervals; band-limited sync against the truncated series | MU-6, reset-late fixture |
+| 10 | Modulation discontinuities (O10) | step-plus-ramp templates; `pulse_series` at successive D (PWM steps) | ST-5: false alarms CP upper < 1 % (n ≥ 299 zero-event controls); ST-6: power against the non-central χ²₂ prediction | MU-13 |
+| 11 | Numerical stability (O13) | `accumulator_state`/`accumulator_states` (exact); float emulation (next round) | Exact agreement of the emulation; `subnormal_values_present`; ST-11 identical digests on three platforms | MU-11, MU-12 |
+
+**Reference convergence (doc 16 §11).**
+- Every `series.py` item is exact or certified, except `bessel_j_sequence` (converged with record).
+- Feedback FM with β ≥ 1, windowed-sinc kernels and cubic image sums need converged references with records (C10).
+  They are never accepted on successive differences alone (P6).
+
+### 2.7 Fixtures relevant to perceived digital harshness (cause not presumed)
+
+**Design.** Each family varies **one** candidate mechanism, holding everything else fixed. Every family comes with a
+matched control that shares its other properties. Every fixture has an exact or certified reference and objective
+metrics only. **No harshness score is defined, and no mechanism is assumed to be the cause**: the fixtures let later,
+separately authorised perceptual work attribute an effect without presuming it. Profiles (Heritage policy) evaluate
+afterwards and never change the measured values.
+
+| ID | Mechanism varied | Fixture (exact reference) | Matched control | Objective metrics |
+|---|---|---|---|---|
+| H-1 | Aliasing present or absent | naive saw (`naive_saw_dft`, every alias) at pitches approaching fs/2 | band-limited saw with the same harmonics below fs/2 (`additive_samples`) | alias lines (M2.3), harmonic error ratio |
+| H-2 | High-frequency harmonic energy, without aliasing | band-limited saw | the same saw with harmonics rolled off above a declared frequency (Lanczos σ-factors) | spectral tilt, power above a frequency, Gibbs overshoot |
+| H-3 | Phase coherence only (equal magnitudes) | saw (`saw_series` phases) | the same \|c_k\| with randomised or zero phases | crest factor, shape phase; the magnitude spectrum is identical by construction |
+| H-4 | Time-domain discontinuities | hard sync at non-integer ratios (`hard_sync`) | the same master pitch with an integer ratio (no extra jumps) | jump count and size per period, harmonic table |
+| H-5 | Inharmonic or reflected components | FM with a non-integer ratio, with sidebands reflected below 0 Hz (`pm_sidebands`) | the same β with an integer ratio (reflections land on harmonics) | lines off the harmonic grid, reflected fraction of power |
+| H-6 | Feedback-FM brightness | `feedback_fm_series` at β = 0.3 … 0.95 | sine (β = 0) | harmonic decay rate (ρ of DLMF 10.14.5) |
+| H-7 | Phase-truncation and table spurs | integer accumulator (`accumulator_states`) indexing a 2^B table with truncation, exactly periodic with period 2^N/gcd (exact DFT over one period) | the same frequency with full-precision phase (`additive_samples`) | spur level and positions |
+| H-8 | Control-rate stepping (zipper) | PWM or pitch stepped at 1 kHz (step-plus-ramp) | the same trajectory interpolated per sample | sidebands at k·f0 ± m·f_ctrl, discontinuity events |
+| H-9 | Output quantisation | 8-bit quantised saw (`reference/nonlinear.py` staircase, M2.5) | unquantised saw | quantisation line structure, SNR |
+| H-10 | Time variance | mipmap switch during a glide | a glide without a switch | spectral change across the switch, events |
+
+### 2.8 Failed or repeated work (this round)
+
+**1. Bessel series stopping rule (module).** Found in a smoke test before any tests existed. The first draft
+stopped when the next term was below max(2⁻⁶⁴|S|, 10⁻⁴⁰). For tiny values (J₄₅(0.1) ≈ 10⁻¹³⁰) the absolute 10⁻⁴⁰ floor
+stopped the series after one term. The result met its absolute bound, but the relative error against SciPy was up
+to 0.08 (x = −3.7) and 1.4 × 10⁻⁴ (x = 0.1). The floor was lowered to 10⁻⁴⁰⁰. For rational x the exact partial sum
+is never 0, so the relative rule terminates. After the fix the agreement is ≤ 1.2 × 10⁻¹³ relative, and this is
+recorded in the module.
+
+**2. First test run: 11 failed, 46 passed, 52 s.**
+- *Fixture design.* Sideband fixtures A–C had real sidebands above N/2 (for example 1100 > 1024 bins), so they
+  would need folding. The fixture guard caught it. They were resized, and folding stays in `reference/folding.py`.
+- *Test bugs.* An index n = 1 at period 1; a 1j/0 at k = 0 under `filterwarnings = error`.
+- *Two module defects.* First, the stated coefficient-bound constant was not inflated. Hard sync 17/10 attains it
+  with equality where the two jumps align (k a multiple of 17), so float rounding broke it. The constant is now
+  inflated by 1 + 10⁻¹², like the other bounds. Second, the Bessel bound added half an ulp even when the float
+  conversion was exact. It now adds the exact conversion error.
+- *Runtime.* One test took 48.7 s: exact big-integer series of J_n(nβ) up to n = 812. It now uses SciPy as the
+  independent tail value, plus an exact-series comparison over n = 13–40.
+- *Knock-on failures.* The remaining failures were mutation tests reusing fixture B.
+
+**3. Efficiency run 1 superseded** (§2.4.5): 83.9 s of computation repeated.
+
+**Measured times (single-threaded).**
+- Tests: 52 s on the first run, then 1.61 s.
+- Efficiency study: 83.9 s plus 103.5 s.
+- Agent effort and elapsed time are not measured here, and are not claimed.
+
+### 2.9 Contract questions for the integration authority (no contract edited)
+
+| ID | Contract | Question or proposal |
+|---|---|---|
+| CQ-1 | C18 | Replace "var/CRB ≈ 2.3–2.6 … about 78–80 %" with the derived R_Hann = 3π²(2π² − 15)/(4(π² − 6)²) = 2.3428. It is asymptotic, independent of SNR, N, f0 and the harmonic content, and verified (§2.4). The CRB-interval coverage is then 0.7996 at nominal 95 % |
+| CQ-2 | C13 | Where should the **harmonic-fit covariance reference** (sandwich and Fisher, with any weights and K harmonics) live? C13 does not list it. The single-tone version is `reference/analytic.weighted_sine_fit_frequency_std_hz` (existing). The harmonic version exists only in research scripts. Proposal: `reference/series.py` (M2.6), or an extension of `reference/analytic.py` by its owner |
+| CQ-3 | C8, C18, R5.1 | A residual-based σ̂ is valid only for a complete model (E-5: 7.3× inflation, 100 % coverage with harmonics left unmodelled). Proposal: tuning intervals require either every in-band harmonic modelled or a noise reference (C6), with the source recorded. The effective degrees of freedom of a weighted fit are N − 2p + tr(M⁻¹AᵀAM⁻¹AᵀW²A) |
+| CQ-4 | C14 | Register the declared-device vocabulary used here, `half_jump` (reference default), `right` (value after the jump, as a naive 2φ − 1 oscillator computes it) and `left`, so that M2.3, M2.4 and M2.6 fixtures name conventions identically |
+| CQ-5 | C17, M2.3 D | FM phase origin: `fm_sidebands` integrates the phase from t = 0, so it keeps the constant −β sin φ_m. Without a shared rule, M2.3 and M2.6 FM fixtures can differ by a constant carrier phase. Proposal: record "the FM phase is integrated from the frame origin" in C17 |
+| CQ-6 | C3, C16 | `reflect_and_sum` stores a line at 0 Hz as the real number Re{s}, as C16 does at the fold boundaries. Please confirm that `reference/folding.py` and `analysis/folding.py` represent 0 Hz identically |
+| CQ-7 | C13 | `series.py` scope still to be delivered: float32 and float64 accumulator emulation (REF-OSC-14) and the Gibbs limit (REF-OSC-6). Confirm both belong in `series.py`, not in a separate module |
+| CQ-8 | C9 | `bessel_j_sequence` raises `ArithmeticError("REFERENCE_NOT_CONVERGED: …")` with the shared code as text, because the reference may not import `dsp_lab.errors` (C10 import rule). Is this the agreed way for references to signal the code? |
+| CQ-9 | R6, ST-3 | E-6: pre-register a bias test that includes short records (N = 512, about 6 periods), where a −0.057σ mean error (z = −2.54, not significant after family correction) was observed |
+
+**Literature status.**
+- DLMF 10.14.5, the Kapteyn-type bound |J_ν(νx)| ≤ x^ν exp(ν√(1 − x²))/(1 + √(1 − x²))^ν for ν ≥ 0 and
+  0 < x ≤ 1, was read on the DLMF §10.14 page (https://dlmf.nist.gov/10.14) on 2026-12-01. It is also verified
+  numerically against SciPy in the tests.
+- The Kepler–Bessel series of feedback FM remains **verified numerically, primary source unconfirmed** (R22).
+- The R_Hann derivation is elementary (§2.4.1) and was verified numerically. No literature source is claimed for
+  this closed form.
+
+### 2.10 Verification record (round 2)
+
+**Base commit.** `1cef54d`.
+
+**Commands.**
+- Tests: `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q tests/analytic/test_reference_series.py` (57 passed, 1.61 s).
+- Independence: `… -m pytest -q tests/analytic/test_reference_independence.py` (3 passed).
+- Efficiency study: `OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_6/round2_estimator_efficiency.py` (103.5 s).
+
+**Result provenance.** The result JSON was produced in the worktree before the commit that adds it: `git_head`
+1cef54d, `worktree_clean` false, as in round 1. It is bound to the committed script by its SHA-256, `d92fb109…`.
+The study is deterministic given the stated seed root, the library versions and the M1 source digest; a rerun on
+this platform reproduces it.
