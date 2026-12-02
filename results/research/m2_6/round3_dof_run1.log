@@ -1,0 +1,91 @@
+M2.6 round 3: effective degrees of freedom (seed root 569177142998195345, exploratory)
+  D-1/2 rectangular       N=   64 p=7 d=   57.000 (N-p 57) nu=   57.000 lambda~1.000 weighted-nu/N=0.891 q97.5 rel +1.95e-11 dep 0.000
+  D-1/2 rectangular       N=  256 p=7 d=  249.000 (N-p 249) nu=  249.000 lambda~1.000 weighted-nu/N=0.973 q97.5 rel -1.11e-15 dep 0.000
+  D-1/2 rectangular       N= 1024 p=7 d= 1017.000 (N-p 1017) nu= 1017.000 lambda~1.000 weighted-nu/N=0.993 q97.5 rel -2.67e-12 dep 0.000
+  D-1/2 rectangular       N= 4096 p=7 d= 4089.000 (N-p 4089) nu= 4089.000 lambda~1.000 weighted-nu/N=0.998 q97.5 rel -3.11e-14 dep 0.000
+  D-1/2 rectangular       N=16384 p=7 d=16377.000 (N-p 16377) nu=16377.000 lambda~1.000 weighted-nu/N=1.000 q97.5 rel +1.56e-11 dep 0.000
+  D-1/2 hann              N=   64 p=7 d=   60.500 (N-p 57) nu=   55.639 lambda~1.500 weighted-nu/N=0.583 q97.5 rel -6.98e-04 dep 0.517
+  D-1/2 hann              N=  256 p=7 d=  252.500 (N-p 249) nu=  247.355 lambda~1.500 weighted-nu/N=0.645 q97.5 rel -6.14e-05 dep 0.502
+  D-1/2 hann              N= 1024 p=7 d= 1020.500 (N-p 1017) nu= 1015.277 lambda~1.500 weighted-nu/N=0.661 q97.5 rel -4.34e-06 dep 0.500
+  D-1/2 hann              N= 4096 p=7 d= 4092.500 (N-p 4089) nu= 4087.257 lambda~1.500 weighted-nu/N=0.665 q97.5 rel -2.85e-07 dep 0.500
+  D-1/2 hann              N=16384 p=7 d=16380.500 (N-p 16377) nu=16375.252 lambda~1.500 weighted-nu/N=0.666 q97.5 rel -1.82e-08 dep 0.500
+  D-1/2 blackman_harris4  N=   64 p=7 d=   64.030 (N-p 57) nu=   52.440 lambda~2.004 weighted-nu/N=0.423 q97.5 rel -2.70e-03 dep 1.027
+  D-1/2 blackman_harris4  N=  256 p=7 d=  256.030 (N-p 249) nu=  242.671 lambda~2.004 weighted-nu/N=0.479 q97.5 rel -3.05e-04 dep 1.007
+  D-1/2 blackman_harris4  N= 1024 p=7 d= 1024.030 (N-p 1017) nu= 1010.130 lambda~2.004 weighted-nu/N=0.494 q97.5 rel -2.30e-05 dep 1.005
+  D-1/2 blackman_harris4  N= 4096 p=7 d= 4096.030 (N-p 4089) nu= 4081.987 lambda~2.004 weighted-nu/N=0.498 q97.5 rel -1.53e-06 dep 1.004
+  D-1/2 blackman_harris4  N=16384 p=7 d=16384.030 (N-p 16377) nu=16369.951 lambda~2.004 weighted-nu/N=0.499 q97.5 rel -9.80e-08 dep 1.004
+  D-4 rectangular       N=   64 complete   T=20000 t-sat 0.9496 t-Np 0.9496 t-aug 0.9496 naive 0.9496 oracle 0.9487 | F-sat 0.9493 F-aug 0.9493 chi2 0.9498 | s2/sigma2 0.999 bias/sd +0.00 z -1.92 [0.07 s]
+  D-4 rectangular       N=   64 incomplete T=20000 t-sat 1.0000 t-Np 1.0000 t-aug 1.0000 naive 1.0000 oracle 0.9316 | F-sat 1.0000 F-aug 1.0000 chi2 0.9359 | s2/sigma2 14.983 bias/sd +0.41 z +0.55 [0.05 s]
+  D-4 rectangular       N=  256 complete   T=20000 t-sat 0.9481 t-Np 0.9481 t-aug 0.9481 naive 0.9481 oracle 0.9482 | F-sat 0.9474 F-aug 0.9474 chi2 0.9473 | s2/sigma2 0.999 bias/sd +0.00 z -0.34 [0.23 s]
+  D-4 rectangular       N=  256 incomplete T=20000 t-sat 1.0000 t-Np 1.0000 t-aug 1.0000 naive 1.0000 oracle 0.9487 | F-sat 1.0000 F-aug 1.0000 chi2 0.9434 | s2/sigma2 13.919 bias/sd +0.09 z -0.18 [0.17 s]
+  D-4 rectangular       N= 1024 complete   T=20000 t-sat 0.9504 t-Np 0.9504 t-aug 0.9504 naive 0.9504 oracle 0.9497 | F-sat 0.9519 F-aug 0.9519 chi2 0.9526 | s2/sigma2 1.000 bias/sd +0.00 z -0.38 [0.63 s]
+  D-4 rectangular       N= 1024 incomplete T=20000 t-sat 1.0000 t-Np 1.0000 t-aug 1.0000 naive 1.0000 oracle 0.9467 | F-sat 1.0000 F-aug 1.0000 chi2 0.9482 | s2/sigma2 13.608 bias/sd -0.11 z +0.30 [0.61 s]
+  D-4 rectangular       N= 4096 complete   T=4000 t-sat 0.9515 t-Np 0.9515 t-aug 0.9515 naive 0.9515 oracle 0.9497 | F-sat 0.9493 F-aug 0.9493 chi2 0.9495 | s2/sigma2 1.000 bias/sd +0.00 z +1.73 [0.55 s]
+  D-4 rectangular       N= 4096 incomplete T=4000 t-sat 1.0000 t-Np 1.0000 t-aug 1.0000 naive 1.0000 oracle 0.9490 | F-sat 1.0000 F-aug 1.0000 chi2 0.9483 | s2/sigma2 13.524 bias/sd +0.02 z -0.42 [0.56 s]
+  D-4 rectangular       N=16384 complete   T=4000 t-sat 0.9523 t-Np 0.9523 t-aug 0.9523 naive 0.9523 oracle 0.9523 | F-sat 0.9487 F-aug 0.9487 chi2 0.9493 | s2/sigma2 1.000 bias/sd +0.00 z +1.41 [2.07 s]
+  D-4 rectangular       N=16384 incomplete T=4000 t-sat 1.0000 t-Np 1.0000 t-aug 1.0000 naive 1.0000 oracle 0.9543 | F-sat 1.0000 F-aug 1.0000 chi2 0.9495 | s2/sigma2 13.507 bias/sd +0.05 z -0.18 [2.1 s]
+  D-4 hann              N=   64 complete   T=20000 t-sat 0.9516 t-Np 0.9570 t-aug 0.9487 naive 0.9775 oracle 0.9484 | F-sat 0.9520 F-aug 0.9470 chi2 0.9463 | s2/sigma2 0.999 bias/sd +0.00 z +0.61 [0.05 s]
+  D-4 hann              N=   64 incomplete T=20000 t-sat 1.0000 t-Np 1.0000 t-aug 1.0000 naive 1.0000 oracle 0.9492 | F-sat 1.0000 F-aug 1.0000 chi2 0.9504 | s2/sigma2 14.263 bias/sd -0.00 z +0.34 [0.06 s]
+  D-4 hann              N=  256 complete   T=20000 t-sat 0.9516 t-Np 0.9532 t-aug 0.9510 naive 0.9767 oracle 0.9506 | F-sat 0.9513 F-aug 0.9499 chi2 0.9500 | s2/sigma2 1.000 bias/sd +0.00 z -0.64 [0.17 s]
+  D-4 hann              N=  256 incomplete T=20000 t-sat 1.0000 t-Np 1.0000 t-aug 1.0000 naive 1.0000 oracle 0.9486 | F-sat 1.0000 F-aug 1.0000 chi2 0.9487 | s2/sigma2 13.744 bias/sd +0.00 z -0.72 [0.17 s]
+  D-4 hann              N= 1024 complete   T=20000 t-sat 0.9496 t-Np 0.9500 t-aug 0.9495 naive 0.9758 oracle 0.9496 | F-sat 0.9495 F-aug 0.9492 chi2 0.9484 | s2/sigma2 1.000 bias/sd +0.00 z -0.11 [0.66 s]
+  D-4 hann              N= 1024 incomplete T=20000 t-sat 1.0000 t-Np 1.0000 t-aug 1.0000 naive 1.0000 oracle 0.9506 | F-sat 1.0000 F-aug 1.0000 chi2 0.9487 | s2/sigma2 13.566 bias/sd +0.00 z -0.13 [0.68 s]
+  D-4 hann              N= 4096 complete   T=4000 t-sat 0.9455 t-Np 0.9463 t-aug 0.9457 naive 0.9732 oracle 0.9460 | F-sat 0.9463 F-aug 0.9457 chi2 0.9465 | s2/sigma2 1.000 bias/sd +0.00 z -1.24 [0.52 s]
+  D-4 hann              N= 4096 incomplete T=4000 t-sat 1.0000 t-Np 1.0000 t-aug 1.0000 naive 1.0000 oracle 0.9497 | F-sat 1.0000 F-aug 1.0000 chi2 0.9443 | s2/sigma2 13.513 bias/sd -0.00 z -1.32 [0.56 s]
+  D-4 hann              N=16384 complete   T=4000 t-sat 0.9475 t-Np 0.9475 t-aug 0.9475 naive 0.9760 oracle 0.9475 | F-sat 0.9517 F-aug 0.9517 chi2 0.9515 | s2/sigma2 1.000 bias/sd +0.00 z +0.24 [2.11 s]
+  D-4 hann              N=16384 incomplete T=4000 t-sat 1.0000 t-Np 1.0000 t-aug 1.0000 naive 1.0000 oracle 0.9485 | F-sat 1.0000 F-aug 1.0000 chi2 0.9500 | s2/sigma2 13.503 bias/sd -0.00 z +2.21 [2.25 s]
+  D-4 blackman_harris4  N=   64 complete   T=20000 t-sat 0.9532 t-Np 0.9639 t-aug 0.9470 naive 0.9809 oracle 0.9472 | F-sat 0.9567 F-aug 0.9471 chi2 0.9493 | s2/sigma2 1.000 bias/sd +0.00 z -0.02 [0.06 s]
+  D-4 blackman_harris4  N=   64 incomplete T=20000 t-sat 1.0000 t-Np 1.0000 t-aug 1.0000 naive 1.0000 oracle 0.9504 | F-sat 1.0000 F-aug 1.0000 chi2 0.9506 | s2/sigma2 13.531 bias/sd -0.00 z +0.85 [0.06 s]
+  D-4 blackman_harris4  N=  256 complete   T=20000 t-sat 0.9543 t-Np 0.9573 t-aug 0.9530 naive 0.9820 oracle 0.9534 | F-sat 0.9537 F-aug 0.9518 chi2 0.9517 | s2/sigma2 1.000 bias/sd +0.00 z +0.85 [0.18 s]
+  D-4 blackman_harris4  N=  256 incomplete T=20000 t-sat 1.0000 t-Np 1.0000 t-aug 1.0000 naive 1.0000 oracle 0.9502 | F-sat 1.0000 F-aug 1.0000 chi2 0.9504 | s2/sigma2 13.564 bias/sd +0.00 z +2.13 [0.17 s]
+  D-4 blackman_harris4  N= 1024 complete   T=20000 t-sat 0.9486 t-Np 0.9496 t-aug 0.9485 naive 0.9785 oracle 0.9486 | F-sat 0.9493 F-aug 0.9490 chi2 0.9491 | s2/sigma2 1.000 bias/sd +0.00 z -1.84 [0.65 s]
+  D-4 blackman_harris4  N= 1024 incomplete T=20000 t-sat 1.0000 t-Np 1.0000 t-aug 1.0000 naive 1.0000 oracle 0.9497 | F-sat 1.0000 F-aug 1.0000 chi2 0.9483 | s2/sigma2 13.522 bias/sd -0.00 z -2.26 [0.69 s]
+  D-4 blackman_harris4  N= 4096 complete   T=4000 t-sat 0.9440 t-Np 0.9440 t-aug 0.9440 naive 0.9742 oracle 0.9445 | F-sat 0.9383 F-aug 0.9383 chi2 0.9385 | s2/sigma2 1.000 bias/sd +0.00 z -1.25 [0.54 s]
+  D-4 blackman_harris4  N= 4096 incomplete T=4000 t-sat 1.0000 t-Np 1.0000 t-aug 1.0000 naive 1.0000 oracle 0.9505 | F-sat 1.0000 F-aug 1.0000 chi2 0.9507 | s2/sigma2 13.499 bias/sd +0.00 z -1.41 [0.62 s]
+  D-4 blackman_harris4  N=16384 complete   T=4000 t-sat 0.9497 t-Np 0.9500 t-aug 0.9497 naive 0.9788 oracle 0.9497 | F-sat 0.9497 F-aug 0.9497 chi2 0.9500 | s2/sigma2 1.000 bias/sd +0.00 z -0.37 [2.04 s]
+  D-4 blackman_harris4  N=16384 incomplete T=4000 t-sat 1.0000 t-Np 1.0000 t-aug 1.0000 naive 1.0000 oracle 0.9480 | F-sat 1.0000 F-aug 1.0000 chi2 0.9505 | s2/sigma2 13.500 bias/sd +0.00 z +0.70 [2.28 s]
+  family t_satterthwaite   CP95 excl. 0.95: ['blackman_harris4/64', 'blackman_harris4/256']  Bonferroni: []
+  family t_N_minus_p       CP95 excl. 0.95: ['hann/64', 'hann/256', 'blackman_harris4/64', 'blackman_harris4/256']  Bonferroni: ['hann/64', 'blackman_harris4/64', 'blackman_harris4/256']
+  family t_augmented       CP95 excl. 0.95: []  Bonferroni: []
+  family naive_covariance  CP95 excl. 0.95: ['hann/64', 'hann/256', 'hann/1024', 'hann/4096', 'hann/16384', 'blackman_harris4/64', 'blackman_harris4/256', 'blackman_harris4/1024', 'blackman_harris4/4096', 'blackman_harris4/16384']  Bonferroni: ['hann/64', 'hann/256', 'hann/1024', 'hann/4096', 'hann/16384', 'blackman_harris4/64', 'blackman_harris4/256', 'blackman_harris4/1024', 'blackman_harris4/4096', 'blackman_harris4/16384']
+  family oracle_sigma      CP95 excl. 0.95: ['blackman_harris4/256']  Bonferroni: []
+  family F_satterthwaite   CP95 excl. 0.95: ['blackman_harris4/64', 'blackman_harris4/256', 'blackman_harris4/4096']  Bonferroni: ['blackman_harris4/64', 'blackman_harris4/4096']
+  family F_N_minus_p       CP95 excl. 0.95: ['hann/64', 'hann/256', 'blackman_harris4/64', 'blackman_harris4/256', 'blackman_harris4/4096']  Bonferroni: ['hann/64', 'blackman_harris4/64', 'blackman_harris4/256', 'blackman_harris4/4096']
+  family F_augmented       CP95 excl. 0.95: ['blackman_harris4/4096']  Bonferroni: ['blackman_harris4/4096']
+  family chi2_oracle       CP95 excl. 0.95: ['hann/64', 'blackman_harris4/4096']  Bonferroni: ['blackman_harris4/4096']
+  D-5 AR(1) phi=-0.5 hann line3: MC coverage 0.8525 [0.841128781637209, 0.8633536312900503] predicted 0.8506
+      phi=+0.9 rectangular nu=0.0000 var ratio 19.063 (PSD/mean 19.000) coverage 0.3465
+      phi=+0.9 rectangular nu=0.1337 var ratio 0.319 (PSD/mean 0.312) coverage 0.9995
+      phi=+0.9 rectangular nu=0.2711 var ratio 0.094 (PSD/mean 0.093) coverage 1.0000
+      phi=+0.9 rectangular nu=0.4100 var ratio 0.059 (PSD/mean 0.057) coverage 1.0000
+      phi=+0.9 hann        nu=0.0000 var ratio 19.100 (PSD/mean 19.000) coverage 0.3462
+      phi=+0.9 hann        nu=0.1337 var ratio 0.314 (PSD/mean 0.312) coverage 0.9995
+      phi=+0.9 hann        nu=0.2711 var ratio 0.093 (PSD/mean 0.093) coverage 1.0000
+      phi=+0.9 hann        nu=0.4100 var ratio 0.057 (PSD/mean 0.057) coverage 1.0000
+      phi=-0.5 rectangular nu=0.0000 var ratio 0.333 (PSD/mean 0.333) coverage 0.9993
+      phi=-0.5 rectangular nu=0.1337 var ratio 0.391 (PSD/mean 0.391) coverage 0.9983
+      phi=-0.5 rectangular nu=0.2711 var ratio 0.671 (PSD/mean 0.671) coverage 0.9832
+      phi=-0.5 rectangular nu=0.4100 var ratio 1.846 (PSD/mean 1.849) coverage 0.8509
+      phi=-0.5 hann        nu=0.0000 var ratio 0.333 (PSD/mean 0.333) coverage 0.9993
+      phi=-0.5 hann        nu=0.1337 var ratio 0.391 (PSD/mean 0.391) coverage 0.9983
+      phi=-0.5 hann        nu=0.2711 var ratio 0.671 (PSD/mean 0.671) coverage 0.9833
+      phi=-0.5 hann        nu=0.4100 var ratio 1.848 (PSD/mean 1.849) coverage 0.8506
+  D-6 delta rho=0.0 MC 0.8490 [0.844, 0.854] exact 0.8535
+  D-6 delta rho=0.5 MC 0.9363 [0.9328, 0.9396] exact 0.9326
+  D-6 delta rho=1.0 MC 0.9508 [0.9477, 0.9538] exact 0.9522
+  D-6 delta rho=2.0 MC 0.9639 [0.9613, 0.9665] exact 0.9625
+  D-6 delta rho=3.0 MC 0.9549 [0.9519, 0.9577] exact 0.9542
+  D-6 delta rho=5.0 MC 0.9501 [0.947, 0.9531] exact 0.9512
+  D-6 rice  rho=0.5 MC 0.9585 [0.9488, 0.9668] exact 0.9500
+  D-6 rice  rho=2.0 MC 0.9410 [0.9298, 0.9509] exact 0.9500
+  D-7 rectangular       var/CRB 1.0000..1.0000 ENBW 1.0000 CRB-interval coverage 0.9500
+  D-7 hann              var/CRB 1.4995..1.5005 ENBW 1.5000 CRB-interval coverage 0.8905
+  D-7 blackman_harris4  var/CRB 2.0037..2.0050 ENBW 2.0044 CRB-interval coverage 0.8338
+  D-7 tukey(1/2)        var/CRB 1.2218..1.2226 ENBW 1.2222 CRB-interval coverage 0.9237
+  D-7 kaiser(8.0)       var/CRB 1.6652..1.6663 ENBW 1.6657 CRB-interval coverage 0.8711
+  D-8 M1 short record: mean error +0.00038 Hz (SE 0.00249, z +0.15, +0.0011 sd) over 20000 estimates [51.61 s]
+wrote /home/claude/wt/m2.6-r3/results/research/m2_6/round3_dof.json in 90.5 s
+
+real	1m31.499s
+user	1m30.485s
+sys	0m0.167s

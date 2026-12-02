@@ -1085,3 +1085,438 @@ recorded in the module.
 1cef54d, `worktree_clean` false, as in round 1. It is bound to the committed script by its SHA-256, `d92fb109…`.
 The study is deterministic given the stated seed root, the library versions and the M1 source digest; a rerun on
 this platform reproduces it.
+
+## Round 3 (checkpoint 17)
+
+**Authority.** Checkpoint 17 (`docs/governance/reviews/2026-12-02_17_CONDITIONAL_AUTHORISATION_CONTINUED_PARALLEL_DEVELOPMENT.txt`),
+§5 (M2.6): continue estimator covariance and uncertainty research; resolve effective degrees of freedom; investigate
+non-coherent window selection; document confidence-interval limitations; preserve the accepted M1 estimator. The
+integration authority decided CQ-2: the reference lives in a new module, `reference/estimators.py`, owned by M2.6. It
+is the independent verification of the production M2.3 Stage B estimator `analysis/lines.py`.
+
+**Amendment received during the round (integration authority).** `line_correlation` was first specified as the
+largest |correlation| between any coefficient of line i and any coefficient of line j. That measure under-states
+the dependence of two complex estimates, because their cross block is close to a scaled rotation, and it depends
+on the frame origin. The pre-registration was amended, before any evaluation, to the **largest canonical
+correlation**. That definition is implemented here (§3.2). The per-coefficient maximum is kept only as an option
+labelled non-invariant.
+
+**Branch.** `research/m2.6-round3`, worktree `/home/claude/wt/m2.6-r3`, from commit `c1638e8`.
+
+**Status.** This round adds an independent reference module with its tests and two research scripts with their
+results. It adds **no** production code: no `dsp_lab.analysis` or `dsp_lab.runner` code, no lab case and no
+configuration. Stage B code was neither read nor imported, and the two modules do not import each other. The M1
+estimator is unchanged; it was imported read-only, as the device under study, in one section of one script (D-8).
+No other existing file was edited: not the contracts, `errors.py`, configurations, `TEST_INVENTORY.md`, the
+registers, or the other reference modules.
+
+### 3.1 Files
+
+| File | Kind |
+|---|---|
+| `src/dsp_lab/reference/estimators.py` | new independent reference module (owner M2.6, CQ-2) |
+| `tests/analytic/test_reference_estimators.py` | new: 76 tests |
+| `scripts/research/m2_6/round3_dof.py` → `results/research/m2_6/round3_dof.json` | effective degrees of freedom (CQ-3), coverage, CI limitations; seed root 569177142998195345 |
+| `results/research/m2_6/round3_dof_run1.log` | console output of run 1 (run 2 reproduces it and adds the post-hoc follow-up, §3.4.5) |
+| `scripts/research/m2_6/round3_windows.py` → `results/research/m2_6/round3_windows.json` | non-coherent weighting selection (deterministic) |
+| `docs/M2_6_IMPLEMENTATION_PLAN.md` | this section, appended |
+
+### 3.2 `reference/estimators.py`: contents and exactness classes
+
+**Conventions** (module docstring, binding for every function):
+- *Signal model and coefficient order.* x[n] = Σ Re{c_k e^{j2πf_k n/fs}} + e[n], n = 0…N−1, in cosine phase (C3,
+  C17). An interior line has the pair (a, b), c = a + jb, with columns cos θ and then −sin θ. DC has one column 1;
+  Nyquist has one column (−1)ⁿ.
+- *Frequencies.* Exact `Fraction` values in [0, fs/2]; duplicates are rejected.
+- *Phase reduction.* θ_n = 2π((p·n) mod q)/q, computed in integers (P12).
+- *Weights.* Midpoint convention w_n = w((n + ½)/N), fixed by checkpoint 17: rectangular; hann sin²(πt);
+  blackman_harris4 with Harris (1978) coefficients as exact decimals; tukey(α), with α exact; kaiser(β). This is
+  **not** the periodic n/N convention of `analysis/spectrum.py`, so explicit weight arrays are also accepted
+  (CQ-11).
+- *Imports.* NumPy, the standard library and `reference.convergence` only. Deterministic.
+
+**Identities used** (each verified in the tests by brute-force N × N computation):
+- Cov θ̂ = σ²M⁻¹SM⁻¹, with M = XᵀWX, S = XᵀW²X and G = XᵀX.
+- With H = XM⁻¹XᵀW (an oblique projector) and a complete model, r = (I − H)e.
+- E[rᵀr] = σ²(N − 2p + tr(VG)), with V = M⁻¹SM⁻¹.
+- rᵀr/σ² = χ²_{N−2p} + Σ_{i≤p} λ_i χ²₁ exactly, with λ_i = eig(VG) ≥ 1 (eigenvalues of (I − H)ᵀ(I − H):
+  p zeros, N − 2p ones, and λ).
+
+| Public item | Content | Exactness (C10) | Second computation in the tests |
+|---|---|---|---|
+| `coefficient_layout`, `design_matrix(n, fs, freqs, *, origin=0)` | column order; X with exact integer phase reduction (Python integers when q ≥ 2³¹); `origin` rotates each line by 2πf·origin/fs (for convention tests; default C3) | exact phases; entries ≤ 2 × 10⁻¹⁶ absolute | `series.additive_samples` (first-octant reduction); a design written in the test with −sin columns; exact fractions at N = 2²⁰ and q > 2³¹ |
+| `weights(name, n, **params)` | the five weightings above | exact definitions; float64 a few ulp (kaiser: `numpy.i0`, not certified) | direct formulas; `scipy.special.i0`; tukey(0) = rectangular and tukey(1) = hann; Σ hann² = 3N/8 |
+| `wls_gram(…, power, method)` | G_{w^k} = Xᵀdiag(w^k)X **without forming X**. Cosine-sum weights: product-to-sum identities, then sums of Dirichlet kernels D_N(μ + m/N) at μ = ν_i ± ν_j, with exact rational angle reduction and exact rational coefficients of w^k. Other weights: `fourier_sum` (exact phases, `fsum`) | exact (closed form); entries ≤ about 8εN max\|w\|^k | direct XᵀWX, k = 0…3, 8 designs (relative ≤ 10⁻¹²) |
+| `wls_covariance(…, method)` | σ²M⁻¹SM⁻¹ from closed-form Grams, then a p × p float64 sandwich. `exact_rational`: rectangular coherent designs in Fractions. Raises `ValueError` for unidentifiable designs, and `ReferenceNotConverged` when 8pκ(M)ε > 10⁻⁶ | exact; relative error ≤ about 8pκε; `exact_rational` exact | direct N × N sandwich (8 designs); a 50-digit Decimal sandwich at 10⁻³ bins spacing (κ > 10⁶: error within the stated 8pκε); exact `Fraction` diagonal |
+| `wls_condition_number` | κ₂(M) | exact Gram; LAPACK eigenvalues | used as the tolerance scale |
+| `wls_bias_matrix` | M⁻¹XᵀWX_u: the bias per unit coefficient of each unmodelled line | exact Gram | direct; identity block for a coincident line |
+| `residual_distribution` → `ResidualLaw`; `residual_variance_denominator`; `effective_dof` | d = tr B, tr B², Satterthwaite ν = (tr B)²/tr B²; unweighted (Q = I) with the exact law (N − 2p ones plus λ_i), or weighted (Q = W) | exact identities; p × p float64 | brute-force B (7 designs × 2 residuals); eigenvalue multiset; Monte Carlo mean and variance of rᵀr and rᵀWr |
+| `line_correlation(…, measure, origin)` | **canonical** (default): σ_max(L_i⁻¹V_ijL_j⁻ᵀ), V_ii = L_iL_iᵀ; `per_coefficient_max`, labelled not origin-invariant | exact covariance; Cholesky and SVD | cosines of the principal angles between the row spaces of B = M⁻¹XᵀW in R^N; origin invariance |
+| `rice_cdf` | Poisson mixture of Erlang CDFs; Chernoff truncation below 10⁻³⁰⁰ | certified truncation; ≤ about 10⁻¹³ | `scipy.stats.rice`, `ncx2` (≤ 10⁻¹² on 216 points) |
+| `delta_method_coverage` | exact coverage of \|ĉ\| ± zs under the isotropic Rice law | certified (as `rice_cdf`) | Rayleigh closed form at ρ = 0; SciPy |
+| `amplitude_ci(a, b, cov, method)` → `AmplitudeInterval` | `delta` (flag `valid` = ρ̂ ≥ `DELTA_METHOD_MIN_SNR` = 3.0); `rice`, an exact Neyman inversion for isotropic known covariance (flag: anisotropy ≤ 10⁻³) | delta asymptotic; Rice exact | Neyman boundary test against `scipy.stats.rice.ppf`; Monte Carlo |
+| `crb(…, amplitudes)`, `frequency_fit_covariance`, `efficiency_ratio` | known frequencies: σ²G⁻¹ (closed form). Unknown frequencies: Fisher information of [X, ∂/∂f_k] by direct summation with exact phases; the WLS sandwich with frequencies (round-2 R5.1, generalised) | known: exact; unknown: exact phases, float64 sums | Kay (1993, Ex. 3.14) real-tone CRB (2 × 10⁻³ at N = 4096); `reference.analytic.weighted_sine_fit_frequency_std_hz` unweighted and periodic Hann (≤ 10⁻⁹); round-2 R_Hann (≤ 5 × 10⁻⁴ at N = 16384) |
+
+### 3.3 Tests
+
+**Command.** `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q tests/analytic/test_reference_estimators.py tests/analytic/test_reference_independence.py`
+
+**Environment.** Linux x86-64, CPython 3.13.18, NumPy 2.5.3, SciPy 1.18.1 (tests only), pytest 9.1.1, with
+`filterwarnings = error`.
+
+**Result.** **79 passed** (76 new, plus the 3 independence tests, which now also cover `estimators.py`), 0 failed, 0
+skipped. 3.6 s wall-clock including interpreter start (budget 60 s); the slowest test takes 1.8 s (Rice Monte
+Carlo). The full suite was not run, as instructed.
+
+**Coverage (C13).** Every public function has unit tests, boundary tests and a second computation (§3.2).
+- Boundaries tested:
+  - N = 1 (DC only) and N = 2 (DC and Nyquist);
+  - Nyquist with odd N;
+  - blackman_harris4 at N = 8, where coefficient indices of w^k exceed N;
+  - a coherent design: rectangular exact, hann against the direct sandwich;
+  - two lines 2 bins apart, and 10⁻³ bins apart (κ > 10⁶);
+  - 10⁻⁹ bins apart (`REFERENCE_NOT_CONVERGED`);
+  - duplicates, f > fs/2, an empty list, p > N, a single positive weight, two positive weights for three
+    coefficients;
+  - a frame origin of 123 samples.
+- Docstrings: every public callable states Units, Convention and Exactness (tested).
+- Imports: an AST allow-list.
+- Determinism.
+
+**Monte Carlo spot checks.** Seed root 569177142998195345, streams SeedSequence(root, spawn_key = (1, k)) (§3.7).
+- Covariance of θ̂ for hann with two lines 2 bins apart, T = 20 000: every variance ratio lies inside the χ² 99.9 %
+  band [0.967, 1.034] (measured 0.979–1.007); correlations agree within 4.5 SE.
+- E[rᵀr]: z = 0.28. Var[rᵀr] within 6 %. Both residual types tested.
+- Amplitude intervals:
+  - delta coverage at ρ = 0.5 and 4: the CP interval contains the exact prediction, and at ρ = 0.5 it excludes 0.95;
+  - Rice intervals, 300 draws: binomial p > 0.001.
+
+**Mutation tests.** Each monkeypatches a module helper, so the mutation runs through the real code path. The same
+check passes for the correct code and fails for the mutant.
+
+| Mutation (task list) | Helper patched | Check that catches it | Correct code | Mutant |
+|---|---|---|---|---|
+| sandwich replaced by σ²(XᵀWX)⁻¹ | `_sandwich` → inv(M) | direct-sandwich comparison (hann); Monte Carlo variance | 8.9 × 10⁻¹⁶ (tolerance 1.4 × 10⁻¹³); ratios 0.979–1.007 | 0.333; ratios 0.734–0.755 |
+| sign of the b column flipped | `_b_column_phase` → −¼ turn (+sin) | Xθ against `series.additive_samples`; covariance against a design written in the test | 3.2 × 10⁻¹⁶; 1.9 × 10⁻¹⁵ | 1.23; 0.022 |
+| DC and Nyquist given two coefficients | `_is_real_line` → False | layout plus DC variance Σw²/(Σw)² | passes | wrong layout; `ValueError` (zero column) |
+| float phase instead of exact reduction at large n·p | `_reduced_angles` → float ν·n mod 1 | last 200 rows at N = 2²⁰ (int64 path) and q > 2³¹ (Python integers) against exact fractions, tolerance 10⁻¹³ | 8.5 × 10⁻¹⁶ | 3.3 × 10⁻¹⁰ |
+| ν replaced by N − p for a weighted fit | `_residual_moments` → (N − p, N − p) | brute-force tr B and tr B² (hann, N = 32, p = 5); Monte Carlo of rᵀr | d = 29.502, ν = 26.139 (match) | 27 and 27; MC z = 48.5 |
+
+### 3.4 Effective degrees of freedom (CQ-3)
+
+#### 3.4.1 Results (derived here; verified by brute force and Monte Carlo)
+
+For a **complete** model in **white Gaussian** noise, with p coefficients, weights w, M = XᵀWX, S = XᵀW²X, G = XᵀX
+and V = M⁻¹SM⁻¹:
+
+1. **Unbiased denominator** of the unweighted residual r = x − Xθ̂:
+   > **d = N − 2p + tr(M⁻¹SM⁻¹G)**, so that E[rᵀr] = σ²d.
+
+   d = N − p for 0/1 weights only; otherwise d > N − p.
+2. **Exact law** (2p ≤ N), with the terms independent:
+   > rᵀr/σ² = χ²_{N−2p} + Σ_{i=1}^{p} λ_i χ²₁, λ_i = eig(M⁻¹SM⁻¹G) ≥ 1.
+
+   For an isolated interior line the λ_i tend to N Σw²/(Σw)², the ENBW in bins (hann 1.5, blackman_harris4
+   2.0044). Hence for hann d ≈ N − p/2 and ν ≈ N − 5p/4.
+3. **Satterthwaite:**
+   > **ν = d²/(N − 2p + Σλ_i²)** = 2E[rᵀr]²/Var[rᵀr].
+4. **Weighted residual** rᵀWr (not recommended):
+   - d_W = Σw − tr(M⁻¹S);
+   - ν_W = d_W²/(Σw² − 2tr(M⁻¹XᵀW³X) + tr((M⁻¹S)²)).
+5. **θ̂ and r are dependent** unless the weights are 0/1: Cov(θ̂, r) = σ²(M⁻¹XᵀW − VXᵀ) ≠ 0. The t and F(2, ν)
+   statistics are therefore approximate.
+6. **Exact alternative** (the *augmented residual*). Project x onto the orthogonal complement of U = [X, WX].
+   - The augmented residual r_a satisfies r_aᵀr_a/σ² ~ χ²_{N − rank U} exactly. It is **independent** of θ̂,
+     because the rows of M⁻¹XᵀW lie in col(WX) ⊂ U.
+   - So t_{N−rank U} and F(2, N − rank U) intervals are **exact**, for any weights.
+   - rank U = p for rectangular weights and 2p for hann and blackman_harris4 in these designs. The cost is about
+     p degrees of freedom.
+
+**Accuracy of the two-moment (χ²_ν) approximation** against the exact law, by Imhof inversion, at the 2.5 % and
+97.5 % quantiles. Design: DC plus three interior lines, p = 7.
+
+| Weights | N | d | N − p | ν | weighted-residual ν/N | quantile error 2.5 % / 97.5 % | ‖Cov(r, z)‖² (dependence) |
+|---|---|---|---|---|---|---|---|
+| rectangular | 64 … 16384 | N − 7 | N − 7 | N − 7 | 0.891 … 1.000 | ≤ 2 × 10⁻¹¹ (exact) | 0 |
+| hann | 64 | 60.500 | 57 | 55.639 | 0.583 | −1.4 × 10⁻³ / −7.0 × 10⁻⁴ | 0.517 |
+| hann | 1024 | 1020.500 | 1017 | 1015.277 | 0.661 | −5.0 × 10⁻⁶ / −4.3 × 10⁻⁶ | 0.500 |
+| hann | 16384 | 16380.500 | 16377 | 16375.252 | 0.666 | −1.9 × 10⁻⁸ / −1.8 × 10⁻⁸ | 0.500 |
+| blackman_harris4 | 64 | 64.030 | 57 | 52.440 | 0.423 | −5.5 × 10⁻³ / −2.7 × 10⁻³ | 1.027 |
+| blackman_harris4 | 1024 | 1024.030 | 1017 | 1010.130 | 0.494 | −2.6 × 10⁻⁵ / −2.3 × 10⁻⁵ | 1.005 |
+| blackman_harris4 | 16384 | 16384.030 | 16377 | 16369.951 | 0.499 | −1.0 × 10⁻⁷ / −9.8 × 10⁻⁸ | 1.004 |
+
+Using N − p in place of d over-estimates σ² by the factor d/(N − p): 1.061 (hann) and 1.123 (blackman_harris4) at
+N = 64, falling to 1.0002 and 1.0004 at N = 16384. The weighted residual has far fewer degrees of freedom: about 2N/3
+for hann and N/2 for blackman_harris4.
+
+#### 3.4.2 Coverage (Monte Carlo; nominal 95 %; Clopper–Pearson 95 %)
+
+**Design.**
+- fs = 48 kHz; lines at ν = 0, 0.1337, 0.2711 and 0.41 (exact fractions); σ = 0.1; p = 7.
+- Primary coefficient: a of line 2. Joint F region: (a, b) of line 2.
+- Trials: T = 20 000 for N ≤ 1024 and 4000 for N ≥ 4096, on streams (2, 4, w, N, model).
+- The "incomplete" model omits a line at ν = 0.4613 with |c| = 0.5. Those rows are **flagged INVALID**.
+- Methods:
+  - `t-sat`: σ̂² = rᵀr/d with t_ν (the proposed rule);
+  - `N−p`: rᵀr/(N − p) with t_{N−p};
+  - `aug`: the augmented exact construction;
+  - `naive`: σ̂²M⁻¹ in place of the sandwich;
+  - `oracle`: σ known.
+
+| Weights, N | t-sat | N−p | aug | naive | oracle | F(2, ν) | F aug | χ²₂ oracle |
+|---|---|---|---|---|---|---|---|---|
+| rect 64 | 0.9496 | 0.9496 | 0.9496 | 0.9496 | 0.9487 | 0.9493 | 0.9493 | 0.9498 |
+| rect 256 | 0.9481 | 0.9481 | 0.9481 | 0.9481 | 0.9482 | 0.9474 | 0.9474 | 0.9473 |
+| rect 1024 | 0.9504 | 0.9504 | 0.9504 | 0.9504 | 0.9497 | 0.9519 | 0.9519 | 0.9526 |
+| rect 4096 | 0.9515 | 0.9515 | 0.9515 | 0.9515 | 0.9497 | 0.9493 | 0.9493 | 0.9495 |
+| rect 16384 | 0.9523 | 0.9523 | 0.9523 | 0.9523 | 0.9523 | 0.9487 | 0.9487 | 0.9493 |
+| hann 64 | 0.9516 | **0.9570** | 0.9487 | **0.9775** | 0.9484 | 0.9520 | 0.9470 | *0.9463* |
+| hann 256 | 0.9516 | **0.9532** | 0.9510 | **0.9767** | 0.9506 | 0.9513 | 0.9499 | 0.9500 |
+| hann 1024 | 0.9496 | 0.9500 | 0.9495 | **0.9758** | 0.9496 | 0.9495 | 0.9492 | 0.9484 |
+| hann 4096 | 0.9455 | 0.9463 | 0.9457 | **0.9732** | 0.9460 | 0.9463 | 0.9457 | 0.9465 |
+| hann 16384 | 0.9475 | 0.9475 | 0.9475 | **0.9760** | 0.9475 | 0.9517 | 0.9517 | 0.9515 |
+| BH4 64 | *0.9532* | **0.9639** | 0.9470 | **0.9809** | 0.9472 | *0.9567* | 0.9471 | 0.9493 |
+| BH4 256 | *0.9543* | **0.9573** | 0.9530 | **0.9820** | *0.9534* | *0.9537* | 0.9518 | 0.9517 |
+| BH4 1024 | 0.9486 | 0.9496 | 0.9485 | **0.9785** | 0.9486 | 0.9493 | 0.9490 | 0.9491 |
+| BH4 4096 | 0.9440 | 0.9440 | 0.9440 | **0.9742** | 0.9445 | *0.9383* | *0.9383* | *0.9385* |
+| BH4 16384 | 0.9497 | 0.9500 | 0.9497 | **0.9788** | 0.9497 | 0.9497 | 0.9497 | 0.9500 |
+| every incomplete row (INVALID) | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.547–0.959 per coefficient | 1.0000 | 1.0000 | 0.936–0.951 |
+
+*Italic*: the per-cell CP interval excludes 0.95. **Bold**: also excluded under the family-wise Bonferroni CP over
+the 15 complete cells, or a systematic effect predicted in advance (naive: 2Φ(z√(Σw/Σw²)) − 1 = 0.9764 for hann and
+0.9792 for blackman_harris4).
+
+**Reading of the table.**
+- **Rectangular.** Every method coincides and covers nominally. The exceptions are the naive covariance, which is
+  identical here, and the oracle.
+- **The proposed rule (t-sat, F(2, ν)).** No complete cell excludes 0.95 under Bonferroni for t-sat. Per cell, two
+  exclusions are both slight over-coverage (blackman_harris4 at N = 64 and 256).
+  - The dependence of item 5 predicts a first-order excess of 2φ(z)·z·‖Cov(r, z)‖²(z² − 1)/(2d), derived here and
+    not verified beyond this Monte Carlo.
+  - Predicted against observed: blackman_harris4 at N = 64, 0.9552 against 0.9532; hann at N = 64, 0.9528 against
+    0.9516 (0.9526 in the re-run). The excess is ≤ 0.0013 for N ≥ 256 and vanishes as 1/N.
+  - F(2, ν) behaves the same way (blackman_harris4 at N = 64: 0.9567).
+- **N − p.** Over-covers at small N: 0.9639 for blackman_harris4 at N = 64, and 0.9570 for hann. This is the
+  σ̂² bias d/(N − p) of §3.4.1.
+- **Naive σ̂²M⁻¹.** Over-covers in every weighted cell, as predicted (0.973–0.982).
+- **Augmented exact construction.** No exclusion for t. For F there is one, the blackman_harris4 N = 4096 cell, which
+  is discussed below together with the oracle.
+- **Incomplete models.** σ̂² is inflated 13.5–15× by the unmodelled line, so every residual-based interval covers
+  1.0000: valid but uninformative, as in round-2 finding E-5.
+  - With σ known, the bias shows directly: rectangular at N = 64 covers line 3 (3.3 bins from the unmodelled line) at
+    0.843 (a) and 0.547 (b).
+  - Hann and blackman_harris4 suppress it at this separation (oracle 0.946–0.959).
+
+#### 3.4.3 Exclusions by exact procedures, and the post-hoc follow-up (D-4b)
+
+Three complete cells had an **exact** procedure (oracle t, oracle χ²₂, augmented t or F) whose CP interval excluded
+0.95. By construction these procedures cover exactly 0.95, provided V = KKᵀ. After run 1, and stated as post hoc, every
+such cell was re-run on fresh streams (2, 7, w, N) with T = 20 000.
+
+| Cell | Run 1 (flag) | Re-run oracle t | Re-run χ²₂ oracle | Re-run t-sat |
+|---|---|---|---|---|
+| hann 64 | χ²₂ 0.9463 | 0.9486 [0.9454, 0.9516] | 0.9482 [0.9450, 0.9512] | 0.9526 |
+| BH4 256 | oracle t 0.9534 | 0.9508 [0.9477, 0.9537] | 0.9500 [0.9469, 0.9530] | 0.9524 |
+| BH4 4096 | χ²₂ 0.9385, F aug 0.9383 (T = 4000) | **0.9460 [0.9428, 0.9491]** | 0.9477 [0.9445, 0.9508] | 0.9462 |
+
+**BH4 at N = 4096.** The primary oracle t is low again in the re-run (z ≈ −2.6), but the other six coefficients
+cover 0.9487–0.9512. A defect was ruled out deterministically:
+- the estimator matrix K used in the script satisfies KX = I to 3.6 × 10⁻¹⁵;
+- KKᵀ equals the reference V to 5.5 × 10⁻¹⁵;
+- the reference V equals the direct sandwich to 7.8 × 10⁻¹⁵.
+
+The oracle interval is therefore exact. The low value is attributed to chance (two-sided p ≈ 0.009 for that one
+coefficient, among the 21 per-coefficient oracle statistics of the three re-runs). No further re-runs were made, to avoid selecting on outcomes.
+
+#### 3.4.4 Rule (proposed for C6, C8 and C18; a recommendation for the integration authority)
+
+A **residual-based σ̂ is valid** only when all of the following hold:
+1. **The model is complete.** Every component above the noise in the analysed band is modelled: DC, every in-band
+   harmonic, predicted folds and images, and known spurs. The plan declares how this is checked; a residual-whiteness
+   or residual-line search is the candidate (to be pre-registered).
+2. **The noise is white** over the band, or has been whitened.
+3. **The design is identifiable and conditioned.** The reference does not raise `REFERENCE_NOT_CONVERGED`, and the
+   canonical correlation stays at or below the declared limit.
+4. **N − 2p ≥ 50.** This is the smallest value tested here (N = 64, p = 7).
+
+Then use:
+- σ̂² = rᵀr/**d**, with d = N − 2p + tr(M⁻¹SM⁻¹G);
+- the **sandwich** V = M⁻¹SM⁻¹;
+- t_ν or F(2, ν) with the **Satterthwaite** ν = d²/(N − 2p + Σλ_i²). These are conservative by about 0.005 at
+  N − 2p ≈ 50 with blackman_harris4, and exact for rectangular weights.
+- Where exact small-sample coverage matters, use the **augmented residual**, with t and F on N − rank[X, WX].
+- Never use the weighted residual rᵀWr: its ν is about 2N/3 for hann.
+- Never use N − p, nor σ̂²(XᵀWX)⁻¹, for a weighted fit.
+
+A **noise reference (C6) is required** when:
+- the model may be incomplete (unknown spurs, unmodelled harmonics or images);
+- the noise may be coloured (§3.6). Then use per-frequency noise from the reference, never one global σ̂;
+- the residual dof are too few (N − 2p < 50 untested);
+- the measurement is a tuning interval from the M1 default call (round-2 finding E-5, n_harmonics = 1 on harmonic
+  signals).
+
+### 3.5 Non-coherent window selection (known-frequency WLS; a recommendation, not a decision)
+
+**Design.**
+- Deterministic, from the reference.
+- N = 4096; the modelled line near bin 1000 (ν ≈ 0.244), at positions δ ∈ {0, ¼, 0.37, ½} bin.
+- Worst case over δ, and over the phase of the unmodelled line (largest singular value of its bias block).
+- Midpoint weights.
+
+| Weighting | W-1 var/var_rect (ENBW; N = 64, 256, 4096 equal to 4 digits) | W-1 unknown-f var/CRB (round-2 R) | W-2 bias envelope at d = 2 / 4 / 10 / 100 bins (dB re unmodelled level) | W-2 sidelobe decay (dB/oct, d = 50 → 400) | d for envelope ≤ −60 / −80 / −100 dB | W-3 canonical ρ ≤ 0.9 / ≤ 0.5 / ≤ 0.1 beyond (bins) | W-3 ρ at 1 bin; VIF at 1 bin; W-4 κ at 1 bin |
+|---|---|---|---|---|---|---|---|
+| rectangular | 1.0000 | 1.0000 | −17.9 / −23.0 / −30.3 / −49.3 | −5.7 | beyond 400 / beyond 400 / beyond 400 | 0.30 / 0.65 / 2.7 | 0.000; 1.00; 1.0 |
+| tukey(0.25) | 1.1020 | 1.3190 | −18.3 / −22.9 / −49.2 / −111.6 | −17.8 | 16.9 / 40 / 80.8 | 0.30 / 0.70 / 2.95 | 0.098; 1.01; 1.32 |
+| tukey(0.5) | 1.2222 | 1.6978 | −15.6 / −34.1 / −59.6 / −116.7 | −17.8 | 11.5 / 25 / 50 | 0.30 / 0.75 / 2.2 | 0.191; 1.03; 1.79 |
+| hann | 1.5000 | 2.3430 | −31.5 / −48.6 / −71.1 / −130.1 | −17.8 | 6.75 / 14.6 / 25.9 | 0.35 / 0.80 / 2.5 | 0.286; 1.04; 3.0 |
+| kaiser(8) | 1.6657 | 2.8168 | −22.3 / −66.4 / −75.8 / −94.8 | −5.7 | 3.1 / 16.9 / 160.8 | 0.35 / 0.85 / 2.7 | 0.338; 1.06; 3.67 |
+| blackman_harris4 | 2.0044 | 4.6564 | −14.1 / −92.0 / −99.2 / −125.2 | −6.9 | 3.6 / 3.9 / 10.6 | 0.40 / 1.0 / 3.2 | 0.474; 1.22; 5.26 |
+
+**Checks on these numbers.**
+- The unknown-frequency ratios reproduce the round-2 values from continuous quadrature: 1.319, 1.698, 2.343
+  and 4.656.
+- The decays match the smoothness of each window:
+  - −6 dB/oct where the window is discontinuous at its edges (rectangular, kaiser, blackman_harris4);
+  - −18 dB/oct where it is C¹ (hann, tukey).
+- The hann first sidelobe is −31.5 dB, which agrees with Harris (1978).
+- At 0.25 bins every weighting gives ρ ≈ 0.90–0.96, with variance inflation from 5.3 (rectangular) to 11.7
+  (blackman_harris4).
+- Some VIF values are below 1 at 1.5–2 bins for tapers, for example 0.937 for blackman_harris4 at 2 bins. A
+  non-BLUE estimator can lose variance when a regressor is added; this is not a defect.
+- At N = 64 (lines near bin 16) the canonical ρ at 1, 2 and 4 bins is within 0.016 of the N = 4096 values.
+
+**Recommendation per use case (for the integration authority).**
+
+1. **All components modelled:** use **rectangular** (unweighted) least squares.
+   - It is the BLUE and attains the CRB. Every taper costs its ENBW in variance: ×1.10 to ×2.00.
+   - It also has the smallest canonical correlation between close lines: ρ ≤ 0.5 beyond 0.65 bins, against 0.80
+     for hann and 1.0 for blackman_harris4.
+   - It is valid only when the model is complete and the residual check passes. Its bias from anything unmodelled
+     decays only 5.7 dB/octave (−30 dB at 10 bins).
+2. **Unmodelled content expected:** choose the taper from the separation d of the nearest possible unmodelled line,
+   and the tolerable bias relative to that line.
+   - **Hann** is the moderate choice: variance ×1.5; ≤ −60 dB beyond 6.75 bins and ≤ −100 dB beyond 26 bins;
+     18 dB/octave decay.
+   - **blackman_harris4** when about −90 dB is needed from 4 bins (variance ×2.0).
+   - kaiser(8) is strong close in (≤ −60 dB beyond 3.1 bins) but decays only 6 dB/octave, so it needs 161 bins to
+     reach −100 dB.
+   - Tukey windows keep the variance low (×1.10–1.22) but need 11–17 bins for −60 dB.
+   - Rectangular is unsuitable here.
+3. **Close lines:** model both lines.
+   - The resolution limit for canonical ρ ≤ 0.9 is set mainly by the spacing: 0.30–0.40 bins for every weighting.
+     Variance inflation and κ grow quickly below one bin.
+   - Prefer rectangular when nothing else is unmodelled; otherwise hann.
+   - Report a pair as not separately resolvable (`RESOLUTION_INSUFFICIENT`) when the canonical ρ exceeds the
+     declared limit (0.9 proposed).
+
+**Caveats.**
+- One or two lines far from 0 and fs/2; near DC or Nyquist the image terms add bias and correlation.
+- White noise only.
+- The weighting is a trade-off of variance against bias. With a stated bias budget, the choice can be pre-registered
+  per plan; this round does not make that choice.
+
+### 3.6 Confidence-interval limitations (with numbers)
+
+| Limitation | Effect at nominal 95 % | Source |
+|---|---|---|
+| **CRB used instead of the sandwich** (C18) | Known frequencies: var/CRB = ENBW, giving coverage 2Φ(z/√ENBW) − 1: hann **0.8905**, blackman_harris4 **0.8338**, kaiser(8) 0.8711, tukey(0.5) 0.9237. Unknown frequency (round 2): hann R = 2.3428, coverage **0.7996**, re-computed here as 2.34265 at N = 16384. The CRB is reported as an efficiency ratio, never as an interval | D-7, W-1 |
+| **σ̂²(XᵀWX)⁻¹ instead of the sandwich** (non-white weighting) | Over-covers: predicted 0.9764 (hann), 0.9792 (blackman_harris4), 0.9786 (kaiser(8)), 0.9594 (tukey(0.5)); measured 0.973–0.982 in all ten weighted cells | D-4 |
+| **N − p instead of d for weighted fits** | σ² over-estimated by d/(N − p): ×1.061 (hann) and ×1.123 (blackman_harris4) at N = 64; over-coverage 0.957 and 0.964 | D-1, D-4 |
+| **Weighted residual rᵀWr** | Valid with d_W and ν_W, but ν_W/N is about 0.67 (hann) and 0.50 (blackman_harris4), against about 1 for rᵀr | D-1 |
+| **θ̂–residual dependence** (weighted fits) | t and F(2, ν) are slightly conservative: +0.003 (hann) and +0.005 (blackman_harris4) at N = 64; ≤ 0.0013 for N ≥ 256. The augmented residual removes it exactly | D-3, D-4 |
+| **Incomplete harmonic model** | σ̂² inflated 13.5–15× by one unmodelled line at \|c\| = 5σ (round 2: 7.33× from 7 unmodelled harmonics); coverage 1.0000 (uninformative). Bias with σ known: rectangular covers 0.547 at 3.3 bins (N = 64). The bias map is `wls_bias_matrix`; its decay per weighting is in §3.5. A complete model, or a noise reference plus a bias budget, is required | D-4, W-2 |
+| **Short records** | Complete-model known-frequency WLS is exactly unbiased. Over the 15 complete cells the largest \|mean-error z\| is 1.92 for the primary coefficient, and 2.86 over all 105 coefficient means (consistent with no bias at that multiplicity). Small-N effects are confined to d and ν (§3.4.1). The round-2 short-record observation E-6 (M1 frequency estimator, N = 512, −0.057σ, z = −2.54) was re-tested on 20 000 fresh trials: mean error +0.00038 Hz (SE 0.00249), **z = +0.15**, +0.001σ, 0 failures. **E-6 is not reproduced**; it is consistent with chance. M1 source SHA-256 `d609a9fc…a38403`, unchanged | D-8 |
+| **Low SNR (Rice)** | Exact coverage of the delta interval for \|c\|: 0.8535 at ρ = 0, below 0.945 for ρ < 0.74, over-covers up to 0.9625 at ρ = 2.0, within ±0.005 only for ρ ≥ 2.83. Monte Carlo (T = 20 000) agrees at ρ = 0, 1, 2, 3 and 5; at ρ = 0.5 the CP interval [0.9328, 0.9396] misses the exact 0.9326 by 0.0002 (one of six; chance at this multiplicity). \|ĉ\| is biased up by 1.26s at ρ = 0 and 0.26s at ρ = 2. The **Rice inversion** is exact for an isotropic known covariance (Neyman boundary test; Monte Carlo 0.9585 at ρ = 0.5 and 0.9410 at ρ = 2, CP intervals contain 0.95). `amplitude_ci` flags the delta method invalid below ρ̂ = 3. The Rice method is approximate under anisotropy (near DC or Nyquist, close lines) and with estimated σ (error O(1/ν)) | D-6 |
+| **Coloured noise** | The white-noise interval has true variance / predicted variance ≈ PSD(f_line)/mean PSD (exact under AR(1), N = 1024). For φ = +0.9: DC line ratio 19.1, coverage **0.346**; interior lines over-cover (≥ 0.9995). For φ = −0.5: the line at ν = 0.41 has ratio 1.85, coverage **0.851** (Monte Carlo 0.8525 [0.841, 0.863]). Hann and rectangular agree within 2 % (for example 0.319 against 0.314). A per-frequency noise level from a reference (C6) is required. The degrees of freedom of that reference in coloured noise remain the open item of the contracts | D-5 |
+
+### 3.7 Seed root
+
+**569177142998195345** = int(SHA-256(label)[:16 hex], 16) mod 2⁶³. The label is "DSP-LAB M2.6 research round 3
+estimator reference and uncertainty (checkpoint 17; exploratory, not pre-registered)".
+
+- **Streams:** SeedSequence(root, spawn_key = (1, k)) for the tests; (2, …) for `round3_dof.py`, recorded per
+  section in the JSON. `round3_windows.py` uses no random numbers.
+- **Refused roots, checked:** 2026120101, 2026120199, 2026120201, 2026120260, 202612039001, 6811335227627918038,
+  8621589100574668733, 8688658170942165211, 0x4D325F35, 1309319215251134699, 20261202, 2026120401, 2026120402,
+  2026120403, 424242, 515151 and 616161.
+- The root is **spent** by this round and must be refused by pre-registered statistics.
+
+### 3.8 Failed or repeated work (this round)
+
+1. **Identifiability classification (module).** In the first test run, two lines 10⁻⁹ bins apart raised
+   `ValueError` ("singular") rather than `REFERENCE_NOT_CONVERGED`.
+   - Distinct frequencies in [0, fs/2] are always identifiable when p does not exceed the number of positive weights
+     (Vandermonde). A non-positive computed eigenvalue is therefore float64 failure, not singularity.
+   - Fixed: exact singularity (p > number of positive weights, or a zero column) raises `ValueError`; everything else
+     raises `ReferenceNotConverged`. A test for the two-positive-weights case was added.
+2. **A test constant (test bug).** The CRB test first used the complex-tone constant 12σ²/(A²N(N² − 1)), a factor
+   of 2 too small for a real tone. The module agreed with the corrected Kay (1993, Example 3.14) form to 4 × 10⁻⁴.
+   The test comment records it.
+3. **`DELTA_METHOD_MIN_SNR` rationale corrected before commit.** The first draft stated that the delta coverage is
+   "≥ 0.945 for ρ ≥ 3". The computed curve shows under-coverage only for ρ < 0.74 and over-coverage up to 0.9625.
+   The value 3.0 stands, but on the criterion |coverage − 0.95| ≤ 0.005 for ρ ≥ 2.83.
+4. **`line_correlation` redefined mid-round** by the integration-authority amendment (§ Amendment). It was
+   implemented before any evaluation. The per-coefficient variant was kept and labelled, and an `origin` parameter
+   was added to test invariance.
+5. **`round3_dof.py`:**
+   - an Imhof overflow at N = 16384 was found in a smoke test and fixed (exp(−·) form);
+   - the coloured-noise Monte Carlo was moved from an uninformative configuration (predicted 0.9995) to φ = −0.5,
+     ν = 0.41 (predicted 0.851) **before** the full run;
+   - run 1 (90.5 s; log kept) was followed by run 2, which adds the post-hoc follow-up D-4b. Run 2 reproduces every
+     run-1 line except wall times (checked by diff).
+6. **`round3_windows.py`:**
+   - The first draft placed an integer separation (d = 400) at the grid end, where rectangular and hann leakage
+     vanish exactly; this corrupted the envelope and the fitted slopes (hann −29.6 instead of −18 dB/oct). Whole
+     sidelobes are now sampled. It ran three times in total (scratch metrics, then two full runs); the second full
+     run only changed how a level first reached inside the last sidelobe is reported (as beyond 400 bins).
+   - Recommendation numbers were never hand-written: the text is generated from the computed metrics.
+
+**Measured times** (single-threaded, shared 2-CPU machine):
+- tests: 3.6 s;
+- `round3_dof.py`: 90.5 s per run (two runs);
+- `round3_windows.py`: 45.6 s and 43.1 s.
+
+### 3.9 Contract questions for the integration authority (no contract edited)
+
+| ID | Contract | Question or proposal |
+|---|---|---|
+| CQ-10 | M2.3 plan §5.3, C18 | §5.3 states Σ = σ²(XᵀX)⁻¹ and F(2, N − 2M) "with a window". For weighted LS, Σ must be the sandwich σ²M⁻¹SM⁻¹: σ²(XᵀWX)⁻¹ over-covers 0.976–0.982. The F denominator dof must be ν (or N − rank[X, WX] for the exact construction), and σ̂² = rᵀr/d. Proposal: amend §5.3 before Stage B pre-registration |
+| CQ-11 | C5, C13 | The checkpoint-17 midpoint weights (n + ½)/N differ from the periodic n/N windows of `analysis/spectrum.py`. Stage B must declare its convention. The reference verifies either, because it accepts explicit arrays (exact Fourier-sum Gram). Confirm |
+| CQ-12 | C6, C8 (CQ-3) | Adopt the §3.4.4 rule: d and ν as stated, or the augmented exact construction; never rᵀWr, N − p or σ̂²M⁻¹ for weighted fits; a noise reference when the model may be incomplete or the noise coloured |
+| CQ-13 | C9 (P1), M2.3 R | `RESOLUTION_INSUFFICIENT` uses the **canonical** correlation (amendment) with the proposed limit 0.9. W-3 gives the spacing at which each weighting reaches it (0.30–0.40 bins at N = 4096). Confirm |
+| CQ-14 | C9, C10 | `wls_covariance` raises `ReferenceNotConverged` (shared code) when 8pκ(M)ε > 10⁻⁶: the reference cannot vouch for its own accuracy for nearly coincident lines. Confirm that this use of the shared code is intended, distinct from `RESOLUTION_INSUFFICIENT` (a property of the estimator, not of the reference) |
+| CQ-15 | R6 ST-3 (CQ-9) | E-6 is not reproduced (z = +0.15 on 20 000 fresh trials). Close CQ-9 as "no effect found"; keep short records in ST-3 for coverage of the design space only |
+| CQ-16 | C8, gate | `DELTA_METHOD_MIN_SNR` = 3.0 (delta-method validity for \|c\|) is a reference constant derived from the exact coverage curve. If production uses a threshold, it is a gate constant under the integration authority (C11), not measurement configuration |
+| CQ-17 | Open item (window) | §3.5 is offered as the evidence for the open item "window for non-coherent line estimation": rectangular with a complete model; hann or blackman_harris4 by bias budget otherwise. Decision for the integration authority and owner |
+
+**Literature status.** The trace identities, the exact residual law, the augmented construction and the dependence
+correction were derived here. They are elementary, verified numerically, and no literature source is claimed.
+Sources cited:
+- Satterthwaite's approximation (Satterthwaite 1946, *Biometrics Bulletin* 2(6):110–114);
+- Imhof's inversion formula (Imhof 1961, *Biometrika* 48:419–426);
+- the real-tone CRB (Kay 1993, *Fundamentals of Statistical Signal Processing: Estimation Theory*, Example 3.14);
+- Harris (1978);
+- Rice (1944).
+
+None was re-verified online in this round.
+
+### 3.10 Verification record (round 3)
+
+**Base commit.** `c1638e8`.
+
+**Commits.**
+- `d33b839`: module and tests;
+- `c50fefd`: scripts and results;
+- the commit adding this section.
+
+**Commands.**
+- Tests: `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q tests/analytic/test_reference_estimators.py tests/analytic/test_reference_independence.py` (79 passed).
+- `OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_6/round3_dof.py` (90.5 s).
+- `OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_6/round3_windows.py` (43.1 s).
+
+**Result provenance.** Both JSON files were produced in the worktree at `git_head` d33b839, with `worktree_clean`
+false, before the commit that adds them, as in rounds 1 and 2. Each is bound to its committed script by SHA-256:
+- `round3_dof.py`: `6102266501ca…`;
+- `round3_windows.py`: `64e9341fce45…`.
+
+Both are deterministic given the seed root, the library versions and, for D-8, the M1 source digest.
