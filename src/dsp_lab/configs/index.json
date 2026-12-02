@@ -51,6 +51,13 @@
       "sha256": "c0db2209bba1ad3f3a6518cfc87594f0fdb0b39d503330378bcf1edd9ea26016",
       "status": "candidate (M2.2 corrective cycle 3, review document 12): every 6.0.0 setting unchanged; three added method settings select the revision-3 behaviour (noise-weighted arrival fit, symmetric-mirror rule, bounded pursuit search); not approved; not the default; not promoted",
       "summary": "M2.2 corrective cycle 3. Strict superset of 6.0.0 with every 6.0.0 value unchanged; adds method_defaults.secondary_paths.arrival_fit_weighting = noise_weighted, paired_response_rule = symmetric_mirror and pruned_arrival_reentry = excluded_on_repeat (impulse.secondary-paths revision 3). Same thresholds and tolerances as 6.0.0."
+    },
+    {
+      "version": "8.0.0",
+      "file": "measurement-config-8.0.0.json",
+      "sha256": "de1e0b0666fd5c41da50f8313ae20f0129832d14c1280aab749026dbfd0a9961",
+      "status": "candidate (M2.3 Stage B, checkpoint 17 section 4): every 7.0.0 setting unchanged; spectral line measurement settings added (pre-registered); proposed engineering values; not approved; not the default; not promoted",
+      "summary": "M2.3 Stage B. Strict superset of 7.0.0 with every 7.0.0 value unchanged; adds measurement_validity.lines, method_defaults.lines and the LAB-LINE analyzer tolerances (spectrum.lines revision 1, contract C19, docs/M2_3_STAGE_B_PREREGISTRATION.md section 2). Not the default (promotion needs owner approval, checkpoint 17 section 4)."
     }
   ]
 }

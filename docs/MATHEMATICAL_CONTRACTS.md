@@ -208,7 +208,7 @@ A reference waveform sampled exactly at a jump takes the **half-jump value** (th
   - σ̂² from a noise reference (ν = N_ref − 1);
   - or from the residual with the exact unbiased denominator d = N − 2p + tr(GS) and Satterthwaite ν = d²/(N − 2p + tr((GS)²)), where G = BBᵀ and S = XᵀX. ν is **provisional** (M2.6 round 3).
 - **Detection.** The unknown-phase statistic θ̂ᵢᵀΣᵢᵢ⁻¹θ̂ᵢ against F(kᵢ, ν), with the union bound over the M lines. It is statistical evidence, not an acceptance verdict.
-- **Resolution.** A pair with design correlation ρ > `max_line_correlation` is `not_separately_resolvable`, and its detection is withheld. Identical frequencies must be merged by Stage A before measurement (`BAD_ARGUMENT`).
+- **Resolution.** A pair whose largest canonical correlation under the design-only covariance structure exceeds `max_line_correlation` is `not_separately_resolvable`, and its detection is withheld (pre-registration amendment 1: the per-coefficient maximum understates dependence and depends on the frame origin). Identical frequencies must be merged by Stage A before measurement (`BAD_ARGUMENT`).
 - **Model check.** With a noise reference, F = σ̂²_res/σ̂²_ref flags `unmodelled_content_suspected`.
 - **Separation.** lines.py produces measurements only. It never imports `dsp_lab.runner` or `dsp_lab.reference`, and verdicts belong to lab cases and the evaluation layer.
 

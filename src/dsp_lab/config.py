@@ -163,6 +163,23 @@ REQUIRED_FROM_MAJOR: dict[int, dict[tuple[str, ...], Any]] = {
     6: {  # M2.2 corrective actions (review document 11, F-M2.2-5): selection of the model-accuracy term
         ("method_defaults", "secondary_paths", "kernel_model_term"): _in_choices("fixed_margin", "measured_mismatch"),
     },
+    8: {  # M2.3 Stage B spectral line measurement (checkpoint 17 section 4; docs/M2_3_STAGE_B_PREREGISTRATION.md)
+        ("measurement_validity", "lines", "false_alarm_probability"): _in(0.0, 0.5, lo_open=True),
+        ("measurement_validity", "lines", "max_line_correlation"): _in(0.0, 1.0, lo_open=True, hi_open=True),
+        ("measurement_validity", "lines", "max_condition_number"): _in(1.0, 1e15),
+        ("measurement_validity", "lines", "rank_rtol"): _in(0.0, 1e-3, lo_open=True),
+        ("measurement_validity", "lines", "refinement_tolerance_rel"): _in(0.0, 1e-3, lo_open=True),
+        ("measurement_validity", "lines", "model_check_alpha"): _in(0.0, 0.5, lo_open=True),
+        ("measurement_validity", "lines", "min_samples"): _int_in(8, 1 << 30),
+        ("measurement_validity", "lines", "low_snr_ratio"): _in(0.0, 100.0, lo_open=True),
+        ("method_defaults", "lines", "weighting"): _in_choices("rectangular", "hann"),
+        ("method_defaults", "lines", "ci_level"): _in(0.0, 1.0, lo_open=True, hi_open=True),
+        ("method_defaults", "lines", "max_lines"): _int_in(1, 1 << 16),
+        ("method_defaults", "lines", "max_refinement_steps"): _int_in(0, 10),
+        ("analyzer_tolerances", "values", "line_amplitude_numerical_rel"): _in(0.0, 1e-3, lo_open=True),
+        ("analyzer_tolerances", "values", "line_amplitude_numerical_abs"): _in(0.0, 1e-3, lo_open=True),
+        ("analyzer_tolerances", "values", "line_phase_numerical_rad"): _in(0.0, 1e-3, lo_open=True),
+    },
     7: {  # M2.2 corrective cycle 3 (review document 12): impulse.secondary-paths revision 3 selections
         ("method_defaults", "secondary_paths", "arrival_fit_weighting"): _in_choices("uniform", "noise_weighted"),
         ("method_defaults", "secondary_paths", "paired_response_rule"): _in_choices("reported_pairs",
