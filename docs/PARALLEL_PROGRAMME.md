@@ -312,7 +312,12 @@ M2.7–M2.10, at low priority. The integration authority worked on the following
     - design amendment 1, made during implementation and before any statistics: the static-spur probe is
       supplementary, mutation 6 was replaced and mutation 3 is applied through a helper;
   - **Guard revision 2:** none;
-  - **Schema 3 revision 2:** none.
+  - **Schema 3 revision 2:** none;
+  - **Binding CI:**
+    - Run 46895070009 failed on Windows x64 only. A merged M2.5 test hashed raw checkout bytes (CRLF), the same class
+      as in checkpoint 17, and the integration check missed it.
+    - It was fixed with LF normalisation, and run 46900908593 passed on all three platforms.
+    - `scripts/review/crlf_suite.sh` now reproduces Windows checkout bytes locally before a binding run.
 
 **Integration findings.**
 - No agent bypassed hooks or permissions, and no permission was refused.

@@ -118,6 +118,16 @@ Platform-specific problems therefore show up at the next binding run, which must
   - December to date: $21.79 (`results/ci/ci_usage_2026-12-02_1300.json`);
   - under the routine tier: $11.81.
 
+## 5b. Checkpoint 18 binding runs (update, 14:40 UTC)
+
+- **Runs:** two binding runs, about $1.84 estimated gross.
+  - 46895070009: $0.89, failed on Windows in one merged research test (CRLF hashing).
+  - 46900908593: $0.95, passed on all three platforms.
+- **Estimated gross, December to date:** $23.63 (`results/ci/ci_usage_2026-12-02_1440.json`). This is not the actual
+  charge (§0).
+- **Pre-check added:** `scripts/review/crlf_suite.sh` (rule 2) removes the Windows line-ending class from future
+  binding attempts.
+
 ## 6. Limitations
 
 - These figures are estimates: queue time is excluded and job rounding is modelled.
