@@ -1,0 +1,6 @@
+# Full regression on the committed head 75954cb (clean checkout: git worktree, no local changes)
+# command: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHON=/tmp/venvt/bin/python OUT_DIR=/tmp/fullreg_out PYTHONPATH=<checkout>/src bash scripts/run_m1_checks.sh
+# environment: development container, 2 CPUs, CPython 3.13.18 (non-reference patch; binding CI uses 3.13.17), NumPy 2.5.3, SciPy 1.18.1
+================= 2077 passed, 1 xfailed in 545.52s (0:09:05) ==================
+Overall: PASS (PASS=152; total=152) exit=0
+pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0
