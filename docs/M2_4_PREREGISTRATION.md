@@ -14,9 +14,9 @@
 - **Layers (C9).** Every criterion judges the *measurement* layer (values, uncertainty, validity) unless it says otherwise. AC-RS-10 is the only criterion about the evaluation layer. No criterion lets a profile change a measured value.
 - **Per-line comparison (P13).** A line passes when |c_meas − c_pred| ≤ ε_rel·|c_pred| + ε_abs. ε_abs is declared per fixture from a-priori rounding bounds and is never used to widen a tolerance elsewhere. For deterministic renders:
   - ε_rel = 10⁻⁹;
-  - ε_abs = 2·(device-sum bound + DFT-read bound + prediction bound). The prediction bound is S_x·`kernels.fir_response_error_bound(h)`, S_x = Σ_t A_t. The construction is `eps_abs()` in `tests/analytic/test_reference_kernels_validation.py`.
+  - ε_abs = 2·(device-sum bound + DFT-read bound + prediction bound). The prediction bound is S_x·`kernels.fir_response_error_bound(h)`, S_x = Σ_t A_t. The construction is `eps_abs()` in `tests/analytic/test_reference_kernels_validation.py`. **[Refined by Revision 2, R2-1: the same total, split into the reference part ε_ref and the measurement part ε_meas.]**
   - Round 3 measured, on nine validation cases, a worst ratio |Δc|/(ε_rel|c| + ε_abs) of 7.9 × 10⁻⁴ and a worst absolute deviation of 3.5 × 10⁻¹⁶. The mutants exceeded the criterion by factors of 1.4 × 10⁵ to 5.1 × 10¹².
-- **Reference-limited lines.** Where the prediction bound alone exceeds ε_rel·|c_pred|, the relative part of the check is not certified. This happens in deep stopbands of long kernels: bound/|H| = 6.0 × 10⁻⁶ for 2561 taps at −143 dB re passband, and 4.7 × 10⁻² for 65 537 taps at −187 dB (round-3 study CN-WS). Such a line is still checked at ε_abs. It carries the test status `reference_limited` and is counted and reported, never silently passed as relative.
+- **Reference-limited lines.** Where the prediction bound alone exceeds ε_rel·|c_pred|, the relative part of the check is not certified. This happens in deep stopbands of long kernels: bound/|H| = 6.0 × 10⁻⁶ for 2561 taps at −143 dB re passband, and 4.7 × 10⁻² for 65 537 taps at −187 dB (round-3 study CN-WS). Such a line is still checked at ε_abs. It carries the test status `reference_limited` and is counted and reported, never silently passed as relative. **[Superseded by Revision 2, R2-1: classification by ε_ref alone, decided exactly; a `reference_limited` line is never counted as PASS; criterion-level rule added.]**
 - **Exactness classes (C10).** References are *exact*, *certified bound* or *converged with record*. A reference raising `convergence.ReferenceNotConverged` makes the case **ERROR** with code `REFERENCE_NOT_CONVERGED`, never PASS. Fixtures are chosen inside the usable ranges of §4.
 - **Missing data never pass** (AGENTS.md rule 5). A criterion whose evidence is absent is FAIL, not SKIP.
 - **Statistics.**
@@ -38,7 +38,7 @@
     | ripple coverage | `DSP-LAB M2.4 pre-registration v1 calibration ripple-coverage` | 8456843351981038264 |
 
   - Held-out roots are derived at the freeze from `DSP-LAB M2.4 held-out <family> <freeze commit, 40 hex digits>`. They are unknown before the freeze, so nothing can be tuned to them.
-  - **Spent roots that must be refused** (checked: no collision with the roots above):
+  - **Spent roots that must be refused** (checked: no collision with the roots above): **[Superseded by Revision 2, R2-5: the complete list of checkpoint 18 and the reserved M2.5 roots.]**
     - M2.2: 2026120101, 2026120199, 2026120201, 2026120260, 424242, 515151, 616161, 8621589100574668733, 202612039001, 6811335227627918038;
     - M2.4 research: 2026120401, 2026120402, 2026120403, 20261202;
     - M2.5: 0x4D325F35;
@@ -55,7 +55,7 @@ Each entry gives: the quantity and its estimator; the reference and its exactnes
 
 - **Quantity and estimator.** The outcome of every test item in the M2.4 reference test files on Linux x64, macOS ARM64 and Windows x64:
   - `test_reference_kernels.py`, `test_reference_kernels_conditioning.py`, `test_reference_kernels_validation.py`, `test_reference_multirate.py`, and the independence tests;
-  - 569 items at `529c9e0`.
+  - 569 items at `529c9e0`. **[Superseded by Revision 2, R2-C1: 612 items at `aed465a`.]**
 
   Each tested value is compared with its exact or high-precision counterpart within its own a-priori bound. Values are not compared bit for bit across platforms (BLAS and libm rounding differ).
 - **Reference and exactness.** The tests' second computations: exact rationals, 60–80-digit Decimal, SciPy (tests only). Classes: exact or certified bound.
@@ -172,7 +172,7 @@ Each entry gives: the quantity and its estimator; the reference and its exactnes
   Justification: the usable ranges of §4 put every fixture strictly inside the certified region.
 - **Fixtures.**
   - Lagrange: N = 1 … 7, D ∈ [0, N].
-  - Thiran: N = 1 … 6, D ∈ [N − 1 + 10⁻³, N + 2]. The round-3 study certified this range on its grid N ∈ {1, 2, 4, 8}. For N = 3, 5 and 6 the guard decides when the fixture is generated, and a raise invalidates the fixture.
+  - Thiran: N = 1 … 6, D ∈ [N − 1 + 10⁻³, N + 2]. The round-3 study certified this range on its grid N ∈ {1, 2, 4, 8}. For N = 3, 5 and 6 the guard decides when the fixture is generated, and a raise invalidates the fixture. **[Superseded by Revision 2, R2-C5: the whole range N = 1…6 is certified on a 150 × 33 grid.]**
   - Farrow: N = 3 and 5, D ∈ [0, N] (float path certified for N ≤ 8), with D changing every sample.
   - Round trips: 2× and 4×, with matched, mismatched and single-tap lengths.
   - No seeds.
@@ -234,7 +234,7 @@ Each entry gives: the quantity and its estimator; the reference and its exactnes
 
 - **Coverage.**
   - **Quantity.** Per family, the number of trials whose nominal 95 % interval covers the true value. Families:
-    - line amplitude and phase (intended and image lines in noise);
+    - line amplitude and phase (intended and image lines in noise); **[Refined by Revision 2, R2-4: one designated line per capture, joint F(2, ν) region.]**
     - latency;
     - the passband-ripple interval of R5.2.
   - **Estimator.** The production intervals, from the covariance of the estimator actually used (C18).
@@ -244,7 +244,7 @@ Each entry gives: the quantity and its estimator; the reference and its exactnes
   - **Seeds.** Calibration roots: line coverage 5275324496601373807; latency coverage 4394108686856909906; ripple coverage 8456843351981038264.
 - **Detection.**
   - **Quantity.** The number of detected lines at pre-registered per-line SNRs of 6, 9, 12 and 15 dB, with unknown phase and P_FA = 10⁻³ per line.
-  - **Reference.** Pd = Q₁(√(2·SNR), √(−2 ln P_FA)): 0.2300, 0.6555, 0.9784, 0.99999.
+  - **Reference.** Pd = Q₁(√(2·SNR), √(−2 ln P_FA)): 0.2300, 0.6555, 0.9784, 0.99999. **[Superseded by Revision 2, R2-4: the C19 statistic is F(2, ν); Pd and bands come from the noncentral F at the fixture's declared ν. The Marcum Q value is its ν → ∞ limit.]**
   - **Procedure.** Accept when the count lies in the central 99.9 % binomial band at the theoretical Pd (as M2.2 PD-1).
   - **Sample and power.** Proposed n = **2000 per SNR**. Bands [399, 523], [1241, 1380], [1934, 1977], [1999, 2000]. P(reject | Pd − 0.05) = 0.987, 0.911, 1.000, 1.000. With n = 400: 0.164 and 0.097 at 6 and 9 dB, which is far too weak.
   - **Seeds.** Calibration root 4867512506078119994.
@@ -365,7 +365,7 @@ Every criterion's outcome is recorded. Apart from the gating steps 1 and 2, a fa
 
 - **[open]** Whether a stated libm-accuracy assumption (sin/cos within 4 ulp) is acceptable for "certified" (contracts, round-2 decision). AC-RS-1 would detect a platform outside the model.
 - **[open]** Deep stopbands of long kernels: the certified FIR bound is worst-case linear in the length. At 65 537 taps it is 2.5 × 10⁴ to 1.4 × 10⁷ times the measured errors. Options for review:
-  - accept `reference_limited` lines (checked at ε_abs only);
+  - accept `reference_limited` lines (checked at ε_abs only); **[Adopted by the round-3 decision; Revision 2, R2-1.]**
   - add a double-double reference (error-free products and correctly rounded phasors) to certify relative accuracy there;
   - shorten the fixtures.
 - **[open]** The detector, SNR definition and covariance for AC-RS-8 come from M2.3 Stage B (`analysis/lines.py`), which is not yet implemented.
@@ -375,4 +375,240 @@ Every criterion's outcome is recorded. Apart from the gating steps 1 and 2, a fa
 - **[open]** Certification of IIR prototypes (R18 Q4): outside AC-RS-4 as proposed.
 - **[open]** `RESAMPLE_RATIO_UNDETERMINED`: exception or status (R18 Q7).
 - **[open]** Device-side a-priori bounds for AC-RS-5 need each device's declared arithmetic (float32 or float64, structure). The mocks are float64 direct sums.
-- **[open]** Whether `GUARD_RELATIVE_ACCURACY` should be a per-call argument, so that a production test can declare a tolerance other than 10⁻¹⁰. It is a module constant at `529c9e0`.
+- **[open]** Whether `GUARD_RELATIVE_ACCURACY` should be a per-call argument, so that a production test can declare a tolerance other than 10⁻¹⁰. It is a module constant at `529c9e0`. **[Closed by the round-3 decision; Revision 2, R2-2.]**
+
+---
+
+## Revision 2 (checkpoint 18)
+
+| | |
+|---|---|
+| Status | **Proposal for independent mathematical review.** Still not evaluated: no calibration or held-out population has been generated, no root above has been used to draw a number, and no criterion has been changed after seeing data (there are none). Binding statistical evaluation waits for approval (checkpoint 18 §4) |
+| Authority | Checkpoint 18 §4 (`docs/governance/reviews/2026-12-02_18_CONTINUED_ACCELERATED_PARALLEL_DEVELOPMENT.txt`): "Submit the complete AC-RS-1 to AC-RS-14 pre-registration package … Include sample sizes, statistical power, tolerances, conditioning bounds, reference independence, mutation coverage and reserved seed roots" |
+| Design calculation | `scripts/research/m2_4/round4_preregistration_package.py` at `aed465a` (clean tree) → `results/research/m2_4/round4_preregistration_package.json` (commit `bf47598`), 9 of 9 claims verified, 0.7 s. Every number in this revision is copied from that file (sections S1–S7) unless another source is named |
+| References at revision | `reference/kernels.py` unchanged since `529c9e0`; `reference/multirate.py` at `aed465a` (adds `per_line_check`, exact); `reference/folding.py` and `convergence.py` unchanged (integration authority) |
+| Index | `docs/M2_4_PREREGISTRATION_PACKAGE.md` lists every required item per criterion and where it is |
+| Round-3 text | kept above. Superseded or refined passages carry a bold marker pointing here |
+
+### R2-0 Changes in this revision
+
+1. **Per-line rule (R2-1):** the round-3 decision on ε_abs and `reference_limited` is implemented exactly (`multirate.per_line_check`), and a criterion-level rule for AC-RS-2 is added.
+2. **Detection reference (R2-4):** the C19 detector is an F(2, ν) test. The round-3 Marcum Q bands would reject a *correct* detector with probability 0.993 at 6 dB and ν = 50, and 0.920 at 9 dB and ν = 100 (S1). Pd and bands now come from the noncentral F at the fixture's declared ν.
+3. **Trial units (R2-4):** one designated quantity per capture and family, so that the binomial model holds.
+4. **Fixture ranges certified (R2-C5):** LAB-RS-010, 011 and 012 are certified on their whole declared ranges (0 raises).
+5. **Seeds (R2-5):** the five calibration roots re-checked against the complete spent list and the reserved M2.5 roots; one development root reserved.
+6. **Minimum detectable effects (R2-C2):** stated for every deterministic criterion.
+7. **Answers to the round-3 decisions (R2-1, R2-2, R2-3).**
+
+No threshold, α, n, SNR or family of round 3 is changed. Item 2 changes the *reference value* against which the AC-RS-8 detection count is judged, as round 3 had left open ("recomputed from the frozen detector definition at the freeze").
+
+### R2-1 Per-line comparison: ε_abs and `reference_limited` (answer to the round-3 decision, M2.4 Q3)
+
+The decision: "ε_abs = line scale × the reference's own a-priori bound. A line whose reference bound exceeds ε_rel·|c| is `reference_limited`: it is reported and never counted as PASS."
+
+- **Tolerance.** |c_meas − c_pred| ≤ ε_rel·|c_pred| + ε_abs with ε_abs = ε_ref + ε_meas:
+  - ε_ref = Σ over the line's components of (|A_t|/L)·`kernels.fir_response_error_bound(h)` for an L/M line; A·`keys_response_error_bound(ν, a)` near a Keys zero; the returned bound of `lagrange_fd_response`, `thiran_response` or `farrow_lagrange_filter` (`return_bound=True`) for single-rate fixtures. No margin: the margin belongs to the tolerance, not to the classification.
+  - ε_meas = (round-3 ε_abs) − ε_ref, i.e. the factor-2 margin plus the device-sum bound (`m2_4_mock_converters.device_rounding_bound`, from the device's declared arithmetic), the line-read bound γ_{N+16}·2G·S_x and the brute-force fold bound. The total is unchanged from round 3 (validated: worst ratio 7.9 × 10⁻⁴).
+- **Status, decided exactly** by `multirate.per_line_check` (every float input converted to its exact rational value; the inequality decided by two exact squarings, so a boundary case cannot be flipped by rounding; 149 boundary cases agree with 80-digit Decimal, and a float-evaluated decision disagrees on at least one):
+  - `pass`: within, and ε_ref ≤ ε_rel·|c_pred|;
+  - `reference_limited`: within, and ε_ref > ε_rel·|c_pred| (strict). Reported, counted per class, **never counted as PASS**;
+  - `fail`: outside ε_rel·|c_pred| + ε_abs, limited or not;
+  - a bin with no predicted line (c_pred = None, an exact zero by construction): |c_meas| ≤ ε_abs, `pass` or `fail`, never limited. A *predicted* line whose float value is 0 is limited by any ε_ref > 0.
+- **AC-RS-2 criterion-level rule (new).** PASS iff (a) no line or empty bin has status `fail`, and (b) every *intended* line of every fixture has status `pass`. An intended line that is `reference_limited` means the fixture is outside the usable range: the case is ERROR (`REFERENCE_NOT_CONVERGED` semantics), not PASS. (c) The numbers of `reference_limited` image, alias and folded-image lines are reported per fixture.
+- **Consequence on the round-3 templates (S2, predictions only).** A line is certifiable when |c| ≥ ε_ref/ε_rel:
+
+  | Template | lines | certified | `reference_limited` | ε_abs | smallest certifiable \|c\| |
+  |---|---|---|---|---|---|
+  | `fd_lagrange_L1_M1` | 4 | 4 | 0 | 9.1 × 10⁻¹⁴ | 8.2 × 10⁻⁷ |
+  | `poly_3_2_sinc` | 9 | 3 | 6 | 2.5 × 10⁻¹³ | 1.1 × 10⁻⁵ |
+  | `poly_2_3_image_on_dc_intended_on_nyquist` | 6 | 3 | 3 | 1.2 × 10⁻¹³ | 6.6 × 10⁻⁶ |
+  | `poly_4_1_dc_input_image_on_nyquist` | 11 | 3 | 8 | 3.7 × 10⁻¹³ | 2.8 × 10⁻⁵ |
+  | `poly_1_3_decimator_alias_on_dc` | 4 | 3 | 1 | 7.3 × 10⁻¹⁴ | 5.0 × 10⁻⁶ |
+  | `poly_160_147_sinc` | 160 | 2 | 158 | 4.5 × 10⁻¹¹ | 1.4 × 10⁻⁴ |
+  | `poly_3_2_planned_collision` | 3 | 2 | 1 | 1.8 × 10⁻¹³ | 1.6 × 10⁻⁵ |
+  | `playback_keys_rho_7_5` | 15 | 13 | 2 | 9.3 × 10⁻¹⁴ | 1.7 × 10⁻⁶ |
+  | `playback_linear_rho_3_8` | 24 | 24 | 0 | 1.2 × 10⁻¹³ | 1.3 × 10⁻⁶ |
+
+  Every intended line is certified, so rule (b) holds on every template. Stopband images of sinc prototypes are `reference_limited`; they are still checked absolutely at ε_abs (7.3 × 10⁻¹⁴ to 4.5 × 10⁻¹¹, i.e. −263 dB to −207 dB re unit amplitude), which exposes every round-3 mutant (excess ≥ 1.4 × 10⁵).
+- **Double-double reference** (round-3 open item): not required by any criterion under rule (b). It stays **[open]** for a future criterion that needs relative accuracy of stopband images.
+
+### R2-2 `GUARD_RELATIVE_ACCURACY` (answer to the round-3 decision, M2.4 Q4)
+
+- It stays the module constant 10⁻¹⁰ of `kernels.py`. Every guard record carries `declared_accuracy` = 10⁻¹⁰ × scale and names the constant in `reasons` (test `test_guard_records_carry_the_constant`).
+- **Consequence for every criterion:** no AC-RS tolerance may be tighter than 10 × GUARD = 10⁻⁹ relative (C10: the reference ≥ 10× more accurate than the tolerance). ε_rel = 10⁻⁹ of AC-RS-2 is exactly at this limit; every other tolerance is looser (test `test_guard_constant_is_a_module_constant_one_tenth_of_eps_rel`).
+- A production test that needs a different accuracy does not change the constant: it declares a looser tolerance or uses an exact reference.
+
+### R2-3 Thiran's criterion is exact (answer to the round-3 decision, M2.4 Q6)
+
+- The stability of LAB-RS-011 and the expected exposure of LAB-RS-N07 are decided by `kernels.thiran_is_stable(N, D)` (criterion D > N − 1 in exact rationals), class *exact*.
+- The Schur–Cohn recursion is a cross-check in tests only (AC-RS-1). Round 4 adds the check at the fixture parameters: N = 1…6, D ∈ {N − 1 + 10⁻³, N − ½, N, N + 2} stable and N − 1 − 10⁻³, N − 3/2 unstable, both methods agreeing (`test_thiran_criterion_is_exact_at_the_ac_rs_5_and_n07_fixtures`).
+- N07 fixtures must declare D as an exact rational (round-3 finding TH-b: near the singular delay the binary64 representation of a decimal D dominates).
+
+### R2-4 Statistical design (AC-RS-7, AC-RS-8)
+
+**Trial unit and independence.** The binomial model requires independent Bernoulli trials with a common probability.
+- Each capture draws its noise from its own stream `SeedSequence(root).spawn(F)[f].spawn(n)[i]` (family f in the fixed order of the generator, capture i). Captures share no noise samples.
+- Each capture contributes **exactly one** trial per family: AC-RS-7 "at least one trusted false report in the capture"; AC-RS-8 line coverage: whether the joint 95 % F(2, ν) region of the **designated line** (declared per fixture before generation; the intended line unless the family is about images) covers the true (a, b); latency: the latency interval; ripple: the ripple interval; detection: whether the designated line is detected.
+- Several statements from one capture (amplitude *and* phase, several lines) are never pooled into one count.
+
+**AC-RS-7** (S1, unchanged design): n = 2000 per family, Bonferroni α_f = 0.05/6 = 0.00833, pass iff count ≤ 9 (Clopper–Pearson upper bound at 9: 0.00953 < 0.01).
+- Size per family at p = 0.01: 0.00484; family-wise ≤ 6 × 0.00484 = 0.0290 (0.0287 for independent families) ≤ α = 0.05.
+- Power per family: 1.000 at p = 0.1 %, 0.992 at 0.2 %, 0.916 at 0.3 %, 0.717 at 0.4 %, 0.458 at 0.5 %. Power 0.8 is reached at a true rate of 0.365 %.
+- Probability that all six families pass: 0.9997 at 0.1 %, 0.592 at 0.3 %. The criterion therefore needs a converter whose true false-report rate is well below 0.3 %; this is the intended reading of "below 1 % with confidence".
+
+**AC-RS-8 coverage** (S1, unchanged design): n = 2000, band [1874, 1924] (central 99 % at 0.95).
+- P(inside | 0.95) = 0.9912; all three families 0.974.
+- P(reject) = 0.998 at 0.92, 0.883 at 0.93, 0.267 at 0.94, 0.308 at 0.96, 0.976 at 0.97. Power 0.8 is reached at true coverage 0.9320 and 0.9657.
+
+**AC-RS-8 detection: reference value corrected for the C19 statistic.**
+- C19 detects with T = θ̂ᵀΣ̂⁻¹θ̂/2 against F(2, ν), σ̂ from a noise reference (ν = N_ref − 1) or the residual (Satterthwaite ν). In both cases ν is fixed by the design and is declared per fixture.
+- Pd = P(F(2, ν; λ) > F_{1−P_FA}(2, ν)), λ = 2·SNR (noncentral F). The round-3 value Q₁(√(2 SNR), √(−2 ln P_FA)) is the ν → ∞ limit.
+
+  | SNR | Pd (ν = 50) | Pd (100) | Pd (1000) | Pd (∞, round 3) | P(outside the ∞ band \| ν = 50) | (\| ν = 100) | (\| ν = 1000) |
+  |---|---|---|---|---|---|---|---|
+  | 6 dB | 0.1781 | 0.2026 | 0.2271 | 0.2300 | 0.993 | 0.354 | 0.001 |
+  | 9 dB | 0.5535 | 0.6049 | 0.6505 | 0.6555 | 1.000 | 0.920 | 0.002 |
+  | 12 dB | 0.9493 | 0.9664 | 0.9774 | 0.9784 | 1.000 | 0.530 | 0.001 |
+  | 15 dB | 0.99992 | 0.99997 | 0.99999 | 0.99999 | 0.012 | 0.001 | 0.000 |
+
+- **Rule (revision 2).** The band is the central 99.9 % binomial band at Pd(ν) for the fixture's declared ν. Power against Pd − 0.05 at n = 2000: 0.998/0.994/0.988 (6 dB; ν = 50/100/1000) and 0.883/0.894/0.903 (9 dB); 1.000 at 12 and 15 dB. The minimum over the 6 and 9 dB rows is 0.883 ≥ 0.8 (claim PK-DET).
+- At the freeze, Pd(ν) is computed by SciPy `ncf` and cross-checked by an independent quadrature of the noncentral F density (requirement on the freeze tool, AC-RS-13).
+
+### R2-5 Seed roots
+
+- Derivation unchanged: root = int(sha256(label).hexdigest()[:16], 16) mod 2⁶³; streams as in R2-4.
+- **Reserved, not spent** (re-derived from their labels in S4; all match round 3):
+
+  | Family | Label | Root |
+  |---|---|---|
+  | negative controls (AC-RS-7) | `DSP-LAB M2.4 pre-registration v1 calibration negative-controls` | 837007940343446286 |
+  | line coverage (AC-RS-8) | `DSP-LAB M2.4 pre-registration v1 calibration line-coverage` | 5275324496601373807 |
+  | detection (AC-RS-8) | `DSP-LAB M2.4 pre-registration v1 calibration detection` | 4867512506078119994 |
+  | latency coverage (AC-RS-8) | `DSP-LAB M2.4 pre-registration v1 calibration latency-coverage` | 4394108686856909906 |
+  | ripple coverage (AC-RS-8) | `DSP-LAB M2.4 pre-registration v1 calibration ripple-coverage` | 8456843351981038264 |
+  | **development (new)** | `DSP-LAB M2.4 pre-registration revision 2 development unit-tests` | 7837581508907984706 |
+
+  The development root is for production unit tests and debugging of noisy cases. It is never evidence for any AC-RS criterion, so calibration roots are never inspected during development.
+- **Held-out roots**: `DSP-LAB M2.4 held-out <family> <freeze commit, 40 hex digits>`, unknown until the freeze.
+- **Checked against** (S4; 0 collisions, all six distinct): the complete spent list of checkpoint 18 (2026120101, 2026120199, 2026120201, 2026120260, 2026120301, 2026120310, 2026120330, 2026120390, 2026120408, 424242, 515151, 616161, 8621589100574668733, 202612039001, 6811335227627918038, 20261201, 1716288729057577909, 20261202, 2026120401, 2026120402, 2026120403, 0x4D325F35, 8688658170942165211, 1309319215251134699, 569177142998195345, 3476959494557341653) and the twelve reserved M2.5 roots (`docs/M2_5_PREREGISTRATION.md` §5).
+- Round 4 spent no root: every round-4 computation is deterministic.
+
+### R2-C Per-criterion package
+
+Each entry gives: **Sample** (n), **Power** (stochastic: computed; deterministic: the minimum detectable effect, MDE, i.e. the smallest defect exposed with certainty), **Tolerance** and its derivation, **Conditioning** (certified range of each reference used), **Independence** (which reference computes the expected value, and why it cannot share a defect with the production code), **Mutations** (mutant → test; "production-time" for mutants of code that does not exist yet), **Seeds**.
+
+Reference-independence rules that apply to every criterion:
+- every reference module imports only NumPy, the standard library and other reference modules (S6: 0 forbidden imports in `kernels`, `multirate`, `folding`, `convergence`; enforced by `test_reference_independence.py` and the per-module whitelist tests);
+- `analysis/*` never imports `dsp_lab.reference` (enforced); `signals/resamplers.py` never imports `analysis`, `reference`, an FFT or SciPy (specified, `docs/M2_4_PRODUCTION_INTERFACE.md` §3);
+- the production derivations named in `docs/M2_4_PRODUCTION_INTERFACE.md` §2 differ from the reference derivations named below.
+
+#### R2-C1 AC-RS-1 Reference library on three platforms
+- **Sample.** Every item of the M2.4 reference test files: 612 at `aed465a` (`test_reference_kernels.py` 385, `_conditioning` 47, `_validation` 58, `test_reference_multirate.py` 77, `_round4` 23, `test_m2_4_mock_converter_fixtures.py` 19, `test_reference_independence.py` 3), on three platforms.
+- **Power.** Deterministic, exhaustive. MDE: any value outside its own a-priori bound on any platform (bounds: γ_k-type rounding bounds under `FLOATING_POINT_MODEL`).
+- **Tolerance.** Each item's own a-priori bound; 0 outcome differences. Derivation: R3.1 (bounds 9.6–112× the measured errors).
+- **Conditioning.** Fixtures inside `round3_conditioning.json` (12 claims) and S3.
+- **Independence.** Second computations: exact rationals, 60–80-digit Decimal, SciPy (tests only).
+- **Mutations.** 28 round-2 mutants, the round-3 mutants (R3.6 table), round 4: float-evaluated per-line decision, relative-only tolerance, `reference_limited` counted as pass, limitation on the total ε_abs (`test_reference_multirate_round4.py`). Mapped in S5 (31 entries, 0 missing).
+- **Seeds.** None (fixed fixture generator 20261202 for the round-2 Farrow fixture, not evidence).
+
+#### R2-C2 AC-RS-2 Exact component map (route B)
+- **Sample.** Every bin 0…N/2 of every deterministic fixture of LAB-RS-001…014 (all lines and all empty bins).
+- **Power.** Deterministic. MDE of one line: ε_rel + ε_abs/|c|. At the largest line of every template ≤ 1.09 × 10⁻⁹ relative (claim PK-MDE ≤ 10⁻⁸); at the smallest line 1.0 × 10⁻⁹ to 3.3 × 10⁻⁴ (S2). Round-3 mutants exceed the tolerance by ≥ 1.4 × 10⁵.
+- **Tolerance.** ε_rel = 10⁻⁹ (= 10 × GUARD, R2-2); ε_abs = ε_ref + ε_meas (R2-1). Statuses and criterion-level rule: R2-1.
+- **Conditioning.** `fir_response` certified to 10⁻¹⁰ relative to Σ|h| for 129, 1281 and 2561 taps (γ_{len+8} ≤ 2.9 × 10⁻¹³, S3); deep stopbands: `reference_limited` (R2-1 table).
+- **Independence.** Expected lines: `kernels.lm_image_components` (direct-sum DTFT with exact phase reduction) folded by `folding.predicted_lines` (brute force) *and* the C16 zone reflection; bins by `multirate.tone_output_bins`. Production: least-squares line estimates (`analysis/lines.py`) and `analysis/folding.py`.
+- **Mutations.** Wrong (cyclic) and mirrored image index, missing 1/L, missing conjugation, power sum (validation and `test_mutation_lm_components_is_detected`); unfolded-bin and conjugation-flag mutants (`test_mutation_tone_output_bins_are_detected`); per-line-decision mutants (round 4); equivalent mutants identified (5). Production-time: fold at fs_in instead of fs_out, dropped component.
+- **Seeds.** None.
+
+#### R2-C3 AC-RS-3 Prototype recovery (route A)
+- **Sample.** Every tap of every route-A fixture.
+- **Power.** Deterministic. MDE: one ulp of one tap (bitwise criterion for direct-sum mocks); γ_{L_h}Σ|h| per tap for a device with internal scaling.
+- **Tolerance.** Coverage = 1 exactly; ĥ = h bitwise. Derivation: one non-zero product by 1.0 per output sample (REF-PROTO).
+- **Conditioning.** Exact integer arithmetic; no range limit.
+- **Independence.** `multirate.prototype_index` (j = nM − k₀L) and `recover_prototype`. Production: branch-wise polyphase decomposition from the impulse captures (interface §2.2), a different derivation of the same identity.
+- **Mutations.** k₀L sign (`test_mutation_prototype_index_sign_is_detected`); spacing S ≢ 1 (mod M) and too short (`test_mutation_spacing_not_one_mod_m_or_too_short_is_detected`); branches in the wrong order (N03 template, `test_n03_branch_order_defect_is_rejected_per_line`).
+- **Seeds.** None.
+
+#### R2-C4 AC-RS-4 Certified band figures
+- **Sample.** Every declared band of LAB-RS-001…006.
+- **Power.** Deterministic. MDE: a band figure off by more than `certificate_max_gap_db` = 0.01 dB, or a refined extremum outside the certificate.
+- **Tolerance.** Refined ≤ certificate; gap ≤ 0.01 dB (round 2: 0.0087 dB on design 1; the gap is dominated by E₀); mutual enclosure of production and reference certificates.
+- **Conditioning.** `certified_power_bound` maps onto `ConvergenceRecord` (R3.5); a certificate with `accepted = False` makes the case ERROR.
+- **Independence.** Reference: Taylor–Bernstein enclosure from direct-sum derivatives. Production: FFT-based derivative sums with their own rounding term, Brent refinement.
+- **Mutations.** Grid maximum only, remainder omitted, Bernstein degree omitted (`test_mutation_certified_bound_is_detected`). Production-time: ripple from tones only (KS-3).
+- **Seeds.** None.
+
+#### R2-C5 AC-RS-5 Fractional delay, latency and round trips
+- **Sample.** LAB-RS-010: N = 1…7, D on [0, N] in steps of ¼ (119 points); LAB-RS-011: N = 1…6, D ∈ {N − 1 + 10⁻³} ∪ 24 points on [N − 7/8, N + 2] (150 points); LAB-RS-012: N = 3, 5, D changing every sample (Weyl sequence on [0, N)); each on 33 frequencies ν ∈ {0, 10⁻⁶, 10⁻³} ∪ [0.01, 0.5]. Round trips: the exhaustive grid of round 3 (3409 cases) and LAB-RS-006.
+- **Power.** Deterministic. MDE: device bound + reference bound (both a priori). Reference bounds on these grids (S3): Lagrange response ≤ 2.3 × 10⁻¹⁴; Thiran phase delay ≤ 8.9 × 10⁻¹² relative, group delay ≤ 1.4 × 10⁻¹¹ relative, response ≤ 2.9 × 10⁻¹¹; Farrow ≤ 5.9 × 10⁻¹³ relative.
+- **Tolerance.** |measured − reference| ≤ device bound + reference bound; latency: exact rational equality in all four C15 units; round-trip rule: 0 disagreements.
+- **Conditioning.** **Certified on the whole declared ranges: 0 `ReferenceNotConverged` in 119 + 150 grid points and two Farrow runs (claim PK-COND).** This closes the round-3 gap for Thiran N = 3, 5, 6.
+- **Independence.** Lagrange product formula, Thiran exact rationals and criterion, Farrow exact matrix, `convert_delay` in rationals. Production: the M2.1 transfer estimate (accepted) and route A.
+- **Mutations.** Thiran sign, D offset, conjugation; Lagrange centre origin; Farrow monomial variable, one coefficient; float Thiran DC formula; guards and fallback disabled; round-trip single-tap exception and sampling phase; latency unit (all mapped in S5). Production-time: integer-rounded dry/wet compensation (N02).
+- **Seeds.** None.
+
+#### R2-C6 AC-RS-6 Defective converters
+- **Sample.** N01…N11, each once (11 cases).
+- **Power.** Deterministic: each defect is constructed to exceed its named check by construction (plan R4 "expected exposure"). MDE n/a.
+- **Tolerance.** 11 of 11 flagged by the named check; each check disabled once must leave its defect unflagged.
+- **Conditioning.** N07 by the exact Thiran criterion (R2-3), D exact rational.
+- **Independence.** Expected exposures from exact references (N01 A/L exact; N02 |1 − e^{−jω/2}|; N07 `thiran_is_stable`). The defective devices are mutations of the specified fixtures (`tests/analytic/m2_4_mock_converters.py`), not of production code.
+- **Mutations.** Each N-fixture is a mutant; N03 template and N07 criterion tested now; the other nine are production-time.
+- **Seeds.** None (N10 uses a Weyl sequence).
+
+#### R2-C7 AC-RS-7 False reports on negative controls
+- **Sample.** n = 2000 per family, 6 families. **Power.** R2-4 (0.916 at 0.3 %; family-wise size ≤ 0.029).
+- **Tolerance.** Count ≤ 9 per family (Clopper–Pearson, α_f = 0.00833). Noise-free versions: 0 reports.
+- **Conditioning.** Band-limited periodic resampler: images at rounding level, below ε_abs (R2-1).
+- **Independence.** Truth by construction (0 image, alias or anomaly lines).
+- **Mutations.** Production-time: P_FA × 10 (must fail on the calibration set); unexplained lines added to image totals.
+- **Seeds.** 837007940343446286 (calibration); held-out from the freeze.
+
+#### R2-C8 AC-RS-8 Coverage and detection
+- **Sample.** n = 2000 per coverage family (3) and per SNR (4). **Power.** R2-4.
+- **Tolerance.** Coverage: [1874, 1924]. Detection: central 99.9 % band at Pd(ν) (R2-4 table).
+- **Conditioning.** True values exact (`lm_image_components`, `latency_record`) or certified (`certified_power_bound`).
+- **Independence.** Truths from the references; intervals from the production covariance (C18, C19). Pd(ν) from the noncentral F, cross-checked by quadrature at the freeze.
+- **Mutations.** Production-time: CRB in place of the estimator covariance (coverage 0.7996 for the Hann fit); known-phase threshold; χ² band with a finite-ν detector (R2-4 shows it is exposed: P(outside) 0.92–1.00 at ν ≤ 100 for 9 dB).
+- **Seeds.** 5275324496601373807, 4394108686856909906, 8456843351981038264 (coverage), 4867512506078119994 (detection); held-out from the freeze.
+
+#### R2-C9 AC-RS-9 Collisions
+- **Sample.** Every planned collision (LM case 6 of round 1; `poly_3_2_planned_collision`). **Power.** Deterministic; MDE as AC-RS-2.
+- **Tolerance.** 100 % flagged `collision_unresolved` with the complete contributor list; amplitudes as AC-RS-2 (coherent sum).
+- **Conditioning.** Exact plan (`plan_collisions`); amplitudes as AC-RS-2 (1 of 3 lines `reference_limited` in the template).
+- **Independence.** REF-LM-PLAN (integer residues) and the coherent sum of `folding.predicted_lines`.
+- **Mutations.** Power sum (`test_mutation_lm_components_is_detected`); collision plan (`test_plan_collisions_finding_f_lm_1`). Production-time: collision not flagged.
+- **Seeds.** None.
+
+#### R2-C10 AC-RS-10 Profile separation
+- **Sample.** LAB-RS-H04 under P1–P4. **Power.** Deterministic (bitwise identity).
+- **Tolerance.** Bitwise-identical measurement records; no recommendation text under P2/P3.
+- **Conditioning, independence.** n/a (identity contract, C9).
+- **Mutations.** Production-time: a profile that changes a measured value; a recommendation under P2.
+- **Seeds.** None.
+
+#### R2-C11 AC-RS-11 Mutation suite
+- **Sample.** Every mutant of plan R10, R2.2, round 3 and this revision. **Power.** Deterministic.
+- **Tolerance.** 0 unexposed non-equivalent mutants; equivalents listed (6 so far).
+- **Mutations.** The S5 map (31 entries, every test present) plus the production-time mutants listed in R2-C2…C10.
+- **Seeds.** None.
+
+#### R2-C12 AC-RS-12 No regression
+- **Sample.** The full suite; SHA-256 of the accepted evidence and of configuration 4.0.0. **Power.** Deterministic (any byte change).
+- **Tolerance.** Full suite passes; every hash unchanged. S7 records the earlier M2.4 result hashes (0 changed).
+- **Seeds.** None.
+
+#### R2-C13 AC-RS-13 Records
+- **Sample.** The freeze record and each run record. **Power.** Deterministic; each refusal (source mismatch, spent root, second run) demonstrated once on a scratch copy.
+- **Tolerance.** Complete. Revision 2 adds two required fields: the declared ν per detection fixture and the independent quadrature check of Pd(ν).
+- **Seeds.** The spent-root refusal is demonstrated with a spent root (no new root).
+
+#### R2-C14 AC-RS-14 Performance
+- **Sample.** One timing per file. **Power.** n/a. **Tolerance.** < 60 s per file; round 4 measured 0.4–4.3 s per file (load average 0.45). Margin ≥ 14×, so a single timing suffices; a file over 60 s is re-timed twice and reported with all three values.
+
+### Revision log
+
+| Revision | Date | Commit | Change | Data seen before the change |
+|---|---|---|---|---|
+| 1 (round 3) | 2026-12-02 | `c1e1239`, `555abd1`, documentation commit of round 3 | AC-RS-1…14 proposed | none |
+| 2 (round 4) | 2026-12-02 | `aed465a` (code), `bf47598` (design result), this commit | R2-0 items 1–7. No threshold, α, n, SNR or family changed. Superseded round-3 passages marked in place, none deleted | none (no calibration or held-out data exist; design calculations only) |
