@@ -127,13 +127,14 @@ The rules are enforced by `tests/analytic/test_reference_independence.py`:
 |---|---|---|---|
 | `analysis/spectrum.py` (existing) | FFT, windows (C1, C5) | existing (M1) | all |
 | `analysis/folding.py` (production) | fold, fold direction, rational component plans, coherent collision summation | M2.3 production (integration authority) | M2.3–M2.6 analysers |
-| `analysis/lines.py` (production, planned M2.3 Stage B) | line estimator with covariance | M2.3 production | M2.3–M2.6 analysers |
+| `analysis/lines.py` (production, Stage B revision 1, candidate configuration 8.0.0; C19) | line estimator with covariance | M2.3 production | M2.3–M2.6 analysers |
 | `reference/folding.py` | independent folding by zone reflection, and brute-force sampled-DFT line prediction | shared infrastructure (integration authority) | tests of every milestone |
 | `reference/phase.py` | phase conventions (C3, C17): wrapping, sine/cosine conversion, relative harmonic phase, alignment | shared infrastructure | all |
 | `reference/convergence.py` | convergence records, smoothness classes, certified-bound type (C10) | shared infrastructure | all |
 | `reference/kernels.py` | interpolation and fractional-delay kernel spectra: ZOH, linear, Keys cubic, Lagrange, windowed sinc, Thiran, Farrow (C16) | **M2.4 workstream** | M2.3 (wavetable images), M2.4, M2.6 |
 | `reference/series.py` | Fourier series of oscillator waveforms, step-plus-ramp, Bessel J_n and Jacobi–Anger, phase-accumulator arithmetic | **M2.6 workstream** | M2.3 (oscillator and FM fixtures), M2.6 |
-| `reference/multirate.py` (planned) | prototype recovery index maps, round-trip and linear-phase rules, latency unit conversions (C15) | **M2.4 workstream** | M2.4 |
+| `reference/multirate.py` (round 3) | prototype recovery index maps, round-trip and linear-phase rules, Nyquist residual, tone output bins and plan collisions, latency unit conversions (C15) | **M2.4 workstream** | M2.4 |
+| `reference/estimators.py` (round 3) | WLS design and weights, closed-form Gram matrices, sandwich covariance, residual law, denominator d and Satterthwaite ν, canonical line correlation, Rice and delta-method intervals, CRB and efficiency ratio (C18, C19) | **M2.6 workstream** | M2.3 (SB-3, SB-4), M2.6 |
 | `reference/nonlinear.py` | Chebyshev expansions, closed-form clip harmonics, quantiser staircase, periodic quadrature of smooth nonlinearities, two-tone IMD combinatorics | **M2.5 workstream** | M2.3 (nonlinear fixtures), M2.5 |
 | `reference/analytic.py`, `reference/transfer.py` (existing) | M1 and M2.1 references | existing | unchanged |
 | validity, trust and gate (C9) | `runner/measurement_gate.py` | integration authority | all |
@@ -206,7 +207,7 @@ A reference waveform sampled exactly at a jump takes the **half-jump value** (th
 - **Covariance.** The sandwich σ²BBᵀ with B = (XᵀWX)⁻¹XᵀW.
 - **Noise.**
   - σ̂² from a noise reference (ν = N_ref − 1);
-  - or from the residual with the exact unbiased denominator d = N − 2p + tr(GS) and Satterthwaite ν = d²/(N − 2p + tr((GS)²)), where G = BBᵀ and S = XᵀX. ν is **provisional** (M2.6 round 3).
+  - or from the residual with the exact unbiased denominator d = N − 2p + tr(GS) and Satterthwaite ν = d²/(N − 2p + tr((GS)²)), where G = BBᵀ and S = XᵀX. d and ν agree with the independent M2.6 reference (SB-4, LAB-LINE-R02). ν is a two-moment approximation; its accuracy and the dependence between θ̂ and the residual for non-0/1 weights are documented in the round-3 decisions below.
 - **Detection.** The unknown-phase statistic θ̂ᵢᵀΣᵢᵢ⁻¹θ̂ᵢ against F(kᵢ, ν), with the union bound over the M lines. It is statistical evidence, not an acceptance verdict.
 - **Resolution.** A pair whose largest canonical correlation under the design-only covariance structure exceeds `max_line_correlation` is `not_separately_resolvable`, and its detection is withheld (pre-registration amendment 1: the per-coefficient maximum understates dependence and depends on the frame origin). Identical frequencies must be merged by Stage A before measurement (`BAD_ARGUMENT`).
 - **Model check.** With a noise reference, F = σ̂²_res/σ̂²_ref flags `unmodelled_content_suspected`.
@@ -235,6 +236,62 @@ Questions raised by the M2.4, M2.5 and M2.6 round-2 workstreams (plans §R2.x, �
 - **Spent seeds (research, round 2).** These are recorded in `docs/PARALLEL_PROGRAMME.md`, integration record round 2, and must not be reused as fresh evidence:
   - M2.6: 1309319215251134699;
   - M2.4: 20261202, 2026120403, and 2026120402 (a reproduction of round 1).
+
+## Round-3 decisions of the integration authority (checkpoint 17; 2026-12-02)
+
+Questions from the M2.4, M2.5 and M2.6 round-3 reports (plans "Round 3 (checkpoint 17)"). They are subject to independent review. Items marked **[owner]** need the owner's approval; **[open]** items are not decided.
+
+**Shared records and imports**
+- `kernels.py`, `nonlinear.py` and `estimators.py` may import `reference/convergence.py` (round-2 rule: reference-to-reference imports, no cycle). The one-line whitelist changes in `tests/analytic/test_reference_kernels.py` and `test_reference_nonlinear.py` are accepted (M2.4 Q2, M2.5 CQ-R3-4 context).
+- The shared `ReferenceNotConverged` is used by **aliasing** (one class), not subclassing (M2.5 CQ-R3-4).
+- **One `ConvergenceRecord` per line** is the intended granularity (CQ-R3-3).
+- Exact zeros are recorded with declared accuracy `math.ulp(0.0)`. The record requires a value > 0, and this is the smallest one (CQ-R3-2).
+- **[open]** A metadata field for the quadrature rule, η and tolerance in `ConvergenceRecord` (CQ-R3-1). Until it exists, they stay in `quantity`. A later additive revision of `convergence.py` may add it.
+
+**Placement**
+- `reference/multirate.py` (M2.4) and `reference/estimators.py` (M2.6) are entered in C13 (M2.4 Q1).
+- The ADAA1 references belong in `nonlinear.py` (M2.5 CQ-R3-7).
+- `GUARD_RELATIVE_ACCURACY` stays a module constant of `kernels.py`, recorded in every record it affects (M2.4 Q4).
+
+**Exactness and per-line comparisons**
+- Thiran's published stability criterion, evaluated in exact rationals, counts as **exact**. The Schur–Cohn recursion stays as a cross-check in tests (M2.4 Q6).
+- P13 ε_abs is adopted as ε_abs = line scale × the reference's own a-priori bound (M2.4 Q3). A line whose reference bound exceeds ε_rel·|c| is `reference_limited`: it is reported and never counted as PASS.
+- **[open]** A double-double reference for deep stopbands of long kernels (M2.4 Q5). Until a pre-registered criterion needs it, such lines are `reference_limited`.
+- `REFERENCE_NOT_CONVERGED` is the code when float64 cannot resolve nearly coincident lines in a reference (M2.6 CQ-14).
+- Truly singular designs raise `ValueError`.
+
+**Line measurement (C19)**
+- **Covariance.** M2.3 plan §5.3 (σ²(XᵀX)⁻¹ and F(2, N − 2M) for windowed fits) is superseded by C19: sandwich covariance and ν (M2.6 CQ-10).
+- **Weight convention.** C19's midpoint weights differ from `analysis/spectrum.py`'s window convention. Each module declares its convention, and references take explicit weight arrays (CQ-11).
+- **Resolution.** The canonical ρ with limit 0.9 is the measure (amendment 1; CQ-13).
+- **Residual-based σ̂ (CQ-12):**
+  - Adopted for the evaluation layer: use a residual-based σ̂ only for a complete model, white noise, a well-conditioned design and N − 2p ≥ 50. Otherwise a noise reference (C6) is required.
+  - `lines.py` revision 1 (frozen) is not changed. The rule belongs to lab cases and the gate (C9), and lines.py already records the noise source, d and ν.
+  - For non-0/1 weights θ̂ and r are dependent, so t and F(k, ν) are approximate. The exact alternative is projection on [X, WX], which gives χ²_{N−rank} independent of θ̂. **[open]** for a later lines.py revision.
+- **Low-SNR constant.** `DELTA_METHOD_MIN_SNR` = 3.0 is a constant of the reference module, not measurement configuration (CQ-16). The production threshold is configuration 8.0.0 `low_snr_ratio` = 3.0, consistent with it.
+- **Short-record bias.** CQ-9 (round-2 E-6) is closed: no effect found (z = +0.15 over 20 000 fresh trials; CQ-15).
+- **Window choice.** The M2.6 window comparison is recorded as evidence for the open item on the window for non-coherent line estimation (CQ-17). The item stays open; see the recommendation in M2.6 plan round 3.
+
+**Sweeps (M2.5)**
+- **[open]** The midpoint end-time convention (ns − ½)/fs for models of sampled truncation (CQ-R3-5). It comes from a post-hoc diagnostic of the failed check V1b, which stays failed. It may be adopted only after a pre-registered re-check.
+- **[open]** Sweep stimulus rules as a contract entry (CQ-R3-6), to be decided with the M2.5 production pre-registration.
+
+**Pre-registrations [owner]**
+- `docs/M2_4_PREREGISTRATION.md` (AC-RS-1…14) and `docs/M2_5_PREREGISTRATION.md` (A1–A10) are submitted for review. They are not adopted, and nothing is evaluated against them.
+- α, n, the detection SNRs and the roots need owner approval (M2.4 Q7).
+- The M2.4 detector definition depends on M2.3 Stage B, which is a candidate.
+
+**Seeds (recorded in `docs/PARALLEL_PROGRAMME.md`, round 3)**
+- *Spent:*
+  - M2.6 round 3: 569177142998195345;
+  - M2.3 Stage B study: 1716288729057577909.
+- *Reserved, not spent:*
+  - the five M2.4 calibration roots in `docs/M2_4_PREREGISTRATION.md`;
+  - the twelve M2.5 A1–A10 roots in `docs/M2_5_PREREGISTRATION.md` (M2.4 Q8, M2.5 CQ-R3-8).
+- *Deterministic, no root spent:* M2.4 and M2.5 round 3.
+- *Fixture seeds:*
+  - LAB-LINE-N01 draws its fixture from [20261202, 3]. 20261202 is a spent M2.4 round-2 root, used here as a fixed fixture generator, as in the M2.4 Farrow fixture, and **not as statistical evidence**.
+  - The SB-3 test uses a label root (3476959494557341653).
 
 ## Open items
 
