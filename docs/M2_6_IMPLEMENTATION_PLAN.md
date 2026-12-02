@@ -1520,3 +1520,458 @@ false, before the commit that adds them, as in rounds 1 and 2. Each is bound to 
 - `round3_windows.py`: `64e9341fce45…`.
 
 Both are deterministic given the seed root, the library versions and, for D-8, the M1 source digest.
+
+## Round 4 (checkpoint 18)
+
+**Authority.** Checkpoint 18 (`docs/governance/reviews/2026-12-02_18_CONTINUED_ACCELERATED_PARALLEL_DEVELOPMENT.txt`),
+§6 (M2.6): continue reference methods and uncertainty analysis; investigate coloured-noise covariance, the exact
+residual projection, non-coherent window selection, effective degrees of freedom, low-SNR interval validity,
+confidence-interval coverage, and detection under overlapping spectral components; preserve the accepted M1
+estimator. §2 asks M2.3 to enforce the LIM-101 restrictions; §4.5 below gives concrete proposals for them.
+
+**Branch.** `research/m2.6-round4`, worktree `/home/claude/wt/m2.6-r4`, from commit `25efbcf`.
+
+**Status.** Exploratory research, **not pre-registered evidence**. This round adds reference functions (additions only;
+every existing signature and behaviour of `reference/estimators.py` is unchanged), one test file, one research script
+with its result and log, and this section. No production code (`analysis/*`, `runner/*`), configuration, contract,
+register, `errors.py` or other workstream module was edited. The M1 estimator was neither modified nor imported.
+
+### 4.1 Files
+
+| File | Kind |
+|---|---|
+| `src/dsp_lab/reference/estimators.py` | additions (round-4 block at the end of the module) |
+| `tests/analytic/test_reference_estimators_round4.py` | new: 34 tests, 8 mutations |
+| `scripts/research/m2_6/round4_statistics.py` → `results/research/m2_6/round4_statistics.json` | sections C, A, W, V, L, D; seed root 6720007954351585845 |
+| `results/research/m2_6/round4_statistics_run1.log` | console output of the single committed run |
+| `docs/M2_6_IMPLEMENTATION_PLAN.md` | this section, appended |
+
+### 4.2 Reference additions and exactness classes
+
+Conventions are those of the module (C3 cosine phase, midpoint weights, exact phase reduction). σ = 1 unless stated.
+B = M⁻¹XᵀW is the p × N estimator matrix; θ̂ = Bx.
+
+| Public item | Content | Exactness (C10) | Second computation in the tests |
+|---|---|---|---|
+| `ar1_autocovariance`, `ar1_psd` | r[k] = s²φᵏ/(1 − φ²); S(ν) = s²/(1 − 2φcos2πν + φ²), ∫S = r[0] | exact closed forms | Yule–Walker recursion; `scipy.integrate.quad` of S; DTFT of r (400 lags) |
+| `wls_covariance_coloured` | Cov θ̂ = BCBᵀ, C[n, m] = r[\|n − m\|], any stationary autocovariance | exact formula; float64 direct sums (≈ (N + 8pκ)ε) | `scipy.linalg.toeplitz` brute force (≤ 10⁻¹¹); white case equals `wls_covariance` (≤ 10⁻¹⁵); AR(1) Monte Carlo (χ² band) |
+| `segment_reference_law` → `SegmentReferenceLaw` | per-line noise reference s² = Σ_s\|θ_s\|²/(kK) from K segments of a noise-only capture processed by the measurement's own estimator: exact mean tr Γ₀/k, exact variance (2/(kK)²)Σ_{s,t}‖Γ_{t−s}‖²_F including inter-segment correlation, Satterthwaite ν, anisotropy, adjacent-segment canonical correlation | exact moments; ν two-moment | brute-force covariance of all K segments (≤ 10⁻¹⁰); white on-bin case ν = 2K exactly; Monte Carlo with correlated segments |
+| `augmented_residual_basis` → `AugmentedResidual`; `augmented_residual_sum_of_squares` | orthonormal basis of col[X, WX]; r_a = (I − QQᵀ)x; dof N − rank; numerical rank with an ambiguity guard (`ReferenceNotConverged` when a singular value lies within ×1000 of the threshold) | exact law (χ²_{N−rank}, independent of θ̂); float64 SVD | brute-force QR projector; B(I − QQᵀ) = 0 and (I − QQᵀ)[X, WX] = 0 (≤ 10⁻¹²); KS test against χ²; t coverage Monte Carlo |
+| `interval_coverage_form` | eigenvalues of A = KᵀV⁻¹K − (kc/D)R such that the residual-based t or F region covers iff eᵀAe ≤ 0 (K = B_I, V = KKᵀ; R, D for r = (I − XB)x with D = d, or for the augmented residual) | exact representation, **including the θ̂–residual dependence** and with no Satterthwaite step | direct simulation of the actual interval procedure (40 000 trials) |
+| `imhof_cdf` | P(Σλ_j Z_j² ≤ x) for any real λ (Imhof 1961): doubling panels with Gauss–Legendre 16/32/64, a-priori tail bound (2/m)U^{−m/2}Π\|λ\|^{−1/2}; panels limited to one period 4π/\|x\| for x ≠ 0; > 20 000 panels raise `ReferenceNotConverged` | converged with record (`ConvergenceRecord`) plus certified truncation | `scipy.stats.chi2` (≤ 10⁻¹⁰), `scipy.integrate.quad` of the same integral for an indefinite form, Monte Carlo |
+| `phase_interval_coverage` | exact coverage of arg ĉ ± h(\|ĉ\|/s) for `delta` (z/r), `arcsin` (arcsin(z/r)) and `projected` (arcsin(R/r), R² the χ²₂ quantile), isotropic, s known; 2-D Gauss–Legendre with the kink split and r = kink + v² after it; r truncated to ρ ± 10 (mass ≤ 2e⁻⁵⁰) | converged with record (10⁻¹¹) plus certified truncation | Rayleigh quadrature at ρ = 0 (≤ 10⁻⁹); `scipy.integrate` double quadrature (≤ 10⁻⁸); Monte Carlo (CP 99.9 %) |
+| `phase_ci` → `PhaseInterval`; `PHASE_DELTA_MIN_SNR` = 5.5; `PHASE_ARCSIN_MIN_SNR` = 1.1 | `delta`, `arcsin` (delta half-width through arcsin; recommended) and `projected` (exact, conservative) phase intervals with validity flags | delta, arcsin asymptotic; projected exact (conservative) | threshold re-derived on a 0.01 grid in the tests |
+| `select_weighting` → `WeightingDecision`; `MAX_BIAS_RATIO` = 0.2; `WEIGHTING_CANDIDATES` | minimum-variance weighting subject to worst-case \|bias\| ≤ 0.2 sd for every coefficient of the line, from the given possible unmodelled components (frequency, amplitude/σ) | exact for one component; certified upper bound (triangle inequality) for several | brute-force bias over 3600 phases from N × N matrices (≤ 10⁻⁵ relative: phase grid); coverage Monte Carlo |
+| `detection_probability` → `DetectionProbability` | P(T > χ²_{k,1−α/M}) of the C19 statistic T = θ̂_IᵀΣ_II⁻¹θ̂_I, σ known, with given amplitudes and optional unmodelled components | exact (certified noncentral χ²₂ CDF via `rice_cdf`; normal for k = 1) | `scipy.stats.ncx2` (≤ 10⁻¹²); closed form at DC; Monte Carlo of Pd and of the false-alarm rate with an unmodelled line |
+
+**Derivations used.**
+- *Coloured noise:* θ̂ − θ = Be, so Cov θ̂ = BCBᵀ exactly for any noise covariance C (the white sandwich is σ²BBᵀ).
+- *Segment reference:* θ_s = B_I e_s for segment s; the segments' estimates are jointly Gaussian with blocks
+  Γ_{t−s} = B_I C_{(t−s)S} B_Iᵀ, where C_D[n, m] = r[\|n − m − D\|]. The variance of the quadratic form s² follows as
+  2 tr((AΣ_z)²) with A = I/(kK).
+- *Augmented residual:* the rows of B lie in col(WX) ⊂ col U, so B(I − P_U) = 0. Hence r_a = (I − P_U)e is independent
+  of θ̂ and r_aᵀr_a/σ² ~ χ²_{N − rank U} for any weights.
+- *Exact coverage:* with e ~ N(0, σ²I) and σ̂² = eᵀRe/D, the event (θ̂ − θ)_Iᵀ(σ̂²V)⁻¹(θ̂ − θ)_I ≤ kc is
+  eᵀ(KᵀV⁻¹K − (kc/D)R)e ≤ 0, a quadratic form in Gaussian variables whose law Imhof's formula inverts.
+
+### 4.3 Tests
+
+**Command.** `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q tests/analytic/test_reference_estimators_round4.py tests/analytic/test_reference_estimators.py tests/analytic/test_reference_independence.py`
+
+**Result.** **113 passed** (34 new, 76 round-3, 3 independence), 0 failed, 0 skipped, in about 5.5 s (the round-3
+docstring test now also covers every round-4 public item; the AST import allow-list still holds: the module imports
+only `reference.convergence` besides NumPy and the standard library). The full suite was not run.
+
+**Mutation tests** (each monkeypatches a module helper; the same check passes for the correct code and fails for the
+mutant):
+
+| Mutation | Helper patched | Check that catches it | Correct code | Mutant |
+|---|---|---|---|---|
+| coloured covariance replaced by the white one | `_lagged_apply` → r[0]·Y | Toeplitz brute force (tolerance 10⁻¹¹) | 1.1 × 10⁻¹⁵ | 0.46 |
+| inter-segment correlation ignored | `_segment_cross_blocks` → Γ_D = 0 for D ≠ 0 | brute-force variance (10⁻¹⁰) | 2.4 × 10⁻¹⁵ | −6.6 × 10⁻⁴ |
+| augmented basis built from X only | `_augmented_matrix` → X | max\|B(I − QQᵀ)\| (10⁻¹²) | 8.7 × 10⁻¹⁷ | 0.032 |
+| denominator N − p instead of d | `_residual_operator` → D = N − p | exact coverage against direct simulation (CP 99.9 %, 40 000 trials, observed 0.9555) | 0.95557 | 0.96424 |
+| sign of x in Imhof's phase | `_imhof_integrand` → −x | χ²₁₀ CDF at 12 (10⁻⁹) | 1.2 × 10⁻¹⁴ | 0.71 |
+| phase half-width halved | `_phase_half_width` × ½ | Monte Carlo at ρ = 2 (CP 99.9 %, observed 0.9104) | 0.91105 | 0.63298 |
+| worst-case bias from one column only | `_worst_case_bias` → \|B_{i,a}\| | brute force over 3600 phases (10⁻⁵) | 7 × 10⁻⁸ to 1 × 10⁻⁷ | −0.22 |
+| conditional (information) block instead of the marginal sandwich block | `_line_covariance_block` → (V⁻¹)_II⁻¹ | noncentrality against brute force (10⁻⁸) | 2.7 × 10⁻¹⁵ | 7.06 |
+
+### 4.4 Investigations (exploratory; `results/research/m2_6/round4_statistics.json`)
+
+Monte Carlo sizes and standard errors are given with each number; every Monte Carlo stream is
+SeedSequence(6720007954351585845, spawn_key = (2, section, …)), recorded per entry in the JSON.
+
+#### C. Coloured-noise covariance
+
+**Question.** Under a known coloured noise covariance, how wrong is the white-noise covariance σ²BBᵀ (σ² = r[0], the
+true variance)? Is PSD(line)/mean PSD an adequate description? What per-frequency noise reference is practical, with
+what dof and validity limits?
+
+**Method.** `wls_covariance_coloured` (exact BCBᵀ) against `wls_covariance` for AR(1) φ ∈ {±0.5, ±0.9, 0.99}; N = 256
+and 4096; rectangular, hann and blackman_harris4; lines at ν = 0.001, 0.0327 (8.37 bins at N = 256), 0.1337, 0.2711,
+0.41 and DC. Coverage of the white interval with σ known: 2Φ(z/√ratio) − 1 (exact).
+
+**Results.**
+- The ratio true/white is large. AR(1) φ = +0.9 with hann gives 4.00 at the 8.37-bin line (coverage of the white
+  interval **0.673**) and 16.9–19.0 at DC (coverage **0.347–0.366**; rectangular at N = 256: 15.4, 0.382). Lines
+  where the PSD is below the mean over-cover (0.98–1.0). φ = −0.5 at ν = 0.41: ratio 1.849, coverage **0.8505**.
+- **The PSD rule** (ratio ≈ S(ν)/r[0]) holds only for tapered weights away from DC and fs/2. Over every AR(1) case,
+  for lines at least 4 bins from 0 and fs/2, the worst relative error is:
+  - hann: 1.5 % at N = 256, 0.06 % at N = 4096;
+  - blackman_harris4: 2.7 % and 0.1 %;
+  - **rectangular: 35 % at N = 256 and 4.1 % at N = 4096.** Its sidelobes leak the PSD peak into low-PSD lines: φ = 0.99
+    at ν = 0.41 gives 0.00737 against the rule's 0.00545.
+- Near DC the rule fails for every weighting at short N, because the PSD varies across the main lobe: φ = 0.99, hann,
+  N = 256, DC: exact ratio **18.1** against the rule's 199.
+- **Segment reference** (`segment_reference_law`). The measurement's own estimator applied to K segments of a
+  noise-only capture estimates BCBᵀ in expectation for **any** stationary PSD.
+  - For hann and lines at least 4 bins from 0 and fs/2: ν/(2K) ≥ 0.9999999 for every φ up to 0.99, and the adjacent
+    segments' canonical correlation is ≤ 2.9 × 10⁻⁶.
+  - For rectangular: ν/(2K) ≥ 0.978, with adjacent correlation up to 0.35 (φ = 0.99, near DC).
+  - Close to DC (ν = 0.001: 0.26 bins at N = 256) the 2 × 2 block is strongly anisotropic (λ_max/λ_min − 1 = 9–28).
+    The scalar estimator's ν then falls to 17–19 of 32 (K = 16).
+- **Monte Carlo** (T = 3000; hann; N = 256; φ = +0.9; coefficient a of the 8.37-bin line; K = 8 reference segments
+  following the measurement):
+
+  | Interval | Coverage | MC SE |
+  |---|---|---|
+  | white z interval, σ known (predicted 0.6727) | 0.6763 | 0.0085 |
+  | t_ν interval with the segment reference (ν = 16.0) | **0.9507** | 0.0040 |
+  | Hotelling region from the 2 × 2 sample covariance, F(2, K − 1) | **0.9533** | 0.0039 |
+
+**Answer.** The white covariance is wrong by the factor printed in the JSON per line. The PSD/mean-PSD description is
+adequate (≤ 1.5 %) only for hann or blackman_harris4, N ≥ 256, and lines ≥ 4 bins from 0 and fs/2. It is **not**
+adequate for rectangular weights once the PSD dynamic range exceeds about 20 dB (N = 256: ≤ 1 % at a 9.5 dB range,
+7 % at 25.6 dB, 35 % at 46 dB), nor near DC and Nyquist.
+
+The practical per-frequency reference is the **same-estimator segment reference**:
+- The same N, frequencies and weights as the measurement; K non-overlapping segments of a noise-only capture.
+- Its dof come from `segment_reference_law`. They equal 2K per interior line (K at DC and Nyquist) when the block is
+  isotropic and the segments are independent.
+- Validity limits:
+  - stationarity between the reference and the measurement;
+  - anisotropy ≤ 0.05, otherwise use the 2 × 2 sample covariance (Hotelling, F(2, K − 1), exact under independence);
+  - adjacent-segment correlation ≤ 0.05, otherwise leave gaps between segments (the `stride` parameter);
+  - K ≥ 8 (ν ≥ 16).
+
+This answers the open item "degrees of freedom of the reference-based noise estimate in coloured noise". The answer
+is for Gaussian stationary noise; non-stationary noise is not covered.
+
+#### A. Exact residual projection
+
+**Question.** Is the residual on the complement of U = [X, WX] exactly χ²_{N−rank} and independent of θ̂ for any
+weights? What does it cost against the Satterthwaite route?
+
+**Results.**
+- **Rank.** Rectangular: p, with a singular-value gap of 2–5 × 10¹⁵. Hann, blackman_harris4 and kaiser(8): 2p for the
+  4-line design at N = 32…1024. A boundary test found an exact dependence at N = 10: hann gives rank 9 < 2p = 10. The
+  numerical rank is therefore computed, never assumed.
+- **Exactness, brute force.** Over 16 designs, max\|B(I − QQᵀ)\| = 2.7 × 10⁻¹⁶ and max\|(I − QQᵀ)U\| = 1.3 × 10⁻¹⁴.
+- **Exactness, Imhof.** The coverage of the augmented t and F(2, N − rank) procedures is 0.95 to 1.4 × 10⁻¹³
+  (hann and blackman_harris4, N = 24…114).
+- **Monte Carlo** (N = 64, dof 50, T = 20 000; SE ≈ 0.0015):
+
+  | Weights | KS p (χ²) | max \|corr(r_aᵀr_a, θ̂_i²)\| (4.5 SE = 0.032) | t coverage | F coverage |
+  |---|---|---|---|---|
+  | hann | 0.22 | 0.012 | 0.9495 | 0.9496 |
+  | blackman_harris4 | 0.019 | 0.015 | 0.9521 | 0.9502 |
+
+- **Power cost** against Satterthwaite (p = 7). The cost comes from dof: N − 2p against ν ≈ N − 5p/4 (hann).
+  - Expected length of the t interval, augmented over Satterthwaite: 1.042 (hann) and 1.037 (blackman_harris4) at
+    N − 2p = 10; 1.012 and 1.008 at 20; 1.002 and 1.001 at 50; ≤ 1.0005 from 100.
+  - Pd of the F(2, ·) test at the noncentrality giving Pd = 0.9 with σ known (α = 0.01), Satterthwaite / augmented:
+    0.761 / 0.653 at N − 2p = 10; 0.822 / 0.794 at 20; 0.867 / 0.863 at 50; 0.883 / 0.882 at 100. The Satterthwaite
+    value uses the approximate law F(2, ν).
+
+**Answer.** The projection is exact for any weights; it was verified to rounding by brute force and Imhof, and
+confirmed by Monte Carlo. Its cost is negligible from N − 2p ≥ 50 (≤ 0.2 % interval length, ≤ 0.004 in Pd), small at
+20 (1.2 %, 0.03) and material at 10 (4 %, 0.11).
+
+#### W. Non-coherent weighting: decision rule
+
+**Rule (proposal for the open item, CQ-17).**
+- *Inputs:*
+  - d, the smallest spacing in bins between the line and any possibly present unmodelled component;
+  - q, its largest possible amplitude in units of the rectangular coefficient standard deviation,
+    q = \|c_u\|/(σ√(2/N)), in dB.
+- *Admissibility:* a weighting w is admissible when g_w(d)·q/√VR_w ≤ 0.2. Here g_w is the round-3 bias envelope (worst
+  over position and phase, maximum over spacings ≥ d) and VR_w is the variance ratio against rectangular. The bound
+  is a worst-case bias of 0.2 sd, which keeps a nominal 95 % interval ≥ 0.9454 and the false-alarm rate ≤ 1.19α at
+  α = 0.01 (D-5).
+- *Choice:* the admissible weighting with the smallest VR_w.
+- *If none is admissible:* model the component, or withhold the measurement.
+- `select_weighting` implements the rule exactly for stated components.
+
+**Trade-off** (largest admissible q in dB, N = 4096):
+
+| d (bins) | rectangular (VR 1.00) | tukey(0.25) (1.10) | tukey(0.5) (1.22) | hann (1.50) | kaiser(8) (1.67) | blackman_harris4 (2.00) |
+|---|---|---|---|---|---|---|
+| 2 | 3.9 | 4.8 | 2.5 | 19.3 | 10.5 | 3.2 |
+| 4 | 9.0 | 9.4 | 21.0 | 36.4 | 54.6 | 81.1 |
+| 10 | 16.3 | 35.6 | 46.5 | 58.9 | 64.0 | 88.3 |
+| 30 | 26.0 | 62.1 | 74.2 | 88.4 | 73.7 | 109.2 |
+| 100 | 35.4 | 98.0 | 103.6 | 117.9 | 83.0 | 114.3 |
+
+**Choices of the rule.** Every cell for d ∈ {1.5, …, 200} and q ∈ {−20, …, 120} dB is in the JSON. Examples:
+- q = −20 dB: rectangular everywhere; q = 0 dB: rectangular from 2 bins (tukey(0.25) at 1.5).
+- q = 20 dB: none at 1.5–2 bins; hann at 3; tukey(0.5) at 4–6; tukey(0.25) at 8–10; rectangular from 15.
+- q = 60 dB: none below 4 bins; blackman_harris4 at 4–6; kaiser(8) at 8–10; hann at 15; tukey from 20.
+- q = 100 dB: none below 15 bins; blackman_harris4 at 15–50; tukey(0.5) at 100; tukey(0.25) at 200.
+
+**Spot check.** `select_weighting` at N = 4096 (worst over 4 positions and spacings d + j/8) reproduces the round-3
+envelope to 0.1 dB at d = 4 and 10 for rectangular, hann and blackman_harris4.
+
+**Caveats.** White noise; one line far from 0 and fs/2; N = 4096 envelope (round 3 found the canonical ρ within 0.016
+at N = 64). Since C19 offers only rectangular and hann, the rule restricted to those two is: rectangular when
+q ≤ g_rect(d)⁻¹·0.2, otherwise hann when admissible, otherwise model or withhold.
+
+#### V. Effective degrees of freedom at small N − 2p
+
+**Question.** Where does N − 2p ≥ 50 come from, is 50 justified, and what are the errors at 20, 50 and 100?
+
+**Origin.** Round 3 (§3.4.4, item 4) took 50 as the smallest value tested by Monte Carlo (N = 64, p = 7). It was a
+tested point, not a derived bound.
+
+**Method.** Exact coverage of the Satterthwaite route (σ̂² = rᵀr/d, t_ν and F(2, ν)) by `interval_coverage_form` and
+Imhof, **including** the θ̂–residual dependence, for every coefficient. Designs: p = 2 (one line), 7 (DC + 3 lines) and
+15 (DC + 7 lines); hann, blackman_harris4 and kaiser(8); N − 2p ∈ {10, 20, 30, 50, 100, 200}. Deterministic.
+
+**Results** (largest coverage error over coefficients; **every** error is over-coverage, conservative):
+
+| Weights | p | t: N − 2p = 20 / 50 / 100 | F(2, ν): 20 / 50 / 100 | Satterthwaite CDF error at the 2.5 % quantile, 50 | N − p misused (t): 50 |
+|---|---|---|---|---|---|
+| hann | 2 | +0.0074 / +0.0031 / +0.0016 | +0.0107 / +0.0052 / +0.0028 | −1.5 × 10⁻⁴ | 0.0010 |
+| hann | 7 | +0.0054 / +0.0027 / +0.0015 | +0.0085 / +0.0046 / +0.0026 | −3.8 × 10⁻⁴ | 0.0045 |
+| hann | 15 | +0.0042 / +0.0027 / +0.0014 | +0.0050 / +0.0043 / +0.0024 | −6.6 × 10⁻⁴ | 0.0114 |
+| blackman_harris4 | 2 | +0.0137 / +0.0061 / +0.0031 | +0.0203 / +0.0103 / +0.0056 | −7.0 × 10⁻⁴ | 0.0017 |
+| blackman_harris4 | 7 | +0.0097 / +0.0052 / +0.0029 | +0.0155 / +0.0089 / +0.0051 | −1.4 × 10⁻³ | 0.0095 |
+| blackman_harris4 | 15 | +0.0072 / +0.0045 / +0.0026 | +0.0104 / +0.0076 / +0.0045 | −1.9 × 10⁻³ | 0.0233 |
+| kaiser(8) | 7 | +0.0069 / +0.0035 / +0.0020 | +0.0109 / +0.0061 / +0.0034 | −6.6 × 10⁻⁴ | 0.0061 |
+
+**Reading.**
+- The Satterthwaite χ²_ν approximation itself is accurate: CDF errors ≤ 2 × 10⁻³ at N − 2p = 50.
+- The over-coverage comes almost entirely from the θ̂–residual dependence (round-3 item 5). Its sign is conservative:
+  false-alarm rates below nominal and slightly wider intervals.
+- Smallest tested N − 2p with every t **and** F coverage within ±0.005:
+  - hann: 50 for p ≥ 7, 100 for p = 2;
+  - kaiser(8): 100;
+  - blackman_harris4: 100 (p = 15) or 200 (p ≤ 7).
+- For t intervals alone, hann is within +0.0031 from 50 for every tested p.
+- Rectangular weights are exact for any N − p ≥ 1.
+
+**Answer.**
+- For C19 (rectangular and hann), **50 is justified as a conservative-side limit for t intervals**: t error
+  ≤ +0.003 and F error ≤ +0.005 (p = 2: +0.0052).
+- 50 is **not** sufficient for ±0.005 accuracy with blackman_harris4 or kaiser(8): it needs 100–200.
+- At N − 2p = 20 the hann errors are +0.004 to +0.011 (still conservative); at 10, up to +0.016 (hann) and +0.028
+  (blackman_harris4, F).
+- The rule should be expressed on N − 2p (or N − rank[X, WX]), **not** on N. `min_samples` = 64 does not ensure
+  N − 2p ≥ 50 once p > 7.
+
+#### L. Low-SNR interval validity and coverage maps
+
+**Question.** What are the coverage maps against the true SNR ρ = |c|/s (s the per-component standard deviation), and
+from what SNR is each interval within 0.95 ± 0.005?
+
+**Amplitude** (ρ grid step 0.1; σ̂² ~ σ²χ²_ν/ν independent of ĉ; quadrature over σ̂ with 96 Gauss–Legendre nodes):
+
+| Interval | min coverage (at ρ) | max | within ±0.005 for ρ ≥ |
+|---|---|---|---|
+| delta, s known | 0.8535 (0) | 0.9625 | 2.9 (2.83 on a 0.01 grid, round 3) |
+| delta with t_ν, ν = 100 / 50 / 20 | 0.8549 / 0.8563 / 0.8603 (0) | 0.962 | 2.9 / 2.8 / 2.8 |
+| Rice inversion, s known | 0.9500 for every ρ > 0; 0.975 at ρ = 0 (proof: F(R; ρ) ~ U(0, 1) and the lower clip at 0 never excludes ρ > 0) | 0.975 | every ρ > 0 |
+| Rice inversion with s = σ̂, ν = 100 | 0.9466 (0.1) | 0.9715 | ρ > 0 |
+| Rice inversion with s = σ̂, ν = 50 | 0.9431 (0.1) | 0.968 | never on the whole grid (0.9444 at ρ = 10) |
+| Rice inversion with s = σ̂, ν = 20 | 0.9320 (0.1) | 0.957 | never (0.936 at ρ = 10) |
+
+- **Monte Carlo of the Rice inversion** (T = 40 000; SE 0.0011; streams (2, 3, 1)):
+
+  | ρ | s known | ν = 20 |
+  |---|---|---|
+  | 0.5 | 0.9518 (pred. 0.9500) | 0.9366 (pred. 0.9353) |
+  | 2 | 0.9492 (pred. 0.9500) | 0.9385 (pred. 0.9370) |
+
+  Every CP interval contains the prediction.
+- **Anisotropy**: Rice inversion with the mean eigenvalue, Monte Carlo T = 40 000, worst of two phases:
+
+  | Anisotropy | ρ = 1 | ρ = 3 |
+  |---|---|---|
+  | 0.1 | 0.9483 | 0.9436 |
+  | 0.5 | 0.9415 | 0.9262 |
+  | 2 | 0.9258 | 0.8919 |
+
+  The existing flag (anisotropy ≤ 10⁻³) stays; no evidence supports loosening it.
+
+**Phase** (exact, `phase_interval_coverage`, grid 0.05):
+
+| Interval | coverage at ρ = 0 / 1 / 2 / 3 / 5 | within ±0.005 for ρ ≥ |
+|---|---|---|
+| delta: arg ĉ ± z s/\|ĉ\| | 0.5934 / 0.8270 / 0.9110 / 0.9334 / 0.9441 (approaches 0.95 from below; 0.9485 at 10) | **5.44** (0.01 grid) |
+| arcsin: arg ĉ ± arcsin(z s/\|ĉ\|) | 0.9017 / 0.9448 / 0.9497 / 0.9500 / 0.9500 | **1.02** (0.01 grid) |
+| projected χ²₂ disk | 0.9678 … 0.9856 (≥ 0.95 always; 0.9856 limit) | never (conservative by up to 0.036) |
+
+**Answer.**
+- Amplitude:
+  - the delta method is valid from ρ ≈ 2.9, whether σ is known or estimated;
+  - the Rice inversion is exact for known isotropic σ;
+  - with residual σ̂ the Rice inversion needs ν ≥ 100 (or a σ from a reference with ν ≥ 100), and is otherwise
+    anti-conservative by up to 0.018 (ν = 20).
+- Phase:
+  - the delta interval under-covers far longer than the amplitude interval: it is valid only from ρ ≈ 5.44, and covers
+    0.933 at ρ = 3, which the current `low_snr_ratio` = 3.0 does not flag;
+  - the arcsin form costs nothing at high SNR and is valid from ρ ≈ 1.02. It is recommended.
+
+#### D. Detection under overlapping components
+
+**Design.** N = 256; line 0 at 60.37 bins; C19 statistic; σ known unless stated; α = 0.01 family-wise over M = 2 lines
+(0.005 per line), or M = 1 in D-3.
+
+**D-1. Both lines modelled** (spacing found by bisection on the canonical ρ):
+
+| ρ | spacing rect / hann (bins) | false alarm (exact) | Pd at the isolated-Pd-0.9 amplitude | SNR increase to restore Pd 0.9 |
+|---|---|---|---|---|
+| 0.5 | 0.606 / 0.778 | 0.0050 | 0.764 / 0.779 | ×1.32 / ×1.29 (1.2 / 1.1 dB) |
+| 0.7 | 0.451 / 0.571 | 0.0050 | 0.525 / 0.533 | 2.9 / 2.8 dB |
+| 0.8 | 0.361 / 0.455 | 0.0050 | 0.333 / 0.337 | 4.4 dB |
+| 0.9 | 0.251 / 0.315 | 0.0050 | 0.129 / 0.130 | 7.2 dB |
+| 0.95 | 0.176 / 0.220 | 0.0050 | 0.050 / 0.050 | 10.1 dB |
+
+- **Null law.** With both lines modelled, the false-alarm rate is exactly nominal at every ρ < 1, because the sandwich
+  block is the exact marginal covariance.
+- **Power.** The noncentrality falls by 1 − ρ²: ×5.26 at 0.9 and ×10.2 at 0.95, matching 1/(1 − ρ²) = 5.26 and 10.26.
+- **Residual σ̂, F(2, ν).** Hann, ρ = 0.95, T = 20 000: false alarm 0.0047 (SE 0.0005; CP [0.0038, 0.0057]); Pd
+  0.0491 against 0.0505 with σ known.
+- **Neighbour's modelled frequency in error by ε.** The component is at f₁ + ε while the model uses f₁, and line 0 is
+  absent. Worst false-alarm rate over 8 phases (nominal 0.005):
+
+  | Weights | ε = 0.001 bin | ε = 0.01 bin | ε = 0.05 bin |
+  |---|---|---|---|
+  | rectangular | 0.0053–0.0054 at q = 40 dB; **0.07–0.11** at 60 dB | **0.07–0.11** at 40 dB; 1.0 at 60 dB | 0.015–0.019 at 20 dB; 1.0 at 40 dB |
+  | hann | 0.0051–0.0052 at 40 dB; **0.021–0.033** at 60 dB | **0.021–0.033** at 40 dB; 1.0 at 60 dB | 0.008–0.010 at 20 dB; 0.93–1.0 at 40 dB |
+
+  The rates rise slightly with ρ, but are already present at ρ = 0.5.
+
+**D-3. One unmodelled neighbour** (absent line 0, one test, α = 0.01; worst over 8 phases and the spacings
+d, d + 1/8, …, d + 7/8):
+
+| Weights | q = 20 dB, d = 1 / 2 / 4 / 8 / 16 | q = 40 dB | q = 60 dB |
+|---|---|---|---|
+| rectangular | 0.248 / 0.069 / 0.024 / 0.014 / 0.011 | 1 / 1 / 1 / 0.861 / 0.260 | 1 at every d ≤ 16 |
+| hann | 0.883 / 0.011 / 0.010 / 0.010 / 0.010 | 1 / 0.255 / 0.012 / 0.010 / 0.010 | 1 / 1 / 0.563 / 0.014 / 0.010 |
+| blackman_harris4 | 0.972 / 0.081 / 0.010 / … | 1 / 1 / 0.010 / … | 1 / 1 / 0.010 / … |
+
+- **Integer spacings alone hide the leakage** of rectangular and hann: the first version of this table, before the
+  final run, showed 0.010 at integer d for rectangular.
+- **Monte Carlo** (hann, 1.5 bins, q = 20 dB, worst phase, T = 20 000): 0.0817 (SE 0.0019) against the exact 0.0806.
+- **D-5.** The weighting-rule budget (bias ≤ 0.2 sd per coefficient, hence λ ≤ 0.08 for an uncorrelated 2 × 2
+  block) gives a false-alarm rate ≤ 0.0119 at α = 0.01. Pfa = 2α needs λ = 0.386.
+
+**Answer: where detection must be withheld.**
+1. **Correlated modelled lines.** The null law is exact, so ρ itself does not invalidate the false-alarm rate. The
+   reasons to withhold above ρ = 0.9 are:
+   - power: 7.2 dB lost at 0.9, 10.1 dB at 0.95;
+   - sensitivity to the neighbour's frequency error.
+   Withhold (or report `not_separately_resolvable`) when ρ > 0.9, which confirms the configured value.
+2. **Frequency uncertainty of a modelled neighbour.** Independently of ρ, detection must be withheld when the worst-case
+   false alarm from a stated frequency uncertainty ε of a nearby strong line exceeds 2α/M. For hann pairs at
+   ρ ≥ 0.5 (spacing ≤ 0.78 bins), ε = 0.01 bin at q = 40 dB already gives 0.021–0.033 (4–7 × nominal), while
+   ε = 0.001 bin is harmless up to q = 40 dB. `detection_probability`, with the neighbour as an unmodelled component
+   at f₁ ± ε, computes this.
+3. **Possible unmodelled content.** Withhold detection unless the weighting rule's bias budget holds for the declared
+   worst-case unmodelled content (d, q). With hann at N = 256 (D-3), the false-alarm rate stays ≤ 1.4α for d ≥ 2, 4
+   and 8 bins at q = 20, 40 and 60 dB. The W rule (≤ 1.19α) is slightly stricter: at N = 4096 it admits hann at
+   q = 40 dB from 6 bins.
+4. A withheld detection is not evidence of absence (checkpoint 18 §2).
+
+### 4.5 Proposed LIM-101 restrictions for the production line measurement (for M2.3 Stage C and the gate)
+
+These are proposals for the integration authority. No contract, configuration or register is edited. Each item names
+the evidence above.
+
+| # | Restriction (checkpoint 18 §2 heading) | Condition and threshold (proposed) | Evidence |
+|---|---|---|---|
+| R1 | White-noise assumption | A residual-based or single global σ̂ requires a passed whiteness test of the residual or of the noise reference. Without it, the covariance must come from a per-line noise reference (R2). If none is available, flag the measurement (proposed status `coloured_noise_not_excluded`) and withhold interval and detection claims. White intervals can cover 0.35 (DC, AR(1) 0.9) or 0.67 (8 bins, AR(1) 0.9) | C |
+| R2 | Coloured-noise covariance | Per-line covariance from the **same-estimator segment reference**: same N, frequencies and weights; K ≥ 8 non-overlapping segments; dof from `segment_reference_law`, nominal 2K per interior line and K at DC and Nyquist. Use the 2 × 2 sample covariance (Hotelling, F(2, K − 1)) when the anisotropy of the reference block exceeds 0.05. Insert gaps (stride > N) when the adjacent-segment canonical correlation exceeds 0.05. A PSD-ratio correction of the white covariance is acceptable only for hann (or blackman_harris4), N ≥ 256 and lines ≥ 4 bins from 0 and fs/2 (error ≤ 1.5 %); never for rectangular weights (up to 35 % at N = 256) or near DC and Nyquist | C |
+| R3 | Effective degrees of freedom | Residual σ̂ (σ̂² = rᵀr/d, t_ν and F(2, ν)) only when N − 2p ≥ 50 with rectangular or hann weights. Intervals are then conservative by ≤ 0.003 (t) and ≤ 0.005 (F; p = 2: 0.0052). Weights with ENBW > 1.6 bins need N − 2p ≥ 100 (t) or 200 (F), or the augmented projection. For 20 ≤ N − 2p < 50 the result may be reported with the documented conservative error (≤ +0.011 for hann) and flagged; below 20, a noise reference or the augmented residual is required. **Never** N − p or σ̂²(XᵀWX)⁻¹ for weighted fits. A later lines.py revision should offer the augmented residual: exact for any weights, cost ≤ 0.2 % at N − 2p ≥ 50 | V, A |
+| R4 | Short measurement records | Express the limit as N − 2p ≥ 50 (or N − rank[X, WX] ≥ 50 for the augmented route), **not** as N ≥ `min_samples`. At N = 64 with p = 15, N − 2p = 34. Rice amplitude intervals with a residual σ̂ need ν ≥ 100 | V, L |
+| R5 | Unresolved spectral components | Withhold the detection decision of both lines when the canonical ρ > 0.9 (configured value confirmed; power loss 7.2 dB at 0.9). Also, at any ρ, withhold when a modelled neighbour's declared frequency uncertainty ε and level q give a worst-case false-alarm rate > 2α/M by `detection_probability`. For example, hann pairs within 0.78 bins exceed it at ε = 0.01 bin and q = 40 dB (0.021–0.033), but not at ε = 0.001 bin and q = 40 dB (≤ 0.0052). Report estimates of withheld pairs as observations only | D-1 |
+| R6 | Unmodelled components and detection | A detection or "absent" decision is made only when the weighting rule's bias budget (bias ≤ 0.2 sd per coefficient: false-alarm rate ≤ 1.19α) holds for the declared worst-case unmodelled content (d, q). With hann (D-3, N = 256) the false-alarm rate is ≤ 1.4α for d ≥ 2, 4 and 8 bins at q = 20, 40 and 60 dB; rectangular reaches 0.26 at 16 bins for q = 40 dB. Otherwise withhold, and do not interpret withholding as absence | D-3, W |
+| R7 | Confidence-interval limitations | Amplitude: delta valid for ρ̂ ≥ 3 (unchanged). Below that, use the Rice inversion with a known or reference σ (ν ≥ 100) and anisotropy ≤ 10⁻³. **Phase:** the delta interval needs ρ̂ ≥ 5.5 (`PHASE_DELTA_MIN_SNR`); at the current `low_snr_ratio` of 3 it covers 0.933, a gap in the C19 flag. Proposal: report phase intervals as arcsin(z u/\|ĉ\|), valid from ρ̂ ≥ 1.1 (`PHASE_ARCSIN_MIN_SNR`), or flag phase `low_snr` below 5.5. Every interval states its model (C8): white or reference noise, residual route and ν | L |
+
+### 4.6 Seed root
+
+**6720007954351585845** = int(SHA-256(label)[:16 hex], 16) mod 2⁶³. The label is "DSP-LAB M2.6 research round 4
+statistics and estimator uncertainty (checkpoint 18; exploratory, not pre-registered)".
+
+- **Checked:** not equal to any of the 26 spent roots in the task list, nor to the 5 M2.4 and 12 M2.5 reserved roots
+  (asserted in the script and the tests).
+- **Streams:** SeedSequence(root, spawn_key = (1, k)) for the tests; (2, section, …) for the script.
+- The root is **spent** by this round.
+
+### 4.7 Failed or repeated work (this round)
+
+1. **Imhof panel count (module).** The first test run took 16–19 s. For m ≤ 4 eigenvalues and x ≠ 0, the tail bound
+   forces U ≈ 10⁵–10⁷ with one panel per oscillation. A limit of 20 000 panels (`ReferenceNotConverged`) was added, and
+   the slow test cases were moved to m ≥ 5 (and m = 6 for the scaled χ²).
+2. **Phase coverage quadrature (module).** For `projected`, the first version did not converge (difference
+   3.8 × 10⁻⁸), because of the square-root singularity of arcsin(R/r) at r = R. Fixed with r = R + v² on the panel
+   after the kink.
+3. **`PHASE_DELTA_MIN_SNR`.** A placeholder of 3.5 with a guessed rationale was written before the coverage curve
+   existed. The computed curve gives 5.44, so the constant is 5.5. It was corrected before the first commit, and no
+   test had used 3.5.
+4. **`select_weighting` sanity run.** At integer spacings, rectangular and hann leakage vanishes, giving misleading
+   choices. The decision table therefore uses the round-3 envelope (maximum over spacings ≥ d). D-3 scans d + j/8, and
+   the first D-3 table (integer and half-integer spacings only) was replaced before the run.
+5. **Test fixes before the first commit.**
+   - N = 10 with hann has rank 9 < 2p, a true dependence; the boundary test was rewritten for N = 9 (no dof) and
+     N = 10 (rank 9).
+   - Duplicate unmodelled frequencies are rejected by `wls_bias_matrix`; the two-component test now uses distinct
+     frequencies.
+   - A DC test used an off-bin neighbour, so the variance is not exactly 1/N; it now uses an on-bin neighbour.
+   - An unmodelled-line Monte Carlo used a spacing (2.5 bins, hann) with negligible leakage; it now uses 1.6 bins.
+6. **Script.**
+   - A placeholder line (`scipy.optimize_root_lambda`) was removed before the commit.
+   - Sections were smoke-run on the uncommitted script (C twice, A, W, V, L twice, D twice). They use the same seed
+     streams, so the committed run reproduces them; no outcome was selected.
+   - The C-3 Monte Carlo was moved before the final run from the ν = 0.41 line (white interval over-covers: predicted
+     1.0000, uninformative) to the 8.37-bin line (predicted 0.6727).
+   - The arcsin phase interval was found in the L smoke run. It was then added to the module (with its own test and
+     constant) **before** the committed run.
+   - The committed run (37.4 s) is the only run whose JSON is kept.
+
+**Measured times:** tests 5.5 s (113 tests); script 37.4 s single-threaded.
+
+### 4.8 Contract questions for the integration authority (no contract edited)
+
+| ID | Contract | Question or proposal |
+|---|---|---|
+| CQ-18 | C6, open item "dof of the reference-based noise estimate in coloured noise" | Adopt the same-estimator segment reference (R2) and `segment_reference_law` as the dof rule; close the open item for stationary Gaussian noise |
+| CQ-19 | C19, LIM-101 | Adopt R1–R7 (§4.5) as the LIM-101 enforcement for M2.3 Stage C and the gate; in particular express the residual-σ̂ rule on N − 2p, not N (R4) |
+| CQ-20 | C19 (phase) | The C19 `low_snr` flag (\|ĉ\|/u(\|ĉ\|) < 3) does not protect the delta-method **phase** interval (0.933 at ρ = 3). Add a phase flag at 5.5 or adopt the arcsin interval (valid from 1.1) in a later lines.py revision |
+| CQ-21 | C19 (open item "exact projection") | `augmented_residual_basis` is the reference for a later lines.py revision that offers N − rank[X, WX] residual dof; its cost is quantified (§4.4 A) |
+| CQ-22 | Open item (window), CQ-17 | Adopt the decision rule of §4.4 W (min variance subject to bias ≤ 0.2 sd) as the documented basis for the weighting choice per plan; inputs d and q declared by the lab case |
+| CQ-23 | C10 | `imhof_cdf` and `phase_interval_coverage` return `ConvergenceRecord`s (converged with record plus a certified truncation bound recorded in `reasons`). Confirm that a record combining an a-priori tail bound with successive differences is acceptable, or add a field for it (relates to the open CQ-R3-1) |
+
+**Literature.** Imhof (1961), *Biometrika* 48:419–426, for the inversion formula and its tail bound; Satterthwaite
+(1946); Rice (1944); Harris (1978). Not re-verified online in this round. The segment-reference moments, the coverage
+form, the phase coverage integrals and the decision rule were derived here, verified numerically, and no literature
+source is claimed for them.
+
+### 4.9 Verification record (round 4)
+
+**Base commit.** `25efbcf`.
+
+**Commits.**
+- `a0455b1`: reference additions and tests;
+- `fa99ff3`: arcsin phase interval;
+- `e7bd6ed`: research script;
+- the commit adding the results and this section.
+
+**Commands.**
+- Tests: as §4.3 (113 passed).
+- Script: `OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_6/round4_statistics.py` (37.4 s).
+
+**Result provenance.** `round4_statistics.json` was produced at `git_head` e7bd6ed with `worktree_clean` true. It
+records script SHA-256 `9e491aeb8f00…` and NumPy 2.5.3, SciPy 1.18.1 and CPython 3.13.18. It is deterministic given
+the seed root and the library versions. Section W reads the committed `round3_windows.json`, whose SHA-256 is recorded
+in the JSON.
