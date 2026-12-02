@@ -1,0 +1,980 @@
+{
+  "purpose": "M2.4 round 4: design calculations for the AC-RS-1...14 pre-registration package (checkpoint 18 section 4).",
+  "declared_tolerances": {
+    "PK-FP": 0.05,
+    "PK-COV": 0.8,
+    "PK-DET": 0.8,
+    "PK-MDE": 1e-08,
+    "PK-COND": 0,
+    "PK-SEED": 0,
+    "PK-MUT": 0,
+    "PK-IND": 0,
+    "PK-PROV": 0
+  },
+  "S1_power": {
+    "false_reports": {
+      "n_per_family": 2000,
+      "families": 6,
+      "alpha_per_family": 0.008333333333333333,
+      "pass_iff_count_le": 9,
+      "cp_upper_at_threshold": 0.009529788076136591,
+      "size_per_family_at_p0": 0.004836770186317795,
+      "familywise_size_bound_at_p0": 0.02902062111790677,
+      "familywise_size_exact_independent_at_p0": 0.02867196079830603,
+      "power_per_family": {
+        "0.001": 0.9999541669272576,
+        "0.002": 0.9919338291410295,
+        "0.003": 0.9163862213297466,
+        "0.004": 0.7168733255718027,
+        "0.005": 0.4576160497839465
+      },
+      "true_rate_with_power_0.8": 0.0036461714746481057,
+      "probability_all_six_pass_at_0.001": 0.9997250330716783,
+      "probability_all_six_pass_at_0.003": 0.5922039549118003,
+      "trial_unit": "one capture; Bernoulli(at least one trusted false report); captures independent (SeedSequence spawn)"
+    },
+    "coverage": {
+      "n_per_family": 2000,
+      "band": [
+        1874,
+        1924
+      ],
+      "probability_inside_at_0.95": 0.9911671675777401,
+      "probability_all_three_inside_at_0.95": 0.9737348703908976,
+      "P_reject": {
+        "0.92": 0.9977863193808855,
+        "0.93": 0.8827102402768382,
+        "0.94": 0.26742317137679605,
+        "0.96": 0.308359308031231,
+        "0.97": 0.9758520358533832,
+        "0.98": 0.9999998106509519
+      },
+      "coverage_with_power_0.8_low": 0.931992026785841,
+      "coverage_with_power_0.8_high": 0.9656529815640917,
+      "trial_unit": "one capture, one pre-designated quantity per family: the joint F(2, nu) 95 % region of the designated line (C19) for line coverage; the latency interval; the ripple interval"
+    },
+    "detection": {
+      "n_per_snr": 2000,
+      "P_FA_per_line": 0.001,
+      "band_level": 0.999,
+      "rows": [
+        {
+          "snr_db": 6.0,
+          "noncentrality": 7.9621434110699445,
+          "nu": "inf",
+          "Pd_theory": 0.23001292210189983,
+          "band": [
+            399,
+            523
+          ],
+          "P_reject_if_Pd_minus_0.05": 0.9866407335090207,
+          "P_reject_if_Pd_minus_0.03": 0.46822284813408355,
+          "P_reject_if_Pd_plus_0.03": 0.4281665496003433
+        },
+        {
+          "snr_db": 6.0,
+          "noncentrality": 7.9621434110699445,
+          "nu": "50",
+          "Pd_theory": 0.17810645077316112,
+          "band": [
+            301,
+            414
+          ],
+          "P_reject_if_Pd_minus_0.05": 0.9981539813405307,
+          "P_reject_if_Pd_minus_0.03": 0.6089970830221149,
+          "P_reject_if_Pd_plus_0.03": 0.53547087977929,
+          "P_outside_chi_square_band_if_true_Pd_is_this": 0.9926802822804859
+        },
+        {
+          "snr_db": 6.0,
+          "noncentrality": 7.9621434110699445,
+          "nu": "100",
+          "Pd_theory": 0.20264873756009177,
+          "band": [
+            347,
+            465
+          ],
+          "P_reject_if_Pd_minus_0.05": 0.994200715930514,
+          "P_reject_if_Pd_minus_0.03": 0.5309134222683067,
+          "P_reject_if_Pd_plus_0.03": 0.493842728874607,
+          "P_outside_chi_square_band_if_true_Pd_is_this": 0.354433903547027
+        },
+        {
+          "snr_db": 6.0,
+          "noncentrality": 7.9621434110699445,
+          "nu": "1000",
+          "Pd_theory": 0.22714835638940303,
+          "band": [
+            394,
+            517
+          ],
+          "P_reject_if_Pd_minus_0.05": 0.9884126328994829,
+          "P_reject_if_Pd_minus_0.03": 0.4844009627575663,
+          "P_reject_if_Pd_plus_0.03": 0.43332829645880955,
+          "P_outside_chi_square_band_if_true_Pd_is_this": 0.0014080206961072372
+        },
+        {
+          "snr_db": 6.0,
+          "noncentrality": 7.9621434110699445,
+          "nu": "10000",
+          "Pd_theory": 0.22972518487199436,
+          "band": [
+            398,
+            522
+          ],
+          "P_reject_if_Pd_minus_0.05": 0.9858408690570614,
+          "P_reject_if_Pd_minus_0.03": 0.45876568367589776,
+          "P_reject_if_Pd_plus_0.03": 0.4366393438706302,
+          "P_outside_chi_square_band_if_true_Pd_is_this": 0.0008964991108160181
+        },
+        {
+          "snr_db": 9.0,
+          "noncentrality": 15.886564694485632,
+          "nu": "inf",
+          "Pd_theory": 0.6555253695555762,
+          "band": [
+            1241,
+            1380
+          ],
+          "P_reject_if_Pd_minus_0.05": 0.9112883309991884,
+          "P_reject_if_Pd_minus_0.03": 0.31245174979009904,
+          "P_reject_if_Pd_plus_0.03": 0.32538572911563
+        },
+        {
+          "snr_db": 9.0,
+          "noncentrality": 15.886564694485632,
+          "nu": "50",
+          "Pd_theory": 0.5534705502790982,
+          "band": [
+            1034,
+            1180
+          ],
+          "P_reject_if_Pd_minus_0.05": 0.8825478882684434,
+          "P_reject_if_Pd_minus_0.03": 0.27359534581079026,
+          "P_reject_if_Pd_plus_0.03": 0.26954098309173236,
+          "P_outside_chi_square_band_if_true_Pd_is_this": 0.9999999992528725
+        },
+        {
+          "snr_db": 9.0,
+          "noncentrality": 15.886564694485632,
+          "nu": "100",
+          "Pd_theory": 0.6048944664861092,
+          "band": [
+            1138,
+            1281
+          ],
+          "P_reject_if_Pd_minus_0.05": 0.8938565378936657,
+          "P_reject_if_Pd_minus_0.03": 0.2888958376538284,
+          "P_reject_if_Pd_plus_0.03": 0.2937661982008277,
+          "P_outside_chi_square_band_if_true_Pd_is_this": 0.9201866641012791
+        },
+        {
+          "snr_db": 9.0,
+          "noncentrality": 15.886564694485632,
+          "nu": "1000",
+          "Pd_theory": 0.6505326642613817,
+          "band": [
+            1230,
+            1371
+          ],
+          "P_reject_if_Pd_minus_0.05": 0.9030698496191373,
+          "P_reject_if_Pd_minus_0.03": 0.2965864970068124,
+          "P_reject_if_Pd_plus_0.03": 0.30916138056612275,
+          "P_outside_chi_square_band_if_true_Pd_is_this": 0.002450918248411038
+        },
+        {
+          "snr_db": 9.0,
+          "noncentrality": 15.886564694485632,
+          "nu": "10000",
+          "Pd_theory": 0.6550269820133245,
+          "band": [
+            1240,
+            1379
+          ],
+          "P_reject_if_Pd_minus_0.05": 0.9112156921481858,
+          "P_reject_if_Pd_minus_0.03": 0.3124472172508965,
+          "P_reject_if_Pd_plus_0.03": 0.32550946980432394,
+          "P_outside_chi_square_band_if_true_Pd_is_this": 0.0009960419007876142
+        },
+        {
+          "snr_db": 12.0,
+          "noncentrality": 31.697863849222266,
+          "nu": "inf",
+          "Pd_theory": 0.9784433594088499,
+          "band": [
+            1934,
+            1977
+          ],
+          "P_reject_if_Pd_minus_0.05": 0.9999999999999095,
+          "P_reject_if_Pd_minus_0.03": 0.9999579250009949,
+          "P_reject_if_Pd_plus_0.03": 1.0
+        },
+        {
+          "snr_db": 12.0,
+          "noncentrality": 31.697863849222266,
+          "nu": "50",
+          "Pd_theory": 0.9492644526539192,
+          "band": [
+            1865,
+            1929
+          ],
+          "P_reject_if_Pd_minus_0.05": 0.9999998826286313,
+          "P_reject_if_Pd_minus_0.03": 0.9852177187732798,
+          "P_reject_if_Pd_plus_0.03": 0.9999847017508489,
+          "P_outside_chi_square_band_if_true_Pd_is_this": 0.999920218679619
+        },
+        {
+          "snr_db": 12.0,
+          "noncentrality": 31.697863849222266,
+          "nu": "100",
+          "Pd_theory": 0.966366401114813,
+          "band": [
+            1905,
+            1958
+          ],
+          "P_reject_if_Pd_minus_0.05": 0.9999999997990899,
+          "P_reject_if_Pd_minus_0.03": 0.9987475379169348,
+          "P_reject_if_Pd_plus_0.03": 1.0,
+          "P_outside_chi_square_band_if_true_Pd_is_this": 0.5302805273378266
+        },
+        {
+          "snr_db": 12.0,
+          "noncentrality": 31.697863849222266,
+          "nu": "1000",
+          "Pd_theory": 0.9774308925905655,
+          "band": [
+            1932,
+            1975
+          ],
+          "P_reject_if_Pd_minus_0.05": 0.9999999999998589,
+          "P_reject_if_Pd_minus_0.03": 0.9999505583264786,
+          "P_reject_if_Pd_plus_0.03": 1.0,
+          "P_outside_chi_square_band_if_true_Pd_is_this": 0.0013148397335582818
+        },
+        {
+          "snr_db": 12.0,
+          "noncentrality": 31.697863849222266,
+          "nu": "10000",
+          "Pd_theory": 0.9783438994896861,
+          "band": [
+            1934,
+            1976
+          ],
+          "P_reject_if_Pd_minus_0.05": 0.9999999999999194,
+          "P_reject_if_Pd_minus_0.03": 0.9999611076949396,
+          "P_reject_if_Pd_plus_0.03": 1.0,
+          "P_outside_chi_square_band_if_true_Pd_is_this": 0.000678330647386538
+        },
+        {
+          "snr_db": 15.0,
+          "noncentrality": 63.245553203367585,
+          "nu": "inf",
+          "Pd_theory": 0.9999924121864888,
+          "band": [
+            1999,
+            2000
+          ],
+          "P_reject_if_Pd_minus_0.05": 1.0,
+          "P_reject_if_Pd_minus_0.03": 1.0,
+          "P_reject_if_Pd_plus_0.03": 0.0
+        },
+        {
+          "snr_db": 15.0,
+          "noncentrality": 63.245553203367585,
+          "nu": "50",
+          "Pd_theory": 0.9999173294307282,
+          "band": [
+            1997,
+            2000
+          ],
+          "P_reject_if_Pd_minus_0.05": 1.0,
+          "P_reject_if_Pd_minus_0.03": 1.0,
+          "P_reject_if_Pd_plus_0.03": 0.0,
+          "P_outside_chi_square_band_if_true_Pd_is_this": 0.012246766430790368
+        },
+        {
+          "snr_db": 15.0,
+          "noncentrality": 63.245553203367585,
+          "nu": "100",
+          "Pd_theory": 0.9999742927558563,
+          "band": [
+            1998,
+            2000
+          ],
+          "P_reject_if_Pd_minus_0.05": 1.0,
+          "P_reject_if_Pd_minus_0.03": 1.0,
+          "P_reject_if_Pd_plus_0.03": 0.0,
+          "P_outside_chi_square_band_if_true_Pd_is_this": 0.0012766870744103098
+        },
+        {
+          "snr_db": 15.0,
+          "noncentrality": 63.245553203367585,
+          "nu": "1000",
+          "Pd_theory": 0.9999914131684374,
+          "band": [
+            1999,
+            2000
+          ],
+          "P_reject_if_Pd_minus_0.05": 1.0,
+          "P_reject_if_Pd_minus_0.03": 1.0,
+          "P_reject_if_Pd_plus_0.03": 0.0,
+          "P_outside_chi_square_band_if_true_Pd_is_this": 0.00014571857219447537
+        },
+        {
+          "snr_db": 15.0,
+          "noncentrality": 63.245553203367585,
+          "nu": "10000",
+          "Pd_theory": 0.999992317655253,
+          "band": [
+            1999,
+            2000
+          ],
+          "P_reject_if_Pd_minus_0.05": 1.0,
+          "P_reject_if_Pd_minus_0.03": 1.0,
+          "P_reject_if_Pd_plus_0.03": 0.0,
+          "P_outside_chi_square_band_if_true_Pd_is_this": 0.00011677748707594748
+        }
+      ],
+      "Pd_shift_F_minus_chi_square": {
+        "6.0": {
+          "50": -0.05190647132873871,
+          "100": -0.027364184541808056,
+          "1000": -0.002864565712496797,
+          "10000": -0.0002877372299054659
+        },
+        "9.0": {
+          "50": -0.10205481927647797,
+          "100": -0.05063090306946694,
+          "1000": -0.004992705294194488,
+          "10000": -0.0004983875422516215
+        },
+        "12.0": {
+          "50": -0.029178906754930622,
+          "100": -0.012076958294036877,
+          "1000": -0.0010124668182843743,
+          "10000": -9.945991916371355e-05
+        },
+        "15.0": {
+          "50": -7.508275576062484e-05,
+          "100": -1.8119430632568267e-05,
+          "1000": -9.990180513952396e-07,
+          "10000": -9.453123583913481e-08
+        }
+      },
+      "statistic": "T = theta_hat' Sigma_hat^-1 theta_hat / 2 ~ F(2, nu; lambda), lambda = 2 SNR; nu = inf is the round-3 chi-square (Marcum Q) value",
+      "trial_unit": "one capture, one designated line per capture"
+    }
+  },
+  "S2_ac_rs_2_mde": {
+    "eps_rel": 1e-09,
+    "cases": [
+      {
+        "case": "fd_lagrange_L1_M1",
+        "L_over_M": "1/1",
+        "lines": 4,
+        "reference_limited_lines": 0,
+        "certified_lines": 4,
+        "eps_abs_total": 9.138181877865823e-14,
+        "eps_ref_max": 8.214096069991699e-16,
+        "max_abs_c": 0.4999190266634595,
+        "min_abs_c": 0.014360103276813082,
+        "mde_relative_at_largest_line": 1.0001827932403146e-09,
+        "mde_relative_at_smallest_line": 1.0063635906383912e-09,
+        "smallest_certifiable_abs_c": 8.214096069991698e-07
+      },
+      {
+        "case": "poly_3_2_sinc",
+        "L_over_M": "3/2",
+        "lines": 9,
+        "reference_limited_lines": 6,
+        "certified_lines": 3,
+        "eps_abs_total": 2.4653419549328285e-13,
+        "eps_ref_max": 1.0587491808516062e-14,
+        "max_abs_c": 0.5000015600666453,
+        "min_abs_c": 1.0108687885727318e-07,
+        "mde_relative_at_largest_line": 1.0004930668525523e-09,
+        "mde_relative_at_smallest_line": 2.439834775395232e-06,
+        "smallest_certifiable_abs_c": 1.058749180851606e-05
+      },
+      {
+        "case": "poly_2_3_image_on_dc_intended_on_nyquist",
+        "L_over_M": "2/3",
+        "lines": 6,
+        "reference_limited_lines": 3,
+        "certified_lines": 3,
+        "eps_abs_total": 1.1578952453951665e-13,
+        "eps_ref_max": 6.5604930993023374e-15,
+        "max_abs_c": 0.25000033753778395,
+        "min_abs_c": 4.330126285648341e-08,
+        "mde_relative_at_largest_line": 1.0004631574728256e-09,
+        "mde_relative_at_smallest_line": 2.675044979318189e-06,
+        "smallest_certifiable_abs_c": 6.560493099302337e-06
+      },
+      {
+        "case": "poly_4_1_dc_input_image_on_nyquist",
+        "L_over_M": "4/1",
+        "lines": 11,
+        "reference_limited_lines": 8,
+        "certified_lines": 3,
+        "eps_abs_total": 3.6997261797011023e-13,
+        "eps_ref_max": 2.7632095357358335e-14,
+        "max_abs_c": 0.4776665987348982,
+        "min_abs_c": 9.367546051050024e-08,
+        "mde_relative_at_largest_line": 1.0007745415294894e-09,
+        "mde_relative_at_smallest_line": 3.9505148030645585e-06,
+        "smallest_certifiable_abs_c": 2.7632095357358334e-05
+      },
+      {
+        "case": "poly_1_3_decimator_alias_on_dc",
+        "L_over_M": "1/3",
+        "lines": 4,
+        "reference_limited_lines": 1,
+        "certified_lines": 3,
+        "eps_abs_total": 7.31012371483873e-14,
+        "eps_ref_max": 5.0051297507004e-15,
+        "max_abs_c": 0.5000034333441898,
+        "min_abs_c": 1.33180450626047e-08,
+        "mde_relative_at_largest_line": 1.000146201470377e-09,
+        "mde_relative_at_smallest_line": 5.489886454788012e-06,
+        "smallest_certifiable_abs_c": 5.005129750700399e-06
+      },
+      {
+        "case": "poly_160_147_sinc",
+        "L_over_M": "160/147",
+        "lines": 160,
+        "reference_limited_lines": 158,
+        "certified_lines": 2,
+        "eps_abs_total": 4.5082641967407734e-11,
+        "eps_ref_max": 1.3703079576153866e-13,
+        "max_abs_c": 0.4999989162091248,
+        "min_abs_c": 1.3631652140668124e-07,
+        "mde_relative_at_largest_line": 1.0901654793758632e-09,
+        "mde_relative_at_smallest_line": 0.00033072130816360105,
+        "smallest_certifiable_abs_c": 0.00013703079576153865
+      },
+      {
+        "case": "poly_3_2_planned_collision",
+        "L_over_M": "3/2",
+        "lines": 3,
+        "reference_limited_lines": 1,
+        "certified_lines": 2,
+        "eps_abs_total": 1.810605165152681e-13,
+        "eps_ref_max": 1.5881237712774093e-14,
+        "max_abs_c": 0.49999878004349085,
+        "min_abs_c": 1.4284225146932862e-06,
+        "mde_relative_at_largest_line": 1.0003621219165766e-09,
+        "mde_relative_at_smallest_line": 1.277555745256128e-07,
+        "smallest_certifiable_abs_c": 1.5881237712774092e-05
+      },
+      {
+        "case": "playback_keys_rho_7_5",
+        "L_over_M": "5/7",
+        "lines": 15,
+        "reference_limited_lines": 2,
+        "certified_lines": 13,
+        "eps_abs_total": 9.354628183189154e-14,
+        "eps_ref_max": 1.738609256563001e-15,
+        "max_abs_c": 0.49999901221754295,
+        "min_abs_c": 4.7186015386450455e-07,
+        "mde_relative_at_largest_line": 1.000187092933278e-09,
+        "mde_relative_at_smallest_line": 1.992500134112903e-07,
+        "smallest_certifiable_abs_c": 1.738609256563001e-06
+      },
+      {
+        "case": "playback_linear_rho_3_8",
+        "L_over_M": "8/3",
+        "lines": 24,
+        "reference_limited_lines": 0,
+        "certified_lines": 24,
+        "eps_abs_total": 1.1696199564426118e-13,
+        "eps_ref_max": 1.276756478318934e-15,
+        "max_abs_c": 0.4982034204120428,
+        "min_abs_c": 8.537556267004099e-05,
+        "mde_relative_at_largest_line": 1.0002347675484595e-09,
+        "mde_relative_at_smallest_line": 2.3699704222892828e-09,
+        "smallest_certifiable_abs_c": 1.2767564783189338e-06
+      }
+    ],
+    "rule": "reference_limited iff eps_ref > eps_rel |c_pred| (decided exactly by multirate.per_line_check); eps_ref = sum over the line's components of (|A_t|/L) fir_response_error_bound(h) (no margin: the margin belongs to the tolerance, not to the classification); MDE = smallest relative change of one line that the per-line criterion exposes with certainty: eps_rel + eps_abs/|c|",
+    "smallest_round3_mutant_excess": 140000.0,
+    "note": "predictions only; no device output is computed here"
+  },
+  "S3_conditioning": {
+    "nu_grid_points": 33,
+    "LAB-RS-010 Lagrange N=1..7, D in [0, N] (step 1/4)": {
+      "raises": 0,
+      "points": 119,
+      "max_bound": 2.2654921931215473e-14
+    },
+    "LAB-RS-011 Thiran N=1..6, D in [N-1+1e-3, N+2]": {
+      "raises": 0,
+      "points": 150,
+      "max_relative_bound_phase": 8.87301343508848e-12,
+      "max_relative_bound_group": 1.4390095458116259e-11,
+      "max_response_bound": 2.8830468604289634e-11
+    },
+    "LAB-RS-012 Farrow N=3,5, D in [0, N) every sample": {
+      "raises": 0,
+      "max_relative_bound": 5.910556192979943e-13
+    },
+    "fir_response lengths (LAB-RS-003, template, LAB-RS-005)": {
+      "129": {
+        "gamma_len_plus_8": 1.5210055437364875e-14,
+        "certified_relative_to_sum_abs_h": true
+      },
+      "1281": {
+        "gamma_len_plus_8": 1.4310774787420315e-13,
+        "certified_relative_to_sum_abs_h": true
+      },
+      "2561": {
+        "gamma_len_plus_8": 2.8521629502628405e-13,
+        "certified_relative_to_sum_abs_h": true
+      }
+    },
+    "total_raises": 0,
+    "GUARD_RELATIVE_ACCURACY": 1e-10
+  },
+  "S4_seeds": {
+    "roots": {
+      "negative-controls": {
+        "label": "DSP-LAB M2.4 pre-registration v1 calibration negative-controls",
+        "root": 837007940343446286,
+        "matches_round3": true
+      },
+      "line-coverage": {
+        "label": "DSP-LAB M2.4 pre-registration v1 calibration line-coverage",
+        "root": 5275324496601373807,
+        "matches_round3": true
+      },
+      "detection": {
+        "label": "DSP-LAB M2.4 pre-registration v1 calibration detection",
+        "root": 4867512506078119994,
+        "matches_round3": true
+      },
+      "latency-coverage": {
+        "label": "DSP-LAB M2.4 pre-registration v1 calibration latency-coverage",
+        "root": 4394108686856909906,
+        "matches_round3": true
+      },
+      "ripple-coverage": {
+        "label": "DSP-LAB M2.4 pre-registration v1 calibration ripple-coverage",
+        "root": 8456843351981038264,
+        "matches_round3": true
+      },
+      "development": {
+        "label": "DSP-LAB M2.4 pre-registration revision 2 development unit-tests",
+        "root": 7837581508907984706,
+        "use": "production unit tests and debugging only; never evidence for any AC-RS criterion"
+      }
+    },
+    "distinct": true,
+    "collisions": [],
+    "spent_checked": [
+      424242,
+      515151,
+      616161,
+      20261201,
+      20261202,
+      1295146805,
+      2026120101,
+      2026120199,
+      2026120201,
+      2026120260,
+      2026120301,
+      2026120310,
+      2026120330,
+      2026120390,
+      2026120401,
+      2026120402,
+      2026120403,
+      2026120408,
+      202612039001,
+      569177142998195345,
+      1309319215251134699,
+      1716288729057577909,
+      3476959494557341653,
+      6811335227627918038,
+      8621589100574668733,
+      8688658170942165211
+    ],
+    "reserved_m2_5_checked": [
+      491674386282860425,
+      705931587789708071,
+      752266532224825752,
+      1237220207295204858,
+      1371141928125753100,
+      2183645625617922479,
+      3292170249665418337,
+      3639307289535041094,
+      3908729496994581303,
+      6276149275515170723,
+      6946862995386537270,
+      7232007805453073452
+    ],
+    "held_out_label_template": "DSP-LAB M2.4 held-out <family> <freeze commit, 40 hex digits>",
+    "stream_rule": "SeedSequence(root).spawn(F)[f].spawn(n)[i] for family f (fixed order) and capture i"
+  },
+  "S5_mutation_map": {
+    "entries": [
+      {
+        "criterion": "AC-RS-2",
+        "mutant": "wrong image index (cyclic)",
+        "test": "tests/analytic/test_reference_kernels_validation.py::test_mutation_is_rejected_by_the_per_line_criterion",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-2",
+        "mutant": "mirrored image index",
+        "test": "tests/analytic/test_reference_kernels_validation.py::test_mirrored_image_index_needs_the_per_line_criterion",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-2",
+        "mutant": "missing 1/L",
+        "test": "tests/analytic/test_reference_kernels_validation.py::test_mutation_is_rejected_by_the_per_line_criterion",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-2",
+        "mutant": "missing conjugation",
+        "test": "tests/analytic/test_reference_kernels_validation.py::test_mutation_is_rejected_by_the_per_line_criterion",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-2",
+        "mutant": "image-component mutants of lm_image_components",
+        "test": "tests/analytic/test_reference_kernels.py::test_mutation_lm_components_is_detected",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-2",
+        "mutant": "unfolded bin c + iLu; dropped conjugation flag",
+        "test": "tests/analytic/test_reference_multirate.py::test_mutation_tone_output_bins_are_detected",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-2",
+        "mutant": "equivalent mutants identified (L = 1; L = M = 1)",
+        "test": "tests/analytic/test_reference_kernels_validation.py::test_equivalent_mutants_are_identified_not_counted",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-2",
+        "mutant": "float-evaluated per-line decision",
+        "test": "tests/analytic/test_reference_multirate_round4.py::test_mutant_float_decision_is_exposed",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-2",
+        "mutant": "relative-only tolerance",
+        "test": "tests/analytic/test_reference_multirate_round4.py::test_mutant_relative_only_tolerance_is_exposed",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-2",
+        "mutant": "reference_limited counted as pass",
+        "test": "tests/analytic/test_reference_multirate_round4.py::test_mutant_reference_limited_counted_as_pass_is_exposed",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-2",
+        "mutant": "limitation judged on total eps_abs",
+        "test": "tests/analytic/test_reference_multirate_round4.py::test_mutant_limitation_judged_on_total_eps_abs_is_exposed",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-3",
+        "mutant": "k0 L with the wrong sign",
+        "test": "tests/analytic/test_reference_multirate.py::test_mutation_prototype_index_sign_is_detected",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-3",
+        "mutant": "spacing S != 1 (mod M); spacing too short",
+        "test": "tests/analytic/test_reference_multirate.py::test_mutation_spacing_not_one_mod_m_or_too_short_is_detected",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-3",
+        "mutant": "branches in the wrong order (N03 template)",
+        "test": "tests/analytic/test_m2_4_mock_converter_fixtures.py::test_n03_branch_order_defect_is_rejected_per_line",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-4",
+        "mutant": "grid maximum only; remainder omitted; Bernstein degree omitted",
+        "test": "tests/analytic/test_reference_kernels.py::test_mutation_certified_bound_is_detected",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-5",
+        "mutant": "Thiran sign, D offset, missing conjugation",
+        "test": "tests/analytic/test_reference_kernels.py::test_mutation_thiran_is_detected",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-5",
+        "mutant": "Lagrange centre origin, sign in product",
+        "test": "tests/analytic/test_reference_kernels.py::test_mutation_lagrange_is_detected",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-5",
+        "mutant": "Farrow monomial variable, one coefficient x (1 + 1e-6)",
+        "test": "tests/analytic/test_reference_kernels.py::test_mutation_farrow_is_detected",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-5",
+        "mutant": "round-trip rule without the single-tap exception",
+        "test": "tests/analytic/test_reference_multirate.py::test_mutation_round_trip_rule_without_single_tap_exception_is_detected",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-5",
+        "mutant": "round-trip taps sampled at mL + 1",
+        "test": "tests/analytic/test_reference_multirate.py::test_mutation_round_trip_sampling_phase_is_detected",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-5",
+        "mutant": "float Thiran DC formula",
+        "test": "tests/analytic/test_reference_kernels_conditioning.py::test_mutation_thiran_float_dc_formula_is_detected",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-5",
+        "mutant": "Thiran guard disabled",
+        "test": "tests/analytic/test_reference_kernels_conditioning.py::test_mutation_thiran_guard_is_load_bearing",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-5",
+        "mutant": "Lagrange guard disabled",
+        "test": "tests/analytic/test_reference_kernels_conditioning.py::test_mutation_lagrange_guard_is_load_bearing",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-5",
+        "mutant": "Farrow fallback disabled",
+        "test": "tests/analytic/test_reference_kernels_conditioning.py::test_mutation_farrow_without_fallback_is_uncertified",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-5",
+        "mutant": "latency in output samples where input samples are meant",
+        "test": "tests/analytic/test_reference_multirate.py::test_latency_against_measured_line_phase",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-6",
+        "mutant": "N07 Thiran D < N - 1 (exact criterion vs Schur-Cohn)",
+        "test": "tests/analytic/test_reference_multirate_round4.py::test_thiran_criterion_is_exact_at_the_ac_rs_5_and_n07_fixtures",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-9",
+        "mutant": "power sum instead of coherent sum (collision)",
+        "test": "tests/analytic/test_reference_multirate.py::test_plan_collisions_finding_f_lm_1",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-1",
+        "mutant": "sin(pi x) without exact reduction",
+        "test": "tests/analytic/test_reference_kernels.py::test_mutation_sinpi_without_reduction_is_detected",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-1",
+        "mutant": "FIR without exact phase reduction",
+        "test": "tests/analytic/test_reference_kernels.py::test_mutation_fir_without_exact_reduction_is_detected",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-1",
+        "mutant": "Keys kernel mutants",
+        "test": "tests/analytic/test_reference_kernels.py::test_mutation_keys_is_detected",
+        "exists": true
+      },
+      {
+        "criterion": "AC-RS-1",
+        "mutant": "relative-only tolerance near a Keys zero",
+        "test": "tests/analytic/test_reference_kernels_conditioning.py::test_mutation_relative_only_tolerance_fails_near_a_keys_zero",
+        "exists": true
+      }
+    ],
+    "missing": 0
+  },
+  "S6_independence": {
+    "modules": {
+      "reference/kernels.py": {
+        "imports": [
+          "__future__",
+          "dataclasses",
+          "dsp_lab.reference.convergence",
+          "fractions",
+          "math",
+          "numpy",
+          "typing"
+        ],
+        "forbidden": []
+      },
+      "reference/multirate.py": {
+        "imports": [
+          "__future__",
+          "fractions",
+          "math",
+          "numpy",
+          "typing"
+        ],
+        "forbidden": []
+      },
+      "reference/folding.py": {
+        "imports": [
+          "__future__",
+          "fractions",
+          "math",
+          "numpy",
+          "typing"
+        ],
+        "forbidden": []
+      },
+      "reference/convergence.py": {
+        "imports": [
+          "__future__",
+          "dataclasses",
+          "math",
+          "typing"
+        ],
+        "forbidden": []
+      },
+      "tests/analytic/m2_4_mock_converters.py": {
+        "imports": [
+          "__future__",
+          "fractions",
+          "math",
+          "numpy",
+          "typing"
+        ]
+      },
+      "analysis/resampling.py exists": false,
+      "signals/resamplers.py exists": false
+    },
+    "forbidden_imports": 0
+  },
+  "S7_provenance": {
+    "earlier_results_sha256": {
+      "fractional_delay.json": "b00330096182104024b8e2c2c5816e3624fad9e1cc581313f74715c8520f380c",
+      "kernel_spectra_specs.json": "70b056cb4bab5a38cfe2714314f8f8ab95607d17779ea91b290105fd7839a04f",
+      "lm_image_map.json": "f2f900736af4db49f35884a7874fcf083b5f3fafae2241fed45496691c4e5bf8",
+      "polyphase_identities.json": "bfbe1fdd481a62424484f296b665a7b93125a6da495ccadc1debbad52b362c19",
+      "round2_failed_checks.json": "abe2540d338f7bd2efc126cd5c176d9b5d0e9c3c804da7fa7a25442bc6d71276",
+      "round3_conditioning.json": "14b2a7e422a2ef5bb6a8f8f5bb5af00d6d36257de47f8392bd42ce8169cf4e76",
+      "round3_preregistration_power.json": "5c060f3326fe84f5201519c91e5034d8ec573b4691fed5e9cde5d623d1efe485",
+      "statistics_design.json": "d74346fcf8ca7f7469514c1d7de6397b425e33fd1790f040a5ea06de4f9f53cb",
+      "zoh_linear_response.json": "0a73d7dc830a8322fa6865a0a0c9e2541f89ca8970fb83e0345a97135edbf294"
+    },
+    "changed_or_uncommitted": []
+  },
+  "claims": [
+    {
+      "id": "PK-FP",
+      "statement": "AC-RS-7 family-wise size at p = 0.01 (Bonferroni bound) <= alpha",
+      "metric": "6 x size",
+      "value": 0.02902062111790677,
+      "tolerance": 0.05,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "PK-COV",
+      "statement": "AC-RS-8 coverage power against 0.93 >= 0.8",
+      "metric": "P(reject | 0.93)",
+      "value": 0.8827102402768382,
+      "tolerance": 0.8,
+      "comparison": ">=",
+      "verified": true
+    },
+    {
+      "id": "PK-DET",
+      "statement": "AC-RS-8 detection power against Pd - 0.05 >= 0.8 at 6 and 9 dB for every nu",
+      "metric": "min P(reject | Pd - 0.05)",
+      "value": 0.8825478882684434,
+      "tolerance": 0.8,
+      "comparison": ">=",
+      "verified": true
+    },
+    {
+      "id": "PK-MDE",
+      "statement": "AC-RS-2 exposes any change of the largest line of every template by >= 1e-8 relative",
+      "metric": "max MDE at the largest line",
+      "value": 1.0901654793758632e-09,
+      "tolerance": 1e-08,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "PK-COND",
+      "statement": "AC-RS-5 fixture grids certified (no ReferenceNotConverged)",
+      "metric": "raises",
+      "value": 0.0,
+      "tolerance": 0.0,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "PK-SEED",
+      "statement": "M2.4 roots distinct and not spent or reserved elsewhere",
+      "metric": "collisions",
+      "value": 0.0,
+      "tolerance": 0.0,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "PK-MUT",
+      "statement": "every mutation-map test exists",
+      "metric": "missing",
+      "value": 0.0,
+      "tolerance": 0.0,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "PK-IND",
+      "statement": "expected-value references import no analyser, runner, signals or SciPy",
+      "metric": "forbidden imports",
+      "value": 0.0,
+      "tolerance": 0.0,
+      "comparison": "<=",
+      "verified": true
+    },
+    {
+      "id": "PK-PROV",
+      "statement": "earlier result files equal their committed blobs before and after",
+      "metric": "changed",
+      "value": 0.0,
+      "tolerance": 0.0,
+      "comparison": "<=",
+      "verified": true
+    }
+  ],
+  "status": "design calculation only; nothing evaluated against AC-RS criteria; no random numbers drawn",
+  "provenance": {
+    "script": "round4_preregistration_package.py",
+    "command": "OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_4/round4_preregistration_package.py",
+    "git_head": "aed465a7c539579b9670aa7afebecfc232e56fb7",
+    "scripts_differ_from_git_head": false,
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "runtime_s": 0.722,
+    "status": "research verification (provisional references; not an accepted measurement method)"
+  }
+}

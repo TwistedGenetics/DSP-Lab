@@ -1043,3 +1043,100 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m
 | CN-FA-1, CN-WS-1, CN-KZ-1 | 0, 0, 0 | 0 | verified |
 | CN-KZ-2 | 1.6 × 10⁻⁴ | 0.1 | verified |
 | CN-PROV | 0 files changed | 0 | verified |
+
+## Round 4 (checkpoint 18)
+
+| | |
+|---|---|
+| Authority | Checkpoint 18 §4 (`docs/governance/reviews/2026-12-02_18_CONTINUED_ACCELERATED_PARALLEL_DEVELOPMENT.txt`): continue preparation of controlled production implementation; submit the complete AC-RS-1…14 pre-registration package (sample sizes, power, tolerances, conditioning bounds, reference independence, mutation coverage, reserved seed roots); preserve the original failed research checks; no binding statistical evaluation before approval. No production code was written (`analysis/resampling.py`, `signals/resamplers.py` absent) |
+| Branch | `research/m2.4-round4`, worktree `/home/claude/wt/m2.4-r4`, from `25efbcf` |
+| Commits | `aed465a` (reference addition, fixtures, tests, design script), `bf47598` (design result, clean tree), and the documentation commit that adds this section |
+| Files added | `tests/analytic/m2_4_mock_converters.py` (specified fixtures, not a test module), `tests/analytic/test_m2_4_mock_converter_fixtures.py`, `tests/analytic/test_reference_multirate_round4.py`, `scripts/research/m2_4/round4_preregistration_package.py`, `results/research/m2_4/round4_preregistration_package.json`, `docs/M2_4_PREREGISTRATION_PACKAGE.md`, `docs/M2_4_PRODUCTION_INTERFACE.md` |
+| Files changed | `src/dsp_lab/reference/multirate.py` (one public function added, `per_line_check`; every existing signature unchanged); `docs/M2_4_PREREGISTRATION.md` (revision 2 and revision log appended; superseded round-3 passages marked in place, none deleted); this plan (this section appended) |
+| Unchanged | `reference/kernels.py`; every earlier script and result under `scripts/research/m2_4/` and `results/research/m2_4/`, including the failed checks ZL-3, FD-4a and FD-5 (S7 of the result: 9 files equal to their committed blobs before and after the run); every existing test file; `MATHEMATICAL_CONTRACTS.md`, `errors.py`, configurations, `TEST_INVENTORY.md`, `LIMITATIONS_REGISTER.md` |
+| Environment | Python 3.13 (`/tmp/venvt`), NumPy 2.5.3, SciPy 1.18.1 (tests and scripts only), `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`; shared two-CPU Linux container, load average 0.45 at the test run |
+
+### R4.1 Pre-registration package
+
+`docs/M2_4_PREREGISTRATION.md` revision 2 gives, for every criterion, the sample, the power (stochastic) or the minimum detectable effect (deterministic), the tolerance and its derivation, the conditioning bounds, the reference used and why it is independent, the mutation coverage and the seeds (R2-C1…C14). `docs/M2_4_PREREGISTRATION_PACKAGE.md` is the one-page index. The design result (`round4_preregistration_package.json`, 0.7 s, 9 of 9 claims; tolerances declared in the script before its run):
+
+| Claim | Value | Tolerance |
+|---|---|---|
+| PK-FP AC-RS-7 family-wise size at p = 0.01 | 0.0290 | ≤ 0.05 |
+| PK-COV coverage power against 0.93 | 0.883 | ≥ 0.8 |
+| PK-DET detection power against Pd − 0.05 (6 and 9 dB, ν = 50…∞) | ≥ 0.883 | ≥ 0.8 |
+| PK-MDE AC-RS-2 MDE at the largest line of every template | 1.09 × 10⁻⁹ | ≤ 10⁻⁸ |
+| PK-COND raises on the AC-RS-5 fixture grids | 0 | 0 |
+| PK-SEED collisions of the six M2.4 roots | 0 | 0 |
+| PK-MUT mutation-map tests missing (31 entries) | 0 | 0 |
+| PK-IND forbidden imports of the expected-value references | 0 | 0 |
+| PK-PROV earlier result files changed | 0 | 0 |
+
+**Findings.**
+1. **The round-3 detection reference is wrong for the C19 detector.** C19 tests θ̂ᵀΣ̂⁻¹θ̂/2 against F(2, ν); Pd is the noncentral-F probability, of which round 3's Marcum Q is the ν → ∞ limit. At 9 dB, Pd = 0.5535 (ν = 50), 0.6049 (100), 0.6505 (1000) against 0.6555. Judged against the round-3 band, a correct detector would be rejected with probability 1.000 (ν = 50) and 0.920 (ν = 100). Revision 2 (R2-4) uses Pd(ν) at the declared ν. This was open in round 3 ("recomputed from the frozen detector definition at the freeze"); nothing had been evaluated.
+2. **Under the adopted ε_abs rule most sinc stopband images are `reference_limited`.** 158 of 160 lines in the 160/147 template, 6 of 9 in the 3/2 template; every intended line is certified. A line is certifiable when |c| ≥ ε_ref/ε_rel: 8.2 × 10⁻⁷ to 1.4 × 10⁻⁴ on the templates. The limited lines stay checked absolutely (7.3 × 10⁻¹⁴ to 4.5 × 10⁻¹¹). Revision 2 adds a criterion-level rule: every intended line must be certified.
+3. **The AC-RS-5 fixture ranges are certified in full**: Lagrange N = 1…7 on [0, N], Thiran N = 1…6 on [N − 1 + 10⁻³, N + 2], Farrow N = 3, 5; 0 raises; largest reference bounds 2.3 × 10⁻¹⁴ (Lagrange), 1.4 × 10⁻¹¹ relative (Thiran group delay), 5.9 × 10⁻¹³ relative (Farrow). Round 3 had left Thiran N = 3, 5, 6 to the guard at generation time.
+4. **AC-RS-7 operating point.** Power 0.8 is reached at a true false-report rate of 0.365 %; the probability that all six families pass is 0.592 at 0.3 %. A converter must be well below 0.3 % to pass reliably; the claim "below 1 % with confidence" is what is tested.
+
+### R4.2 `multirate.per_line_check` (exact)
+
+The P13 decision with the round-3 rule: within iff |c_meas − c_pred| ≤ ε_rel|c_pred| + ε_ref + ε_meas; `reference_limited` iff ε_ref > ε_rel|c_pred| (strict); statuses `pass`, `reference_limited` (never a pass), `fail`; `c_pred=None` for an empty bin (absolute check, never limited). Every float input is converted to its exact rational value and the inequality is decided by two exact squarings, so no boundary case depends on rounding. Class **exact** (the module's `EXACTNESS` rule).
+
+Tests (`test_reference_multirate_round4.py`, 23 items, 0.10 s):
+- unit and boundary (dyadic equality cases, one ulp beyond, strict "exceeds", a predicted zero line, invalid arguments);
+- second computation: 149 boundary cases agree with 80-digit Decimal;
+- mutations: a float-evaluated decision (disagrees with Decimal on at least one boundary case), a relative-only tolerance, `reference_limited` counted as pass, limitation judged on the total ε_abs;
+- round-3 decisions: the guard constant and its records, Thiran's criterion against Schur–Cohn at the LAB-RS-011 and N07 parameters.
+
+### R4.3 Specified mock-converter fixtures
+
+`tests/analytic/m2_4_mock_converters.py` holds the round-3 templates (`tone_input`, `mock_fd`, `mock_polyphase`, `mock_playback`, `linear_exact`, `keys_exact`) with a `SPEC` table (equation, summation order, arithmetic, a-priori bound), `device_rounding_bound` (the device term of the round-3 ε_abs, now ε_meas) and the N03 template. `test_m2_4_mock_converter_fixtures.py` (19 items, 0.83 s): bitwise identity with the frozen round-3 copies on all 9 validation cases; NumPy-and-stdlib-only imports, no FFT; the declared bound equals the round-3 device term; N03 rejected per line while the correct template never fails. Production `signals/resamplers.py` is to be created by moving this module (interface §3).
+
+### R4.4 Production interface specification
+
+`docs/M2_4_PRODUCTION_INTERFACE.md`: signatures, units, C15 and C3 conventions, record fields and error codes of `analysis/resampling.py` (ratio declaration, stimulus plan, route A, band figures, route B lines, fractional delay, latency, round trips) and `signals/resamplers.py` (templates, N01–N11, H01–H05), with the production derivation each function must use so that it differs from its reference (C13).
+
+### R4.5 Tests
+
+```
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q <file>
+```
+
+| File | Items | pytest time | wall |
+|---|---|---|---|
+| `test_reference_kernels.py` | 385 | 3.84 s | 4.3 s |
+| `test_reference_kernels_conditioning.py` | 47 | 2.24 s | 2.6 s |
+| `test_reference_kernels_validation.py` | 58 | 1.00 s | 1.4 s |
+| `test_reference_multirate.py` (+1 docstring item for `per_line_check`) | 77 | 1.15 s | 1.6 s |
+| `test_reference_multirate_round4.py` (new) | 23 | 0.10 s | 0.4 s |
+| `test_m2_4_mock_converter_fixtures.py` (new) | 19 | 0.83 s | 1.3 s |
+| `test_reference_independence.py` | 3 | 0.24 s | 0.5 s |
+
+Total 612 passed. The full suite was not run (instruction: light scripts on a shared machine).
+
+### R4.6 Failed and repeated work (this round)
+
+- **One test-side failure in the first run** of `test_reference_multirate_round4.py`: I had asserted more than 300 boundary cases without counting them; the filter (exact deviation on the real axis) yields 149. The assertion now states ≥ 100 with the count in a comment. The module was unchanged.
+- **One test-side correction before the first passing run** of the fixture test: the N03 test first passed the whole round-3 ε_abs as the reference part, which (correctly) classed the small stopband lines as `reference_limited`. The test now splits ε_ref and ε_meas as revision 2 specifies.
+- **Design script exercised before its committed run.** Its section functions were called once in a scratch session (no result file written) to find script errors. After that I changed two things before committing: the `reference_limited` classification no longer carries the factor-2 margin (the decision names the reference's own bound), and claim PK-MDE was replaced, because the first draft compared a relative MDE with mutant excess factors (different quantities). The PK-MDE tolerance (10⁻⁸) was declared after the scratch session had shown smallest-line MDEs, not the largest-line values it tests; it is a design claim, not an evaluation. The script was run once on the clean tree `aed465a`; that result is the committed one.
+
+### R4.7 Questions for the integration authority
+
+1. **ε_abs split.** The round-3 decision defines ε_abs as the reference's own bound; the validated tolerance also contains device and read rounding. Revision 2 keeps the round-3 total and classifies `reference_limited` by ε_ref alone (R2-1). Please confirm, or state that ε_meas must be declared separately in the shared contract (P13 wording).
+2. **Criterion-level rule for AC-RS-2.** An intended line that is `reference_limited` makes the case ERROR (fixture outside the usable range). Please confirm that ERROR, not FAIL, is the right outcome.
+3. **Detection reference.** Pd(ν) from the noncentral F at the declared ν replaces the Marcum Q band (R2-4). This touches the M2.3 Stage B detector definition: please confirm that C19's ν is design-determined (noise-reference N_ref − 1 or Satterthwaite) for every M2.4 detection fixture, so that Pd(ν) is fixed before generation.
+4. **Development root.** A sixth M2.4 root (7837581508907984706) is reserved for production unit tests only. Please add it to the reserved list in `docs/PARALLEL_PROGRAMME.md` and the contracts' seed register.
+5. **Fixture move.** Approve moving `tests/analytic/m2_4_mock_converters.py` to `src/dsp_lab/signals/resamplers.py` when production is authorised (interface §3), and the `RESAMPLE_*` codes of interface §2.8.
+6. **C13 entry text** for `reference/multirate.py`: add "exact per-line P13 decision (`per_line_check`)" to its content column.
+
+### R4.8 Verification record
+
+```
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_4/round4_preregistration_package.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q tests/analytic/test_reference_kernels.py \
+    tests/analytic/test_reference_kernels_conditioning.py tests/analytic/test_reference_kernels_validation.py \
+    tests/analytic/test_reference_multirate.py tests/analytic/test_reference_multirate_round4.py \
+    tests/analytic/test_m2_4_mock_converter_fixtures.py tests/analytic/test_reference_independence.py
+```
+
+No root was spent and no random number was drawn in round 4.
