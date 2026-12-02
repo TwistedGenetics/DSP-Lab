@@ -478,6 +478,32 @@ def test_phase_delta_threshold_and_projected_conservative():
         E.phase_interval_coverage(1.0, method="rice")
 
 
+def test_phase_arcsin_threshold_and_monte_carlo():
+    grid = np.round(np.arange(0.8, 2.01, 0.01), 2)
+    cov = np.array([E.phase_interval_coverage(float(r), method="arcsin")[0] for r in grid])
+    ok = np.abs(cov - 0.95) <= 0.005
+    first = grid[np.argmax(ok)]
+    assert first == pytest.approx(1.02) and np.all(ok[grid >= first])
+    assert np.all(np.diff(cov) > 0) and np.all(cov < 0.95)
+    assert E.PHASE_ARCSIN_MIN_SNR == 1.1 and E.PHASE_ARCSIN_MIN_SNR >= first
+    # projected with radius z is the same interval
+    lev = 1 - math.exp(-Z975 ** 2 / 2)
+    assert E.phase_interval_coverage(1.3, method="arcsin")[0] == pytest.approx(
+        E.phase_interval_coverage(1.3, lev, "projected")[0], abs=1e-12)
+    g = rng(9)
+    T = 40000
+    for rho in (0.5, 2.0):
+        zc = rho + g.standard_normal(T) + 1j * g.standard_normal(T)
+        r = np.abs(zc)
+        h = np.where(r > Z975, np.arcsin(np.minimum(1.0, Z975 / r)), np.pi)
+        lo, hi = cp(int(np.sum(np.abs(np.angle(zc)) <= h)), T)
+        assert lo <= E.phase_interval_coverage(rho, method="arcsin")[0] <= hi
+    pa = E.phase_ci(1.0, 1.0, 0.04 * np.eye(2), method="arcsin")
+    assert pa.half_width == pytest.approx(math.asin(Z975 * 0.2 / math.sqrt(2)), rel=1e-12) and pa.valid
+    assert E.phase_ci(0.3, 0.0, 0.04 * np.eye(2), method="arcsin").full_circle
+    assert not E.phase_ci(0.2, 0.0, 0.04 * np.eye(2), method="arcsin").valid
+
+
 def test_phase_ci_unit_and_validity():
     C = 0.04 * np.eye(2)
     pi_ = E.phase_ci(1.0, 1.0, C)

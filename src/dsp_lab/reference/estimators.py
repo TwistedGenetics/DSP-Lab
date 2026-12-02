@@ -1064,11 +1064,16 @@ MAX_BIAS_RATIO = 0.2
 # scripts/research/m2_6/round4_statistics.py.
 PHASE_DELTA_MIN_SNR = 5.5
 
+# The same for the arcsin phase interval arg c_hat +- arcsin(z s/|c_hat|) (whole circle for |c_hat| <= z s): exact
+# coverage 0.9017 at rho = 0, rising monotonically to 0.95 from below; within 0.95 +- 0.005 for every true rho >= 1.02
+# (grid step 0.01). 1.1 is 1.02 rounded up. Derived in round4_statistics.py and re-derived in the tests.
+PHASE_ARCSIN_MIN_SNR = 1.1
+
 WEIGHTING_CANDIDATES = ("rectangular", ("tukey", {"alpha": Fraction(1, 4)}), ("tukey", {"alpha": Fraction(1, 2)}),
                         "hann", ("kaiser", {"beta": 8.0}), "blackman_harris4")
 
 __all__ += [
-    "MAX_BIAS_RATIO", "PHASE_DELTA_MIN_SNR", "WEIGHTING_CANDIDATES",
+    "MAX_BIAS_RATIO", "PHASE_DELTA_MIN_SNR", "PHASE_ARCSIN_MIN_SNR", "WEIGHTING_CANDIDATES",
     "ar1_autocovariance", "ar1_psd", "wls_covariance_coloured", "SegmentReferenceLaw", "segment_reference_law",
     "AugmentedResidual", "augmented_residual_basis", "augmented_residual_sum_of_squares",
     "interval_coverage_form", "imhof_cdf", "phase_interval_coverage", "PhaseInterval", "phase_ci",
@@ -1450,8 +1455,9 @@ def imhof_cdf(eigenvalues: Any, x: float = 0.0, *, declared_accuracy: float = 1e
 
 # ----------------------------------------------------------------------------------------------- phase intervals
 def _phase_half_width(r: np.ndarray, level: float, method: str) -> np.ndarray:
-    """Half-width of the phase interval as a function of the observed |c_hat|/s = r: ``delta`` z/r; ``projected``
-    arcsin(R/r) with R = sqrt(-2 ln(1 - level)) (the exact chi^2_2 disk); pi (whole circle) where undefined.
+    """Half-width of the phase interval as a function of the observed |c_hat|/s = r: ``delta`` z/r; ``arcsin``
+    arcsin(z/r); ``projected`` arcsin(R/r) with R = sqrt(-2 ln(1 - level)) (the exact chi^2_2 disk); pi (whole circle)
+    where undefined.
 
     Units: radians; r dimensionless. Convention: isotropic, s known. Exactness: exact closed forms.
     """
@@ -1460,20 +1466,21 @@ def _phase_half_width(r: np.ndarray, level: float, method: str) -> np.ndarray:
         with np.errstate(divide="ignore"):
             hw = np.where(r > 0, z / np.maximum(r, 1e-300), math.pi)
         return np.minimum(hw, math.pi)
-    if method == "projected":
-        R = math.sqrt(-2.0 * math.log1p(-level))
+    if method in ("projected", "arcsin"):
+        R = math.sqrt(-2.0 * math.log1p(-level)) if method == "projected" else NormalDist().inv_cdf(0.5 + level / 2.0)
         out = np.full(r.shape, math.pi)
         ok = r > R
         out[ok] = np.arcsin(R / r[ok])
         return out
-    raise ValueError("method must be 'delta' or 'projected'")
+    raise ValueError("method must be 'delta', 'arcsin' or 'projected'")
 
 
 def phase_interval_coverage(snr: float, level: float = 0.95, method: str = "delta") -> tuple[float, Any]:
     """Exact coverage of the phase interval arg c_hat +- h(|c_hat|/s) for arg c, as a function of the true SNR
-    rho = |c|/s, under the isotropic complex Gaussian law of c_hat (s known): ``delta`` h = z s/|c_hat|; ``projected``
-    h = arcsin(R s/|c_hat|) (whole circle for |c_hat| <= R s), R^2 the chi^2_2 quantile, which covers >= level
-    for every rho (projection of an exact region).
+    rho = |c|/s, under the isotropic complex Gaussian law of c_hat (s known): ``delta`` h = z s/|c_hat|; ``arcsin``
+    h = arcsin(z s/|c_hat|) (whole circle for |c_hat| <= z s); ``projected`` h = arcsin(R s/|c_hat|) (whole circle
+    for |c_hat| <= R s), R^2 the chi^2_2 quantile, which covers >= level for every rho (projection of an exact
+    region).
 
     coverage = int_0^inf r/(2 pi) int_{-h(r)}^{h(r)} exp(-(r^2 + rho^2 - 2 r rho cos psi)/2) d psi dr. The r range is
     truncated to [rho - 10, rho + 10] (omitted mass <= 2 exp(-50), certified); r is split at the kink of h (r = z/pi or
@@ -1493,8 +1500,10 @@ def phase_interval_coverage(snr: float, level: float = 0.95, method: str = "delt
         kink = NormalDist().inv_cdf(0.5 + level / 2.0) / math.pi
     elif method == "projected":
         kink = math.sqrt(-2.0 * math.log1p(-level))
+    elif method == "arcsin":
+        kink = NormalDist().inv_cdf(0.5 + level / 2.0)
     else:
-        raise ValueError("method must be 'delta' or 'projected'")
+        raise ValueError("method must be 'delta', 'arcsin' or 'projected'")
     rmax = rho + 10.0
     lo = max(0.0, rho - 10.0)
     edges = sorted({lo, rmax, *(e for e in (kink,) if lo < e < rmax),
@@ -1551,12 +1560,17 @@ def phase_ci(a_hat: float, b_hat: float, cov_ab: Any, *, level: float = 0.95, me
     - ``delta``: arg c_hat +- z sqrt(h'Ch), h = (-b_hat, a_hat)/|c_hat|^2. Asymptotic; its exact coverage under the
       isotropic law is ``phase_interval_coverage`` (under-covers at low SNR). ``valid`` is False when
       snr_hat = |c_hat|/s_max < ``PHASE_DELTA_MIN_SNR`` (5.5).
+    - ``arcsin``: arg c_hat +- arcsin(z sqrt(u'Cu)/|c_hat|), u = (-b_hat, a_hat)/|c_hat| (the delta half-width passed
+      through arcsin; whole circle when the argument reaches 1). Exact coverage under the isotropic law approaches
+      level from below and is within 0.005 of it from rho = 1.02; ``valid`` is False when snr_hat <
+      ``PHASE_ARCSIN_MIN_SNR`` (1.1). Recommended over ``delta``.
     - ``projected``: the projection of the exact chi^2_2 disk of radius R s_max (s_max^2 the largest eigenvalue of
       C, so the disk contains the exact ellipse): arg c_hat +- arcsin(R s_max/|c_hat|), whole circle when
       |c_hat| <= R s_max. Coverage >= level for every SNR and any covariance known exactly (conservative).
 
     Units: radians; a, b in amplitude units; cov_ab in amplitude units squared. Convention: C3. Exactness: ``delta``
-    asymptotic; ``projected`` exact (conservative) for a known covariance.
+    and ``arcsin`` asymptotic (coverage curves exact under isotropy); ``projected`` exact (conservative) for a known
+    covariance.
     """
     C = np.asarray(cov_ab, dtype=np.float64)
     if C.shape != (2, 2):
@@ -1580,11 +1594,22 @@ def phase_ci(a_hat: float, b_hat: float, cov_ab: Any, *, level: float = 0.95, me
         valid = snr >= PHASE_DELTA_MIN_SNR
         reason = "" if valid else (f"snr_hat {snr:.3g} < {PHASE_DELTA_MIN_SNR}: delta-method phase interval "
                                    "under-covers at low SNR; use method='projected'")
+    elif method == "arcsin":
+        z = NormalDist().inv_cdf(0.5 + level / 2.0)
+        if r > 0:
+            u = np.array([-b_hat, a_hat]) / r
+            arg = z * math.sqrt(float(u @ C @ u)) / r
+            hw = math.asin(arg) if arg < 1.0 else math.pi
+        else:
+            hw = math.pi
+        valid = snr >= PHASE_ARCSIN_MIN_SNR
+        reason = "" if valid else (f"snr_hat {snr:.3g} < {PHASE_ARCSIN_MIN_SNR}: arcsin phase interval under-covers "
+                                   "at low SNR; use method='projected'")
     elif method == "projected":
         hw = float(_phase_half_width(np.array([snr]), level, "projected")[0])
         valid, reason = True, ""
     else:
-        raise ValueError("method must be 'delta' or 'projected'")
+        raise ValueError("method must be 'delta', 'arcsin' or 'projected'")
     return PhaseInterval(est, hw, est - hw, est + hw, level, method, snr, hw >= math.pi, valid, reason)
 
 
