@@ -262,3 +262,64 @@ authority worked in the main tree at the same time on:
 - No agent bypassed hooks or permissions, and no permission was refused in round 3.
 - The agents raised 25 contract questions. They are decided, marked **[open]**, or marked **[owner]** in `docs/MATHEMATICAL_CONTRACTS.md`.
 
+**Round 4 (checkpoint 18).** Four workstreams started at 13:03 UTC on 2026-12-02, in worktrees created from `25efbcf`.
+M2.4–M2.6 each owned their reference module (C13) and their checkpoint-18 items. Workstream F2 wrote bounded plans for
+M2.7–M2.10, at low priority. The integration authority worked on the following in the main tree at the same time:
+- the M2.2 integrity verification and acceptance record;
+- M2.3 Stage C;
+- guard revision 2;
+- the schema-3 controlled implementation.
+
+| Workstream | Branch head | Elapsed | Deliverables | Integration check | Merge |
+|---|---|---|---|---|---|
+| C, M2.4 | `e145476` | 14 min | AC-RS-1…14 package: pre-registration revision 2, review index; interface specification; `per_line_check`; specified mock converters | adds plus `multirate.py` additions and markers appended to pre-registration lines; earlier results and failed checks unchanged; tests re-run; design script re-run: identical | `961d3be` |
+| D, M2.5 | `97db43e` | 23 min | V1b-R1 **established** and K1 **refuted** under rules committed before the run (`5e490bb`); V1b stays FAILED; A1–A10 package revision 2 and index; interface specification | adds plus markers appended to pre-registration lines; tests re-run; three scripts re-run on clean worktrees: identical | `4714a25` |
+| E, M2.6 | `2eed674` | 28 min | coloured-noise covariance and segment reference; exact [X, WX] projection; weighting rule; dof limits; low-SNR amplitude and phase intervals; detection with overlapping components | adds (`estimators.py` additions, plan append); tests re-run, including SB-3/SB-4; script re-run: identical | `4d58030` |
+| F2, M2.7–M2.10 | `3c126c7` | 17 min | four bounded research plans, index, four verification scripts | adds only; four scripts re-run: identical | `2f378a4` |
+
+**Integration overhead (elapsed).**
+- Verification, merges and tests: about 3 minutes.
+- Research-script reproduction: about 1 minute of compute, plus 37 s for M2.6. V1b-R1 refused to run on a worktree
+  made dirty by the scripts run before it; it reproduced on its own clean worktree.
+- Contract decisions: one commit, which also adopted C21.
+- No production speed-up is claimed.
+
+**Failed and repeated work (as reported).**
+- **M2.4:**
+  - one test-side assertion failure;
+  - a fixture test corrected before it first passed;
+  - the design script exercised in a scratch session before its committed run. Two definitions changed, and one
+    design-claim tolerance was set after that session; it is disclosed in the report.
+- **M2.5:**
+  - package-script development runs: a ZeroDivisionError (a specification gap, recorded as R2-2(b)) and a NaN
+    bisection bug;
+  - one discarded run on a tree with an uncommitted documentation edit;
+  - one aborted marker insertion;
+  - one amended commit.
+- **M2.6:**
+  - Imhof too slow (a panel limit was added);
+  - a quadrature kink fixed;
+  - a placeholder constant corrected before commit;
+  - integer-bin scans replaced by sub-bin scans;
+  - five test bugs;
+  - smoke runs before the single committed run, with no outcome selected by re-running.
+- **F2:** development runs deleted before the committed runs; one cancellation defect fixed; three result files
+  record `git_worktree_dirty: true` because of earlier scripts' untracked outputs.
+- **Integration authority:**
+  - **Stage C:**
+    - three first-run test defects;
+    - a fraction-string parsing defect in the colour test;
+    - design amendment 1, made during implementation and before any statistics: the static-spur probe is
+      supplementary, mutation 6 was replaced and mutation 3 is applied through a helper;
+  - **Guard revision 2:** none;
+  - **Schema 3 revision 2:** none.
+
+**Integration findings.**
+- No agent bypassed hooks or permissions, and no permission was refused.
+- Round 4's questions are decided, or marked **[open]** or **[owner]**, in `docs/MATHEMATICAL_CONTRACTS.md`, "Round-4
+  decisions", together with C21.
+- Seeds:
+  - spent: M2.6 6720007954351585845; F2 6578885290113052349 and 7532007681253041688;
+  - reserved: M2.4 development root 7837581508907984706;
+  - Stage C fixture roots (not evidence): 4946591704028248134 and 1058174003571135471.
+

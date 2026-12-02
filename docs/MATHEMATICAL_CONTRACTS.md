@@ -133,7 +133,7 @@ The rules are enforced by `tests/analytic/test_reference_independence.py`:
 | `reference/convergence.py` | convergence records, smoothness classes, certified-bound type (C10) | shared infrastructure | all |
 | `reference/kernels.py` | interpolation and fractional-delay kernel spectra: ZOH, linear, Keys cubic, Lagrange, windowed sinc, Thiran, Farrow (C16) | **M2.4 workstream** | M2.3 (wavetable images), M2.4, M2.6 |
 | `reference/series.py` | Fourier series of oscillator waveforms, step-plus-ramp, Bessel J_n and Jacobi–Anger, phase-accumulator arithmetic | **M2.6 workstream** | M2.3 (oscillator and FM fixtures), M2.6 |
-| `reference/multirate.py` (round 3) | prototype recovery index maps, round-trip and linear-phase rules, Nyquist residual, tone output bins and plan collisions, latency unit conversions (C15) | **M2.4 workstream** | M2.4 |
+| `reference/multirate.py` (round 3; `per_line_check` round 4) | prototype recovery index maps, round-trip and linear-phase rules, Nyquist residual, tone output bins and plan collisions, latency unit conversions (C15), exact per-line decision with `reference_limited` | **M2.4 workstream** | M2.4 |
 | `reference/estimators.py` (round 3) | WLS design and weights, closed-form Gram matrices, sandwich covariance, residual law, denominator d and Satterthwaite ν, canonical line correlation, Rice and delta-method intervals, CRB and efficiency ratio (C18, C19) | **M2.6 workstream** | M2.3 (SB-3, SB-4), M2.6 |
 | `reference/nonlinear.py` | Chebyshev expansions, closed-form clip harmonics, quantiser staircase, periodic quadrature of smooth nonlinearities, two-tone IMD combinatorics | **M2.5 workstream** | M2.3 (nonlinear fixtures), M2.5 |
 | `reference/analytic.py`, `reference/transfer.py` (existing) | M1 and M2.1 references | existing | unchanged |
@@ -322,10 +322,91 @@ Questions from the M2.4, M2.5 and M2.6 round-3 reports (plans "Round 3 (checkpoi
   - LAB-LINE-004 and LAB-LINE-005 draw their fixtures from [20261202, 4] and [20261202, 3]. 20261202 is a spent M2.4 round-2 root, used here as a fixed fixture generator, as in the M2.4 Farrow fixture, and **not as statistical evidence**.
   - The SB-3 test uses a label root (3476959494557341653).
 
+## Round-4 decisions of the integration authority (checkpoint 18; 2026-12-02)
+
+Questions from the M2.4, M2.5, M2.6 and M2.7–M2.10 round-4 reports. They are subject to independent review. **[owner]**
+items need the owner; **[open]** items are not decided.
+
+**M2.4 (resampling)**
+- **ε_abs.** ε_abs = ε_ref + ε_meas. Both are declared, and a line is `reference_limited` by ε_ref alone (Q1). P13's
+  wording is read this way.
+- **Uncertified intended line.** An intended line that is `reference_limited` makes the lab case **ERROR**, not FAIL:
+  the expected value is not certified (Q2).
+- **ν is fixed by the design** (Q3). With a noise reference it is N_ref − 1; with the residual, Satterthwaite ν
+  depends only on N, the weights and the frequencies. Pd(ν) can therefore be fixed before generation.
+  - Round 4 found that round 3's detection bands used the ν → ∞ (Marcum-Q) limit. Revision 2 uses the noncentral
+    F(2, ν). Nothing had been evaluated.
+- **C13.** `per_line_check` (exact) is added to the `multirate.py` entry (Q6).
+- **Production preparation** (Q5): moving the mock converters to `signals/resamplers.py` and the `RESAMPLE_*` codes are
+  deferred until production implementation is authorised.
+
+**M2.5 (nonlinear)**
+- **CQ-R3-5 / CQ-R4-1 adopted, subject to review.**
+  - Models of sampled truncation use the end time (ns − ½)/fs: see C21.
+  - The pre-registered precondition holds: V1b-R1 was *established* on 98 new points and the competitor K1 was
+    *refuted*, under rules committed before the run (`5e490bb`).
+  - The original V1b check **stays FAILED**.
+- **Binding reference for kink and jump fixtures (CQ-R4-2).** It is the direct-sum sampled DFT of the exactly sampled
+  waveform (`reference/folding.dft_line`), with its rounding bound as ε_ref. The closed form plus alias bound stays as
+  a cross-check, and the alias bound counts as a reference bound in the sense of P13.
+- **New error codes and statuses in `errors.py`** (CQ-R4-3): deferred until production is authorised.
+- **A8 target** of 1e-3 false claims per capture (CQ-R4-5): **[owner]**, as an acceptance target. It would enter a
+  future candidate configuration.
+
+**M2.6 (statistics)**
+- **Coloured noise (CQ-18).** The open item "dof of a reference-based noise estimate in coloured noise" is **closed**.
+  Use the same-estimator segment reference with K ≥ 8 segments and dof from `segment_reference_law`; switch to
+  Hotelling F(2, K − 1) when anisotropy exceeds 0.05.
+- **Window choice (CQ-22).** The weighting decision rule (lowest variance whose worst-case bias is ≤ 0.2 standard
+  deviations) is adopted as the documented basis for the window item. The item stays **[open]** for production until a
+  `lines.py` revision offers more than rectangular and hann.
+- **Residual dof (R3).** The rule N − 2p ≥ 50 is confirmed for rectangular and hann; it is conservative. Tapers with
+  ENBW > 1.6 would need 100 (t) or 200 (F); `lines.py` revision 1 offers neither. The Stage C gate already applies 50.
+- **Exact residual projection on [X, WX].** **[open]**, for a later `lines.py` revision. Its cost is +0.2 % in interval
+  length at N − 2p = 50.
+- **Phase intervals (R7, CQ-20).**
+  - The delta-method phase interval needs SNR ≥ 5.5, but the `low_snr` flag of `lines.py` revision 1 uses 3. This is
+    recorded as **LIM-104**.
+  - The Stage C gate claims no phase interval, so it is not affected.
+  - The arcsin interval, valid from SNR 1.1, is **[open]** for a later revision.
+- **Proposed stricter gate rules (R1, R5, R6).** **[open]**, for line-gate revision 2.
+  - R1: withhold intervals and detection when whiteness is not established. Gate revision 1 *labels* them conditional
+    and withholds non-detection.
+  - R5: withhold when a neighbour's frequency uncertainty is too large.
+  - R6: a declared bias budget for unmodelled content.
+- **Combined tail bound and successive differences in a convergence record (CQ-23).** Accepted, if the record states
+  both; a field may be added in a later additive revision of `convergence.py`.
+
+**M2.7–M2.10 (bounded research plans).** Questions Q7-1…Q7-4, Q8-1, Q8-2, Q9-1, Q9-2 and Q10-1…Q10-3 stay **[open]**
+until those milestones are authorised. Q10-4 (accuracy targets per profile) is **[owner]**.
+
+**Seeds (recorded in `docs/PARALLEL_PROGRAMME.md`, round 4)**
+- *Spent:*
+  - M2.6 round 4: 6720007954351585845;
+  - M2.7 V7-1: 6578885290113052349;
+  - M2.10 V10-1: 7532007681253041688.
+- *Reserved:*
+  - M2.4 development unit tests: 7837581508907984706 (never evidence);
+  - the M2.4 and M2.5 pre-registration roots, unchanged.
+- *Fixture roots, not statistical evidence:*
+  - Stage C tests: 4946591704028248134;
+  - Stage C lab cases: 1058174003571135471.
+- *Deterministic, no root spent:* M2.4 and M2.5 round 4.
+
+## C21 Sampled truncation end time (adopted, from M2.5 V1b-R1; checkpoint 18)
+
+A model of the truncation of a sampled stimulus that ends after ns samples takes its end time as **(ns − ½)/fs**,
+the midpoint convention, not ns/fs. The exact discrete tail factor (Ω/2)/sin(Ω/2) may be applied; it is *supported*
+by check S and optional.
+
+- **Evidence:** `results/research/m2_5/round4_v1b_r1.json`. The pre-registration is `5e490bb`, committed before the
+  script. 98 new points were measured, with measured/P_mid between 0.970 and 1.040.
+- **What it does not change:** the original V1b check (round 3) remains a failed, recorded check.
+
 ## Open items
 
 - **[open]** The window for non-coherent line estimation in M2.3 (Hann versus Blackman-Harris, or a declared choice per plan).
-- **[open]** The degrees of freedom of the reference-based noise estimate in coloured noise.
+- ~~**[open]** The degrees of freedom of the reference-based noise estimate in coloured noise.~~ Closed in round 4 (CQ-18): same-estimator segment reference with `segment_reference_law`.
 - **[open]** Uncertainty-budget structure (M2.10).
 
 ## Decisions on P1–P13 (review document 16 §6, consolidated by the integration authority)
