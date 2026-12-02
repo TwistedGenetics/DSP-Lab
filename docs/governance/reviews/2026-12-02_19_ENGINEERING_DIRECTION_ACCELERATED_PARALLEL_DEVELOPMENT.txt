@@ -1,0 +1,410 @@
+DSP-LAB — CHECKPOINT 19
+
+Engineering direction and accelerated parallel development
+
+1. Independent review
+
+Checkpoint 18 has been reviewed by ChatGPT.
+
+Verified repository evidence:
+
+* Development branch: development/m2-advanced
+* Reviewed commit: 85bb93ecf0062a09d2cd0e412375679acd13470b
+* Binding CI run: 46900908593
+* Regression tests: 2,242 passed, 1 strict expected failure.
+* Laboratory validation: 159/159 passed.
+* Cross-platform comparison: 1,458 checks.
+* Windows, macOS and Linux workflows successful.
+
+Continue development without unnecessary administrative delays.
+
+2. M2.2 bounded engineering acceptance
+
+The independent engineering recommendation is to accept baseline revision 2.
+
+* Baseline: DSP-LAB-M2.2-BASELINE
+* Revision: 2
+* Commit: 24f0de92deacfdaada02533f63b147bdf906277d
+* Manifest SHA-256: 0e61ac9231c417dd7a1998f3359c98b416a22c13dd593bc8c10e7dd7b0b85d5d
+
+The submitted integrity verification satisfies the previously requested conditions.
+
+Prepare the final owner acceptance action for this exact baseline.
+
+Mandatory restrictions:
+
+* F-M2.2-C1 remains open and scope-restricted.
+* Retain the 2.5 kHz minimum validated upper-frequency restriction.
+* Preserve the strict expected failure.
+* Preserve both baseline revisions and all historical evidence.
+* Do not modify the frozen algorithms.
+* Do not promote configuration 7.0.0.
+* Configuration 4.0.0 remains the default.
+
+Do not infer formal owner acceptance solely from the independent engineering recommendation.
+
+Do not allow this administrative acceptance step to block unaffected development.
+
+3. M2.3 — Accelerate aliasing analysis
+
+Proceed with controlled development of Stage D: oscillator reference models.
+
+Prepare Stage E concurrently.
+
+Development priorities:
+
+* Band-limited oscillator references.
+* Sawtooth, pulse, square and triangle waveforms.
+* Wavetable oscillator references.
+* Frequency modulation.
+* Phase modulation.
+* Pulse-width modulation.
+* Oscillator synchronisation.
+* Nonlinear spectral generation.
+* Oversampling and anti-aliasing measurements.
+* Frequency-dependent aliasing characterisation.
+* Harmonic collision identification.
+* Reference convergence.
+* Numerical accuracy.
+
+Use independent mathematical references.
+
+Preserve the existing Stage A, B and C implementations and evidence.
+
+Configuration 8.0.0 remains a candidate.
+
+Do not promote it or integrate experimental algorithms into product repositories.
+
+4. Measurement validity and uncertainty
+
+Continue developing gate revision 2.
+
+Investigate and address:
+
+* LIM-101.
+* LIM-104 phase interval under-coverage.
+* Coloured-noise covariance.
+* Exact residual projection.
+* Effective degrees of freedom.
+* Short measurement records.
+* Low-SNR amplitude and phase estimation.
+* Overlapping spectral components.
+* Unmodelled neighbouring components.
+* Detection sensitivity.
+* Confidence interval validity.
+
+A withheld or undetected measurement must never be presented as proof of absence.
+
+An unexplained black-box spectral component must not automatically be classified as aliasing.
+
+Do not weaken acceptance thresholds retrospectively.
+
+5. Report schema 3
+
+Prepare controlled activation using the following recommended decisions:
+
+* D1: Adopt schema 3.
+* D2: No PASS verdict unless at least one applicable check passes and all mandatory acceptance conditions are satisfied.
+* D3: Exit code 0 for measurement-only operations by default; exit code 3 when evaluation is required but absent.
+* D4: Versioned activation with a new baseline revision.
+* D5: Historical evidence migration on demand only.
+
+Prepare:
+
+* Schema compatibility tests.
+* CLI compatibility.
+* JSON and HTML validation.
+* Explicit evaluation requirements.
+* Comparator compatibility.
+* Migration provenance.
+* Negative and mutation tests.
+* New baseline revision proposal.
+
+Preserve historical reports exactly.
+
+Keep activation subject to explicit owner approval.
+
+6. M2.4 — Resampling and interpolation
+
+Proceed with controlled production implementation preparation and deterministic development testing.
+
+Review AC-RS-1 through AC-RS-14.
+
+Include:
+
+* Fractional-delay accuracy.
+* Interpolation accuracy.
+* Sample-rate conversion.
+* Anti-imaging performance.
+* Anti-aliasing performance.
+* Passband ripple.
+* Stopband attenuation.
+* Phase response.
+* Group delay.
+* Latency.
+* Numerical conditioning.
+* Round-trip conversion accuracy.
+* Reference convergence.
+
+Complete the mathematical justification of statistical power, finite-degree-of-freedom detection probabilities and familywise error control.
+
+Preserve all original failed research checks.
+
+Do not consume reserved binding statistical seeds until the acceptance criteria have been approved.
+
+7. M2.5 — Nonlinear DSP
+
+Continue controlled implementation preparation in parallel.
+
+Prioritise:
+
+* Harmonic distortion.
+* Intermodulation distortion.
+* Saturation.
+* Clipping.
+* Waveshaping.
+* Quantisation.
+* Nonlinear aliasing.
+* Oversampled nonlinear processing.
+* Sweep-based distortion measurement.
+
+Preserve the original C2 and V1b failed research outcomes.
+
+Review convention C21 and CQ-R4-2.
+
+Resolve outstanding mutation exposure requirements for A6 and A8.
+
+Submit mathematically justified recommendations for:
+
+* A8 false-positive targets.
+* Profile-specific accuracy targets.
+* Detection thresholds.
+* Statistical sample sizes.
+* Measurement uncertainty.
+* Reference accuracy requirements.
+
+Do not ask the owner to select arbitrary scientific thresholds without an engineering recommendation and supporting evidence.
+
+Do not begin binding acceptance experiments before approval.
+
+8. M2.6 — Statistical measurement infrastructure
+
+Continue parallel research and reference development.
+
+Priorities:
+
+* Coloured-noise reference measurements.
+* Estimator covariance.
+* Exact residual distributions.
+* Confidence interval coverage.
+* Phase uncertainty.
+* Low-SNR measurement validity.
+* Window selection.
+* Overlapping component detection.
+* Bias control.
+* Effective degrees of freedom.
+* Statistical power.
+
+Preserve the accepted M1 estimator unchanged.
+
+Coordinate shared statistical functions with M2.3, M2.4 and M2.5.
+
+Avoid duplicate implementations of equivalent mathematical functions.
+
+9. M2.7–M2.10 — Parallel research
+
+Continue the bounded research programme across:
+
+* Correlation and coherence.
+* Dynamics processor measurement.
+* Reverberation and decay analysis.
+* Spectral uncertainty and measurement accuracy.
+
+Develop:
+
+* Independent mathematical references.
+* Research literature reviews.
+* Implementation specifications.
+* Mathematical contracts.
+* Proposed acceptance criteria.
+* Mutation strategies.
+* Deterministic verification scripts.
+
+Use separate worktrees where practical.
+
+Do not start unapproved production integration.
+
+M3 remains unauthorised.
+
+10. Accelerated development architecture
+
+Continue parallel development rather than reverting to sequential milestone execution.
+
+Suggested workstream allocation:
+
+* A: M2.2 acceptance administration.
+* B: M2.3 production implementation.
+* C: M2.4 resampling.
+* D: M2.5 nonlinear DSP.
+* E: M2.6 statistical infrastructure.
+* F: M2.7–M2.10 research.
+* G: Local computing infrastructure.
+* H: Integration, regression and evidence verification.
+
+Use one integration authority.
+
+Maintain explicit shared-file ownership.
+
+Perform targeted tests during development and full applicable tests at binding checkpoints.
+
+Do not allow routine reversible engineering decisions to interrupt the owner unnecessarily.
+
+Consolidate genuine owner decisions into a single review package.
+
+11. Local computing infrastructure
+
+The owner has:
+
+* Apple M2 Max MacBook Pro, 96 GB RAM.
+* Windows Intel i9 workstation, 64 GB RAM.
+* Lenovo ThinkPad T16 Gen 4 Intel.
+
+The shared Twisted Genetics computing architecture must support:
+
+* Local mode.
+* Cloud mode.
+* Hybrid mode.
+* Music Production Mode.
+* Persistent build queues.
+* Machine availability detection.
+* Cancellation of redundant requests.
+* Controlled worker allocation.
+* Reproducible local evidence.
+* Manual permission before local computing resumes.
+
+Do not assume these machines are configured until verified.
+
+Do not install anything without owner approval.
+
+12. Mandatory Music Production Protection
+
+The MacBook is primarily a music production workstation.
+
+Strengthen the current production guard before owner-machine deployment.
+
+Required validation:
+
+* Complete managed process-tree termination.
+* Detection of surviving descendants.
+* Concurrent permission and scheduling operations.
+* Prevention of stale permission state.
+* Fail-closed operation after interruption.
+* Persistent Music Production Mode across restarts.
+* Explicit manual permission before resumption.
+* Preservation and requeuing of interrupted workloads.
+* Exact source revision verification before queued execution.
+* Appropriate execution isolation for production audio locations.
+
+Command-argument filtering alone is not an adequate security boundary.
+
+Do not describe the production guard as a general-purpose security sandbox.
+
+Never modify:
+
+* Ableton Live settings.
+* Core Audio settings.
+* Audio interface drivers.
+* Existing production AU/VST/VST3 plug-ins.
+* macOS security settings.
+
+Do not introduce unnecessary background services.
+
+Music production stability takes priority over development speed.
+
+13. GitHub expenditure
+
+The owner has configured a shared additional GitHub Actions budget of $60 per month, with spending protection and notifications.
+
+Continue tiered CI:
+
+* Targeted routine Linux validation.
+* Cancellation of superseded routine runs.
+* Full binding Windows, macOS and Linux validation.
+* Independent evidence comparison.
+* Appropriate CRLF pre-validation.
+* No reduction in mandatory acceptance coverage.
+
+Distinguish gross estimated computing value from actual billed expenditure.
+
+Do not incur unnecessary paid computing costs.
+
+Do not connect persistent personal self-hosted runners to untrusted public workflows.
+
+14. Repository visibility
+
+The reported private status of DSP-Lab conflicts with the earlier owner direction concerning public visibility.
+
+Provide:
+
+* Exact current repository visibility.
+* Evidence supporting the result.
+* Available visibility change history, if accessible.
+* Implications for intellectual property and GitHub expenditure.
+
+Do not change repository visibility.
+
+15. Heritage DSP protection
+
+The Heritage DSP Protection Policy remains mandatory.
+
+DSP-Lab is a measurement and validation framework, not an automatic sound-cleaning system.
+
+Preserve the intended characteristics of:
+
+* Amiga A500, A1200 and A4000 playback.
+* Akai S950 and S1000 playback.
+* Vintage interpolation.
+* Quantisation.
+* Intentional aliasing.
+* Sample imaging.
+* Creative distortion.
+* Analogue-inspired character.
+
+Distinguish confirmed defects from intentional sonic characteristics.
+
+Do not modify Paula’s Revenge or other product repositories.
+
+16. Next checkpoint deliverables
+
+Submit:
+
+1. M2.2 final owner acceptance package.
+2. M2.3 Stage D implementation and validation evidence.
+3. Stage E preparation.
+4. Gate revision 2 progress.
+5. Schema-3 activation readiness.
+6. M2.4 and M2.5 mathematical review packages.
+7. Updated M2.6 results.
+8. M2.7–M2.10 research progress.
+9. Strengthened Music Production Mode evidence.
+10. Updated CI expenditure estimate.
+11. Exact commits and cross-platform validation results.
+12. Remaining risks and genuine owner decisions.
+
+17. Execution authority
+
+Proceed immediately with the authorised development and research workstreams.
+
+Do not return only another roadmap.
+
+Do not pause unaffected development while administrative decisions remain outstanding.
+
+Do not merge into main, promote configurations, alter repository visibility, create final acceptance tags or integrate experimental DSP into products without explicit owner approval.
+
+Preserve all historical evidence and failed research outcomes.
+
+Claude implements.
+ChatGPT independently reviews.
+The product owner retains final approval authority.
+
+Begin the next parallel development cycle.
