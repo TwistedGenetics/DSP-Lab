@@ -1123,3 +1123,6 @@ from dsp_lab.runner import cases_m2_2 as _cases_m2_2  # noqa: E402,F401
 
 # M2.3 Stage B spectral line measurement (LAB-LINE-*), pinned to candidate configuration 8.0.0
 from dsp_lab.runner import cases_m2_3 as _cases_m2_3  # noqa: E402,F401
+
+# M2.3 Stage C aliasing identification and LIM-101 enforcement (LAB-ALIAS-*), pinned to candidate configuration 8.0.0
+from dsp_lab.runner import cases_m2_3_stage_c as _cases_m2_3_stage_c  # noqa: E402,F401

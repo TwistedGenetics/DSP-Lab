@@ -187,3 +187,27 @@ output is q-periodic.
 
 The statistical properties (false attribution rate, consistency-test size, A₉₀ calibration, coloured-noise test size
 and power) are deferred to a pre-registered study (R15 step 11). They are not claimed here.
+
+## Amendment 1 (2026-12-02, during implementation, before any statistical evaluation)
+
+These changes were found while the analytic tests were being written. No statistical evaluation exists for Stage C.
+
+1. **Static-spur exclusion (§5, item 4).**
+   - *Finding.* Item 3 requires model consistency in every condition at that condition's own predicted frequency. A
+     line that does not move with f0 therefore fails item 3 already. The probes at the other conditions' frequencies
+     can never be the deciding evidence, so a mutation test of "probe ignored" has no deciding case.
+   - *Kept.* The probes are still measured and still block attribution if they detect something; they are
+     supplementary evidence.
+   - *Added.* `identify_sweep(..., probes=...)` measures caller-given frequencies in every condition. A suspected
+     static spur is then modelled and reported as `black_box_anomaly`, as in C-3.
+   - *Recorded behaviour.* Without such a probe, an unmodelled spur makes the C19 model check flag
+     `UNMODELLED_CONTENT`. That withholds every non-detection claim, so nothing is attributed. This is conservative:
+     it never produces a false attribution (C-3 second test).
+   - *Mutation 6 replaced.* It is now "attribution with fewer than two distinct fundamentals" (the same f0 twice).
+     Distinctness is checked by `_distinct_fundamentals`.
+2. **Mutation 3 (consistency skipped).** It is applied through the helper `analysis.aliasing._consistency_p`. Patching
+   SciPy's F distribution globally would also disable the C19 detection test, and the mutation would then not be the
+   one specified.
+3. **Gated output.** Every line with a permitted amplitude claim also carries its measured value (complex, or a
+   signed real value) and `u_amplitude`, so that the lab cases can compare it with the reference.
+
