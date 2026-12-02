@@ -213,6 +213,35 @@ A reference waveform sampled exactly at a jump takes the **half-jump value** (th
 - **Model check.** With a noise reference, F = σ̂²_res/σ̂²_ref flags `unmodelled_content_suspected`.
 - **Separation.** lines.py produces measurements only. It never imports `dsp_lab.runner` or `dsp_lab.reference`, and verdicts belong to lab cases and the evaluation layer.
 
+## C20 Aliasing identification and line-claim validity (M2.3 Stage C; checkpoint 18 §2; adopted with the Stage C design)
+
+The normative definition is `docs/M2_3_STAGE_C_DESIGN.md`, committed before the implementation.
+
+- **Model.** The caller declares the device model as exact components. The analyser never invents one.
+  - Folding and coherent sums follow C2 and C16 (Stage A); measurement follows C19 (Stage B).
+  - Roles: *intended* (f < fs/2), *alias* (f > fs/2), *edge* (exactly fs/2, or folded onto 0 Hz or fs/2).
+- **Statuses.**
+  - `model_consistent` / `model_inconsistent`: an F test of θ̂ − θ_pred against Σ, Bonferroni over the predicted lines.
+  - `collision_unresolved`: a line with more than one contribution; never attributed.
+  - `not_identifiable`: an unresolved or edge line.
+  - `below_noise_floor`: **never "absent"**.
+  - `black_box_anomaly`: a detected probe line; never called aliasing.
+- **Attribution.** `fold_origin_attribution` needs a sweep at two or more fundamentals. In every condition the origin
+  must be model-consistent, single-contribution and resolved, with the same zone and direction (Δf_a/Δf0 = k·sign r).
+  Probes at the other conditions' frequencies must not detect a static spur.
+- **Claims (LIM-101 gate, `runner/line_gate.py`).** A line has three claims: `presence`, `amplitude_interval` and
+  `non_detection` (with the worst-phase detection limit A₉₀). The conditions `UNRESOLVED_COMPONENT`,
+  `NOISE_MODEL_UNVERIFIED`, `COLOURED_NOISE_AT_LINE`, `RESIDUAL_DOF_INSUFFICIENT`, `SHORT_RECORD`, `DOF_APPROXIMATE`,
+  `LOW_SNR` and `UNMODELLED_CONTENT` withhold or qualify them as specified in the design, §6. **A withheld claim
+  states nothing about the line, and a withheld measurement is never read as an absent component.**
+- **Aggregates.** Alias power, alias-to-signal ratio and the worst alias use only lines whose amplitude claim is
+  permitted, and list every excluded line.
+- **Coherent naive oscillators.** These use the reference-based spectral error E_j = ĉ_j − c_intended,j (plan §7). It
+  attributes no line.
+- **Separation.** `analysis/aliasing.py` imports neither `dsp_lab.runner` nor `dsp_lab.reference`, and returns no
+  verdict. The gate and the entry point are in `runner/`. The r2-protected `runner/measurement_gate.py` is not
+  modified; the line gate is a separate module.
+
 ## Round-2 decisions of the integration authority (review document 16; 2026-12-02)
 
 Questions raised by the M2.4, M2.5 and M2.6 round-2 workstreams (plans §R2.x, §2.9, R2.5):
