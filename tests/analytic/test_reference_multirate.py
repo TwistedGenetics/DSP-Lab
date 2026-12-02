@@ -434,8 +434,21 @@ def test_mutation_tone_output_bins_are_detected():
     wrong = [((c + i * L * u) % (L * u)) for i in range(L)]
     wrong = [min(b, L * u - b) for b in wrong]
     assert wrong != [b for b, _ in ref]
+    # dropped conjugation flag: the predicted phase of a conjugated interior line no longer matches the
+    # brute-force DFT of the periodic direct-sum converter
+    n_in, n_out = M * u, L * u
+    h = np.concatenate([K.lagrange_fd_coefficients(3, 1.37), det_taps(2 * L + 3)])
+    x = np.cos(2 * np.pi * np.mod(c * np.arange(n_in), n_in) / n_in + 0.4)
+    y = periodic_converter(x, h, -2, L, M, n_out)
+    cs = K.lm_image_components(F(c, n_in), F(1), L, M, h, j0=-2, amplitude=1.0, phase_rad=0.4)
     recs = MR.tone_output_bins(c, L, M, u)
-    assert any(r["conjugated"] for r in recs)            # dropping the flag changes at least one line's phase
+    exposed = 0
+    for r, comp in zip(recs, cs.components):
+        if r["conjugated"]:
+            meas = 2 * np.sum(y * np.exp(-2j * np.pi * np.mod(r["bin"] * np.arange(n_out), n_out) / n_out)) / n_out
+            exposed += abs(meas - comp.amplitude) > 1e-3 * abs(comp.amplitude)      # mutant: no conjugate
+            assert abs(meas - np.conj(comp.amplitude)) <= 1e-12                      # real rule
+    assert exposed >= 1
 
 
 def test_plan_collisions_against_bin_sets_exhaustive():
