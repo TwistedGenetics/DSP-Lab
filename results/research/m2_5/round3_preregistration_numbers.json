@@ -1,0 +1,259 @@
+{
+  "all_distinct": true,
+  "claim": "seed roots and statistical design numbers proposed for the M2.5 A1-A10 pre-registration (proposal for review; nothing evaluated)",
+  "collisions": [],
+  "environment": {
+    "command": "python scripts/research/m2_5/round3_preregistration_numbers.py",
+    "git_branch": "research/m2.5-round3",
+    "git_commit": "400b911fcda0b8bce693f8d96fbc85cd40a9f706",
+    "git_worktree_dirty": true,
+    "implementation": "CPython",
+    "imports_dsp_lab_analysis": false,
+    "machine": "x86_64",
+    "numpy": "2.5.3",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "thread_env": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "plans": {
+    "A3 coverage (18 families, n = 2000)": {
+      "accept_count_range": [
+        1870,
+        1928
+      ],
+      "accept_rate_range": [
+        0.935,
+        0.964
+      ],
+      "alpha_per_family": 0.002777777777777778,
+      "families": 18,
+      "familywise_type_I_bound": 0.04356678041411387,
+      "n": 2000,
+      "power_to_reject": {
+        "0.9": 0.9999999794670044,
+        "0.92": 0.9936786863150942,
+        "0.93": 0.7963880440043983,
+        "0.97": 0.9311066940933804
+      },
+      "type_I_per_family": 0.0024203766896729925
+    },
+    "A4 coverage (12 families, n = 2000)": {
+      "accept_count_range": [
+        1871,
+        1927
+      ],
+      "accept_rate_range": [
+        0.9355,
+        0.9635
+      ],
+      "alpha_per_family": 0.004166666666666667,
+      "families": 12,
+      "familywise_type_I_bound": 0.040717790198323396,
+      "n": 2000,
+      "power_to_reject": {
+        "0.9": 0.9999999873247305,
+        "0.92": 0.9950806594217567,
+        "0.93": 0.8208034098300995,
+        "0.97": 0.946035826083449
+      },
+      "type_I_per_family": 0.0033931491831936163
+    },
+    "A4 detection (4 levels, n = 2000 per level)": {
+      "alpha_per_level": 0.0125,
+      "by_pd": {
+        "0.2": {
+          "accept_count_range": [
+            356,
+            445
+          ],
+          "power_vs_pd_minus_0.05": 0.9996642710335424,
+          "type_I": 0.011852262408235021
+        },
+        "0.5": {
+          "accept_count_range": [
+            944,
+            1056
+          ],
+          "power_vs_pd_minus_0.05": 0.9746081028018055,
+          "type_I": 0.0114935310803354
+        },
+        "0.8": {
+          "accept_count_range": [
+            1555,
+            1644
+          ],
+          "power_vs_pd_minus_0.05": 0.9977867570485366,
+          "type_I": 0.01185226240823497
+        },
+        "0.95": {
+          "accept_count_range": [
+            1875,
+            1924
+          ],
+          "power_vs_pd_minus_0.05": 0.9999999983034344,
+          "type_I": 0.010187774882919257
+        }
+      },
+      "levels": 4,
+      "n": 2000
+    },
+    "A5 coverage (6 families, n = 2000)": {
+      "accept_count_range": [
+        1873,
+        1925
+      ],
+      "accept_rate_range": [
+        0.9365,
+        0.9625
+      ],
+      "alpha_per_family": 0.008333333333333333,
+      "families": 6,
+      "familywise_type_I_bound": 0.03889805753265242,
+      "n": 2000,
+      "power_to_reject": {
+        "0.9": 0.9999999952858755,
+        "0.92": 0.9970886352788901,
+        "0.93": 0.8639756763606451,
+        "0.97": 0.9680517179495434
+      },
+      "type_I_per_family": 0.006483009588775403
+    },
+    "A6 coverage (8 families, n = 2000)": {
+      "accept_count_range": [
+        1872,
+        1926
+      ],
+      "accept_rate_range": [
+        0.936,
+        0.963
+      ],
+      "alpha_per_family": 0.00625,
+      "families": 8,
+      "familywise_type_I_bound": 0.03770062465859379,
+      "n": 2000,
+      "power_to_reject": {
+        "0.9": 0.9999999922384342,
+        "0.92": 0.9962008891355256,
+        "0.93": 0.843341531017333,
+        "0.97": 0.9582304454070705
+      },
+      "type_I_per_family": 0.004712578082324224
+    },
+    "A6 defect exposure (n = 2000 per defect)": {
+      "cp_lower_at_min": 0.9902968054704289,
+      "max_misses_to_pass": 12,
+      "min_exposures_to_pass": 1988,
+      "n": 2000,
+      "probability_of_passing": {
+        "0.97": 2.73865502726287e-14,
+        "0.99": 0.038307677611474064,
+        "0.995": 0.7920322016063744,
+        "0.999": 0.9999997983747457,
+        "1.0": 1.0
+      }
+    },
+    "A8 false positives (n = 1000 per family)": {
+      "cp_upper_at_max": 0.009129952563871467,
+      "max_events_to_pass": 4,
+      "n": 1000,
+      "probability_of_passing": {
+        "0.0": 1.0,
+        "0.001": 0.9963631219704782,
+        "0.002": 0.9475276102074774,
+        "0.005": 0.4400534058064385,
+        "0.02": 1.4854420906811277e-05
+      }
+    },
+    "A8 false positives (n = 299 per family, zero-event design)": {
+      "cp_upper_at_max": 0.009969146792899269,
+      "max_events_to_pass": 0,
+      "n": 299,
+      "probability_of_passing": {
+        "0.0": 1.0,
+        "0.001": 0.7414484806367362,
+        "0.002": 0.5495811707752447,
+        "0.005": 0.2234092460711028,
+        "0.02": 0.0023801078244402294
+      }
+    }
+  },
+  "root_rule": "int(SHA-256(label)[:16 hex], 16) mod 2^63; label template: DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) {criterion} {phase}",
+  "roots": {
+    "A3 calibration": {
+      "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A3 calibration",
+      "root": 1237220207295204858
+    },
+    "A3 held-out": {
+      "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A3 held-out",
+      "root": 1371141928125753100
+    },
+    "A4 calibration": {
+      "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A4 calibration",
+      "root": 3639307289535041094
+    },
+    "A4 held-out": {
+      "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A4 held-out",
+      "root": 3908729496994581303
+    },
+    "A5 calibration": {
+      "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A5 calibration",
+      "root": 705931587789708071
+    },
+    "A5 held-out": {
+      "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A5 held-out",
+      "root": 491674386282860425
+    },
+    "A6 calibration": {
+      "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A6 calibration",
+      "root": 6946862995386537270
+    },
+    "A6 held-out": {
+      "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A6 held-out",
+      "root": 3292170249665418337
+    },
+    "A8 calibration": {
+      "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A8 calibration",
+      "root": 752266532224825752
+    },
+    "A8 held-out": {
+      "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A8 held-out",
+      "root": 2183645625617922479
+    },
+    "A9 calibration": {
+      "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A9 calibration",
+      "root": 7232007805453073452
+    },
+    "A9 held-out": {
+      "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A9 held-out",
+      "root": 6276149275515170723
+    }
+  },
+  "runtime_s": 4.49,
+  "spent_roots_checked": {
+    "M2.2 crb_verification": 2026120301,
+    "M2.2 cycle 1 calibration": 2026120101,
+    "M2.2 cycle 1 held-out": 2026120199,
+    "M2.2 cycle 2 calibration": 2026120201,
+    "M2.2 cycle 2 held-out": 8621589100574668733,
+    "M2.2 cycle 3 calibration": 202612039001,
+    "M2.2 cycle 3 held-out": 6811335227627918038,
+    "M2.2 estimator_comparison": 2026120310,
+    "M2.2 kernel_model_mutations": 2026120260,
+    "M2.2 retain_fixtures (end)": 2026120408,
+    "M2.2 retain_fixtures (inside)": 2026120390,
+    "M2.2 ringing_fixtures": 2026120330,
+    "M2.3 fold_reference default": 20261201,
+    "M2.4 FD-5 extension": 2026120403,
+    "M2.4 Farrow test fixture": 20261202,
+    "M2.4 fractional_delay": 2026120402,
+    "M2.4 polyphase_identities": 2026120401,
+    "M2.5 round-1 V7": 1295146805,
+    "M2.6 round-1 V-CRB": 8688658170942165211,
+    "M2.6 round-2 estimator efficiency": 1309319215251134699
+  }
+}
