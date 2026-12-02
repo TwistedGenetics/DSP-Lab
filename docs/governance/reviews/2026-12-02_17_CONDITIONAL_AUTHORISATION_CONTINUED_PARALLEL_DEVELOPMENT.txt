@@ -1,0 +1,142 @@
+DSP-LAB — Independent engineering checkpoint 17
+
+Conditional authorisation for continued parallel development
+
+Checkpoint 16 has been reviewed against the repository documentation and successful cross-platform CI run 46786927017.
+
+1. M2.2 acceptance transition
+
+The submitted evidence supports progression towards bounded final acceptance, subject to the following conditions:
+
+* Regenerate the proposed M2.2 baseline to include production measurement-validity gate enforcement.
+* Preserve the previous proposed baseline and all historical evidence.
+* Verify all frozen source hashes.
+* Preserve the original held-out statistical results.
+* Do not rerun held-out data for threshold optimisation.
+* Demonstrate enforcement across CLI, Python API, reporting and evidence comparison.
+* Retain F-M2.2-C1 as an open, scope-restricted defect.
+* Preserve the 2.5 kHz validated bandwidth restriction.
+* Do not promote configuration 7.0.0 yet.
+* Retain configuration 4.0.0 as the default.
+
+Formal acceptance requires review of the regenerated baseline.
+
+2. M2.1 comparator
+
+Acknowledge the submitted A1/A2 corrections and the 1055-case malformed-evidence rejection sweep.
+
+Preserve the accepted numerical baseline.
+
+Retain all mutation tests, original failing evidence and correction records.
+
+3. Report schema integrity — LIM-99
+
+Recommend introducing report schema dsp-lab.report/3 with an explicit NOT_EVALUATED overall status.
+
+Prepare the schema, migration strategy and compatibility requirements.
+
+A measurement-only report must not be interpreted by external consumers as an accepted PASS result.
+
+Cover JSON, HTML, CLI, exit-code semantics and evidence comparison.
+
+Preserve compatibility with historical reports.
+
+Do not silently reinterpret existing schema-2 reports.
+
+4. M2.3 production development
+
+Authorise Stage B implementation with candidate configuration 8.0.0.
+
+Implement spectral component measurement against the approved mathematical contracts.
+
+Requirements:
+
+* Independent mathematical references.
+* Explicit amplitude and phase conventions.
+* Spectral resolution limitations.
+* Correct treatment of overlapping components.
+* Non-coherent frequency handling.
+* Numerical convergence requirements.
+* Deliberate mutation exposure.
+* Pre-registered acceptance criteria.
+* Clear distinction between measurements and acceptance verdicts.
+
+Retain Stage A exact rational folding requirements.
+
+Do not promote configuration 8.0.0.
+
+Continue subsequent stage preparation concurrently without bypassing acceptance checkpoints.
+
+5. M2.4–M2.6 parallel programme
+
+Continue parallel research and reference implementation.
+
+Prepare the proposed production module boundaries for independent review.
+
+M2.4:
+
+* Investigate numerical conditioning limits.
+* Preserve the failed original research checks.
+* Validate fractional delay and resampling references.
+* Submit AC-RS-1 through AC-RS-14 for pre-registration review.
+
+M2.5:
+
+* Resolve the failed C2 research criterion without retrospective threshold relaxation.
+* Investigate sweep deconvolution limitations.
+* Submit A1 through A10 for pre-registration review.
+
+M2.6:
+
+* Continue estimator covariance and uncertainty research.
+* Resolve effective degrees of freedom.
+* Investigate non-coherent window selection.
+* Document confidence interval limitations.
+* Preserve the existing accepted M1 estimator.
+
+Do not integrate unapproved production methods.
+
+6. Further parallel research
+
+Where resources allow, prepare bounded mathematical research and implementation plans for subsequent M2 workstreams.
+
+Do not divert resources from the critical M2.2 acceptance and M2.3 production path.
+
+No M3 production work is authorised.
+
+7. Local computing
+
+Continue preparation for the owner’s Windows i9 workstation with 64 GB RAM and Apple M2 Max MacBook Pro with 96 GB RAM.
+
+Requirements:
+
+* Reproducible local validation.
+* Worker scaling benchmarks.
+* Numerical equivalence across worker counts.
+* Controlled memory consumption.
+* No persistent self-hosted runner exposed to untrusted public workflows.
+* Compatibility with the shared Local, Cloud and Hybrid build infrastructure.
+* Mandatory Music Production Mode protection on the MacBook.
+* Respect the owner’s $60 additional monthly GitHub Actions budget.
+
+Do not assume local machines are configured until confirmed.
+
+Consolidate unnecessary billable CI runs without reducing required acceptance coverage.
+
+8. Evidence and governance
+
+Preserve immutable evidence.
+
+Run final regression on committed source, not merely the working tree.
+
+Do not modify historical accepted evidence.
+
+Do not merge into main, promote configurations, create acceptance tags or integrate experimental DSP into product repositories without approval.
+
+9. Execution
+
+Proceed with the authorised workstreams in parallel.
+
+Submit the regenerated M2.2 acceptance baseline, M2.3 Stage B evidence, schema-3 proposal and updated parallel research findings at the next meaningful integration checkpoint.
+
+Claude implements. ChatGPT independently reviews. The owner retains final approval authority.
