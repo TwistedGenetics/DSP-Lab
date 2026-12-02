@@ -1,0 +1,158 @@
+DSP-LAB — Independent engineering checkpoint 18
+
+Continued accelerated parallel development
+
+Checkpoint 17 has been reviewed. GitHub Actions run 46881590286 has been independently confirmed as successful across Linux, Windows, macOS and cross-platform comparison.
+
+1. M2.2 bounded acceptance
+
+Recommend formal bounded engineering acceptance of baseline revision 2, subject to final manifest integrity verification and owner approval.
+
+Baseline commit:
+24f0de92deacfdaada02533f63b147bdf906277d
+
+Preserve:
+
+* Both proposed baseline revisions.
+* All historical evidence.
+* The original held-out results.
+* All nine frozen source hashes.
+* Production measurement-validity gate enforcement.
+* F-M2.2-C1 as an open, scope-restricted defect.
+* The minimum validated upper-frequency restriction of 2.5 kHz for deconvolved measurements.
+
+Do not promote configuration 7.0.0 or change the default configuration 4.0.0.
+
+Prepare the formal acceptance record for owner approval.
+
+2. M2.3 Stage B and Stage C
+
+Acknowledge the submitted Stage B evidence and the successful binding CI.
+
+Continue controlled Stage C implementation of aliasing identification.
+
+Preserve Stage A and Stage B evidence.
+
+Maintain candidate configuration 8.0.0 without promotion.
+
+Explicitly enforce LIM-101 restrictions concerning:
+
+* White-noise assumptions.
+* Coloured-noise covariance limitations.
+* Effective degrees of freedom.
+* Short measurement records.
+* Unresolved spectral components.
+* Detection and confidence interval limitations.
+
+Do not interpret withheld measurements as absent spectral components.
+
+Prepare Stage D research concurrently.
+
+3. Report schema 3
+
+Recommend the following decisions:
+
+* D1: Adopt schema 3.
+* D2: Reconsider treating an entirely skipped validation as PASS. Acceptance must not be granted when no applicable test has passed.
+* D3: Option A — exit 0 for measurement-only operations by default; exit 3 when evaluation is required but absent.
+* D4: Versioned activation with a new baseline revision.
+* D5: On-demand migration only.
+
+Prepare the controlled implementation and compatibility tests.
+
+Preserve historical schemas and evidence.
+
+Do not silently change existing baseline contracts.
+
+Require explicit evaluation for product acceptance and certification-related workflows.
+
+4. M2.4 resampling programme
+
+Continue preparation of controlled production implementation.
+
+Submit the complete AC-RS-1 to AC-RS-14 pre-registration package for independent mathematical review.
+
+Include sample sizes, statistical power, tolerances, conditioning bounds, reference independence, mutation coverage and reserved seed roots.
+
+Preserve the original failed research checks.
+
+Do not begin binding statistical evaluation before the criteria are approved.
+
+5. M2.5 nonlinear DSP
+
+Continue research and production specification preparation.
+
+The mechanism reported for the C2 failure is acknowledged. Preserve the original failed outcome.
+
+Investigate V1b without retrospectively changing its criterion.
+
+Submit the complete A1–A10 pre-registration package for independent review.
+
+6. M2.6 statistics
+
+Continue parallel development of reference methods and uncertainty analysis.
+
+Investigate:
+
+* Coloured-noise covariance.
+* Exact residual projection.
+* Non-coherent window selection.
+* Effective degrees of freedom.
+* Low-SNR interval validity.
+* Confidence interval coverage.
+* Detection under overlapping spectral components.
+
+Preserve the accepted M1 estimator.
+
+7. Additional workstreams
+
+Where capacity permits, begin bounded research and specification work for M2.7–M2.10.
+
+Do not divert resources from the critical production and acceptance path.
+
+No M3 production work is authorised.
+
+8. Local computing and Music Production Mode
+
+The owner’s MacBook is primarily a music production workstation.
+
+The DSP-Lab production guard must integrate with the shared Twisted Genetics build management infrastructure.
+
+Mandatory requirements:
+
+* Persistent Music Production Mode across restarts.
+* Manual permission before resuming local computing.
+* Safe stopping of managed workloads.
+* Preservation or requeuing of interrupted requests.
+* No changes to Ableton, Core Audio or interface drivers.
+* No overwriting production audio plugins.
+* No unnecessary background processes.
+* No persistent self-hosted runner exposed to public workflows.
+
+Detection of a running music application is supplementary protection, not a replacement for the persistent owner-controlled mode.
+
+Do not assume the owner’s computers have been configured.
+
+9. GitHub expenditure
+
+The owner has already configured a $60 additional monthly GitHub Actions budget with spending protection and email notifications.
+
+Continue tiered CI.
+
+Maintain full binding cross-platform validation.
+
+Distinguish estimated gross usage from actual account charges.
+
+Verify repository visibility without changing it. The previous owner direction was to retain public visibility.
+
+10. Governance
+
+Do not merge into main, promote configurations, create final acceptance tags or modify product repositories without owner approval.
+
+Preserve Heritage DSP Protection Policy.
+
+Continue accelerated parallel development.
+
+Submit the next meaningful integration checkpoint containing actual implementation and validation evidence.
+
+Claude implements. ChatGPT independently reviews. The owner retains final approval authority.
