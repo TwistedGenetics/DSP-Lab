@@ -163,3 +163,33 @@ Each needs a deterministic counterexample, or a statistical one whose false-dete
 - The hann weighting default is provisional (M2.6 window study).
 - The delta-method interval at low SNR is flagged, not corrected (Rice inversion later).
 - SB-3 depends on the M2.6 reference being integrated; if it is not, SB-3 is reported as not evaluable.
+
+## Amendment 1 (2026-12-02, committed before any evaluation)
+
+**Changed.** The resolution measure of §1 and SB-5: ρ_ij is now the **largest canonical correlation** between the coefficient vector of line i and that of line j under Σ. It is the largest singular value of L_i⁻¹ G_ij L_j⁻ᵀ, with G_ii = L_iL_iᵀ, where G = BBᵀ is the σ-free covariance structure. DC and Nyquist lines have one coefficient.
+
+**Original text (superseded, kept for the record).** "ρ_ij = the largest |correlation| between any coefficient of i and any coefficient of j under Σ."
+
+**Reason.** While the implementation was being tested on a grid of pair spacings, it became clear that the original definition does not measure what §1 intends.
+- For an interior pair, the cross-covariance block of (a_i, b_i) and (a_j, b_j) is approximately a scaled rotation.
+- A per-coefficient maximum takes one entry of that rotation. It therefore understates how dependent the two complex estimates are, and its value depends on the frame-origin convention: rotating each line's coefficients by its own phase 2π f n₀/fs changes it.
+- The canonical correlation is invariant to those rotations.
+- The grid was design-only: the quantity depends on the design matrix and weights alone, not on data or acceptance results.
+
+| Weighting | Spacing (bins) | Per-coefficient max | Canonical |
+|---|---|---|---|
+| rectangular | 0.1 | 0.936 | 0.984 |
+| rectangular | 0.2 | 0.757 | 0.936 |
+| rectangular | 0.5 | 0.637 | 0.637 |
+| hann | 0.2 | 0.776 | 0.958 |
+| hann | 0.5 | 0.763 | 0.763 |
+
+Under the original definition, a pair 0.2 bins apart, whose complex estimates are 0.94-correlated, would be reported as separately resolvable.
+
+**Unchanged:**
+- every threshold, including `max_line_correlation` = 0.9;
+- every other criterion;
+- the statistical study;
+- the seed derivation (root from the commit that first added this document, `57e74c7`).
+
+No statistic, lab case or study result existed when this amendment was committed. The M2.6 reference (`reference/estimators.line_correlation`) was re-briefed with the canonical definition and an origin-invariance test.
