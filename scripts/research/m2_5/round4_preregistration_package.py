@@ -329,6 +329,25 @@ def defect_d_nl_05() -> dict:
             "exposed_by_A1D": abs(b_act[3] - b_decl[3]) / tol3 >= 10}
 
 
+def reference_limited_counts(caps: list[dict]) -> dict:
+    """Lines whose a-priori reference bound (alpha_k + eps_ref, the closed form's distance from the sampled capture)
+    exceeds eps_rel |c_k| are `reference_limited` under the contract's round-3 P13 decision (never PASS). Counted per
+    fixture kind and plan, over lines with |c_k| > 0 (run 2 addition)."""
+    out = {}
+    for cap in caps:
+        kind = cap["fixture"].split(" ")[0] + " " + cap["plan"]
+        row = out.setdefault(kind, {"lines": 0, "reference_limited": 0, "max_alpha": 0.0})
+        for k, bk in enumerate(cap["b"]):
+            if bk == 0.0:
+                continue
+            row["lines"] += 1
+            bound = cap["alpha"][k] + cap["eps_ref"]
+            row["max_alpha"] = max(row["max_alpha"], cap["alpha"][k])
+            if bound > EPS_REL * abs(bk):
+                row["reference_limited"] += 1
+    return out
+
+
 # --------------------------------------------------------------------------------------------------------- A4 / A5 / A7
 def imd_margins() -> dict:
     out = {}
@@ -497,6 +516,10 @@ def main() -> None:
         "claim": "A1-A10 pre-registration package numbers, Revision 2 (proposal for review; nothing evaluated)",
         "roots": roots, "statistical_design": design,
         "deterministic_grid": det["counts"], "deterministic_mutation_margins": det["margins"],
+        "reference_limited_under_P13": reference_limited_counts(caps),
+        "run_history": ["run 1 (commit 60a57c0, result 88d8a7d): all values except reference_limited_under_P13",
+                        "run 2: adds reference_limited_under_P13 (the contract's round-3 P13 decision applied to the "
+                        "A1 grid); every run-1 value is unchanged (checked key by key)"],
         "defect_D_NL_05": defect_d_nl_05(), "imd": imd_margins(), "a5_truncation": a5_truncation(),
         "a7": a7_margins(), "statistical_mutants": statistical_mutants(), "reference_independence": import_scan(),
         "plans": {k: {"N": v[0], "c": v[1]} for k, v in PLANS.items()}, "phases_rad": PHASES,
