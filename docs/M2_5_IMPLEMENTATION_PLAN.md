@@ -941,3 +941,305 @@ Standards and measurement practice:
 
 Statistics and estimation: Rice 1944, Rife and Boorstyn 1974, Harris 1978, Kay 1993/1998, Clopper and Pearson 1934,
 Golub and Van Loan 2013, as in the M2.3 bibliography (`docs/M2_3_IMPLEMENTATION_PLAN.md` §15; not re-verified here).
+
+## Round 2 (review document 16)
+
+Status: **independent reference library and research only.** Authority: review document 16 §§7 and 10
+(`docs/governance/reviews/2026-12-01_16_M2_2_ACCEPTANCE_TRANSITION_M2_3_IMPLEMENTATION.txt`), contract C13 (the M2.5
+workstream owns `src/dsp_lab/reference/nonlinear.py`). M2.5 production measurement code is still **not** authorised:
+this round adds no `dsp_lab.analysis` or `dsp_lab.runner` code, no lab case and no configuration. Branch
+`research/m2.5-round2` from `1cef54d`; worktree `/home/claude/wt/m2.5-r2`. Labels as in round 1 (Established,
+Proposed, Verified here). Sections N1–N19 above are left as written; where this round supersedes one of them, the
+paragraph says so.
+
+### R2.1 `reference/nonlinear.py`: contents and exactness classes
+
+Conventions (module docstring; every function states units, phase convention and exactness):
+- drive x = A cos(θ + φ); output g(A cos u) = b₀ + Σ b_k cos ku, u = θ + φ;
+- line k: c_k = b_k e^{jkφ}, cosine phase, |c_k| peak (C3, C17); ψ_k = arg c_k − k arg c₁ is 0 or π for every output
+  of the module;
+- two-tone frequencies are exact `Fraction`s (C2); nothing is folded (folding is `reference/folding.py`, integration
+  authority);
+- imports: NumPy, the standard library and `dsp_lab.reference.analytic` (for the M1 `thd_ratio` and
+  `thdn_ratio_deterministic`, referenced rather than duplicated). No SciPy, no FFT, no analyser import.
+
+| Function | Content | Exactness (C10/C13) |
+|---|---|---|
+| `chebyshev_cosine_coefficients` | b₀…b_D of a polynomial g by the Chebyshev (binomial) expansion of cos^n, rational arithmetic | exact |
+| `chebyshev_t_power_coefficients` | power-basis coefficients of T_n (waveshaper fixtures) | exact |
+| `complex_amplitudes` | c_k = b_k e^{jkφ} (C3) | exact |
+| `clip_cosine_coefficients` | symmetric, asymmetric and one-sided hard clip, with DC shift; levels may lie on either side of zero | exact |
+| `clip_mean_square`, `clip_derivative_variation` | closed-form mean square (full-order THD, truncation power); total variation V of the derivative (V ≤ 4A) | exact |
+| `staircase_cosine_coefficients`, `staircase_mean_square`, `staircase_variation` | any staircase S(A cos u) by exact piecewise integration; jump class (1/k) | exact |
+| `uniform_quantiser_staircase` | mid-tread or mid-rise uniform quantiser, optional saturation (B-bit) | exact |
+| `coefficient_decay_bound` | \|b_k\| ≤ V/(πk²) (kink) or V/(πk) (jump) | certified bound |
+| `kink_trapezoid_error_bound` | L-point trapezoid error of a kink-class function: (V/π)Σ_m[(mL−k)⁻² + (mL+k)⁻²], finite sum plus integral tail, rounded outward | certified bound |
+| `bounded_variation_trapezoid_error_bound` | L-point trapezoid error of a jump-class function by Koksma's inequality, 2(V + 4kM)D*, D* = (½ + \|δ − ½\|)/L | certified bound |
+| `periodic_trapezoid_cosine_coefficients` | the rule itself (direct sums, exact argument reduction) | numerical rule (see Q2) |
+| `strip_halfwidth` | η = min_z acosh((\|z/A − 1\| + \|z/A + 1\|)/2), the Bernstein-ellipse parameter of the nearest singularity | exact |
+| `smooth_saturation_coefficients`, `tanh_saturation_coefficients` | analytic g (tanh, biased tanh, arctan, …) by the doubled periodic trapezoid with a `QuadratureRecord`: smoothness class, L sequence, successive differences, η and its source, tolerance, declared ε_ref | converged with record |
+| `two_tone_products` | every product (m₁, m₂) of a polynomial driven by two tones: exact `Fraction` frequency m₁f₁ + m₂f₂, exact coefficient, C3 amplitude | exact |
+| `harmonic_thd`, `harmonic_thdn` | limited-order THD and THD+N by the M1 definitions; DC excluded as in M1 | exact (given exact lines) |
+| `harmonic_tail_power`, `full_order_thd` | exact power above order K and full-order THD by Parseval from an exact mean square | exact |
+
+Design points:
+- **Near-peak accuracy.** As a clip or threshold level approaches the peak, arccos(c/A) loses relative accuracy and
+  the pulse formula cancels. The crossing angle uses t = 2 asin(√((A − c)/(2A))), and the pulse terms switch to
+  cancellation-free power series for small t (Verified here: relative agreement ≤ 1e-11 with a cancellation-free
+  quadrature at c/A = 1 − 10⁻⁴, 1 − 10⁻⁸ and 1 − 10⁻¹²).
+- **No alias-sum bound for jumps.** The 1/k decay makes Σ\|b_{mL±k}\| diverge, so the jump class uses Koksma's
+  inequality, O(1/L), instead.
+- **Two-tone labels.** Each conjugate pair is listed once, as the positive-frequency member, or, at frequency 0,
+  the member with m₁ > 0 (or m₁ = 0 and m₂ > 0). At frequency 0 the realised DC contribution is Re{c}. Labels that
+  share a frequency are not merged: they add as complex numbers (C3, C16), which is a collision decision for the
+  caller or `folding.py`.
+- **THD+N** excludes DC, as M1 does (M1 fits and removes DC). Folding is not applied: these are values of the
+  continuous-time output.
+- **Analytic convergence criterion.** The doubling stops when the successive difference D ≤ tolerance and
+  e^{−ηL/2} ≤ ½ (when η is known). Under the geometric model D then bounds the error of the finer grid. The
+  declared accuracy is ε_ref = D + 8 eps max\|y\|. This is "converged with record", not certified. The record type is
+  local and provisional until `reference/convergence.py` exists (Q1).
+
+### R2.2 Tests (`tests/analytic/test_reference_nonlinear.py`)
+
+- **Command:** `OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q tests/analytic/test_reference_nonlinear.py`.
+- **Environment:** CPython 3.13.18, NumPy 2.5.3, SciPy 1.18.1, pytest 9.1.1, Linux x86_64, on the shared 2-CPU
+  machine.
+- **Result:** 49 test functions, **102 items, 102 passed**, in 0.67–1.07 s over three runs. Together with
+  `test_reference_independence.py`: 105 passed in 1.18–1.75 s. The full suite was not run (instruction).
+
+| Function | Unit (closed form) | Boundary | Second, distinct computation |
+|---|---|---|---|
+| Chebyshev | cubic and quadratic closed forms; T₅ at A = ½ gives (15/16, −15/32, 1/32); T_n at A = 1 gives the pure n-th harmonic, n ≤ 9 (rational equality) | degree 0 and 1; A = 0; negative A; trailing zeros; float inputs exact | direct DFT of one sampled period, P = 2·deg + 1 and 64, exact phase reduction, 5 polynomials × 4 amplitudes × 3 phases (per line, rtol 1e-12); NumPy `poly2cheb` (rtol 1e-13); `cheb2poly` for T_n; P = 2·deg shown to fail |
+| hard clip | half-wave rectifier series; symmetric compact formula; square-wave limit | c ≥ A (identity, exactly); A = 0; levels meeting (constant); max_order 0 and 1; invalid levels | adaptive quadrature split at the kinks, 8 configurations, k ≤ 41 (rtol 1e-9, floor 1e-14·A); Parseval with the tail bound, K = 2000; closed-form mean square against quadrature (1e-12); V against a sampled total variation; trapezoid within the certified bound at L = 64…4096, two offsets |
+| staircase | 3-level mid-tread and 2-level square wave by hand | drive below the first threshold; A = 0 on a threshold (half-jump, C14); threshold at the peak; saturation | piecewise quadrature (rtol 1e-9); sampled DFT within the Koksma bound at L = 256, 2048 and 16384; Parseval tail ≤ V²/(2π²K); \|b_k\| ≤ V/(πk), k ≤ 3000 |
+| smooth saturation | odd symmetry (DC and even orders < 1e-15) | A = 0; k = 1; non-convergence raises `ReferenceNotConverged` (code `REFERENCE_NOT_CONVERGED`) | quadrature, k ≤ 31, tanh at dA = 0.5, 2, 8, arctan at d = 0.5, 2, 8, biased tanh; decay rate against η (below) |
+| two-tone | nine cubic closed forms (rational equality) | degree 0 and 1; A₁ = A₂ = 0; float frequency rejected (C2); order filter | direct DFT of a coherent frame (N = 256, bins 4 and 19, collision-free to order 5, checked in integers): per line, nothing outside the predicted bins (< 1e-15); exact repeated convolution of the Laurent polynomial (rational equality, every label); A₂ = 0 reproduces Chebyshev; f₂ = 2f₁ coincidences, including frequency 0, summed per bin against the DFT |
+| THD, THD+N | cubic THD exactly; equal to `analytic.thd_ratio` and `thdn_ratio_deterministic` | no fundamental; linear (THD 0); band limit K = 2 | THD from a sampled period's DFT; full-order clip and quantiser THD against quadrature-only values (rel 1e-10 and 1e-9); limited-order THD converges to the full-order value from below |
+
+**Verified here (η).** The geometric-rate estimate is verified by fitting the decay of independently computed
+coefficients (FFT of 16384 samples, in the test only):
+- tanh(dx): simple poles, \|b_k\| ~ e^{−ηk}. Rates fitted over the upper half of the orders above the rounding
+  floor agree with asinh(π/(2dA)) within 1e-5 (measured ≤ 2.4e-7). A fit from k = 5 is biased by the next pole pair,
+  asinh(3π/(2dA)): 9.9e-4 at dA = 8;
+- arctan(dx): logarithmic branch points, \|b_k\| ~ e^{−ηk}/k. The k-weighted fit agrees with asinh(1/(dA)) within
+  1e-5 (measured ≤ 1.1e-7);
+- biased tanh: η equals \|Im arccos(z/A)\| computed by `cmath` (a second formula) to 1e-12.
+
+**P6.** Successive differences understate the hard-clip error, while the a-priori bound holds. With the test's own
+parameters and k ≤ 15:
+
+| Configuration | grid | true error of b(L) | successive difference | ratio | certified bound (max over k) |
+|---|---|---|---|---|---|
+| symmetric c = 0.9 | offset 0, L = 512 → 1024 | 8.70e-7 | 1.90e-7 | **4.57** | 4.00e-6 |
+| one-sided c₊ = 0.3 | offset ½, L = 2048 → 4096 | 3.89e-8 | 6.60e-9 | **5.89** | 2.50e-7 |
+
+Round 1 saw ratios up to 2.20. By contrast, for tanh the error of the finer grid stays below the final successive
+difference (tested at dA = 0.5, 2, 8).
+
+**Mutation tests in the test file** (`monkeypatch`; each also checks that the unmutated formula passes the same
+check):
+
+| # | Mutation | Caught by |
+|---|---|---|
+| 1 | wrong Chebyshev coefficient (C(3, 1) + 1) | direct DFT; NumPy `poly2cheb` |
+| 2 | missing Chebyshev DC term | DFT bin 0 |
+| 3 | sign error in asymmetric clipping ((−1)^k → +1) | quadrature, per line |
+| 4 | missing clip DC term | quadrature at k = 0 (asymmetric and one-sided) |
+| 5 | missing multinomial factor | direct DFT; repeated convolution |
+| 6 | quantiser threshold sign lost | quadrature |
+| 7 | trapezoid factor 2 lost (k ≥ 1) | quadrature (tanh) |
+| 8 | M1 THD+N with A² instead of A²/2 | time-domain residual power by quadrature |
+
+The P6 test (record accepted on successive differences for a kink) and the P = 2·deg sampling test show the checks
+can fail.
+
+**Source-level mutants** (`scripts/research/m2_5/round2_reference_mutants.py`, results in
+`results/research/m2_5/round2_reference_mutants.json`; about 16 s). Each mutant is a copy of `src/` with one formula
+changed, run against the unmodified test file:
+- control (unmutated): 102 passed;
+- **10 of 10 killed**: wrong Chebyshev coefficient (14 failures); missing Chebyshev DC (7); missing clip DC (15);
+  asymmetric-clip sign (22); missing multinomial factor (9); missing IMD factor 2 (10); quantiser threshold sign
+  (14); trapezoid factor 2 (17); tanh η without the factor 2 (4); clip variation 4A → 2A (7).
+
+The runs use `-c /dev/null -W error`, because the project's `pythonpath = ["src"]` would otherwise put the unmutated
+source first. A first attempt without this flag passed every mutant, which was spurious. A mutation harness for this
+repository must isolate `sys.path` in this way.
+
+### R2.3 Sweep investigation: the k = 2 deficit (open item 8, N18.8)
+
+Script `scripts/research/m2_5/round2_sweep_k2.py`, results `results/research/m2_5/round2_sweep_k2.json` (about 15 s).
+
+**Hypothesis (formed from exploratory scratch runs before the script; the scratch runs were not kept).** The
+deconvolution divides by X(f), the spectrum of the stimulus truncated at T, whose instantaneous frequency there is
+f_T. X carries the end-truncation term
+E(f) = e^{−j2πfT}/(j4π)·[e^{jφ_T}/(f_T − f) + e^{−jφ_T}/(f_T + f)].
+The harmonic copy of order j is the stimulus trajectory shifted by L ln j and continues to j·f_T, so it does not share
+this truncation. Order j therefore leaves a chirped echo at τ = T − t_X(f) − L ln j. At the analysis point of a
+**lower** order k < j, this echo is read at f* = f_T·k/j, with the stationary-phase level
+leak(k, j) = w(f*)\|E(f*)\|/\|X_s(f*)\|·√(f*/L)/∫w df, where \|X_s\| = ½√(L/f).
+Order 1 is the stimulus itself, so it leaks nowhere.
+
+**Results.**
+- **E0, reproduction.** V4's function reproduces the round-1 JSON exactly (difference 0). The generalised procedure
+  agrees with V4 to 1.2e-16.
+- **E1, linearity decomposition.** Unit components at τ_k = −L ln k, orders 1–4:
+  - leakage only from higher into lower orders: upper triangle 6.9e-5 to 3.3e-4; lower triangle ≤ 8.9e-7;
+  - sine-type self-responses ≤ 6.6e-7, cosine-type self-responses ≤ 1.25e-6;
+  - sine- and cosine-type components leak equally (ratio 0.9991–1.0018). **This refutes the round-1 onset-step
+    hypothesis as the cause of the k = 2 deficit;**
+  - the DC rectangle's response ≤ 5.8e-6 over orders 1–5, which agrees with the round-1 ad-hoc check.
+- **E2, model.** Measured/predicted = 0.924–0.952 for the five flat-band entries, 0.962 in the taper (k = 3, j = 4),
+  and 0.931–0.956 along the j = 3 time profile around τ₂. For V4's cubic, point τ₂ receives the order-3 echo at
+  f* = 2.67 kHz: 3.26e-4 of the order-3 level, which is 3.3e-4 relative to k = 2 because \|a₃/4\| = \|a₂/2\|.
+  V4's procedure evaluates at the searched peak rather than at τ₂, and reports 5.6e-4. With a₃ = 0 it reports
+  6.6e-7, so the whole deficit follows order 3. The step from 3.3e-4 at τ₂ to 5.6e-4 at the searched peak was not
+  analysed separately.
+- **E3, interventions** (V4 procedure, peak search included; relative gain error per order):
+
+| Case | k = 1 | k = 2 | k = 3 | k = 4 |
+|---|---|---|---|---|
+| baseline (V4) | 7.9e-6 | **5.6e-4** | 1.1e-6 | — |
+| a₃ = 0 (no order above 2) | 9.0e-6 | **6.6e-7** | (absolute 2.1e-8) | — |
+| quartic a₄ = 0.2 added | 2.5e-5 | 1.9e-4 | **9.6e-5** | 1.6e-6 |
+| f₂ = 8 kHz, band fixed at 160 Hz–3.2 kHz | 4.5e-6 | **3.3e-7** | 3.6e-7 | — |
+| raised-cosine fade above 3.4 kHz (out of band) | 2.1e-10 | **1.0e-7** | 2.8e-8 | — |
+| control: DC term removed | 7.9e-6 | 5.6e-4 | 2.6e-6 | — |
+| control: FFT length ×2; regularisation ×1e-3 and ×1e3 | 7.9e-6 | 5.6e-4 | 1.1e-6 | — |
+| control: not synchronised (f₁L = 17.37) | 6.8e-6 | 4.3e-4 | 1.3e-6 | — |
+
+  With the fade, the upper-triangle leakage falls from 3.3e-4 to 7.9e-9; peak-time errors fall to ≤ 3.6e-7 samples
+  and phase errors to ≤ 1.1e-7 rad.
+
+**Decision.** The script fixed criteria C1–C6 before its first run, after the exploratory runs; the factors are
+generous, not fitted. Two criteria failed in run 1:
+- **C1** (reproduction within 1e-12) failed at 4.8e-11, because the generalised procedure used Horner's rule where V4
+  uses explicit powers. The procedure was corrected to V4's operation order, which its docstring already claimed. The
+  threshold was not changed, and C1 then passed (1.2e-16).
+- **C2** failed and **still fails.** The cosine-type order-4 self-response is 1.25e-6 against a 1e-6 threshold. The
+  threshold is reported, not relaxed. A post-hoc check (E5, labelled, not part of the decision) shows:
+  - raising the lower band edge from 160 to 200 Hz lowers that cell to 6.5e-7, after which it stays at about 6.5–7e-7;
+  - the sine-type order 4 falls 7×.
+
+  The cause of that cell is not established. A candidate is the onset step of an isolated cosine-type component,
+  which a polynomial's output does not contain because its DC step cancels it.
+- Every other criterion passed. That includes every criterion aimed at the k = 2 mechanism: C1, C3, C4, C5a–d (each
+  intervention ≥ 10× in the predicted direction: 860×, 86×, 1690× and 5400×), and C6 (controls within 10 %; the
+  observed changes were < 0.03 %).
+
+**Conclusion.** Under the pre-set rule (all criteria) the cause is **not formally established**, because C2 failed on
+a cell outside the k = 2 mechanism. In substance, every test aimed at the k = 2 deficit supports one mechanism:
+leakage of the higher harmonic responses through the stimulus's end truncation. That mechanism is not specific to
+even orders or to the cosine-type onset. The decision on the C2 deviation is the reviewer's.
+
+This round's result replaces the hypothesis in N3.5 "Open (k = 2)" and in the N16 sweep limitation. N18.8 is answered
+as above.
+
+**Consequences for N5.8** (Proposed, not yet adopted):
+1. The synchronised-sweep generator fades the stimulus out with a raised cosine above the analysis band's upper edge
+   (E3: k = 2 error 1.0e-7). `exponential_sweep` stays unchanged, and the faded sweep is a new function.
+2. A plan check bounds the leakage. For each analysed order k and each present order j > k:
+   leak(k, j)·\|b_j\|/\|b_k\|. This uses the stationary-phase formula above, which was verified within 8 % in the flat
+   band. With the fade, an empirical bound replaces it.
+3. Every analysed order k must have a complete in-band trajectory, k·f₁ ≤ band lower edge. This is an observation:
+   order 5, whose copy starts at 200 Hz inside the taper, showed self-error 9.9e-5 and lower-triangle entries up to
+   1.2e-5. It has not been tested further.
+4. The round-1 N6 tolerances (peak 0.01 sample, gain 1e-3) were set with the k = 2 deficit included. They can be
+   tightened only through owner approval and pre-registration.
+
+### R2.4 Proposed production module boundary and acceptance specification (M2.5; for review, not authorised)
+
+**Principle.** Each production analyser computes from captured samples. Its expected values come only from
+`reference/nonlinear.py` (plus `folding.py`, `kernels.py` and `series.py` where relevant), and the two use different
+derivations:
+- production uses coherent DFT and least-squares line estimates through M2.3 `analysis/lines.py`;
+- the reference uses closed forms, exact rationals, and records or bounds.
+
+`analysis` never imports `reference` (C13). M1 `distortion.harmonic-ls` rev 1 stays unchanged. Order of work, by
+review document 16 §10:
+
+| # | Production module (proposed) | Capability | Reference used in its acceptance | Depends on |
+|---|---|---|---|---|
+| 1 | `analysis/nonlinear_lines.py` | harmonic amplitude and phase per order with CI; ψ_k (C17); THD (limited order, and full order with the tail estimate); THD+N with noise separation (N5.3) | `chebyshev_cosine_coefficients`, `clip_*`, `staircase_*`, `tanh_saturation_coefficients`, `harmonic_thd`, `harmonic_thdn`, `full_order_thd`, `harmonic_tail_power` | M2.3 `lines.py`, `folding.py` |
+| 2 | `analysis/imd.py` | two-tone products per (m₁, m₂) with CI and status; named aggregates (N5.2, Proposed definitions, no standard claim) | `two_tone_products`; folds by `reference/folding.py` | 1; M2.3 fold calculator (integer combinations, C2/P5) |
+| 3 | `analysis/static_curve.py` | static transfer curve (harmonic inversion and direct trajectory, N5.4); gain compression G(A) = c₁(A)/A relative to the small-signal gain, with the 1 dB point; clip levels c₊ and c₋; knee; DC shift against level; smoothness class from the decay | b₁(A) from the references at every level; truncation by `harmonic_tail_power`, or Σ_{k>K} V/(πk²) ≤ V/(πK) for kinks | 1; the memory tests (N5.6) as preconditions |
+| 4 | `analysis/nonlinear_character.py` | clipping, saturation and waveshaping characterisation: parametric clip fit, tanh-type drive and bias fit, Chebyshev waveshaper purity against level | the same closed forms and records as row 3 | 3 |
+| 5 | `analysis/antialias_props.py` | oversampling and ADAA as measured properties (N5.9): small-signal linear response, latency, in-band deviation after the linear model, folded residual (M2.3) | unfolded lines (this module) × declared filter (`kernels.py`); ADAA1 linear response e^{−jω/2}cos(ω/2) (a round-3 reference addition, Q7) | M2.3; M2.4 kernels |
+| later | `analysis/bla.py`, `analysis/sweep_harmonics.py` | BLA (N5.5); synchronised-sweep separation (N5.8 with R2.3's rules) | finite-F BLA (cubic only, N18.9); sweep identities (V4) | 1 |
+
+**Acceptance specification** (Proposed; each item pre-registered before calibration, as in N6 and N15):
+
+| Item | Fixture (truth) | Criterion |
+|---|---|---|
+| A1 lines, noise-free | F-NL-01…05 coherent (exact or converged) | per line (P13): \|ĉ_k − c_k\| ≤ 1e-9\|c_k\| + 1e-13\|c₁\|; ψ_k within 1e-9 rad of 0 or π. The reference error stays ≥ 10× below the tolerance (C10): exact classes to rounding; converged ε_ref ≤ 1e-14 recorded |
+| A2 THD, THD+N, noise-free | the same | relative error ≤ 1e-9 against `harmonic_thd`/`harmonic_thdn` at the stated K. Full-order values are labelled as estimates unless the tail is reference-known |
+| A3 THD+N with noise | the same, plus noise of known σ | interval coverage 95 % within the CP interval; the noise-subtracted value is valid only above its upper bound (N5.3) |
+| A4 IMD | `two_tone_products` plans, collision-free and colliding (19/20 kHz at 48 kHz) | every product found with the correct (m₁, m₂), order and status; coverage 95 %; collisions 100 % `collision_unresolved`, 0 attributions |
+| A5 static curve and compression | polynomial, clip and tanh level sweeps | noise-free: max\|ĝ − g\| over \|x\| ≤ 0.95A ≤ truncation bound + 1e-9; compression curve per level within A1; 1 dB point within its CI (CI coverage 95 %) |
+| A6 clipping and saturation parameters | D-NL-01/02 (asymmetric declared symmetric; clip level 0.45 vs 0.5) | c₊, c₋ and bias CIs cover the truth at 95 %; both defects exposed |
+| A7 oversampling and ADAA | F-NL-08/09; D-NL-03/04/06 | linear response within 1e-9 of the declared H; latency exact; the folded residual is handed to M2.3, with no distortion claim |
+| A8 negative controls | linear, delay, leakage, LFO, impure stimulus | one-sided CP upper bound < 1 % per family (n ≥ 299); no nonlinear claim |
+| A9 mutations | N10 list plus R2.2 | every mutation exposed or justified at contract level |
+| A10 regression | M1, M2.1, M2.2 (and M2.3, if accepted) | results and default configuration unchanged; three-platform outcome equality on archived inputs |
+
+**Intentional distortion versus defects** (Heritage DSP Protection Policy; review document 16 §13). Every module
+above stops at measurement and interpretation:
+- values, uncertainty, smoothness class, clip levels, ψ_k, and memory or time-variance statuses.
+
+It never issues a verdict. The profile layer (shared with M2.3) evaluates:
+- P1 sets upper bounds on unintended products;
+- P2 and P3 compare quantisation and clipping with the documented model and its approved baseline;
+- P4 compares the measured curve or spectrum with the designer's intended one.
+
+A quantiser's lines, a character clip or a tanh drive are "intentional DSP characteristic" findings when they match
+the declared model. A deviation from the declared model is a defect candidate. The fade and band rules of R2.3 apply
+to the laboratory stimulus, never to a device. No oversampling, ADAA or bit-depth change is recommended for a
+protected engine.
+
+### R2.5 Open contract questions (for the integration authority)
+
+- **Q1.** The local `QuadratureRecord`, provisional until `reference/convergence.py` exists. Should its fields (rule,
+  smoothness class, parameter and values, successive differences, η and source, tolerance, ε_ref) form the shared
+  record, or should this module migrate to the shared type?
+- **Q2.** C13 names three exactness classes. The trapezoid rule itself is labelled "numerical rule": it is not a
+  reference value, and its error is a certified bound or a record. Should this fourth label be accepted, or should the
+  rule become private?
+- **Q3.** `ReferenceNotConverged` is local to this module and carries the shared code `REFERENCE_NOT_CONVERGED` (C9,
+  P1). `errors.py` was not edited. Should there be one shared exception type?
+- **Q4.** Two-tone labels: one representative per conjugate pair, and frequency-0 labels kept with Re{c} realised.
+  Coincident labels are never merged inside the reference. Does this match the input that `folding.py` expects for
+  coherent collision summation?
+- **Q5.** `reference/nonlinear.py` imports `reference/analytic.py` (the M1 THD definitions). This is permitted by the
+  independence test, but it is a dependency inside the reference library. Please confirm it.
+- **Q6.** Floors in per-line checks (P13): tests use a relative tolerance plus an absolute floor at the rounding or
+  quadrature level, stated per check. Should the floor rule become part of P13?
+- **Q7.** Round-3 reference additions:
+  - ADAA1 linear response and polynomial kernel (V8);
+  - the leakage bound of R2.3 as a sweep-plan reference;
+  - the finite-F BLA for quintics (N18.9).
+- **Q8.** `docs/TEST_INVENTORY.md` is generated and was not edited. The integration authority regenerates it.
+
+### R2.6 Record of this round
+
+- **Commands** (from the worktree root):
+  - `OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q tests/analytic/test_reference_nonlinear.py`;
+  - `OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_5/round2_sweep_k2.py`;
+  - `OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_5/round2_reference_mutants.py`.
+
+  Each JSON records interpreter, library versions, platform, commit, dirty flag, command and thread settings.
+- **Failed or repeated work:**
+  - a mid-rise quantiser level off by one step, found by review before the first test run;
+  - the first test run had 4 failures:
+    - a quadrature floor (2e-15) below quad's own error on an exactly zero arctan line;
+    - a sampled-variation check that ignored its O(h) error;
+    - the "levels meet" boundary, which returned 0.30000000000000004 and is now exactly constant;
+    - a hand-formula floor below the rounding of sin(kt).
+
+    Three of these were test-side tolerances, set afterwards from the cross-check's own accuracy; one was a
+    reference change (exact constant output);
+  - SciPy quadrature at epsabs 1e-14 raised IntegrationWarnings, so the tolerances became 1e-13/1e-12 (no warnings,
+    verified by a test);
+  - the first mutant run was shadowed by the project `pythonpath` (R2.2);
+  - the sweep script needed three runs: a division by zero for an absent order, then C1 and C2 as above.
+- **Not measured:** active agent effort and integration overhead. Only the test and script run times above were
+  measured, on the shared 2-CPU machine (load average about 1.3 during the runs).
