@@ -35,6 +35,12 @@ periodic modes) and adds measurements.secondary_paths with every arrival's
 observation, estimate, interpretation, physical-cause status and trust, the
 ringing characterisation, the noise model and the thresholds; the model,
 residual and threshold arrays are saved beside the other arrays.
+Review document 16: the analysis runs only through
+dsp_lab.runner.secondary_acceptance, which applies the measurement-validity
+gate. measurements.secondary_paths holds the raw observations (research
+access); measurements.secondary_paths_validity states the validity, the
+permitted and withheld claims and the scope; estimates the gate withholds carry
+no metric value; the gate statement is the first note.
 ``--declared-path NAME=DELAY[:TOL]`` declares an expected parallel path.
 """
 
@@ -49,9 +55,10 @@ from typing import Any
 import numpy as np
 
 from dsp_lab import errors
-from dsp_lab.analysis import impulse, linearity, secondary, transfer
+from dsp_lab.analysis import impulse, linearity, transfer
 from dsp_lab.errors import MeasurementError
 from dsp_lab.io import AudioFile
+from dsp_lab.runner import secondary_acceptance
 from dsp_lab.runner.analyse import _record, metric
 
 MODES = ("aperiodic", "periodic", "cross-spectral", "impulse")
@@ -132,22 +139,6 @@ def check_supported(mode: str, supplied: dict[str, Any]) -> None:
         if isinstance(per, bool) or not isinstance(per, (int, np.integer)) or per < 2:
             raise MeasurementError(errors.BAD_ARGUMENT, f"--period {per!r} is not a valid period: it must be an "
                                    "integer number of samples >= 2", period=per)
-
-
-def _secondary_note(an: secondary.SecondaryPathAnalysis) -> str:
-    if an.status != "assessed":
-        return "Secondary paths: not assessable (" + "; ".join(an.trust.get("reasons", [])) + ")."
-    parts = []
-    for a in an.arrivals:
-        c = a["interpretation"]["class"]
-        if c in (secondary.SECONDARY, secondary.AMBIGUOUS):
-            e = a["estimate"]
-            parts.append(f"{c.replace('_', ' ')} at {e['delay_samples']:+.3f} samples, {e['level_db_re_main']:.1f} dB "
-                         f"re main ({'trusted' if a['trust']['trusted'] else 'diagnostic only'})")
-    head = ("Secondary paths: " + ("; ".join(parts[:8]) + (" ..." if len(parts) > 8 else "") if parts else
-                                  "no secondary arrival above the detection threshold"))
-    return head + (". The physical cause of an arrival is not established from one measurement (echo, reflection "
-                   "and delayed parallel path give the same impulse response).")
 
 
 def _stimulus(mode: str, x: np.ndarray, period: int | None, capture_len: int) -> np.ndarray:
@@ -241,7 +232,7 @@ def analyse_transfer(stim: AudioFile, cap: AudioFile, *, mode: str = "aperiodic"
             provenance["level"] = {"stimulus_file_sha256": level_stimulus.file_sha256,
                                    "capture_file_sha256": level_capture.file_sha256}
         ir = None
-        sp_note = None
+        sp_notes: list[str] = []
         if mode == "impulse":
             ir = impulse.direct_impulse(x, y, fs, capture_fs=cfs, noise=nz)
         elif mode in ("aperiodic", "periodic"):
@@ -341,36 +332,28 @@ def analyse_transfer(stim: AudioFile, cap: AudioFile, *, mode: str = "aperiodic"
                 ms.append(metric("ir_trust_floor", "signal units", dg["invalid_bin_contribution_max_abs"], MI, RI))
             extra["impulse_response"] = ir.summary()
             if secondary_paths:
-                an = secondary.analyse(ir, est if mode != "impulse" else None, noise=nz if mode == "impulse" else None,
-                                       declared_paths=declared_paths,
-                                       time_variance_detected=True if assessment.diagnostic_only else None)
-                MS, RS = secondary.METHOD_ID, secondary.METHOD_REVISION
-                summ = an.summary()
-                cc = summ["class_counts"]
-                trusted = [a for a in an.detections() if a["trust"]["trusted"]]
-                ms += [metric("secondary_paths_status", "", an.status, MS, RS),
-                       metric("secondary_arrivals", "arrivals", cc[secondary.SECONDARY], MS, RS),
-                       metric("secondary_arrivals_trusted", "arrivals", len(trusted), MS, RS),
-                       metric("ambiguous_arrivals", "arrivals", cc[secondary.AMBIGUOUS], MS, RS),
-                       metric("reconstruction_artifacts", "features", cc[secondary.ARTIFACT], MS, RS)]
+                # Review document 16 section 19 step 2: the analysis runs only through the sanctioned acceptance
+                # entry point, which applies the measurement-validity gate; the raw summary stays in the report,
+                # labelled as observations, and the gate record states which claims the measurement supports.
+                res = secondary_acceptance.analyse_and_gate(
+                    ir, est if mode != "impulse" else None, noise=nz if mode == "impulse" else None,
+                    declared_paths=declared_paths, time_variance_detected=True if assessment.diagnostic_only else None)
+                an = res.analysis
+                ms += secondary_acceptance.metrics(res, metric)
                 if an.main is not None:
-                    st = max((a for a in an.detections()), key=lambda a: abs(a["estimate"]["amplitude_rel"]),
-                             default=None)
-                    ms.append(metric("strongest_secondary_arrival_db_re_main", "dB",
-                                     st["estimate"]["level_db_re_main"] if st else None, MS, RS))
-                    ms.append(metric("strongest_secondary_arrival_delay_samples", "samples",
-                                     st["estimate"]["delay_samples"] if st else None, MS, RS))
                     for name, arr in (("model", an.model), ("residual", an.residual), ("threshold", an.threshold)):
                         _save(out, stem, f"secondary_{name}", arr, listing,
-                              content=f"secondary-path analysis {name} on the analysis buffer", **tag)
-                extra["secondary_paths"] = summ
-                sp_note = _secondary_note(an)
+                              content=f"secondary-path analysis {name} on the analysis buffer (raw observation)",
+                              **tag)
+                extra["secondary_paths"] = {**an.summary(), "content": secondary_acceptance.RAW_LABEL}
+                extra["secondary_paths_validity"] = res.record()
+                sp_notes = secondary_acceptance.notes(res)
         ms += [metric("applicability", "", assessment.classification, linearity.METHOD_ID, linearity.METHOD_REVISION),
                metric("result_interpretation", "", interp, linearity.METHOD_ID, linearity.METHOD_REVISION),
                metric("diagnostic_only", "", diag_only, linearity.METHOD_ID, linearity.METHOD_REVISION)]
         extra["applicability"] = {**assessment.to_dict(), "evidence_provenance": provenance}
         extra["settings"] = {"supplied": supplied, "applied": applied}
-        notes = [assessment.statement] + ([sp_note] if sp_note else [])
+        notes = ([sp_notes[0]] if sp_notes else []) + [assessment.statement] + sp_notes[1:]
         if diag_only:
             notes.insert(0, "DIAGNOSTIC ONLY: the device is time-varying; H, phase, group delay and impulse "
                             "response describe this capture only and are not a transfer function of the device.")

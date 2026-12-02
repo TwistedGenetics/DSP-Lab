@@ -64,7 +64,10 @@ def _print_summary(report: dict[str, Any]) -> None:
                 print(f"    {c['verdict']}: {c['metric']} - {c['reason']}")
     s = report["summary"]
     counts = ", ".join(f"{k}={v}" for k, v in s["counts"].items() if v)
-    print(f"\nOverall: {s['overall']} ({counts}; total={s['total']}) exit={s['exit_code']}")
+    from dsp_lab.reporting.report import overall_label
+    label = overall_label(s)
+    shown = label if label == s["overall"] else f"{label}: no check evaluated (measurement only)"
+    print(f"\nOverall: {shown} ({counts}; total={s['total']}) exit={s['exit_code']}")
 
 
 # ---------------------------------------------------------------- commands

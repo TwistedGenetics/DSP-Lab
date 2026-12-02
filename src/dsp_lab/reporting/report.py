@@ -255,6 +255,17 @@ def summarize(results: list[dict[str, Any]]) -> dict[str, Any]:
     return {"total": len(results), "counts": counts, "overall": overall, "exit_code": code}
 
 
+def overall_label(summary: dict[str, Any]) -> str:
+    """Display label of a report summary (review document 16, gate enforcement in report generation). The JSON field
+    ``overall`` is constrained to PASS/FAIL/ERROR by schema dsp-lab.report/2 and keeps its value; a report in which
+    no check was evaluated (every record NOT_EVALUATED, a measurement only) is displayed as such, never as PASS."""
+    counts = summary.get("counts", {}) if isinstance(summary.get("counts"), dict) else {}
+    evaluated = sum(int(counts.get(v, 0) or 0) for v in policy.VERDICTS)
+    if summary.get("overall") == policy.PASS and evaluated == 0 and int(counts.get("NOT_EVALUATED", 0) or 0) > 0:
+        return "NOT_EVALUATED"
+    return str(summary.get("overall", policy.ERROR))
+
+
 def reproduction_command(argv: list[str] | None = None) -> str:
     """Command that reproduces the run. The measurement configuration version is
     made explicit (--config X.Y.Z) when it came from the built-in default, so

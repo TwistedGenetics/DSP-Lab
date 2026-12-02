@@ -323,7 +323,9 @@ def test_cli_secondary_paths_reports_arrivals_declarations_and_arrays(tmp_path):
     assert sorted(round(a["estimate"]["delay_samples"]) for a in sp["arrivals"]) == [-200, 37]
     names = {a["name"] for a in r["measurements"]["artifacts"]}
     assert {"secondary_model", "secondary_residual", "secondary_threshold"} <= names
-    assert any("Secondary paths:" in n for n in r["notes"])
+    assert any(n.startswith("Secondary paths observed:") for n in r["notes"])
+    assert r["notes"][0].startswith("SECONDARY PATHS")          # the gate statement comes first (review document 16)
+    assert r["measurements"]["secondary_paths_validity"]["gate_revision"] == 1
 
 
 @pytest.mark.parametrize("extra,code_expected", [

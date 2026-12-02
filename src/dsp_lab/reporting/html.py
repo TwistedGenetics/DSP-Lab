@@ -12,6 +12,8 @@ import json
 import math
 from typing import Any
 
+from dsp_lab.reporting.report import overall_label
+
 STATUS = {
     "PASS": ("#0aac23", "✓", "#ffffff"),
     "FAIL": ("#dc3c3d", "✗", "#ffffff"),
@@ -199,11 +201,40 @@ def _metrics_table(metrics: list[dict[str, Any]]) -> str:
             extra.append(f"band: {m['bandwidth_hz'][0]:g}–{m['bandwidth_hz'][1]:g} Hz")
         if m.get("reference_level"):
             extra.append(f"ref: {m['reference_level']}")
+        if m.get("claim"):
+            extra.append(f"claim: {m['claim']}")
+        if m.get("withheld_by"):
+            extra.append("withheld by " + ", ".join(map(str, m["withheld_by"])))
+        if m.get("value_status") == "withheld" and m.get("raw_value") is not None:
+            extra.append(f"observed {m['raw_value']} (not accepted)")
         rows.append(f"<tr><td>{esc(m.get('metric'))}</td><td class='num'>{fmt_value(m)}</td><td>{esc(m.get('unit'))}</td>"
                     f"<td class='sub'>{esc(m.get('method'))} r{esc(m.get('method_revision'))}"
                     f"{'; ' + esc('; '.join(extra)) if extra else ''}</td></tr>")
     return ("<table><tr><th>Metric</th><th>Value</th><th>Unit</th><th>Method / conditions</th></tr>"
             + "".join(rows) + "</table>")
+
+
+def _secondary_validity(r: dict[str, Any]) -> str:
+    """Review document 16: the measurement-validity gate of a secondary-path result, shown before its metrics. A
+    secondary-path result without a gate record (an older report, or a path that bypassed the gate) is shown as
+    UNGATED: its observations are not accepted measurements."""
+    m = r.get("measurements")
+    if not isinstance(m, dict) or "secondary_paths" not in m:
+        return ""
+    g = m.get("secondary_paths_validity")
+    if not isinstance(g, dict):
+        return ("<div class='err'><b>UNGATED secondary-path result</b>: produced without the measurement-validity "
+                "gate. Its arrivals, levels and absence statements are observations only; no claim is accepted.</div>")
+    status = str(g.get("status", "invalid"))
+    claims = g.get("claims", {}) if isinstance(g.get("claims"), dict) else {}
+    rows = [("Validity", f"<b>{esc(status.upper())}</b> (gate revision {esc(g.get('gate_revision'))})"),
+            ("Scope", esc(g.get("scope"))),
+            ("Restrictions", esc(", ".join(f"{c.get('code')} ({c.get('limitation')})"
+                                           for c in g.get("conditions", []) if isinstance(c, dict)) or "none")),
+            ("Claims", esc("; ".join(f"{k}: {v}" for k, v in claims.items())))]
+    head = (f"<div class='err'><b>Secondary paths {esc(status.upper())}</b>: claims withheld are not accepted "
+            "measurements.</div>" if status != "valid" else "")
+    return head + "<h3>Secondary-path measurement validity</h3>" + _kv(rows)
 
 
 def render(report: dict[str, Any]) -> str:
@@ -217,7 +248,9 @@ def render(report: dict[str, Any]) -> str:
            f'<body style="margin:0;background:#ffffff"><main class="viz-root">']
     out.append(f"<h1>{esc(title)}</h1><p class='sub'>Schema {esc(report.get('schema_version'))} • created "
                f"{esc(report.get('created_utc'))}</p>")
-    out.append(f'<div class="big">Overall: {badge(summ.get("overall", "ERROR"))} '
+    label = overall_label(summ)
+    note = " — no check evaluated (measurement only)" if label != summ.get("overall", "ERROR") else ""
+    out.append(f'<div class="big">Overall: {badge(label)}{esc(note)} '
                f'<span class="sub">(exit code {esc(summ.get("exit_code"))})</span></div>')
     out.append('<div class="counts">' + "".join(
         f"<div>{badge(k)} <b>{esc(v)}</b></div>" for k, v in counts.items() if v or k in ("PASS", "FAIL", "ERROR"))
@@ -278,6 +311,7 @@ def render(report: dict[str, Any]) -> str:
             out.append(f"<div class='err'><b>{esc(e.get('type'))} {esc(e.get('code', ''))}</b>: {esc(e.get('message'))}</div>")
             if e.get("traceback"):
                 out.append(f"<pre>{esc(e['traceback'])}</pre>")
+        out.append(_secondary_validity(r))
         out.append(_metrics_table(r.get("metrics", [])))
         if r.get("plot"):
             out.append(spectrum_chart(r["plot"], f"Amplitude spectrum — {r.get('title')}"))
