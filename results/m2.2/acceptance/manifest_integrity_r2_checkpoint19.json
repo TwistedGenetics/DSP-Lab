@@ -1,0 +1,234 @@
+{
+ "purpose": "Final manifest integrity verification of the proposed M2.2 baseline, revision 2 (checkpoint 18 section 1).",
+ "commit": "ffa21a5d0db2c0604593f90bd24b9b6f89498e4d",
+ "working_tree_clean": true,
+ "manifest": "docs/governance/baselines/M2_2_BASELINE_MANIFEST.proposed-r2.json",
+ "baseline_commit": "24f0de92deacfdaada02533f63b147bdf906277d",
+ "checks": {
+  "I-1": {
+   "sha256_head": "0e61ac9231c417dd7a1998f3359c98b416a22c13dd593bc8c10e7dd7b0b85d5d",
+   "published": "0e61ac9231c417dd7a1998f3359c98b416a22c13dd593bc8c10e7dd7b0b85d5d",
+   "published_in_md": true,
+   "unchanged_since_added": true,
+   "pass": true
+  },
+  "I-2": {
+   "baseline_commit": "24f0de92deacfdaada02533f63b147bdf906277d",
+   "tree": "1ec977f55e464f7cc042bbbbddfb4b3de3ab10ac",
+   "src_tree": "10b05e75a82d7fca917991e4b97378629d3acfb5",
+   "implementation_src_tree": "10b05e75a82d7fca917991e4b97378629d3acfb5",
+   "pass": true
+  },
+  "I-3": {
+   "files": 1302,
+   "result": {
+    "24f0de92deacfdaada02533f63b147bdf906277d": {
+     "checked": 1302,
+     "mismatched": []
+    },
+    "HEAD": {
+     "checked": 1302,
+     "mismatched": []
+    }
+   },
+   "pass": true
+  },
+  "I-4": {
+   "retained_fixtures": {
+    "24f0de92deacfdaada02533f63b147bdf906277d": {
+     "checked": 22,
+     "mismatched": []
+    },
+    "HEAD": {
+     "checked": 22,
+     "mismatched": []
+    }
+   },
+   "enforcement_files": {
+    "24f0de92deacfdaada02533f63b147bdf906277d": {
+     "checked": 10,
+     "mismatched": []
+    },
+    "HEAD": {
+     "checked": 10,
+     "mismatched": []
+    }
+   },
+   "pass": true
+  },
+  "I-5": {
+   "files": {
+    "src/dsp_lab/analysis/secondary.py": {
+     "frozen": "d2b1390b4e1076f9ef89222fcc2643ecf7a9625d585deab80d3e561e740007f0",
+     "baseline": "d2b1390b4e1076f9ef89222fcc2643ecf7a9625d585deab80d3e561e740007f0",
+     "head": "d2b1390b4e1076f9ef89222fcc2643ecf7a9625d585deab80d3e561e740007f0"
+    },
+    "src/dsp_lab/analysis/impulse.py": {
+     "frozen": "22d7ce6d42a59b455ad098a115c27dffaf2b34782fd4e6b8fd151bfe7b96bdb5",
+     "baseline": "22d7ce6d42a59b455ad098a115c27dffaf2b34782fd4e6b8fd151bfe7b96bdb5",
+     "head": "22d7ce6d42a59b455ad098a115c27dffaf2b34782fd4e6b8fd151bfe7b96bdb5"
+    },
+    "src/dsp_lab/analysis/transfer.py": {
+     "frozen": "42dae2c970a77aab9ad9a3f7768bb6b7cbbcae017bf2ce47c0a4dfcbc8c64c2f",
+     "baseline": "42dae2c970a77aab9ad9a3f7768bb6b7cbbcae017bf2ce47c0a4dfcbc8c64c2f",
+     "head": "42dae2c970a77aab9ad9a3f7768bb6b7cbbcae017bf2ce47c0a4dfcbc8c64c2f"
+    },
+    "src/dsp_lab/signals/generators.py": {
+     "frozen": "b8debaaa628c749a3273297cac2f6aebcbd98acdc5f75f75892527bfb5858309",
+     "baseline": "b8debaaa628c749a3273297cac2f6aebcbd98acdc5f75f75892527bfb5858309",
+     "head": "b8debaaa628c749a3273297cac2f6aebcbd98acdc5f75f75892527bfb5858309"
+    },
+    "src/dsp_lab/signals/processors.py": {
+     "frozen": "d6521baec73fab02dc72c0c3d4233abf971e426ba50f23eb89e46cd5d02639cb",
+     "baseline": "d6521baec73fab02dc72c0c3d4233abf971e426ba50f23eb89e46cd5d02639cb",
+     "head": "d6521baec73fab02dc72c0c3d4233abf971e426ba50f23eb89e46cd5d02639cb"
+    },
+    "src/dsp_lab/reference/transfer.py": {
+     "frozen": "86f23ba6429774799cc3cb5fe59ef651973bbf58c8a4627fc10a5591e87955c4",
+     "baseline": "86f23ba6429774799cc3cb5fe59ef651973bbf58c8a4627fc10a5591e87955c4",
+     "head": "86f23ba6429774799cc3cb5fe59ef651973bbf58c8a4627fc10a5591e87955c4"
+    },
+    "scripts/m2_2/detection_statistics.py": {
+     "frozen": "493d720eb0e2ab8e692cc551befb0f740340c0f00b52707952ac921b43e0d511",
+     "baseline": "493d720eb0e2ab8e692cc551befb0f740340c0f00b52707952ac921b43e0d511",
+     "head": "493d720eb0e2ab8e692cc551befb0f740340c0f00b52707952ac921b43e0d511"
+    },
+    "scripts/m2_2/detection_statistics_v2.py": {
+     "frozen": "cfc1f8302ecded438b2ac5169d7d9e45796a31258440ae4f73f61fa731ca2f06",
+     "baseline": "cfc1f8302ecded438b2ac5169d7d9e45796a31258440ae4f73f61fa731ca2f06",
+     "head": "cfc1f8302ecded438b2ac5169d7d9e45796a31258440ae4f73f61fa731ca2f06"
+    },
+    "scripts/m2_2/detection_statistics_v3.py": {
+     "frozen": "fa62fbd6b42060543680286d3523be1a5fa4229ca3179b4b24312eb2783149ce",
+     "baseline": "fa62fbd6b42060543680286d3523be1a5fa4229ca3179b4b24312eb2783149ce",
+     "head": "fa62fbd6b42060543680286d3523be1a5fa4229ca3179b4b24312eb2783149ce"
+    }
+   },
+   "count": 9,
+   "pass": true
+  },
+  "I-6": {
+   "path": "results/m2.2/cycle3/heldout.json",
+   "recorded": "1aaaf5ae103ea2b7c5caf532f4fe6474fa3476a247a481866819a8a6b54a6b01",
+   "revision_1": "1aaaf5ae103ea2b7c5caf532f4fe6474fa3476a247a481866819a8a6b54a6b01",
+   "baseline": "1aaaf5ae103ea2b7c5caf532f4fe6474fa3476a247a481866819a8a6b54a6b01",
+   "head": "1aaaf5ae103ea2b7c5caf532f4fe6474fa3476a247a481866819a8a6b54a6b01",
+   "verdicts": {
+    "FP-1": "PASS",
+    "FP-2": "PASS",
+    "FP-3": "PASS",
+    "FP-4": "PASS",
+    "PD-1": "PASS",
+    "PD-2": "PASS",
+    "PD-3": "PASS",
+    "ASSOC-1": "PASS",
+    "LOC-1": "PASS",
+    "LOC-2": "PASS",
+    "EST-1": "PASS",
+    "RES-1": "PASS",
+    "MUT-1": "PASS",
+    "FP-5": "PASS"
+   },
+   "pass": true
+  },
+  "I-7": {
+   "recorded": "8f4e8751dccdcddf1e5d0e52d38e2f8b23e78145502907bd7c488780bf9f95f1",
+   "head": "8f4e8751dccdcddf1e5d0e52d38e2f8b23e78145502907bd7c488780bf9f95f1",
+   "pass": true
+  },
+  "I-8": {
+   "evidence_commit": "3a62e0b28da0f3678a3e4613fe6ffdaad8d7ab75",
+   "run_dir_present": true,
+   "platforms": {
+    "linux-x64": {
+     "cases": 146,
+     "pass": 146,
+     "verdicts_match_manifest": true,
+     "file_under_run_dir": true
+    },
+    "macos-arm64": {
+     "cases": 146,
+     "pass": 146,
+     "verdicts_match_manifest": true,
+     "file_under_run_dir": true
+    },
+    "windows-x64": {
+     "cases": 146,
+     "pass": 146,
+     "verdicts_match_manifest": true,
+     "file_under_run_dir": true
+    }
+   },
+   "pass": true
+  },
+  "I-9": {
+   "versions": {
+    "1.0.0": {
+     "recorded": "f4b840f30eb935d1580dc7d1bd90724cff2f31b4ef96ea1a24c4227b9d0d32b5",
+     "head": "f4b840f30eb935d1580dc7d1bd90724cff2f31b4ef96ea1a24c4227b9d0d32b5"
+    },
+    "2.0.0": {
+     "recorded": "b7d6184b223ce015fc95d062e39f4579a0c3d7b2e2816ff553e46a4c6a1d7a8d",
+     "head": "b7d6184b223ce015fc95d062e39f4579a0c3d7b2e2816ff553e46a4c6a1d7a8d"
+    },
+    "3.0.0": {
+     "recorded": "4d73289714cd22e62bfa89199d944d91afbf4a509e7dc66020042d91f5e5f0cd",
+     "head": "4d73289714cd22e62bfa89199d944d91afbf4a509e7dc66020042d91f5e5f0cd"
+    },
+    "4.0.0": {
+     "recorded": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14",
+     "head": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"
+    },
+    "5.0.0": {
+     "recorded": "199dcff0b42fc6e561c65090a0aee332a75b24509ccf8dc990df435ebe8c41f4",
+     "head": "199dcff0b42fc6e561c65090a0aee332a75b24509ccf8dc990df435ebe8c41f4"
+    },
+    "6.0.0": {
+     "recorded": "8daa3a178dce5c50c966163542886045be7d21de6027ebc651837764e086cbd2",
+     "head": "8daa3a178dce5c50c966163542886045be7d21de6027ebc651837764e086cbd2"
+    },
+    "7.0.0": {
+     "recorded": "c0db2209bba1ad3f3a6518cfc87594f0fdb0b39d503330378bcf1edd9ea26016",
+     "head": "c0db2209bba1ad3f3a6518cfc87594f0fdb0b39d503330378bcf1edd9ea26016"
+    }
+   },
+   "default_head": "4.0.0",
+   "pass": true
+  },
+  "I-10": {
+   "demonstration_outcomes": 14,
+   "all_met": true,
+   "clean_tree": true,
+   "F-M2.2-C1": {
+    "limitation": "LIM-95",
+    "evidence": "results/m2.2/closure/narrowband_finding.json",
+    "summary": {
+     "validated_bandwidths_2500_to_20000_hz": {
+      "cases": 128,
+      "echo_missed": 0,
+      "main_incorrect": 0
+     },
+     "below_2500_hz": {
+      "cases": 160,
+      "echo_missed": 55,
+      "main_incorrect": 46
+     },
+     "highest_f2_with_a_failure": 1500.0
+    },
+    "enforced_scope": "OUTSIDE_VALIDATED_BANDWIDTH (< 2.5 kHz)"
+   },
+   "restriction_in_gate": true,
+   "strict_expected_failure_retained": true,
+   "LIM-95_open_in_register": true,
+   "pass": true
+  },
+  "I-11": {
+   "local": null,
+   "remote_query_ok": true,
+   "remote": null,
+   "pass": true
+  }
+ },
+ "all_pass": true,
+ "note": "verification only: nothing regenerated, rerun or modified; acceptance is the owner's decision"
+}
