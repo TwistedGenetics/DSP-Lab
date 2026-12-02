@@ -23,6 +23,13 @@ macOS run exercises the Windows process model. The child is a file (benchmark_ch
 import the task. Each run records the peak resident memory of the parent and of the largest worker
 (peak_rss_*_bytes; estimated_peak_total_bytes = parent + workers x largest worker, an upper estimate because the peaks
 need not coincide) and the archive size on disk.
+
+Checkpoint 17 section 7 (revision 2 of this script): every worker count runs under the Music Production Mode guard
+(scripts/local/production_guard.py). The benchmark is refused when production mode is active, and stopped, with nothing
+written, if it becomes active during a run (exit 75). On macOS worker counts are capped at the performance-core count.
+Memory is controlled: before each worker count the total is projected from the largest worker measured so far, and
+worker counts whose projection (or measured total) exceeds the budget (half of physical memory, lower with
+DSPLAB_MEMORY_BUDGET_GIB) are not run; the skipped counts are recorded. The guard status is recorded.
 """
 from __future__ import annotations
 
@@ -41,6 +48,9 @@ THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VE
                "NUMEXPR_NUM_THREADS")
 
 CHILD = ROOT / "scripts" / "review" / "benchmark_child.py"
+sys.path.insert(0, str(ROOT / "scripts" / "local"))
+import production_guard as PG  # noqa: E402
+REVISION = 2
 DEFAULT_WORKERS = (1, 2, 4, 6, 8)
 
 
@@ -55,6 +65,16 @@ def main(argv=None) -> int:
     ap.add_argument("--blas-threads", type=int, default=1)
     ap.add_argument("--out", required=True, type=Path)
     a = ap.parse_args(argv)
+    st = PG.status()
+    if st.active:
+        print("refused: music production mode is active: " + "; ".join(st.reasons), file=sys.stderr)
+        return PG.EX_PRODUCTION
+    cap = PG.max_workers()
+    if sys.platform == "darwin" and max(a.workers) > cap:
+        print(f"refused: worker counts above {cap} (the performance cores of this Mac) are not run on macOS",
+              file=sys.stderr)
+        return 2
+    budget = PG.memory_budget_bytes()
     cpus = os.cpu_count() or 1
     over = [w for w in a.workers if w * a.blas_threads > cpus]
     if over and not a.allow_oversubscription:
@@ -66,18 +86,33 @@ def main(argv=None) -> int:
     for v in THREAD_VARS:
         env[v] = str(a.blas_threads)
     env["PYTHONPATH"] = str(ROOT / "src") + os.pathsep + env.get("PYTHONPATH", "")
-    runs = []
+    runs, skipped = [], []
     for w in a.workers:
-        p = subprocess.run([sys.executable, str(CHILD), str(a.archive), str(w), str(a.limit), a.start_method],
-                           env=env, capture_output=True, text=True)
-        if p.returncode != 0:
-            print(p.stdout + p.stderr, file=sys.stderr)
+        worst = max((r.get("peak_rss_worker_max_bytes") or r.get("peak_rss_parent_bytes") or 0) for r in runs) \
+            if runs else 0
+        parent = max((r.get("peak_rss_parent_bytes") or 0) for r in runs) if runs else 0
+        if budget and runs and parent + w * worst > budget:
+            skipped.append({"workers": w, "reason": f"projected memory {(parent + w * worst) / 2**30:.1f} GiB exceeds "
+                                                   f"the budget {budget / 2**30:.1f} GiB"})
+            print(f"workers {w:3d}: not run ({skipped[-1]['reason']})", flush=True)
+            continue
+        code, tripped, stdout = PG.run_guarded(
+            [sys.executable, str(CHILD), str(a.archive), str(w), str(a.limit), a.start_method],
+            env=env, capture=True)
+        if tripped is not None:
+            print(f"music production mode: benchmark {tripped.action}; nothing written. " + "; ".join(tripped.reasons),
+                  file=sys.stderr)
+            return PG.EX_PRODUCTION
+        if code != 0:
+            print(stdout, file=sys.stderr)
             return 2
-        r = json.loads(p.stdout.strip().splitlines()[-1])
+        r = json.loads(stdout.strip().splitlines()[-1])
         r["workers"] = w
         r["oversubscribed"] = w * a.blas_threads > cpus
         pk, wk = r.get("peak_rss_parent_bytes"), r.get("peak_rss_worker_max_bytes")
         r["estimated_peak_total_bytes"] = (pk or 0) + (w * wk if (w > 1 and wk) else 0) if pk else None
+        r["within_memory_budget"] = None if not (budget and r["estimated_peak_total_bytes"]) else \
+            r["estimated_peak_total_bytes"] <= budget
         runs.append(r)
         mem = r["estimated_peak_total_bytes"]
         mem_txt = f"; peak memory <= {mem / 2**20:.0f} MiB" if mem else "; peak memory not available"
@@ -100,10 +135,15 @@ def main(argv=None) -> int:
                "bytes_on_disk": sum(f.stat().st_size for f in a.archive.rglob("*") if f.is_file())},
            "start_method": a.start_method, "logical_cpus": cpus,
            "thread_pinning": {v: str(a.blas_threads) for v in THREAD_VARS},
-           "runs": runs, "outcomes_identical_across_worker_counts": reproducible}
+           "runs": runs, "skipped_worker_counts": skipped, "script_revision": REVISION,
+           "guard": {"status_at_start": {"active": st.active, "reasons": st.reasons, "checked_utc": st.checked_utc},
+                     "max_workers": cap, "memory_budget_bytes": budget, "poll_s": PG.POLL_S,
+                     "low_priority_prefix": PG.low_priority_prefix()},
+           "worker_counts_compared": len(runs),
+           "outcomes_identical_across_worker_counts": reproducible if len(runs) > 1 else None}
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
-    print("outcomes identical across worker counts:", reproducible)
+    print("outcomes identical across worker counts:", reproducible if len(runs) > 1 else "not evaluated (one count)")
     return 0 if reproducible else 1
 
 

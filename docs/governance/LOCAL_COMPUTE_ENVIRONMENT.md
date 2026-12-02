@@ -1,4 +1,9 @@
-# Optional local compute environment (owner's Windows i9, 64 GB)
+# Optional local compute environment (owner's Windows i9, 64 GB, and MacBook Pro M2 Max, 96 GB)
+
+Checkpoint 17 §7 adds the MacBook (section 8). **Music Production Mode protection is mandatory there** and applies on
+the i9 as well: every heavy local workload runs under `scripts/local/production_guard.py` (section 8.2). Section 9
+covers compatibility with the owner's shared Local/Cloud/Hybrid build infrastructure. Nothing here is configured yet;
+every item is confirmed on the machine itself.
 
 This guide implements owner directive 15, §10. It is **optional**.
 - **What the machine would do:** extended statistical validation, parallel numerical workloads, large fixture generation, mutation testing, benchmarking and reference-archive storage.
@@ -96,7 +101,16 @@ It records:
 - peak resident memory of the parent and of the largest worker, and an upper estimate of the total (`estimated_peak_total_bytes`);
 - the archive size on disk.
 
-It exits 1 if the outcomes differ between worker counts. The result is valid for that machine only. To return it, commit `results/benchmarks/owner-i9.json`, or send it.
+It exits 1 if the outcomes differ between worker counts.
+
+Revision 2 (checkpoint 17) adds the following:
+- **Guard.** The benchmark runs under the Music Production Mode guard. It is refused, or stopped with nothing written,
+  with exit 75.
+- **Worker cap on macOS.** Worker counts are capped at the performance-core count.
+- **Memory control.** Worker counts whose projected or measured peak exceeds half of physical memory are recorded as
+  skipped. `DSPLAB_MEMORY_BUDGET_GIB` can only lower that limit.
+- **Equivalence check.** `worker_counts_compared` records how many worker counts were run. Identical outcomes are
+  claimed only when at least two counts ran. The result is valid for that machine only. To return it, commit `results/benchmarks/owner-i9.json`, or send it.
 
 **Reference run in the development container, review document 16 checkpoint** (2 CPUs, `spawn`, routine archive of 387 captures, 38.9 MB on disk, manifest `b85f18c5…`; source `0cdc61c` with the benchmark scripts as committed next; `results/benchmarks/development-container-2cpu-doc16.json`).
 
@@ -131,3 +145,84 @@ The tier-1 digests in `results/m2.2/cycle3/archive/*-captures.json` identify eac
 - Run DSP-Lab under a normal user account. It needs no administrator rights after Python and Git are installed.
 - Do not store GitHub tokens with write access on the machine for this purpose. Pushing evidence remains a deliberate manual step.
 - Product repositories are not needed and are not cloned for DSP-Lab work.
+- No self-hosted runner, persistent or temporary, is connected to this repository (checkpoint 17 §7). Local results
+  are supporting evidence. Binding CI evidence comes from GitHub-hosted runs (`CI_BUDGET.md`).
+
+## 8. MacBook Pro (Apple M2 Max, 96 GB)
+
+The MacBook is a music-production machine first. DSP-Lab work on it is optional, runs at low priority, and stops
+whenever production mode is active.
+
+### 8.1 Readiness checklist (to be confirmed on the Mac)
+
+| Item | Required value or check |
+|---|---|
+| Python | CPython **3.13.17** universal2 installer from python.org (`.python-version`). `python3.13 -c "import platform; print(platform.machine())"` prints `arm64`. Homebrew or another patch release runs, but its results are non-reference (LAB-M1-009) |
+| Install | `PYTHON=$(command -v python3.13) scripts/bootstrap.sh`: hashed locks, binary wheels only. The CI platform `macos-arm64` uses the same wheels |
+| Checkout | `development/m2-advanced`; `git status --porcelain` empty. Never `main` |
+| Configurations | `.venv/bin/python -m dsp_lab config verify`: every line OK, including 4.0.0 `1ea98024…` (default), 7.0.0 `c0db2209…` and 8.0.0 `de1e0b06…` (candidates) |
+| Guard | `.venv/bin/python scripts/local/production_guard.py status` exits 0 only when production mode is off. It prints the worker cap (performance cores, `hw.perflevel0.physicalcpu`; 8 on an M2 Max with a 12-core CPU, to be confirmed) and the memory budget (half of 96 GB = 48 GB) |
+| Threads | One BLAS thread per process (§2). On macOS also `VECLIB_MAXIMUM_THREADS=1`; `benchmark_scaling.py` sets it |
+| Priority | Workloads run under `taskpolicy -c utility` and `nice 10`. The prefix is recorded in the benchmark output (`guard.low_priority_prefix`) |
+| Storage | Archives outside the repository and off the audio-project volume, e.g. `~/dsp-lab-archives/<phase>` on the internal disk |
+| Runner | None (§7) |
+
+### 8.2 Music Production Mode guard (mandatory)
+
+Production mode is **active** when any of the following holds:
+- the flag file `~/.config/twisted-genetics/music-production-mode` exists (`DSPLAB_PRODUCTION_MODE_FLAG` names an
+  *additional* flag path, never a replacement);
+- `DSPLAB_MUSIC_PRODUCTION_MODE` or `MUSIC_PRODUCTION_MODE` is 1/true/yes/on;
+- a music application is running (Ableton Live, Logic Pro, MainStage, GarageBand, Bitwig, REAPER, Cubase, Nuendo,
+  Studio One, Pro Tools, FL Studio, Reason, Renoise, MPC, Maschine, Serato, Traktor, Audio Hijack). You can add names
+  in `~/.config/twisted-genetics/production-apps.txt`, one per line;
+- the process list cannot be read. This is fail-safe: production mode cannot be ruled out.
+
+| Use | Command |
+|---|---|
+| Check | `.venv/bin/python scripts/local/production_guard.py status` (exit 0 clear, 75 active) |
+| Run any heavy workload | `.venv/bin/python scripts/local/production_guard.py run -- .venv/bin/python -m pytest -q` (likewise for `scripts/run_m1_checks.sh` or a `detection_statistics_v3.py analyse` command) |
+| Enter production mode by hand | `mkdir -p ~/.config/twisted-genetics && touch ~/.config/twisted-genetics/music-production-mode` |
+| Leave production mode | `rm ~/.config/twisted-genetics/music-production-mode` (and close the music applications) |
+
+**When production mode is active:**
+- **Before a run:** the workload never starts (exit 75).
+- **During a run:** the guard checks every 5 seconds. It stops the workload and every process the workload started,
+  and nothing from that run is kept.
+- **No bypass:** the guard has no disabling option, and a variable set to 0 does not clear a flag file or a running
+  application.
+
+LAB-MPM-001..007 test this on every CI platform with injected process lists. On the Mac, confirm once:
+1. `status` is clear with nothing open;
+2. it is active with Live or Logic open;
+3. a `run -- sleep 600` stops within 10 s of creating the flag file.
+
+### 8.3 Scaling and memory on the Mac
+
+```bash
+.venv/bin/python scripts/review/benchmark_scaling.py --archive ~/dsp-lab-archives/routine \
+    --workers 1 2 4 6 8 --out results/benchmarks/owner-m2max.json
+```
+
+- **Outcomes:** they must be identical across worker counts and across machines. Compare `outcome_digest` with the i9
+  and CI records.
+- **Timings:** valid for the Mac only.
+- **Memory:** the 2-CPU container measured about 0.4 GB per worker, so 8 workers need about 3–4 GB. That is far below
+  the 48 GB budget. The figure is an estimate until it is measured on the Mac.
+
+## 9. Compatibility with the Local/Cloud/Hybrid build infrastructure
+
+The owner's shared build infrastructure is not defined in DSP-Lab or in any repository available to this work. Its
+interface is therefore an **open item for the owner**. DSP-Lab offers the following:
+
+- **Entry points.** Local runs use the same entry points as CI: `scripts/bootstrap.sh` / `bootstrap.ps1`,
+  `scripts/run_m1_checks.sh` / `.ps1`, and `python -m dsp_lab …`.
+- **Exit codes.** 0 / 1 / 2 as in CI. 75 means refused or stopped because of production mode; a scheduler should
+  retry later, not report failure.
+- **Production mode.** The guard reads a flag file and an environment variable. A hybrid scheduler can set either to
+  keep work off the Mac. Which mechanism the owner's infrastructure uses is still to be confirmed.
+- **Results.** Results record their commit, a clean-tree flag, the configuration hash and the Python, NumPy and SciPy
+  versions. A cloud, local or hybrid run of the same commit can then be compared by outcome digest, never by timing.
+- **Scope.** No DSP-Lab component connects to the repository on its own. Any automation that pushes results is the
+  owner's, and pushing remains a deliberate step.
+
