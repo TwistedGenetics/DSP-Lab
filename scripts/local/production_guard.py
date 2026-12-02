@@ -172,13 +172,36 @@ def max_workers() -> int:
     return cpus
 
 
+NICE = 10
+# Sets the niceness in the workload's own process (setpriority, then exec), so the result does not depend on how an
+# external `nice` interacts with other launchers; on macOS the external chain `taskpolicy -c utility nice -n 10`
+# left the workload at niceness 0 (CI runs 46874452029 and 46878161358).
+_LAUNCHER = ("import os, sys\n"
+             "try:\n"
+             f"    os.setpriority(os.PRIO_PROCESS, 0, max({NICE}, os.getpriority(os.PRIO_PROCESS, 0)))\n"
+             "except (OSError, AttributeError) as e:\n"
+             "    sys.stderr.write('production_guard: low priority not applied: %s\\n' % e)\n"
+             "os.execvp(sys.argv[1], sys.argv[1:])\n")
+
+
 def low_priority_prefix() -> list[str]:
+    """POSIX: a launcher that sets niceness NICE in the process itself and execs the workload; macOS additionally the
+    `utility` QoS clamp (taskpolicy) around it. Windows: none (BELOW_NORMAL priority class at creation)."""
     if os.name == "nt":
         return []
-    pre = ["nice", "-n", "10"]
+    pre = [sys.executable, "-c", _LAUNCHER]
     if sys.platform == "darwin" and Path("/usr/sbin/taskpolicy").exists():
         pre = ["/usr/sbin/taskpolicy", "-c", "utility"] + pre
     return pre
+
+
+def low_priority_description() -> str:
+    if os.name == "nt":
+        return "Windows priority class BELOW_NORMAL"
+    d = f"setpriority(PRIO_PROCESS) niceness {NICE} in the workload process"
+    if sys.platform == "darwin" and Path("/usr/sbin/taskpolicy").exists():
+        d = "taskpolicy -c utility (QoS clamp); " + d
+    return d
 
 
 # ------------------------------------------------------------------ guarded execution

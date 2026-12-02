@@ -163,7 +163,7 @@ whenever production mode is active.
 | Configurations | `.venv/bin/python -m dsp_lab config verify`: every line OK, including 4.0.0 `1ea98024…` (default), 7.0.0 `c0db2209…` and 8.0.0 `de1e0b06…` (candidates) |
 | Guard | `.venv/bin/python scripts/local/production_guard.py status` exits 0 only when production mode is off. It prints the worker cap (performance cores, `hw.perflevel0.physicalcpu`; 8 on an M2 Max with a 12-core CPU, to be confirmed) and the memory budget (half of 96 GB = 48 GB) |
 | Threads | One BLAS thread per process (§2). On macOS also `VECLIB_MAXIMUM_THREADS=1`; `benchmark_scaling.py` sets it |
-| Priority | Workloads run under `taskpolicy -c utility` and `nice 10`. The prefix is recorded in the benchmark output (`guard.low_priority_prefix`) |
+| Priority | Workloads run under `taskpolicy -c utility` (QoS clamp), and the workload process sets its own niceness to 10 before it starts (an external `nice` in the taskpolicy chain left niceness at 0 on the macOS CI runner). Recorded in the benchmark output (`guard.low_priority`) |
 | Storage | Archives outside the repository and off the audio-project volume, e.g. `~/dsp-lab-archives/<phase>` on the internal disk |
 | Runner | None (§7) |
 

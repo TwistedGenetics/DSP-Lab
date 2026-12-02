@@ -138,7 +138,7 @@ def main(argv=None) -> int:
            "runs": runs, "skipped_worker_counts": skipped, "script_revision": REVISION,
            "guard": {"status_at_start": {"active": st.active, "reasons": st.reasons, "checked_utc": st.checked_utc},
                      "max_workers": cap, "memory_budget_bytes": budget, "poll_s": PG.POLL_S,
-                     "low_priority_prefix": PG.low_priority_prefix()},
+                     "low_priority": PG.low_priority_description()},
            "worker_counts_compared": len(runs),
            "outcomes_identical_across_worker_counts": reproducible if len(runs) > 1 else None}
     a.out.parent.mkdir(parents=True, exist_ok=True)

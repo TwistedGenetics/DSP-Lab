@@ -145,7 +145,25 @@ def test_clear_workload_runs_at_low_priority_and_returns_its_code(clean_home):
                                    capture=True, check=lambda: PG.status(NONE))
     assert code == 3 and st is None
     if os.name != "nt":
-        assert int(out.strip()) >= 10
+        assert int(out.strip()) >= PG.NICE, f"niceness {out.strip()}; {_priority_diagnostics()}"
+
+
+def _priority_diagnostics() -> str:
+    """Niceness seen by a child under each launcher variant (reported in the failure message, so one CI run shows
+    which part of the chain loses the setting)."""
+    probe = [sys.executable, "-c", "import os; print(os.getpriority(os.PRIO_PROCESS, 0))"]
+    tp = ["/usr/sbin/taskpolicy", "-c", "utility"] if Path("/usr/sbin/taskpolicy").exists() else []
+    variants = {"nice -n 10": ["nice", "-n", "10"], "taskpolicy + nice": tp + ["nice", "-n", "10"],
+                "launcher": [sys.executable, "-c", PG._LAUNCHER], "taskpolicy + launcher": tp + [sys.executable, "-c",
+                                                                                                PG._LAUNCHER],
+                "taskpolicy only": tp}
+    out = {}
+    for k, pre in variants.items():
+        try:
+            out[k] = subprocess.run(pre + probe, capture_output=True, text=True, timeout=30).stdout.strip()
+        except Exception as e:  # diagnostics only
+            out[k] = f"{type(e).__name__}: {e}"
+    return f"platform {sys.platform}; " + "; ".join(f"{k}: {v}" for k, v in out.items())
 
 
 def test_resource_limits_and_benchmark_refusal(clean_home, monkeypatch, tmp_path):
