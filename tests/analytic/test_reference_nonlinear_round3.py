@@ -153,3 +153,173 @@ def test_existing_public_names_still_work():
         assert hasattr(rec, field)
     assert rec.converged and rec.exactness == nl.CONVERGED and len(b) == 8
     assert len(rec.coefficient_history) == len(rec.points)
+
+
+# ================================================================================================= ADAA1
+
+from fractions import Fraction as F  # noqa: E402
+
+ADAA_POLYS = {
+    "linear": [0, 1],
+    "cubic": [0, 1, 0, F(-1, 5)],
+    "asymmetric quintic": [F(1, 100), 1, F(1, 20), F(-1, 10), F(1, 50), F(1, 100)],
+}
+
+
+def _direct_lines(y: list[float], c: int, n_lines: int) -> list[complex]:
+    """Cosine-phase lines of a coherent record (bin m c for line m) by direct summation with exact argument
+    reduction (C1, C4): c_0 = X[0]/N, c_m = 2 X[m c]/N."""
+    N = len(y)
+    yy = np.asarray(y, dtype=np.float64)
+    n = np.arange(N, dtype=np.int64)
+    out = []
+    for m in range(n_lines):
+        arg = 2 * math.pi * ((m * c * n) % N).astype(np.float64) / N
+        X = complex(math.fsum((yy * np.cos(arg)).tolist()), -math.fsum((yy * np.sin(arg)).tolist()))
+        out.append(X / N if m == 0 else 2 * X / N)
+    return out
+
+
+def _adaa1_exact_division(coeffs, x: list[float]) -> list[float]:
+    """The ADAA1 processor in its DIVISION form, (F(x[n]) - F(x[n-1]))/(x[n] - x[n-1]) on the periodic record, in
+    exact rational arithmetic on the float samples (no cancellation, no fallback needed: consecutive samples of these
+    records are never equal). A second computation, distinct from the kernel expansion."""
+    fr = [F(v) for v in x]
+    cs = [F(a) for a in coeffs]
+
+    def Fanti(v):
+        return sum(a * v ** (n + 1) / (n + 1) for n, a in enumerate(cs))
+
+    out = []
+    for i in range(len(fr)):
+        a, b = fr[i], fr[i - 1]                     # periodic: x[-1] is the last sample (steady state)
+        assert a != b
+        out.append(float((Fanti(a) - Fanti(b)) / (a - b)))
+    return out
+
+
+@pytest.mark.parametrize("nu", (F(0), F(1, 1000), F(61, 500), F(1, 4), F(183, 500), F(1, 2), 0.3, -0.25))
+def test_adaa1_linear_response_closed_form(nu):
+    """H = (1 + e^{-j 2 pi nu})/2 = e^{-j pi nu} cos(pi nu): checked against the second form, magnitude and phase."""
+    H = nl.adaa1_linear_response(nu)
+    v = float(nu)
+    assert abs(H - (1 + complex(math.cos(2 * math.pi * v), -math.sin(2 * math.pi * v))) / 2) < 1e-15
+    assert abs(abs(H) - abs(math.cos(math.pi * v))) < 1e-15
+    if math.cos(math.pi * v) > 1e-12:
+        assert abs(math.atan2(H.imag, H.real) + math.pi * v) < 1e-14
+
+
+def test_adaa1_linear_response_droop_values_round1():
+    """Round 1 (V8) droop: -0.001, -0.656, -3.014 and -7.793 dB at the coherent frequencies of that check,
+    f/fs = 37, 1001, 2049 and 3001 cycles per 8192 samples (the plan rounds them to 0.0045, 0.122, 0.250, 0.366;
+    the first version of this test used the rounded values and failed at 0.122 by 1.8e-3 dB)."""
+    for nu, db in ((F(37, 8192), -0.001), (F(1001, 8192), -0.656), (F(2049, 8192), -3.014), (F(3001, 8192), -7.793)):
+        assert 20 * math.log10(abs(nl.adaa1_linear_response(nu))) == pytest.approx(db, abs=5e-4)
+
+
+@pytest.mark.parametrize("name", sorted(ADAA_POLYS))
+def test_adaa1_kernel_equals_exact_divided_difference(name):
+    """Exact rational equality with (F(a) - F(b))/(a - b) at distinct rational points; symmetry; limit a = b is f(a)."""
+    coeffs = [F(c) for c in ADAA_POLYS[name]]
+    K = nl.adaa1_polynomial_kernel(coeffs)
+    assert all(K[(p, q)] == K[(q, p)] for (p, q) in K)
+
+    def Fanti(v):
+        return sum(a * v ** (n + 1) / (n + 1) for n, a in enumerate(coeffs))
+
+    pts = [F(3, 7), F(-2, 5), F(9, 10), F(-1, 3), F(1, 9)]
+    for a in pts:
+        for b in pts:
+            kern = sum(c * a ** p * b ** q for (p, q), c in K.items())
+            if a != b:
+                assert kern == (Fanti(a) - Fanti(b)) / (a - b)
+            else:
+                assert kern == sum(c * a ** n for n, c in enumerate(coeffs))
+
+
+@pytest.mark.parametrize("name", sorted(ADAA_POLYS))
+@pytest.mark.parametrize("c", (3, 11, 25))
+@pytest.mark.parametrize("phase", (0.0, 1.3))
+def test_adaa1_lines_against_exact_division_form_and_direct_dft(name, c, phase):
+    """Second computation: the ADAA1 division form in exact rationals on a coherent record (N = 256, bin c, no fold
+    for degree <= 5 since 5 c < 128), then a direct DFT. Per line (P13): |delta c| <= 1e-12 |c| + 1e-14."""
+    N, A = 256, 0.8
+    coeffs = ADAA_POLYS[name]
+    x = [A * math.cos(2 * math.pi * ((c * n) % N) / N + phase) for n in range(N)]
+    y = _adaa1_exact_division(coeffs, x)
+    got = nl.adaa1_polynomial_lines(coeffs, A, F(c, N), phase)
+    ref = _direct_lines(y, c, len(got))
+    for m, (g, r) in enumerate(zip(got, ref)):
+        assert abs(g - r) <= 1e-12 * abs(r) + 1e-14, (name, c, phase, m, g, r)
+
+
+@pytest.mark.parametrize("name", sorted(ADAA_POLYS))
+def test_adaa1_lines_at_zero_frequency_are_the_static_lines(name):
+    """At nu = 0, x[n-1] = x[n] and the kernel is f itself: the lines equal the Chebyshev coefficients of f."""
+    coeffs = ADAA_POLYS[name]
+    got = nl.adaa1_polynomial_lines(coeffs, F(3, 5), 0)
+    ref = nl.chebyshev_cosine_coefficients(coeffs, F(3, 5))
+    assert all(abs(g - float(r)) <= 1e-15 for g, r in zip(got, ref))
+
+
+@pytest.mark.parametrize("nu", (F(1, 100), F(61, 500), F(3, 10)))
+def test_adaa1_relative_phases_are_zero_or_pi_and_linear_case_matches(nu):
+    """psi_m in {0, pi} for every line (the kernel is symmetric; V8); f = x gives c_1 = A H(nu)."""
+    for name, coeffs in ADAA_POLYS.items():
+        lines = nl.adaa1_polynomial_lines(coeffs, 0.7, nu, 0.4)
+        a1 = math.atan2(lines[1].imag, lines[1].real)
+        for m, cm in enumerate(lines[2:], start=2):
+            if abs(cm) > 1e-12:
+                psi = math.remainder(math.atan2(cm.imag, cm.real) - m * a1, 2 * math.pi)
+                assert min(abs(psi), abs(abs(psi) - math.pi)) < 1e-12, (name, m, psi)
+    lin = nl.adaa1_polynomial_lines([0, 1], 0.7, nu, 0.0)
+    assert abs(lin[1] - 0.7 * nl.adaa1_linear_response(nu)) < 1e-15 and lin[0] == 0
+
+
+def test_adaa1_boundaries():
+    """Constant f gives DC only; A = 0 gives f(0) at DC; float nu is accepted exactly; bool is rejected."""
+    assert nl.adaa1_polynomial_lines([F(1, 4)], 0.9, F(1, 8)) == [complex(0.25, 0.0)]
+    z = nl.adaa1_polynomial_lines(ADAA_POLYS["asymmetric quintic"], 0, F(1, 8))
+    assert z[0] == complex(0.01, 0.0) and all(v == 0 for v in z[1:])
+    assert nl.adaa1_linear_response(0) == 1 and abs(nl.adaa1_linear_response(F(1, 2))) < 1e-16
+    with pytest.raises(TypeError):
+        nl.adaa1_linear_response(True)
+
+
+def test_mutation_adaa1_missing_antiderivative_factor_is_detected(monkeypatch):
+    """Mutation: the kernel without the 1/(n + 1) of the antiderivative. The exact division form exposes it; the
+    unmutated kernel passes the same check."""
+    coeffs = ADAA_POLYS["cubic"]
+    N, A, c = 256, 0.8, 11
+    x = [A * math.cos(2 * math.pi * ((c * n) % N) / N) for n in range(N)]
+    ref = _direct_lines(_adaa1_exact_division(coeffs, x), c, 4)
+
+    def ok():
+        got = nl.adaa1_polynomial_lines(coeffs, A, F(c, N))
+        return all(abs(g - r) <= 1e-12 * abs(r) + 1e-14 for g, r in zip(got, ref))
+
+    assert ok()
+    original = nl.adaa1_polynomial_kernel
+
+    def mutated(poly):
+        return {pq: v * (pq[0] + pq[1] + 1) for pq, v in original(poly).items()}
+
+    monkeypatch.setattr(nl, "adaa1_polynomial_kernel", mutated)
+    assert not ok()
+
+
+def test_mutation_adaa1_delay_sign_is_detected(monkeypatch):
+    """Mutation: the previous sample taken as x[n+1] (e^{+j omega/2} rotation). The direct DFT of the exact division
+    form exposes the conjugated phase; the unmutated reference passes."""
+    coeffs = ADAA_POLYS["cubic"]
+    N, A, c = 256, 0.8, 11
+    x = [A * math.cos(2 * math.pi * ((c * n) % N) / N) for n in range(N)]
+    ref = _direct_lines(_adaa1_exact_division(coeffs, x), c, 4)
+    original = nl.adaa1_polynomial_lines
+
+    def mutated(poly, amplitude, nu, phase_rad=0.0):
+        return [v.conjugate() for v in original(poly, amplitude, nu, phase_rad)]
+
+    monkeypatch.setattr(nl, "adaa1_polynomial_lines", mutated)
+    got = nl.adaa1_polynomial_lines(coeffs, A, F(c, N))
+    assert any(abs(g - r) > 1e-6 for g, r in zip(got, ref))

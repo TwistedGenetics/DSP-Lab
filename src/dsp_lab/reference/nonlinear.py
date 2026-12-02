@@ -57,6 +57,10 @@ Provenance
   Sequences, ch. 2; standard).
 * Two-tone products: the multinomial theorem applied to (A1 (e^{ju1} + e^{-ju1})/2 + A2 (e^{ju2} + e^{-ju2})/2)^n
   (plan N3.4, verified in round 1, V3).
+* ADAA1 (first-order antiderivative antialiasing; Parker, Zavalishin and Le Bivic 2016; Bilbao, Esqueda, Parker and
+  Valimaki 2017): y[n] = (F(x[n]) - F(x[n-1]))/(x[n] - x[n-1]) with F' = f. For a polynomial f the divided
+  difference is the exact symmetric polynomial sum_n a_n/(n+1) sum_i x[n]^i x[n-1]^(n-i); for f(x) = x it is the
+  two-tap mean, H = (1 + e^{-j omega})/2 (plan N3.7, verified in round 1, V8).
 """
 
 from __future__ import annotations
@@ -956,6 +960,112 @@ def two_tone_products(poly_coeffs: Sequence, f1, f2, amplitude1, amplitude2, pha
     return out
 
 
+# ------------------------------------------------------------------------------------------------------ ADAA1
+
+def _nu_fraction(nu) -> Fraction:
+    """Normalised frequency (cycles per sample) as an exact rational (a float converts to its binary value)."""
+    if isinstance(nu, bool):
+        raise TypeError("nu must be a number, not bool")
+    v = _fraction(nu, "nu")
+    return v
+
+
+def _cos_sin_pi(x: Fraction) -> tuple[float, float]:
+    """cos(pi x) and sin(pi x) with the argument reduced exactly modulo 2 (C1 exact argument reduction)."""
+    r = x - 2 * math.floor((x + 1) / 2)          # r in [-1, 1)
+    t = math.pi * float(r)
+    return math.cos(t), math.sin(t)
+
+
+def adaa1_linear_response(nu) -> complex:
+    """Frequency response of first-order ADAA (ADAA1) where f is linear: the two-tap mean (x[n] + x[n-1])/2, so
+
+        H(nu) = (1 + e^{-j 2 pi nu})/2 = e^{-j pi nu} cos(pi nu),
+
+    a half-sample delay and a droop of 20 log10|cos(pi nu)| dB. Units: nu = f/fs in cycles per sample (int, Fraction or
+    float; reduced exactly modulo 1); H dimensionless (output per input unit). Phase: the complex gain applied to the
+    cosine-phase amplitude of a line at nu (C3), arg H = -pi nu (wrapped) where cos(pi nu) > 0. A reference for
+    F-NL-08 (plan N3.7, N5.9 item 1): an ADAA1 processor's small-signal response, not an error.
+
+    Exactness: exact (closed form; cos and sin of an exactly reduced argument).
+    """
+    c2, s2 = _cos_sin_pi(2 * _nu_fraction(nu))
+    return complex((1.0 + c2) / 2.0, -s2 / 2.0)
+
+
+def adaa1_polynomial_kernel(poly_coeffs: Sequence) -> dict[tuple[int, int], Fraction]:
+    """Exact ADAA1 kernel of the polynomial f(x) = sum_n a_n x^n as monomials in a = x[n] and b = x[n-1]:
+
+        (F(a) - F(b))/(a - b) = sum_n a_n/(n + 1) sum_{i=0..n} a^i b^(n-i),   F(x) = sum_n a_n x^(n+1)/(n + 1),
+
+    returned as {(p, q): coefficient of a^p b^q}. Symmetric (coefficient (p, q) = coefficient (q, p)); at a = b it is
+    f(a); it adds no order above deg f. This is the mathematically exact divided difference, with no ill-conditioning
+    and no fallback (a device's division form differs near small increments, plan N3.7). Units: a_n in output units
+    per input unit^n; coefficients the same. Phase: not applicable (a two-sample kernel, not a line).
+
+    Exactness: exact (rational).
+    """
+    coeffs = _poly_fractions(poly_coeffs)
+    out: dict[tuple[int, int], Fraction] = {}
+    for n, a_n in enumerate(coeffs):
+        if a_n == 0:
+            continue
+        w = a_n / (n + 1)
+        for i in range(n + 1):
+            out[(i, n - i)] = out.get((i, n - i), Fraction(0)) + w
+    return out
+
+
+def adaa1_polynomial_lines(poly_coeffs: Sequence, amplitude, nu, phase_rad: float = 0.0) -> list[complex]:
+    """Steady-state lines [c_0, ..., c_D] (D = deg f) of the ADAA1 output for x[n] = A cos(2 pi nu n + phi) and a
+    polynomial f, from the exact kernel (:func:`adaa1_polynomial_kernel`).
+
+    With theta = 2 pi nu n + phi and omega = 2 pi nu, the monomial a^p b^q expands by the binomial theorem into
+    (A/2)^(p+q) sum C(p, i) C(q, l) e^{j m theta} e^{-j s omega}, m = (2i - p) + (2l - q), s = 2l - q. The symmetry of
+    the kernel pairs s with m - s, so line m is
+        c_m = 2 e^{j m (phi - omega/2)} sum_s R_{m,s} cos((s - m/2) omega)   (m >= 1),   c_0 = sum_s R_{0,s} cos(s omega),
+    with exact rational R_{m,s}. Hence psi_m = arg c_m - m arg c_1 is 0 or pi (C17): ADAA1 shows memory only through
+    the level-versus-frequency test, never through psi (V8). At nu = 0 the lines equal
+    :func:`chebyshev_cosine_coefficients` of f. Units: A peak input units; nu cycles per sample (int, Fraction or
+    float, reduced exactly); c_m in output units, cosine phase (C3), phase reference n = 0. Lines are UNFOLDED: line m
+    lies at m nu cycles per sample and folds when m nu > 1/2 (``reference/folding.py``).
+
+    Exactness: exact (rational R_{m,s}; cos and sin of exactly reduced arguments).
+    """
+    kernel = adaa1_polynomial_kernel(poly_coeffs)
+    amp = _fraction(amplitude, "amplitude")
+    v = _nu_fraction(nu)
+    phi = float(phase_rad)
+    if not math.isfinite(phi):
+        raise ValueError("phase_rad must be finite")
+    degree = len(_poly_fractions(poly_coeffs)) - 1
+    R: dict[tuple[int, int], Fraction] = {}
+    half = amp / 2
+    for (p, q), c in kernel.items():
+        scale = c * half ** (p + q)
+        for i in range(p + 1):
+            for l in range(q + 1):
+                m = (2 * i - p) + (2 * l - q)
+                if m < 0:
+                    continue
+                s_ = 2 * l - q
+                R[(m, s_)] = R.get((m, s_), Fraction(0)) + scale * comb(p, i) * comb(q, l)
+    out = []
+    for m in range(degree + 1):
+        terms = [(s_, r) for (mm, s_), r in R.items() if mm == m and r != 0]
+        # cos((s - m/2) omega) = cos(pi (2 s - m) nu)
+        real = math.fsum(float(r) * _cos_sin_pi((2 * s_ - m) * v)[0] for s_, r in terms)
+        if m == 0:
+            out.append(complex(real, 0.0))
+            continue
+        arg = math.remainder(m * phi, 2.0 * math.pi)
+        cr, sr = _cos_sin_pi(-m * v)                  # e^{-j m omega/2} = e^{-j pi m nu}
+        ca, sa = math.cos(arg), math.sin(arg)
+        rot = complex(cr * ca - sr * sa, cr * sa + sr * ca)
+        out.append(2.0 * real * rot)
+    return out
+
+
 # ---------------------------------------------------------------------------------------- THD and THD+N values
 
 def _magnitudes(values: Sequence) -> list[float]:
@@ -1069,5 +1179,8 @@ EXACTNESS: dict[str, str] = {
     "harmonic_thdn": EXACT,
     "harmonic_tail_power": EXACT,
     "full_order_thd": EXACT,
+    "adaa1_linear_response": EXACT,
+    "adaa1_polynomial_kernel": EXACT,
+    "adaa1_polynomial_lines": EXACT,
 }
 """Exactness class of every public function (C10, C13)."""
