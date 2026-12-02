@@ -71,10 +71,13 @@ def measurement_only(tmp_path):
 
 
 def test_proposed_schema_is_the_committed_mechanical_derivation(schema3):
-    """LAB-RS3-001: the committed proposal file equals the derivation from the current schema 2, is a valid Draft
-    2020-12 schema, and differs from schema 2 only in the declared places."""
+    """LAB-RS3-001: the committed revision-1 proposal and the revision-2 candidate equal their derivations from the
+    current schema 2; the candidate is a valid Draft 2020-12 schema and differs from schema 2 only in the declared
+    places."""
     committed = json.loads((ROOT / "docs" / "proposals" / "dsp-lab-report-3.schema.proposed.json").read_text("utf-8"))
-    assert committed == schema3
+    assert committed == RS3.derive(1)                  # revision 1 (checkpoint 17) preserved and reproducible
+    candidate = json.loads((ROOT / "schemas" / "candidates" / "dsp-lab-report-3.schema.json").read_text("utf-8"))
+    assert candidate == schema3 == RS3.derive(2)       # revision 2 (checkpoint 18, D2)
     jsonschema.Draft202012Validator.check_schema(schema3)
     s2 = json.loads(SCHEMA2.read_text(encoding="utf-8"))
     assert schema3["properties"]["schema_version"] == {"const": "dsp-lab.report/3"}
@@ -141,7 +144,7 @@ def test_baseline_run_reports_migrate_without_changing_their_verdict(schema3, tm
 def _doc3(schema3) -> dict:
     d = json.loads(STORED.read_text(encoding="utf-8"))
     d["schema_version"] = "dsp-lab.report/3"
-    d["summary"]["evaluated"] = sum(d["summary"]["counts"][k] for k in RS3.EVALUATED)
+    d["summary"]["evaluated"] = sum(d["summary"]["counts"][k] for k in RS3.EVALUATED_R2)
     jsonschema.validate(d, schema3)
     return d
 

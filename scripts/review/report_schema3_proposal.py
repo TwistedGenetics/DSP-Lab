@@ -39,13 +39,20 @@ import jsonschema
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA2 = ROOT / "schemas" / "dsp-lab-report.schema.json"
-PROPOSED = ROOT / "docs" / "proposals" / "dsp-lab-report-3.schema.proposed.json"
+PROPOSED = ROOT / "docs" / "proposals" / "dsp-lab-report-3.schema.proposed.json"        # revision 1, preserved
+CANDIDATE = ROOT / "schemas" / "candidates" / "dsp-lab-report-3.schema.json"              # revision 2 (checkpoint 18)
 TOOL = "scripts/review/report_schema3_proposal.py"
-TOOL_REVISION = 1
-EVALUATED = ("PASS", "FAIL", "ERROR", "SKIP")
+TOOL_REVISION = 2
+EVALUATED = ("PASS", "FAIL", "ERROR", "SKIP")          # revision 1 definition of "evaluated"
+EVALUATED_R2 = ("PASS", "FAIL", "ERROR")               # revision 2: records with a verdict (a SKIP is not one)
 
 
-def derive() -> dict[str, Any]:
+def derive(revision: int = 2) -> dict[str, Any]:
+    """The proposed schema. Revision 1 (checkpoint 17) is reproduced exactly; revision 2 (checkpoint 18, D2) is the
+    candidate: PASS needs at least one PASS record, so a report in which nothing applicable passed (only
+    NOT_EVALUATED and optional SKIP records) is NOT_EVALUATED, never PASS."""
+    if revision == 2:
+        return _derive_r2()
     s2 = json.loads(SCHEMA2.read_text(encoding="utf-8"))
     s3 = copy.deepcopy(s2)
     s3["$id"] = "https://github.com/TwistedGenetics/DSP-Lab/docs/proposals/dsp-lab-report-3.schema.proposed.json"
@@ -85,6 +92,54 @@ def derive() -> dict[str, Any]:
     return s3
 
 
+def _derive_r2() -> dict[str, Any]:
+    s2 = json.loads(SCHEMA2.read_text(encoding="utf-8"))
+    s3 = copy.deepcopy(s2)
+    s3["$id"] = "https://github.com/TwistedGenetics/DSP-Lab/schemas/candidates/dsp-lab-report-3.schema.json"
+    s3["title"] = "DSP-Lab report, schema 3 (CANDIDATE, revision 2; not active)"
+    s3["description"] = ("CANDIDATE (checkpoint 18 section 3: D1 adopt, D2 no PASS without an applicable PASS, D3 "
+                         "option A, D4 versioned activation with a new baseline revision, D5 on-demand migration; "
+                         "owner approval pending). Not used by the writer until activated. Schema-2 reports stay "
+                         "valid schema-2 documents and are never reinterpreted.")
+    s3["properties"]["schema_version"] = {"const": "dsp-lab.report/3"}
+    summ = s3["properties"]["summary"]
+    summ["required"] = sorted(set(summ["required"]) | {"evaluated"})
+    summ["properties"]["evaluated"] = {"type": "integer", "minimum": 0,
+                                       "description": "records with a verdict: PASS, FAIL or ERROR (revision 2)"}
+    summ["properties"]["evaluation_required"] = {
+        "type": "boolean", "description": "the run required evaluation (--require-evaluation): NOT_EVALUATED exits 3"}
+    summ["properties"]["overall"] = {"enum": ["PASS", "FAIL", "ERROR", "NOT_EVALUATED"]}
+    summ["properties"]["exit_code"] = {"enum": [0, 1, 2, 3],
+                                       "description": "3 only for NOT_EVALUATED when evaluation was required (D3)"}
+
+    def when(cond: dict, then: dict) -> dict:
+        return {"if": {"properties": cond, "required": sorted(cond)}, "then": {"properties": then,
+                                                                              "required": sorted(then)}}
+
+    zero = {"const": 0}
+    no_verdict = {"counts": {"properties": {"PASS": zero, "FAIL": zero, "ERROR": zero},
+                             "required": ["PASS", "FAIL", "ERROR"]}}
+    summ["allOf"] = [
+        when({"overall": {"const": "PASS"}},
+             {"exit_code": {"const": 0}, "counts": {"properties": {"PASS": {"minimum": 1}}, "required": ["PASS"]}}),
+        when({"overall": {"const": "FAIL"}}, {"exit_code": {"const": 1}}),
+        when({"overall": {"const": "ERROR"}}, {"exit_code": {"const": 2}}),
+        when({"overall": {"const": "NOT_EVALUATED"}},
+             {"exit_code": {"enum": [0, 3]}, "total": {"minimum": 1}, "evaluated": zero, **no_verdict}),
+        when({"exit_code": {"const": 3}}, {"overall": {"const": "NOT_EVALUATED"},
+                                           "evaluation_required": {"const": True}}),
+        # nothing applicable passed and nothing failed: NOT_EVALUATED, or FAIL (a mandatory SKIP)
+        when({"total": {"minimum": 1}, **no_verdict}, {"overall": {"enum": ["NOT_EVALUATED", "FAIL"]}}),
+    ]
+    s3["properties"]["migrated_from"] = {
+        "type": "object", "additionalProperties": False,
+        "required": ["schema_version", "sha256", "tool", "tool_revision"],
+        "properties": {"schema_version": {"const": "dsp-lab.report/2"},
+                       "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                       "tool": {"type": "string"}, "tool_revision": {"type": "integer", "minimum": 1}}}
+    return s3
+
+
 @functools.lru_cache(maxsize=None)
 def _validator(version: int) -> jsonschema.Draft202012Validator:
     schema = json.loads(SCHEMA2.read_text(encoding="utf-8")) if version == 2 else derive()
@@ -92,18 +147,22 @@ def _validator(version: int) -> jsonschema.Draft202012Validator:
 
 
 def overall3(counts: dict[str, int], overall2: str) -> tuple[int, str]:
-    """Schema-3 overall from the schema-2 summary. NOT_EVALUATED exactly when no record has a verdict and at least
-    one record is NOT_EVALUATED; an empty result set keeps ERROR (exit 2), as in schema 2."""
-    evaluated = sum(int(counts.get(k, 0)) for k in EVALUATED)
-    if evaluated == 0 and int(counts.get("NOT_EVALUATED", 0)) > 0:
-        if overall2 != "PASS":
-            raise ValueError(f"inconsistent schema-2 summary: nothing evaluated but overall {overall2!r}")
+    """Schema-3 overall from a schema-2 summary (revision 2, D2): NOT_EVALUATED exactly when schema 2 says PASS but no
+    record passed (only NOT_EVALUATED and optional SKIP records); an empty result set keeps ERROR (exit 2)."""
+    c = {k: int(counts.get(k, 0)) for k in ("PASS", "FAIL", "SKIP", "ERROR", "NOT_EVALUATED")}
+    evaluated = c["PASS"] + c["FAIL"] + c["ERROR"]
+    total = sum(c.values())
+    if total > 0 and evaluated == 0 and overall2 == "ERROR":
+        raise ValueError(f"inconsistent schema-2 summary: no ERROR record but overall {overall2!r}")
+    if overall2 == "PASS" and c["PASS"] == 0:
+        if total == 0:
+            raise ValueError("inconsistent schema-2 summary: an empty result set is ERROR, not PASS")
         return evaluated, "NOT_EVALUATED"
     return evaluated, overall2
 
 
 def check_semantics(doc: dict[str, Any]) -> list[str]:
-    """Arithmetic a JSON Schema cannot express (proposal section 3.2). Returns the violations, empty when none."""
+    """Arithmetic a JSON Schema cannot express (revision 2). Returns the violations, empty when none."""
     s, out = doc["summary"], []
     c = s["counts"]
     if s["total"] != sum(int(v) for v in c.values()):
@@ -115,8 +174,11 @@ def check_semantics(doc: dict[str, Any]) -> list[str]:
         tally[r["verdict"]] = tally.get(r["verdict"], 0) + 1
     if tally != c:
         out.append(f"counts {c} != verdict tally {tally}")
-    if s.get("evaluated") != sum(int(c.get(k, 0)) for k in EVALUATED):
-        out.append(f"evaluated {s.get('evaluated')} != PASS+FAIL+SKIP+ERROR")
+    if s.get("evaluated") != sum(int(c.get(k, 0)) for k in EVALUATED_R2):
+        out.append(f"evaluated {s.get('evaluated')} != PASS+FAIL+ERROR")
+    if s["overall"] == "FAIL" and c.get("FAIL", 0) == 0 and c.get("ERROR", 0) == 0 and not any(
+            r["verdict"] == "SKIP" and r.get("mandatory", True) for r in doc["results"]):
+        out.append("overall FAIL without a FAIL record or a mandatory SKIP")
     return out
 
 
@@ -137,6 +199,7 @@ def migrate(src: Path, dst: Path) -> dict[str, Any]:
     ev, ov = overall3(doc["summary"]["counts"], doc["summary"]["overall"])
     out["summary"]["evaluated"] = ev
     out["summary"]["overall"] = ov
+    out["summary"]["evaluation_required"] = False
     out["migrated_from"] = {"schema_version": "dsp-lab.report/2", "sha256": hashlib.sha256(raw).hexdigest(),
                             "tool": TOOL, "tool_revision": TOOL_REVISION}
     err = jsonschema.exceptions.best_match(_validator(3).iter_errors(out))
@@ -178,7 +241,8 @@ def sweep() -> dict[str, Any]:
             rows.append(row)
     return {"purpose": "report schema 3 proposal: migration sweep over all stored schema-2 reports (not active)",
             "commit": head, "working_tree_clean": not dirty, "tool": TOOL, "tool_revision": TOOL_REVISION,
-            "proposed_schema_sha256": hashlib.sha256((json.dumps(derive(), indent=2) + "\n").encode()).hexdigest(),
+            "proposed_schema_revision": 2,
+            "proposed_schema_sha256": hashlib.sha256((json.dumps(derive(2), indent=2) + "\n").encode()).hexdigest(),
             "reports": len(rows), "migrated": sum(r["ok"] for r in rows),
             "overall_changed": sorted(r["path"] for r in rows if r.get("ok") and r["overall_2"] != r["overall_3"]),
             "originals_changed": changed, "rows": rows}
@@ -195,11 +259,11 @@ def main(argv=None) -> int:
     m.add_argument("dst", type=Path)
     a = ap.parse_args(argv)
     if a.cmd == "derive":
-        s3 = derive()
+        s3 = derive(2)
         jsonschema.Draft202012Validator.check_schema(s3)
-        PROPOSED.parent.mkdir(parents=True, exist_ok=True)
-        PROPOSED.write_text(json.dumps(s3, indent=2) + "\n", encoding="utf-8")
-        print(PROPOSED)
+        CANDIDATE.parent.mkdir(parents=True, exist_ok=True)
+        CANDIDATE.write_text(json.dumps(s3, indent=2) + "\n", encoding="utf-8")
+        print(CANDIDATE)
         return 0
     if a.cmd == "sweep":
         rec = sweep()
