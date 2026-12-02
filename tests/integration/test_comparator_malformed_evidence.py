@@ -4,7 +4,9 @@ Every malformed input is a coded rejection with exit status 2, never an uncaught
 means a compatible comparison that disagrees): duplicate keys anywhere (DUPLICATE_KEY naming the file and field), wrong
 types, nulls and wrong array or object structures in the evidence files (MALFORMED_EVIDENCE naming the field), an
 invalid report (INVALID_REPORT, after which no other guard reads it), and any unexpected exception (INTERNAL_ERROR).
-The broader exploratory sweep over every field path is recorded in results/m2.1/maintenance/comparator_field_sweep.json.
+The exploratory type sweep over every field path (scripts/review/comparator_field_sweep.py) is recorded in
+results/m2.1/maintenance/comparator_field_sweep.json (before the last fixes) and comparator_field_sweep_final.json
+(1055 comparisons, all rejected with exit 2, none INTERNAL_ERROR).
 """
 from __future__ import annotations
 

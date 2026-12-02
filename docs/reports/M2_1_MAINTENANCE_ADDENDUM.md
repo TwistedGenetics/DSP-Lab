@@ -82,5 +82,7 @@ Review document 16 (§19 step 4) authorised targeted corrections of F-M2.1-A1 an
   - an internal-error case;
   - acceptance of every stored three-platform CI evidence run;
   - two mutations showing each check is what produces its code.
-- **Exploratory sweep.** Every field path of the four evidence files was replaced with each wrong type: `results/m2.1/maintenance/comparator_field_sweep.json`.
+- **Exploratory sweep** (`scripts/review/comparator_field_sweep.py`). Every field path of the four evidence files was replaced with each wrong type.
+  - Two passes found further cases, all fixed with tests (LAB-CMP-MAL-007 and 008): report fields the schema leaves untyped, mixed manifest file entries, null file content, and untyped CI variables.
+  - Final pass at `0cdc61c`: **1055 comparisons, every one rejected with exit 2, none accepted, none `INTERNAL_ERROR`**, in 861 s (`results/m2.1/maintenance/comparator_field_sweep_final.json`; the earlier pass is `comparator_field_sweep.json`).
 - **Secondary-path guards added at the same time** (review document 16 §19 step 2): `UNGATED_RESULT` and `GATE_MISMATCH`. Validate-lab evidence carries no secondary-path results, so stored evidence is unaffected (LAB-CMP-MAL-004).

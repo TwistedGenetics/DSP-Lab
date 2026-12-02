@@ -1,0 +1,22 @@
+# Full regression, review document 16 checkpoint (working tree on 1cef54d with the changes committed next)
+# command: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider -x --durations=15 tests
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1, linux-x86_64, 2 CPUs; concurrent load: comparator field sweep and three finishing research agents
+============================= slowest 15 durations =============================
+70.27s setup    tests/integration/test_cli.py::test_full_validate_lab_passes_and_is_schema_valid
+16.52s call     tests/negative/test_secondary_paths_rev3.py::test_repeat_prune_guard_bounds_a_cycling_pursuit
+14.84s call     tests/negative/test_analyzer_mutations.py::test_mutation_is_caught[full-band-estimate-never-not-valid]
+11.61s call     tests/negative/test_secondary_paths.py::test_mutation_noise_term_disabled_is_caught
+11.41s call     tests/integration/test_comparator_malformed_evidence.py::test_accepted_evidence_is_still_compatible
+10.82s call     tests/analytic/test_lab_registry_analytic.py::test_analytic_case_passes[LAB-SP-018]
+10.41s call     tests/analytic/test_measurement_config.py::test_committed_reports_stay_valid_under_their_own_schema_version
+9.38s call     tests/analytic/test_lab_registry_analytic.py::test_analytic_case_passes[LAB-SP-016]
+8.50s call     tests/negative/test_analyzer_mutations.py::test_mutation_is_caught[order-limit-not-flagged]
+7.27s call     tests/negative/test_secondary_paths_rev3.py::test_weighted_fit_is_more_efficient_than_the_uniform_fit
+7.23s call     tests/negative/test_analyzer_mutations.py::test_mutation_is_caught[fundamental-is-dominant-peak]
+6.54s call     tests/negative/test_secondary_paths_rev2.py::test_f_m2_2_5_weak_echo_near_the_main_path_is_detected[95]
+6.39s call     tests/analytic/test_lab_registry_analytic.py::test_analytic_case_passes[LAB-SP-017]
+6.25s call     tests/analytic/test_lab_registry_analytic.py::test_analytic_case_passes[LAB-THD-008]
+5.85s call     tests/analytic/test_thd_order_limit.py::test_raising_the_cap_removes_the_limit
+=========================== short test summary info ============================
+XFAIL tests/negative/test_narrowband_finding.py::test_f_m2_2_c1_strong_echo_in_narrow_band - F-M2.2-C1: narrow-band self-masking in the frozen analyser (configuration 7.0.0); owner decision requested in M2_2_TARGETED_CLOSURE_REPORT.md
+1094 passed, 1 xfailed in 422.34s (0:07:02)

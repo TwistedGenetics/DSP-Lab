@@ -157,3 +157,44 @@ Their results, wall times and integration commits are recorded in §6 when they 
 - The agent of workstream C first tried to commit with git hooks disabled (`-c core.hooksPath=/dev/null`). The permission system refused it, and the agent then committed normally with hooks enabled. Workstream rules now state explicitly that hooks must not be bypassed.
 - Two web fetches by agents D and E waited for owner permission. E could not confirm two sources online: Brandt 2001's page numbers and the Kepler–Bessel primary source. Both are marked unconfirmed in its plan.
 - Contract proposals are consolidated, not adopted, in `docs/MATHEMATICAL_CONTRACTS.md` ("Pending proposals", P1–P13). Their open ownership questions converge on one decision: where the shared kernel and series references live (P11).
+
+**Round 2 (review document 16).** The three workstreams started at about 23:47 UTC on 2026-12-01, in worktrees created from `1cef54d` at 23:46:21. Each owned one module of the reference library (C13) and investigated its open round-1 findings. The integration authority worked on the gate, the comparator corrections, the transition report and M2.3 Stage A at the same time, in the main tree.
+
+| Workstream | Branch commit(s) | Agent duration | Deliverables | Integration check | Merge |
+|---|---|---|---|---|---|
+| C, M2.4 | `100c5ac`, `8c76d7f` (00:19:07, 00:22:14) | 36.0 min | `reference/kernels.py`; 381 tests (28 mutants); round-1 checks ZL-3, FD-4a and FD-5 explained, originals kept; production boundary and AC-RS-1…14 proposed | adds files only (plan: insertions only); tests re-run, 381 passed; investigation script re-run, results identical except provenance | `43b9634` |
+| D, M2.5 | `1aa5c1f`, `7c2fcbc`, `7e190a1` (00:22:50–00:23:55) | 37.2 min | `reference/nonlinear.py`; 102 tests (8 in-file and 10 source-level mutants); sweep k = 2 mechanism supported but **not formally established** (pre-set criterion C2 failed on a cell outside the mechanism; reported, not relaxed); production boundary A1–A10 proposed | the same; 102 passed; both scripts re-run: identical results and identical mutant pass/fail counts | `3a68a07` |
+| E, M2.6 | `0b209a3` (00:18:47) | 32.1 min | `reference/series.py`; 57 tests (5 mutants); var/CRB of the Hann fit derived as the constant 2.3427919 (CRB-interval coverage 0.7996), Monte Carlo on new root 1309319215251134699; new finding: M1 default call on a harmonic signal gives valid but uninformative intervals (σ̂ inflated 7.3×) | the same; 57 passed; script re-run (87 s): identical results except wall times; closed form re-verified by quadrature | `a0895de` |
+
+**What the measurement shows.**
+- Agent durations totalled 105.3 min. These are the notification durations, which include report writing.
+- The last branch commit landed at 00:23:55, 37 min after launch. The merges followed at 00:31:49 (45 min after launch), after the integration authority's own commits.
+- Order of checks: M2.6 was verified adds-only before its merge. For M2.4 and M2.5, the adds-only check and the test and script re-runs were done immediately after the local merge commits and before anything was pushed. A failure would have meant reverting the local merge.
+- Integration overhead was measured in elapsed time, not in effort:
+  - adds-only verification and test re-runs: under 1 min;
+  - research-script reproduction: about 2 min of compute (1 s, 16 s, 13 s, 87 s);
+  - contract decisions on 23 questions: one commit.
+- Contention: the 2-CPU machine was shared by the three agents, a comparator sweep and the full regression run, at load averages of about 1.3–1.9. The full suite took 7 min 2 s under that load, against about 6.5 min quiet.
+- As in round 1, summed agent time is not a sequential baseline, and no production speed-up is claimed.
+
+**Failed and repeated work (as reported by the agents and the integration authority).**
+- **M2.4:** a sign bug in the discrete hold, caught by its SciPy cross-check before commit; a redesigned certificate; SciPy oscillatory quadrature replaced to avoid warnings; four test tolerances corrected; one weak mutant replaced.
+- **M2.5:**
+  - a quantiser level off by one, found by review;
+  - four first-run test failures;
+  - a mutant harness that first passed every mutant because `pythonpath = ["src"]` shadowed the mutant copy; fixed with `-c /dev/null`;
+  - three runs of the sweep script.
+- **M2.6:**
+  - a Bessel stopping floor that ended the series after one term, found by a smoke test;
+  - eleven first-run test failures: two module defects fixed, test bugs, resizing;
+  - one superseded Monte Carlo run with a Jacobian transcription error, caught by its planned cross-check and kept on record.
+- **Integration authority:**
+  - one commit split and reordered before pushing, because the gate tests depended on comparator guards not yet committed;
+  - two Stage A test expectations corrected: the plan's half-amplitude convention against C3 peak amplitude, and a collision-free p/q;
+  - one convergence test rewritten after it was found to contain a tautological assertion;
+  - the comparator sweep re-run three times as it found further cases.
+
+**Integration findings.**
+- No agent bypassed hooks or permissions, and no permission was refused in round 2.
+- The agents raised 23 contract questions. They are decided, or marked **[open]**, in `docs/MATHEMATICAL_CONTRACTS.md` under "Round-2 decisions of the integration authority".
+- Spent research seeds are recorded there.

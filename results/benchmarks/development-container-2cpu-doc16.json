@@ -1,0 +1,61 @@
+{
+ "purpose": "Measure the scaling of archived secondary-path analysis with the number of worker processes.",
+ "commit": "0cdc61c8e74bc7c76125413738058cb26236a5de",
+ "machine": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "machine": "x86_64",
+  "logical_cpus": 2,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1"
+ },
+ "archive": {
+  "path": "/tmp/f6/arch_routine",
+  "manifest_sha256": "b85f18c5cb7b34503b286f3755e24c15ea8af4b9a861b4e4f65fb75f79c97089",
+  "limit": 0,
+  "bytes_on_disk": 38949756
+ },
+ "start_method": "spawn",
+ "logical_cpus": 2,
+ "thread_pinning": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "VECLIB_MAXIMUM_THREADS": "1",
+  "NUMEXPR_NUM_THREADS": "1"
+ },
+ "runs": [
+  {
+   "captures": 387,
+   "wall_s": 53.595833674000005,
+   "outcome_digest": "4685d79a78e8f798891d27dee67fd7a2193bfb4ccdac9a28ef188b542f315162",
+   "per_capture_median_s": 0.0208,
+   "start_method": "in-process",
+   "worker_processes_seen": 1,
+   "peak_rss_parent_bytes": 387141632,
+   "peak_rss_worker_max_bytes": 387141632,
+   "workers": 1,
+   "oversubscribed": false,
+   "estimated_peak_total_bytes": 387141632,
+   "captures_per_s": 7.220710519290577,
+   "speedup_vs_first": 1.0
+  },
+  {
+   "captures": 387,
+   "wall_s": 29.862303965000137,
+   "outcome_digest": "4685d79a78e8f798891d27dee67fd7a2193bfb4ccdac9a28ef188b542f315162",
+   "per_capture_median_s": 0.0227,
+   "start_method": "spawn",
+   "worker_processes_seen": 2,
+   "peak_rss_parent_bytes": 118149120,
+   "peak_rss_worker_max_bytes": 385470464,
+   "workers": 2,
+   "oversubscribed": false,
+   "estimated_peak_total_bytes": 889090048,
+   "captures_per_s": 12.959482310995833,
+   "speedup_vs_first": 1.7947655256880566
+  }
+ ],
+ "outcomes_identical_across_worker_counts": true
+}

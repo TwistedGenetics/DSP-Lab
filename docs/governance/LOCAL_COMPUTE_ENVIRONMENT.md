@@ -6,6 +6,24 @@ This guide implements owner directive 15, §10. It is **optional**.
 - **No assumptions:** nothing here assumes the machine is configured.
 - **No runner:** nothing here installs a self-hosted runner. A persistent runner connected to the repository needs a reviewed security architecture and explicit owner authorisation.
 
+## 0. Readiness checklist (review document 16, §19 step 10)
+
+Each item is checked on the machine itself. Nothing is assumed from this container.
+
+| Item | Required value or check |
+|---|---|
+| Python | CPython **3.13.17** (`.python-version`), 64-bit. Another 3.13 patch runs, but its results are non-reference (LAB-M1-009) |
+| Locks | `requirements/runtime.lock.txt` SHA-256 `ae9660701652e894ff533aa09836961e70af43f05c9c5c0acbd180cfd443c191`; `requirements/dev.lock.txt` SHA-256 `f0b4c4870822632794d4b57b3c905e6a80a241f26df2344013ab0458d86752de` (the values at this checkpoint; re-check against the checkout). NumPy 2.5.3, SciPy 1.18.1, binary wheels with verified hashes (`scripts\bootstrap.ps1`) |
+| Checkout | branch `development/m2-advanced`, never `main`. `git rev-parse HEAD` is the source commit, recorded with every result. `git status --porcelain` must be empty: reports record a modified tree, and the comparator refuses it |
+| Configurations | `python -m dsp_lab config verify` prints, among others, `4.0.0 1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14` (default) and `7.0.0 c0db2209bba1ad3f3a6518cfc87594f0fdb0b39d503330378bcf1edd9ea26016` (M2.2 candidate). Any `ERROR` line stops the work |
+| Initial validation | `python -m dsp_lab validate-lab --json <dir>\validate-lab.json`: 146/146 PASS, exit 0, under the default 4.0.0. Then the full regression tier (§3) |
+| Threads and workers | One BLAS thread per process (§2). Worker count no greater than the logical CPU count; `benchmark_scaling.py` refuses more. The chosen worker count comes from §5, not from the CPU count |
+| Memory | Measured per run by the benchmark (§5): parent and largest-worker peak resident memory. Plan for `estimated_peak_total_bytes` of the chosen worker count, with headroom for the OS |
+| Storage | A frozen statistical phase archive is about **670 MB** (tier 3, `EVIDENCE_RETENTION_POLICY.md`). The routine archive used for benchmarking is about 38 MB (387 captures). Results JSON is under 10 MB per phase |
+| Evidence locations | Archives outside the repository (for example `D:\dsp-lab-archives\<phase>`). Results to be returned go to `results\benchmarks\` or `results\<milestone>\`. Nothing large is committed without the retention policy |
+| Reproduction | Every result records its commit, configuration hash, Python, NumPy and SciPy versions, and archive manifest SHA-256. A reproduction re-runs the same command at the same commit on a verified archive and compares outcome digests, not timings |
+| Runner | No self-hosted runner and no persistent connection to the repository (§7) |
+
 ## 1. One-time setup (PowerShell)
 
 1. **Install CPython 3.13.17**, the reference patch in `.python-version`, from python.org (Windows installer, 64-bit). Use the `py` launcher. Other 3.13 patches run, but results are marked non-reference (LAB-M1-009).
@@ -64,18 +82,32 @@ A new held-out phase needs a new pre-registered root and a freeze. That is part 
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\review\benchmark_scaling.py --archive D:\dsp-lab-archives\routine `
-    --workers 1 2 4 8 12 16 24 --out results\benchmarks\owner-i9.json
+    --out results\benchmarks\owner-i9.json
+# default worker counts: 1 2 4 6 8 (review document 16); more can be listed explicitly, e.g. --workers 1 2 4 6 8 12 16
 ```
 
-The benchmark runs each worker count in a fresh interpreter with the library threads pinned. It records:
+The benchmark runs each worker count in a fresh interpreter with the library threads pinned. Workers start with the `spawn` method, the Windows process model. The child is a separate file (`scripts/review/benchmark_child.py`) so that spawned workers can import it. Worker counts above the logical CPU count are refused unless `--allow-oversubscription` is given, and such runs are labelled.
+
+It records:
 - wall time;
 - captures per second;
 - speed-up relative to the first worker count;
-- a digest of every outcome.
+- a digest of every outcome;
+- peak resident memory of the parent and of the largest worker, and an upper estimate of the total (`estimated_peak_total_bytes`);
+- the archive size on disk.
 
 It exits 1 if the outcomes differ between worker counts. The result is valid for that machine only. To return it, commit `results/benchmarks/owner-i9.json`, or send it.
 
-**Reference run in the development container (2 CPUs, routine archive of 387 captures).**
+**Reference run in the development container, review document 16 checkpoint** (2 CPUs, `spawn`, routine archive of 387 captures, 38.9 MB on disk, manifest `b85f18c5…`; source `0cdc61c` with the benchmark scripts as committed next; `results/benchmarks/development-container-2cpu-doc16.json`).
+
+| Workers | Time | Throughput | Speed-up | Peak memory: parent / largest worker / estimated total |
+|---|---|---|---|---|
+| 1 | 53.6 s | 7.22 captures/s | 1.00 | 369 MiB (in-process) |
+| 2 | 29.9 s | 12.96 captures/s | 1.79 | 112 / 367 / ≤ 847 MiB |
+
+Outcomes were identical at both worker counts (digest `4685d79a78e8…`). 4, 6 and 8 workers were refused here (2 logical CPUs). The machine was otherwise idle (load average about 1). The memory figures suggest about 0.4 GB per worker, so 8 workers would need about 3 GB. That is an **estimate to be confirmed on the i9**, not a measurement of it.
+
+**Earlier reference run (round 1, `python -c` child with fork; indicative, shared machine).**
 
 | Workers | Time | Throughput |
 |---|---|---|

@@ -1,0 +1,13 @@
+{
+ "purpose": "Exploratory type sweep of the evidence comparator (F-M2.1-A2, review document 16 section 19 step 4).",
+ "run": "run-46629162522-8eab3f48b1815d2bde4e6ac6079f3934eac06e5b",
+ "comparisons": 1055,
+ "counts": {
+  "environment.json|exit 2": 187,
+  "ci-run.json|exit 2": 80,
+  "MANIFEST.json|exit 2": 103,
+  "validate-lab.json|exit 2": 685
+ },
+ "not_rejected_or_internal_error": [],
+ "seconds": 861.2
+}

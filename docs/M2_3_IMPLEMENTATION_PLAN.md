@@ -594,6 +594,16 @@ Paula's Revenge is in owner testing (Private Beta 1); its GUI programme continue
 - `PRV_DSP_BLEP_OSC`, `PRV_DSP_CRAFTY_SRC` and `PRV_DSP_DRIVE_OS4` remain held until validated. Under the heritage policy, if any of them touches a protected engine it is a protected change.
 - Formal product integration is M3 and needs separate authorisation.
 
+### R19. Implementation status (review document 16, §19 step 7)
+
+| R15 step | Status | Where |
+|---|---|---|
+| 1. Reference module and fold calculator with analytic tests | **done** (Stage A). `reference/aliasing.py` (R2) is replaced by C13's split: production `analysis/folding.py` (integration authority); references `reference/folding.py`, `phase.py` and `convergence.py`, with `kernels.py` (M2.4), `series.py` (M2.6) and `nonlinear.py` (M2.5) owned by the workstreams | `tests/analytic/test_folding.py` (LAB-FOLD-001…010, LAB-PHASE-001/002, LAB-CONV-001…003) |
+| 2. Shared line estimator and statistics | not started (Stage B; introduces candidate configuration 8.0.0 with its settings) | — |
+| 3–12 | not started | — |
+
+Stage A carries no measurement configuration and no `METHOD_ID`. Report method registries and the default configuration (4.0.0) are unchanged.
+
 ## 15. Bibliography (re-verified 2026-12-01 by web search; DOI or publisher links)
 
 Sampling, spectral analysis and estimation:

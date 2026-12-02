@@ -10,11 +10,19 @@ reported as NOT REPRODUCIBLE and exits 1.
 
 Measurements are of this machine only. Do not transfer the numbers to another machine; run the script there.
 
-  python scripts/review/benchmark_scaling.py --archive <v3 archive> --workers 1 2 4 8 16 \
-      [--limit 400] [--blas-threads 1] --out results/benchmarks/<machine>.json
+  python scripts/review/benchmark_scaling.py --archive <v3 archive> [--workers 1 2 4 6 8] \
+      [--limit 400] [--blas-threads 1] [--start-method spawn] --out results/benchmarks/<machine>.json
 
 The archive is produced and verified by scripts/m2_2/detection_statistics_v3.py (generate / verify); it is only
 read here. Configuration 7.0.0 (the frozen M2.2 candidate) is analysed with its defaults; nothing is modified.
+
+Review document 16 (section 19 step 10): the default worker counts are 1, 2, 4, 6 and 8; worker counts above the
+logical CPU count are refused (no oversubscription) unless --allow-oversubscription is given, and such runs are labelled.
+Worker processes use the 'spawn' start method by default on every platform (the only method on Windows), so a Linux or
+macOS run exercises the Windows process model. The child is a file (benchmark_child.py) so that spawned workers can
+import the task. Each run records the peak resident memory of the parent and of the largest worker
+(peak_rss_*_bytes; estimated_peak_total_bytes = parent + workers x largest worker, an upper estimate because the peaks
+need not coincide) and the archive size on disk.
 """
 from __future__ import annotations
 
@@ -32,63 +40,49 @@ ROOT = Path(__file__).resolve().parents[2]
 THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
                "NUMEXPR_NUM_THREADS")
 
-_CHILD = r"""
-import hashlib, importlib.util, json, sys, time
-from multiprocessing import Pool
-from pathlib import Path
-root, archive, workers, limit = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
-sys.path.insert(0, str(root / "src"))
-spec = importlib.util.spec_from_file_location("v3", root / "scripts" / "m2_2" / "detection_statistics_v3.py")
-V3 = importlib.util.module_from_spec(spec); sys.modules["v3"] = V3; spec.loader.exec_module(V3)
-man, problems = V3.verify_archive(archive)
-if problems:
-    print(json.dumps({"error": "archive does not verify", "problems": problems[:5]})); sys.exit(2)
-caps = man["captures"][:limit] if limit > 0 else man["captures"]
-by_shard = {}
-for c in caps:
-    by_shard.setdefault(c["arrays"]["y"]["shard"], []).append(c)
-stim_keys = {st["sha256"]: st["key"] for st in man["stimuli"]["arrays"]}
-tasks = [(str(archive), s, by_shard[s["file"]], man["stimuli"]["file"], stim_keys, {}, V3.CFG)
-         for s in man["shards"] if s["file"] in by_shard]
-t0 = time.perf_counter()
-if workers == 1:
-    rows = [r for t in tasks for r in V3._shard_task(t)]
-else:
-    with Pool(workers) as pool:
-        rows = [r for part in pool.imap(V3._shard_task, tasks) for r in part]
-wall = time.perf_counter() - t0
-def outcome(r):
-    return [r["id"], r.get("status"), r.get("trusted"), [[a[0], a[1]] for a in r.get("arrivals", [])], r.get("error")]
-digest = hashlib.sha256(json.dumps(sorted(outcome(r) for r in rows), sort_keys=True).encode()).hexdigest()
-print(json.dumps({"captures": len(rows), "wall_s": wall, "outcome_digest": digest,
-                  "per_capture_median_s": sorted(r["seconds"] for r in rows)[len(rows) // 2]}))
-"""
+CHILD = ROOT / "scripts" / "review" / "benchmark_child.py"
+DEFAULT_WORKERS = (1, 2, 4, 6, 8)
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--archive", required=True, type=Path)
-    ap.add_argument("--workers", type=int, nargs="+", required=True)
+    ap.add_argument("--workers", type=int, nargs="+", default=list(DEFAULT_WORKERS))
+    ap.add_argument("--start-method", choices=["spawn", "fork", "forkserver"], default="spawn")
+    ap.add_argument("--allow-oversubscription", action="store_true",
+                    help="permit worker counts above the logical CPU count (runs are labelled oversubscribed)")
     ap.add_argument("--limit", type=int, default=0, help="first N captures of the archive (0: all)")
     ap.add_argument("--blas-threads", type=int, default=1)
     ap.add_argument("--out", required=True, type=Path)
     a = ap.parse_args(argv)
+    cpus = os.cpu_count() or 1
+    over = [w for w in a.workers if w * a.blas_threads > cpus]
+    if over and not a.allow_oversubscription:
+        print(f"refused: worker counts {over} x {a.blas_threads} BLAS thread(s) exceed the {cpus} logical CPUs of this "
+              "machine (oversubscription); run them on a larger machine or pass --allow-oversubscription",
+              file=sys.stderr)
+        return 2
     env = dict(os.environ)
     for v in THREAD_VARS:
         env[v] = str(a.blas_threads)
     env["PYTHONPATH"] = str(ROOT / "src") + os.pathsep + env.get("PYTHONPATH", "")
     runs = []
     for w in a.workers:
-        p = subprocess.run([sys.executable, "-c", _CHILD, str(ROOT), str(a.archive), str(w), str(a.limit)],
+        p = subprocess.run([sys.executable, str(CHILD), str(a.archive), str(w), str(a.limit), a.start_method],
                            env=env, capture_output=True, text=True)
         if p.returncode != 0:
             print(p.stdout + p.stderr, file=sys.stderr)
             return 2
         r = json.loads(p.stdout.strip().splitlines()[-1])
         r["workers"] = w
+        r["oversubscribed"] = w * a.blas_threads > cpus
+        pk, wk = r.get("peak_rss_parent_bytes"), r.get("peak_rss_worker_max_bytes")
+        r["estimated_peak_total_bytes"] = (pk or 0) + (w * wk if (w > 1 and wk) else 0) if pk else None
         runs.append(r)
+        mem = r["estimated_peak_total_bytes"]
+        mem_txt = f"; peak memory <= {mem / 2**20:.0f} MiB" if mem else "; peak memory not available"
         print(f"workers {w:3d}: {r['captures']} captures in {r['wall_s']:.1f} s "
-              f"({r['captures'] / r['wall_s']:.2f}/s)", flush=True)
+              f"({r['captures'] / r['wall_s']:.2f}/s){mem_txt}", flush=True)
     base = runs[0]["wall_s"]
     for r in runs:
         r["captures_per_s"] = r["captures"] / r["wall_s"]
@@ -102,7 +96,9 @@ def main(argv=None) -> int:
                        "logical_cpus": os.cpu_count(), "python": platform.python_version(), "numpy": np.__version__,
                        "scipy": scipy.__version__},
            "archive": {"path": str(a.archive), "manifest_sha256": hashlib.sha256(
-               (a.archive / "manifest.json").read_bytes()).hexdigest(), "limit": a.limit},
+               (a.archive / "manifest.json").read_bytes()).hexdigest(), "limit": a.limit,
+               "bytes_on_disk": sum(f.stat().st_size for f in a.archive.rglob("*") if f.is_file())},
+           "start_method": a.start_method, "logical_cpus": cpus,
            "thread_pinning": {v: str(a.blas_threads) for v in THREAD_VARS},
            "runs": runs, "outcomes_identical_across_worker_counts": reproducible}
     a.out.parent.mkdir(parents=True, exist_ok=True)
