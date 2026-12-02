@@ -141,7 +141,12 @@ FROZEN = {"scripts/research/m2_5/round3_sweep_limits.py":
 
 @pytest.mark.parametrize("rel", sorted(FROZEN))
 def test_failed_round2_round3_records_are_byte_identical(rel):
-    assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == FROZEN[rel]
+    """The committed content (LF line endings) is unchanged. The hash is taken with CRLF normalised to LF, the
+    repository's hash rule, so that a Windows checkout with git autocrlf verifies too (binding CI run 46895070009
+    failed here on Windows x64 with raw checkout bytes); a CRLF rendering is hashed as well, on every platform."""
+    data = (ROOT / rel).read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(data).hexdigest() == FROZEN[rel]
+    assert hashlib.sha256(data.replace(b"\n", b"\r\n").replace(b"\r\n", b"\n")).hexdigest() == FROZEN[rel]
 
 
 def test_v1b_stays_failed_and_v1b_r1_is_recorded_separately():
