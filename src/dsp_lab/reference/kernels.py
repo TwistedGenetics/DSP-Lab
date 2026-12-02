@@ -48,6 +48,27 @@ Provenance of the formulas (no text or code copied; every formula re-derived and
 * Gauss-Legendre remainder: standard (e.g. Abramowitz and Stegun 25.4.30).
 
 The module is deterministic: no randomness, no threads, fixed summation orders.
+
+Usable ranges and guards (round 3, checkpoint 17; ``scripts/research/m2_4/round3_conditioning.py``). Each guarded
+function computes an a-priori bound on its own float64 error. Where the bound exceeds the declared accuracy
+``GUARD_RELATIVE_ACCURACY`` (relative to the stated scale of the value), it either falls back to exact rational
+evaluation (where the value is rational) or raises ``dsp_lab.reference.convergence.ReferenceNotConverged`` (code
+REFERENCE_NOT_CONVERGED) with a ``ConvergenceRecord`` of exactness "certified bound" and ``accepted = False``:
+* ``lagrange_fd_coefficients``: N > 18 falls back to exact rationals (correctly rounded); always usable.
+* ``lagrange_fd_response``: raises when (gamma_{N+9} + coefficient error) * sum|h| exceeds the accuracy (scale 1:
+  the ideal |H| is 1). Usable for D in [0, N] up to N = 21; outside [0, N] the Lebesgue sum grows quickly.
+* ``fir_response``: raises when gamma_{len+8} exceeds the accuracy (scale sum|h|; about 9e5 taps). Per-line relative
+  accuracy in a stopband is the caller's: declare eps_abs from ``fir_response_error_bound`` (P13).
+* ``thiran_coefficients``: exact rational fallback where the float closed form overflows (N = 1, subnormal D).
+* ``thiran_response``, ``thiran_phase_delay``, ``thiran_group_delay``: stability decided exactly (``thiran_is_stable``:
+  Thiran's criterion compared in rationals, or the Schur-Cohn recursion in rationals; float root finding only
+  chooses the phase branch); the value at nu = 0 is evaluated exactly; elsewhere they raise when the a-priori bound
+  exceeds the accuracy relative to |value| (ill-conditioned near DC for D well above N at high order, and near
+  Nyquist close to the singular delay D = N - 1).
+* ``farrow_lagrange_filter``: per-sample fall back to exact rational evaluation where the a-priori bound exceeds the
+  accuracy relative to the input window (centred form: N <= 8 in float on [0, N]; beyond, exact).
+* ``keys_continuous_response``: absolute accuracy at rounding level everywhere; relative accuracy is lost towards
+  the integer zeros (order 3 for a = -1/2). ``keys_response_error_bound`` gives the eps_abs to declare (P13).
 """
 
 from __future__ import annotations
@@ -59,8 +80,16 @@ from typing import Any, Sequence
 
 import numpy as np
 
+from dsp_lab.reference.convergence import CERTIFIED, ConvergenceRecord, ReferenceNotConverged
+
 __all__ = [
     "EXACTNESS",
+    "GUARD_RELATIVE_ACCURACY",
+    "FLOATING_POINT_MODEL",
+    "fir_response_error_bound",
+    "lagrange_fd_response_error_bound",
+    "keys_response_error_bound",
+    "thiran_is_stable",
     "hold_continuous_response",
     "hold_discrete_response",
     "hold_taps",
@@ -98,8 +127,22 @@ _MAX_SPLIT_INDEX = 2 ** 26          # |j| below this: j * hi is exact after the 
 KEYS_QUADRATURE_SWITCH_NU = 0.5     # |nu| < this: quadrature; otherwise the closed form
 _KEYS_NODES = 16                    # Gauss-Legendre nodes per unit piece
 
+#: Declared accuracy of every guarded value (C10), relative to the scale stated by each function. A guarded
+#: function whose a-priori float64 bound exceeds it falls back to exact evaluation or raises ReferenceNotConverged.
+#: 1e-10 = one tenth of the AC-RS-2 proposed per-line eps_rel (1e-9), so a guarded reference meets the C10 rule
+#: "at least 10x more accurate than the measurement tolerance".
+GUARD_RELATIVE_ACCURACY = 1e-10
+
+#: Floating-point model of every a-priori bound (stated in each ReferenceNotConverged record, ``bound_kind``).
+FLOATING_POINT_MODEL = ("binary64 round-to-nearest, u = 2**-53, gamma_k = k u / (1 - k u); NumPy sin/cos within "
+                        "4 ulp on reduced arguments (assumption; budget 16 u)")
+
 #: Exactness class of every public function (C10). Values: "exact", "certified bound".
 EXACTNESS: dict[str, str] = {
+    "fir_response_error_bound": "certified bound",
+    "lagrange_fd_response_error_bound": "certified bound",
+    "keys_response_error_bound": "certified bound",
+    "thiran_is_stable": "exact",
     "hold_continuous_response": "exact",
     "hold_discrete_response": "exact",
     "hold_taps": "exact",
@@ -317,6 +360,24 @@ def _check_positive_int(v: Any, name: str) -> int:
     if isinstance(v, (bool, np.bool_)) or not isinstance(v, (int, np.integer)) or int(v) < 1:
         raise ValueError(f"{name} must be a positive integer")
     return int(v)
+
+
+def _guard(function: str, quantity: str, bound: float, scale: float, smoothness_class: str, detail: str) -> None:
+    """Raise ReferenceNotConverged when the a-priori float64 bound exceeds GUARD_RELATIVE_ACCURACY * scale.
+
+    The record carries exactness "certified bound" (the bound is a priori, not a successive difference),
+    accepted = False, the declared accuracy and the floating-point model (``bound_kind``)."""
+    declared = GUARD_RELATIVE_ACCURACY * float(scale)
+    if not (bound > declared or not math.isfinite(bound)):
+        return
+    rec = ConvergenceRecord(
+        quantity=f"{function}: {quantity}", smoothness_class=smoothness_class, parameter="float64 evaluation",
+        parameters=[], values=[], successive_differences=[], declared_accuracy=declared,
+        a_priori_bound=float(bound), bound_kind=f"a-priori rounding bound; {FLOATING_POINT_MODEL}",
+        accepted=False, exactness=CERTIFIED,
+        reasons=[f"a-priori float64 bound {bound:.3g} exceeds the declared accuracy {declared:.3g} "
+                 f"(GUARD_RELATIVE_ACCURACY {GUARD_RELATIVE_ACCURACY:g} x scale {float(scale):.3g}); {detail}"])
+    raise ReferenceNotConverged(f"{function}: {rec.reasons[0]}", record=rec)
 
 
 # ===================================================================================== zero-order hold
@@ -564,6 +625,47 @@ def keys_continuous_response(nu: Any, a: float = -0.5) -> np.ndarray:
     return out.reshape(shape)
 
 
+def keys_response_error_bound(nu: Any, a: float = -0.5) -> np.ndarray:
+    """A-priori bound on the absolute float64 error of ``keys_continuous_response(nu, a)``, per frequency.
+
+    Closed-form branch (|nu| >= 1/2): each sinc value carries a relative error <= 16 u (exact argument reduction,
+    sin/cos within 4 ulp, products with pi) and the two terms of the closed form are summed, so
+        |K_hat - K| <= 64 u [3 (s1^2 + |s2|) + 2|a| (3 s2^2 + 2|s2| + |s4|)] / (pi nu)^2,
+    s1 = sinc(nu), s2 = sinc(2 nu), s4 = sinc(4 nu). Near an integer zero k the bound is O(|nu - k|), while K is
+    O(|nu - k|) for a != -1/2 but O(|nu - k|^3) for a = -1/2 (both terms cancel to first and second order): the
+    relative accuracy there degrades as |nu - k|^-2 (M2.4 round 3, CN-KZ). This is the eps_abs a per-line check
+    (P13) declares near a Keys zero: eps_abs = |A| * bound at the line's frequency (times the image amplitude scale).
+    Quadrature branch (|nu| < 1/2): ``keys_quadrature_remainder_bound(a)`` plus 64 u * 2 sum_i w_i |k(t_i)| for the
+    rounding of the 32-node sum (nodes and weights from numpy.polynomial.legendre.leggauss assumed within 32 u).
+
+    Units and coordinates (C2, C15): nu in cycles per table sample; bound in units of K (K(0) = 1); shaped like nu.
+
+    Phase convention (C3, C17): n/a (a bound on a real value).
+
+    Exactness (C10): certified bound under ``FLOATING_POINT_MODEL`` (and the stated leggauss assumption on the
+    quadrature branch). Smoothness class of the kernel: C^1 (piecewise cubic); the bound itself is closed form.
+    """
+    flat, exact, shape = _flat_nu(nu)
+    xf = _to_float(flat, exact)
+    a = float(a)
+    out = np.empty(xf.shape, dtype=np.float64)
+    small = np.abs(xf) < KEYS_QUADRATURE_SWITCH_NU
+    if np.any(small):
+        x, wts = np.polynomial.legendre.leggauss(_KEYS_NODES)
+        mass = float(np.sum(wts * np.abs(keys_kernel(0.5 + 0.5 * x, a))) + np.sum(wts * np.abs(keys_kernel(1.5 + 0.5 * x, a))))
+        out[small] = keys_quadrature_remainder_bound(a) + 64.0 * _U * 2.0 * mass
+    big = ~small
+    if np.any(big):
+        sel = flat[big]
+        s1 = np.abs(_sinc_flat(sel, exact))
+        s2 = np.abs(_sinc_flat(_mul(sel, exact, 2), exact))
+        s4 = np.abs(_sinc_flat(_mul(sel, exact, 4), exact))
+        pv2 = (np.pi * xf[big]) ** 2
+        mag = (3.0 * (s1 * s1 + s2) + 2.0 * abs(a) * (3.0 * s2 * s2 + 2.0 * s2 + s4)) / pv2
+        out[big] = 64.0 * _U * mag * (1.0 + 64.0 * _U)
+    return out.reshape(shape)
+
+
 # ===================================================================================== direct FIR response
 
 def fir_response(taps: Sequence[float], nu: Any, j0: int = 0) -> np.ndarray:
@@ -586,6 +688,10 @@ def fir_response(taps: Sequence[float], nu: Any, j0: int = 0) -> np.ndarray:
         raise ValueError("taps must be a non-empty 1-D sequence")
     if not np.all(np.isfinite(h)):
         raise ValueError("taps must be finite")
+    # guard (round 3): the a-priori bound relative to the tap scale sum|h| is gamma_{len+8}; above the declared
+    # accuracy (about 9e5 taps) the direct sum no longer certifies it.
+    _guard("fir_response", "H(nu) relative to sum|h|", _gamma(h.size + 8), 1.0, "analytic",
+           f"{h.size} taps: split the sum or evaluate in higher precision outside the reference")
     flat, exact, shape = _flat_nu(nu)
     j = np.arange(int(j0), int(j0) + h.size, dtype=np.int64)
     out = np.empty(flat.size, dtype=np.complex128)
@@ -594,6 +700,27 @@ def fir_response(taps: Sequence[float], nu: Any, j0: int = 0) -> np.ndarray:
         t = _frac_of_products(j, flat[s:s + step], exact)
         out[s:s + step] = _phasor_2pi(t) @ h
     return out.reshape(shape)
+
+
+def fir_response_error_bound(taps: Sequence[float]) -> float:
+    """A-priori bound on the absolute float64 error of ``fir_response(taps, nu, j0)`` at any nu and any j0:
+    |H_hat(nu) - H(nu)| <= gamma_{len(h)+8} sum|h| (1 + 4u), H the exact response of the declared (float) taps.
+
+    Use (P13, round 3): a per-line check of a predicted line c = (A/L) H(nu) against a measurement declares
+    eps_abs >= (A/L) * this bound. Relative to |H| the bound grows as sum|h| / |H|: in a stopband of attenuation
+    S dB re the passband gain, about gamma_{len+8} (sum|h| / |H_pass|) 10^(S/20) (M2.4 round 3, CN-WS).
+
+    Units and coordinates (C2, C15): same units as the taps (raw tap gain); independent of nu and j0.
+
+    Phase convention (C3, C17): n/a (a bound on a complex modulus).
+
+    Exactness (C10): certified bound under ``FLOATING_POINT_MODEL`` (phases reduced exactly, sin/cos within
+    4 ulp, at most len + 8 successive roundings per term). Smoothness class: n/a (finite sum).
+    """
+    h = np.asarray(taps, dtype=np.float64)
+    if h.ndim != 1 or h.size == 0 or not np.all(np.isfinite(h)):
+        raise ValueError("taps must be a finite non-empty 1-D sequence")
+    return _gamma(h.size + 8) * math.fsum(np.abs(h)) * (1.0 + 4.0 * _U)
 
 
 # ===================================================================================== Lagrange fractional delay
@@ -634,22 +761,60 @@ def lagrange_fd_coefficients(N: int, D: float) -> np.ndarray:
 
     Exactness (C10): exact closed form; float evaluation with the a-priori bound |h_hat[n] - h[n]| <=
     gamma_{2N+1} |h[n]| (N rounded subtractions, N - 1 products, one division by the exact integer
-    (-1)^(N-n) n! (N-n)!; N <= 18 keeps that integer exact). Smoothness class: polynomial in D.
+    (-1)^(N-n) n! (N-n)!; N <= 18 keeps that integer exact). Guard (round 3): for N > 18 the coefficients are
+    evaluated in exact rationals (the float D taken exactly) and correctly rounded, |h_hat[n] - h[n]| <= u |h[n]|;
+    a non-finite result (overflow for huge |D|) raises ReferenceNotConverged. Usable for every N >= 1 and every
+    finite D. Smoothness class: polynomial in D.
     """
     N = _check_positive_int(N, "N")
-    if N > 18:
-        raise ValueError("N > 18: the integer denominator is not exact in binary64")
     D = float(D)
     if not math.isfinite(D):
         raise ValueError("D must be finite")
-    h = np.empty(N + 1, dtype=np.float64)
-    for n in range(N + 1):
-        num = 1.0
-        for k in range(N + 1):
-            if k != n:
-                num *= (D - k)
-        h[n] = num / float((-1) ** (N - n) * math.factorial(n) * math.factorial(N - n))
+    if N > 18:                                   # exact fallback: the integer denominator is not exact in binary64
+        try:
+            h = np.array([float(c) for c in lagrange_fd_coefficients_exact(N, Fraction(D))], dtype=np.float64)
+        except OverflowError:
+            h = np.array([math.inf])
+    else:
+        h = np.empty(N + 1, dtype=np.float64)
+        with np.errstate(over="ignore", invalid="ignore"):
+            for n in range(N + 1):
+                num = 1.0
+                for k in range(N + 1):
+                    if k != n:
+                        num *= (D - k)
+                h[n] = num / float((-1) ** (N - n) * math.factorial(n) * math.factorial(N - n))
+    if not np.all(np.isfinite(h)):
+        _guard("lagrange_fd_coefficients", "taps h_n(D)", math.inf, 1.0, "polynomial in D",
+               f"N = {N}, D = {D!r}: the taps overflow binary64")
     return h
+
+
+def _lagrange_coefficient_error(N: int) -> float:
+    """Relative error bound per tap of ``lagrange_fd_coefficients``: gamma_{2N+1} (float path) or u (exact path)."""
+    return _gamma(2 * N + 1) if N <= 18 else _U
+
+
+def lagrange_fd_response_error_bound(N: int, D: float) -> float:
+    """A-priori bound on the absolute float64 error of ``lagrange_fd_response(N, D, nu)`` at every nu:
+    (gamma_{N+9} + e_c) * Lambda_hat * (1 + 4u) / (1 - e_c), with Lambda_hat = sum_n |h_hat_n(D)| (the Lebesgue
+    function of the equispaced nodes 0..N at D, computed from the float taps) and e_c the per-tap relative error of
+    ``lagrange_fd_coefficients`` (gamma_{2N+1}, or u on the exact path for N > 18).
+
+    Lambda grows like 2^(N+1) / (e N ln N) on [0, N] (maximum in (0, 1) and (N - 1, N)) and much faster outside
+    [0, N] (extrapolation), so the response loses about log10(Lambda) digits relative to the ideal |H| = 1 (M2.4
+    round 3, CN-LG).
+
+    Units and coordinates (C12, C15): D in samples from tap 0; the bound in units of H (ideal modulus 1).
+
+    Phase convention (C3, C17): n/a (a bound on a complex modulus).
+
+    Exactness (C10): certified bound under ``FLOATING_POINT_MODEL``. Smoothness class: polynomial in D.
+    """
+    N = _check_positive_int(N, "N")
+    h = lagrange_fd_coefficients(N, D)
+    ec = _lagrange_coefficient_error(N)
+    return (_gamma(N + 9) + ec) * math.fsum(np.abs(h)) * (1.0 + 4.0 * _U) / (1.0 - ec)
 
 
 def lagrange_fd_response(N: int, D: float, nu: Any) -> np.ndarray:
@@ -660,9 +825,16 @@ def lagrange_fd_response(N: int, D: float, nu: Any) -> np.ndarray:
 
     Phase convention (C3, C17): referenced to tap 0 (t = 0); exp(-j 2 pi nu n).
 
-    Exactness (C10): exact (direct summation of ``lagrange_fd_coefficients``, rounding level).
-    Smoothness class: trigonometric polynomial (analytic in nu).
+    Exactness (C10): exact (direct summation of ``lagrange_fd_coefficients``, rounding level), with the a-priori
+    bound ``lagrange_fd_response_error_bound(N, D)``. Guard (round 3): raises ReferenceNotConverged when that bound
+    exceeds GUARD_RELATIVE_ACCURACY (scale 1, the ideal |H|). Usable range: D in [0, N] for N <= 21; outside
+    [0, N] only while sum|h_n(D)| stays below 1e-10 / (gamma_{N+9} + e_c), i.e. 1.4e4 (N = 18) to 6.9e4 (N = 1);
+    beyond, ReferenceNotConverged. Smoothness class: trigonometric
+    polynomial (analytic in nu).
     """
+    N = _check_positive_int(N, "N")
+    _guard("lagrange_fd_response", "H(nu) (ideal modulus 1)", lagrange_fd_response_error_bound(N, D), 1.0,
+           "analytic", f"N = {N}, D = {float(D)!r}: the Lebesgue sum of the taps is too large")
     return fir_response(lagrange_fd_coefficients(N, D), nu, 0)
 
 
@@ -714,7 +886,12 @@ def thiran_coefficients(N: int, D: float) -> np.ndarray:
     Phase convention (C3, C17): H(nu) = exp(-j 2 pi nu N) conj(A(nu)) / A(nu), t = 0 at sample 0.
 
     Exactness (C10): exact closed form; float evaluation with the a-priori bound |a_hat_k - a_k| <=
-    gamma_{3N+4} |a_k| (two rounded additions and one division per factor, N + 1 factors, exact binomial).
+    gamma_{3N+4} |a_k| (two rounded additions and one division per factor, N + 1 factors, exact binomial; verified
+    for N = 1..20 including D within 1e-12 of N - 1, round-3 study CN-TH-1). Guard (round 3): where an
+    intermediate factor overflows (N = 1 with D below about 1e-308) the coefficients are evaluated in exact
+    rationals and correctly rounded; a non-finite result raises ReferenceNotConverged. Near the singular delay the
+    input representation dominates: the float nearest a decimal D = N - 1 + 1e-12 changes the coefficients by
+    8.9e-5 relative (N = 4), so such delays should be declared as exact rationals (``thiran_coefficients_exact``).
     Smoothness class: rational in D.
     """
     N = _check_positive_int(N, "N")
@@ -724,37 +901,127 @@ def thiran_coefficients(N: int, D: float) -> np.ndarray:
     _thiran_check(N, D)
     a = np.empty(N + 1, dtype=np.float64)
     a[0] = 1.0
-    for k in range(1, N + 1):
-        p = 1.0
-        for n in range(N + 1):
-            p *= (D + (n - N)) / (D + (k + n - N))
-        a[k] = (-1) ** k * math.comb(N, k) * p
+    with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+        for k in range(1, N + 1):
+            p = 1.0
+            for n in range(N + 1):
+                p *= (D + (n - N)) / (D + (k + n - N))
+            a[k] = (-1) ** k * math.comb(N, k) * p
+    if not np.all(np.isfinite(a)):
+        # round 3: an intermediate factor (D - N + n) / (D - N + k + n) overflows when D - (N - 1) is below about
+        # 1e-308 (N = 1 with a subnormal D), although the coefficients are finite: exact rational fallback,
+        # correctly rounded (the bound gamma_{3N+4} |a_k| then holds with u).
+        try:
+            a = np.array([float(c) for c in thiran_coefficients_exact(N, Fraction(D))], dtype=np.float64)
+        except OverflowError:
+            a = np.array([math.inf])
+        if not np.all(np.isfinite(a)):
+            _guard("thiran_coefficients", "a_k", math.inf, 1.0, "rational in D",
+                   f"N = {N}, D = {D!r}: the coefficients overflow binary64")
     return a
 
 
-def thiran_response(N: int, D: float, nu: Any) -> np.ndarray:
+_SCHUR_CACHE: dict[tuple[int, Fraction], bool] = {}
+
+
+def thiran_is_stable(N: int, D: Any, *, method: str = "criterion") -> bool:
+    """Exact stability of the order-N Thiran all-pass with delay D: True iff every root of z^N A(z) lies strictly
+    inside the unit circle. No floating-point root finding decides it (round 2 used the computed pole radius, which
+    cannot certify stability within about 1e-15 of the boundary).
+
+    method "criterion" (default): D > N - 1, compared exactly in rationals, is stable by Thiran's theorem (Thiran
+    1971; Laakso et al. 1996); otherwise the Schur-Cohn recursion below decides. method "schur-cohn": always the
+    Schur-Cohn step-down recursion in exact rational arithmetic on the exact coefficients: reflection coefficient
+    k_m = c_m, |k_m| < 1 required, then c'_i = (c_i - k_m c_{m-i}) / (1 - k_m^2), i = 0..m-1. The two methods agree
+    on every case tested (tests/analytic/test_reference_kernels_validation.py; round-3 study CN-TH). The recursion's
+    rationals grow with N (about 0.2 s per call at N = 20 for a float D), hence the default.
+
+    Units and coordinates (C12, C15): D in samples (total delay), single rate; int, Fraction or float (a float D is
+    taken exactly). Singular integer D <= N - 1 raises ValueError (the closed form has no value there).
+
+    Phase convention (C3, C17): n/a (a property of the denominator A(z) = sum_k a_k z^-k).
+
+    Exactness (C10): exact (an exact rational comparison with a proven criterion, or exact rational arithmetic).
+    Smoothness class: n/a (a decision).
+    """
+    N = _check_positive_int(N, "N")
+    if method not in ("criterion", "schur-cohn"):
+        raise ValueError("method must be 'criterion' or 'schur-cohn'")
+    Dq = Fraction(D) if _is_exact_scalar(D) else Fraction(float(D))
+    if method == "criterion" and Dq > N - 1:
+        return True
+    key = (N, Dq)
+    if key in _SCHUR_CACHE:
+        return _SCHUR_CACHE[key]
+    c = list(thiran_coefficients_exact(N, Dq))
+    stable = True
+    for m in range(N, 0, -1):
+        k = c[m]
+        if abs(k) >= 1:
+            stable = False
+            break
+        den = 1 - k * k
+        c = [(c[i] - k * c[m - i]) / den for i in range(m)]
+    if len(_SCHUR_CACHE) > 4096:
+        _SCHUR_CACHE.clear()
+    _SCHUR_CACHE[key] = stable
+    return stable
+
+
+def _thiran_dc_delay_exact(N: int, D: float) -> float:
+    """tau_p(0) = tau_g(0) = N - 2 sum_k k a_k / sum_k a_k in exact rationals (float D taken exactly), correctly
+    rounded. Equal to D by Thiran's construction; evaluated, not assumed."""
+    a = thiran_coefficients_exact(N, Fraction(float(D)))
+    return float(N - 2 * sum(k * c for k, c in enumerate(a)) / sum(a))
+
+
+def _thiran_gamma(N: int) -> float:
+    """Per-term relative error budget of the direct sums over the float Thiran coefficients: coefficient
+    (gamma_{3N+4}), phasor (17 u), summation (gamma_{N+1}) and margin: gamma_{4N+24}."""
+    return _gamma(4 * N + 24)
+
+
+def thiran_response(N: int, D: float, nu: Any, *, return_bound: bool = False) -> Any:
     """Frequency response of the Thiran all-pass: H(nu) = exp(-j 2 pi nu N) conj(A(nu)) / A(nu), |H| = 1.
 
     Units and coordinates (C2, C15): nu = f / fs in cycles per sample (single rate); D in samples.
 
     Phase convention (C3, C17): sign exp(-j 2 pi nu n); t = 0 at sample 0; A(nu) = sum_k a_k exp(-j 2 pi nu k).
 
-    Exactness (C10): exact (direct summation of the closed-form coefficients; rounding level).
-    Smoothness class: rational function of exp(j 2 pi nu), analytic for D > N - 1.
+    Exactness (C10): exact (direct summation of the closed-form coefficients; rounding level). A-priori bound
+    |H_hat - H| <= 2 e_A / (|A_hat| - e_A) + 8 u, e_A = gamma_{4N+24} sum|a_k|. Guard (round 3): raises
+    ReferenceNotConverged where that bound exceeds GUARD_RELATIVE_ACCURACY (scale |H| = 1): near Nyquist when D is
+    within about 6e-5 (N = 1), 1e-4 (N = 4) or 3e-4 (N = 8) of the singular delay N - 1, where |A(1/2)| -> 0
+    (measured on a 1001-point grid). ``return_bound=True`` returns
+    (H, bound), the bound per frequency. Smoothness class: rational function of exp(j 2 pi nu), analytic for
+    D > N - 1.
     """
     a = thiran_coefficients(N, D)
     flat, exact, shape = _flat_nu(nu)
     A = fir_response(a, flat, 0)
-    return (_expmjpi_flat(_mul(flat, exact, 2 * N), exact) * np.conj(A) / A).reshape(shape)
+    eA = _thiran_gamma(N) * math.fsum(np.abs(a))
+    amin = np.abs(A) - eA
+    with np.errstate(divide="ignore"):
+        bound = np.where(amin > 0, 2.0 * eA / np.where(amin > 0, amin, 1.0) + 8.0 * _U, math.inf)
+    _guard("thiran_response", "H(nu) (modulus 1)", float(np.max(bound, initial=0.0)), 1.0, "analytic",
+           f"N = {N}, D = {float(D)!r}: |A| = {float(np.min(np.abs(A), initial=math.inf)):.3g} near a pole")
+    H = (_expmjpi_flat(_mul(flat, exact, 2 * N), exact) * np.conj(A) / A).reshape(shape)
+    return (H, bound.reshape(shape)) if return_bound else H
 
 
-def _thiran_arg_A(a: np.ndarray, nu: np.ndarray, exact: bool) -> np.ndarray:
+def _thiran_arg_A(a: np.ndarray, nu: np.ndarray, exact: bool, N: int, D: float) -> np.ndarray:
     """Continuous arg A(nu), arg A(0) = 0, on 0 < nu <= 1/2: the value from atan2 of the direct sum, the branch from
     the root factorisation A(z) = prod (1 - p_i z^-1), whose factors have principal arguments in (-pi/2, pi/2) when
-    every |p_i| < 1. Root errors affect only the branch choice, which tolerates errors below pi."""
+    every |p_i| < 1. Root errors affect only the branch choice, which tolerates errors below pi. Stability is decided
+    exactly (``thiran_is_stable``); computed roots on or outside the unit circle for an exactly stable filter mean
+    that root finding cannot certify the branch (ReferenceNotConverged)."""
+    if not thiran_is_stable(N, D):
+        raise ValueError("Thiran filter unstable (exact Schur-Cohn test): phase delay undefined; D must exceed N - 1")
     roots = np.roots(a)
     if roots.size and float(np.max(np.abs(roots))) >= 1.0:
-        raise ValueError("Thiran filter unstable (pole radius >= 1): phase delay undefined; D must exceed N - 1")
+        _guard("thiran_phase_delay", "branch of arg A", math.inf, 1.0, "analytic",
+               f"N = {N}, D = {D!r} is stable (exact test) but a computed pole radius is >= 1: the phase branch "
+               "cannot be certified by float root finding this close to the stability boundary")
     principal = np.angle(fir_response(a, nu, 0))
     z = np.exp(-2j * np.pi * _to_float(nu, exact))
     cont = np.zeros(principal.shape, dtype=np.float64)
@@ -763,7 +1030,7 @@ def _thiran_arg_A(a: np.ndarray, nu: np.ndarray, exact: bool) -> np.ndarray:
     return principal + 2.0 * np.pi * np.rint((cont - principal) / (2.0 * np.pi))
 
 
-def thiran_phase_delay(N: int, D: float, nu: Any) -> np.ndarray:
+def thiran_phase_delay(N: int, D: float, nu: Any, *, return_bound: bool = False) -> Any:
     """Phase delay of the Thiran all-pass, tau_p(nu) = -arg H(nu) / (2 pi nu) = N + 2 arg A(nu) / (2 pi nu), in
     samples; at nu = 0 the limit N - 2 sum_k k a_k / sum_k a_k (= D).
 
@@ -773,8 +1040,15 @@ def thiran_phase_delay(N: int, D: float, nu: Any) -> np.ndarray:
     [0, 1/2]; nothing is wrapped (the field is a delay, not a reported phase).
 
     Exactness (C10): exact formula; arg A from atan2 of the direct sum (rounding level), branch from the stable
-    root factorisation (requires D > N - 1; ValueError if a pole lies on or outside the unit circle).
-    Smoothness class: analytic in nu for D > N - 1.
+    root factorisation (requires D > N - 1, decided exactly by ``thiran_is_stable``; ValueError if unstable).
+    Round 3: the value at nu = 0 is evaluated in exact rationals (the float formula cancels there when
+    |A(0)| << sum|a_k|), and elsewhere the a-priori bound
+    |tau_hat - tau| <= 2 |Im delta| / ((1 - |delta|) 2 pi |nu|) + 24 u |tau - N| + u |tau|, with
+    |Im delta| <= (e_im |Re A| + e_re |Im A|) / |A|^2, |delta| <= (e_re + e_im) / |A|, e_re = g sum|a_k|,
+    e_im = g sum|a_k| min(1, 2 pi |nu| k), g = gamma_{4N+24} (finite as nu -> 0) is checked: the function raises
+    ReferenceNotConverged where it exceeds GUARD_RELATIVE_ACCURACY |tau| (near DC for D well above N at high
+    order; near Nyquist close to D = N - 1). ``return_bound=True`` returns (tau, bound) per frequency (at nu = 0
+    the bound is u |tau|, the exact value correctly rounded). Smoothness class: analytic in nu for D > N - 1.
     """
     a = thiran_coefficients(N, D)
     flat, exact, shape = _flat_nu(nu)
@@ -786,16 +1060,42 @@ def thiran_phase_delay(N: int, D: float, nu: Any) -> np.ndarray:
     if np.any(xf > 0.5):
         raise ValueError("phase delay defined here for |nu| <= 1/2")
     out = np.empty(xf.shape, dtype=np.float64)
+    out_bound = np.empty(xf.shape, dtype=np.float64)
     zero = xf == 0.0
-    k = np.arange(N + 1, dtype=np.float64)
-    out[zero] = N - 2.0 * float(np.dot(k, a)) / float(np.sum(a))
+    if np.any(zero):
+        if not thiran_is_stable(N, D):
+            raise ValueError("Thiran filter unstable (exact Schur-Cohn test): D must exceed N - 1")
+        out[zero] = _thiran_dc_delay_exact(N, D)
+        out_bound[zero] = _U * abs(out[zero])
     nz = ~zero
     if np.any(nz):
-        out[nz] = N + 2.0 * _thiran_arg_A(a, flat[nz], exact) / (2.0 * np.pi * xf[nz])
-    return out.reshape(shape)
+        sel, xs = flat[nz], xf[nz]
+        arg = _thiran_arg_A(a, sel, exact, N, float(D))
+        tau = N + 2.0 * arg / (2.0 * np.pi * xs)
+        A = fir_response(a, sel, 0)
+        g = _thiran_gamma(N)
+        k = np.arange(N + 1, dtype=np.float64)
+        absa = np.abs(a)
+        e_re = g * math.fsum(absa)
+        e_im = g * (np.minimum(1.0, 2.0 * np.pi * xs[:, None] * k[None, :]) @ absa) * (1.0 + 4.0 * _U)
+        amin = np.abs(A) - (e_re + e_im)
+        ok = amin > 0
+        safe = np.where(ok, amin, 1.0)
+        im_delta = (e_im * (np.abs(A.real) + e_re) + e_re * (np.abs(A.imag) + e_im)) / safe ** 2
+        mod_delta = (e_re + e_im) / safe
+        ok &= mod_delta < 0.5
+        bound = np.where(ok, 2.0 * im_delta / ((1.0 - np.minimum(mod_delta, 0.5)) * 2.0 * np.pi * xs) * (1.0 + 8.0 * _U)
+                         + 24.0 * _U * np.abs(tau - N) + _U * np.abs(tau), math.inf)
+        worst = int(np.argmax(bound / np.abs(tau)))
+        _guard("thiran_phase_delay", "tau_p(nu) relative to |tau_p|", float(bound[worst] / abs(tau[worst])), 1.0,
+               "analytic", f"N = {N}, D = {float(D)!r}, worst at nu = {float(xs[worst]):.6g} "
+               f"(|A| = {float(abs(A[worst])):.3g}, sum|a| = {math.fsum(absa):.3g})")
+        out[nz] = tau
+        out_bound[nz] = bound
+    return (out.reshape(shape), out_bound.reshape(shape)) if return_bound else out.reshape(shape)
 
 
-def thiran_group_delay(N: int, D: float, nu: Any) -> np.ndarray:
+def thiran_group_delay(N: int, D: float, nu: Any, *, return_bound: bool = False) -> Any:
     """Group delay of the Thiran all-pass: tau_g(nu) = N - 2 Re{ sum_k k a_k e^{-j 2 pi nu k} / A(nu) }, samples.
     tau_g(0) = D; tau_g(nu) - D = O(nu^(2N)) (M2.4 FD-4b).
 
@@ -803,15 +1103,40 @@ def thiran_group_delay(N: int, D: float, nu: Any) -> np.ndarray:
 
     Phase convention (C3, C17): tau_g = -d arg H / d omega, omega = 2 pi nu; t = 0 at sample 0.
 
-    Exactness (C10): exact (logarithmic derivative of the closed form; direct sums, rounding level).
-    Smoothness class: analytic in nu for D > N - 1.
+    Exactness (C10): exact (logarithmic derivative of the closed form; direct sums, rounding level). Round 3: the
+    value at nu = 0 is evaluated in exact rationals; elsewhere the a-priori bound
+    |tau_hat - tau| <= 2 (e_B + |B/A| e_A) / (|A| - e_A) + 16 u |B/A| + 8 u (N + |tau|), e_A = g sum|a_k|,
+    e_B = gamma_{4N+25} sum k|a_k|, g = gamma_{4N+24}, is checked and the function raises ReferenceNotConverged
+    where it exceeds GUARD_RELATIVE_ACCURACY |tau| (|A| << sum|a_k|: near DC for D well above N at high order;
+    near Nyquist close to D = N - 1). ``return_bound=True`` returns (tau, bound) per frequency. Smoothness class:
+    analytic in nu for D > N - 1.
     """
     a = thiran_coefficients(N, D)
-    flat, _, shape = _flat_nu(nu)
+    flat, exact, shape = _flat_nu(nu)
+    xf = _to_float(flat, exact)
     k = np.arange(N + 1, dtype=np.float64)
     A = fir_response(a, flat, 0)
     B = fir_response(k * a, flat, 0)
-    return (N - 2.0 * np.real(B / A)).reshape(shape)
+    ratio = B / A
+    tau = N - 2.0 * np.real(ratio)
+    absa = np.abs(a)
+    eA = _thiran_gamma(N) * math.fsum(absa)
+    eB = _gamma(4 * N + 25) * math.fsum(k * absa)
+    amin = np.abs(A) - eA
+    safe = np.where(amin > 0, amin, 1.0)
+    dba = (eB + (np.abs(B) + eB) / safe * eA) / safe
+    bound = np.where(amin > 0, 2.0 * dba * (1.0 + 8.0 * _U) + 16.0 * _U * np.abs(ratio) + 8.0 * _U * (N + np.abs(tau)),
+                     math.inf)
+    zero = xf == 0.0
+    if np.any(zero):
+        tau[zero] = _thiran_dc_delay_exact(N, D)
+        bound[zero] = _U * abs(float(D))
+    if tau.size:
+        worst = int(np.argmax(bound / np.abs(tau)))
+        _guard("thiran_group_delay", "tau_g(nu) relative to |tau_g|", float(bound[worst] / abs(tau[worst])), 1.0,
+               "analytic", f"N = {N}, D = {float(D)!r}, worst at nu = {float(xf[worst]):.6g} "
+               f"(|A| = {float(abs(A[worst])):.3g}, sum|a| = {math.fsum(absa):.3g})")
+    return (tau.reshape(shape), bound.reshape(shape)) if return_bound else tau.reshape(shape)
 
 
 # ===================================================================================== Farrow (centred variable)
@@ -875,7 +1200,11 @@ def farrow_lagrange_filter(x: Sequence[float], delay: Any, N: int, *, return_bou
     binary64 evaluation with the a-priori bound, per output sample,
     |y_hat[i] - y[i]| <= gamma_{3N+4} sum_m (m+1) |d_i|^m sum_n |C[n][m]| |x[i-n]|
     (branch dot products, Horner, rounding of d_i and of C). ``return_bound=True`` returns (y, bound).
-    Fixed summation orders (no BLAS). Smoothness class: polynomial in d.
+    Fixed summation orders (no BLAS). Guard (round 3): where that bound exceeds GUARD_RELATIVE_ACCURACY times
+    max_n |x[i-n]|, the sample is evaluated in exact rationals instead (y_i = sum_n h_n(D_i) x[i-n] with the float
+    D_i and x taken exactly, correctly rounded; its bound is then u |y_i|). The float path covers D_i in [0, N] for
+    N <= 8 (amplification of the centred form 1.3e4 at N = 8, 1.4e5 at N = 10); beyond, and for extrapolated
+    D_i outside [0, N], the exact path is used. Smoothness class: polynomial in d.
     """
     N = _check_positive_int(N, "N")
     xv = np.asarray(x, dtype=np.float64)
@@ -900,13 +1229,31 @@ def farrow_lagrange_filter(x: Sequence[float], delay: Any, N: int, *, return_bou
     y = V[N].copy()
     for m in range(N - 1, -1, -1):
         y = y * d + V[m]
-    if not return_bound:
-        return y
     ad = np.abs(d)
     bound = np.zeros(n_x, dtype=np.float64)
-    for m in range(N + 1):
-        bound = bound + (m + 1) * ad ** m * S[m]
-    return y, _gamma(3 * N + 4) * bound * (1.0 + 8.0 * _U * (N + 2))
+    with np.errstate(over="ignore"):
+        for m in range(N + 1):
+            bound = bound + (m + 1) * ad ** m * S[m]
+        bound = _gamma(3 * N + 4) * bound * (1.0 + 8.0 * _U * (N + 2))
+    scale = np.max(np.abs(shifted), axis=0) if n_x else np.zeros(0)
+    flagged = np.flatnonzero(~(bound <= GUARD_RELATIVE_ACCURACY * scale) | ~np.isfinite(y))
+    if flagged.size:                              # exact rational fallback, per sample
+        taps: dict[float, tuple[Fraction, ...]] = {}
+        for i in flagged:
+            Di = float(D[i])
+            if Di not in taps:
+                taps[Di] = lagrange_fd_coefficients_exact(N, Fraction(Di))
+            h = taps[Di]
+            exact_y = sum((h[n] * Fraction(float(xv[i - n])) for n in range(min(N, i) + 1)), Fraction(0))
+            try:
+                y[i] = float(exact_y)
+            except OverflowError:
+                _guard("farrow_lagrange_filter", "y[i]", math.inf, 1.0, "polynomial in d",
+                       f"sample {int(i)}: the exact output overflows binary64")
+            bound[i] = _U * abs(y[i])
+    if not return_bound:
+        return y
+    return y, bound
 
 
 # ===================================================================================== L/M image components
@@ -1002,6 +1349,49 @@ class CertifiedPowerBound:
     bound_type: str = "certified_bound"
     smoothness_class: str = "analytic (trigonometric polynomial)"
     record: dict[str, Any] = field(default_factory=dict)
+
+    def as_convergence_record(self, which: str = "max", declared_accuracy: float | None = None) -> ConvergenceRecord:
+        """The certificate as a shared ``convergence.ConvergenceRecord`` (round-2 decision of the integration
+        authority: local record types map onto the shared one). Non-breaking: every field above is unchanged.
+
+        which = "max": quantity "max |H|^2 over the band", value ``upper``; the true maximum lies in
+        [grid_max - E_0, upper], so a_priori_bound = upper - grid_max + E_0 (E_0 = rounding bound of a computed
+        point value). which = "min": value ``lower``; the true minimum lies in [lower, grid_min + E_0], so
+        a_priori_bound = grid_min + E_0 - lower. exactness "certified bound"; smoothness class "analytic";
+        parameter "grid_size" with the single value G (a certificate is not a doubling sequence, so
+        successive_differences is empty); bound_kind states the method and the floating-point model.
+        accepted = (a_priori_bound <= declared_accuracy); with declared_accuracy None the declared accuracy is the
+        certified width itself (accepted, and the record says so in ``reasons``).
+        Units: squared tap-gain units, as ``upper`` and ``lower``."""
+        if which not in ("max", "min"):
+            raise ValueError("which must be 'max' or 'min'")
+        e0 = float(self.record.get("rounding_bounds", [0.0])[0]) if self.record.get("rounding_bounds") else 0.0
+        if which == "max":
+            value, width, quantity = self.upper, self.upper - self.grid_max + e0, "max |H|^2 over the band"
+        else:
+            value, width, quantity = self.lower, self.grid_min + e0 - self.lower, "min |H|^2 over the band"
+        width = max(0.0, float(width))
+        reasons = []
+        if declared_accuracy is None:
+            declared = width if width > 0 else math.ulp(0.0)
+            reasons.append("declared accuracy not given: set to the certified width (the record states the "
+                           "enclosure, it does not judge it against a tolerance)")
+        else:
+            declared = float(declared_accuracy)
+            if not (declared > 0 and math.isfinite(declared)):
+                raise ValueError("declared_accuracy must be finite and > 0")
+        accepted = width <= declared
+        if not accepted:
+            reasons.append(f"certified width {width:.3g} exceeds the declared accuracy {declared:.3g}")
+        band = self.record.get("band_nu", [])
+        return ConvergenceRecord(
+            quantity=f"{quantity} {band}", smoothness_class="analytic", parameter="grid_size",
+            parameters=[float(self.record.get("grid_size", 0))], values=[float(value)], successive_differences=[],
+            declared_accuracy=declared, a_priori_bound=width,
+            bound_kind=("Taylor-Bernstein enclosure (order K - 1 = "
+                        f"{int(self.record.get('taylor_order_K', 0)) - 1}, Bernstein remainder); "
+                        f"{self.record.get('floating_point_model', FLOATING_POINT_MODEL)}"),
+            accepted=accepted, exactness=CERTIFIED, reasons=reasons)
 
 
 def _bernstein_remainder(degree: int, half_width: float, order: int, sup_bound: float) -> float:

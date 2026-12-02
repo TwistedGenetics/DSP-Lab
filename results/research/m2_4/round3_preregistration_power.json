@@ -1,0 +1,302 @@
+{
+  "purpose": "M2.4 round 3: design calculations for the AC-RS pre-registration proposal (docs/M2_4_PREREGISTRATION.md).",
+  "constants": {
+    "ALPHA_FP": 0.05,
+    "FAMILIES_FP": 6,
+    "P0_FP": 0.01,
+    "COVERAGE_NOMINAL": 0.95,
+    "COVERAGE_BAND": 0.99,
+    "PD_BAND": 0.999
+  },
+  "false_reports": {
+    "bonferroni_families": 6,
+    "rows": [
+      {
+        "n": 500,
+        "alpha_per_family": 0.008333333333333333,
+        "max_count_passing": 0,
+        "cp_upper_at_max_count": 0.009529289287879697,
+        "size_at_p0": 0.0065704830424146285,
+        "power_at_0.001": 0.606378944861185,
+        "power_at_0.002": 0.36751125485715885,
+        "power_at_0.003": 0.2226276775766112,
+        "power_at_0.005": 0.08157186144027849
+      },
+      {
+        "n": 1000,
+        "alpha_per_family": 0.008333333333333333,
+        "max_count_passing": 2,
+        "cp_upper_at_max_count": 0.00860748225283284,
+        "size_at_p0": 0.00267943199379151,
+        "power_at_0.001": 0.919790657159799,
+        "power_at_0.002": 0.6766765065873642,
+        "power_at_0.003": 0.42285348517922383,
+        "power_at_0.005": 0.12401961723200054
+      },
+      {
+        "n": 1500,
+        "alpha_per_family": 0.008333333333333333,
+        "max_count_passing": 6,
+        "cp_upper_at_max_count": 0.009878105709537828,
+        "size_at_p0": 0.0074155597151322325,
+        "power_at_0.001": 0.9990819328704618,
+        "power_at_0.002": 0.96664275154521,
+        "power_at_0.003": 0.8313395432827738,
+        "power_at_0.005": 0.37764053587797675
+      },
+      {
+        "n": 2000,
+        "alpha_per_family": 0.008333333333333333,
+        "max_count_passing": 9,
+        "cp_upper_at_max_count": 0.009529788076136591,
+        "size_at_p0": 0.004836770186317795,
+        "power_at_0.001": 0.9999541669272576,
+        "power_at_0.002": 0.9919338291410295,
+        "power_at_0.003": 0.9163862213297466,
+        "power_at_0.005": 0.4576160497839465
+      }
+    ],
+    "unadjusted_reference": [
+      {
+        "n": 299,
+        "alpha": 0.05,
+        "max_count_passing": 0,
+        "power_at_0.001": 0.7414484806367362
+      },
+      {
+        "n": 1000,
+        "alpha": 0.05,
+        "max_count_passing": 4,
+        "power_at_0.001": 0.9963631219704782
+      }
+    ]
+  },
+  "coverage": {
+    "rows": [
+      {
+        "n": 500,
+        "band": [
+          462,
+          487
+        ],
+        "probability_inside_at_0.95": 0.9927839378771597,
+        "P(reject)_at_0.9": 0.9606603457105848,
+        "P(reject)_at_0.92": 0.5891548290670178,
+        "P(reject)_at_0.93": 0.2646362856093052,
+        "P(reject)_at_0.94": 0.05907140472295558,
+        "P(reject)_at_0.96": 0.03627834882541936,
+        "P(reject)_at_0.97": 0.26382101504085265,
+        "P(reject)_at_0.98": 0.7934815982641652
+      },
+      {
+        "n": 1000,
+        "band": [
+          931,
+          967
+        ],
+        "probability_inside_at_0.95": 0.9928656062250273,
+        "P(reject)_at_0.9": 0.9996218983583909,
+        "P(reject)_at_0.92": 0.8912189471052169,
+        "P(reject)_at_0.93": 0.5176342471582427,
+        "P(reject)_at_0.94": 0.10483442365465767,
+        "P(reject)_at_0.96": 0.11048440548958993,
+        "P(reject)_at_0.97": 0.6865675206756583,
+        "P(reject)_at_0.98": 0.9956683172088658
+      },
+      {
+        "n": 2000,
+        "band": [
+          1874,
+          1924
+        ],
+        "probability_inside_at_0.95": 0.9911671675777401,
+        "P(reject)_at_0.9": 0.9999999971602227,
+        "P(reject)_at_0.92": 0.9977863193808855,
+        "P(reject)_at_0.93": 0.8827102402768382,
+        "P(reject)_at_0.94": 0.26742317137679605,
+        "P(reject)_at_0.96": 0.308359308031231,
+        "P(reject)_at_0.97": 0.9758520358533832,
+        "P(reject)_at_0.98": 0.9999998106509519
+      }
+    ],
+    "level": 0.99
+  },
+  "detection": {
+    "rows": [
+      {
+        "snr_db": 6.0,
+        "P_FA": 0.001,
+        "Pd_theory": 0.23001292210189983,
+        "n": 400,
+        "band": [
+          65,
+          121
+        ],
+        "P(reject)_if_Pd_-0.05": 0.16444918450112334,
+        "P(reject)_if_Pd_-0.03": 0.02404170779071535,
+        "P(reject)_if_Pd_+0.03": 0.024445355215449216
+      },
+      {
+        "snr_db": 6.0,
+        "P_FA": 0.001,
+        "Pd_theory": 0.23001292210189983,
+        "n": 2000,
+        "band": [
+          399,
+          523
+        ],
+        "P(reject)_if_Pd_-0.05": 0.9866407335090207,
+        "P(reject)_if_Pd_-0.03": 0.46822284813408355,
+        "P(reject)_if_Pd_+0.03": 0.4281665496003433
+      },
+      {
+        "snr_db": 9.0,
+        "P_FA": 0.001,
+        "Pd_theory": 0.6555253695555762,
+        "n": 400,
+        "band": [
+          230,
+          293
+        ],
+        "P(reject)_if_Pd_-0.05": 0.09713455129154636,
+        "P(reject)_if_Pd_-0.03": 0.016754720150844005,
+        "P(reject)_if_Pd_+0.03": 0.017783073123976867
+      },
+      {
+        "snr_db": 9.0,
+        "P_FA": 0.001,
+        "Pd_theory": 0.6555253695555762,
+        "n": 2000,
+        "band": [
+          1241,
+          1380
+        ],
+        "P(reject)_if_Pd_-0.05": 0.9112883309991884,
+        "P(reject)_if_Pd_-0.03": 0.31245174979009904,
+        "P(reject)_if_Pd_+0.03": 0.32538572911563
+      },
+      {
+        "snr_db": 12.0,
+        "P_FA": 0.001,
+        "Pd_theory": 0.9784433594088499,
+        "n": 400,
+        "band": [
+          380,
+          399
+        ],
+        "P(reject)_if_Pd_-0.05": 0.947889817407765,
+        "P(reject)_if_Pd_-0.03": 0.49749481935955875,
+        "P(reject)_if_Pd_+0.03": 0.9999996000000911
+      },
+      {
+        "snr_db": 12.0,
+        "P_FA": 0.001,
+        "Pd_theory": 0.9784433594088499,
+        "n": 2000,
+        "band": [
+          1934,
+          1977
+        ],
+        "P(reject)_if_Pd_-0.05": 0.9999999999999095,
+        "P(reject)_if_Pd_-0.03": 0.9999579250009949,
+        "P(reject)_if_Pd_+0.03": 1.0
+      },
+      {
+        "snr_db": 15.0,
+        "P_FA": 0.001,
+        "Pd_theory": 0.9999924121864888,
+        "n": 400,
+        "band": [
+          399,
+          400
+        ],
+        "P(reject)_if_Pd_-0.05": 0.999999972986476,
+        "P(reject)_if_Pd_-0.03": 0.9999318277231876,
+        "P(reject)_if_Pd_+0.03": 7.982503547054876e-14
+      },
+      {
+        "snr_db": 15.0,
+        "P_FA": 0.001,
+        "Pd_theory": 0.9999924121864888,
+        "n": 2000,
+        "band": [
+          1999,
+          2000
+        ],
+        "P(reject)_if_Pd_-0.05": 1.0,
+        "P(reject)_if_Pd_-0.03": 1.0,
+        "P(reject)_if_Pd_+0.03": 1.9989565558375944e-12
+      }
+    ],
+    "level": 0.999
+  },
+  "seeds": {
+    "calibration": {
+      "negative-controls": {
+        "label": "DSP-LAB M2.4 pre-registration v1 calibration negative-controls",
+        "root": 837007940343446286,
+        "in_spent_list": false
+      },
+      "line-coverage": {
+        "label": "DSP-LAB M2.4 pre-registration v1 calibration line-coverage",
+        "root": 5275324496601373807,
+        "in_spent_list": false
+      },
+      "detection": {
+        "label": "DSP-LAB M2.4 pre-registration v1 calibration detection",
+        "root": 4867512506078119994,
+        "in_spent_list": false
+      },
+      "latency-coverage": {
+        "label": "DSP-LAB M2.4 pre-registration v1 calibration latency-coverage",
+        "root": 4394108686856909906,
+        "in_spent_list": false
+      },
+      "ripple-coverage": {
+        "label": "DSP-LAB M2.4 pre-registration v1 calibration ripple-coverage",
+        "root": 8456843351981038264,
+        "in_spent_list": false
+      }
+    },
+    "held_out_label_template": "DSP-LAB M2.4 held-out <family> <freeze commit, 40 hex digits>",
+    "derivation": "int(sha256(label).hexdigest()[:16], 16) mod 2^63; per-capture streams SeedSequence(root).spawn(n) in a fixed order",
+    "spent_roots_excluded": [
+      424242,
+      515151,
+      616161,
+      20261202,
+      1295146805,
+      2026120101,
+      2026120199,
+      2026120201,
+      2026120260,
+      2026120401,
+      2026120402,
+      2026120403,
+      202612039001,
+      1309319215251134699,
+      6811335227627918038,
+      8621589100574668733,
+      8688658170942165211
+    ],
+    "collisions": 0
+  },
+  "status": "design calculation only; nothing evaluated; no random numbers drawn",
+  "provenance": {
+    "script": "round3_preregistration_power.py",
+    "command": "OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_4/round3_preregistration_power.py",
+    "git_head": "c1e1239b1710b1076ea260cce6df1838221feede",
+    "scripts_differ_from_git_head": false,
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "runtime_s": 0.032,
+    "status": "research verification (provisional references; not an accepted measurement method)"
+  }
+}
