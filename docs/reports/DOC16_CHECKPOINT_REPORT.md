@@ -20,8 +20,9 @@
 | `100c5ac`, `8c76d7f`, merge `43b9634` | M2.4 round 2: `reference/kernels.py`, failed-check investigation | reference and research |
 | `1aa5c1f`, `7c2fcbc`, `7e190a1`, merge `3a68a07` | M2.5 round 2: `reference/nonlinear.py`, sweep k = 2 investigation | reference and research |
 | `0e05617` | M2.2 transition report; contract decisions on round-2 questions; LIM-96/97 corrected, LIM-99/100 | documentation |
+| `6c8bd9e` | Windows readiness, round-2 integration record, final comparator sweep, report draft | tooling, documentation |
 | `0cdc61c` | Comparator: remaining sweep findings; sweep script | production tooling |
-| later commits | Windows readiness (benchmark child, guide), sweep and benchmark records, this report, CI evidence | tooling, documentation, evidence |
+| next commit | Protected addendum restored; correction record moved to its own report | documentation |
 
 **Production code changed in this checkpoint** (everything else is reference, research, tests or documentation):
 - `runner/secondary_acceptance.py` (new) and `runner/transfer_cmd.py`;
@@ -126,6 +127,11 @@ No frozen M2.2 source changed; all nine SHA-256 values were re-verified against 
 - **M2.5 criterion C2** failed in the sweep investigation (research; cause of that cell not established).
 - **M2.6 short-record bias** of z = −2.54 is not significant after multiplicity correction and is not claimed as a defect.
 - **Comparator type sweep, final pass:** 1055 of 1055 rejected with exit 2; 0 accepted; 0 `INTERNAL_ERROR`.
+- **Protected evidence modified, then restored.**
+  - Commit `6c8bd9e` appended the A1/A2 correction record to `docs/reports/M2_1_MAINTENANCE_ADDENDUM.md`. That file is evidence protected by the proposed M2.2 baseline manifest.
+  - LAB-BL22-003 failed on the full run of the committed head (1644 passed, 1 failed, 1 expected failure). The pre-commit run had passed because the test reads committed content, and HEAD was then still `1cef54d`. CI run 46782532954 on `6c8bd9e` ran the same test.
+  - Correction: the addendum is restored byte for byte, and the correction record moves to `docs/reports/M2_1_COMPARATOR_CORRECTION.md`.
+  - Lesson recorded: full regression runs are made on the committed head, not only on the working tree.
 - **No failure was suppressed and no tolerance widened.**
 
 ## 9. Cross-platform results

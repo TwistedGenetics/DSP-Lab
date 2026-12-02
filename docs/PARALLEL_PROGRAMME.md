@@ -192,7 +192,8 @@ Their results, wall times and integration commits are recorded in §6 when they 
   - one commit split and reordered before pushing, because the gate tests depended on comparator guards not yet committed;
   - two Stage A test expectations corrected: the plan's half-amplitude convention against C3 peak amplitude, and a collision-free p/q;
   - one convergence test rewritten after it was found to contain a tautological assertion;
-  - the comparator sweep re-run three times as it found further cases.
+  - the comparator sweep re-run three times as it found further cases;
+  - a protected evidence file (`M2_1_MAINTENANCE_ADDENDUM.md`, in the proposed M2.2 baseline manifest) was modified in `6c8bd9e`. LAB-BL22-003 caught it on the committed head; the file was restored and the record moved.
 
 **Integration findings.**
 - No agent bypassed hooks or permissions, and no permission was refused in round 2.
