@@ -86,6 +86,18 @@ Platform-specific problems therefore show up at the next binding run, which must
 - No self-hosted runner. Local machines run validation manually (see `LOCAL_COMPUTE_ENVIRONMENT.md`). Their results are
   supporting evidence, not binding CI.
 
+## 5a. Checkpoint 17 binding runs (update, 13:00 UTC)
+
+- **Runs:** three binding runs, about $2.57 in total (estimate).
+  - 46874452029: $0.74, failed on Windows and macOS.
+  - 46878161358: $0.96, failed on macOS.
+  - 46881590286: $0.87, passed on all three platforms.
+- **Cause of the two failures:** platform-specific defects (Windows CRLF, macOS priority) that no Linux run could
+  expose.
+- **Estimated gross spend:**
+  - December to date: $21.79 (`results/ci/ci_usage_2026-12-02_1300.json`);
+  - under the routine tier: $11.81.
+
 ## 6. Limitations
 
 - These figures are estimates: queue time is excluded and job rounding is modelled.
