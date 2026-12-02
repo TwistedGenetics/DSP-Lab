@@ -1,0 +1,703 @@
+{
+  "a5_truncation": {
+    "clip_c0.5_K41_T_K_partial_sum_to_2e5": 0.03067262053044025,
+    "margin_vs_1e-9_max_g": 61345241.06088049
+  },
+  "a7": {
+    "M-A7c_latency_margin": 499999999.99999994,
+    "nu=1001/8192": {
+      "M-A7a_effect": 0.3745196745232932,
+      "M-A7a_margin": 374519674.5232932
+    },
+    "nu=2049/8192": {
+      "M-A7a_effect": 0.7073779012376421,
+      "M-A7a_margin": 707377901.237642
+    },
+    "nu=3001/8192": {
+      "M-A7a_effect": 0.9131186062671541,
+      "M-A7a_margin": 913118606.2671541
+    },
+    "nu=37/8192": {
+      "M-A7a_effect": 0.014188846153786345,
+      "M-A7a_margin": 14188846.153786344
+    }
+  },
+  "claim": "A1-A10 pre-registration package numbers, Revision 2 (proposal for review; nothing evaluated)",
+  "defect_D_NL_05": {
+    "exposed_by_A1D": true,
+    "margin_k1": 29997.00020998716,
+    "margin_k3": 99997000.0899973,
+    "third_harmonic_dbc": -100.00026057278056
+  },
+  "deterministic_grid": {
+    "by_fixture_kind": {
+      "F-NL-01": 64,
+      "F-NL-02": 16,
+      "F-NL-03": 30,
+      "F-NL-04": 24,
+      "H-NL-01": 6,
+      "H-NL-03": 6
+    },
+    "captures": 146,
+    "folded_conjugated_lines_P3": 326,
+    "folded_lines_P1_P2": 0,
+    "folded_lines_P3": 582,
+    "lines": 2740,
+    "lines_with_meaningful_phase": 1176
+  },
+  "deterministic_mutation_margins": {
+    "M-A1a": {
+      "captures_exposing": 146,
+      "exposed_by_construction": true,
+      "exposing_lines": 1546,
+      "lines_examined": 2594,
+      "max_margin": 499950004.99950004,
+      "min_positive_margin": 4.2076244842480064e-18
+    },
+    "M-A1b": {
+      "captures_exposing": 50,
+      "exposed_by_construction": true,
+      "exposing_lines": 50,
+      "lines_examined": 146,
+      "max_margin": 999548680.0695924,
+      "min_positive_margin": 1.2653839327704032e-13
+    },
+    "M-A1c": {
+      "captures_exposing": 146,
+      "exposed_by_construction": true,
+      "exposing_lines": 1552,
+      "lines_examined": 2594,
+      "max_margin": 1414072155.1575794,
+      "min_positive_margin": 1.190095922199326e-17
+    },
+    "M-A1d": {
+      "captures_exposing": 66,
+      "exposed_by_construction": true,
+      "exposing_lines": 554,
+      "lines_examined": 1176,
+      "max_margin": 324959380.0774903,
+      "min_positive_margin": 0.00286852245640861
+    },
+    "M-A1e": {
+      "captures_exposing": 18,
+      "exposed_by_construction": true,
+      "exposing_lines": 192,
+      "lines_examined": 582,
+      "max_margin": 998105405.1203604,
+      "min_positive_margin": 8.415248968496013e-18
+    },
+    "M-A1f": {
+      "captures_exposing": 9,
+      "exposed_by_construction": true,
+      "exposing_lines": 94,
+      "lines_examined": 326,
+      "max_margin": 1967924951.6657295,
+      "min_positive_margin": 7.071620446502839e-18
+    },
+    "M-A2a": {
+      "captures_exposing": 138,
+      "exposed_by_construction": true,
+      "exposing_lines": 138,
+      "lines_examined": 138,
+      "max_margin": 292893218.8134526,
+      "min_positive_margin": 292893218.81345236
+    },
+    "M-A2b": {
+      "captures_exposing": 50,
+      "exposed_by_construction": true,
+      "exposing_lines": 50,
+      "lines_examined": 138,
+      "max_margin": 56480981640.23792,
+      "min_positive_margin": 261381441.81330213
+    }
+  },
+  "environment": {
+    "command": "python scripts/research/m2_5/round4_preregistration_package.py",
+    "git_branch": "research/m2.5-round4",
+    "git_commit": "60a57c07d88d15e402b3a0c7d900222b4af5a305",
+    "git_worktree_dirty": false,
+    "implementation": "CPython",
+    "imports_dsp_lab_analysis": false,
+    "machine": "x86_64",
+    "numpy": "2.5.3",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "thread_env": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "imd": {
+    "M-A4b P-a5": {
+      "effect": 0.009023999999999976,
+      "margin": 23361375.544301346
+    },
+    "M-A4b P-c3": {
+      "effect": 0.01920000000000005,
+      "margin": 51718966.03443117
+    },
+    "M-A4b P-q5": {
+      "effect": 0.020479999999999998,
+      "margin": 56134737.40345263
+    },
+    "layout 19+20 kHz at 192k": {
+      "M-A4c_exposing": 4,
+      "M-A4c_max_margin": 1020613796.1514323,
+      "M-A4d_max_margin": 36702981.65095537,
+      "M-A4e_exposed_structurally": true,
+      "colliding_bins": 1,
+      "colliding_groups": {
+        "95000": [
+          "(5,0) order 5 at 95000 Hz",
+          "(3,2) order 5 at 97000 Hz"
+        ]
+      },
+      "folded_and_conjugated": 4,
+      "products": 31
+    },
+    "layout 19+20 kHz at 48k": {
+      "M-A4c_exposing": 11,
+      "M-A4c_max_margin": 1986942190.577147,
+      "M-A4d_max_margin": 273036508.0385858,
+      "M-A4e_exposed_structurally": true,
+      "colliding_bins": 11,
+      "colliding_groups": {
+        "0": [
+          "(0,0) order 0 at 0 Hz",
+          "(4,1) order 5 at 96000 Hz"
+        ],
+        "1000": [
+          "(-1,1) order 2 at 1000 Hz",
+          "(5,0) order 5 at 95000 Hz",
+          "(3,2) order 5 at 97000 Hz"
+        ],
+        "10000": [
+          "(2,0) order 2 at 38000 Hz",
+          "(2,1) order 3 at 58000 Hz"
+        ],
+        "11000": [
+          "(3,-1) order 4 at 37000 Hz",
+          "(1,2) order 3 at 59000 Hz"
+        ],
+        "17000": [
+          "(3,-2) order 5 at 17000 Hz",
+          "(1,3) order 4 at 79000 Hz"
+        ],
+        "18000": [
+          "(2,-1) order 3 at 18000 Hz",
+          "(2,2) order 4 at 78000 Hz"
+        ],
+        "19000": [
+          "(1,0) order 1 at 19000 Hz",
+          "(3,1) order 4 at 77000 Hz"
+        ],
+        "2000": [
+          "(-2,2) order 4 at 2000 Hz",
+          "(2,3) order 5 at 98000 Hz"
+        ],
+        "20000": [
+          "(0,1) order 1 at 20000 Hz",
+          "(4,0) order 4 at 76000 Hz"
+        ],
+        "8000": [
+          "(0,2) order 2 at 40000 Hz",
+          "(4,-1) order 5 at 56000 Hz"
+        ],
+        "9000": [
+          "(1,1) order 2 at 39000 Hz",
+          "(3,0) order 3 at 57000 Hz"
+        ]
+      },
+      "folded_and_conjugated": 11,
+      "products": 31
+    }
+  },
+  "phases_rad": [
+    0.0,
+    1.3
+  ],
+  "plans": {
+    "P1": {
+      "N": 16384,
+      "c": 37
+    },
+    "P2": {
+      "N": 65536,
+      "c": 101
+    },
+    "P3": {
+      "N": 16384,
+      "c": 1001
+    }
+  },
+  "reference_independence": {
+    "all_clean": true,
+    "by_criterion": {
+      "A1": [
+        "nonlinear",
+        "folding",
+        "convergence"
+      ],
+      "A10": [],
+      "A2": [
+        "nonlinear"
+      ],
+      "A3": [
+        "nonlinear"
+      ],
+      "A4": [
+        "nonlinear",
+        "folding"
+      ],
+      "A5": [
+        "nonlinear",
+        "convergence"
+      ],
+      "A6": [
+        "nonlinear"
+      ],
+      "A7": [
+        "nonlinear",
+        "kernels"
+      ],
+      "A8": [],
+      "A9": []
+    },
+    "modules": {
+      "convergence": {
+        "non_stdlib_imports": [],
+        "sha256": "66f5db97bc357be253f1bd01838a336f306f287b7307acbdb7a0cf89f57bea32",
+        "violations": []
+      },
+      "folding": {
+        "non_stdlib_imports": [
+          "numpy"
+        ],
+        "sha256": "ae377a650141189f09f4f52f32036c03b5218d8c6b0a02fc36ffaa262db06443",
+        "violations": []
+      },
+      "kernels": {
+        "non_stdlib_imports": [
+          "dsp_lab.reference.convergence",
+          "numpy"
+        ],
+        "sha256": "f21a790a5bf5afefe35230bec2c211c5ce3f9d384d3c9c8f70779adfa993cb19",
+        "violations": []
+      },
+      "nonlinear": {
+        "non_stdlib_imports": [
+          "dsp_lab.reference.analytic",
+          "dsp_lab.reference.convergence",
+          "numpy"
+        ],
+        "sha256": "fd1bd57df1c5ca3c9df56357f399d69009c6619a6bc359f1a15b5ec1f3ab0cba",
+        "violations": []
+      }
+    }
+  },
+  "roots": {
+    "all_distinct": true,
+    "all_equal_document": true,
+    "checked_against": {
+      "m2_4_reserved_calibration": [
+        837007940343446286,
+        5275324496601373807,
+        4867512506078119994,
+        4394108686856909906,
+        8456843351981038264
+      ],
+      "round3_script_list": [
+        20261201,
+        20261202,
+        1295146805,
+        2026120101,
+        2026120199,
+        2026120201,
+        2026120260,
+        2026120301,
+        2026120310,
+        2026120330,
+        2026120390,
+        2026120401,
+        2026120402,
+        2026120403,
+        2026120408,
+        202612039001,
+        1309319215251134699,
+        6811335227627918038,
+        8621589100574668733,
+        8688658170942165211
+      ],
+      "spent_checkpoint_18": [
+        2026120101,
+        2026120199,
+        2026120201,
+        2026120260,
+        2026120301,
+        2026120310,
+        2026120330,
+        2026120390,
+        2026120408,
+        424242,
+        515151,
+        616161,
+        8621589100574668733,
+        202612039001,
+        6811335227627918038,
+        20261201,
+        1716288729057577909,
+        20261202,
+        2026120401,
+        2026120402,
+        2026120403,
+        1295146805,
+        8688658170942165211,
+        1309319215251134699,
+        569177142998195345,
+        3476959494557341653
+      ]
+    },
+    "collisions_with_spent_or_reserved": [],
+    "new_roots_derived_this_round": 0,
+    "roots": {
+      "A3 calibration": {
+        "equals_document": true,
+        "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A3 calibration",
+        "root": 1237220207295204858
+      },
+      "A3 held-out": {
+        "equals_document": true,
+        "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A3 held-out",
+        "root": 1371141928125753100
+      },
+      "A4 calibration": {
+        "equals_document": true,
+        "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A4 calibration",
+        "root": 3639307289535041094
+      },
+      "A4 held-out": {
+        "equals_document": true,
+        "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A4 held-out",
+        "root": 3908729496994581303
+      },
+      "A5 calibration": {
+        "equals_document": true,
+        "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A5 calibration",
+        "root": 705931587789708071
+      },
+      "A5 held-out": {
+        "equals_document": true,
+        "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A5 held-out",
+        "root": 491674386282860425
+      },
+      "A6 calibration": {
+        "equals_document": true,
+        "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A6 calibration",
+        "root": 6946862995386537270
+      },
+      "A6 held-out": {
+        "equals_document": true,
+        "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A6 held-out",
+        "root": 3292170249665418337
+      },
+      "A8 calibration": {
+        "equals_document": true,
+        "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A8 calibration",
+        "root": 752266532224825752
+      },
+      "A8 held-out": {
+        "equals_document": true,
+        "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A8 held-out",
+        "root": 2183645625617922479
+      },
+      "A9 calibration": {
+        "equals_document": true,
+        "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A9 calibration",
+        "root": 7232007805453073452
+      },
+      "A9 held-out": {
+        "equals_document": true,
+        "label": "DSP-LAB M2.5 pre-registration proposal (checkpoint 17 section 5) A9 held-out",
+        "root": 6276149275515170723
+      }
+    }
+  },
+  "round3_numbers_file_sha256": "2d49458dfa9c28ff32cd191daadbbafd25c6806be4438d45a832b94b3afa8fb7",
+  "runtime_s": 6.975,
+  "statistical_design": {
+    "A3a coverage": {
+      "accept_count_range": [
+        1870,
+        1928
+      ],
+      "accept_rate_range": [
+        0.935,
+        0.964
+      ],
+      "alpha_per_family": 0.002777777777777778,
+      "families": 18,
+      "familywise_type_I_bound": 0.04356678041411387,
+      "n": 2000,
+      "power_to_reject": {
+        "0.9": 0.9999999794670044,
+        "0.92": 0.9936786863150942,
+        "0.93": 0.7963880440043983,
+        "0.97": 0.9311066940933804,
+        "0.98": 0.9999974166429044
+      },
+      "probability_conforming_passes_all_families": 0.9573180619098745,
+      "type_I_per_family": 0.0024203766896729925
+    },
+    "A3b bias t-test": {
+      "bias_for_power_0.8": 0.09038852999863019,
+      "bias_for_power_0.95": 0.10837235132393332,
+      "bonferroni_quantile_at_0.05": 2.9950419322545296,
+      "families": 18,
+      "familywise_type_I_bound": 0.025124780328832773,
+      "n": 2000,
+      "note": "3.2 exceeds the Bonferroni quantile for 18 families (round-3 text said they were equal); the threshold 3.2 is kept and its family-wise type-I is stated instead",
+      "power_vs_standardised_bias": {
+        "0.025": 0.018821049452363254,
+        "0.05": 0.16794939153863642,
+        "0.075": 0.5613153787347385,
+        "0.1": 0.8981195922143079
+      },
+      "threshold": 3.2,
+      "type_I_per_family": 0.0013958211293795984
+    },
+    "A3c null validity (Revision 2)": {
+      "alpha_per_family": 0.008333333333333333,
+      "families": 6,
+      "max_rate_to_pass": 0.062,
+      "max_valid_claims_to_pass": 124,
+      "n": 2000,
+      "probability_conforming_passes_all_families_at_nominal": 0.9567462233620599,
+      "probability_of_passing": {
+        "0.03": 0.9999999999999454,
+        "0.05": 0.992657571299465,
+        "0.07": 0.08536208068669399,
+        "0.08": 0.0012497394151924884,
+        "0.1": 1.0051511188227495e-09
+      },
+      "type_I_per_family_at_nominal": 0.007342428700535031
+    },
+    "A4b coverage": {
+      "accept_count_range": [
+        1871,
+        1927
+      ],
+      "accept_rate_range": [
+        0.9355,
+        0.9635
+      ],
+      "alpha_per_family": 0.004166666666666667,
+      "families": 12,
+      "familywise_type_I_bound": 0.040717790198323396,
+      "n": 2000,
+      "power_to_reject": {
+        "0.9": 0.9999999873247305,
+        "0.92": 0.9950806594217567,
+        "0.93": 0.8208034098300995,
+        "0.97": 0.946035826083449,
+        "0.98": 0.9999986284519097
+      },
+      "probability_conforming_passes_all_families": 0.9600335687987263,
+      "type_I_per_family": 0.0033931491831936163
+    },
+    "A4c detection": {
+      "alpha_per_level": 0.0125,
+      "by_pd": {
+        "0.2": {
+          "accept_count_range": [
+            356,
+            445
+          ],
+          "power_vs_pd_0.15": 0.9996642710335424,
+          "power_vs_pd_0.25": 0.9977867570485366,
+          "type_I": 0.011852262408235021
+        },
+        "0.5": {
+          "accept_count_range": [
+            944,
+            1056
+          ],
+          "power_vs_pd_0.45": 0.9746081028018055,
+          "power_vs_pd_0.55": 0.9746081028018054,
+          "type_I": 0.0114935310803354
+        },
+        "0.8": {
+          "accept_count_range": [
+            1555,
+            1644
+          ],
+          "power_vs_pd_0.75": 0.9977867570485366,
+          "power_vs_pd_0.85": 0.9996642710335424,
+          "type_I": 0.01185226240823497
+        },
+        "0.95": {
+          "accept_count_range": [
+            1875,
+            1924
+          ],
+          "power_vs_pd_0.90": 0.9999999983034344,
+          "type_I": 0.010187774882919257
+        }
+      },
+      "levels": 4,
+      "n": 2000,
+      "probability_conforming_passes_all_levels": 0.955379879004049
+    },
+    "A5b coverage": {
+      "accept_count_range": [
+        1873,
+        1925
+      ],
+      "accept_rate_range": [
+        0.9365,
+        0.9625
+      ],
+      "alpha_per_family": 0.008333333333333333,
+      "families": 6,
+      "familywise_type_I_bound": 0.03889805753265242,
+      "n": 2000,
+      "power_to_reject": {
+        "0.9": 0.9999999952858755,
+        "0.92": 0.9970886352788901,
+        "0.93": 0.8639756763606451,
+        "0.97": 0.9680517179495434,
+        "0.98": 0.9999996287331838
+      },
+      "probability_conforming_passes_all_families": 0.9617269605539129,
+      "type_I_per_family": 0.006483009588775403
+    },
+    "A6a coverage": {
+      "accept_count_range": [
+        1872,
+        1926
+      ],
+      "accept_rate_range": [
+        0.936,
+        0.963
+      ],
+      "alpha_per_family": 0.00625,
+      "families": 8,
+      "familywise_type_I_bound": 0.03770062465859379,
+      "n": 2000,
+      "power_to_reject": {
+        "0.9": 0.9999999922384342,
+        "0.92": 0.9962008891355256,
+        "0.93": 0.843341531017333,
+        "0.97": 0.9582304454070705,
+        "0.98": 0.9999992816159471
+      },
+      "probability_conforming_passes_all_families": 0.9629153838257304,
+      "type_I_per_family": 0.004712578082324224
+    },
+    "A6b exposure": {
+      "D_NL_01_delta": 0.05,
+      "D_NL_02_delta": 0.05,
+      "exposure_plan": {
+        "cp_lower_at_min": 0.9902968054704289,
+        "max_misses_to_pass": 12,
+        "min_exposures_to_pass": 1988,
+        "n": 2000,
+        "probability_of_passing": {
+          "0.97": 2.73865502726287e-14,
+          "0.99": 0.038307677611474064,
+          "0.995": 0.7920322016063744,
+          "0.999": 0.9999997983747457,
+          "1.0": 1.0
+        }
+      },
+      "required_delta_over_se": 6.380759037659739,
+      "required_standard_error_max": 0.007836058328624556,
+      "z_0.999": 3.090232306167813,
+      "z_0.9995": 3.2905267314919255
+    },
+    "A8 false positives": {
+      "cp_upper_at_max": 0.009129952563871467,
+      "design_target": "per-capture false-claim probability <= 1e-3 (union bound over the lines tested in a capture), giving P(all 12 families pass) >= 0.957",
+      "families": 12,
+      "max_events_to_pass": 4,
+      "n": 1000,
+      "probability_conforming_passes_all_families": {
+        "0.0005": 0.9979530835643554,
+        "0.001": 0.9572199409410158,
+        "0.002": 0.5237240116839091
+      },
+      "probability_of_passing": {
+        "0.0005": 0.9998292633911326,
+        "0.001": 0.9963631219704782,
+        "0.002": 0.9475276102074774,
+        "0.005": 0.4400534058064385,
+        "0.01": 0.028686399999004478,
+        "0.02": 1.4854420906811277e-05
+      },
+      "type_I_pass_at_rate_0.01_per_family": 0.028686399999004478
+    }
+  },
+  "statistical_mutants": {
+    "A3_by_family_snr": {
+      "SNR 0.1": {
+        "M-A3a_coverage": 0.0,
+        "M-A3a_exposure": 1.0,
+        "M-A3b_coverage": 0.9819116940231554,
+        "M-A3b_exposure": 0.9999999278708124,
+        "M-A3c_coverage": 0.0,
+        "M-A3c_exposure": 1.0
+      },
+      "SNR 1.0": {
+        "M-A3a_coverage": 9.534284657350463e-185,
+        "M-A3a_exposure": 1.0,
+        "M-A3b_coverage": 0.9715703692469273,
+        "M-A3b_exposure": 0.9723074722322176,
+        "M-A3c_coverage": 0.0,
+        "M-A3c_exposure": 1.0
+      },
+      "SNR 10.0": {
+        "M-A3a_coverage": 1.5235656697171015e-29,
+        "M-A3a_exposure": 1.0,
+        "M-A3b_coverage": 0.9549313984379577,
+        "M-A3b_exposure": 0.019517799977771318,
+        "M-A3c_coverage": 2.6181655229203628e-55,
+        "M-A3c_exposure": 1.0
+      }
+    },
+    "A3_model": "Gaussian model of the noise-subtracted harmonic power: B in-band bins of white noise (B = 6800 for N = 2^14, 20 Hz-20 kHz), noise estimated from B inter-harmonic bins; var(P_band) = P_n^2 (1 + 2 SNR)/B, var(P_noise) = P_n^2/B",
+    "A8_conforming_pass_probability_per_family_at_design": 0.9963631219704782,
+    "A8_model": "per-line Exp(1) statistic, M = 40 lines per capture, design alpha_capture = 0.001, alpha_line = 2.5e-05; A8 mutation rule: CP lower bound > 1 % needs >= 16 of 1000",
+    "M-A4f_exposed_by_at_least_one_level": 1.0,
+    "M-A4f_via_A4c": {
+      "0.2": {
+        "exposure": 1.0,
+        "pd_mutant": 0.3877708082377066
+      },
+      "0.5": {
+        "exposure": 1.0,
+        "pd_mutant": 0.7106698743875552
+      },
+      "0.8": {
+        "exposure": 1.0,
+        "pd_mutant": 0.9186606485604915
+      },
+      "0.95": {
+        "exposure": 0.9999999999999742,
+        "pd_mutant": 0.9860512072754877
+      }
+    },
+    "M-A4f_via_A8": {
+      "capture_fp_rate": 0.010669137940905515,
+      "exposure": 0.074919298667239
+    },
+    "M-A8a": {
+      "capture_fp_rate": 0.9467845333969318,
+      "exposure": 1.0
+    },
+    "M-A8b": {
+      "capture_fp_rate": 0.039229789264188186,
+      "exposure": 0.9999934622310094
+    }
+  }
+}
