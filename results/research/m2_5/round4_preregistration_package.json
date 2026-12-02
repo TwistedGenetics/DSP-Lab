@@ -114,7 +114,7 @@
   "environment": {
     "command": "python scripts/research/m2_5/round4_preregistration_package.py",
     "git_branch": "research/m2.5-round4",
-    "git_commit": "60a57c07d88d15e402b3a0c7d900222b4af5a305",
+    "git_commit": "13f5176ef4ae985a8b2cf6e08672c51427a1c090",
     "git_worktree_dirty": false,
     "implementation": "CPython",
     "imports_dsp_lab_analysis": false,
@@ -297,6 +297,88 @@
       }
     }
   },
+  "reference_limited_under_P13": {
+    "F-NL-01 P1": {
+      "lines": 60,
+      "max_alpha": 0.0,
+      "reference_limited": 0
+    },
+    "F-NL-01 P2": {
+      "lines": 60,
+      "max_alpha": 0.0,
+      "reference_limited": 0
+    },
+    "F-NL-02 P1": {
+      "lines": 7,
+      "max_alpha": 0.0,
+      "reference_limited": 0
+    },
+    "F-NL-02 P2": {
+      "lines": 7,
+      "max_alpha": 0.0,
+      "reference_limited": 0
+    },
+    "F-NL-03 P1": {
+      "lines": 147,
+      "max_alpha": 1.5604653533257836e-08,
+      "reference_limited": 147
+    },
+    "F-NL-03 P2": {
+      "lines": 147,
+      "max_alpha": 9.752795436510189e-10,
+      "reference_limited": 147
+    },
+    "F-NL-03 P3": {
+      "lines": 147,
+      "max_alpha": 1.5604653533257836e-08,
+      "reference_limited": 147
+    },
+    "F-NL-04 P1": {
+      "lines": 128,
+      "max_alpha": 0.0,
+      "reference_limited": 85
+    },
+    "F-NL-04 P2": {
+      "lines": 128,
+      "max_alpha": 0.0,
+      "reference_limited": 85
+    },
+    "F-NL-04 P3": {
+      "lines": 128,
+      "max_alpha": 0.0,
+      "reference_limited": 85
+    },
+    "H-NL-01 P1": {
+      "lines": 26,
+      "max_alpha": 0.011425018310558302,
+      "reference_limited": 26
+    },
+    "H-NL-01 P2": {
+      "lines": 26,
+      "max_alpha": 0.0028562545776395754,
+      "reference_limited": 26
+    },
+    "H-NL-01 P3": {
+      "lines": 26,
+      "max_alpha": 0.011425018310558302,
+      "reference_limited": 26
+    },
+    "H-NL-03 P1": {
+      "lines": 25,
+      "max_alpha": 0.010156250000010157,
+      "reference_limited": 25
+    },
+    "H-NL-03 P2": {
+      "lines": 25,
+      "max_alpha": 0.0025390625000025393,
+      "reference_limited": 25
+    },
+    "H-NL-03 P3": {
+      "lines": 25,
+      "max_alpha": 0.010156250000010157,
+      "reference_limited": 25
+    }
+  },
   "roots": {
     "all_distinct": true,
     "all_equal_document": true,
@@ -425,7 +507,11 @@
     }
   },
   "round3_numbers_file_sha256": "2d49458dfa9c28ff32cd191daadbbafd25c6806be4438d45a832b94b3afa8fb7",
-  "runtime_s": 6.975,
+  "run_history": [
+    "run 1 (commit 60a57c0, result 88d8a7d): all values except reference_limited_under_P13",
+    "run 2: adds reference_limited_under_P13 (the contract's round-3 P13 decision applied to the A1 grid); every run-1 value is unchanged (checked key by key)"
+  ],
+  "runtime_s": 6.669,
   "statistical_design": {
     "A3a coverage": {
       "accept_count_range": [
