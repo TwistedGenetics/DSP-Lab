@@ -171,7 +171,9 @@ def test_module_imports_only_numpy_and_stdlib():
             names += [a.name for a in node.names]
         elif isinstance(node, ast.ImportFrom) and node.module:
             names.append(node.module)
-    allowed = {"__future__", "math", "dataclasses", "fractions", "typing", "numpy"}
+    # round 3: the shared record and exception of reference/convergence.py (reference-to-reference import, decided
+    # under review document 16; no cycle: convergence.py imports only the standard library)
+    allowed = {"__future__", "math", "dataclasses", "fractions", "typing", "numpy", "dsp_lab.reference.convergence"}
     assert set(names) <= allowed, names
 
 
