@@ -1,0 +1,364 @@
+{
+  "claims": {
+    "A_deterministic": {
+      "N": 4096,
+      "circular_delay": [
+        {
+          "abs_err": 0.0,
+          "delay_samples": 0,
+          "rho_predicted": 1.0,
+          "rho_zero_lag": 1.0,
+          "xcorr_peak_lag": 0
+        },
+        {
+          "abs_err": 0.0,
+          "delay_samples": 1,
+          "rho_predicted": 0.8650042518415262,
+          "rho_zero_lag": 0.8650042518415262,
+          "xcorr_peak_lag": 1
+        },
+        {
+          "abs_err": 1.1102230246251565e-16,
+          "delay_samples": 3,
+          "rho_predicted": 0.13608624302350794,
+          "rho_zero_lag": 0.13608624302350783,
+          "xcorr_peak_lag": 3
+        },
+        {
+          "abs_err": 2.0816681711721685e-17,
+          "delay_samples": 10,
+          "rho_predicted": 0.025453248396888367,
+          "rho_zero_lag": 0.025453248396888388,
+          "xcorr_peak_lag": 10
+        },
+        {
+          "abs_err": 4.9439619065339e-17,
+          "delay_samples": 48,
+          "rho_predicted": 0.004437975138565306,
+          "rho_zero_lag": 0.004437975138565356,
+          "xcorr_peak_lag": 48
+        }
+      ],
+      "criterion": "absolute error < 1e-12 (a-priori: float64 sums of 4096 O(1) terms)",
+      "mixtures": [
+        {
+          "a": 1.0,
+          "abs_err_rho": 0.0,
+          "b": 0.0,
+          "c": 1.0,
+          "d": 0.0,
+          "mid_power": 1.0,
+          "mid_power_predicted": 1.0,
+          "mono_change_db": 3.010299956639812,
+          "mono_sum_power": 4.0,
+          "mono_sum_power_predicted": 4.0,
+          "pass": true,
+          "rho": 1.0,
+          "rho_predicted": 1.0,
+          "side_power": 0.0,
+          "side_power_predicted": 0.0
+        },
+        {
+          "a": 1.0,
+          "abs_err_rho": 0.0,
+          "b": 0.5,
+          "c": 0.8,
+          "d": 0.3,
+          "mid_power": 0.8950000000000001,
+          "mid_power_predicted": 0.8950000000000001,
+          "mono_change_db": 2.5721783638234323,
+          "mono_sum_power": 3.5800000000000005,
+          "mono_sum_power_predicted": 3.58,
+          "pass": true,
+          "rho": 0.8374782761443419,
+          "rho_predicted": 0.8374782761443419,
+          "side_power": 0.095,
+          "side_power_predicted": 0.09500000000000008
+        },
+        {
+          "a": 1.0,
+          "abs_err_rho": 1.1102230246251565e-16,
+          "b": 1.0,
+          "c": 1.0,
+          "d": 1.0,
+          "mid_power": 1.5000000000000002,
+          "mid_power_predicted": 1.5,
+          "mono_change_db": 1.7609125905568133,
+          "mono_sum_power": 6.000000000000001,
+          "mono_sum_power_predicted": 6.0,
+          "pass": true,
+          "rho": 0.5000000000000001,
+          "rho_predicted": 0.5,
+          "side_power": 0.5,
+          "side_power_predicted": 0.4999999999999999
+        },
+        {
+          "a": 0.7,
+          "abs_err_rho": 1.1102230246251565e-16,
+          "b": 0.2,
+          "c": -0.7,
+          "d": 0.2,
+          "mid_power": 0.02,
+          "mid_power_predicted": 0.020000000000000018,
+          "mono_change_db": -11.222158782728267,
+          "mono_sum_power": 0.08,
+          "mono_sum_power_predicted": 0.08000000000000002,
+          "pass": true,
+          "rho": -0.9245283018867924,
+          "rho_predicted": -0.9245283018867925,
+          "side_power": 0.51,
+          "side_power_predicted": 0.51
+        },
+        {
+          "a": 1.0,
+          "abs_err_rho": 0.0,
+          "b": 0.0,
+          "c": -1.0,
+          "d": 0.0,
+          "mid_power": 0.0,
+          "mid_power_predicted": 0.0,
+          "mono_change_db": "-inf",
+          "mono_sum_power": 0.0,
+          "mono_sum_power_predicted": 0.0,
+          "pass": true,
+          "rho": -1.0,
+          "rho_predicted": -1.0,
+          "side_power": 1.0,
+          "side_power_predicted": 1.0
+        },
+        {
+          "a": 1.0,
+          "abs_err_rho": 2.7893059194224326e-18,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "mid_power": 0.49999999999999994,
+          "mid_power_predicted": 0.5,
+          "mono_change_db": -4.821637332766436e-16,
+          "mono_sum_power": 1.9999999999999998,
+          "mono_sum_power_predicted": 2.0,
+          "pass": true,
+          "rho": 2.7893059194224326e-18,
+          "rho_predicted": 0.0,
+          "side_power": 0.5,
+          "side_power_predicted": 0.5
+        },
+        {
+          "a": 0.3,
+          "abs_err_rho": 5.551115123125783e-17,
+          "b": 1.0,
+          "c": 1.2,
+          "d": 0.1,
+          "mid_power": 0.8150000000000001,
+          "mid_power_predicted": 0.8150000000000001,
+          "mono_change_db": 1.08383883448001,
+          "mono_sum_power": 3.2600000000000002,
+          "mono_sum_power_predicted": 3.26,
+          "pass": true,
+          "rho": 0.28635531650177665,
+          "rho_predicted": 0.2863553165017766,
+          "side_power": 0.45499999999999996,
+          "side_power_predicted": 0.45499999999999996
+        }
+      ]
+    },
+    "B1_msc_bias": {
+      "note": "z reported; |z| <= 3 expected for the exact case, approximation shown",
+      "rows": [
+        {
+          "gamma2_true": 0.0,
+          "mc_standard_error": 0.000576179897202365,
+          "mean_gamma2_hat": 0.0624563551876876,
+          "n_d": 16,
+          "n_values": 10200,
+          "predicted_kind": "exact",
+          "predicted_mean": 0.0625,
+          "z": -0.07574858568359846
+        },
+        {
+          "gamma2_true": 0.25,
+          "mc_standard_error": 0.0012533431496511273,
+          "mean_gamma2_hat": 0.2865238680214585,
+          "n_d": 16,
+          "n_values": 10200,
+          "predicted_kind": "first-order approximation",
+          "predicted_mean": 0.28515625,
+          "z": 1.0911760453146435
+        },
+        {
+          "gamma2_true": 0.5,
+          "mc_standard_error": 0.0012082828314218996,
+          "mean_gamma2_hat": 0.5167107583919713,
+          "n_d": 16,
+          "n_values": 10200,
+          "predicted_kind": "first-order approximation",
+          "predicted_mean": 0.515625,
+          "z": 0.8985962257641473
+        },
+        {
+          "gamma2_true": 0.9,
+          "mc_standard_error": 0.000352249570124818,
+          "mean_gamma2_hat": 0.9005409979316108,
+          "n_d": 16,
+          "n_values": 10200,
+          "predicted_kind": "first-order approximation",
+          "predicted_mean": 0.900625,
+          "z": -0.23847316083152323
+        }
+      ],
+      "window": "rectangular, non-overlapped"
+    },
+    "B2_delay_misalignment": {
+      "rows": [
+        {
+          "delay_samples": 0,
+          "mc_standard_error": 1.5576804659087444e-17,
+          "mean_gamma2_hat": 1.0,
+          "n_d": 64,
+          "note": "rectangular bins independent for white Gaussian data",
+          "predicted_rho_w_squared": 1.0,
+          "predicted_with_first_order_bias": 1.0,
+          "rho_w": 1.0,
+          "window": "rectangular",
+          "z_vs_first_order": 0.0
+        },
+        {
+          "delay_samples": 16,
+          "mc_standard_error": 0.0006280676619524107,
+          "mean_gamma2_hat": 0.9385022599026274,
+          "n_d": 64,
+          "note": "rectangular bins independent for white Gaussian data",
+          "predicted_rho_w_squared": 0.9384765625,
+          "predicted_with_first_order_bias": 0.9385357052087784,
+          "rho_w": 0.96875,
+          "window": "rectangular",
+          "z_vs_first_order": -0.053251119548244547
+        },
+        {
+          "delay_samples": 64,
+          "mc_standard_error": 0.0021445345795593454,
+          "mean_gamma2_hat": 0.7769247611348465,
+          "n_d": 64,
+          "note": "rectangular bins independent for white Gaussian data",
+          "predicted_rho_w_squared": 0.765625,
+          "predicted_with_first_order_bias": 0.7664833068847656,
+          "rho_w": 0.875,
+          "window": "rectangular",
+          "z_vs_first_order": 4.868867282254971
+        },
+        {
+          "delay_samples": 128,
+          "mc_standard_error": 0.0039139710338061805,
+          "mean_gamma2_hat": 0.5597030858197437,
+          "n_d": 64,
+          "note": "rectangular bins independent for white Gaussian data",
+          "predicted_rho_w_squared": 0.5625,
+          "predicted_with_first_order_bias": 0.56549072265625,
+          "rho_w": 0.75,
+          "window": "rectangular",
+          "z_vs_first_order": -1.4787122302430653
+        },
+        {
+          "delay_samples": 256,
+          "mc_standard_error": 0.004227654036003595,
+          "mean_gamma2_hat": 0.259658920432746,
+          "n_d": 64,
+          "note": "rectangular bins independent for white Gaussian data",
+          "predicted_rho_w_squared": 0.25,
+          "predicted_with_first_order_bias": 0.2587890625,
+          "rho_w": 0.5,
+          "window": "rectangular",
+          "z_vs_first_order": 0.2057542848440594
+        },
+        {
+          "delay_samples": 0,
+          "mc_standard_error": 1.5570694910015737e-17,
+          "mean_gamma2_hat": 1.0,
+          "n_d": 64,
+          "note": "Hann bins are correlated with their neighbours, so se understates the error",
+          "predicted_rho_w_squared": 1.0,
+          "predicted_with_first_order_bias": 1.0,
+          "rho_w": 1.0,
+          "window": "hann",
+          "z_vs_first_order": 0.0
+        },
+        {
+          "delay_samples": 16,
+          "mc_standard_error": 0.00012933111845725575,
+          "mean_gamma2_hat": 0.9872702467462138,
+          "n_d": 64,
+          "note": "Hann bins are correlated with their neighbours, so se understates the error",
+          "predicted_rho_w_squared": 0.9872306979252508,
+          "predicted_with_first_order_bias": 0.9872332456608051,
+          "rho_w": 0.9935948358990453,
+          "window": "hann",
+          "z_vs_first_order": 0.2860957660467891
+        },
+        {
+          "delay_samples": 64,
+          "mc_standard_error": 0.001869349029808619,
+          "mean_gamma2_hat": 0.8138472264403761,
+          "n_d": 64,
+          "note": "Hann bins are correlated with their neighbours, so se understates the error",
+          "predicted_rho_w_squared": 0.8138066933093463,
+          "predicted_with_first_order_bias": 0.8143483799883525,
+          "rho_w": 0.9021123507132282,
+          "window": "hann",
+          "z_vs_first_order": -0.2680898751303419
+        },
+        {
+          "delay_samples": 128,
+          "mc_standard_error": 0.004095852357500707,
+          "mean_gamma2_hat": 0.439772341278443,
+          "n_d": 64,
+          "note": "Hann bins are correlated with their neighbours, so se understates the error",
+          "predicted_rho_w_squared": 0.4344852390289169,
+          "predicted_with_first_order_bias": 0.4394822225426072,
+          "rho_w": 0.6591549431119491,
+          "window": "hann",
+          "z_vs_first_order": 0.07083232267991657
+        },
+        {
+          "delay_samples": 256,
+          "mc_standard_error": 0.0018488603156598552,
+          "mean_gamma2_hat": 0.04235588206719692,
+          "n_d": 64,
+          "note": "Hann bins are correlated with their neighbours, so se understates the error",
+          "predicted_rho_w_squared": 0.027777777777777776,
+          "predicted_with_first_order_bias": 0.04254677854938271,
+          "rho_w": 0.16666666666666666,
+          "window": "hann",
+          "z_vs_first_order": -0.10325089492640419
+        }
+      ],
+      "scipy_cross_check_max_abs_diff": 7.771561172376096e-16
+    }
+  },
+  "deterministic_checks_pass": true,
+  "environment": {
+    "command": "python scripts/research/m2_7_10/m2_7_interchannel_coherence.py",
+    "git_branch": "research/m2.7-m2.10-round1",
+    "git_commit": "c27328d60a07ae3ea2be4cffc93b62d5e908a614",
+    "git_worktree_dirty": false,
+    "implementation": "CPython",
+    "imports_dsp_lab_analysis": false,
+    "machine": "x86_64",
+    "numpy": "2.5.3",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "thread_env": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "runtime_s": 1.174,
+  "seed": {
+    "generator": "numpy.random.default_rng(root) (PCG64)",
+    "label": "DSP-Lab research M2.7-M2.10 round 1: V7-1 inter-channel coherence",
+    "root": 6578885290113052349,
+    "rule": "int(sha256(label).hexdigest()[:16], 16) % 2**63",
+    "status": "spent (research round 1)"
+  }
+}

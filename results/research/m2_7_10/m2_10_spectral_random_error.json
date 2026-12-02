@@ -1,0 +1,230 @@
+{
+  "claims": {
+    "1_chi_square_exact": {
+      "criterion": "0.95 inside the 99 % Clopper-Pearson interval",
+      "note": "bins of one trial are independent (white Gaussian, rectangular)",
+      "rows": [
+        {
+          "coverage_95": 0.9506944444444444,
+          "coverage_cp99": [
+            0.9458612874907337,
+            0.9552268356024713
+          ],
+          "mean": 1.0001141909498612,
+          "n_d": 8,
+          "n_values": 14400,
+          "normalised_sd": 0.35423971360851664,
+          "pass": true,
+          "predicted_sd": 0.35355339059327373
+        },
+        {
+          "coverage_95": 0.9502777777777778,
+          "coverage_cp99": [
+            0.9454262036248301,
+            0.9548288762221896
+          ],
+          "mean": 0.9992196421626035,
+          "n_d": 32,
+          "n_values": 14400,
+          "normalised_sd": 0.17615573970764437,
+          "pass": true,
+          "predicted_sd": 0.17677669529663687
+        }
+      ]
+    },
+    "2_overlap_effective_dof": {
+      "rows": [
+        {
+          "K_segments": 7,
+          "coverage": {
+            "naive_2K": {
+              "coverage_95": 0.9474305555555556,
+              "cp99": [
+                0.9424554991381909,
+                0.9521071140396502
+              ],
+              "nu": 14
+            },
+            "welch_nu_eff": {
+              "coverage_95": 0.9528472222222222,
+              "cp99": [
+                0.9481107052048112,
+                0.957281471740244
+              ],
+              "nu": 13.363636363636363
+            }
+          },
+          "mc_mean": 1.0069563890717417,
+          "mc_variance": 0.15098205306620657,
+          "n_values": 14400,
+          "note": "Hann bins are correlated with neighbours; the CP interval treats them as independent",
+          "nu_eff": 13.363636363636363,
+          "rho_w_lag1": 0.16666666666666666,
+          "welch_variance_ratio": 0.14965986394557823
+        },
+        {
+          "K_segments": 31,
+          "coverage": {
+            "naive_2K": {
+              "coverage_95": 0.9413194444444445,
+              "cp99": [
+                0.9360921923460553,
+                0.9462524206907813
+              ],
+              "nu": 62
+            },
+            "welch_nu_eff": {
+              "coverage_95": 0.9477083333333334,
+              "cp99": [
+                0.9427451470257819,
+                0.9523728290823184
+              ],
+              "nu": 58.836734693877546
+            }
+          },
+          "mc_mean": 0.9979462723904142,
+          "mc_variance": 0.033893415247637046,
+          "n_values": 14400,
+          "note": "Hann bins are correlated with neighbours; the CP interval treats them as independent",
+          "nu_eff": 58.836734693877546,
+          "rho_w_lag1": 0.16666666666666666,
+          "welch_variance_ratio": 0.03399236906000694
+        }
+      ]
+    },
+    "3_h1_random_error": {
+      "note": "first-order formulas: ratios and coverages are reported as measurements of the approximation, not as pass/fail",
+      "rows": [
+        {
+          "coverage_nominal_95_plugin_gamma": 0.9138888888888889,
+          "coverage_nominal_95_true_gamma": 0.9197222222222222,
+          "coverage_true_cp99": [
+            0.9137150007247197,
+            0.9254499208558996
+          ],
+          "gamma2": 0.5,
+          "mc_mean_magnitude": 1.0345377536864302,
+          "mc_rel_sd_magnitude": 0.2612816855149328,
+          "mc_sd_phase_rad": 0.2861408655256059,
+          "n_d": 8,
+          "n_values": 14400,
+          "predicted_eps": 0.25,
+          "ratio_mc_to_predicted_magnitude": 1.0451267420597312,
+          "ratio_mc_to_predicted_phase": 1.1445634621024237
+        },
+        {
+          "coverage_nominal_95_plugin_gamma": 0.9072916666666667,
+          "coverage_nominal_95_true_gamma": 0.9301388888888888,
+          "coverage_true_cp99": [
+            0.924488793776016,
+            0.9355023715450513
+          ],
+          "gamma2": 0.9,
+          "mc_mean_magnitude": 1.0040434632736104,
+          "mc_rel_sd_magnitude": 0.08986092851619074,
+          "mc_sd_phase_rad": 0.08934616712305009,
+          "n_d": 8,
+          "n_values": 14400,
+          "predicted_eps": 0.08333333333333333,
+          "ratio_mc_to_predicted_magnitude": 1.078331142194289,
+          "ratio_mc_to_predicted_phase": 1.0721540054766012
+        },
+        {
+          "coverage_nominal_95_plugin_gamma": 0.9133333333333333,
+          "coverage_nominal_95_true_gamma": 0.9327777777777778,
+          "coverage_true_cp99": [
+            0.9272234664299605,
+            0.9380436737471762
+          ],
+          "gamma2": 0.99,
+          "mc_mean_magnitude": 1.0006577351193227,
+          "mc_rel_sd_magnitude": 0.02698534527520937,
+          "mc_sd_phase_rad": 0.026736392099432075,
+          "n_d": 8,
+          "n_values": 14400,
+          "predicted_eps": 0.025125945381480313,
+          "ratio_mc_to_predicted_magnitude": 1.0740031813927118,
+          "ratio_mc_to_predicted_phase": 1.0640949700996636
+        },
+        {
+          "coverage_nominal_95_plugin_gamma": 0.9390972222222222,
+          "coverage_nominal_95_true_gamma": 0.9388194444444444,
+          "coverage_true_cp99": [
+            0.9334936021660597,
+            0.9438527304887533
+          ],
+          "gamma2": 0.5,
+          "mc_mean_magnitude": 1.0087612952963614,
+          "mc_rel_sd_magnitude": 0.127626707227534,
+          "mc_sd_phase_rad": 0.12854975854371967,
+          "n_d": 32,
+          "n_values": 14400,
+          "predicted_eps": 0.125,
+          "ratio_mc_to_predicted_magnitude": 1.021013657820272,
+          "ratio_mc_to_predicted_phase": 1.0283980683497573
+        },
+        {
+          "coverage_nominal_95_plugin_gamma": 0.9390277777777778,
+          "coverage_nominal_95_true_gamma": 0.9424305555555555,
+          "coverage_true_cp99": [
+            0.9372479402579772,
+            0.9473181294114188
+          ],
+          "gamma2": 0.9,
+          "mc_mean_magnitude": 1.0007227277911612,
+          "mc_rel_sd_magnitude": 0.04270012300534315,
+          "mc_sd_phase_rad": 0.042267095523220735,
+          "n_d": 32,
+          "n_values": 14400,
+          "predicted_eps": 0.041666666666666664,
+          "ratio_mc_to_predicted_magnitude": 1.0248029521282356,
+          "ratio_mc_to_predicted_phase": 1.0144102925572978
+        },
+        {
+          "coverage_nominal_95_plugin_gamma": 0.9402083333333333,
+          "coverage_nominal_95_true_gamma": 0.9445138888888889,
+          "coverage_true_cp99": [
+            0.9394163895992765,
+            0.9493149088930068
+          ],
+          "gamma2": 0.99,
+          "mc_mean_magnitude": 1.0001072822796389,
+          "mc_rel_sd_magnitude": 0.012849667665091378,
+          "mc_sd_phase_rad": 0.012562386757952567,
+          "n_d": 32,
+          "n_values": 14400,
+          "predicted_eps": 0.012562972690740156,
+          "ratio_mc_to_predicted_magnitude": 1.0228206318208857,
+          "ratio_mc_to_predicted_phase": 0.9999533603389887
+        }
+      ]
+    }
+  },
+  "environment": {
+    "command": "python scripts/research/m2_7_10/m2_10_spectral_random_error.py",
+    "git_branch": "research/m2.7-m2.10-round1",
+    "git_commit": "c27328d60a07ae3ea2be4cffc93b62d5e908a614",
+    "git_worktree_dirty": true,
+    "implementation": "CPython",
+    "imports_dsp_lab_analysis": false,
+    "machine": "x86_64",
+    "numpy": "2.5.3",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "thread_env": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "exact_checks_pass": true,
+  "runtime_s": 1.153,
+  "seed": {
+    "generator": "numpy.random.default_rng(root) (PCG64)",
+    "label": "DSP-Lab research M2.7-M2.10 round 1: V10-1 spectral random error",
+    "root": 7532007681253041688,
+    "rule": "int(sha256(label).hexdigest()[:16], 16) % 2**63",
+    "status": "spent (research round 1)"
+  }
+}
