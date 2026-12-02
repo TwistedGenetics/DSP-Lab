@@ -1,0 +1,524 @@
+{
+  "all_checks_pass": true,
+  "claims": {
+    "1_2_3_static_curve_exact": {
+      "criterion": "exact rational equality (no tolerance)",
+      "rows": [
+        {
+          "T_db": {
+            "float": -20.0,
+            "fraction": "-20/1"
+          },
+          "W_db": {
+            "float": 6.0,
+            "fraction": "6/1"
+          },
+          "continuity_residuals": {
+            "slope_lower_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            },
+            "slope_upper_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            },
+            "value_lower_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            },
+            "value_upper_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            }
+          },
+          "deviation_at_T_db": {
+            "float": -0.5625,
+            "fraction": "-9/16"
+          },
+          "deviation_at_T_predicted_db": {
+            "float": -0.5625,
+            "fraction": "-9/16"
+          },
+          "hermite_coefficients": [
+            {
+              "float": -33.0625,
+              "fraction": "-529/16"
+            },
+            {
+              "float": -1.875,
+              "fraction": "-15/8"
+            },
+            {
+              "float": -0.0625,
+              "fraction": "-1/16"
+            }
+          ],
+          "hermite_fourth_condition_residual": {
+            "float": 0.0,
+            "fraction": "0/1"
+          },
+          "hermite_vs_knee_max_abs_diff": {
+            "float": 0.0,
+            "fraction": "0/1"
+          },
+          "inv_R": {
+            "float": 0.25,
+            "fraction": "1/4"
+          },
+          "knee_curvature_per_db": {
+            "float": -0.125,
+            "fraction": "-1/8"
+          },
+          "knee_curvature_predicted": {
+            "float": -0.125,
+            "fraction": "-1/8"
+          },
+          "onset_of_gain_reduction_db": {
+            "float": -23.0,
+            "fraction": "-23/1"
+          },
+          "pass": true,
+          "recovered": {
+            "T_db": {
+              "float": -20.0,
+              "fraction": "-20/1"
+            },
+            "W_db": {
+              "float": 6.0,
+              "fraction": "6/1"
+            },
+            "inv_R": {
+              "float": 0.25,
+              "fraction": "1/4"
+            }
+          }
+        },
+        {
+          "T_db": {
+            "float": -12.0,
+            "fraction": "-12/1"
+          },
+          "W_db": {
+            "float": 10.0,
+            "fraction": "10/1"
+          },
+          "continuity_residuals": {
+            "slope_lower_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            },
+            "slope_upper_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            },
+            "value_lower_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            },
+            "value_upper_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            }
+          },
+          "deviation_at_T_db": {
+            "float": -0.625,
+            "fraction": "-5/8"
+          },
+          "deviation_at_T_predicted_db": {
+            "float": -0.625,
+            "fraction": "-5/8"
+          },
+          "hermite_coefficients": [
+            {
+              "float": -7.225,
+              "fraction": "-289/40"
+            },
+            {
+              "float": 0.15,
+              "fraction": "3/20"
+            },
+            {
+              "float": -0.025,
+              "fraction": "-1/40"
+            }
+          ],
+          "hermite_fourth_condition_residual": {
+            "float": 0.0,
+            "fraction": "0/1"
+          },
+          "hermite_vs_knee_max_abs_diff": {
+            "float": 0.0,
+            "fraction": "0/1"
+          },
+          "inv_R": {
+            "float": 0.5,
+            "fraction": "1/2"
+          },
+          "knee_curvature_per_db": {
+            "float": -0.05,
+            "fraction": "-1/20"
+          },
+          "knee_curvature_predicted": {
+            "float": -0.05,
+            "fraction": "-1/20"
+          },
+          "onset_of_gain_reduction_db": {
+            "float": -17.0,
+            "fraction": "-17/1"
+          },
+          "pass": true,
+          "recovered": {
+            "T_db": {
+              "float": -12.0,
+              "fraction": "-12/1"
+            },
+            "W_db": {
+              "float": 10.0,
+              "fraction": "10/1"
+            },
+            "inv_R": {
+              "float": 0.5,
+              "fraction": "1/2"
+            }
+          }
+        },
+        {
+          "T_db": {
+            "float": -30.0,
+            "fraction": "-30/1"
+          },
+          "W_db": {
+            "float": 0.5,
+            "fraction": "1/2"
+          },
+          "continuity_residuals": {
+            "slope_lower_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            },
+            "slope_upper_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            },
+            "value_lower_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            },
+            "value_upper_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            }
+          },
+          "deviation_at_T_db": {
+            "float": -0.05625,
+            "fraction": "-9/160"
+          },
+          "deviation_at_T_predicted_db": {
+            "float": -0.05625,
+            "fraction": "-9/160"
+          },
+          "hermite_coefficients": [
+            {
+              "float": -823.55625,
+              "fraction": "-131769/160"
+            },
+            {
+              "float": -53.45,
+              "fraction": "-1069/20"
+            },
+            {
+              "float": -0.9,
+              "fraction": "-9/10"
+            }
+          ],
+          "hermite_fourth_condition_residual": {
+            "float": 0.0,
+            "fraction": "0/1"
+          },
+          "hermite_vs_knee_max_abs_diff": {
+            "float": 0.0,
+            "fraction": "0/1"
+          },
+          "inv_R": {
+            "float": 0.1,
+            "fraction": "1/10"
+          },
+          "knee_curvature_per_db": {
+            "float": -1.8,
+            "fraction": "-9/5"
+          },
+          "knee_curvature_predicted": {
+            "float": -1.8,
+            "fraction": "-9/5"
+          },
+          "onset_of_gain_reduction_db": {
+            "float": -30.25,
+            "fraction": "-121/4"
+          },
+          "pass": true,
+          "recovered": {
+            "T_db": {
+              "float": -30.0,
+              "fraction": "-30/1"
+            },
+            "W_db": {
+              "float": 0.5,
+              "fraction": "1/2"
+            },
+            "inv_R": {
+              "float": 0.1,
+              "fraction": "1/10"
+            }
+          }
+        },
+        {
+          "T_db": {
+            "float": -6.0,
+            "fraction": "-6/1"
+          },
+          "W_db": {
+            "float": 4.0,
+            "fraction": "4/1"
+          },
+          "continuity_residuals": {
+            "slope_lower_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            },
+            "slope_upper_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            },
+            "value_lower_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            },
+            "value_upper_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            }
+          },
+          "deviation_at_T_db": {
+            "float": -0.5,
+            "fraction": "-1/2"
+          },
+          "deviation_at_T_predicted_db": {
+            "float": -0.5,
+            "fraction": "-1/2"
+          },
+          "hermite_coefficients": [
+            {
+              "float": -8.0,
+              "fraction": "-8/1"
+            },
+            {
+              "float": -1.0,
+              "fraction": "-1/1"
+            },
+            {
+              "float": -0.125,
+              "fraction": "-1/8"
+            }
+          ],
+          "hermite_fourth_condition_residual": {
+            "float": 0.0,
+            "fraction": "0/1"
+          },
+          "hermite_vs_knee_max_abs_diff": {
+            "float": 0.0,
+            "fraction": "0/1"
+          },
+          "inv_R": {
+            "float": 0.0,
+            "fraction": "0/1"
+          },
+          "knee_curvature_per_db": {
+            "float": -0.25,
+            "fraction": "-1/4"
+          },
+          "knee_curvature_predicted": {
+            "float": -0.25,
+            "fraction": "-1/4"
+          },
+          "onset_of_gain_reduction_db": {
+            "float": -8.0,
+            "fraction": "-8/1"
+          },
+          "pass": true,
+          "recovered": {
+            "T_db": {
+              "float": -6.0,
+              "fraction": "-6/1"
+            },
+            "W_db": {
+              "float": 4.0,
+              "fraction": "4/1"
+            },
+            "inv_R": {
+              "float": 0.0,
+              "fraction": "0/1"
+            }
+          }
+        },
+        {
+          "T_db": {
+            "float": -18.0,
+            "fraction": "-18/1"
+          },
+          "W_db": {
+            "float": 20.0,
+            "fraction": "20/1"
+          },
+          "continuity_residuals": {
+            "slope_lower_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            },
+            "slope_upper_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            },
+            "value_lower_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            },
+            "value_upper_edge": {
+              "float": 0.0,
+              "fraction": "0/1"
+            }
+          },
+          "deviation_at_T_db": {
+            "float": -0.8333333333333334,
+            "fraction": "-5/6"
+          },
+          "deviation_at_T_predicted_db": {
+            "float": -0.8333333333333334,
+            "fraction": "-5/6"
+          },
+          "hermite_coefficients": [
+            {
+              "float": -6.533333333333333,
+              "fraction": "-98/15"
+            },
+            {
+              "float": 0.5333333333333333,
+              "fraction": "8/15"
+            },
+            {
+              "float": -0.008333333333333333,
+              "fraction": "-1/120"
+            }
+          ],
+          "hermite_fourth_condition_residual": {
+            "float": 0.0,
+            "fraction": "0/1"
+          },
+          "hermite_vs_knee_max_abs_diff": {
+            "float": 0.0,
+            "fraction": "0/1"
+          },
+          "inv_R": {
+            "float": 0.6666666666666666,
+            "fraction": "2/3"
+          },
+          "knee_curvature_per_db": {
+            "float": -0.016666666666666666,
+            "fraction": "-1/60"
+          },
+          "knee_curvature_predicted": {
+            "float": -0.016666666666666666,
+            "fraction": "-1/60"
+          },
+          "onset_of_gain_reduction_db": {
+            "float": -28.0,
+            "fraction": "-28/1"
+          },
+          "pass": true,
+          "recovered": {
+            "T_db": {
+              "float": -18.0,
+              "fraction": "-18/1"
+            },
+            "W_db": {
+              "float": 20.0,
+              "fraction": "20/1"
+            },
+            "inv_R": {
+              "float": 0.6666666666666666,
+              "fraction": "2/3"
+            }
+          }
+        }
+      ]
+    },
+    "4_time_constant_conventions": {
+      "first_sample_at_63_2_percent": 480,
+      "fs_hz": 48000,
+      "ln9_convention_rise_10_90_samples": 480,
+      "ln9_convention_target_samples": 480.0,
+      "pass": true,
+      "predicted_tau_fs_ln9": 1054.6677971213853,
+      "predicted_tau_fs_minus_1": 479.0,
+      "ratio_of_conventions_ln9": 2.1972245773362196,
+      "recursion_vs_closed_max_abs": 8.881784197001252e-16,
+      "rise_10_90_samples": 1055,
+      "step_size_dependent_crossings": [
+        {
+          "criterion_db": 3.0,
+          "crossing_over_tau": 2.4583333333333335,
+          "crossing_samples": 1179,
+          "predicted_ln_D_over_delta": 2.456735772821304,
+          "step_db": 35.0
+        },
+        {
+          "criterion_db": 4.0,
+          "crossing_over_tau": 2.1708333333333334,
+          "crossing_samples": 1041,
+          "predicted_ln_D_over_delta": 2.169053700369523,
+          "step_db": 35.0
+        },
+        {
+          "criterion_db": 3.0,
+          "crossing_over_tau": 1.8979166666666667,
+          "crossing_samples": 910,
+          "predicted_ln_D_over_delta": 1.8971199848858813,
+          "step_db": 20.0
+        },
+        {
+          "criterion_db": 3.0,
+          "crossing_over_tau": 1.2041666666666666,
+          "crossing_samples": 577,
+          "predicted_ln_D_over_delta": 1.2039728043259361,
+          "step_db": 10.0
+        },
+        {
+          "criterion_db": 3.0,
+          "crossing_over_tau": 0.69375,
+          "crossing_samples": 332,
+          "predicted_ln_D_over_delta": 0.6931471805599453,
+          "step_db": 6.0
+        }
+      ],
+      "tau_s": 0.01
+    }
+  },
+  "environment": {
+    "command": "python scripts/research/m2_7_10/m2_8_compressor_static_curve.py",
+    "git_branch": "research/m2.7-m2.10-round1",
+    "git_commit": "c27328d60a07ae3ea2be4cffc93b62d5e908a614",
+    "git_worktree_dirty": true,
+    "implementation": "CPython",
+    "imports_dsp_lab_analysis": false,
+    "machine": "x86_64",
+    "numpy": "2.5.3",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "thread_env": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "runtime_s": 0.031
+}
