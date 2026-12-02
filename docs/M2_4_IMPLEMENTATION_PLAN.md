@@ -800,3 +800,246 @@ Gates:
   - a hand-typed dB constant was replaced by its formula.
 - **One mutant replaced.** "Remainder over a quarter cell" was not exposed on a coarse grid. The aliasing-comb mutants replace it.
 - **Investigation script run twice.** The first run was on uncommitted code. The re-run at `100c5ac` produced an identical JSON except for provenance, so the committed result carries a clean provenance.
+
+## Round 3 (checkpoint 17)
+
+| | |
+|---|---|
+| Authority | Checkpoint 17 §5 (`docs/governance/reviews/2026-12-02_17_CONDITIONAL_AUTHORISATION_CONTINUED_PARALLEL_DEVELOPMENT.txt`): continue research and reference implementation; investigate numerical conditioning limits; keep the failed research checks; validate the fractional-delay and resampling references; submit AC-RS-1…14 for pre-registration review; prepare the module boundary. M2.4 production code (`dsp_lab.analysis`, `dsp_lab.runner`, `dsp_lab.signals`, lab cases, configuration) is **not** authorised, and none was written |
+| Branch | `research/m2.4-round3`, worktree `/home/claude/wt/m2.4-r3`, from `c1638e8` |
+| Commits | `529c9e0` (references, tests, study script), `37162bc` (study result, clean tree), `c1e1239` and `555abd1` (pre-registration design calculation and its result), `8dbe01e` (one strengthened mutant), and the documentation commit that adds this section |
+| Files added | `src/dsp_lab/reference/multirate.py`; `tests/analytic/test_reference_kernels_validation.py`, `test_reference_kernels_conditioning.py`, `test_reference_multirate.py`; `scripts/research/m2_4/round3_conditioning.py`, `round3_preregistration_power.py`; `results/research/m2_4/round3_conditioning.json`, `round3_preregistration_power.json`; `docs/M2_4_PREREGISTRATION.md` |
+| Files changed | `src/dsp_lab/reference/kernels.py` (M2.4-owned); this plan (this section appended, nothing else changed); `tests/analytic/test_reference_kernels.py`: one line, the import whitelist now admits `dsp_lab.reference.convergence`. This is required because the guards raise the shared `ReferenceNotConverged`; reference-to-reference imports were decided under review document 16 |
+| Unchanged (SHA-256 before and after) | every round-1 and round-2 result and script under `results/research/m2_4/` and `scripts/research/m2_4/`, including the failed checks ZL-3, FD-4a and FD-5 and their records; `docs/MATHEMATICAL_CONTRACTS.md`; `src/dsp_lab/errors.py`; `docs/TEST_INVENTORY.md`; the other reference modules. The study also records the SHA-256 of the seven earlier result files against the committed blobs, before and after its run (claim CN-PROV) |
+| Environment | Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1 (tests and scripts only), `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`; shared two-CPU Linux container (four agents), load average 1.1–1.5 |
+
+### R3.1 Numerical conditioning limits (`round3_conditioning.py`)
+
+The result is in `results/research/m2_4/round3_conditioning.json`: commit `529c9e0`, clean tree, 15.8 s, 12 of 12 claims verified. Tolerances were declared in the script before its first run.
+
+Method:
+- Each finding has an a-priori bound, derived in the docstring of the guarded function.
+- Each bound is checked against exact rationals of the float inputs, or against 50–60-digit Decimal values with exact phase reduction.
+- No random numbers are used: fixtures are deterministic Weyl sequences, and no seed root is spent.
+
+| Claim | Finding (numbers from the JSON) |
+|---|---|
+| CN-LG-1 | Lagrange taps: the float closed form is within γ_{2N+1} per tap for N ≤ 18 (worst 0.98 of the bound). The exact fallback for N = 19…30 is correctly rounded. Inputs include D outside [0, N]. 240 cases, 0 violations |
+| CN-LG-2 | Response conditioning is the Lebesgue sum Λ_N(D) = Σ\|h_n(D)\|. Its maximum on [0, N]: 1.00 (N = 1), 10.95 (8), 89.3 (12), 3171 (18), 2.06 × 10⁴ (21), 3.87 × 10⁴ (22), 6.6 × 10⁶ (30), close to 2^{N+1}/(e N ln N). The a-priori response bound (γ_{N+9} + e_c)Λ holds against 60 digits (0 violations in 40 cases; bound 9.6–112 times the measured error). It stays below 10⁻¹⁰ on [0, N] **up to N = 21**. Extrapolation grows quickly: N = 18 at D = 20.5 has bound 2.2 × 10⁻⁷ and measured error 2.9 × 10⁻⁹. The guard raises exactly where the bound exceeds 10⁻¹⁰ (0 mismatches) |
+| CN-LG-3 | The Taylor/Vandermonde moment system Σ h_n n^p = D^p solved in float64. Exact κ_∞: monomial nodes 3.5 × 10³ (N = 4), 3.1 × 10⁹ (8), 5.7 × 10³¹ (20); centred nodes 85, 4.3 × 10⁵, 7.6 × 10²⁰. Measured forward error: monomial 1.22 at N = 20 (no correct digit), centred 1.2 × 10⁻⁸. Every error lies within the first-order estimate 2(N+1)κ_∞u. As a second computation within 10⁻¹⁰, the solve is usable only up to **N = 4 (monomial)** and **N = 7 (centred)**. The reference never uses it; the exact rational solve replaces it in the tests |
+| CN-TH-1 | Thiran float coefficients are within γ_{3N+4} for N = 1…20, including D = N − 1 + 10⁻¹² (180 cases, 0 violations, worst 0.31 of the bound) |
+| — (TH-b) | Near the singular delay the *input representation* dominates: the binary64 value of the decimal D = N − 1 + 10⁻¹² changes the coefficients by 8.9 × 10⁻⁵ relative (N = 4 and 8), against 1.4 × 10⁻¹⁰ at 10⁻⁶. Such delays must be declared as exact rationals |
+| CN-TH-2 | Exact stability: Thiran's criterion D > N − 1 and the Schur–Cohn recursion in rationals agree in 88 of 88 cases. Every tested D < N − 1 is unstable (39 of 39) |
+| CN-TH-4 | Float root finding cannot decide stability at the boundary. At D = nextafter(N − 1, N), exactly stable, the computed pole radius is 1.0000000000000002 (N = 11) and 1.0000000000000007 (N = 12). With exact rational D = 7 + 2⁻⁵², N = 8, it is 1.0000000000000002. Round 2's radius test would have refused these filters as unstable. Round 3 never does (0 ValueError outcomes for N = 2…16); where the float roots cannot certify the branch it raises `ReferenceNotConverged` |
+| CN-TH-3 | Phase and group delay against 60 digits: 0 violations of the a-priori bounds, and the guard raises exactly where bound/\|τ\| > 10⁻¹⁰ (0 mismatches). Two ill-conditioned regions. (a) **Near DC for D ≫ N:** Σ\|a_k\|/\|A(0)\| reaches 1.4 × 10⁸ at N = 20, D = 40 (4588 against 3.3 × 10⁻⁵, from `thiran_coefficients(20, 40.0)`; not in the JSON). Measured τ_g error there is 5.9 × 10⁻⁷ samples at ν = 10⁻⁶, and the round-2 float DC formula erred by 3.1 × 10⁻⁷; the DC value is now exact. N = 8 at D = 28 and N = 12 at D = 32 already exceed the declared accuracy. (b) **Near Nyquist close to D = N − 1:** at D − (N − 1) = 10⁻⁶ the τ_g error reaches 4.5 × 10⁻³ samples (N = 16), where τ_g(½) itself is 4.5 × 10⁶ samples. Certified on the tested grid (N ∈ {1, 2, 4, 8, 12, 16, 20}): D − N ∈ {0.3, 2, 5} for every N, D − N = 20 for N ≤ 4, and D − (N − 1) = 10⁻³ for every N |
+| — | N = 1 with a subnormal D: the float closed form overflowed (an intermediate (D − 1)/D = −∞). It now falls back to exact rationals and returns a₁ = 1.0 |
+| CN-FA-1 | Farrow amplification Φ = max Σ_m (m+1)\|d\|^m Σ_n\|C_nm\|: monomial 2.9 × 10³ (N = 4), 1.5 × 10⁷ (8), 3.2 × 10¹⁴ (16); centred 108, 1.3 × 10⁴, 1.5 × 10⁸. Measured relative errors: monomial 1.8 × 10⁻¹¹ (N = 8), 6.2 × 10⁻¹⁰ (10), 1.6 × 10⁻⁶ (16); centred float 1.5 × 10⁻¹⁴, 9.0 × 10⁻¹⁴, 1.8 × 10⁻¹². 0 violations of either bound. The float path is certified to 10⁻¹⁰ for **N ≤ 8 (centred)** and **N ≤ 5 (monomial)**. Beyond, the module falls back to exact rationals per sample (428 samples for N = 10…16; correctly rounded, 0 violations). Extrapolation to D ∈ [4, 8] at N = 4 is exact |
+| CN-WS-1 | Windowed sinc, 129 to 65 537 taps: 0 violations of `fir_response_error_bound`. The bound is linear in the length and pessimistic: at 65 537 taps it is 3.3 × 10⁻⁹ against measured errors of 2.3 × 10⁻¹⁶ to 1.3 × 10⁻¹³. Relative to deep stopband lines it becomes large: bound/\|H\| = 5.97 × 10⁻⁶ (2561 taps, −143 dB re passband) and 4.7 × 10⁻² (65 537 taps, −187 dB), while the measured relative errors are 6.8 × 10⁻¹⁰ and 1.9 × 10⁻⁶. Tap-sum cancellation at DC is harmless here (Σ\|h\|/Σh ≤ 3.6; error ≤ 8.5 × 10⁻¹⁴). The length guard raises from about 9.0 × 10⁵ taps (γ_{len+8} > 10⁻¹⁰) |
+| CN-KZ-1 | Keys spectrum near its integer zeros, a ∈ {−0.5, −0.75, −1, −0.25}, k = 1, 2, 3, \|ν − k\| = 10⁻¹…10⁻⁸, and on the quadrature branch: 0 violations of `keys_response_error_bound` |
+| CN-KZ-2 | The relative bound grows as \|ν − k\|^{−2.000} for a = −½ (fitted −1.9998), because both terms of the closed form cancel to second order at the order-3 zero. It is flat for a ≠ −½ (fitted slope ≤ 1.3 × 10⁻⁴; 3.6 × 10⁻¹⁴ relative for a = −0.75). For a = −½ the measured relative error is 2.3 × 10⁻¹² at 10⁻³ from the zero and 3.4 × 10⁻² at 10⁻⁸, and the relative bound exceeds 10⁻⁹ within **1.47 × 10⁻³** of ν = 1 |
+| CN-PROV | the seven round-1 and round-2 result files are equal to their committed blobs before and after the run |
+
+**Answer to the P13 ε_abs question (round-2 Q4).** A per-line check declares ε_abs = (line scale) × (the reference's own a-priori absolute bound at that frequency):
+- for an L/M line, (A/L)·`fir_response_error_bound(h)`;
+- near a Keys zero, A·`keys_response_error_bound(ν, a)`.
+
+Where that ε_abs exceeds ε_rel·|c|, the line's relative accuracy is not certified. It is checked at ε_abs only and recorded as `reference_limited` (pre-registration §1).
+
+### R3.2 Guards in `reference/kernels.py`
+
+`GUARD_RELATIVE_ACCURACY` = 10⁻¹⁰, one tenth of the AC-RS-2 ε_rel, so that a guarded reference meets the C10 "10× more accurate than the tolerance" rule. Where the a-priori bound exceeds it, the function falls back to exact evaluation if the value is rational, or raises `convergence.ReferenceNotConverged` (code `REFERENCE_NOT_CONVERGED`). The exception carries a `ConvergenceRecord`:
+- exactness "certified bound";
+- `accepted = False`;
+- `declared_accuracy` and `a_priori_bound`;
+- `bound_kind` = "a-priori rounding bound; binary64 round-to-nearest, … sin/cos within 4 ulp (budget 16 u)".
+
+| Function | Guard | Kind |
+|---|---|---|
+| `lagrange_fd_coefficients` | N > 18 (previously ValueError); overflow raises | exact fallback |
+| `lagrange_fd_response` | bound (γ_{N+9} + e_c)Σ\|h\| > 10⁻¹⁰ | raise |
+| `fir_response` | γ_{len+8} > 10⁻¹⁰ (about 9.0 × 10⁵ taps) | raise |
+| `thiran_coefficients` | non-finite float closed form | exact fallback |
+| `thiran_phase_delay`, `thiran_group_delay` | ν = 0: exact rational value. Elsewhere: bound/\|τ\| > 10⁻¹⁰. Stability decided exactly (ValueError if unstable); float roots on or outside the unit circle for an exactly stable filter raise | exact fallback at DC; raise elsewhere |
+| `thiran_response` | 2e_A/(\|A\| − e_A) > 10⁻¹⁰. On a 1001-point grid it raises at D − (N − 1) ≤ 6 × 10⁻⁵ (N = 1), ≤ 10⁻⁴ (N = 4), ≤ 3 × 10⁻⁴ (N = 8), and certifies at 7 × 10⁻⁵, 3 × 10⁻⁴ and 10⁻³ respectively | raise |
+| `farrow_lagrange_filter` | per sample: bound > 10⁻¹⁰·max\|x window\| | exact fallback |
+
+New public functions and their exactness classes (the `EXACTNESS` table is enforced by the round-2 test):
+
+| Function | Class |
+|---|---|
+| `fir_response_error_bound`, `lagrange_fd_response_error_bound`, `keys_response_error_bound` | certified bound |
+| `thiran_is_stable` (criterion or Schur–Cohn) | exact |
+| `return_bound=True` on `thiran_response`, `thiran_phase_delay`, `thiran_group_delay` | certified bound (the bound), exact (the value) |
+| `GUARD_RELATIVE_ACCURACY`, `FLOATING_POINT_MODEL` | constants |
+
+Existing names and signatures are unchanged; the new keywords are keyword-only. Behaviour changed only where the round-2 function was wrong or refused:
+- N > 18 Lagrange now returns taps;
+- the Thiran DC value is now exact;
+- N = 1 with a subnormal D now returns finite coefficients;
+- unstable D at ν = 0 in `thiran_phase_delay` now raises ValueError, as at ν ≠ 0;
+- uncertifiable values now raise instead of being returned.
+
+### R3.3 `reference/multirate.py` (C13 planned module)
+
+Every function is **exact** (integer or rational arithmetic) except `round_trip_taps`, which has an exact structure and a float convolution within the returned bound γ_{min(len)}(\|h\| ∗ \|g\|).
+
+| Group | Functions |
+|---|---|
+| REF-PROTO | `prototype_index` (j = nM − k₀L), `impulse_residue_classes`, `phase_coverage`, `spaced_impulse_positions` (minimal S ≡ 1 mod M, S·L ≥ L_h), `recover_prototype` (bitwise; refuses overlapping responses) |
+| REF-RT, REF-RT-LP | `round_trip_support`, `round_trip_taps`, `round_trip_linear_phase`. The rule is generalised to arbitrary origins: equal end gaps or a single tap. A single tap is a pure delay m_first, not the nominal (s + e)/(2L) |
+| REF-NYQ | `nyquist_taps_residual` |
+| REF-LM-PLAN | `tone_output_bins` (unfolded bin c + iMu, folded bin, kind, conjugation), `plan_collisions` |
+| C15 | `output_sample_input_time` (n_out·M/L), `convert_delay`, `latency_record` (the four suffixed fields), `linear_phase_prototype_latency` |
+
+A non-reduced L/M is refused: the index maps assume gcd(L, M) = 1.
+
+### R3.4 End-to-end validation (`test_reference_kernels_validation.py`)
+
+Setup:
+- Mock converters are direct sums written in the test, with no call into `kernels`: a circular Lagrange FD FIR; a periodic L/M polyphase converter with windowed-sinc taps; table playback by linear and Keys interpolation at ρ = P/Q, with the kernel evaluated at exact rational arguments.
+- Inputs are exact rational multi-tone loops.
+- Each output line, read by the brute-force DFT `folding.dft_line` at every bin, is compared per line with two predictions: `lm_image_components` folded by `folding.predicted_lines`, and the C16 zone-reflection fold.
+
+| Case | L/M | Lines | min \|c\| | ε_abs | worst ratio |
+|---|---|---|---|---|---|
+| Lagrange FD (L = M = 1; tone at Nyquist) | 1/1 | 4 | 1.4 × 10⁻² | 9.1 × 10⁻¹⁴ | 6.8 × 10⁻⁴ |
+| windowed sinc | 3/2 | 9 | 1.0 × 10⁻⁷ | 2.5 × 10⁻¹³ | 4.7 × 10⁻⁴ |
+| intended on fs_out/2, image on DC | 2/3 | 6 | 4.3 × 10⁻⁸ | 1.2 × 10⁻¹³ | 7.2 × 10⁻⁴ |
+| DC input, image on fs_out/2 (M = 1) | 4/1 | 11 | 9.4 × 10⁻⁸ | 3.7 × 10⁻¹³ | 3.2 × 10⁻⁴ |
+| decimator, alias on DC, conjugated fold (L = 1) | 1/3 | 4 | 1.3 × 10⁻⁸ | 7.3 × 10⁻¹⁴ | 7.9 × 10⁻⁴ |
+| 44.1 → 48 kHz shape, 1281 taps | 160/147 | 160 | 1.4 × 10⁻⁷ | 4.5 × 10⁻¹¹ | 5.1 × 10⁻⁶ |
+| planned collision (u = 8, tones 3 and 5) | 3/2 | 3 | 1.4 × 10⁻⁶ | 1.8 × 10⁻¹³ | 5.1 × 10⁻⁴ |
+| Keys playback ρ = 7/5 | 5/7 | 15 | 4.7 × 10⁻⁷ | 9.4 × 10⁻¹⁴ | 6.2 × 10⁻⁴ |
+| linear playback ρ = 3/8 | 8/3 | 24 | 8.5 × 10⁻⁵ | 1.2 × 10⁻¹³ | 5.0 × 10⁻⁴ |
+
+Notes on the table:
+- The worst ratio is max |Δc|/(ε_rel|c| + ε_abs) over every bin, against both predictions. The worst absolute deviation is 3.5 × 10⁻¹⁶.
+- The two predictions agree with each other, and the predicted bins equal `multirate.tone_output_bins`.
+- The mocks themselves agree, within the tests' tolerances, with `scipy.signal.upfirdn` (10⁻¹³) and `lfilter` (10⁻¹³); playback equals the polyphase form with taps k(j/Q) (10⁻¹⁴).
+
+**Mutations, excess over the criterion:**
+- wrong image index: 1.1 × 10¹⁰ – 5.1 × 10¹² (7 cases);
+- missing 1/L: 5.0 × 10⁸ – 9.9 × 10⁸ (7 cases);
+- missing conjugation: 1.4 × 10⁵ – 1.8 × 10⁹ (8 cases);
+- mirrored image index on the 3/2 case: rejected per line while its absolute error stays below 10⁻⁶ (P13).
+
+Five equivalent mutants are identified and not counted: 1/L and the image index with L = 1 (two cases), and conjugation with L = M = 1 below fs/2.
+
+### R3.5 Shared-record mapping
+
+`CertifiedPowerBound.as_convergence_record(which="max" | "min", declared_accuracy=None)` returns a `convergence.ConvergenceRecord`:
+- exactness "certified bound", smoothness "analytic";
+- parameter "grid_size" with [G], values [upper] or [lower], successive_differences [] (a certificate is not a doubling sequence);
+- a_priori_bound = upper − grid_max + E₀ (max), or grid_min + E₀ − lower (min);
+- bound_kind naming the Taylor–Bernstein enclosure and the floating-point model;
+- accepted = (a_priori_bound ≤ declared_accuracy). With no declared accuracy, the width is used, and `reasons` says so.
+
+Non-breaking: every round-2 field, name and default is unchanged. A test checks that upper − bound ≤ refined max ≤ upper on design 1. The guards' exceptions carry the same record type.
+
+### R3.6 Tests
+
+Command (from the worktree):
+
+```
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q <file>
+```
+
+| File | Items | Result | pytest / wall time |
+|---|---|---|---|
+| `test_reference_kernels.py` (round 2; 4 new docstring items from the new public functions) | 385 | passed | 3.58 s / 4.0 s |
+| `test_reference_kernels_conditioning.py` | 47 | passed | 2.24 s / 2.6 s |
+| `test_reference_kernels_validation.py` | 58 | passed | 1.00 s / 1.5 s |
+| `test_reference_multirate.py` | 76 | passed | 1.24 s / 1.6 s |
+| `test_reference_independence.py` | 3 | passed | 0.23 s / 0.5 s |
+
+Total 569 passed, at load average 1.5. The full suite was not run (instruction).
+
+**Round-3 mutants and what catches them:**
+
+| Mutant | Caught by |
+|---|---|
+| Lagrange guard disabled (N = 24, D = 23.71) | the returned value's bound 5.1 × 10⁻¹⁰ exceeds the declared accuracy (uncertified) |
+| relative-only tolerance near a Keys zero (a = −½, ν = 1 + 10⁻⁷) | the 60-digit comparison: error > 64u\|K\|, but ≤ the declared ε_abs |
+| round-2 float Thiran DC formula (N = 20, D = 40) | error 3.1 × 10⁻⁷ > 10⁻¹⁰·D; the exact path returns D |
+| Thiran guard disabled (N = 20, D = 40, ν = 10⁻⁶) | 60-digit τ_g: error > 10⁻¹⁰·\|τ\| |
+| Farrow fallback disabled (N = 13) | the returned bound exceeds the declared accuracy on some samples |
+| wrong image index, missing 1/L, missing conjugation, mirrored image index | the per-line criterion against the brute-force DFT of the mock output (R3.4) |
+| prototype index k₀L with the wrong sign | bitwise recovery fails |
+| impulse spacing S ≢ 1 (mod M); spacing too short | coverage 1/4; overlap refused |
+| round-trip taps sampled at mL + 1 | the explicit chain |
+| RT-LP rule without the single-tap exception | brute-force symmetry of exact integer taps |
+| Nyquist(L) check at the wrong centre | residual > 0.1 |
+| unfolded bin c + iLu (L for M); dropped conjugation flag | zone reflection; the brute-force DFT phase |
+| latency in output samples where input samples are meant | the measured line phase of a linear-phase converter, 4 cases |
+
+### R3.7 Pre-registration (`docs/M2_4_PREREGISTRATION.md`)
+
+The document is a proposal: it is not evaluated and has no calibration data. For each AC-RS-1…14 it gives the quantity and estimator, the reference and its exactness class, the threshold with its justification, the procedure and α, the sample size with power, fixtures and seeds, required mutations, and the evaluation order.
+
+Changes against R2.5, all from the design calculations (`round3_preregistration_power.json`):
+- **AC-RS-7:** Bonferroni over 6 families (α_f = 0.00833) and n = 2000 per family. Pass iff the count is ≤ 9: size 0.0048, power 0.916 at a true rate of 0.3 %. With n = 1000: 0.423.
+- **AC-RS-8 coverage:** n = 2000 per family, band [1874, 1924]; P(reject | 0.93) = 0.883. With n = 1000: 0.518.
+- **AC-RS-8 detection:** n = 2000 per SNR. Power against a 5-point drop: 0.911–1.000, against 0.097–0.948 at n = 400.
+- **Seeds:** five calibration roots derived from stated labels, none in the spent list. Held-out roots come from the freeze commit.
+- The usable ranges of R3.1 constrain the fixtures, and `reference_limited` lines are reported separately.
+
+### R3.8 Production module boundary (changes from R2.4)
+
+- `reference/multirate.py` now exists (owner M2.4). It still needs its C13 table entry.
+- The production runner maps `ReferenceNotConverged.code` to case ERROR.
+- Mock converters for `signals/resamplers.py` exist as test-local templates. They are to be moved, not imported.
+- Route A, route B, certificate, latency and round-trip interfaces are named in the pre-registration §5.
+- `analysis/resampling.py` still must not import `reference`: its index map, residue rule and certificate are separate implementations, compared in tests.
+
+### R3.9 Questions for the integration authority
+
+1. **C13:** add `reference/multirate.py` (owner M2.4) to the table. Its imports are NumPy and the standard library only.
+2. **`kernels.py` → `convergence.py` import:** the guards import `ConvergenceRecord`, `CERTIFIED` and `ReferenceNotConverged` from the shared module. Please confirm, and confirm the one-line whitelist change in the round-2 test.
+3. **P13 ε_abs rule:** adopt R3.1's rule (ε_abs = line scale × the reference's own a-priori bound) and the test status `reference_limited` for lines where it exceeds ε_rel|c|.
+4. **GUARD_RELATIVE_ACCURACY = 10⁻¹⁰** as a module constant. Should it become a keyword, so that a test can declare its own accuracy, or a shared constant in `convergence.py`?
+5. **Deep stopbands of long kernels:** the certified FIR bound is 2.5 × 10⁴ to 1.4 × 10⁷ times the measured error at 65 537 taps. Is a double-double reference (error-free products, correctly rounded phasors) wanted, or are `reference_limited` lines acceptable?
+6. **Thiran stability:** the default decision uses Thiran's criterion D > N − 1, compared exactly; the Schur–Cohn recursion is available and agrees in 88 of 88 cases. Is a published criterion acceptable as "exact", or must the recursion always run (about 0.2 s per call at N = 20)?
+7. **Pre-registration:** α = 0.05 with Bonferroni over the six negative-control families, n = 2000 per family, SNR and n for detection. These are proposals that need owner approval. The detector definition depends on M2.3 Stage B.
+8. **Spent roots:** no root was spent in round 3. The spent list in the pre-registration adds the M2.2 development seeds 2026120260, 424242, 515151 and 616161 to those in the contracts. Please confirm that the list is complete, including any round-3 roots of M2.5 and M2.6.
+
+### R3.10 Failed and repeated work (this round)
+
+- **Multirate tests: 9 failures in the first run, all test-side.**
+  - Two docstrings wrapped "Smoothness class" across lines.
+  - Centred-prototype captures started after the support.
+  - An expected round-trip delay of 31 instead of 15.5.
+  - A folded bin compared with an unfolded one.
+  - A degenerate integer fixture (constant taps) made the round trip symmetric by coincidence (190 of 3409 rule "disagreements"). The fixture was made generic, and the docstring now states that the rule's "iff" holds for generic taps.
+  - The module was unchanged apart from the docstrings.
+- **Validation tests: 4 failures in the first run.**
+  - Two equivalent mutants were counted as exposure: L = 1 makes 1/L the identity; L = M = 1 below fs/2 makes conjugation the identity.
+  - A case note was wrong: tone 11 (22 kHz) folds at 16 kHz with a *positive* residual. It was replaced by tone 5 (10 kHz → 6 kHz, conjugated). Tone 11 would also have collided with tone 5 (11 ≡ −5 mod 8).
+  - A DC-line threshold of 10⁻⁶ was arbitrary; the line was 9.2 × 10⁻⁷. It is now checked against ε_abs.
+  - Before the first run, a vacuous assertion and a redundant cache were removed from the draft. The mirrored-index mutant replaced the vacuous check.
+- **Conditioning tests: 3 failures in the first run.**
+  - `lower ≤ grid_min` is false when grid_min is a rounded negative value; the test now includes E₀.
+  - The Thiran guard point for N = 4 was at ν = 1/2, not 0.4999.
+  - D = 7 + 2⁻⁵² is not representable in binary64: it rounds to 7.0, the singular point. Investigating this found the overflow of `thiran_coefficients` for N = 1 with a subnormal D, which is now fixed by an exact fallback, and the float-API misclassification at D = nextafter(N − 1, N) for N = 11 and 12 (CN-TH-4, added to the study after its first run).
+- **Exact stability was too slow at first.** The Schur–Cohn recursion in rationals took 11.5 s for 50 calls at N = 20. The default now uses Thiran's criterion, with the recursion available and cross-checked.
+- **Study script run twice.** The first run was on uncommitted code, with 11 claims. The re-run at `529c9e0`, with the float-API part of TH-d and claim CN-TH-4 added, gave identical values for every common claim and section. Only the second is committed.
+- **Design-calculation script run twice.** The first run was on uncommitted code, with the detection table at n = 400 only; n = 2000 was added when that power proved too low. Only the clean run is committed.
+- **One mutant strengthened after review of my own tests** (`8dbe01e`). The dropped-conjugation mutant had only checked that the flag is non-trivial; it now fails against a brute-force DFT.
+
+### R3.11 Verification record
+
+```
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_4/round3_conditioning.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_4/round3_preregistration_power.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q tests/analytic/test_reference_kernels.py \
+    tests/analytic/test_reference_kernels_conditioning.py tests/analytic/test_reference_kernels_validation.py \
+    tests/analytic/test_reference_multirate.py tests/analytic/test_reference_independence.py
+```
+
+| Claim | Result | Tolerance (declared before the first run) | Status |
+|---|---|---|---|
+| CN-LG-1, CN-LG-2, CN-LG-3 | 0, 0, 0 violations | 0 | verified |
+| CN-TH-1, CN-TH-2, CN-TH-3 | 0, 0, 0 | 0 | verified |
+| CN-TH-4 | 0 ValueError outcomes | 0 | verified (added after the first run) |
+| CN-FA-1, CN-WS-1, CN-KZ-1 | 0, 0, 0 | 0 | verified |
+| CN-KZ-2 | 1.6 × 10⁻⁴ | 0.1 | verified |
+| CN-PROV | 0 files changed | 0 | verified |
