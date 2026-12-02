@@ -43,6 +43,27 @@ output); nothing is substituted silently:
   VALUE_STATUS_MISMATCH   measured or expected value status differs (finite / nan ...)
   EXPECTED_MISMATCH       expected values differ by more than the platform
                           numerical tolerance (non-numeric: must be equal)
+  DUPLICATE_KEY           (F-M2.1-A1, review document 16) a key given more than once in
+                          any JSON object of any evidence file (validate-lab.json,
+                          environment.json, ci-run.json, MANIFEST.json), nested objects
+                          included, with or without a manifest; the problem names the
+                          file and the field (JSONPath). A duplicate inside a method
+                          registry is also METHOD_REGISTRY_INVALID.
+  MALFORMED_EVIDENCE      (F-M2.1-A2, review document 16) a field of an evidence file
+                          other than the report has the wrong type, is null where a
+                          value is required, or has the wrong array/object structure;
+                          the problem names the file, the field and the expected type
+  UNGATED_RESULT          (review document 16) a result carries a secondary-path analysis
+                          (measurements.secondary_paths) without its measurement-validity
+                          gate record (measurements.secondary_paths_validity), or with a
+                          gate record that is not well formed
+  GATE_MISMATCH           the gate outcome of a secondary-path result (status, permitted
+                          claims, condition codes, claim outcomes) differs between platforms
+  INTERNAL_ERROR          the comparator raised an unexpected exception; nothing was
+                          compared (exit 2, never 1)
+
+Exit codes: 0 compatible and in agreement; 1 compatible and DISAGREEING; 2 rejected
+(any problem code above, including INTERNAL_ERROR) or a command-line usage error.
 
 Compatible evidence is then compared: verdict mismatches, or a measured-value
 spread above platform_numerical.max_spread_fraction_of_tolerance of the
@@ -132,6 +153,115 @@ def _json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"), parse_constant=bad_constant, object_pairs_hook=_pairs)
 
 
+def _duplicate_paths(o: Any, path: str = "$") -> list[tuple[str, str]]:
+    """(JSONPath of the object, key) for every key given more than once in any object, nested objects included."""
+    out: list[tuple[str, str]] = []
+    if isinstance(o, dict):
+        out += [(path, k) for k in getattr(o, "duplicate_keys", ())]
+        for k, v in o.items():
+            out += _duplicate_paths(v, f"{path}.{k}")
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            out += _duplicate_paths(v, f"{path}[{i}]")
+    return out
+
+
+def _duplicate_problems(o: Any, where: str, d: str) -> list[Problem]:
+    """F-M2.1-A1: a duplicate key is ambiguous JSON (parsers differ in which value they keep), so it is rejected
+    wherever it occurs. Inside a method registry the accepted code METHOD_REGISTRY_INVALID is also given."""
+    out: list[Problem] = []
+    for path, key in _duplicate_paths(o):
+        out.append(Problem("DUPLICATE_KEY", f"{where}: key {key!r} given more than once in {path}", dir=d,
+                           file=where, field=f"{path}.{key}"))
+        if path.endswith(".analyzer_methods") or ".analyzer_methods." in path + ".":
+            out.append(Problem("METHOD_REGISTRY_INVALID",
+                               f"{where}: method identifier {key!r} given more than once ({path})", dir=d))
+    return out
+
+
+_STR, _OPT_STR = (str,), (str, type(None))
+
+
+def _type_name(t: tuple) -> str:
+    names = {str: "string", dict: "object", list: "array", int: "integer", type(None): "null"}
+    return " or ".join(names.get(x, x.__name__) for x in t)
+
+
+def _expect(o: Any, path: str, types: tuple, where: str, d: str, out: list[Problem]) -> bool:
+    """MALFORMED_EVIDENCE unless ``o`` has one of ``types`` (bool is never accepted as an integer)."""
+    ok = isinstance(o, types) and not (isinstance(o, bool) and bool not in types)
+    if not ok:
+        out.append(Problem("MALFORMED_EVIDENCE", f"{where}: {path} is {type(o).__name__} "
+                           f"{json.dumps(o, default=str)[:60]}; expected {_type_name(types)}", dir=d, file=where,
+                           field=path))
+    return ok
+
+
+_ABSENT = object()                     # a file that does not exist (distinct from a file whose content is null)
+_HEX40, _HEX64 = 40, 64
+MANIFEST_STRINGS = ("run_id", "run_attempt", "sha", "ref", "run_url", "matrix_result")
+
+
+def _hex(v: Any, n: int) -> bool:
+    return isinstance(v, str) and len(v) == n and all(ch in "0123456789abcdef" for ch in v)
+
+
+def _shape_problems(env: Any, ci: Any, manifest: Any, d: str) -> list[Problem]:
+    """F-M2.1-A2: the evidence files other than the report (which its JSON schema validates) have the shape CI writes:
+      environment.json  an object; lab_revision an object whose commit is a string or null (unknown commit);
+                        analyzer_methods an object
+      ci-run.json       an object of strings (CI environment variables); GITHUB_SHA required, a 40-digit hex SHA
+      MANIFEST.json     an object; run_id, run_attempt, sha, ref, run_url, matrix_result strings (sha a 40-digit hex
+                        SHA, required); platforms a list of strings (required); total_bytes a non-negative integer;
+                        files a list of paths or {path, sha256 (64-digit hex)} objects; analyzer_methods an object of
+                        objects
+    A file that exists but holds null, or a required field that is missing or null, is malformed (never treated as
+    an absent file or an absent field)."""
+    out: list[Problem] = []
+    if _expect(env, "$", (dict,), "environment.json", d, out):
+        if "lab_revision" in env and _expect(env["lab_revision"], "$.lab_revision", (dict,), "environment.json", d,
+                                             out):
+            if "commit" in env["lab_revision"]:
+                _expect(env["lab_revision"]["commit"], "$.lab_revision.commit", _OPT_STR, "environment.json", d, out)
+        if "analyzer_methods" in env:
+            _expect(env["analyzer_methods"], "$.analyzer_methods", (dict,), "environment.json", d, out)
+    if ci is not _ABSENT and _expect(ci, "$", (dict,), "ci-run.json", d, out):
+        for k, v in ci.items():
+            _expect(v, f"$.{k}", _STR, "ci-run.json", d, out)
+        if not _hex(ci.get("GITHUB_SHA"), _HEX40):
+            out.append(Problem("MALFORMED_EVIDENCE", f"ci-run.json: $.GITHUB_SHA is {ci.get('GITHUB_SHA')!r}; expected "
+                               "a 40-digit hexadecimal commit SHA (required)", dir=d, file="ci-run.json",
+                               field="$.GITHUB_SHA"))
+    if manifest is not _ABSENT and _expect(manifest, "$", (dict,), "MANIFEST.json", d, out):
+        for k in MANIFEST_STRINGS:
+            if k in manifest:
+                _expect(manifest[k], f"$.{k}", _STR, "MANIFEST.json", d, out)
+        if not _hex(manifest.get("sha"), _HEX40):
+            out.append(Problem("MALFORMED_EVIDENCE", f"MANIFEST.json: $.sha is {manifest.get('sha')!r}; expected a "
+                               "40-digit hexadecimal commit SHA (required)", dir=d, file="MANIFEST.json", field="$.sha"))
+        if _expect(manifest.get("platforms"), "$.platforms", (list,), "MANIFEST.json", d, out):
+            for i, v in enumerate(manifest["platforms"]):
+                _expect(v, f"$.platforms[{i}]", _STR, "MANIFEST.json", d, out)
+        if "total_bytes" in manifest and _expect(manifest["total_bytes"], "$.total_bytes", (int,), "MANIFEST.json", d,
+                                                 out) and manifest["total_bytes"] < 0:
+            out.append(Problem("MALFORMED_EVIDENCE", "MANIFEST.json: $.total_bytes is negative", dir=d,
+                               file="MANIFEST.json", field="$.total_bytes"))
+        if "files" in manifest and _expect(manifest["files"], "$.files", (list,), "MANIFEST.json", d, out):
+            for i, f in enumerate(manifest["files"]):
+                # an entry is a path (manifests written before hashes were recorded) or {path, sha256}
+                if _expect(f, f"$.files[{i}]", (dict, str), "MANIFEST.json", d, out) and isinstance(f, dict):
+                    _expect(f.get("path"), f"$.files[{i}].path", _STR, "MANIFEST.json", d, out)
+                    if "sha256" in f and not _hex(f["sha256"], _HEX64):
+                        out.append(Problem("MALFORMED_EVIDENCE", f"MANIFEST.json: $.files[{i}].sha256 is "
+                                           f"{f['sha256']!r}; expected a 64-digit hexadecimal SHA-256", dir=d,
+                                           file="MANIFEST.json", field=f"$.files[{i}].sha256"))
+        if "analyzer_methods" in manifest and _expect(manifest["analyzer_methods"], "$.analyzer_methods", (dict,),
+                                                      "MANIFEST.json", d, out):
+            for k, v in manifest["analyzer_methods"].items():
+                _expect(v, f"$.analyzer_methods.{k}", (dict,), "MANIFEST.json", d, out)
+    return out
+
+
 def load(d: Path) -> tuple[dict | None, list[Problem]]:
     """Load one evidence directory. Returns (platform record or None, problems)."""
     problems: list[Problem] = []
@@ -151,6 +281,8 @@ def load(d: Path) -> tuple[dict | None, list[Problem]]:
         env = _json(d / "environment.json")
     except (OSError, ValueError) as exc:
         return None, [Problem("MISSING_EVIDENCE", f"{d}/environment.json unreadable: {exc}", dir=str(d))]
+    problems += _duplicate_problems(rep, "validate-lab.json", str(d)) + _duplicate_problems(env, "environment.json",
+                                                                                           str(d))
     try:
         junit = ET.parse(d / "pytest-junit.xml").getroot()
         suite = junit if junit.tag == "testsuite" else junit.find("testsuite")
@@ -160,20 +292,28 @@ def load(d: Path) -> tuple[dict | None, list[Problem]]:
     except (OSError, ET.ParseError, ValueError) as exc:
         return None, [Problem("MISSING_EVIDENCE", f"{d}/pytest-junit.xml unreadable: {exc}", dir=str(d))]
     ci = {}
+    ci_raw: Any = _ABSENT
     if (d / "ci-run.json").is_file():
         try:
-            ci = _json(d / "ci-run.json")
+            ci = ci_raw = _json(d / "ci-run.json")
+            problems += _duplicate_problems(ci, "ci-run.json", str(d))
         except (OSError, ValueError) as exc:
             problems.append(Problem("MISSING_EVIDENCE", f"{d}/ci-run.json unreadable: {exc}", dir=str(d)))
     manifest = None
+    m_raw: Any = _ABSENT
     if (d.parent / "MANIFEST.json").is_file():
         try:
-            m = _json(d.parent / "MANIFEST.json")
-            if isinstance(m, dict) and d.name in (m.get("platforms") or []):
+            m = m_raw = _json(d.parent / "MANIFEST.json")
+            problems += _duplicate_problems(m, "MANIFEST.json", str(d))
+            plist = m.get("platforms") if isinstance(m, dict) else None
+            if isinstance(plist, list) and d.name in plist:
                 manifest = m
         except (OSError, ValueError) as exc:
             problems.append(Problem("METHOD_METADATA_INCONSISTENT", f"{d.parent}/MANIFEST.json unreadable: {exc}",
                                     dir=str(d)))
+    problems += _shape_problems(env, ci_raw, m_raw, str(d))
+    if problems:
+        return None, problems
     freeze = {}
     for line in (d / "pip-freeze.txt").read_text(encoding="utf-8", errors="replace").splitlines():
         if "==" in line:
@@ -558,6 +698,49 @@ def guard_checks(plats: list[dict], ctx: dict) -> list[Problem]:
     return problems
 
 
+GATE_STATUSES = ("valid", "restricted", "invalid")
+
+
+def _gate_outcome(g: Any) -> tuple | None:
+    """The comparable outcome of a gate record, or None when it is not well formed."""
+    if not isinstance(g, dict) or g.get("status") not in GATE_STATUSES:
+        return None
+    claims, conds, perm = g.get("claims"), g.get("conditions"), g.get("permitted_claims")
+    if not (isinstance(claims, dict) and isinstance(conds, list) and isinstance(perm, list)
+            and all(isinstance(c, dict) and isinstance(c.get("code"), str) for c in conds)):
+        return None
+    return (g["status"], tuple(sorted(map(str, perm))), tuple(sorted(c["code"] for c in conds)),
+            tuple(sorted((str(k), str(v)) for k, v in claims.items())), g.get("gate_revision"))
+
+
+def guard_secondary_validity(plats: list[dict], ctx: dict) -> list[Problem]:
+    """Review document 16: secondary-path results are compared only with their gate record, and the gate outcome
+    must be identical on every platform (a platform difference in a withheld claim is not a numerical spread)."""
+    problems: list[Problem] = []
+    per: list[dict[str, tuple]] = []
+    for p in plats:
+        outcomes: dict[str, tuple] = {}
+        for r in p["report"].get("results", []):
+            m = r.get("measurements") if isinstance(r, dict) else None
+            if not isinstance(m, dict) or "secondary_paths" not in m:
+                continue
+            o = _gate_outcome(m.get("secondary_paths_validity"))
+            if o is None:
+                problems.append(Problem("UNGATED_RESULT", f"{p['dir']}: {r.get('test_id')}: secondary-path result "
+                                        "without a well-formed measurement-validity gate record", dir=p["dir"],
+                                        test_id=r.get("test_id")))
+            else:
+                outcomes[str(r.get("test_id"))] = o
+        per.append(outcomes)
+    for tid in sorted(set().union(*per)) if per else []:
+        vals = {json.dumps(o.get(tid), default=str) for o in per}
+        if len(vals) > 1:
+            problems.append(Problem("GATE_MISMATCH", f"{tid}: measurement-validity gate outcomes differ between "
+                                    "platforms", test_id=tid, outcomes={p["dir"]: o.get(tid)
+                                                                         for p, o in zip(plats, per)}))
+    return problems
+
+
 # Order matters: later guards assume the earlier ones passed. Tests mutate entries of
 # this list to prove each guard is what rejects its fixture.
 GUARDS: list[tuple[str, Callable[[list[dict], dict], list[Problem]]]] = [
@@ -570,6 +753,7 @@ GUARDS: list[tuple[str, Callable[[list[dict], dict], list[Problem]]]] = [
     ("config", guard_config),
     ("method_metadata", guard_method_metadata),
     ("methods", guard_methods),
+    ("secondary_validity", guard_secondary_validity),
     ("checks", guard_checks),
 ]
 STRUCTURAL = {"report_validity", "evidence_consistency", "platform_count", "schema"}
@@ -605,6 +789,8 @@ def check_compatibility(plats: list[dict], mode: str, allow_legacy: bool = False
                 break  # no trusted platform tolerance without a matching configuration
             ctx["platform"] = platform_settings(plats, ctx)
         problems += guard(plats, ctx)
+        if name == "report_validity" and problems:
+            break  # F-M2.1-A2: later guards read report fields that only a schema-valid report guarantees
     return problems, ctx
 
 
@@ -683,6 +869,17 @@ def describe(plats: list[dict], mode: str) -> dict:
 
 def run(dirs: list[str], mode: str = "same-revision", allow_legacy: bool = False,
         legacy_config: str | None = None) -> tuple[int, dict]:
+    """Exit code and output. Any unexpected exception is a coded rejection (INTERNAL_ERROR, exit 2), never exit 1,
+    which means a compatible comparison that disagrees (F-M2.1-A2)."""
+    try:
+        return _run(dirs, mode, allow_legacy, legacy_config)
+    except Exception as exc:  # noqa: BLE001 - fail closed with a stable code
+        return 2, {"mode": mode, "inputs": [str(d) for d in dirs], "status": "incompatible",
+                   "problems": [Problem("INTERNAL_ERROR", f"comparator raised {type(exc).__name__}: {exc}; nothing "
+                                                          "was compared", exception=type(exc).__name__)]}
+
+
+def _run(dirs: list[str], mode: str, allow_legacy: bool, legacy_config: str | None) -> tuple[int, dict]:
     if mode not in MODES:
         return 2, {"status": "incompatible", "problems": [Problem("INVALID_REPORT", f"unknown mode {mode!r}")]}
     plats, problems = [], []
@@ -766,10 +963,16 @@ def main(argv: list[str] | None = None) -> int:
                     help="built-in configuration whose platform_numerical settings apply to schema-1 reports")
     a = ap.parse_args(argv)
     code, out = run(a.dirs, a.mode, a.allow_legacy_v1, a.legacy_config)
+    try:
+        text = markdown(out, code)
+    except Exception as exc:  # noqa: BLE001 - the rejection is still written, with a stable code
+        code = 2
+        out = {**out, "status": "incompatible", "problems": list(out.get("problems") or []) + [
+            Problem("INTERNAL_ERROR", f"markdown rendering raised {type(exc).__name__}: {exc}")]}
+        text = markdown({k: v for k, v in out.items() if k in ("mode", "status", "problems", "inputs")}, code)
     stem = Path(a.out)
     stem.parent.mkdir(parents=True, exist_ok=True)
     stem.with_suffix(".json").write_text(json.dumps(out, indent=2, default=str) + "\n", encoding="utf-8")
-    text = markdown(out, code)
     stem.with_suffix(".md").write_text(text, encoding="utf-8")
     print("\n".join(text.splitlines()[:14]))
     return code

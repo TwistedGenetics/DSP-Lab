@@ -1,14 +1,15 @@
-"""M2.1 maintenance addendum (review document 13, section 5): duplicate-key rejection of the evidence comparator.
+"""M2.1 maintenance addendum (review document 13, section 5; corrected under review document 16, section 19 step 4).
 
-The comparator records keys given more than once in every JSON object (``_Obj.duplicate_keys``) but rejects them
-only in the method registry (tests/integration/test_compare_platforms_method_metadata.py). Every file of evidence
-with a MANIFEST.json is hash-protected, so any duplicate key injected there is rejected by manifest integrity. For
-evidence without a manifest, a duplicate key whose FIRST occurrence carries a conflicting value (the parser keeps the
-last, the original) is accepted: finding F-M2.1-A1. A field of the wrong type (an object replaced by a string) makes
-the comparator raise an uncaught exception and exit with status 1, the documented code of a compatible comparison
-that DISAGREES, instead of a coded rejection (status 2): finding F-M2.1-A2. Both fail closed (no acceptance) and are
-recorded as strict expected failures. M2.1 is not reopened and the accepted comparator is not changed; a decision is
-requested in docs/reports/M2_2_TARGETED_CLOSURE_REPORT.md.
+The comparator records keys given more than once in every JSON object (``_Obj.duplicate_keys``). Until review
+document 16 it rejected them only in the method registry: for evidence without a manifest, a duplicate key whose FIRST
+occurrence carries a conflicting value (the parser keeps the last, the original) was accepted (finding F-M2.1-A1). A
+field of the wrong type (an object replaced by a string) made the comparator raise an uncaught exception and exit
+with status 1, the documented code of a compatible comparison that DISAGREES (finding F-M2.1-A2). Review document 16
+authorised the targeted corrections: duplicate keys are rejected wherever they occur (DUPLICATE_KEY, naming the file
+and field), malformed fields are coded rejections (MALFORMED_EVIDENCE) and any unexpected exception is INTERNAL_ERROR
+with exit status 2. The former strict expected failures passed before their markers were removed
+(results/m2.1/maintenance/a1_a2_fix_demonstration_xpass.txt) and are now regression tests. Further malformed-evidence
+cases: tests/integration/test_comparator_malformed_evidence.py.
 """
 from __future__ import annotations
 
@@ -77,23 +78,23 @@ def test_duplicate_key_with_conflicting_last_value_is_rejected_without_manifest(
     assert rc == 2 and _codes(out)
 
 
-@pytest.mark.xfail(strict=True, reason="F-M2.1-A1: duplicate keys outside the method registry are not rejected in "
-                                       "evidence without a manifest; decision requested (closure report)")
 @pytest.mark.parametrize("fname,key", CASES)
 def test_f_m2_1_a1_duplicate_key_with_conflicting_first_value_without_manifest(tmp_path, fname, key):
-    """LAB-M1-013-A3 (known gap): a duplicate key is ambiguous JSON (parsers differ in which value they keep); the
-    comparator must reject it wherever it occurs."""
+    """LAB-M1-013-A3 (F-M2.1-A1, corrected): a duplicate key is ambiguous JSON (parsers differ in which value they
+    keep); the comparator rejects it wherever it occurs, with DUPLICATE_KEY naming the file and the field."""
     cp = _module()
     dirs = _copy(tmp_path, manifest=False)
     _inject_duplicate(dirs[0] / fname, key, "first")
     rc, out = cp.run([str(d) for d in dirs])
     assert rc == 2, out.get("status")
+    dup = [p for p in out["problems"] if p["code"] == "DUPLICATE_KEY"]
+    assert dup and dup[0]["file"] == fname and dup[0]["field"] == f"$.{key}"
+    assert "checks_compared" not in out
 
 
-@pytest.mark.xfail(strict=True, reason="F-M2.1-A2: a wrong-typed evidence field raises an uncaught exception instead "
-                                       "of a coded rejection; decision requested (closure report)")
 def test_f_m2_1_a2_wrong_typed_field_is_a_coded_rejection(tmp_path):
-    """LAB-M1-013-A4 (known gap): an object field replaced by a string must give exit status 2 with a stable code."""
+    """LAB-M1-013-A4 (F-M2.1-A2, corrected): an object field replaced by a string gives exit status 2 with the stable
+    code MALFORMED_EVIDENCE naming the field, not an uncaught exception."""
     cp = _module()
     dirs = _copy(tmp_path, manifest=True)
     p = dirs[0] / "environment.json"
@@ -101,4 +102,5 @@ def test_f_m2_1_a2_wrong_typed_field_is_a_coded_rejection(tmp_path):
     env["lab_revision"] = "not an object"
     p.write_text(json.dumps(env, indent=2) + "\n", encoding="utf-8")
     rc, out = cp.run([str(d) for d in dirs])
-    assert rc == 2 and _codes(out)
+    assert rc == 2 and _codes(out) == {"MALFORMED_EVIDENCE"}
+    assert out["problems"][0]["field"] == "$.lab_revision" and out["problems"][0]["file"] == "environment.json"

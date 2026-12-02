@@ -1,0 +1,8 @@
+# F-M2.1-A1/A2 fix demonstration (review document 16 section 19 step 4)
+# working tree based on 1cef54d with the comparator fix applied and the strict xfail markers still present
+# command: PYTHONPATH=src python -m pytest -q -p no:cacheprovider -rX tests/integration/test_m2_1_closure_addendum.py tests/integration/test_compare_platforms.py tests/integration/test_compare_platforms_method_metadata.py
+# python 3.13.18; 2026-12-01T23:58:15Z
+[XPASS(strict)] F-M2.1-A1: duplicate keys outside the method registry are not rejected in evidence without a manifest; decision requested (closure report)
+[XPASS(strict)] F-M2.1-A1: duplicate keys outside the method registry are not rejected in evidence without a manifest; decision requested (closure report)
+[XPASS(strict)] F-M2.1-A2: a wrong-typed evidence field raises an uncaught exception instead of a coded rejection; decision requested (closure report)
+3 failed, 77 passed in 40.84s
