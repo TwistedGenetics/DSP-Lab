@@ -1,0 +1,173 @@
+{
+ "purpose": "Measurement-validity gate enforcement demonstration for the regenerated M2.2 baseline (checkpoint 17, section 1).",
+ "provenance": {
+  "commit": "984a281f66c2d8353bbda4ea335f9b0c2d7df368",
+  "working_tree_clean": true,
+  "configuration": "7.0.0",
+  "configuration_sha256": "c0db2209bba1ad3f3a6518cfc87594f0fdb0b39d503330378bcf1edd9ea26016",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "platform": "linux-x86_64"
+ },
+ "frozen_sources": {
+  "record": "results/m2.2/cycle3/FROZEN.json",
+  "files": {
+   "src/dsp_lab/analysis/secondary.py": {
+    "frozen": "d2b1390b4e1076f9ef89222fcc2643ecf7a9625d585deab80d3e561e740007f0",
+    "now": "d2b1390b4e1076f9ef89222fcc2643ecf7a9625d585deab80d3e561e740007f0",
+    "match": true
+   },
+   "src/dsp_lab/analysis/impulse.py": {
+    "frozen": "22d7ce6d42a59b455ad098a115c27dffaf2b34782fd4e6b8fd151bfe7b96bdb5",
+    "now": "22d7ce6d42a59b455ad098a115c27dffaf2b34782fd4e6b8fd151bfe7b96bdb5",
+    "match": true
+   },
+   "src/dsp_lab/analysis/transfer.py": {
+    "frozen": "42dae2c970a77aab9ad9a3f7768bb6b7cbbcae017bf2ce47c0a4dfcbc8c64c2f",
+    "now": "42dae2c970a77aab9ad9a3f7768bb6b7cbbcae017bf2ce47c0a4dfcbc8c64c2f",
+    "match": true
+   },
+   "src/dsp_lab/signals/generators.py": {
+    "frozen": "b8debaaa628c749a3273297cac2f6aebcbd98acdc5f75f75892527bfb5858309",
+    "now": "b8debaaa628c749a3273297cac2f6aebcbd98acdc5f75f75892527bfb5858309",
+    "match": true
+   },
+   "src/dsp_lab/signals/processors.py": {
+    "frozen": "d6521baec73fab02dc72c0c3d4233abf971e426ba50f23eb89e46cd5d02639cb",
+    "now": "d6521baec73fab02dc72c0c3d4233abf971e426ba50f23eb89e46cd5d02639cb",
+    "match": true
+   },
+   "src/dsp_lab/reference/transfer.py": {
+    "frozen": "86f23ba6429774799cc3cb5fe59ef651973bbf58c8a4627fc10a5591e87955c4",
+    "now": "86f23ba6429774799cc3cb5fe59ef651973bbf58c8a4627fc10a5591e87955c4",
+    "match": true
+   },
+   "scripts/m2_2/detection_statistics.py": {
+    "frozen": "493d720eb0e2ab8e692cc551befb0f740340c0f00b52707952ac921b43e0d511",
+    "now": "493d720eb0e2ab8e692cc551befb0f740340c0f00b52707952ac921b43e0d511",
+    "match": true
+   },
+   "scripts/m2_2/detection_statistics_v2.py": {
+    "frozen": "cfc1f8302ecded438b2ac5169d7d9e45796a31258440ae4f73f61fa731ca2f06",
+    "now": "cfc1f8302ecded438b2ac5169d7d9e45796a31258440ae4f73f61fa731ca2f06",
+    "match": true
+   },
+   "scripts/m2_2/detection_statistics_v3.py": {
+    "frozen": "fa62fbd6b42060543680286d3523be1a5fa4229ca3179b4b24312eb2783149ce",
+    "now": "fa62fbd6b42060543680286d3523be1a5fa4229ca3179b4b24312eb2783149ce",
+    "match": true
+   }
+  },
+  "all_match": true
+ },
+ "python_api": {
+  "fixture": {
+   "id": "finding-F-M2.2-C1",
+   "file": "finding-F-M2.2-C1.npz",
+   "sha256": "3dc272b4e6d7b3072a7a3ec0d46de6f64b37d4ed2eae494e968fb7c01ba3eb40",
+   "device_truth": "main path + echo gain 0.3 at 250 samples; stimulus band 1.2 kHz"
+  },
+  "raw_secondary_arrivals_reported": 0,
+  "naive_ungated_absence_check": "PASS",
+  "gated": {
+   "status": "restricted",
+   "codes": [
+    "OUTSIDE_VALIDATED_BANDWIDTH",
+    "RESTRICTED_SENSITIVITY",
+    "AMBIGUOUS_OR_UNTRUSTED_ARRIVALS"
+   ],
+   "upper_valid_hz": 1303.7109375,
+   "claims": {
+    "absence": "withheld",
+    "presence": "withheld",
+    "estimates": "withheld",
+    "cause": "withheld"
+   },
+   "absence_check": "ERROR",
+   "presence_check": "ERROR",
+   "scope": "outside the validated scope: upper valid frequency 1303.71 Hz is below 2500 Hz (F-M2.2-C1); observations only, no claim"
+  },
+  "in_scope_control_5khz": {
+   "status": "valid",
+   "presence": "established",
+   "supporting_arrivals": [
+    250.000001
+   ],
+   "presence_check": "PASS"
+  }
+ },
+ "cli": {
+  "exit_code": 0,
+  "record_verdict": "NOT_EVALUATED",
+  "gate_status": "restricted",
+  "conditions": [
+   "OUTSIDE_VALIDATED_BANDWIDTH",
+   "RESTRICTED_SENSITIVITY",
+   "AMBIGUOUS_OR_UNTRUSTED_ARRIVALS"
+  ],
+  "claims": {
+   "absence": "withheld",
+   "presence": "withheld",
+   "estimates": "withheld",
+   "cause": "withheld"
+  },
+  "permitted_claims": [],
+  "first_note": "SECONDARY PATHS RESTRICTED (measurement-validity gate): outside the validated scope: upper valid frequency 1303.71 Hz is below 2500 Hz (F-M2.2-C1); observations only, no claim; claims withheld: absence, presence, estimates, cause. Observations below are reported, not accepted.",
+  "metric_absence": "withheld",
+  "metric_presence": "withheld",
+  "any_metric_states_established": false,
+  "json_summary_overall": "PASS",
+  "displayed_overall": "NOT_EVALUATED",
+  "console_overall_line": [
+   "Overall: NOT_EVALUATED: no check evaluated (measurement only) (NOT_EVALUATED=1; total=1) exit=0"
+  ]
+ },
+ "html": {
+  "restriction_banner": true,
+  "condition_shown": true,
+  "ungated_marker": false
+ },
+ "reporting_ungated": {
+  "ungated_records": [
+   "MEAS-TF"
+  ],
+  "rendered_as_ungated": true
+ },
+ "evidence_comparison": {
+  "source_evidence": "run-46629162522-8eab3f48b1815d2bde4e6ac6079f3934eac06e5b",
+  "ungated_result": {
+   "exit_code": 2,
+   "codes": [
+    "GATE_MISMATCH",
+    "UNGATED_RESULT"
+   ]
+  },
+  "gate_mismatch": {
+   "exit_code": 2,
+   "codes": [
+    "GATE_MISMATCH"
+   ]
+  },
+  "consistent_gates": {
+   "exit_code": 0,
+   "codes": []
+  }
+ },
+ "expected_outcomes_met": {
+  "frozen_sources_unchanged": true,
+  "api_raw_reads_as_absence": true,
+  "api_gated_withholds_all": true,
+  "api_absence_check_error": true,
+  "api_in_scope_valid_and_pass": true,
+  "cli_restricted_out_of_scope": true,
+  "cli_gate_note_first": true,
+  "cli_no_established_claim": true,
+  "cli_never_displayed_pass": true,
+  "html_shows_restriction": true,
+  "reporting_marks_ungated": true,
+  "comparator_rejects_ungated": true,
+  "comparator_rejects_mismatch": true,
+  "comparator_accepts_consistent": true
+ },
+ "all_expected_outcomes_met": true
+}
