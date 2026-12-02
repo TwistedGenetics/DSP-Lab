@@ -1,0 +1,735 @@
+{
+  "E0_reproduction": {
+    "generalised_procedure": {
+      "1": 7.944224764387444e-06,
+      "2": 0.0005636174980485463,
+      "3": 1.1099789710501204e-06
+    },
+    "max_abs_difference_generalised_vs_v4_gain_error": 1.2246275296460586e-16,
+    "max_abs_difference_v4_now_vs_round1_json": 0.0,
+    "v4_function_now": {
+      "1": 7.944224764387444e-06,
+      "2": 0.0005636174980484877,
+      "3": 1.1099789709276577e-06
+    },
+    "v4_round1_json": {
+      "1": 7.944224764387444e-06,
+      "2": 0.0005636174980484877,
+      "3": 1.1099789709276577e-06
+    }
+  },
+  "E1_leakage_matrix": {
+    "cos_components": [
+      [
+        1.9743325668458163e-07,
+        0.00017928095689529093,
+        9.780680410117943e-05,
+        6.924760812309407e-05,
+        5.291231660331715e-05
+      ],
+      [
+        4.5654425265479125e-07,
+        5.091715708686668e-07,
+        0.00032589525010695396,
+        0.00017962189784673986,
+        0.00012504929319878037
+      ],
+      [
+        5.395015089922013e-07,
+        6.838027447381091e-07,
+        5.831635695014505e-07,
+        0.00019068453351819937,
+        0.0002509520782829455
+      ],
+      [
+        6.628875686575658e-07,
+        7.268486684998736e-07,
+        8.87871832748445e-07,
+        1.2520991970414404e-06,
+        3.88818246803861e-06
+      ],
+      [
+        4.987027992460999e-06,
+        7.04870633738407e-06,
+        8.992117398236458e-06,
+        1.5587472585628462e-05,
+        9.935271044716283e-05
+      ]
+    ],
+    "criteria_orders": "1..4",
+    "dc_rectangle_at_tau_k": [
+      3.3131698352161616e-08,
+      2.307405229944929e-07,
+      3.818350064595297e-07,
+      5.591708770100887e-07,
+      5.833039786688473e-06
+    ],
+    "max_dc_rectangle": 5.833039786688473e-06,
+    "max_diagonal": 1.2520991970414404e-06,
+    "max_diagonal_cell": [
+      "cos",
+      4
+    ],
+    "max_lower_triangle": 8.87871832748445e-07,
+    "min_upper_triangle": 6.924760812309407e-05,
+    "rows_point_k_cols_component_j": "entry (k, j): |response of unit component j at tau_k = -L ln k| (diagonal: minus the expected unit gain)",
+    "sin_components": [
+      [
+        4.692923827320783e-11,
+        0.0001794192162449463,
+        9.785583759310248e-05,
+        6.937172669387784e-05,
+        5.3025806882295186e-05
+      ],
+      [
+        1.8194358528307533e-09,
+        7.477629492463784e-08,
+        0.0003255973283266193,
+        0.00017950137459438157,
+        0.00012492497798534334
+      ],
+      [
+        1.3985317379794941e-09,
+        1.5402462359175213e-07,
+        7.492714813184707e-08,
+        0.00019072770282392503,
+        0.00025098999675617604
+      ],
+      [
+        3.476513225405329e-10,
+        9.018134640199246e-08,
+        2.715151031245144e-07,
+        6.610064904287698e-07,
+        4.330984935951318e-06
+      ],
+      [
+        4.4356638062188964e-10,
+        2.720259590516857e-06,
+        5.159516184317241e-06,
+        1.2142642155006668e-05,
+        9.867618463380766e-05
+      ]
+    ],
+    "sin_over_cos_upper": {
+      "1,2": 1.0007711881509875,
+      "1,3": 1.00050133006976,
+      "1,4": 1.0017923878405033,
+      "2,3": 0.9990858357701229,
+      "2,4": 0.9993290169305463,
+      "3,4": 1.0002263912281146
+    }
+  },
+  "E2_end_truncation_model": {
+    "f_T_hz": 3999.9074924114766,
+    "flat_band_ratio_range": [
+      0.9237865973053707,
+      0.9520648323481705
+    ],
+    "outside_band_entries": [],
+    "profile_flat_band_ratio_range": [
+      0.9307322322333309,
+      0.9557382478818081
+    ],
+    "profile_j3_around_tau2": [
+      {
+        "f_star_hz": 2133.283995952787,
+        "measured": 0.00019872894904591871,
+        "predicted": 0.0002113630082151287,
+        "tau_over_L": -0.47000362924573563
+      },
+      {
+        "f_star_hz": 2166.6165583895495,
+        "measured": 0.00020238579469030433,
+        "predicted": 0.00021744792721390034,
+        "tau_over_L": -0.4855078157817008
+      },
+      {
+        "f_star_hz": 2199.949120826312,
+        "measured": 0.00020854764813772332,
+        "predicted": 0.00022373650764375086,
+        "tau_over_L": -0.5007752879124894
+      },
+      {
+        "f_star_hz": 2233.2816832630742,
+        "measured": 0.00021651627248645754,
+        "predicted": 0.00023024067532104877,
+        "tau_over_L": -0.5158131652770298
+      },
+      {
+        "f_star_hz": 2266.614245699837,
+        "measured": 0.0002247223336380176,
+        "predicted": 0.00023697326474350996,
+        "tau_over_L": -0.5306282510621705
+      },
+      {
+        "f_star_hz": 2299.946808136599,
+        "measured": 0.00022824941160902643,
+        "predicted": 0.00024394810841015405,
+        "tau_over_L": -0.5452270504833231
+      },
+      {
+        "f_star_hz": 2333.279370573361,
+        "measured": 0.00023799725185742155,
+        "predicted": 0.0002511801368521391,
+        "tau_over_L": -0.5596157879354227
+      },
+      {
+        "f_star_hz": 2366.6119330101237,
+        "measured": 0.00024359518495460107,
+        "predicted": 0.0002586854909048807,
+        "tau_over_L": -0.5738004229273792
+      },
+      {
+        "f_star_hz": 2399.944495446886,
+        "measured": 0.00025090197012274227,
+        "predicted": 0.00026648164800691733,
+        "tau_over_L": -0.5877866649021191
+      },
+      {
+        "f_star_hz": 2433.277057883648,
+        "measured": 0.0002590968746441837,
+        "predicted": 0.000274587564614881,
+        "tau_over_L": -0.6015799870344549
+      },
+      {
+        "f_star_hz": 2466.60962032041,
+        "measured": 0.0002674580041008725,
+        "predicted": 0.0002830238371872894,
+        "tau_over_L": -0.6151856390902335
+      },
+      {
+        "f_star_hz": 2499.9421827571723,
+        "measured": 0.00027638007875531234,
+        "predicted": 0.0002918128846258993,
+        "tau_over_L": -0.6286086594223742
+      },
+      {
+        "f_star_hz": 2533.274745193935,
+        "measured": 0.00028540626867518343,
+        "predicted": 0.00030097915558857874,
+        "tau_over_L": -0.6418538861723948
+      },
+      {
+        "f_star_hz": 2566.6073076306966,
+        "measured": 0.0002947446621845692,
+        "predicted": 0.0003105493647227997,
+        "tau_over_L": -0.6549259677397475
+      },
+      {
+        "f_star_hz": 2599.9398700674597,
+        "measured": 0.0003047029279054531,
+        "predicted": 0.00032055276264009896,
+        "tau_over_L": -0.6678293725756557
+      },
+      {
+        "f_star_hz": 2633.2724325042223,
+        "measured": 0.00031505254132171783,
+        "predicted": 0.000331021445392398,
+        "tau_over_L": -0.6805683983530852
+      },
+      {
+        "f_star_hz": 2666.604994940984,
+        "measured": 0.00032559732832661926,
+        "predicted": 0.00034199071036324975,
+        "tau_over_L": -0.6931471805599453
+      },
+      {
+        "f_star_hz": 2699.937557377747,
+        "measured": 0.0003373566569229995,
+        "predicted": 0.0003534994669051255,
+        "tau_over_L": -0.7055697005585027
+      },
+      {
+        "f_star_hz": 2733.270119814509,
+        "measured": 0.00034940902634501673,
+        "predicted": 0.0003655907118077654,
+        "tau_over_L": -0.717839793150317
+      },
+      {
+        "f_star_hz": 2766.6026822512713,
+        "measured": 0.0003584071083333959,
+        "predicted": 0.0003760233020896986,
+        "tau_over_L": -0.7299611536826617
+      },
+      {
+        "f_star_hz": 2799.9352446880334,
+        "measured": 0.0003608353760641796,
+        "predicted": 0.00037735261173153214,
+        "tau_over_L": -0.7419373447293773
+      },
+      {
+        "f_star_hz": 2833.2678071247956,
+        "measured": 0.0003530746868435125,
+        "predicted": 0.00036867969374775186,
+        "tau_over_L": -0.7537718023763802
+      },
+      {
+        "f_star_hz": 2866.600369561558,
+        "measured": 0.0003353171505868668,
+        "predicted": 0.0003501184725133187,
+        "tau_over_L": -0.7654678421395716
+      },
+      {
+        "f_star_hz": 2899.9329319983203,
+        "measured": 0.00030910916735383246,
+        "predicted": 0.00032232738397825335,
+        "tau_over_L": -0.7770286645406475
+      },
+      {
+        "f_star_hz": 2933.2654944350825,
+        "measured": 0.0002751425098252884,
+        "predicted": 0.00028651590621784034,
+        "tau_over_L": -0.7884573603642703
+      },
+      {
+        "f_star_hz": 2966.5980568718446,
+        "measured": 0.00023486156485251833,
+        "predicted": 0.0002444252340755879,
+        "tau_over_L": -0.7997569156182036
+      },
+      {
+        "f_star_hz": 2999.930619308607,
+        "measured": 0.00019067247595760928,
+        "predicted": 0.00019828270502879856,
+        "tau_over_L": -0.8109302162163288
+      },
+      {
+        "f_star_hz": 3033.2631817453703,
+        "measured": 0.00014530419473578752,
+        "predicted": 0.0001507308742105061,
+        "tau_over_L": -0.8219800524029139
+      },
+      {
+        "f_star_hz": 3066.595744182132,
+        "measured": 0.000100909173777956,
+        "predicted": 0.00010473330838234103,
+        "tau_over_L": -0.8329091229351041
+      },
+      {
+        "f_star_hz": 3099.9283066188946,
+        "measured": 6.124402852488971e-05,
+        "predicted": 6.34603700552214e-05,
+        "tau_over_L": -0.8437200390393197
+      },
+      {
+        "f_star_hz": 3133.2608690556563,
+        "measured": 2.9778087975022163e-05,
+        "predicted": 3.0159326131879773e-05,
+        "tau_over_L": -0.8544153281560676
+      },
+      {
+        "f_star_hz": 3166.5934314924184,
+        "measured": 1.1555254266809151e-05,
+        "predicted": 8.014021283376076e-06,
+        "tau_over_L": -0.8649974374866045
+      },
+      {
+        "f_star_hz": 3199.9259939291815,
+        "measured": 4.0753444355977995e-06,
+        "predicted": 5.40418803784054e-11,
+        "tau_over_L": -0.8754687373539001
+      },
+      {
+        "f_star_hz": 3233.2585563659436,
+        "measured": 1.6663163999745511e-06,
+        "predicted": 0.0,
+        "tau_over_L": -0.8858315243894467
+      },
+      {
+        "f_star_hz": 3266.5911188027058,
+        "measured": 7.779418689670996e-07,
+        "predicted": 0.0,
+        "tau_over_L": -0.8960880245566357
+      },
+      {
+        "f_star_hz": 3299.923681239468,
+        "measured": 4.3541183007983886e-07,
+        "predicted": 0.0,
+        "tau_over_L": -0.9062403960206536
+      },
+      {
+        "f_star_hz": 3333.25624367623,
+        "measured": 3.1697279383433394e-07,
+        "predicted": 0.0,
+        "tau_over_L": -0.9162907318741551
+      },
+      {
+        "f_star_hz": 3366.5888061129926,
+        "measured": 2.5273916873559176e-07,
+        "predicted": 0.0,
+        "tau_over_L": -0.9262410627273233
+      },
+      {
+        "f_star_hz": 3399.9213685497552,
+        "measured": 1.2085782264792954e-07,
+        "predicted": 0.0,
+        "tau_over_L": -0.9360933591703349
+      },
+      {
+        "f_star_hz": 3433.253930986517,
+        "measured": 2.2260067193549976e-07,
+        "predicted": 0.0,
+        "tau_over_L": -0.9458495341156995
+      },
+      {
+        "f_star_hz": 3466.5864934232795,
+        "measured": 8.83971112810877e-08,
+        "predicted": 0.0,
+        "tau_over_L": -0.9555114450274363
+      }
+    ],
+    "taper_region_ratio_range": [
+      0.9618978256133048,
+      0.9618978256133048
+    ],
+    "upper_triangle": [
+      {
+        "f_star_hz": 1999.9537462057383,
+        "j": 2,
+        "k": 1,
+        "measured": 0.0001794192162449463,
+        "predicted": 0.00018884898186519392,
+        "ratio_measured_over_predicted": 0.9500671619877787,
+        "taper_weight": 1.0
+      },
+      {
+        "f_star_hz": 1333.3024974704922,
+        "j": 3,
+        "k": 1,
+        "measured": 9.785583759310248e-05,
+        "predicted": 0.0001057647584001302,
+        "ratio_measured_over_predicted": 0.9252215867869086,
+        "taper_weight": 1.0
+      },
+      {
+        "f_star_hz": 999.9768731028691,
+        "j": 4,
+        "k": 1,
+        "measured": 6.937172669387784e-05,
+        "predicted": 7.50949698731622e-05,
+        "ratio_measured_over_predicted": 0.9237865973053707,
+        "taper_weight": 1.0
+      },
+      {
+        "f_star_hz": 2666.6049949409844,
+        "j": 3,
+        "k": 2,
+        "measured": 0.0003255973283266193,
+        "predicted": 0.00034199071036324996,
+        "ratio_measured_over_predicted": 0.9520648323481705,
+        "taper_weight": 1.0
+      },
+      {
+        "f_star_hz": 1999.9537462057383,
+        "j": 4,
+        "k": 2,
+        "measured": 0.00017950137459438157,
+        "predicted": 0.00018884898186519392,
+        "ratio_measured_over_predicted": 0.9505022098690215,
+        "taper_weight": 1.0
+      },
+      {
+        "f_star_hz": 2999.9306193086077,
+        "j": 4,
+        "k": 3,
+        "measured": 0.00019072770282392503,
+        "predicted": 0.0001982827050287979,
+        "ratio_measured_over_predicted": 0.9618978256133048,
+        "taper_weight": 0.4043792630876118
+      }
+    ]
+  },
+  "E3_interventions": {
+    "a3 = 0 (no order above 2)": {
+      "1": {
+        "gain_absolute_error": 8.961598117928147e-06,
+        "gain_relative_error": 8.961598117928147e-06,
+        "peak_time_error_samples": 8.678590595824499e-07,
+        "phase_error_rad": 2.3109266810623386e-08
+      },
+      "2": {
+        "gain_absolute_error": 3.28099546929016e-08,
+        "gain_relative_error": 6.561990938580319e-07,
+        "peak_time_error_samples": 2.1212631651224e-06,
+        "phase_error_rad": 6.124757130354652e-07
+      },
+      "3": {
+        "gain_absolute_error": 2.057197603676565e-08,
+        "gain_relative_error": null,
+        "peak_time_error_samples": null,
+        "phase_error_rad": null
+      }
+    },
+    "baseline (V4)": {
+      "1": {
+        "gain_absolute_error": 6.752591049729327e-06,
+        "gain_relative_error": 7.944224764387444e-06,
+        "peak_time_error_samples": -1.2638118308978667e-05,
+        "phase_error_rad": -5.739106406742373e-06
+      },
+      "2": {
+        "gain_absolute_error": 2.8180874902427315e-05,
+        "gain_relative_error": 0.0005636174980485463,
+        "peak_time_error_samples": -0.0037212108994211235,
+        "phase_error_rad": -0.0005383814531425557
+      },
+      "3": {
+        "gain_absolute_error": 5.549894855250602e-08,
+        "gain_relative_error": 1.1099789710501204e-06,
+        "peak_time_error_samples": -3.713762630752626e-06,
+        "phase_error_rad": -1.10996083908008e-06
+      }
+    },
+    "control: DC term removed": {
+      "1": {
+        "gain_absolute_error": 6.748488745229064e-06,
+        "gain_relative_error": 7.939398523798898e-06,
+        "peak_time_error_samples": -1.2610651279678926e-05,
+        "phase_error_rad": -5.731421574737572e-06
+      },
+      "2": {
+        "gain_absolute_error": 2.8172650006430293e-05,
+        "gain_relative_error": 0.0005634530001286058,
+        "peak_time_error_samples": -0.003720365255865943,
+        "phase_error_rad": -0.0005381398458172981
+      },
+      "3": {
+        "gain_absolute_error": 1.3006853125717862e-07,
+        "gain_relative_error": 2.6013706251435723e-06,
+        "peak_time_error_samples": -8.77122641185224e-06,
+        "phase_error_rad": -2.6010481030499854e-06
+      }
+    },
+    "control: FFT length x2": {
+      "1": {
+        "gain_absolute_error": 6.752580381655072e-06,
+        "gain_relative_error": 7.94421221371185e-06,
+        "peak_time_error_samples": -1.2638039302715931e-05,
+        "phase_error_rad": -5.739089042815362e-06
+      },
+      "2": {
+        "gain_absolute_error": 2.818088352940322e-05,
+        "gain_relative_error": 0.0005636176705880643,
+        "peak_time_error_samples": -0.003721211728091589,
+        "phase_error_rad": -0.0005383816337829472
+      },
+      "3": {
+        "gain_absolute_error": 5.544174549157295e-08,
+        "gain_relative_error": 1.108834909831459e-06,
+        "peak_time_error_samples": -3.7085667869973804e-06,
+        "phase_error_rad": -1.1088167585530283e-06
+      }
+    },
+    "control: not synchronised (f1 L = 17.37)": {
+      "1": {
+        "gain_absolute_error": 5.778426371101732e-06,
+        "gain_relative_error": 6.798148671884391e-06,
+        "peak_time_error_samples": -7.953598862242228e-06,
+        "phase_error_rad": 5.138568526842756e-06
+      },
+      "2": {
+        "gain_absolute_error": 2.1362803770497178e-05,
+        "gain_relative_error": 0.0004272560754099435,
+        "peak_time_error_samples": -0.0022597497126852772,
+        "phase_error_rad": -0.0003279033492855632
+      },
+      "3": {
+        "gain_absolute_error": 6.704415631689306e-08,
+        "gain_relative_error": 1.3408831263378615e-06,
+        "peak_time_error_samples": 4.654996388353538e-06,
+        "phase_error_rad": 1.3354075785176889e-06
+      }
+    },
+    "control: regularisation x1e-3": {
+      "1": {
+        "gain_absolute_error": 6.752610487244769e-06,
+        "gain_relative_error": 7.94424763205267e-06,
+        "peak_time_error_samples": -1.263805819112708e-05,
+        "phase_error_rad": -5.73909318596e-06
+      },
+      "2": {
+        "gain_absolute_error": 2.8180872266521478e-05,
+        "gain_relative_error": 0.0005636174453304295,
+        "peak_time_error_samples": -0.0037212105823414277,
+        "phase_error_rad": -0.0005383813833812479
+      },
+      "3": {
+        "gain_absolute_error": 5.5499254701643455e-08,
+        "gain_relative_error": 1.109985094032869e-06,
+        "peak_time_error_samples": -3.713789276105217e-06,
+        "phase_error_rad": -1.1099666933473724e-06
+      }
+    },
+    "control: regularisation x1e3": {
+      "1": {
+        "gain_absolute_error": 6.725100505115735e-06,
+        "gain_relative_error": 7.911882947194983e-06,
+        "peak_time_error_samples": -1.2638137197137469e-05,
+        "phase_error_rad": -5.739110695636742e-06
+      },
+      "2": {
+        "gain_absolute_error": 2.818017325026373e-05,
+        "gain_relative_error": 0.0005636034650052745,
+        "peak_time_error_samples": -0.0037212102945716197,
+        "phase_error_rad": -0.0005383813440764662
+      },
+      "3": {
+        "gain_absolute_error": 5.553981294893216e-08,
+        "gain_relative_error": 1.1107962589786432e-06,
+        "peak_time_error_samples": -3.7141649755767503e-06,
+        "phase_error_rad": -1.110057734505408e-06
+      }
+    },
+    "f2 = 8 kHz, band fixed 160-3200 Hz": {
+      "1": {
+        "gain_absolute_error": 3.8669101219999495e-06,
+        "gain_relative_error": 4.549306025882293e-06,
+        "peak_time_error_samples": 2.8458835921944692e-05,
+        "phase_error_rad": 4.084459859528796e-06
+      },
+      "2": {
+        "gain_absolute_error": 1.6676140447147063e-08,
+        "gain_relative_error": 3.335228089429412e-07,
+        "peak_time_error_samples": -1.0406182582300971e-06,
+        "phase_error_rad": -3.0803318495919996e-07
+      },
+      "3": {
+        "gain_absolute_error": 1.7816996557786696e-08,
+        "gain_relative_error": 3.563399311557339e-07,
+        "peak_time_error_samples": -1.0208793810306815e-06,
+        "phase_error_rad": -3.548189318374756e-07
+      }
+    },
+    "quartic a4 = 0.2 added (order 4 present)": {
+      "1": {
+        "gain_absolute_error": 2.1397581912562216e-05,
+        "gain_relative_error": 2.517362577948496e-05,
+        "peak_time_error_samples": -1.0238555538711358e-05,
+        "phase_error_rad": -5.599251339945619e-06
+      },
+      "2": {
+        "gain_absolute_error": 2.8173167457083955e-05,
+        "gain_relative_error": 0.00018782111638055967,
+        "peak_time_error_samples": -0.0011052450794579727,
+        "phase_error_rad": -0.00017955109031353444
+      },
+      "3": {
+        "gain_absolute_error": 4.7962671954321315e-06,
+        "gain_relative_error": 9.592534390864263e-05,
+        "peak_time_error_samples": -4.77875365945124e-05,
+        "phase_error_rad": -9.700656363459617e-06
+      },
+      "4": {
+        "gain_absolute_error": 3.9274143416323146e-08,
+        "gain_relative_error": 1.5709657366529257e-06,
+        "peak_time_error_samples": -6.777330696650097e-06,
+        "phase_error_rad": -1.5207868488964493e-06
+      }
+    },
+    "raised-cosine fade above 3.4 kHz (out of band)": {
+      "1": {
+        "gain_absolute_error": 1.7471955654646743e-10,
+        "gain_relative_error": 2.0555241946643227e-10,
+        "peak_time_error_samples": -5.47002348984373e-10,
+        "phase_error_rad": -1.762785808891015e-10
+      },
+      "2": {
+        "gain_absolute_error": 5.21454175632257e-09,
+        "gain_relative_error": 1.0429083512645139e-07,
+        "peak_time_error_samples": 3.6197711494878604e-07,
+        "phase_error_rad": 1.0189297139362452e-07
+      },
+      "3": {
+        "gain_absolute_error": 1.3965655245366094e-09,
+        "gain_relative_error": 2.7931310490732188e-08,
+        "peak_time_error_samples": -3.858247055177344e-09,
+        "phase_error_rad": -2.025483048650622e-08
+      }
+    }
+  },
+  "E3_leakage_after_intervention": {
+    "baseline_max_upper": 0.0003255973283266193,
+    "f2_8khz_max_upper": 4.99898986863547e-05,
+    "fade_max_upper": 7.873152173854008e-09
+  },
+  "E5_post_hoc_order4_onset_vs_band_edge": [
+    {
+      "band_low_hz": 160.0,
+      "cos_order4_self_error": 1.2520991843190081e-06,
+      "sin_order4_self_error": 6.610064766160153e-07
+    },
+    {
+      "band_low_hz": 200.0,
+      "cos_order4_self_error": 6.53131187903942e-07,
+      "sin_order4_self_error": 9.249457812061049e-08
+    },
+    {
+      "band_low_hz": 240.0,
+      "cos_order4_self_error": 6.773786081730211e-07,
+      "sin_order4_self_error": 1.0834038705126375e-07
+    },
+    {
+      "band_low_hz": 320.0,
+      "cos_order4_self_error": 7.154959946496459e-07,
+      "sin_order4_self_error": 1.307125667827677e-07
+    }
+  ],
+  "cause_established": false,
+  "claim": "cause of the k = 2 accuracy deficit of the synchronised exponential sweep (round 1 V4, open item 8)",
+  "conclusion": "NOT ESTABLISHED under the pre-set rule, because C2 failed: the largest self-response error over orders 1..4 is 1.25e-06 (cos-type order 4) against the 1e-6 threshold. Every other criterion, including every one aimed at the k = 2 mechanism (C1, C3, C4, C5a-d, C6), passed. The failing cell is outside the k = 2 mechanism. A post-hoc check (E5, not part of the decision) shows that raising the lower band edge from 160 to 200 Hz lowers it from 1.25e-06 to 6.53e-07, while isolated cosine-type components keep a floor of about 6.5e-07; its cause is therefore not established either (a candidate is the onset step of an isolated cosine-type component, which a polynomial's output does not contain because its DC step cancels it). The criterion is reported, not relaxed. Supported mechanism, for the reviewer's decision: the k = 2 inaccuracy of V4 is leakage of the k = 3 response through the stimulus end-truncation term of X(f): order j leaves a chirped echo at tau = T - t_X(f) - L ln j, read at the point of order k < j at f* = f_T k/j. It is not specific to even orders or to the cosine-type onset: it hits the orders below the highest order present, scales with the higher order's amplitude, and vanishes when the stimulus truncation is moved away from the band or made smooth.",
+  "criteria": {
+    "C1 V4 k = 2 error reproduced (generalised procedure equals V4 within 1e-12)": true,
+    "C2 leakage is one-sided (orders 1..4): diagonal and lower triangle <= 1e-6, upper triangle >= 1e-5": false,
+    "C3 sine- and cosine-type components leak equally (ratio within 1 +- 0.02): the onset value does not matter": true,
+    "C4 H-END predicts every flat-band upper-triangle entry and the j = 3 time profile within a factor 1.5": true,
+    "C5a removing order 3 reduces the k = 2 error >= 10x": true,
+    "C5b adding order 4 raises the k = 3 error >= 10x": true,
+    "C5c moving the truncation away (f2 = 8 kHz) reduces the k = 2 error >= 10x": true,
+    "C5d a smooth out-of-band fade reduces the k = 2 error >= 10x": true,
+    "C6 controls (DC removed, FFT x2, regularisation x1e-3 and x1e3) change the k = 2 error by < 10 %": true
+  },
+  "criteria_note": "thresholds fixed in this script before its first run, after exploratory scratch runs (not kept); factors are generous, not fitted; C2-C4 use orders 1..4 (complete in-band trajectories), decided before the first run on the argument stated at E1",
+  "environment": {
+    "command": "python scripts/research/m2_5/round2_sweep_k2.py",
+    "git_branch": "research/m2.5-round2",
+    "git_commit": "1cef54d69d8ca3f67a87126763c701257e0852f3",
+    "git_worktree_dirty": true,
+    "implementation": "CPython",
+    "imports_dsp_lab_analysis": false,
+    "machine": "x86_64",
+    "numpy": "2.5.3",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "thread_env": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "failed_criteria": [
+    "C2 leakage is one-sided (orders 1..4): diagonal and lower triangle <= 1e-6, upper triangle >= 1e-5"
+  ],
+  "parameters": {
+    "a2": 0.1,
+    "a3": -0.2,
+    "a4_intervention": 0.2,
+    "band_hz": [
+      160.0,
+      3200.0
+    ],
+    "f1_L_nosync": 17.37,
+    "f1_L_sync": 17.0,
+    "f1_hz": 40.0,
+    "f2_hz": 4000.0,
+    "fs_hz": 48000.0,
+    "nfft": 524288,
+    "samples": 93945,
+    "taper_fraction": 0.15
+  },
+  "run_history": [
+    "run 1: C1 failed (generalised procedure vs V4 4.8e-11 > 1e-12) because the procedure evaluated the polynomial by Horner's rule while V4 uses explicit powers; the procedure was corrected to V4's operation order, which its docstring already claimed; C1's threshold was not changed",
+    "run 1: C2 failed (diagonal 1.25e-6, cosine-type order 4); the threshold was not changed; E5 was added afterwards as a labelled post-hoc check"
+  ],
+  "runtime_s": 15.749
+}
