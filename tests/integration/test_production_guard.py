@@ -138,9 +138,11 @@ def _alive(pid: int) -> bool:
 
 
 def test_clear_workload_runs_at_low_priority_and_returns_its_code(clean_home):
-    """LAB-MPM-006: a clear run returns the workload's own exit code and output; on POSIX it runs under nice 10."""
-    code, st, out = PG.run_guarded([sys.executable, "-c", "import os, sys; print(os.nice(0) if hasattr(os, 'nice') "
-                                    "else 'nt'); sys.exit(3)"], capture=True, check=lambda: PG.status(NONE))
+    """LAB-MPM-006: a clear run returns the workload's own exit code and output; on POSIX it runs under nice 10. The
+    niceness is read with getpriority: os.nice(0) returns 0 on macOS (BSD nice() semantics), CI run 46874452029."""
+    code, st, out = PG.run_guarded([sys.executable, "-c", "import os, sys; print(os.getpriority(os.PRIO_PROCESS, 0) "
+                                    "if hasattr(os, 'getpriority') else 'nt'); sys.exit(3)"],
+                                   capture=True, check=lambda: PG.status(NONE))
     assert code == 3 and st is None
     if os.name != "nt":
         assert int(out.strip()) >= 10

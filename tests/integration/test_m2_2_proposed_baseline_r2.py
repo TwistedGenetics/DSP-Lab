@@ -7,7 +7,6 @@ listed file must stay unchanged at the committed head.
 """
 from __future__ import annotations
 
-import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -45,10 +44,14 @@ def test_revision_2_is_a_proposal_including_the_gate_enforcement():
 
 
 def test_revision_1_is_preserved_byte_identical():
-    """LAB-BL22R2-002: the superseded proposal is unchanged (file SHA-256 at HEAD equals the one recorded)."""
+    """LAB-BL22R2-002: the superseded proposal is unchanged (file SHA-256 at HEAD equals the one recorded). The hash is
+    of the content with CRLF normalised to LF (the manifests' hash rule, baseline_manifest.lf_sha256), so it verifies
+    on a Windows checkout with git autocrlf; the committed file has LF endings, so the recorded value is unchanged."""
     sup = _m()["m2_2"]["supersedes"]
     assert sup["path"] == "docs/governance/baselines/M2_2_BASELINE_MANIFEST.proposed.json"
-    assert hashlib.sha256(R1.read_bytes()).hexdigest() == sup["file_sha256"]
+    assert BM.lf_sha256(R1.read_bytes()) == sup["file_sha256"]
+    crlf = R1.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")   # the Windows checkout, on every platform
+    assert BM.lf_sha256(crlf) == sup["file_sha256"]
     assert sup["baseline_commit"] == "92e0fffdbe52c64dbeeb52ce9d0f8b8f2064e09c"
 
 
