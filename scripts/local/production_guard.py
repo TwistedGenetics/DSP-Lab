@@ -18,9 +18,25 @@ The guard has no switch that disables it: setting a variable to 0 does not clear
 How the owner's shared Local/Cloud/Hybrid build infrastructure sets production mode is not defined in DSP-Lab; the
 flag file and the variable are the interface offered for it (to be confirmed by the owner).
 
-  python scripts/local/production_guard.py status            exit 0 clear, 75 active (JSON on stdout)
-  python scripts/local/production_guard.py run -- CMD ...    run CMD under the guard: exit 75 if refused or stopped,
-                                                             otherwise CMD's own exit code
+Checkpoint 18 section 8 (revision 2). The owner-controlled persistent mode is the primary protection; detection of a
+running music application is supplementary:
+  persistent mode     `enter` creates the flag file, which survives restarts until `leave` removes it
+  manual permission   local computing never resumes by itself: after `leave`, after `enter`, after any stop and on a
+                      machine with no record, a workload is refused (exit 77) until the owner runs `permit`
+  safe stopping       SIGTERM to the workload's process group (Windows: CTRL_BREAK_EVENT) with a grace period, then
+                      SIGKILL (Windows: taskkill /T /F); the stop is recorded and revokes the permission
+  requests kept       a refused or interrupted request is preserved in the queue (command, directory, commit); `queue`
+                      lists it, `requeue ID` runs it again under the guard after permission, `drop ID` removes it
+  protected paths     a command naming a path inside an audio plug-in, driver or application location is refused
+                      (exit 73): DSP-Lab never writes to Ableton, Core Audio, interface drivers or production plug-ins
+  no background work  no daemon, no service, no runner: the guard runs only while it wraps a workload
+State: ~/.config/twisted-genetics/dsp-lab/ (state.json, events.jsonl, queue/). Exit codes: 0 or the workload's own
+code; 73 protected path; 75 production mode (refused or stopped); 77 awaiting the owner's permission.
+
+  python scripts/local/production_guard.py status            exit 0 clear and permitted, 75 active, 77 not permitted
+  python scripts/local/production_guard.py enter [--reason TEXT] | leave | permit [--note TEXT]
+  python scripts/local/production_guard.py run -- CMD ...    run CMD under the guard
+  python scripts/local/production_guard.py queue | requeue ID | drop ID
 """
 from __future__ import annotations
 
@@ -34,9 +50,12 @@ import threading
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Callable
+from typing import Any, Callable
 
 EX_PRODUCTION = 75   # EX_TEMPFAIL: refused or stopped because production mode is active; try again later
+EX_NOPERM = 77       # EX_NOPERM: the owner has not permitted local computing since the last mode change or stop
+EX_PROTECTED = 73    # EX_CANTCREAT: the command names a protected audio location
+STOP_GRACE_S = 10.0
 TRUE = {"1", "true", "yes", "on"}
 ENV_VARS = ("DSPLAB_MUSIC_PRODUCTION_MODE", "MUSIC_PRODUCTION_MODE")
 # Matched case-insensitively against the process name (basename): exact names, then prefixes.
@@ -114,6 +133,174 @@ def status(processes: Callable[[], list[str]] = list_processes) -> Status:
         reasons.append(f"running processes could not be listed ({type(e).__name__}: {e})")
     return Status(active=bool(reasons), reasons=sorted(set(reasons)),
                   checked_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+
+
+# ------------------------------------------------------------------ persistent mode, permission, queue
+
+def state_dir() -> Path:
+    return config_dir() / "dsp-lab"
+
+
+def _now() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def _stamp() -> float:
+    return time.time()
+
+
+def _load_state() -> dict[str, Any]:
+    f = state_dir() / "state.json"
+    try:
+        return json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_state(st: dict[str, Any]) -> None:
+    d = state_dir()
+    d.mkdir(parents=True, exist_ok=True)
+    tmp = d / "state.json.tmp"
+    tmp.write_text(json.dumps(st, indent=1) + "\n", encoding="utf-8")
+    os.replace(tmp, d / "state.json")
+
+
+def _event(name: str, **kw: Any) -> None:
+    d = state_dir()
+    d.mkdir(parents=True, exist_ok=True)
+    with open(d / "events.jsonl", "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"utc": _now(), "event": name, **kw}) + "\n")
+    st = _load_state()
+    st[name + "_at"] = _stamp()
+    st[name + "_utc"] = _now()
+    _save_state(st)
+
+
+def enter(reason: str = "") -> Path:
+    """Persistent Music Production Mode: create the flag file (survives restarts) and revoke the permission."""
+    f = flag_paths()[0]
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({"entered_utc": _now(), "reason": reason}) + "\n", encoding="utf-8")
+    _event("entered", reason=reason)
+    return f
+
+
+def leave() -> bool:
+    """Leave the persistent mode (remove the flag file). Local computing stays refused until ``permit``."""
+    f = flag_paths()[0]
+    existed = f.exists()
+    if existed:
+        f.unlink()
+    _event("left", flag_existed=existed)
+    return existed
+
+
+def permit(note: str = "", check: Callable[[], "Status"] | None = None) -> tuple[bool, str]:
+    """Owner's permission to resume local computing. Refused while production mode is active."""
+    st = (check or status)()
+    if st.active:
+        return False, "production mode is active: " + "; ".join(st.reasons)
+    _event("permitted", note=note)
+    return True, "local computing permitted"
+
+
+def permission() -> tuple[bool, str]:
+    """Permitted iff the last permission is later than the last entry, leave and stop (and a permission exists)."""
+    st = _load_state()
+    p = st.get("permitted_at")
+    if p is None:
+        return False, "no permission recorded on this machine: run `production_guard.py permit`"
+    later = {k: st[k] for k in ("entered_at", "left_at", "stopped_at") if k in st and st[k] >= p}
+    if later:
+        return False, f"permission predates {', '.join(sorted(k[:-3] for k in later))}: run `production_guard.py permit`"
+    return True, f"permitted at {st.get('permitted_utc')}"
+
+
+_ENV_KEEP = ("OMP_", "OPENBLAS_", "MKL_", "VECLIB_", "NUMEXPR_", "DSPLAB_", "PYTHONPATH")
+
+
+def queue_request(cmd: list[str], cwd: str | None, status_: str, reason: str) -> str:
+    """Preserve a refused or interrupted request (no secrets: only numerical-library and DSP-Lab variables)."""
+    import uuid
+    rid = uuid.uuid4().hex[:12]
+    d = state_dir() / "queue"
+    d.mkdir(parents=True, exist_ok=True)
+    wd = cwd or os.getcwd()
+    try:
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=wd, capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.SubprocessError):
+        commit = subprocess.CompletedProcess([], 1, "", "")
+    rec = {"id": rid, "created_utc": _now(), "command": list(cmd), "cwd": wd,
+           "git_commit": commit.stdout.strip() if commit.returncode == 0 else None,
+           "env": {k: v for k, v in os.environ.items() if k.startswith(_ENV_KEEP)},
+           "status": status_, "reason": reason, "history": [{"utc": _now(), "status": status_, "reason": reason}]}
+    (d / f"{rid}.json").write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
+    return rid
+
+
+def list_queue() -> list[dict[str, Any]]:
+    d = state_dir() / "queue"
+    if not d.is_dir():
+        return []
+    return sorted((json.loads(f.read_text(encoding="utf-8")) for f in d.glob("*.json")),
+                  key=lambda r: r["created_utc"])
+
+
+def _update_request(rid: str, status_: str, reason: str) -> None:
+    f = state_dir() / "queue" / f"{rid}.json"
+    rec = json.loads(f.read_text(encoding="utf-8"))
+    rec["status"] = status_
+    rec["reason"] = reason
+    rec["history"].append({"utc": _now(), "status": status_, "reason": reason})
+    f.write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
+
+
+def drop(rid: str) -> bool:
+    f = state_dir() / "queue" / f"{rid}.json"
+    if f.exists():
+        f.unlink()
+        return True
+    return False
+
+
+def protected_roots() -> list[Path]:
+    """Audio applications, plug-ins, drivers and system locations that DSP-Lab never writes to."""
+    h = Path.home()
+    if sys.platform == "darwin":
+        roots = ["/Library/Audio", str(h / "Library/Audio"), "/Library/Application Support/Avid/Audio",
+                 "/Library/Application Support/Ableton", str(h / "Library/Application Support/Ableton"),
+                 str(h / "Music/Ableton"), "/Applications", "/System", "/Library/Extensions",
+                 "/Library/DriverExtensions", "/Library/Preferences/Audio"]
+    elif os.name == "nt":
+        pf = os.environ.get("ProgramFiles", r"C:\Program Files")
+        pfx = os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")
+        cf = os.environ.get("CommonProgramFiles", pf + r"\Common Files")
+        app = os.environ.get("APPDATA", str(h / "AppData/Roaming"))
+        win = os.environ.get("SystemRoot", r"C:\Windows")
+        roots = [cf + r"\VST3", cf + r"\Avid", pf + r"\VSTPlugins", pf + r"\Steinberg", pfx + r"\VSTPlugins",
+                 pf + r"\Ableton", app + r"\Ableton", str(h / "Documents/Ableton"), win]
+    else:
+        roots = [str(h / ".vst"), str(h / ".vst3"), str(h / ".lv2"), "/usr/lib/vst3", "/usr/lib/lv2", "/usr/lib/vst",
+                 "/etc", "/boot", "/lib/modules"]
+    return [Path(r) for r in roots]
+
+
+def protected_hits(args: list[str], cwd: str | None = None) -> list[str]:
+    """Arguments (or the value after '=') that resolve inside a protected location."""
+    base = Path(cwd or os.getcwd())
+    roots = [r.resolve() for r in protected_roots()]
+    hits = []
+    for a in args:
+        for part in ([a] + ([a.split("=", 1)[1]] if a.startswith("-") and "=" in a else [])):
+            if not part or part.startswith("-") or ("/" not in part and "\\" not in part):
+                continue
+            try:
+                p = (base / part).resolve() if not Path(part).is_absolute() else Path(part).resolve()
+            except (OSError, ValueError):
+                continue
+            if any(p == r or r in p.parents for r in roots):
+                hits.append(part)
+    return hits
 
 
 # ------------------------------------------------------------------ resources
@@ -206,16 +393,23 @@ def low_priority_description() -> str:
 
 # ------------------------------------------------------------------ guarded execution
 
-def _kill_tree(p: subprocess.Popen) -> None:
+def _kill_tree(p: subprocess.Popen, grace_s: float = STOP_GRACE_S) -> None:
+    """Safe stop: ask the whole process group to terminate, wait up to grace_s, then force."""
     if p.poll() is not None:
         return
     if os.name == "nt":
-        subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True)
+        try:
+            p.send_signal(signal.CTRL_BREAK_EVENT)
+            p.wait(timeout=grace_s)
+        except (subprocess.TimeoutExpired, OSError, ValueError):
+            pass
+        if p.poll() is None:
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True)
         return
     try:
         os.killpg(p.pid, signal.SIGTERM)
         try:
-            p.wait(timeout=5)
+            p.wait(timeout=grace_s)
         except subprocess.TimeoutExpired:
             os.killpg(p.pid, signal.SIGKILL)
     except ProcessLookupError:
@@ -223,13 +417,39 @@ def _kill_tree(p: subprocess.Popen) -> None:
 
 
 def run_guarded(cmd: list[str], *, env: dict | None = None, cwd: str | None = None, poll_s: float = POLL_S,
-                capture: bool = False, check: Callable[[], Status] = status) -> tuple[int, Status | None, str]:
+                capture: bool = False, check: Callable[[], Status] = status, require_permission: bool = True,
+                record: bool = True, grace_s: float = STOP_GRACE_S,
+                request_id: str | None = None) -> tuple[int, Status | None, str]:
     """Run ``cmd`` at low priority under the guard. Returns (exit code, the Status that refused or stopped it or None,
-    captured stdout). Exit code EX_PRODUCTION when refused or stopped."""
+    captured stdout). Exit codes: EX_PRODUCTION refused or stopped by production mode; EX_NOPERM no permission;
+    EX_PROTECTED protected path. With ``record`` a refused or stopped request is preserved in the queue and a stop
+    revokes the permission."""
+    def keep(status_: str, reason: str) -> None:
+        if not record:
+            return
+        if request_id is None:
+            queue_request(cmd, cwd, status_, reason)
+        else:
+            _update_request(request_id, status_, reason)
+
+    hits = protected_hits(list(cmd), cwd)
+    if hits:
+        st = Status(active=False, reasons=[f"protected audio location named: {h}" for h in hits],
+                    checked_utc=_now(), action="protected_path")
+        if record:
+            _event("refused_protected_path", command=list(cmd), paths=hits)
+        return EX_PROTECTED, st, ""
     st = check()
     if st.active:
         st.action = "refused"
+        keep("refused", "; ".join(st.reasons))
         return EX_PRODUCTION, st, ""
+    if require_permission:
+        ok, why = permission()
+        if not ok:
+            st = Status(active=False, reasons=[why], checked_utc=_now(), action="awaiting_permission")
+            keep("awaiting_permission", why)
+            return EX_NOPERM, st, ""
     kw: dict = {"env": env, "cwd": cwd}
     if capture:
         kw["stdout"] = subprocess.PIPE
@@ -248,7 +468,7 @@ def run_guarded(cmd: list[str], *, env: dict | None = None, cwd: str | None = No
             if s.active:
                 s.action = "stopped"
                 tripped.append(s)
-                _kill_tree(p)
+                _kill_tree(p, grace_s)
                 return
 
     t = threading.Thread(target=watch, daemon=True)
@@ -258,7 +478,12 @@ def run_guarded(cmd: list[str], *, env: dict | None = None, cwd: str | None = No
     done.set()
     t.join(timeout=poll_s + 10)
     if tripped:
+        if record:
+            _event("stopped", command=list(cmd), reasons=tripped[0].reasons)
+        keep("interrupted", "; ".join(tripped[0].reasons))
         return EX_PRODUCTION, tripped[0], ""
+    if request_id is not None and record:
+        _update_request(request_id, "completed" if p.returncode == 0 else f"exited {p.returncode}", "")
     return p.returncode, None, out or ""
 
 
@@ -266,22 +491,58 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status")
+    e = sub.add_parser("enter")
+    e.add_argument("--reason", default="")
+    sub.add_parser("leave")
+    pm = sub.add_parser("permit")
+    pm.add_argument("--note", default="")
     r = sub.add_parser("run")
     r.add_argument("--poll-s", type=float, default=POLL_S)
     r.add_argument("command", nargs=argparse.REMAINDER)
+    sub.add_parser("queue")
+    rq = sub.add_parser("requeue")
+    rq.add_argument("id")
+    dr = sub.add_parser("drop")
+    dr.add_argument("id")
     a = ap.parse_args(argv)
     if a.cmd == "status":
         st = status()
-        rec = {**asdict(st), "max_workers": max_workers(), "memory_budget_bytes": memory_budget_bytes()}
+        ok, why = permission()
+        rec = {**asdict(st), "permitted": ok, "permission": why, "max_workers": max_workers(),
+               "memory_budget_bytes": memory_budget_bytes(), "queued_requests": len(list_queue())}
         print(json.dumps(rec, indent=1))
-        return EX_PRODUCTION if st.active else 0
-    cmd = a.command[1:] if a.command[:1] == ["--"] else a.command
-    if not cmd:
-        ap.error("run needs a command after --")
-    code, st, _ = run_guarded(cmd, poll_s=a.poll_s)
+        return EX_PRODUCTION if st.active else (0 if ok else EX_NOPERM)
+    if a.cmd == "enter":
+        print(f"Music Production Mode ON (persistent): {enter(a.reason)}")
+        return 0
+    if a.cmd == "leave":
+        leave()
+        print("Music Production Mode flag removed. Local computing stays OFF until `permit`.")
+        return 0
+    if a.cmd == "permit":
+        ok, why = permit(a.note)
+        print(why, file=sys.stdout if ok else sys.stderr)
+        return 0 if ok else EX_PRODUCTION
+    if a.cmd == "queue":
+        print(json.dumps(list_queue(), indent=1))
+        return 0
+    if a.cmd == "drop":
+        return 0 if drop(a.id) else 1
+    if a.cmd == "requeue":
+        recs = [q for q in list_queue() if q["id"] == a.id]
+        if not recs:
+            print(f"no queued request {a.id}", file=sys.stderr)
+            return 1
+        cmd, cwd = recs[0]["command"], recs[0]["cwd"]
+        code, st, _ = run_guarded(cmd, cwd=cwd, request_id=a.id)
+    else:
+        cmd = a.command[1:] if a.command[:1] == ["--"] else a.command
+        if not cmd:
+            ap.error("run needs a command after --")
+        code, st, _ = run_guarded(cmd)
     if st is not None:
-        print(f"MUSIC PRODUCTION MODE: workload {st.action}; nothing from it is kept. " + "; ".join(st.reasons),
-              file=sys.stderr)
+        print(f"DSP-Lab guard: workload {st.action}; nothing from it is kept; the request is preserved in the queue. "
+              + "; ".join(st.reasons), file=sys.stderr)
     return code
 
 

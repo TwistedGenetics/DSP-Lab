@@ -1,4 +1,5 @@
-"""Music Production Mode guard (checkpoint 17 section 7; mandatory on the MacBook): LAB-MPM-001..007.
+"""Music Production Mode guard (checkpoint 17 section 7, checkpoint 18 section 8; mandatory on the MacBook):
+LAB-MPM-001..013.
 
 The guard is exercised on this platform with injected process lists and a temporary home directory; the macOS-only
 parts (taskpolicy, performance-core count) are covered by the same code paths and must be confirmed on the Mac itself
@@ -107,11 +108,12 @@ def test_running_workload_is_stopped_with_its_children(clean_home, tmp_path):
     pidfile = tmp_path / "child.pid"
     script = (f"import subprocess, sys, time; c = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)']);"
               f" open({str(pidfile)!r}, 'w').write(str(c.pid)); print('started', flush=True); time.sleep(60)")
+    assert PG.permit(check=lambda: PG.status(NONE))[0]
     t0 = time.monotonic()
     import threading
     threading.Timer(1.5, lambda: _flag(clean_home)).start()
     code, st, out = PG.run_guarded([sys.executable, "-c", script], poll_s=0.3, capture=True,
-                                   check=lambda: PG.status(NONE))
+                                   check=lambda: PG.status(NONE), grace_s=2.0)
     assert code == PG.EX_PRODUCTION and st.action == "stopped" and out == ""
     assert time.monotonic() - t0 < 20
     pid = int(pidfile.read_text())
@@ -140,6 +142,7 @@ def _alive(pid: int) -> bool:
 def test_clear_workload_runs_at_low_priority_and_returns_its_code(clean_home):
     """LAB-MPM-006: a clear run returns the workload's own exit code and output; on POSIX it runs under nice 10. The
     niceness is read with getpriority: os.nice(0) returns 0 on macOS (BSD nice() semantics), CI run 46874452029."""
+    assert PG.permit(check=lambda: PG.status(NONE))[0]
     code, st, out = PG.run_guarded([sys.executable, "-c", "import os, sys; print(os.getpriority(os.PRIO_PROCESS, 0) "
                                     "if hasattr(os, 'getpriority') else 'nt'); sys.exit(3)"],
                                    capture=True, check=lambda: PG.status(NONE))
@@ -181,3 +184,93 @@ def test_resource_limits_and_benchmark_refusal(clean_home, monkeypatch, tmp_path
     out = tmp_path / "b.json"
     assert bench.main(["--archive", str(tmp_path), "--workers", "1", "--out", str(out)]) == PG.EX_PRODUCTION
     assert not out.exists()
+
+
+def test_persistent_mode_and_manual_permission_lifecycle(clean_home):
+    """LAB-MPM-008: no permission on a fresh machine; permit grants it; `enter` creates a flag that persists (a new
+    load of the module, as after a restart, still sees it) and revokes the permission; `leave` removes the flag but
+    does NOT restore the permission; only a new `permit` does."""
+    clear = lambda: PG.status(NONE)  # noqa: E731
+    assert not PG.permission()[0]
+    assert PG.permit(check=clear)[0] and PG.permission()[0]
+    f = PG.enter("session")
+    assert f.exists() and not PG.permission()[0]
+    PG2 = _load("production_guard_restart", "scripts/local/production_guard.py")
+    assert PG2.status(NONE).active and not PG2.permission()[0]
+    assert PG.leave() and not f.exists()
+    assert not PG.permission()[0]
+    assert PG.permit(check=clear)[0] and PG.permission()[0]
+
+
+def test_permission_refused_while_production_mode_is_active(clean_home):
+    """LAB-MPM-009: `permit` is refused while the flag exists or a music application runs."""
+    _flag(clean_home)
+    ok, why = PG.permit(check=lambda: PG.status(NONE))
+    assert not ok and "flag file" in why
+    (clean_home / ".config" / "twisted-genetics" / "music-production-mode").unlink()
+    ok, why = PG.permit(check=lambda: PG.status(lambda: ["Live"]))
+    assert not ok and "Live" in why
+
+
+def test_stop_revokes_permission_and_request_is_requeued(clean_home, tmp_path):
+    """LAB-MPM-010: a workload stopped by production mode is preserved in the queue as interrupted with its command
+    and directory, the stop revokes the permission, and after leave + permit the request is requeued and completes."""
+    clear = lambda: PG.status(NONE)  # noqa: E731
+    assert PG.permit(check=clear)[0]
+    marker = tmp_path / "done"
+    cmd = [sys.executable, "-c", f"import time, pathlib; time.sleep(3); pathlib.Path({str(marker)!r}).touch()"]
+    import threading
+    threading.Timer(0.8, lambda: PG.enter("test")).start()
+    code, st, _ = PG.run_guarded(cmd, cwd=str(tmp_path), poll_s=0.2, check=clear, grace_s=1.0)
+    assert code == PG.EX_PRODUCTION and st.action == "stopped" and not marker.exists()
+    q = PG.list_queue()
+    assert len(q) == 1 and q[0]["status"] == "interrupted" and q[0]["command"] == cmd and q[0]["cwd"] == str(tmp_path)
+    assert not PG.permission()[0]
+    code, st, _ = PG.run_guarded(cmd, cwd=str(tmp_path), check=clear, request_id=q[0]["id"])
+    assert code == PG.EX_PRODUCTION                    # still in production mode: refused, still queued
+    PG.leave()
+    code, st, _ = PG.run_guarded(cmd, cwd=str(tmp_path), check=clear, request_id=q[0]["id"])
+    assert code == PG.EX_NOPERM and st.action == "awaiting_permission"   # leave alone does not resume
+    assert PG.permit(check=clear)[0]
+    code, st, _ = PG.run_guarded(cmd, cwd=str(tmp_path), check=clear, request_id=q[0]["id"])
+    assert code == 0 and marker.exists()
+    rec = PG.list_queue()[0]
+    assert rec["status"] == "completed" and [h["status"] for h in rec["history"]] == [
+        "interrupted", "refused", "awaiting_permission", "completed"]
+    assert PG.drop(rec["id"]) and PG.list_queue() == []
+
+
+def test_unpermitted_request_is_refused_and_kept(clean_home, tmp_path):
+    """LAB-MPM-011: without permission the workload never starts (exit 77) and the request is kept in the queue."""
+    marker = tmp_path / "ran"
+    code, st, _ = PG.run_guarded([sys.executable, "-c", f"open({str(marker)!r}, 'w').close()"],
+                                 check=lambda: PG.status(NONE))
+    assert code == PG.EX_NOPERM and not marker.exists()
+    assert [q["status"] for q in PG.list_queue()] == ["awaiting_permission"]
+
+
+def test_protected_audio_locations_are_refused(clean_home, tmp_path):
+    """LAB-MPM-012: a command naming a path inside a protected audio, plug-in or driver location is refused before
+    anything runs (exit 73), even with permission; so is a benchmark whose output is there."""
+    assert PG.permit(check=lambda: PG.status(NONE))[0]
+    target = PG.protected_roots()[0] / "Plug-Ins" / "dsp-lab-test.out"
+    code, st, _ = PG.run_guarded([sys.executable, "-c", "pass", f"--out={target}"], check=lambda: PG.status(NONE))
+    assert code == PG.EX_PROTECTED and st.action == "protected_path"
+    code, st, _ = PG.run_guarded([sys.executable, "-c", "pass", str(target)], check=lambda: PG.status(NONE))
+    assert code == PG.EX_PROTECTED
+    assert PG.protected_hits([str(tmp_path / "ok.json")]) == []
+    bench = _load("benchmark_scaling_p", "scripts/review/benchmark_scaling.py")
+    assert bench.main(["--archive", str(tmp_path), "--workers", "1", "--out", str(target)]) == PG.EX_PROTECTED
+
+
+def test_no_background_processes_or_threads_remain(clean_home):
+    """LAB-MPM-013: the guard is a wrapper only: after a run no watchdog thread is left, and nothing is written
+    outside its own state directory."""
+    import threading
+    assert PG.permit(check=lambda: PG.status(NONE))[0]
+    before = threading.active_count()
+    code, _, _ = PG.run_guarded([sys.executable, "-c", "pass"], check=lambda: PG.status(NONE), poll_s=0.1)
+    assert code == 0 and threading.active_count() == before
+    written = {p.relative_to(clean_home).parts[:3] for p in clean_home.rglob("*") if p.is_file()}
+    assert written <= {(".config", "twisted-genetics", "dsp-lab")}
+

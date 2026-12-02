@@ -167,35 +167,73 @@ whenever production mode is active.
 | Storage | Archives outside the repository and off the audio-project volume, e.g. `~/dsp-lab-archives/<phase>` on the internal disk |
 | Runner | None (§7) |
 
-### 8.2 Music Production Mode guard (mandatory)
+### 8.2 Music Production Mode guard (mandatory; revision 2, checkpoint 18 §8)
 
-Production mode is **active** when any of the following holds:
-- the flag file `~/.config/twisted-genetics/music-production-mode` exists (`DSPLAB_PRODUCTION_MODE_FLAG` names an
-  *additional* flag path, never a replacement);
-- `DSPLAB_MUSIC_PRODUCTION_MODE` or `MUSIC_PRODUCTION_MODE` is 1/true/yes/on;
-- a music application is running (Ableton Live, Logic Pro, MainStage, GarageBand, Bitwig, REAPER, Cubase, Nuendo,
-  Studio One, Pro Tools, FL Studio, Reason, Renoise, MPC, Maschine, Serato, Traktor, Audio Hijack). You can add names
-  in `~/.config/twisted-genetics/production-apps.txt`, one per line;
-- the process list cannot be read. This is fail-safe: production mode cannot be ruled out.
+**The owner's persistent mode is the primary protection.** Detecting a running music application is a supplementary
+safeguard, not a substitute for it.
 
-| Use | Command |
+| Use | Command (from the checkout; `G=".venv/bin/python scripts/local/production_guard.py"`) |
 |---|---|
-| Check | `.venv/bin/python scripts/local/production_guard.py status` (exit 0 clear, 75 active) |
-| Run any heavy workload | `.venv/bin/python scripts/local/production_guard.py run -- .venv/bin/python -m pytest -q` (likewise for `scripts/run_m1_checks.sh` or a `detection_statistics_v3.py analyse` command) |
-| Enter production mode by hand | `mkdir -p ~/.config/twisted-genetics && touch ~/.config/twisted-genetics/music-production-mode` |
-| Leave production mode | `rm ~/.config/twisted-genetics/music-production-mode` (and close the music applications) |
+| Turn production mode on: persistent, survives restarts | `$G enter --reason "session"` |
+| Turn it off: computing stays OFF | `$G leave` |
+| Give permission to resume local computing | `$G permit --note "…"` (refused while production mode is active) |
+| Check | `$G status`: exit 0 clear and permitted, 75 production mode, 77 no permission |
+| Run a heavy workload | `$G run -- .venv/bin/python -m pytest -q` (likewise for `scripts/run_m1_checks.sh` or a `detection_statistics_v3.py analyse` command) |
+| See preserved requests | `$G queue` |
+| Run a preserved request again | `$G requeue ID` (needs permission) |
+| Remove a preserved request | `$G drop ID` |
 
-**When production mode is active:**
-- **Before a run:** the workload never starts (exit 75).
-- **During a run:** the guard checks every 5 seconds. It stops the workload and every process the workload started,
-  and nothing from that run is kept.
-- **No bypass:** the guard has no disabling option, and a variable set to 0 does not clear a flag file or a running
+**Production mode is active** when any of the following holds:
+- the flag file `~/.config/twisted-genetics/music-production-mode` exists (`enter` creates it; it persists across
+  restarts until `leave`). `DSPLAB_PRODUCTION_MODE_FLAG` names an *additional* flag path, never a replacement;
+- `DSPLAB_MUSIC_PRODUCTION_MODE` or `MUSIC_PRODUCTION_MODE` is 1/true/yes/on;
+- a music application is running (supplementary): Ableton Live, Logic Pro, MainStage, GarageBand, Bitwig, REAPER,
+  Cubase, Nuendo, Studio One, Pro Tools, FL Studio, Reason, Renoise, MPC, Maschine, Serato, Traktor or Audio Hijack,
+  plus any names you add in `~/.config/twisted-genetics/production-apps.txt`;
+- the process list cannot be read (fail-safe).
+
+**Manual permission:** local computing never resumes by itself. A workload is refused (exit 77) and its request
+kept:
+- on a machine with no permission recorded;
+- after every `enter`;
+- after every `leave`;
+- after every stop.
+
+Only a new `permit`, which is refused while production mode is active, allows work again.
+
+**Safe stopping:**
+- **Check interval:** while a workload runs, the guard checks every 5 seconds.
+- **Stop sequence:** on activation it asks the workload's whole process group to stop (SIGTERM; on Windows
+  CTRL_BREAK), waits up to 10 s, then forces it (SIGKILL; `taskkill /T /F`).
+- **After a stop:**
+  - nothing from the run is kept;
+  - the stop is logged in `~/.config/twisted-genetics/dsp-lab/events.jsonl`;
+  - the permission is revoked;
+  - **the request is preserved** in the queue with its command, directory and commit. It is never re-run
+    automatically.
+
+**What the guard never touches:**
+- Ableton, Core Audio and interface drivers: the guard only reads the process list and its own state.
+- Plug-in, driver and application locations: a command that names a path inside one is refused before it runs
+  (exit 73). This covers `/Library/Audio`, `~/Library/Audio`, the Avid and Ableton support folders, `/Applications`
+  and `/System` on macOS, and the VST, VST3, Steinberg and Ableton folders and `Windows` on Windows.
+- Background processes: there is no daemon, service, launch agent or runner. The guard exists only while it wraps a
+  workload, and its watchdog thread ends with it.
+- **No bypass:** there is no disabling option, and a variable set to 0 does not clear the flag or a running
   application.
 
-LAB-MPM-001..007 test this on every CI platform with injected process lists. On the Mac, confirm once:
-1. `status` is clear with nothing open;
-2. it is active with Live or Logic open;
-3. a `run -- sleep 600` stops within 10 s of creating the flag file.
+**Tests:**
+- LAB-MPM-001..007 cover detection, the fail-safe, refusal and stopping with children, priority and resources.
+- LAB-MPM-008..013 cover the persistence and permission lifecycle, the stop that revokes permission and requeues,
+  refusal without permission, protected locations, and no leftover threads.
+- All of these run on every CI platform, with a temporary home directory.
+
+**On the Mac, confirm once:**
+1. `enter`, then restart, then `status` shows 75;
+2. `leave`, then `status` shows 77;
+3. `permit`, then `status` shows 0;
+4. with Live open, `status` shows 75;
+5. a `run -- sleep 600` stops within 15 s of `enter`, and `queue` shows it as interrupted.
 
 ### 8.3 Scaling and memory on the Mac
 
@@ -219,8 +257,16 @@ interface is therefore an **open item for the owner**. DSP-Lab offers the follow
   `scripts/run_m1_checks.sh` / `.ps1`, and `python -m dsp_lab …`.
 - **Exit codes.** 0 / 1 / 2 as in CI. 75 means refused or stopped because of production mode; a scheduler should
   retry later, not report failure.
-- **Production mode.** The guard reads a flag file and an environment variable. A hybrid scheduler can set either to
-  keep work off the Mac. Which mechanism the owner's infrastructure uses is still to be confirmed.
+- **Production mode (integration interface, checkpoint 18 §8).** No Twisted Genetics build-management repository
+  exists among the owner's repositories (checked 2026-12-02), so DSP-Lab offers the interface for it to adopt:
+  - **Turn production mode on or off:** the shared infrastructure creates or removes the flag file
+    `~/.config/twisted-genetics/music-production-mode`, or calls `production_guard.py enter` / `leave`.
+  - **Allow work again:** it calls `permit` only on the owner's instruction.
+  - **Read the state:** `status` gives a JSON summary with exit codes 0, 75 and 77.
+  - **Requests:** `queue` returns them as JSON; `requeue ID` and `drop ID` act on one.
+  - **Exit codes:** 73 means a protected path, 75 retry after production mode ends, 77 waiting for the owner's
+    permission. None of them is a test failure.
+  - **To confirm with the owner:** how the infrastructure actually drives this.
 - **Results.** Results record their commit, a clean-tree flag, the configuration hash and the Python, NumPy and SciPy
   versions. A cloud, local or hybrid run of the same commit can then be compared by outcome digest, never by timing.
 - **Scope.** No DSP-Lab component connects to the repository on its own. Any automation that pushes results is the

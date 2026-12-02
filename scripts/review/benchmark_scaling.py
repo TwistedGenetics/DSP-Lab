@@ -24,6 +24,8 @@ import the task. Each run records the peak resident memory of the parent and of 
 (peak_rss_*_bytes; estimated_peak_total_bytes = parent + workers x largest worker, an upper estimate because the peaks
 need not coincide) and the archive size on disk.
 
+Checkpoint 18 section 8 (revision 3): the owner's permission is required before any worker count runs (exit 77), a
+refused or interrupted benchmark is kept in the guard's queue, and a stop revokes the permission.
 Checkpoint 17 section 7 (revision 2 of this script): every worker count runs under the Music Production Mode guard
 (scripts/local/production_guard.py). The benchmark is refused when production mode is active, and stopped, with nothing
 written, if it becomes active during a run (exit 75). On macOS worker counts are capped at the performance-core count.
@@ -50,7 +52,7 @@ THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VE
 CHILD = ROOT / "scripts" / "review" / "benchmark_child.py"
 sys.path.insert(0, str(ROOT / "scripts" / "local"))
 import production_guard as PG  # noqa: E402
-REVISION = 2
+REVISION = 3
 DEFAULT_WORKERS = (1, 2, 4, 6, 8)
 
 
@@ -65,10 +67,22 @@ def main(argv=None) -> int:
     ap.add_argument("--blas-threads", type=int, default=1)
     ap.add_argument("--out", required=True, type=Path)
     a = ap.parse_args(argv)
+    own_cmd = [sys.executable, str(Path(__file__).resolve()), *(sys.argv[1:] if argv is None else argv)]
+    hits = PG.protected_hits([str(a.out), str(a.archive)])
+    if hits:
+        print(f"refused: protected audio location named: {hits}", file=sys.stderr)
+        return PG.EX_PROTECTED
     st = PG.status()
     if st.active:
-        print("refused: music production mode is active: " + "; ".join(st.reasons), file=sys.stderr)
+        rid = PG.queue_request(own_cmd, os.getcwd(), "refused", "; ".join(st.reasons))
+        print(f"refused: music production mode is active (request {rid} kept in the queue): "
+              + "; ".join(st.reasons), file=sys.stderr)
         return PG.EX_PRODUCTION
+    ok, why = PG.permission()
+    if not ok:
+        rid = PG.queue_request(own_cmd, os.getcwd(), "awaiting_permission", why)
+        print(f"refused: {why} (request {rid} kept in the queue)", file=sys.stderr)
+        return PG.EX_NOPERM
     cap = PG.max_workers()
     if sys.platform == "darwin" and max(a.workers) > cap:
         print(f"refused: worker counts above {cap} (the performance cores of this Mac) are not run on macOS",
@@ -98,11 +112,15 @@ def main(argv=None) -> int:
             continue
         code, tripped, stdout = PG.run_guarded(
             [sys.executable, str(CHILD), str(a.archive), str(w), str(a.limit), a.start_method],
-            env=env, capture=True)
+            env=env, capture=True, record=False)
         if tripped is not None:
-            print(f"music production mode: benchmark {tripped.action}; nothing written. " + "; ".join(tripped.reasons),
-                  file=sys.stderr)
-            return PG.EX_PRODUCTION
+            if tripped.action == "stopped":
+                PG._event("stopped", command=own_cmd, reasons=tripped.reasons)
+            rid = PG.queue_request(own_cmd, os.getcwd(), "interrupted" if tripped.action == "stopped"
+                                   else tripped.action, "; ".join(tripped.reasons))
+            print(f"DSP-Lab guard: benchmark {tripped.action}; nothing written; request {rid} kept in the queue. "
+                  + "; ".join(tripped.reasons), file=sys.stderr)
+            return code
         if code != 0:
             print(stdout, file=sys.stderr)
             return 2
