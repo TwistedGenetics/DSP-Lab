@@ -23,7 +23,9 @@
 | `6c8bd9e` | Windows readiness, round-2 integration record, final comparator sweep, report draft | tooling, documentation |
 | `0cdc61c` | Comparator: remaining sweep findings; sweep script | production tooling |
 | `499e104` | Protected addendum restored; correction record moved to its own report | documentation |
-| next commit | Stage A test made rounding-tolerant (macOS ARM64 finding); final report | test, documentation |
+| `f34f060` | Stage A test made rounding-tolerant (macOS ARM64 finding) | test |
+| `3a62e0b` | CI evidence of run 46786927017 (written by CI) | evidence |
+| final commit | This report completed; full-run record of `499e104` | documentation, evidence |
 
 **Production code changed in this checkpoint** (everything else is reference, research, tests or documentation):
 - `runner/secondary_acceptance.py` (new) and `runner/transfer_cmd.py`;
@@ -120,7 +122,8 @@ No frozen M2.2 source changed; all nine SHA-256 values were re-verified against 
 | Full regression, working tree before the commits (2 CPUs, under load) | **1094 passed, 1 expected failure** (F-M2.2-C1), 7 min 2 s (`results/m2.3/checkpoint/full_test_run_doc16_wt.txt`) |
 | Comparator and gate suites after the follow-up fixes | 144 passed |
 | Reference library at integration | series 57, kernels 381, nonlinear 102, folding 30, independence 3: all passed |
-| CI (three platforms) | see §9 |
+| Full regression on committed head `499e104` (clean tree) | **1645 passed, 1 expected failure**, 7 min 0 s (`results/m2.3/checkpoint/full_test_run_499e104.txt`) |
+| CI, binding: run 46786927017 on `f34f060` | **1645 passed, 1 expected failure on each of linux-x64 (5 min 21 s), macos-arm64 (7 min 12 s) and windows-x64 (9 min 31 s)**; validate-lab 146/146; cross-platform comparison compatible |
 
 ## 8. Failures and open defects
 
@@ -141,7 +144,13 @@ No frozen M2.2 source changed; all nine SHA-256 values were re-verified against 
 
 ## 9. Cross-platform results
 
-To be completed from the CI run on the pushed head: see the end of this report.
+| CI run | Head | Result |
+|---|---|---|
+| 46782532954 (push) | `6c8bd9e` | failure. LAB-BL22-003 failed on all three platforms (protected addendum modified, §8). On macOS ARM64 the Stage A bound test also failed (rounding, §8). validate-lab 146/146 everywhere; comparison compatible (1291 checks, 888 bitwise identical, verdicts identical) |
+| 46784652626 (manual dispatch with evidence) | `257cd70` (addendum restored) | failure on macOS ARM64 only (the Stage A rounding test); linux-x64 and windows-x64 passed; comparison compatible |
+| **46786927017** (push) | **`f34f060`** | **success on all three platforms: 1645 passed, 1 expected failure (F-M2.2-C1) each; validate-lab 146/146 under the default 4.0.0; comparison compatible, with 1291 checks compared, 890 bitwise identical and 401 differing within platform tolerance, case verdicts identical, 0 check-level verdict mismatches.** Evidence `ci-evidence/run-46786927017-f34f060…` (commit `3a62e0b`) |
+
+The two failed runs are kept as evidence in `ci-evidence/`. Neither failure was suppressed: each was diagnosed and corrected as recorded in §8.
 
 ## 10. Performance
 

@@ -1,0 +1,7 @@
+# Full regression on committed head 499e10438fb25f036b892d6faea25f6264c8f9b6 (clean tree), review document 16 checkpoint
+# command: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider tests
+# python 3.13.18, numpy 2.5.3, scipy 1.18.1, linux-x86_64, 2 CPUs
+=========================== short test summary info ============================
+XFAIL tests/negative/test_narrowband_finding.py::test_f_m2_2_c1_strong_echo_in_narrow_band - F-M2.2-C1: narrow-band self-masking in the frozen analyser (configuration 7.0.0); owner decision requested in M2_2_TARGETED_CLOSURE_REPORT.md
+1645 passed, 1 xfailed in 420.64s (0:07:00)
+head 499e10438fb25f036b892d6faea25f6264c8f9b6 clean=0 start 2026-12-02T01:00:08Z end 2026-12-02T01:07:10Z pytest_exit 0
