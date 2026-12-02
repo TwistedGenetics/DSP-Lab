@@ -197,6 +197,21 @@ A reference waveform sampled exactly at a jump takes the **half-jump value** (th
 - Efficiency, confidence interval and measurement accuracy are separate fields.
 - The M1 frequency estimator is **not** changed by this contract. A change needs separate engineering justification.
 
+## C19 Line measurement (M2.3 Stage B; checkpoint 17 §4; adopted with the Stage B pre-registration)
+
+`dsp_lab/analysis/lines.py` (production, integration authority) measures lines at **known observed frequencies**, which are exact rationals in [0, fs/2], folded by Stage A. The normative definition is `docs/M2_3_STAGE_B_PREREGISTRATION.md` §1. In summary:
+
+- **Regressors.** Cosine-phase regressors (C3): interior (cos θ, −sin θ) with c = a + jb; DC and Nyquist one real regressor (C16). θ is reduced exactly (P12). Frame origin n = 0.
+- **Estimator.** Weighted least squares by Householder QR of diag(√w)X, with weights `rectangular` (w = 1) or `hann` (w_n = sin²(π(n + ½)/N)). Rank and condition number come from the singular values of R; iterative refinement is recorded.
+- **Covariance.** The sandwich σ²BBᵀ with B = (XᵀWX)⁻¹XᵀW.
+- **Noise.**
+  - σ̂² from a noise reference (ν = N_ref − 1);
+  - or from the residual with the exact unbiased denominator d = N − 2p + tr(GS) and Satterthwaite ν = d²/(N − 2p + tr((GS)²)), where G = BBᵀ and S = XᵀX. ν is **provisional** (M2.6 round 3).
+- **Detection.** The unknown-phase statistic θ̂ᵢᵀΣᵢᵢ⁻¹θ̂ᵢ against F(kᵢ, ν), with the union bound over the M lines. It is statistical evidence, not an acceptance verdict.
+- **Resolution.** A pair with design correlation ρ > `max_line_correlation` is `not_separately_resolvable`, and its detection is withheld. Identical frequencies must be merged by Stage A before measurement (`BAD_ARGUMENT`).
+- **Model check.** With a noise reference, F = σ̂²_res/σ̂²_ref flags `unmodelled_content_suspected`.
+- **Separation.** lines.py produces measurements only. It never imports `dsp_lab.runner` or `dsp_lab.reference`, and verdicts belong to lab cases and the evaluation layer.
+
 ## Round-2 decisions of the integration authority (review document 16; 2026-12-02)
 
 Questions raised by the M2.4, M2.5 and M2.6 round-2 workstreams (plans §R2.x, §2.9, R2.5):
