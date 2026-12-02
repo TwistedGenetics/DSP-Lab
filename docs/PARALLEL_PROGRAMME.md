@@ -246,7 +246,7 @@ authority worked in the main tree at the same time on:
   - the schema-3 test sweep (66 s) was cut to the baseline run's reports, with the full sweep kept as a recorded command;
   - PyYAML is not a pinned dependency, so the CI-policy test reads the workflow without it;
   - the SB-3 test first used the spent root 20261202 as a fixture seed and now uses a label root;
-  - LAB-LINE-N01 keeps [20261202, 3] as a fixed fixture generator, which is disclosed as not statistical evidence.
+  - LAB-LINE-004 and LAB-LINE-005 keep [20261202, 4] and [20261202, 3] as fixed fixture generators, which is disclosed as not statistical evidence.
 
 **Seeds.** Spent and reserved roots of round 3 are listed in `docs/MATHEMATICAL_CONTRACTS.md`, "Round-3 decisions":
 - spent: M2.6 569177142998195345; M2.3 Stage B study 1716288729057577909;

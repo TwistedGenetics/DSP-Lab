@@ -290,7 +290,7 @@ Questions from the M2.4, M2.5 and M2.6 round-3 reports (plans "Round 3 (checkpoi
   - the twelve M2.5 A1–A10 roots in `docs/M2_5_PREREGISTRATION.md` (M2.4 Q8, M2.5 CQ-R3-8).
 - *Deterministic, no root spent:* M2.4 and M2.5 round 3.
 - *Fixture seeds:*
-  - LAB-LINE-N01 draws its fixture from [20261202, 3]. 20261202 is a spent M2.4 round-2 root, used here as a fixed fixture generator, as in the M2.4 Farrow fixture, and **not as statistical evidence**.
+  - LAB-LINE-004 and LAB-LINE-005 draw their fixtures from [20261202, 4] and [20261202, 3]. 20261202 is a spent M2.4 round-2 root, used here as a fixed fixture generator, as in the M2.4 Farrow fixture, and **not as statistical evidence**.
   - The SB-3 test uses a label root (3476959494557341653).
 
 ## Open items
