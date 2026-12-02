@@ -194,6 +194,7 @@ Their results, wall times and integration commits are recorded in §6 when they 
   - one convergence test rewritten after it was found to contain a tautological assertion;
   - the comparator sweep re-run three times as it found further cases;
   - a protected evidence file (`M2_1_MAINTENANCE_ADDENDUM.md`, in the proposed M2.2 baseline manifest) was modified in `6c8bd9e`. LAB-BL22-003 caught it on the committed head; the file was restored and the record moved.
+  - A Stage A test compared a magnitude bound exactly. macOS ARM64 rounds |e^{0.3j}| differently, and CI run 46782532954 caught it. The test now compares within 4 ε.
 
 **Integration findings.**
 - No agent bypassed hooks or permissions, and no permission was refused in round 2.

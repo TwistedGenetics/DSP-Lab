@@ -22,7 +22,8 @@
 | `0e05617` | M2.2 transition report; contract decisions on round-2 questions; LIM-96/97 corrected, LIM-99/100 | documentation |
 | `6c8bd9e` | Windows readiness, round-2 integration record, final comparator sweep, report draft | tooling, documentation |
 | `0cdc61c` | Comparator: remaining sweep findings; sweep script | production tooling |
-| next commit | Protected addendum restored; correction record moved to its own report | documentation |
+| `499e104` | Protected addendum restored; correction record moved to its own report | documentation |
+| next commit | Stage A test made rounding-tolerant (macOS ARM64 finding); final report | test, documentation |
 
 **Production code changed in this checkpoint** (everything else is reference, research, tests or documentation):
 - `runner/secondary_acceptance.py` (new) and `runner/transfer_cmd.py`;
@@ -132,7 +133,11 @@ No frozen M2.2 source changed; all nine SHA-256 values were re-verified against 
   - LAB-BL22-003 failed on the full run of the committed head (1644 passed, 1 failed, 1 expected failure). The pre-commit run had passed because the test reads committed content, and HEAD was then still `1cef54d`. CI run 46782532954 on `6c8bd9e` ran the same test.
   - Correction: the addendum is restored byte for byte, and the correction record moves to `docs/reports/M2_1_COMPARATOR_CORRECTION.md`.
   - Lesson recorded: full regression runs are made on the committed head, not only on the working tree.
-- **No failure was suppressed and no tolerance widened.**
+- **Platform rounding in a Stage A test (macOS ARM64, CI run 46782532954).**
+  - `test_exact_cancellation_and_bounds` asserted the magnitude bound exactly equal to 2.0. On macOS ARM64, |e^{0.3j}| rounds to 1 − 2⁻⁵³, giving 1.9999999999999998. The code is correct; the test assumed one platform's `hypot` rounding (the LIM-98 class).
+  - The assertion now compares within 4 ε. The exact cancellation itself (sum exactly 0) and every rational fold assertion stay exact, because they are platform-independent.
+  - The other Stage A assertions were reviewed for the same assumption.
+- **No failure was suppressed and no tolerance widened.** The bound comparison above is not a widened measurement tolerance: it corrects a test that demanded bit equality of a platform-dependent rounding.
 
 ## 9. Cross-platform results
 

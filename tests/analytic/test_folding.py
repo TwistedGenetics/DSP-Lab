@@ -143,7 +143,8 @@ def test_exact_cancellation_and_bounds():
     b = P.component(fs - 1000, -c1.conjugate(), "fold")
     (ln,) = P.lines([a, b], fs)
     assert ln.amplitude == 0 and ln.collision and ln.record()["separable_from_one_steady_state"] is False
-    assert ln.bounds() == (0.0, 2.0)
+    lo, hi = ln.bounds()       # |e^{0.3j}| rounds to 1 or to 1 - 2**-53 depending on the platform's hypot (macOS ARM64)
+    assert lo == 0.0 and abs(hi - 2.0) <= 4 * np.finfo(float).eps
     ref = R.predicted_lines([(a.frequency, a.amplitude), (b.frequency, b.amplitude)], fs, n=96)
     assert abs(ref[F(1000)]) <= 1e-12
     assert abs(math.sqrt(abs(a.amplitude) ** 2 + abs(b.amplitude) ** 2) - math.sqrt(2)) < 1e-15
