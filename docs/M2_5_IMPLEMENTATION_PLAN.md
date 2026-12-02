@@ -1468,3 +1468,165 @@ The leakage bound B(k, j) of R3.2 is **not** made a reference function this roun
   - One commit message stated 32 ADAA1 test items instead of 39. It was amended before anything was pushed.
 - **Not changed:** `MATHEMATICAL_CONTRACTS.md`, `errors.py`, configurations, `TEST_INVENTORY.md`, the registers,
   other reference modules, and the round-2 scripts and results. Nothing was pushed.
+
+## Round 4 (checkpoint 18)
+
+Status: **research, pre-registration and specification only.** Authority: independent engineering checkpoint 18, §5
+(`docs/governance/reviews/2026-12-02_18_CONTINUED_ACCELERATED_PARALLEL_DEVELOPMENT.txt`): "Continue research and
+production specification preparation. The mechanism reported for the C2 failure is acknowledged. Preserve the
+original failed outcome. Investigate V1b without retrospectively changing its criterion. Submit the complete A1–A10
+pre-registration package for independent review." Branch `research/m2.5-round4` from `25efbcf`; worktree
+`/home/claude/wt/m2.5-r4`. No production code, lab case or configuration; `reference/nonlinear.py` is unchanged.
+Earlier sections are left as written; R4.6 lists what this round supersedes.
+
+### R4.1 V1b: pre-registered re-check V1b-R1 and competitor K1
+
+- **V1b stays FAILED** (0.616 at f₂ = 6 kHz). Its criterion is not re-evaluated. `round3_sweep_limits.py` and `.json`
+  and the round-2 sweep files are byte-identical (checked by the script before and after the run, and by
+  `tests/analytic/test_m2_5_round4_facts.py`).
+- **Order of work.**
+  1. `bd901ff`: analytic design script (end times, frequencies and phases only; no FFT, no deconvolution).
+  2. `5e490bb`: pre-registration `results/research/m2_5/round4_v1b_r1_preregistration.md`, with the design JSON.
+  3. `f2a948c`: experiment script. The script refuses a dirty tree or a changed pre-registration.
+  4. `00560f3`: result of the one official run (clean tree at `f2a948c`, 2.7 s).
+- **New conditions** (none used in round 3):
+  - G1: f₂ ∈ {4.5, 5.5, 7, 8} kHz × f₁L ∈ {13, 25};
+  - G2: two end-phase scans, (6.5 kHz, 21) and (7.5 kHz, 15), with ns₀ + m, m = 0…7. φ_T moves by 2πf_T/fs per sample
+    while f_T is constant to 4 × 10⁻⁴;
+  - G3: a partial raised-cosine end fade (f_a = 4 kHz, depth r = 0.5 and 0.25).
+  
+  98 flat-band points; 54 discriminate between the conventions (|ln P_mid/P_ns| ≥ ln 1.25, fixed by design before
+  the run).
+- **Reproduction gate R0:** all 60 round-3 S1 rows reproduced with relative difference 0.0.
+
+| Rule (pre-registered) | Measured | Outcome |
+|---|---|---|
+| V1b-R1 (H-mid): every point ρ_mid = measured/P_mid within [1/1.10, 1.10] | 98/98; ρ_mid 0.970–1.040 (G1 0.989–1.033; G2 0.970–1.040; G3 1.013–1.023) | **ESTABLISHED** |
+| K1 (phase-independent amplitude factor): supported iff every G2 spread of ρ_ns ≤ 1.10; refuted iff every spread > 1.25 | spreads 1.99–3.30 (7 of 7 (k, j) scans) | **REFUTED** |
+| S (secondary): exact discrete tail (x/sin x per term) better than midpoint and within ln 1.05 | median \|ln ρ\| 0.0009 vs 0.0217; max 0.0115 | **SUPPORTED** |
+| CQ-R3-5 may be proposed iff V1b-R1 ESTABLISHED and K1 REFUTED | | **may be proposed** |
+| descriptive: the original V1b rule (P_ns, factor 1.5) on the new points | fails at 19 of 98 points; ρ_ns 0.454–1.987 | (no decision) |
+
+- **Interpretation.** The H-END leakage of a sampled sweep follows the end phase at (ns − ½)/fs, not at ns/fs. Within a
+  scan where f_T is fixed and only the end phase moves, measured/P_ns swings by factors 2–3.3, while measured/P_mid
+  stays within 4 %. This excludes an f_T-dependent amplitude factor (K1). The exact tail of the sampled sum (phase at
+  the midpoint, magnitude (Ω/2)/sin(Ω/2) relative to 1/Ω, Ω = 2π(f_T ∓ f)/fs) removes the remaining 2–4 %: the
+  median error falls to 0.09 %.
+- **Proposal for CQ-R3-5 (for the integration authority; not adopted here).** "Analytic models of a truncated
+  sampled sum place the truncation at the midpoint (ns − ½)/fs. Where the model's accuracy must be better than a few
+  percent, each end term carries the exact discrete factor (Ω/2)/sin(Ω/2)." Evidence: V1b-R1, K1 and S above, and the
+  identity test `test_sampled_tail_has_midpoint_phase_and_x_over_sin_x_magnitude` (with an end-time mutant). The
+  C14 half-jump convention is the same statement for a sample on a jump.
+- **Limits.**
+  - G3 tests a partial fade that keeps a scaled end step. The full-fade model S2 (env″ jumps) was not re-examined.
+  - Whether the midpoint convention tightens the C2 model pred₂ (0.853, 0.857) is still not evaluated.
+  - Only the H-END first-order term was tested.
+
+### R4.2 A1–A10 pre-registration package (Revision 2)
+
+- `docs/M2_5_PREREGISTRATION.md` gains "Revision 2 (checkpoint 18)" and a revision log. The round-3 text is kept:
+  11 inline **[Rev. 2: …]** markers were inserted, and deleting them restores the round-3 text exactly (checked).
+- The review index is `docs/M2_5_PREREGISTRATION_PACKAGE.md`.
+- The numbers come from `scripts/research/m2_5/round4_preregistration_package.py` (clean-tree run at `13f5176`,
+  result `0595322`, 7 s).
+- **For every criterion** Revision 2 states: sample size, power, tolerance with derivation, reference independence,
+  mutation coverage, Heritage class and seeds.
+- **Findings** (before any evaluation; R2-2):
+  - (a) the round-3 plans fold no order ≤ K, so M-A1e and M-A1f were unexposable. Plan P3 = (2¹⁴, 1001) is added;
+  - (b) F-NL-02 at A = 1 has c₁ = 0;
+  - (c) 19 + 20 kHz at 192 kHz collides at order 5;
+  - (d) the A3(b) threshold 3.2 is not the Bonferroni quantile (2.995);
+  - (e) A3(c) was untestable and is replaced;
+  - (f) D-NL-05 had no criterion and is assigned to A1(D);
+  - (g) M-A4f is exposed by A4(c), not by A8 (0.075);
+  - (h) M-A6a is assigned to A6(a);
+  - (i) A8: all 12 families pass with probability 0.957 at 0.1 %, but only 0.52 at 0.2 %. Design target 1e-3 per
+    capture;
+  - (n) under the adopted P13 rule every clip and quantiser line is `reference_limited` against its closed form
+    (α_k = 1.6 × 10⁻⁸ for a clip at N = 2¹⁴; up to 1.1 × 10⁻² for the 8-bit quantiser). The proposal is the direct-sum
+    sampled DFT as the binding reference for those lines (CQ-R4-2).
+- **Seeds.** No new root. The twelve reserved roots were re-derived and checked against the checkpoint-18 spent list
+  and the M2.4 reserved roots.
+
+### R4.3 Production interface specification
+
+`docs/M2_5_PRODUCTION_INTERFACE_SPEC.md` (text only). It gives signatures, units, conventions, error codes, statuses
+and record fields for:
+- `analysis/nonlinear_lines.py`, `imd.py`, `static_curve.py`, `nonlinear_character.py` and `antialias_props.py`, on
+  `lines.measure` (revision 1) and `folding` (revision 1);
+- `signals/` signatures;
+- a criterion-to-function map.
+
+### R4.4 Tests
+
+- **Command.** `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q
+  tests/analytic/test_m2_5_round4_facts.py tests/analytic/test_reference_nonlinear_round3.py
+  tests/analytic/test_reference_nonlinear.py tests/analytic/test_reference_independence.py tests/analytic/test_folding.py`.
+- **Result.** 215 passed in 2.9 s: 29 new, 51 + 102 from rounds 2–3, 3 independence, 30 folding. The new file passed
+  on its first run. The full suite was not run.
+- **New tests.** Two are in-file mutation checks:
+  - the "no fold" plan check applied to P3 must fail;
+  - an end term placed at N instead of N − ½ must break the tail identity.
+
+### R4.5 Open contract questions (for the integration authority)
+
+- **CQ-R4-1** (CQ-R3-5). Adopt the midpoint end-time convention, with the optional exact discrete factor (R4.1)?
+  The pre-registered precondition (V1b-R1 ESTABLISHED, K1 REFUTED) is met.
+- **CQ-R4-2.** Under P13, a sampled infinite series makes every kink or jump line `reference_limited` against its
+  closed form. Should the direct-sum sampled DFT of `reference/folding.py` be the binding A1 reference for those
+  lines, with closed form + α_k as the model-level self-check? And is an alias bound α_k a "reference bound" in the
+  sense of P13?
+- **CQ-R4-3.** Add the proposed codes `NONLINEAR_PLAN_INFEASIBLE` and `LEVEL_SWEEP_INSUFFICIENT`, and the statuses
+  `phase_not_meaningful`, `phase_undefined_no_fundamental`, `estimate` and `withheld`, to `errors.py` and the status
+  list at the production authorisation?
+- **CQ-R4-4.** `docs/TEST_INVENTORY.md` was not edited; `test_m2_5_round4_facts.py` needs regeneration of the
+  inventory.
+- **CQ-R4-5.** The A8 design target of 1e-3 false claims per capture: is it acceptable as configuration data
+  (`false_alarm_probability`), with the union bound per capture?
+
+### R4.6 Superseded statements (insertions only)
+
+- **R3.2, the post-hoc note on V1b.** The half-sample diagnostic is now a pre-registered result on new conditions
+  (R4.1). V1b itself stays failed.
+- **R3.8 CQ-R3-5.** Its precondition, a pre-registered re-check, is met (R4.1, CQ-R4-1).
+- **R3.4 and `docs/M2_5_PREREGISTRATION.md` Revision 1.** Completed and corrected by Revision 2 (R4.2). The round-3
+  text is marked, not deleted.
+
+### R4.7 Record of this round
+
+- **Commits** (branch `research/m2.5-round4`):
+  - `bd901ff` design script;
+  - `5e490bb` V1b-R1 pre-registration and design JSON;
+  - `f2a948c` V1b-R1 script;
+  - `00560f3` V1b-R1 result;
+  - `60a57c0`, `88d8a7d` package script and numbers;
+  - `13f5176`, `0595322` reference-limited counts;
+  - `22a76ea` pre-registration Revision 2;
+  - `9b21e30` index, specification, tests;
+  - this plan section.
+- **Environment.** CPython 3.13, NumPy 2.5.3, SciPy 1.18.1, Linux x86_64, shared 2-CPU machine;
+  `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`. Each JSON records interpreter, libraries, platform, commit, dirty flag
+  and command.
+- **Failed or repeated work:**
+  - **Design script.** One development run before its commit, from a dirty tree; that output was deleted. The
+    committed JSON is from a clean-tree run.
+  - **V1b-R1.** One `--r0-only` development run on round-3 configurations (R0 exact), then the single official run.
+    No repeat.
+  - **Package script.**
+    - Development run 1 stopped with a ZeroDivisionError. Cause: F-NL-02 at A = 1 has no fundamental. This was a
+      specification gap, now R2-2(b).
+    - Development run 2 completed, but the bias-for-power bisection returned 0.459 for both power targets. SciPy's
+      noncentral-t cdf returns NaN at large noncentrality; it is now treated as 0.
+    - A third development run (dirty) checked the fix. Then came the clean run `88d8a7d`.
+    - The reference-limited addition was first run on a tree with an uncommitted documentation edit. That run was
+      discarded (identical values) and re-run clean with the edit stashed (`0595322`).
+  - **Pre-registration markers.** The first insertion attempt aborted on an anchor assertion before writing anything.
+  - **Revision 2 commit.** Amended once to make two sentences precise (the tanh reference-limited lines; the A2
+    capture count) before any later commit. Nothing was pushed.
+- **Not changed:**
+  - `MATHEMATICAL_CONTRACTS.md`, `errors.py`, configurations, `TEST_INVENTORY.md`, `LIMITATIONS_REGISTER.md`;
+  - `analysis/*`, `runner/*`, `signals/*`, `reference/*`;
+  - every earlier result file (round 1 to round 3, byte-identical);
+  - `ci-evidence/`, `results/m2.2/`, `docs/reports/`, `docs/governance/`.
+
+  No tag was created and nothing was pushed.
