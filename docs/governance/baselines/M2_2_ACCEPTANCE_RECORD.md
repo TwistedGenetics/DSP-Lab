@@ -1,0 +1,99 @@
+# M2.2 bounded engineering acceptance record (prepared for owner approval)
+
+**Status: PREPARED, NOT ACCEPTED.** Checkpoint 18 §1 recommends formal bounded engineering acceptance of baseline
+revision 2, subject to final manifest integrity verification and owner approval. The verification is complete (§3).
+**Acceptance takes effect only when the owner completes §6.** Until then:
+- the manifest stays `"status": "proposed"` with `"accepted_by": null`;
+- no tag exists.
+
+The manifest itself is never edited. Acceptance is recorded here, against its SHA-256.
+
+## 1. What would be accepted
+
+| Item | Value |
+|---|---|
+| Baseline | `DSP-LAB-M2.2-BASELINE`, revision 2 |
+| Baseline commit | `24f0de92deacfdaada02533f63b147bdf906277d` (tree `1ec977f5…`) |
+| Manifest | `docs/governance/baselines/M2_2_BASELINE_MANIFEST.proposed-r2.json`, SHA-256 `0e61ac9231c417dd7a1998f3359c98b416a22c13dd593bc8c10e7dd7b0b85d5d` |
+| Implementation | `f34f0605…`; `src/` tree `10b05e75…`, identical to the baseline commit's |
+| Validation evidence | CI run 46786927017 (`3a62e0b`): Linux x64, macOS ARM64 and Windows x64 each 1645 passed and 1 strict xfail; validate-lab 146/146 PASS, 1291 checks; comparator compatible. Independently confirmed at checkpoints 17 and 18. CI run 46881590286 (`f820fa8`) confirms the same at the current head |
+| Statistical evidence | held-out `results/m2.2/cycle3/heldout.json`, 14/14 criteria PASS, root 6811335227627918038, freeze `adfe0c2`; **not rerun** |
+| Method | `impulse.secondary-paths` revision 3, frozen at `adfe0c2`, with the 9 frozen source hashes |
+| Configuration | default **4.0.0** unchanged; **7.0.0** remains a candidate, **not promoted** |
+| Gate enforcement | production measurement-validity gate across the Python API, CLI, reporting and evidence comparison; demonstration 14/14 (`results/m2.2/acceptance/gate_enforcement_demonstration.json`) |
+
+## 2. Bounds of the acceptance
+
+This is a **bounded engineering acceptance** of a laboratory development baseline. It is not:
+- a product measurement baseline (OWNER-011);
+- a release;
+- a certification;
+- an approval of configuration 7.0.0.
+
+The bounds are:
+- **F-M2.2-C1 (LIM-95)** stays **open and scope-restricted**: narrow-band self-masking below a 2.5 kHz upper valid
+  frequency. The strict expected failure is retained.
+- **Minimum validated upper frequency: 2.5 kHz** for deconvolved measurements. Below it the gate reports
+  `OUTSIDE_VALIDATED_BANDWIDTH` and withholds every secondary-path claim (`MIN_VALIDATED_UPPER_HZ = 2500.0`).
+- **Inherited limitations stay in force:** LIM-73…100, which include:
+  - LIM-99: the overall display of measurement-only reports; schema 3 is proposed;
+  - LIM-100: enforcement is architectural.
+- **Preserved, not superseded in substance:** revision 1 (`92e0fff`, manifest SHA-256 `8f4e8751…`) and all historical
+  evidence.
+
+## 3. Final manifest integrity verification (checkpoint 18 condition)
+
+Record: `results/m2.2/acceptance/manifest_integrity_r2.json`, produced on a clean tree at `cc05994` by
+`scripts/review/m2_2_acceptance_integrity.py`. The script verifies from git objects only; nothing was regenerated,
+rerun or modified.
+
+| Check | Result |
+|---|---|
+| I-1 manifest SHA-256 equals the published value; unchanged since it was added (`d3dd401`) | holds |
+| I-2 baseline commit, tree and `src/` tree; implementation `src/` tree identical | holds |
+| I-3 all 1302 evidence files, at the baseline commit **and** at HEAD (LF-normalised SHA-256) | holds, 0 mismatches |
+| I-4 22 retained fixtures and 10 gate-enforcement files, at both commits | holds |
+| I-5 the 9 frozen M2.2 sources match `FROZEN.json` at both commits | holds |
+| I-6 held-out result: same file as revision 1, at both commits, 14/14 PASS | holds |
+| I-7 revision 1 manifest byte-identical | holds |
+| I-8 CI evidence commit holds the run; each platform 146/146 PASS with the recorded verdicts | holds |
+| I-9 configurations 1.0.0–7.0.0 at their recorded hashes; default 4.0.0 | holds |
+| I-10 gate demonstration 14/14 on a clean tree; 2.5 kHz restriction in the gate; strict xfail retained; LIM-95 open | holds |
+| I-11 tag `m2.2-baseline` absent locally and on the remote | holds |
+
+**All 11 checks hold.**
+
+## 4. What acceptance would and would not change
+
+- **On approval:**
+  - this record is completed (§6) in a new commit;
+  - the owner may create the tag `m2.2-baseline` at `24f0de9`. Tag creation is an owner action, and this session
+    never pushes tags.
+- **Unchanged by acceptance:**
+  - the manifest files (r1, r2);
+  - the evidence;
+  - the default configuration 4.0.0;
+  - the candidate status of 7.0.0;
+  - F-M2.2-C1 and its restriction;
+  - `main`, which receives no merge.
+- **Later changes:** any later change to the frozen M2.2 sources, the enforcement files or the evidence roots would
+  need a new baseline revision. The r1 and r2 baseline tests fail on such a change.
+
+## 5. Reviews
+
+| Step | By | Reference |
+|---|---|---|
+| Regenerated baseline submitted | Claude (implementation) | checkpoint 17 report (`713eded`) |
+| Independent review; acceptance recommended subject to integrity verification and owner approval | ChatGPT (independent engineering authority) | checkpoint 18 (`docs/governance/reviews/2026-12-02_18_…`, SHA-256 615ecde5…) |
+| Final manifest integrity verification | Claude | §3 (`fd2cc08`) |
+| **Owner approval** | **owner** | §6 |
+
+## 6. Owner decision (to be completed by the owner)
+
+| Field | Entry |
+|---|---|
+| Decision | ☐ Accept as bounded engineering baseline ☐ Do not accept ☐ Accept with conditions: … |
+| Conditions or notes | |
+| Owner | |
+| Date (UTC) | |
+| Tag `m2.2-baseline` at `24f0de9` | ☐ create (owner) ☐ do not create |
