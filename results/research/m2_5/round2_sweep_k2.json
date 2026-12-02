@@ -692,8 +692,8 @@
   "environment": {
     "command": "python scripts/research/m2_5/round2_sweep_k2.py",
     "git_branch": "research/m2.5-round2",
-    "git_commit": "1cef54d69d8ca3f67a87126763c701257e0852f3",
-    "git_worktree_dirty": true,
+    "git_commit": "7c2fcbcae80830595b49a3bfb4da180d7e5ae6c2",
+    "git_worktree_dirty": false,
     "implementation": "CPython",
     "imports_dsp_lab_analysis": false,
     "machine": "x86_64",
@@ -731,5 +731,5 @@
     "run 1: C1 failed (generalised procedure vs V4 4.8e-11 > 1e-12) because the procedure evaluated the polynomial by Horner's rule while V4 uses explicit powers; the procedure was corrected to V4's operation order, which its docstring already claimed; C1's threshold was not changed",
     "run 1: C2 failed (diagonal 1.25e-6, cosine-type order 4); the threshold was not changed; E5 was added afterwards as a labelled post-hoc check"
   ],
-  "runtime_s": 15.749
+  "runtime_s": 17.038
 }
