@@ -61,6 +61,7 @@ from typing import Any, Iterable, Sequence
 import numpy as np
 
 from dsp_lab.reference.convergence import ReferenceNotConverged
+from dsp_lab.reference.convergence import record as _convergence_record
 
 __all__ = [
     "EXACT", "CERTIFIED_BOUND", "CONVERGED_WITH_RECORD", "WEIGHT_NAMES", "BH4_COEFFICIENTS",
@@ -1044,3 +1045,724 @@ def efficiency_ratio(n: int, fs: Any, freqs: Sequence[Any], weights: Any, *,
         return np.diag(V) / np.diag(crb(n, fs, freqs, 1.0))
     return np.diag(frequency_fit_covariance(n, fs, freqs, weights, 1.0, amplitudes)) / np.diag(
         crb(n, fs, freqs, 1.0, amplitudes=amplitudes))
+
+
+# =============================================================================================== round 4 (checkpoint 18)
+# Additions of M2.6 round 4 (checkpoint 18 section 6). Every existing signature and behaviour above is unchanged.
+# Derivations are in docs/M2_6_IMPLEMENTATION_PLAN.md, "Round 4 (checkpoint 18)", and are verified in
+# tests/analytic/test_reference_estimators_round4.py by brute-force N x N computation and Monte Carlo.
+
+# Largest worst-case |bias| / standard deviation of a coefficient for which a nominal 95 % two-sided normal interval
+# stays within 0.005 of nominal: coverage Phi(z - delta) - Phi(-z - delta) is 0.94541 at delta = 0.20 and 0.94493 at
+# delta = 0.21 (computed in the tests). Used by ``select_weighting``.
+MAX_BIAS_RATIO = 0.2
+
+# Smallest observed SNR rho_hat = |c_hat| / s at which the nominal 95 % delta-method interval for arg c is declared
+# valid. Exact coverage (``phase_interval_coverage``, grid step 0.01 in rho): 0.5934 at rho = 0, 0.8270 at 1, 0.9334
+# at 3, 0.9441 at 5; it rises monotonically towards 0.95 from below (0.9485 at rho = 10) and is within 0.95 +- 0.005
+# for every true rho >= 5.44. 5.5 is 5.44 rounded up. Re-derived in the tests and in
+# scripts/research/m2_6/round4_statistics.py.
+PHASE_DELTA_MIN_SNR = 5.5
+
+# The same for the arcsin phase interval arg c_hat +- arcsin(z s/|c_hat|) (whole circle for |c_hat| <= z s): exact
+# coverage 0.9017 at rho = 0, rising monotonically to 0.95 from below; within 0.95 +- 0.005 for every true rho >= 1.02
+# (grid step 0.01). 1.1 is 1.02 rounded up. Derived in round4_statistics.py and re-derived in the tests.
+PHASE_ARCSIN_MIN_SNR = 1.1
+
+WEIGHTING_CANDIDATES = ("rectangular", ("tukey", {"alpha": Fraction(1, 4)}), ("tukey", {"alpha": Fraction(1, 2)}),
+                        "hann", ("kaiser", {"beta": 8.0}), "blackman_harris4")
+
+__all__ += [
+    "MAX_BIAS_RATIO", "PHASE_DELTA_MIN_SNR", "PHASE_ARCSIN_MIN_SNR", "WEIGHTING_CANDIDATES",
+    "ar1_autocovariance", "ar1_psd", "wls_covariance_coloured", "SegmentReferenceLaw", "segment_reference_law",
+    "AugmentedResidual", "augmented_residual_basis", "augmented_residual_sum_of_squares",
+    "interval_coverage_form", "imhof_cdf", "phase_interval_coverage", "PhaseInterval", "phase_ci",
+    "WeightingDecision", "select_weighting", "DetectionProbability", "detection_probability",
+]
+
+
+def _estimator_matrix(n: int, fs: Any, freqs: Sequence[Any], weights: Any) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """(X, w, B) with B = M^-1 X'W the p x N WLS estimator matrix (theta_hat = B x), after the identifiability checks.
+
+    Units: dimensionless. Convention: module conventions (design_matrix, weights). Exactness: exact phases; float64
+    solve with relative error <= about 8 p kappa(M) eps.
+    """
+    n = _check_n(n)
+    cols = _columns(fs, freqs)
+    spec = _resolve_weights(weights, n)
+    M = _gram(n, cols, spec, 1, "closed_form")
+    _check_identifiable(M, int(np.count_nonzero(spec.values)), 1e-6)
+    X = design_matrix(n, fs, freqs)
+    w = spec.values
+    B = np.linalg.solve(M, (X * w[:, None]).T)
+    return X, w, B
+
+
+def _line_indices(fs: Any, freqs: Sequence[Any], line: int) -> list[int]:
+    lay = coefficient_layout(fs, freqs)
+    idx = [k for k, (ln, _) in enumerate(lay) if ln == line]
+    if not idx:
+        raise ValueError(f"line {line} is not in the model (0 .. {lay[-1][0]})")
+    return idx
+
+
+# ----------------------------------------------------------------------------------------------- coloured noise
+def ar1_autocovariance(n_lags: int, phi: float, innovation_variance: float = 1.0) -> np.ndarray:
+    """Autocovariance r[k] = s_u^2 phi^k / (1 - phi^2), k = 0 .. n_lags - 1, of the stationary AR(1) process
+    e[n] = phi e[n-1] + u[n], u white with variance s_u^2 (``innovation_variance``), |phi| < 1.
+
+    Units: (signal units)^2; lags in samples. Convention: stationary start (Var e = r[0] at every n). Exactness: exact
+    closed form; float64 powers, relative error <= about k ulp at lag k.
+    """
+    n_lags = _check_n(n_lags)
+    phi = float(phi)
+    if not -1.0 < phi < 1.0:
+        raise ValueError("AR(1) needs |phi| < 1 for stationarity")
+    if not innovation_variance > 0:
+        raise ValueError("innovation_variance must be > 0")
+    k = np.arange(n_lags, dtype=np.float64)
+    return float(innovation_variance) / (1.0 - phi * phi) * np.power(phi, k)
+
+
+def ar1_psd(nu: Any, phi: float, innovation_variance: float = 1.0) -> np.ndarray:
+    """Two-sided power spectral density of the AR(1) process per unit normalised frequency:
+    S(nu) = s_u^2 / (1 - 2 phi cos(2 pi nu) + phi^2), so that int_{-1/2}^{1/2} S(nu) d nu = r[0] (the mean PSD equals the
+    variance).
+
+    Units: (signal units)^2 per cycle/sample; nu in cycles per sample. Convention: as ``ar1_autocovariance``.
+    Exactness: exact closed form; float64 evaluation (a few ulp relative).
+    """
+    phi = float(phi)
+    if not -1.0 < phi < 1.0:
+        raise ValueError("AR(1) needs |phi| < 1 for stationarity")
+    nu = np.asarray(nu, dtype=np.float64)
+    return float(innovation_variance) / (1.0 - 2.0 * phi * np.cos(2.0 * math.pi * nu) + phi * phi)
+
+
+def _check_autocovariance(r: Any, needed: int) -> np.ndarray:
+    r = np.asarray(r, dtype=np.float64)
+    if r.ndim != 1 or r.size < needed:
+        raise ValueError(f"autocovariance must be a 1-D array of at least {needed} lags (0 .. {needed - 1})")
+    if not np.all(np.isfinite(r)) or not r[0] > 0 or np.any(np.abs(r) > r[0] * (1.0 + 1e-12)):
+        raise ValueError("autocovariance must be finite with r[0] > 0 and |r[k]| <= r[0]")
+    return r
+
+
+def _lagged_apply(r: np.ndarray, Y: np.ndarray, offset: int = 0, block: int = 256) -> np.ndarray:
+    """C Y with C[n, m] = r[|n - m - offset|]: the cross-covariance of two length-N stretches of a stationary process
+    whose starts differ by ``offset`` samples (offset 0: the Toeplitz covariance), by blocked direct summation.
+
+    Units: those of r times Y. Convention: as written. Exactness: exact formula; float64 dot products (relative error
+    <= about N eps).
+    """
+    n = Y.shape[0]
+    j = np.arange(n, dtype=np.int64)
+    out = np.empty((n, Y.shape[1]), dtype=np.float64)
+    for s in range(0, n, block):
+        i = np.arange(s, min(n, s + block), dtype=np.int64)
+        lag = np.abs(i[:, None] - j[None, :] - offset)
+        out[s:s + i.size] = r[lag] @ Y
+    return out
+
+
+def wls_covariance_coloured(n: int, fs: Any, freqs: Sequence[Any], weights: Any, autocovariance: Any) -> np.ndarray:
+    """Exact covariance of the WLS coefficients in stationary Gaussian noise of any covariance:
+    Cov(theta_hat) = B C B' with B = M^-1 X'W and C[n, m] = r[|n - m|], r = ``autocovariance`` (lags 0 .. N-1).
+
+    In white noise (r = sigma^2 delta) it equals ``wls_covariance``. For an interior line well inside (0, fs/2) and N
+    large, the diagonal tends to the white-noise value times S(nu_line)/r[0] (the PSD at the line over the mean PSD),
+    smoothed by the weighting's spectral window |W(nu)|^2: a PSD that varies across the main lobe breaks that limit.
+
+    Units: autocovariance in (signal units)^2; result in (signal units)^2, rows and columns in ``coefficient_layout``
+    order. Convention: module conventions; r must be a valid (positive semidefinite) autocovariance, which is not
+    checked beyond r[0] > 0 and |r[k]| <= r[0]. Exactness: exact formula; float64 evaluation by direct summation,
+    relative error <= about (N + 8 p kappa(M)) eps.
+    """
+    n = _check_n(n)
+    r = _check_autocovariance(autocovariance, n)
+    _, _, B = _estimator_matrix(n, fs, freqs, weights)
+    V = B @ _lagged_apply(r, B.T, 0)
+    return 0.5 * (V + V.T)
+
+
+@dataclass(frozen=True)
+class SegmentReferenceLaw:
+    """Exact first two moments of the per-line noise-reference estimator s^2 = (1/(k K)) sum_{s=1..K} |theta_s|^2,
+    where theta_s = B_I e_s is the WLS estimate of line I's k coefficients from the s-th length-N segment of a
+    noise-only capture (same N, frequencies and weights as the measurement).
+
+    ``mean`` = tr(Gamma_0)/k (Gamma_0 = B_I C B_I', the exact covariance block of the line in the measurement);
+    ``variance`` = (2/(kK)^2) sum_{s,t} ||Gamma_{t-s}||_F^2 including the correlation between segments;
+    ``satterthwaite_dof`` = 2 mean^2 / variance; ``nominal_dof`` = k K (exact when Gamma_0 is isotropic and the
+    segments are independent); ``anisotropy`` = lambda_max/lambda_min(Gamma_0) - 1 (0 for k = 1);
+    ``adjacent_correlation`` = the largest canonical correlation between the estimates of adjacent segments.
+
+    Units: mean in (signal units)^2, variance in (signal units)^4. Convention: stationary Gaussian noise; segments
+    start every ``stride`` samples. Exactness: exact moments (float64 evaluation); the chi^2 law with
+    ``satterthwaite_dof`` is a two-moment approximation.
+    """
+
+    line: int
+    k: int
+    n_segments: int
+    stride: int
+    mean: float
+    variance: float
+    satterthwaite_dof: float
+    nominal_dof: int
+    anisotropy: float
+    adjacent_correlation: float
+    block: np.ndarray
+
+
+def _segment_cross_blocks(r: np.ndarray, BI: np.ndarray, n_segments: int, stride: int) -> list[np.ndarray]:
+    """Gamma_D = Cov(theta_s, theta_{s+D}) = B_I C_D B_I' for D = 0 .. K-1, C_D[n, m] = r[|n - m - D stride|].
+
+    Units: (signal units)^2. Convention: as ``SegmentReferenceLaw``. Exactness: exact formula, float64 sums.
+    """
+    return [BI @ _lagged_apply(r, BI.T, -D * stride) for D in range(n_segments)]
+
+
+def segment_reference_law(n: int, fs: Any, freqs: Sequence[Any], weights: Any, autocovariance: Any,
+                          n_segments: int, line: int, *, stride: int | None = None) -> SegmentReferenceLaw:
+    """Law (exact mean and variance, Satterthwaite dof) of the per-frequency noise reference obtained by applying the
+    measurement's own WLS estimator to K segments of a noise-only capture (proposal for C6 in coloured noise).
+
+    The estimator targets Gamma_0 = B_I C B_I', the exact covariance of the line's coefficients in the measurement, for
+    any stationary PSD: no smoothness of the PSD across the weighting's main lobe is assumed. Its dof fall below k K
+    when the 2 x 2 block is anisotropic (near DC or Nyquist, close lines) or when the segments are correlated
+    (correlation time not small against the stride); both are reported.
+
+    Units: autocovariance in (signal units)^2 with at least (K - 1) stride + N lags; stride in samples (default N,
+    contiguous segments). Convention: module conventions; stationary Gaussian noise. Exactness: exact moments;
+    float64 evaluation (relative error <= about (N + 8 p kappa(M)) eps).
+    """
+    n = _check_n(n)
+    K = _check_n(n_segments)
+    S = n if stride is None else int(stride)
+    if S < n:
+        raise ValueError("stride must be >= n (non-overlapping segments)")
+    r = _check_autocovariance(autocovariance, (K - 1) * S + n)
+    _, _, B = _estimator_matrix(n, fs, freqs, weights)
+    I = _line_indices(fs, freqs, line)
+    k = len(I)
+    G = _segment_cross_blocks(r, B[I, :], K, S)
+    G0 = 0.5 * (G[0] + G[0].T)
+    mean = float(np.trace(G0)) / k
+    tot = K * float(np.sum(G0 * G0))
+    for D in range(1, K):
+        tot += 2.0 * (K - D) * float(np.sum(G[D] * G[D]))
+    var = 2.0 * tot / float(k * K) ** 2
+    ev = np.linalg.eigvalsh(G0)
+    aniso = float(ev[-1] / ev[0] - 1.0) if k > 1 else 0.0
+    adj = _canonical_correlation(np.block([[G0, G[1]], [G[1].T, G0]]), list(range(k)), list(range(k, 2 * k))) \
+        if K > 1 else 0.0
+    return SegmentReferenceLaw(line, k, K, S, mean, var, 2.0 * mean * mean / var, k * K, aniso, adj, G0)
+
+
+# ----------------------------------------------------------------------------------------------- exact residual
+@dataclass(frozen=True)
+class AugmentedResidual:
+    """Orthonormal basis Q (N x rank) of col[X, WX] and the dof N - rank of the augmented residual r_a = (I - QQ')x.
+
+    For a complete model in white Gaussian noise: r_a'r_a / sigma^2 ~ chi^2_{N - rank} exactly, and r_a is independent
+    of theta_hat for any weights, because the rows of B = M^-1 X'W lie in col(WX), so B (I - QQ') = 0.
+
+    Units: dimensionless. Convention: module conventions. Exactness: exact law; numerical rank from the singular
+    values of the column-normalised [X, WX] (``singular_values``; ``gap`` = smallest kept / largest dropped, inf when
+    none is dropped).
+    """
+
+    n: int
+    p: int
+    rank: int
+    dof: int
+    singular_values: tuple[float, ...]
+    gap: float
+    basis: np.ndarray
+
+
+def _augmented_matrix(X: np.ndarray, w: np.ndarray) -> np.ndarray:
+    """U = [X, WX] (N x 2p).
+
+    Units: dimensionless. Convention: W = diag(w). Exactness: exact products in float64.
+    """
+    return np.hstack([X, X * w[:, None]])
+
+
+def augmented_residual_basis(n: int, fs: Any, freqs: Sequence[Any], weights: Any, *, rank_rtol: float = 1e-9
+                             ) -> AugmentedResidual:
+    """The exact residual projection of the WLS line fit (checkpoint-17 open item; LIM-101): project x onto the
+    orthogonal complement of U = [X, WX].
+
+    Rank: the number of singular values of the column-normalised U above ``rank_rtol`` times the largest. The decision
+    must be clear: a kept or dropped value within a factor 1000 of the threshold raises ``ReferenceNotConverged``
+    (the rank, hence the dof, would be ambiguous in float64). Rectangular weights give rank p; tapered weights give 2p
+    for lines in general position (fewer when W maps a column into col X, e.g. 0/1 weights).
+
+    Units: dimensionless. Convention: module conventions. Exactness: exact law (chi^2_{N - rank}, independent of
+    theta_hat); float64 SVD, projector error <= about N eps / (smallest kept singular value).
+    """
+    X, w, _ = _estimator_matrix(n, fs, freqs, weights)
+    n, p = X.shape
+    U = _augmented_matrix(X, w)
+    Us = U / np.linalg.norm(U, axis=0)
+    Q, s, _ = np.linalg.svd(Us, full_matrices=False)
+    thr = float(rank_rtol) * float(s[0])
+    rank = int(np.count_nonzero(s > thr))
+    kept, dropped = float(s[rank - 1]), (float(s[rank]) if rank < s.size else 0.0)
+    if kept < 1e3 * thr or dropped > 1e-3 * thr:
+        raise ReferenceNotConverged(
+            f"REFERENCE_NOT_CONVERGED: rank of [X, WX] ambiguous in float64 (smallest kept {kept:.3g}, largest dropped "
+            f"{dropped:.3g}, threshold {thr:.3g})")
+    if rank >= n:
+        raise ValueError(f"rank [X, WX] = {rank} >= N = {n}: no augmented residual degrees of freedom")
+    gap = math.inf if dropped == 0.0 else kept / dropped
+    return AugmentedResidual(n, p, rank, n - rank, tuple(float(v) for v in s), gap, Q[:, :rank].copy())
+
+
+def augmented_residual_sum_of_squares(x: Any, n: int, fs: Any, freqs: Sequence[Any], weights: Any
+                                      ) -> tuple[float, int]:
+    """(r_a'r_a, N - rank) with r_a = (I - QQ')x, Q from ``augmented_residual_basis``. sigma_hat^2 = r_a'r_a/(N - rank)
+    is unbiased, chi^2_{N - rank} distributed and independent of theta_hat (complete model, white Gaussian noise).
+
+    Units: x in signal units; the sum in (signal units)^2. Convention: module conventions. Exactness: exact law;
+    float64 projection (error <= about N eps |x|^2 / smallest kept singular value).
+    """
+    aug = augmented_residual_basis(n, fs, freqs, weights)
+    x = np.asarray(x, dtype=np.float64)
+    if x.shape != (aug.n,):
+        raise ValueError(f"x must have shape ({aug.n},)")
+    ra = x - aug.basis @ (aug.basis.T @ x)
+    return math.fsum((ra * ra).tolist()), aug.dof
+
+
+def _residual_operator(X: np.ndarray, w: np.ndarray, B: np.ndarray, residual: str, n: int, fs: Any,
+                       freqs: Sequence[Any], weights: Any) -> tuple[np.ndarray, float]:
+    """(R, D): sigma_hat^2 = e'Re / D. ``unweighted``: R = (I - XB)'(I - XB), D = tr R = d (round 3). ``augmented``:
+    R = I - QQ', D = N - rank.
+
+    Units: dimensionless. Convention: complete model. Exactness: exact identities; float64.
+    """
+    if residual == "unweighted":
+        P = np.eye(X.shape[0]) - X @ B
+        R = P.T @ P
+        return R, float(np.trace(R))
+    if residual == "augmented":
+        aug = augmented_residual_basis(n, fs, freqs, weights)
+        return np.eye(X.shape[0]) - aug.basis @ aug.basis.T, float(aug.dof)
+    raise ValueError("residual must be 'unweighted' or 'augmented'")
+
+
+def interval_coverage_form(n: int, fs: Any, freqs: Sequence[Any], weights: Any, coefficients: Sequence[int],
+                           critical_value: float, *, residual: str = "unweighted") -> np.ndarray:
+    """Eigenvalues lambda_j of the N x N symmetric matrix A = K'V^-1 K - (k c / D) R, such that the residual-based
+    region {theta : (theta_hat - theta)_I' (sigma_hat^2 V)^-1 (theta_hat - theta)_I <= k c} covers exactly when
+    e'Ae <= 0, with e ~ N(0, I) the standardised noise. Coverage = P(sum_j lambda_j chi^2_1 <= 0) (``imhof_cdf``),
+    exactly, **including the dependence between theta_hat and the residual** and with no Satterthwaite step.
+
+    K = B_I (rows of the estimator matrix for the k coefficients I), V = K K'; sigma_hat^2 = e'Re/D from
+    ``residual`` = ``unweighted`` (r'r/d, the C19 residual mode) or ``augmented`` (r_a'r_a/(N - rank)). For a t
+    interval on one coefficient pass k = 1 and c = t_q^2; for the F region c = F_q(k, dof).
+
+    Units: dimensionless. Convention: complete model, white Gaussian noise, known frequencies. Exactness: exact
+    representation; float64 eigenvalues (absolute error <= about N eps max|lambda|).
+    """
+    X, w, B = _estimator_matrix(n, fs, freqs, weights)
+    I = [int(i) for i in coefficients]
+    if not I or len(set(I)) != len(I) or min(I) < 0 or max(I) >= B.shape[0]:
+        raise ValueError("coefficients must be distinct indices into coefficient_layout")
+    if not critical_value > 0:
+        raise ValueError("critical_value must be > 0")
+    K = B[I, :]
+    V = K @ K.T
+    R, D = _residual_operator(X, w, B, residual, int(n), fs, freqs, weights)
+    A = K.T @ np.linalg.solve(V, K) - (len(I) * float(critical_value) / D) * R
+    return np.linalg.eigvalsh(0.5 * (A + A.T))
+
+
+def _imhof_integrand(u: np.ndarray, lam: np.ndarray, x: float) -> np.ndarray:
+    """sin(theta(u)) / (u rho(u)) with theta = (1/2) sum atan(lambda_j u) - x u / 2 and rho = prod (1 + lambda_j^2
+    u^2)^(1/4) (Imhof 1961, eq. 3.2), finite as u -> 0.
+
+    Units: dimensionless. Convention: as written. Exactness: float64 (log-sum for rho).
+    """
+    lu = np.outer(u, lam)
+    th = 0.5 * np.sum(np.arctan(lu), axis=1) - 0.5 * x * u
+    lr = 0.25 * np.sum(np.log1p(lu * lu), axis=1)
+    return np.sin(th) / u * np.exp(-lr)
+
+
+def imhof_cdf(eigenvalues: Any, x: float = 0.0, *, declared_accuracy: float = 1e-10) -> tuple[float, Any]:
+    """P(sum_j lambda_j Z_j^2 <= x), Z_j iid N(0, 1), for any real (also indefinite) lambda_j, by Imhof's inversion
+    P = 1/2 - (1/pi) int_0^inf sin(theta(u)) / (u rho(u)) du (Imhof 1961, Biometrika 48:419-426).
+
+    Truncation at U with the a-priori tail bound |int_U^inf| <= (2/m) U^(-m/2) prod |lambda_j|^(-1/2) (m non-zero
+    lambda_j; Imhof 1961 section 3), chosen <= declared_accuracy/10. [0, U] is split into doubling panels from
+    u_0 = 1/(64 max|lambda|), each integrated by Gauss-Legendre with 16, 32 and 64 nodes; the integrand is analytic, so
+    the record is accepted when the last successive difference plus the tail bound is <= declared_accuracy. For
+    x != 0 panels are further split to at most one period 4 pi/|x| of the oscillating term; more than 20000 panels
+    (few eigenvalues, x far from 0) raise ``ReferenceNotConverged``.
+
+    Returns (value, ConvergenceRecord). Raises ``ReferenceNotConverged`` when the record is not accepted.
+
+    Units: dimensionless. Convention: as written. Exactness: converged_with_record (quadrature) with a certified
+    truncation bound; float64.
+    """
+    lam = np.asarray(eigenvalues, dtype=np.float64).ravel()
+    if not np.all(np.isfinite(lam)):
+        raise ValueError("eigenvalues must be finite")
+    amax = float(np.max(np.abs(lam))) if lam.size else 0.0
+    lam = lam[np.abs(lam) > 1e-14 * amax] if amax > 0 else lam[:0]
+    m = lam.size
+    if m == 0:
+        return (1.0 if x >= 0 else 0.0), None
+    if m < 3:
+        raise ValueError("imhof_cdf needs at least 3 non-zero eigenvalues (slow tail decay otherwise)")
+    tol = float(declared_accuracy)
+    log_c = math.log(2.0 / m) - 0.5 * float(np.sum(np.log(np.abs(lam))))
+    log_u = (2.0 / m) * (log_c - math.log(tol / 10.0))
+    U = math.exp(log_u)
+    tail = math.exp(log_c - 0.5 * m * log_u)
+    u0 = 1.0 / (64.0 * amax)
+    edges = [0.0, u0]
+    while edges[-1] < U:
+        edges.append(2.0 * edges[-1])
+    if x != 0.0:                       # at most one period 4 pi/|x| of the -x u/2 phase term per panel
+        wmax = 4.0 * math.pi / abs(float(x))
+        fine = [edges[0]]
+        for e in edges[1:]:
+            k = max(1, math.ceil((e - fine[-1]) / wmax))
+            fine.extend(fine[-1] + (e - fine[-1]) * np.arange(1, k + 1) / k)
+        edges = fine
+    if len(edges) > 20001:
+        raise ReferenceNotConverged(f"REFERENCE_NOT_CONVERGED: Imhof truncation U = {U:.3g} needs {len(edges) - 1} "
+                                    "panels (> 20000): too few eigenvalues for this x and declared accuracy")
+    a, b = np.array(edges[:-1]), np.array(edges[1:])
+    vals = []
+    for npts in (16, 32, 64):
+        t, wq = np.polynomial.legendre.leggauss(npts)
+        u = (0.5 * (b - a)[:, None] * t[None, :] + 0.5 * (a + b)[:, None]).ravel()
+        ww = (0.5 * (b - a)[:, None] * wq[None, :]).ravel()
+        vals.append(0.5 - math.fsum((ww * _imhof_integrand(u, lam, float(x))).tolist()) / math.pi)
+    rec = _convergence_record("imhof_cdf", "analytic", "points", [16, 32, 64], vals, max(tol - tail, tol / 10.0))
+    if not rec.accepted:
+        raise ReferenceNotConverged("REFERENCE_NOT_CONVERGED: Imhof quadrature did not converge: "
+                                    + "; ".join(rec.reasons), rec)
+    rec.reasons.append(f"truncation at U = {U:.6g}, a-priori tail bound {tail:.3g} (Imhof 1961)")
+    return min(1.0, max(0.0, vals[-1])), rec
+
+
+# ----------------------------------------------------------------------------------------------- phase intervals
+def _phase_half_width(r: np.ndarray, level: float, method: str) -> np.ndarray:
+    """Half-width of the phase interval as a function of the observed |c_hat|/s = r: ``delta`` z/r; ``arcsin``
+    arcsin(z/r); ``projected`` arcsin(R/r) with R = sqrt(-2 ln(1 - level)) (the exact chi^2_2 disk); pi (whole circle)
+    where undefined.
+
+    Units: radians; r dimensionless. Convention: isotropic, s known. Exactness: exact closed forms.
+    """
+    if method == "delta":
+        z = NormalDist().inv_cdf(0.5 + level / 2.0)
+        with np.errstate(divide="ignore"):
+            hw = np.where(r > 0, z / np.maximum(r, 1e-300), math.pi)
+        return np.minimum(hw, math.pi)
+    if method in ("projected", "arcsin"):
+        R = math.sqrt(-2.0 * math.log1p(-level)) if method == "projected" else NormalDist().inv_cdf(0.5 + level / 2.0)
+        out = np.full(r.shape, math.pi)
+        ok = r > R
+        out[ok] = np.arcsin(R / r[ok])
+        return out
+    raise ValueError("method must be 'delta', 'arcsin' or 'projected'")
+
+
+def phase_interval_coverage(snr: float, level: float = 0.95, method: str = "delta") -> tuple[float, Any]:
+    """Exact coverage of the phase interval arg c_hat +- h(|c_hat|/s) for arg c, as a function of the true SNR
+    rho = |c|/s, under the isotropic complex Gaussian law of c_hat (s known): ``delta`` h = z s/|c_hat|; ``arcsin``
+    h = arcsin(z s/|c_hat|) (whole circle for |c_hat| <= z s); ``projected`` h = arcsin(R s/|c_hat|) (whole circle
+    for |c_hat| <= R s), R^2 the chi^2_2 quantile, which covers >= level for every rho (projection of an exact
+    region).
+
+    coverage = int_0^inf r/(2 pi) int_{-h(r)}^{h(r)} exp(-(r^2 + rho^2 - 2 r rho cos psi)/2) d psi dr. The r range is
+    truncated to [rho - 10, rho + 10] (omitted mass <= 2 exp(-50), certified); r is split at the kink of h (r = z/pi or
+    R) and into unit panels, with r = kink + v^2 on the panel after the kink (h is analytic in v there); Gauss-Legendre
+    in r (or v) and psi with 16, 32, 64 nodes per panel.
+
+    Returns (coverage, ConvergenceRecord). Units: snr dimensionless. Convention: isotropic 2 x 2 covariance s^2 I, s
+    known; phase error wrapped to (-pi, pi]. Exactness: converged_with_record with a certified truncation bound
+    (accuracy 1e-11).
+    """
+    if snr < 0:
+        raise ValueError("snr must be >= 0")
+    if not 0.0 < level < 1.0:
+        raise ValueError("level must be in (0, 1)")
+    rho = float(snr)
+    if method == "delta":
+        kink = NormalDist().inv_cdf(0.5 + level / 2.0) / math.pi
+    elif method == "projected":
+        kink = math.sqrt(-2.0 * math.log1p(-level))
+    elif method == "arcsin":
+        kink = NormalDist().inv_cdf(0.5 + level / 2.0)
+    else:
+        raise ValueError("method must be 'delta', 'arcsin' or 'projected'")
+    rmax = rho + 10.0
+    lo = max(0.0, rho - 10.0)
+    edges = sorted({lo, rmax, *(e for e in (kink,) if lo < e < rmax),
+                    *np.arange(math.floor(lo) + 1.0, rmax, 1.0).tolist()})
+    a, b = np.array(edges[:-1]), np.array(edges[1:])
+    # panel starting at the kink: r = a + v^2 (h has a square-root singularity there for ``projected``)
+    sub = np.isclose(a, kink, rtol=0.0, atol=0.0) | (a == kink)
+    vals = []
+    for npts in (16, 32, 64):
+        t, wq = np.polynomial.legendre.leggauss(npts)
+        lo_, hi_ = np.where(sub, 0.0, a), np.where(sub, np.sqrt(b - a), b)
+        v = 0.5 * (hi_ - lo_)[:, None] * t[None, :] + 0.5 * (lo_ + hi_)[:, None]
+        wv = 0.5 * (hi_ - lo_)[:, None] * wq[None, :]
+        r = np.where(sub[:, None], a[:, None] + v * v, v).ravel()
+        wr = np.where(sub[:, None], 2.0 * v * wv, wv).ravel()
+        h = _phase_half_width(r, level, method)
+        psi = 0.5 * h[:, None] * (t[None, :] + 1.0)            # [0, h], symmetric integrand: 2 int_0^h
+        wpsi = 0.5 * h[:, None] * wq[None, :]
+        ex = np.exp(-0.5 * (r[:, None] ** 2 + rho * rho - 2.0 * r[:, None] * rho * np.cos(psi)))
+        inner = 2.0 * np.sum(wpsi * ex, axis=1)
+        vals.append(math.fsum((wr * r * inner).tolist()) / (2.0 * math.pi))
+    rec = _convergence_record(f"phase_interval_coverage({method})", "analytic", "points", [16, 32, 64], vals, 1e-11)
+    if not rec.accepted:
+        raise ReferenceNotConverged("REFERENCE_NOT_CONVERGED: " + "; ".join(rec.reasons), rec)
+    rec.reasons.append("r truncated to [rho - 10, rho + 10]: omitted probability <= 2 exp(-50) (certified)")
+    return min(1.0, max(0.0, vals[-1])), rec
+
+
+@dataclass(frozen=True)
+class PhaseInterval:
+    """A confidence interval for arg c of one interior line: [lower, upper] = estimate -/+ half_width (radians, not
+    wrapped); ``full_circle`` when the half-width reaches pi (no phase information at this level).
+
+    Units: radians. Convention: cosine phase (C3, C17), arg c = atan2(b, a). Exactness: as the method (``delta``:
+    asymptotic; ``projected``: exact, conservative).
+    """
+
+    estimate: float
+    half_width: float
+    lower: float
+    upper: float
+    level: float
+    method: str
+    snr_hat: float
+    full_circle: bool
+    valid: bool
+    reason: str
+
+
+def phase_ci(a_hat: float, b_hat: float, cov_ab: Any, *, level: float = 0.95, method: str = "delta"
+             ) -> PhaseInterval:
+    """Confidence interval for arg c, c = a + jb, from (a_hat, b_hat) and its 2 x 2 covariance.
+
+    - ``delta``: arg c_hat +- z sqrt(h'Ch), h = (-b_hat, a_hat)/|c_hat|^2. Asymptotic; its exact coverage under the
+      isotropic law is ``phase_interval_coverage`` (under-covers at low SNR). ``valid`` is False when
+      snr_hat = |c_hat|/s_max < ``PHASE_DELTA_MIN_SNR`` (5.5).
+    - ``arcsin``: arg c_hat +- arcsin(z sqrt(u'Cu)/|c_hat|), u = (-b_hat, a_hat)/|c_hat| (the delta half-width passed
+      through arcsin; whole circle when the argument reaches 1). Exact coverage under the isotropic law approaches
+      level from below and is within 0.005 of it from rho = 1.02; ``valid`` is False when snr_hat <
+      ``PHASE_ARCSIN_MIN_SNR`` (1.1). Recommended over ``delta``.
+    - ``projected``: the projection of the exact chi^2_2 disk of radius R s_max (s_max^2 the largest eigenvalue of
+      C, so the disk contains the exact ellipse): arg c_hat +- arcsin(R s_max/|c_hat|), whole circle when
+      |c_hat| <= R s_max. Coverage >= level for every SNR and any covariance known exactly (conservative).
+
+    Units: radians; a, b in amplitude units; cov_ab in amplitude units squared. Convention: C3. Exactness: ``delta``
+    and ``arcsin`` asymptotic (coverage curves exact under isotropy); ``projected`` exact (conservative) for a known
+    covariance.
+    """
+    C = np.asarray(cov_ab, dtype=np.float64)
+    if C.shape != (2, 2):
+        raise ValueError("cov_ab must be the 2 x 2 covariance of (a, b) of an interior line")
+    if not 0.0 < level < 1.0:
+        raise ValueError("level must be in (0, 1)")
+    ev = np.linalg.eigvalsh(0.5 * (C + C.T))
+    if ev[0] <= 0:
+        raise ValueError("cov_ab must be positive definite")
+    r = math.hypot(a_hat, b_hat)
+    s_max = math.sqrt(float(ev[1]))
+    snr = r / s_max
+    est = math.atan2(b_hat, a_hat)
+    if method == "delta":
+        z = NormalDist().inv_cdf(0.5 + level / 2.0)
+        if r > 0:
+            h = np.array([-b_hat, a_hat]) / (r * r)
+            hw = min(math.pi, z * math.sqrt(float(h @ C @ h)))
+        else:
+            hw = math.pi
+        valid = snr >= PHASE_DELTA_MIN_SNR
+        reason = "" if valid else (f"snr_hat {snr:.3g} < {PHASE_DELTA_MIN_SNR}: delta-method phase interval "
+                                   "under-covers at low SNR; use method='projected'")
+    elif method == "arcsin":
+        z = NormalDist().inv_cdf(0.5 + level / 2.0)
+        if r > 0:
+            u = np.array([-b_hat, a_hat]) / r
+            arg = z * math.sqrt(float(u @ C @ u)) / r
+            hw = math.asin(arg) if arg < 1.0 else math.pi
+        else:
+            hw = math.pi
+        valid = snr >= PHASE_ARCSIN_MIN_SNR
+        reason = "" if valid else (f"snr_hat {snr:.3g} < {PHASE_ARCSIN_MIN_SNR}: arcsin phase interval under-covers "
+                                   "at low SNR; use method='projected'")
+    elif method == "projected":
+        hw = float(_phase_half_width(np.array([snr]), level, "projected")[0])
+        valid, reason = True, ""
+    else:
+        raise ValueError("method must be 'delta', 'arcsin' or 'projected'")
+    return PhaseInterval(est, hw, est - hw, est + hw, level, method, snr, hw >= math.pi, valid, reason)
+
+
+# ----------------------------------------------------------------------------------------------- weighting rule
+@dataclass(frozen=True)
+class WeightingDecision:
+    """Outcome of ``select_weighting``: ``choice`` is the label of the admissible weighting with the smallest variance
+    (None when no candidate meets the bias budget: model the component or withhold); ``table`` has one row per
+    candidate: label, variance_ratio (largest var/var_rectangular over the line's coefficients), bias_ratio (largest
+    worst-case |bias|/sd), worst_coverage (sigma known, normal interval at ``level``), admissible.
+
+    Units: ratios dimensionless. Convention: as ``select_weighting``. Exactness: exact for one unmodelled component;
+    for several the bias_ratio is a certified upper bound (triangle inequality over the components' unknown phases).
+    """
+
+    choice: str | None
+    max_bias_ratio: float
+    level: float
+    table: tuple[dict[str, Any], ...]
+
+
+def _worst_case_bias(Bm: np.ndarray, rows: Sequence[int], un_layout: Sequence[tuple[int, str]],
+                     amplitudes: Sequence[float]) -> np.ndarray:
+    """Per coefficient row i: sum_u |c_u| ||Bm[i, cols_u]||_2, the largest |bias| over the unknown phase of each
+    unmodelled component u (exact for one component; an upper bound for several).
+
+    Units: those of |c_u|. Convention: C3 (|c| peak). Exactness: exact singular values of 1 x 2 blocks.
+    """
+    out = np.zeros(len(rows))
+    for u, A in enumerate(amplitudes):
+        cols = [j for j, (ln, _) in enumerate(un_layout) if ln == u]
+        out += abs(float(A)) * np.linalg.norm(Bm[np.ix_(list(rows), cols)], axis=1)
+    return out
+
+
+def select_weighting(n: int, fs: Any, freqs: Sequence[Any], line: int, unmodelled: Sequence[tuple[Any, float]], *,
+                     candidates: Sequence[Any] = WEIGHTING_CANDIDATES, max_bias_ratio: float = MAX_BIAS_RATIO,
+                     level: float = 0.95) -> WeightingDecision:
+    """Decision rule for the weighting of a non-coherent known-frequency line fit (proposal for the open item on the
+    window, CQ-17): among the candidates, choose the one with the **smallest variance** whose worst-case bias from the
+    possible unmodelled components is at most ``max_bias_ratio`` standard deviations for every coefficient of
+    ``line``.
+
+    Inputs: ``unmodelled`` = [(frequency in Hz, peak amplitude / sigma)] of components that may be present but are not
+    modelled (the expected unmodelled content: its level relative to the noise and its spacing from the line). The bias
+    is M^-1 X'W X_u theta_u (``wls_bias_matrix``) at the worst phase; sd = sqrt of the sandwich diagonal (sigma = 1).
+    With delta = bias/sd <= 0.2 a nominal 95 % interval keeps coverage >= 0.9454 (``MAX_BIAS_RATIO``).
+
+    Units: frequencies in Hz (exact); amplitudes in units of sigma (per-sample noise standard deviation). Convention:
+    white noise, known frequencies, module weights. Exactness: exact (one component) or certified upper bound (several).
+    """
+    n = _check_n(n)
+    if not 0 < max_bias_ratio:
+        raise ValueError("max_bias_ratio must be > 0")
+    rows = _line_indices(fs, freqs, line)
+    ufreqs = [f for f, _ in unmodelled]
+    amps = [float(a) for _, a in unmodelled]
+    z = NormalDist().inv_cdf(0.5 + level / 2.0)
+    nd = NormalDist()
+    v_rect = np.diag(wls_covariance(n, fs, freqs, "rectangular", 1.0))[rows]
+    table = []
+    for cand in candidates:
+        label = _resolve_weights(cand, n).label
+        V = wls_covariance(n, fs, freqs, cand, 1.0)
+        sd = np.sqrt(np.diag(V)[rows])
+        if ufreqs:
+            Bm = wls_bias_matrix(n, fs, freqs, cand, ufreqs)
+            bias = _worst_case_bias(Bm, rows, coefficient_layout(fs, ufreqs), amps)
+        else:
+            bias = np.zeros(len(rows))
+        delta = float(np.max(bias / sd))
+        cov = nd.cdf(z - delta) - nd.cdf(-z - delta)
+        table.append({"weighting": label, "variance_ratio": float(np.max(np.diag(V)[rows] / v_rect)),
+                      "bias_ratio": delta, "worst_coverage": cov, "admissible": delta <= max_bias_ratio})
+    adm = [row for row in table if row["admissible"]]
+    choice = min(adm, key=lambda row: row["variance_ratio"])["weighting"] if adm else None
+    return WeightingDecision(choice, float(max_bias_ratio), float(level), tuple(table))
+
+
+# ----------------------------------------------------------------------------------------------- detection
+@dataclass(frozen=True)
+class DetectionProbability:
+    """P(T > threshold) for the unknown-phase statistic T = theta_hat_I' Sigma_II^-1 theta_hat_I of one line (sigma
+    known: T ~ noncentral chi^2_k(lambda)); with the line's true amplitude 0 it is the false-alarm probability.
+
+    Units: dimensionless. Convention: C19 detection statistic with sigma known (noise reference with many dof).
+    Exactness: exact (noncentral chi^2_2 CDF by ``rice_cdf``, certified; normal CDF for k = 1).
+    """
+
+    line: int
+    k: int
+    threshold: float
+    noncentrality: float
+    probability: float
+    bias: np.ndarray
+
+
+def _line_covariance_block(V: np.ndarray, rows: Sequence[int]) -> np.ndarray:
+    """Sigma_II, the marginal covariance block of the line's coefficients (the sandwich block, not the inverse of a
+    block of the information matrix).
+
+    Units: those of V. Convention: rows in layout order. Exactness: exact slice.
+    """
+    return V[np.ix_(list(rows), list(rows))]
+
+
+def detection_probability(n: int, fs: Any, freqs: Sequence[Any], weights: Any, amplitudes: Sequence[complex],
+                          line: int, *, sigma2: float = 1.0, alpha: float = 0.01, n_tests: int = 1,
+                          unmodelled: Sequence[tuple[Any, complex]] = ()) -> DetectionProbability:
+    """Exact detection (or false-alarm) probability of line ``line`` with the C19 unknown-phase statistic, sigma known,
+    at the union-bound level alpha/n_tests, for given true amplitudes of the modelled lines and optional unmodelled
+    components (frequency in Hz, complex amplitude), whose bias M^-1 X'W X_u theta_u shifts the mean.
+
+    Threshold: the chi^2_k quantile at 1 - alpha/n_tests (k = 2 interior, 1 at DC and Nyquist). Noncentrality
+    lambda = mu' Sigma_II^-1 mu, mu = theta_I + bias_I, Sigma_II the sandwich block sigma^2 (B B')_II. Correlated
+    modelled lines do not change the null law (the block is the exact marginal covariance); they reduce lambda.
+
+    Units: amplitudes in signal units (peak, C3: DC and Nyquist real); sigma2 in (signal units)^2. Convention: C3, C19;
+    white Gaussian noise. Exactness: exact (certified noncentral chi^2_2 CDF; closed form for k = 1).
+    """
+    n = _check_n(n)
+    lay = coefficient_layout(fs, freqs)
+    amps = [complex(a) for a in amplitudes]
+    nl = lay[-1][0] + 1
+    if len(amps) != nl:
+        raise ValueError("one amplitude per modelled line is required")
+    theta = np.array([amps[ln].real if name == "a" else amps[ln].imag for ln, name in lay])
+    for ln in range(nl):
+        if sum(1 for l2, _ in lay if l2 == ln) == 1 and amps[ln].imag != 0.0:
+            raise ValueError("DC and Nyquist amplitudes must be real (C3)")
+    rows = _line_indices(fs, freqs, line)
+    k = len(rows)
+    V = float(sigma2) * wls_covariance(n, fs, freqs, weights, 1.0)
+    mu = theta.copy()
+    if unmodelled:
+        uf = [f for f, _ in unmodelled]
+        ulay = coefficient_layout(fs, uf)
+        ua = [complex(c) for _, c in unmodelled]
+        th_u = np.array([ua[ln].real if name == "a" else ua[ln].imag for ln, name in ulay])
+        mu = mu + wls_bias_matrix(n, fs, freqs, weights, uf) @ th_u
+    S = _line_covariance_block(V, rows)
+    m = mu[rows]
+    lam = float(m @ np.linalg.solve(S, m))
+    a = float(alpha) / int(n_tests)
+    if not 0.0 < a < 1.0:
+        raise ValueError("alpha / n_tests must be in (0, 1)")
+    nd = NormalDist()
+    if k == 2:
+        thr = -2.0 * math.log(a)
+        prob = 1.0 - rice_cdf(math.sqrt(thr), math.sqrt(lam), 1.0)
+    else:
+        zc = nd.inv_cdf(1.0 - a / 2.0)
+        thr = zc * zc
+        sl = math.sqrt(lam)
+        prob = nd.cdf(-zc - sl) + (1.0 - nd.cdf(zc - sl))
+    return DetectionProbability(int(line), k, thr, lam, float(prob), mu[rows].copy())

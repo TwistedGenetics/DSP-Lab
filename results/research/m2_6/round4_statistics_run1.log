@@ -1,0 +1,201 @@
+seed root 6720007954351585845
+[C_coloured_noise]
+  C-1 AR1(+0.9)  rectangular N= 256 nu=0.001  true/white   15.7020 PSD ratio   18.9327 coverage(white) 0.3791
+  C-1 AR1(+0.9)  rectangular N= 256 nu=0.0327 true/white    4.1243 PSD ratio    3.9709 coverage(white) 0.6655
+  C-1 AR1(+0.9)  rectangular N= 256 nu=0.1337 true/white    0.3246 PSD ratio    0.3122 coverage(white) 0.9994
+  C-1 AR1(+0.9)  rectangular N= 256 nu=0.2711 true/white    0.0978 PSD ratio    0.0928 coverage(white) 1.0000
+  C-1 AR1(+0.9)  rectangular N= 256 nu=0.41   true/white    0.0613 PSD ratio    0.0571 coverage(white) 1.0000
+  C-1 AR1(+0.9)  rectangular N= 256 DC        true/white   15.4215 PSD ratio   19.0000 coverage(white) 0.3823
+  C-1 AR1(+0.9)  hann        N= 256 nu=0.001  true/white   17.0166 PSD ratio   18.9327 coverage(white) 0.3653
+  C-1 AR1(+0.9)  hann        N= 256 nu=0.0327 true/white    4.0035 PSD ratio    3.9709 coverage(white) 0.6727
+  C-1 AR1(+0.9)  hann        N= 256 nu=0.1337 true/white    0.3124 PSD ratio    0.3122 coverage(white) 0.9995
+  C-1 AR1(+0.9)  hann        N= 256 nu=0.2711 true/white    0.0928 PSD ratio    0.0928 coverage(white) 1.0000
+  C-1 AR1(+0.9)  hann        N= 256 nu=0.41   true/white    0.0571 PSD ratio    0.0571 coverage(white) 1.0000
+  C-1 AR1(+0.9)  hann        N= 256 DC        true/white   16.9253 PSD ratio   19.0000 coverage(white) 0.3662
+  C-1 AR1(+0.9)  rectangular N=4096 nu=0.001  true/white   18.9196 PSD ratio   18.9327 coverage(white) 0.3477
+  C-1 AR1(+0.9)  rectangular N=4096 nu=0.0327 true/white    3.9824 PSD ratio    3.9709 coverage(white) 0.6740
+  C-1 AR1(+0.9)  rectangular N=4096 nu=0.1337 true/white    0.3133 PSD ratio    0.3122 coverage(white) 0.9995
+  C-1 AR1(+0.9)  rectangular N=4096 nu=0.2711 true/white    0.0931 PSD ratio    0.0928 coverage(white) 1.0000
+  C-1 AR1(+0.9)  rectangular N=4096 nu=0.41   true/white    0.0573 PSD ratio    0.0571 coverage(white) 1.0000
+  C-1 AR1(+0.9)  rectangular N=4096 DC        true/white   18.9597 PSD ratio   19.0000 coverage(white) 0.3474
+  C-1 AR1(+0.9)  hann        N=4096 nu=0.001  true/white   18.9314 PSD ratio   18.9327 coverage(white) 0.3476
+  C-1 AR1(+0.9)  hann        N=4096 nu=0.0327 true/white    3.9710 PSD ratio    3.9709 coverage(white) 0.6747
+  C-1 AR1(+0.9)  hann        N=4096 nu=0.1337 true/white    0.3122 PSD ratio    0.3122 coverage(white) 0.9995
+  C-1 AR1(+0.9)  hann        N=4096 nu=0.2711 true/white    0.0928 PSD ratio    0.0928 coverage(white) 1.0000
+  C-1 AR1(+0.9)  hann        N=4096 nu=0.41   true/white    0.0571 PSD ratio    0.0571 coverage(white) 1.0000
+  C-1 AR1(+0.9)  hann        N=4096 DC        true/white   18.9987 PSD ratio   19.0000 coverage(white) 0.3470
+  C-1 worst |true/white / PSD ratio - 1| over AR(1) cases, lines >= 4 bins from 0 and fs/2, rectangular N=256: 0.352
+  C-1 worst |true/white / PSD ratio - 1| over AR(1) cases, lines >= 4 bins from 0 and fs/2, rectangular N=4096: 0.0413
+  C-1 worst |true/white / PSD ratio - 1| over AR(1) cases, lines >= 4 bins from 0 and fs/2, hann N=256: 0.0147
+  C-1 worst |true/white / PSD ratio - 1| over AR(1) cases, lines >= 4 bins from 0 and fs/2, hann N=4096: 0.000604
+  C-1 worst |true/white / PSD ratio - 1| over AR(1) cases, lines >= 4 bins from 0 and fs/2, blackman_harris4 N=256: 0.0274
+  C-1 worst |true/white / PSD ratio - 1| over AR(1) cases, lines >= 4 bins from 0 and fs/2, blackman_harris4 N=4096: 0.000957
+  C-2 phi  0.9 N=256 K=16 rectangular DC        nu  15.84 /  16  aniso 0.00e+00  adj.corr 7.27e-02
+  C-2 phi  0.9 N=256 K=16 rectangular nu=0.001  nu  17.39 /  32  aniso 1.98e+01  adj.corr 1.15e-01
+  C-2 phi  0.9 N=256 K=16 rectangular nu=0.0327 nu  31.98 /  32  aniso 4.87e-02  adj.corr 1.40e-02
+  C-2 phi  0.9 N=256 K=16 rectangular nu=0.1337 nu  31.99 /  32  aniso 1.77e-02  adj.corr 1.86e-02
+  C-2 phi  0.9 N=256 K=16 rectangular nu=0.41   nu  31.95 /  32  aniso 7.20e-02  adj.corr 2.24e-02
+  C-2 phi  0.9 N=256 K=16 hann        DC        nu  16.00 /  16  aniso 0.00e+00  adj.corr 7.46e-04
+  C-2 phi  0.9 N=256 K=16 hann        nu=0.001  nu  17.16 /  32  aniso 2.66e+01  adj.corr 9.23e-04
+  C-2 phi  0.9 N=256 K=16 hann        nu=0.0327 nu  32.00 /  32  aniso 2.84e-04  adj.corr 2.91e-06
+  C-2 phi  0.9 N=256 K=16 hann        nu=0.1337 nu  32.00 /  32  aniso 4.11e-06  adj.corr 1.49e-08
+  C-2 phi  0.9 N=256 K=16 hann        nu=0.41   nu  32.00 /  32  aniso 3.26e-06  adj.corr 1.82e-10
+  C-2 phi 0.99 N=256 K=16 rectangular DC        nu  15.37 /  16  aniso 0.00e+00  adj.corr 1.48e-01
+  C-2 phi 0.99 N=256 K=16 rectangular nu=0.001  nu  18.77 /  32  aniso 9.38e+00  adj.corr 3.48e-01
+  C-2 phi 0.99 N=256 K=16 rectangular nu=0.0327 nu  31.72 /  32  aniso 2.05e-01  adj.corr 3.65e-04
+  C-2 phi 0.99 N=256 K=16 rectangular nu=0.1337 nu  31.96 /  32  aniso 7.31e-02  adj.corr 2.92e-03
+  C-2 phi 0.99 N=256 K=16 rectangular nu=0.41   nu  31.30 /  32  aniso 3.53e-01  adj.corr 4.81e-03
+  C-2 phi 0.99 N=256 K=16 hann        DC        nu  15.92 /  16  aniso 0.00e+00  adj.corr 5.27e-02
+  C-2 phi 0.99 N=256 K=16 hann        nu=0.001  nu  18.20 /  32  aniso 1.33e+01  adj.corr 1.61e-01
+  C-2 phi 0.99 N=256 K=16 hann        nu=0.0327 nu  32.00 /  32  aniso 4.88e-04  adj.corr 1.28e-07
+  C-2 phi 0.99 N=256 K=16 hann        nu=0.1337 nu  32.00 /  32  aniso 4.22e-06  adj.corr 3.78e-09
+  C-2 phi 0.99 N=256 K=16 hann        nu=0.41   nu  32.00 /  32  aniso 3.27e-06  adj.corr 8.51e-11
+  C-3 MC (T=3000): segment-reference t 0.9507, Hotelling 0.9533, white sigma-known 0.6763 (predicted 0.6727)
+  (5.91 s)
+[A_exact_residual]
+  A-1 max |B (I - QQ')| over designs 2.68e-16; max |(I - QQ')[X, WX]| 1.30e-14
+  A-2 Imhof coverage of augmented t / F: max |cov - 0.95| = 1.41e-13
+  A-3 MC hann             N=64 dof 50: KS p 0.222, max|corr| 0.0119, t 0.9495, F 0.9496
+  A-3 MC blackman_harris4 N=64 dof 50: KS p 0.019, max|corr| 0.0145, t 0.9520, F 0.9502
+  A-4 hann             N-2p   10: nu_sat    16.07 dof_aug    10 length ratio 1.0416 Pd sigma-known 0.900 sat 0.761 aug 0.653
+  A-4 hann             N-2p   20: nu_sat    25.90 dof_aug    20 length ratio 1.0117 Pd sigma-known 0.900 sat 0.822 aug 0.794
+  A-4 hann             N-2p   50: nu_sat    55.64 dof_aug    50 length ratio 1.0020 Pd sigma-known 0.900 sat 0.867 aug 0.863
+  A-4 hann             N-2p  100: nu_sat   105.48 dof_aug   100 length ratio 1.0005 Pd sigma-known 0.900 sat 0.883 aug 0.882
+  A-4 hann             N-2p  200: nu_sat   205.37 dof_aug   200 length ratio 1.0001 Pd sigma-known 0.900 sat 0.892 aug 0.891
+  A-4 hann             N-2p 1000: nu_sat  1005.28 dof_aug  1000 length ratio 1.0000 Pd sigma-known 0.900 sat 0.898 aug 0.898
+  A-4 blackman_harris4 N-2p   10: nu_sat    15.13 dof_aug    10 length ratio 1.0373 Pd sigma-known 0.900 sat 0.751 aug 0.653
+  A-4 blackman_harris4 N-2p   20: nu_sat    23.91 dof_aug    20 length ratio 1.0084 Pd sigma-known 0.900 sat 0.814 aug 0.794
+  A-4 blackman_harris4 N-2p   50: nu_sat    52.44 dof_aug    50 length ratio 1.0009 Pd sigma-known 0.900 sat 0.865 aug 0.863
+  A-4 blackman_harris4 N-2p  100: nu_sat   101.47 dof_aug   100 length ratio 1.0001 Pd sigma-known 0.900 sat 0.883 aug 0.882
+  A-4 blackman_harris4 N-2p  200: nu_sat   200.80 dof_aug   200 length ratio 1.0000 Pd sigma-known 0.900 sat 0.892 aug 0.891
+  A-4 blackman_harris4 N-2p 1000: nu_sat  1000.13 dof_aug  1000 length ratio 1.0000 Pd sigma-known 0.900 sat 0.898 aug 0.898
+  (0.65 s)
+[W_weighting_rule]
+  W-1 d   1.5:  -20:rectangul    0:tukey(0.2   20:none: mod   40:none: mod   60:none: mod   80:none: mod  100:none: mod  120:none: mod
+  W-1 d     2:  -20:rectangul    0:rectangul   20:none: mod   40:none: mod   60:none: mod   80:none: mod  100:none: mod  120:none: mod
+  W-1 d     3:  -20:rectangul    0:rectangul   20:hann        40:kaiser(8)   60:none: mod   80:none: mod  100:none: mod  120:none: mod
+  W-1 d     4:  -20:rectangul    0:rectangul   20:tukey(0.5   40:kaiser(8)   60:blackman_   80:blackman_  100:none: mod  120:none: mod
+  W-1 d     6:  -20:rectangul    0:rectangul   20:tukey(0.5   40:hann        60:blackman_   80:blackman_  100:none: mod  120:none: mod
+  W-1 d     8:  -20:rectangul    0:rectangul   20:tukey(0.2   40:hann        60:kaiser(8)   80:blackman_  100:none: mod  120:none: mod
+  W-1 d    10:  -20:rectangul    0:rectangul   20:tukey(0.2   40:tukey(0.5   60:kaiser(8)   80:blackman_  100:none: mod  120:none: mod
+  W-1 d    15:  -20:rectangul    0:rectangul   20:rectangul   40:tukey(0.2   60:hann        80:blackman_  100:blackman_  120:none: mod
+  W-1 d    20:  -20:rectangul    0:rectangul   20:rectangul   40:tukey(0.2   60:tukey(0.5   80:blackman_  100:blackman_  120:none: mod
+  W-1 d    30:  -20:rectangul    0:rectangul   20:rectangul   40:tukey(0.2   60:tukey(0.2   80:hann       100:blackman_  120:none: mod
+  W-1 d    50:  -20:rectangul    0:rectangul   20:rectangul   40:tukey(0.2   60:tukey(0.2   80:tukey(0.5  100:blackman_  120:none: mod
+  W-1 d   100:  -20:rectangul    0:rectangul   20:rectangul   40:tukey(0.2   60:tukey(0.2   80:tukey(0.2  100:tukey(0.5  120:none: mod
+  W-1 d   200:  -20:rectangul    0:rectangul   20:rectangul   40:rectangul   60:tukey(0.2   80:tukey(0.2  100:tukey(0.2  120:tukey(0.5
+  W-2 check rectangular      d   4: exact per-coefficient worst gain on [d, d+1)   -23.0 dB; round-3 envelope   -23.0 dB
+  W-2 check hann             d   4: exact per-coefficient worst gain on [d, d+1)   -48.6 dB; round-3 envelope   -48.6 dB
+  W-2 check blackman_harris4 d   4: exact per-coefficient worst gain on [d, d+1)   -92.0 dB; round-3 envelope   -92.0 dB
+  W-2 check rectangular      d  10: exact per-coefficient worst gain on [d, d+1)   -30.3 dB; round-3 envelope   -30.3 dB
+  W-2 check hann             d  10: exact per-coefficient worst gain on [d, d+1)   -71.1 dB; round-3 envelope   -71.1 dB
+  W-2 check blackman_harris4 d  10: exact per-coefficient worst gain on [d, d+1)   -99.2 dB; round-3 envelope   -99.2 dB
+  (0.33 s)
+[V_effective_dof]
+  V-1 p=2 (one line)       hann             N-2p   10: nu    11.63 CDF err -1.1e-03/-3.5e-04; t cov 0.9602-0.9605; F 0.9657; N-p max err 0.0020
+  V-1 p=2 (one line)       hann             N-2p   20: nu    21.58 CDF err -5.0e-04/-2.4e-04; t cov 0.9555-0.9574; F 0.9607; N-p max err 0.0024
+  V-1 p=2 (one line)       hann             N-2p   30: nu    31.56 CDF err -3.0e-04/-1.6e-04; t cov 0.9545-0.9548; F 0.9579; N-p max err 0.0013
+  V-1 p=2 (one line)       hann             N-2p   50: nu    51.54 CDF err -1.5e-04/-9.9e-05; t cov 0.9528-0.9531; F 0.9552; N-p max err 0.0010
+  V-1 p=2 (one line)       hann             N-2p  100: nu   101.52 CDF err -5.8e-05/-4.3e-05; t cov 0.9515-0.9516; F 0.9528; N-p max err 0.0004
+  V-1 p=2 (one line)       hann             N-2p  200: nu   201.51 CDF err -2.1e-05/-1.7e-05; t cov 0.9508-0.9508; F 0.9514; N-p max err 0.0002
+  V-1 p=2 (one line)       blackman_harris4 N-2p   10: nu    10.89 CDF err -3.3e-03/-1.1e-03; t cov 0.9692-0.9693; F 0.9778; N-p max err 0.0021
+  V-1 p=2 (one line)       blackman_harris4 N-2p   20: nu    20.54 CDF err -2.0e-03/-8.8e-04; t cov 0.9614-0.9637; F 0.9703; N-p max err 0.0035
+  V-1 p=2 (one line)       blackman_harris4 N-2p   30: nu    30.41 CDF err -1.3e-03/-6.8e-04; t cov 0.9590-0.9593; F 0.9655; N-p max err 0.0022
+  V-1 p=2 (one line)       blackman_harris4 N-2p   50: nu    50.26 CDF err -7.0e-04/-4.4e-04; t cov 0.9556-0.9561; F 0.9603; N-p max err 0.0017
+  V-1 p=2 (one line)       blackman_harris4 N-2p  100: nu   100.13 CDF err -2.8e-04/-2.1e-04; t cov 0.9531-0.9531; F 0.9556; N-p max err 0.0008
+  V-1 p=2 (one line)       blackman_harris4 N-2p  200: nu   200.06 CDF err -1.1e-04/-8.9e-05; t cov 0.9516-0.9516; F 0.9529; N-p max err 0.0005
+  V-1 p=2 (one line)       kaiser(beta=8.0) N-2p   10: nu    11.42 CDF err -1.7e-03/-5.6e-04; t cov 0.9633-0.9636; F 0.9701; N-p max err 0.0021
+  V-1 p=2 (one line)       kaiser(beta=8.0) N-2p   20: nu    21.29 CDF err -8.8e-04/-4.1e-04; t cov 0.9575-0.9595; F 0.9640; N-p max err 0.0028
+  V-1 p=2 (one line)       kaiser(beta=8.0) N-2p   30: nu    31.25 CDF err -5.4e-04/-3.0e-04; t cov 0.9560-0.9563; F 0.9605; N-p max err 0.0016
+  V-1 p=2 (one line)       kaiser(beta=8.0) N-2p   50: nu    51.20 CDF err -2.9e-04/-1.8e-04; t cov 0.9537-0.9541; F 0.9569; N-p max err 0.0012
+  V-1 p=2 (one line)       kaiser(beta=8.0) N-2p  100: nu   101.16 CDF err -1.1e-04/-8.2e-05; t cov 0.9521-0.9521; F 0.9537; N-p max err 0.0006
+  V-1 p=2 (one line)       kaiser(beta=8.0) N-2p  200: nu   201.14 CDF err -4.1e-05/-3.4e-05; t cov 0.9510-0.9511; F 0.9519; N-p max err 0.0003
+  V-1 p=7 (DC + 3 lines)   hann             N-2p   10: nu    16.07 CDF err -1.5e-03/-6.1e-04; t cov 0.9558-0.9587; F 0.9618; N-p max err 0.0168
+  V-1 p=7 (DC + 3 lines)   hann             N-2p   20: nu    25.90 CDF err -9.0e-04/-4.5e-04; t cov 0.9546-0.9554; F 0.9585; N-p max err 0.0099
+  V-1 p=7 (DC + 3 lines)   hann             N-2p   30: nu    35.84 CDF err -5.9e-04/-3.3e-04; t cov 0.9537-0.9539; F 0.9567; N-p max err 0.0069
+  V-1 p=7 (DC + 3 lines)   hann             N-2p   50: nu    55.64 CDF err -3.8e-04/-2.4e-04; t cov 0.9525-0.9527; F 0.9546; N-p max err 0.0045
+  V-1 p=7 (DC + 3 lines)   hann             N-2p  100: nu   105.48 CDF err -1.7e-04/-1.2e-04; t cov 0.9514-0.9515; F 0.9526; N-p max err 0.0023
+  V-1 p=7 (DC + 3 lines)   hann             N-2p  200: nu   205.37 CDF err -6.7e-05/-5.4e-05; t cov 0.9508-0.9508; F 0.9514; N-p max err 0.0012
+  V-1 p=7 (DC + 3 lines)   blackman_harris4 N-2p   10: nu    15.13 CDF err -2.8e-03/-1.1e-03; t cov 0.9609-0.9642; F 0.9699; N-p max err 0.0340
+  V-1 p=7 (DC + 3 lines)   blackman_harris4 N-2p   20: nu    23.91 CDF err -2.6e-03/-1.2e-03; t cov 0.9587-0.9597; F 0.9655; N-p max err 0.0214
+  V-1 p=7 (DC + 3 lines)   blackman_harris4 N-2p   30: nu    33.34 CDF err -2.0e-03/-1.1e-03; t cov 0.9571-0.9573; F 0.9625; N-p max err 0.0149
+  V-1 p=7 (DC + 3 lines)   blackman_harris4 N-2p   50: nu    52.44 CDF err -1.4e-03/-9.0e-04; t cov 0.9549-0.9552; F 0.9589; N-p max err 0.0095
+  V-1 p=7 (DC + 3 lines)   blackman_harris4 N-2p  100: nu   101.47 CDF err -7.2e-04/-5.3e-04; t cov 0.9528-0.9529; F 0.9551; N-p max err 0.0048
+  V-1 p=7 (DC + 3 lines)   blackman_harris4 N-2p  200: nu   200.80 CDF err -3.2e-04/-2.6e-04; t cov 0.9515-0.9515; F 0.9528; N-p max err 0.0024
+  V-1 p=7 (DC + 3 lines)   kaiser(beta=8.0) N-2p   10: nu    15.84 CDF err -1.8e-03/-7.1e-04; t cov 0.9578-0.9603; F 0.9645; N-p max err 0.0220
+  V-1 p=7 (DC + 3 lines)   kaiser(beta=8.0) N-2p   20: nu    25.31 CDF err -1.4e-03/-6.9e-04; t cov 0.9560-0.9569; F 0.9609; N-p max err 0.0135
+  V-1 p=7 (DC + 3 lines)   kaiser(beta=8.0) N-2p   30: nu    35.10 CDF err -1.0e-03/-5.5e-04; t cov 0.9549-0.9551; F 0.9587; N-p max err 0.0094
+  V-1 p=7 (DC + 3 lines)   kaiser(beta=8.0) N-2p   50: nu    54.73 CDF err -6.6e-04/-4.2e-04; t cov 0.9533-0.9535; F 0.9561; N-p max err 0.0061
+  V-1 p=7 (DC + 3 lines)   kaiser(beta=8.0) N-2p  100: nu   104.39 CDF err -3.1e-04/-2.3e-04; t cov 0.9519-0.9520; F 0.9534; N-p max err 0.0031
+  V-1 p=7 (DC + 3 lines)   kaiser(beta=8.0) N-2p  200: nu   204.17 CDF err -1.3e-04/-1.0e-04; t cov 0.9510-0.9510; F 0.9518; N-p max err 0.0016
+  V-1 p=15 (DC + 7 lines)  hann             N-2p   10: nu    21.51 CDF err -3.5e-03/-1.6e-03; t cov 0.9539-0.9569; F 0.9586; N-p max err 0.0335
+  V-1 p=15 (DC + 7 lines)  hann             N-2p   20: nu    33.33 CDF err -8.3e-04/-4.5e-04; t cov 0.9516-0.9542; F 0.9550; N-p max err 0.0216
+  V-1 p=15 (DC + 7 lines)  hann             N-2p   30: nu    42.60 CDF err -9.2e-04/-5.4e-04; t cov 0.9526-0.9534; F 0.9553; N-p max err 0.0164
+  V-1 p=15 (DC + 7 lines)  hann             N-2p   50: nu    62.10 CDF err -6.6e-04/-4.3e-04; t cov 0.9521-0.9527; F 0.9543; N-p max err 0.0114
+  V-1 p=15 (DC + 7 lines)  hann             N-2p  100: nu   112.08 CDF err -2.8e-04/-2.0e-04; t cov 0.9513-0.9514; F 0.9524; N-p max err 0.0062
+  V-1 p=15 (DC + 7 lines)  hann             N-2p  200: nu   211.76 CDF err -1.2e-04/-9.9e-05; t cov 0.9507-0.9508; F 0.9513; N-p max err 0.0033
+  V-1 p=15 (DC + 7 lines)  blackman_harris4 N-2p   10: nu    19.53 CDF err -5.7e-03/-2.4e-03; t cov 0.9581-0.9630; F 0.9670; N-p max err 0.0573
+  V-1 p=15 (DC + 7 lines)  blackman_harris4 N-2p   20: nu    29.97 CDF err -2.7e-03/-1.4e-03; t cov 0.9542-0.9572; F 0.9604; N-p max err 0.0435
+  V-1 p=15 (DC + 7 lines)  blackman_harris4 N-2p   30: nu    40.19 CDF err -1.7e-03/-9.5e-04; t cov 0.9536-0.9554; F 0.9578; N-p max err 0.0329
+  V-1 p=15 (DC + 7 lines)  blackman_harris4 N-2p   50: nu    57.25 CDF err -1.9e-03/-1.2e-03; t cov 0.9539-0.9545; F 0.9576; N-p max err 0.0233
+  V-1 p=15 (DC + 7 lines)  blackman_harris4 N-2p  100: nu   105.39 CDF err -1.0e-03/-7.5e-04; t cov 0.9524-0.9526; F 0.9545; N-p max err 0.0129
+  V-1 p=15 (DC + 7 lines)  blackman_harris4 N-2p  200: nu   203.32 CDF err -5.3e-04/-4.3e-04; t cov 0.9514-0.9515; F 0.9526; N-p max err 0.0068
+  V-1 p=15 (DC + 7 lines)  kaiser(beta=8.0) N-2p   10: nu    20.90 CDF err -4.1e-03/-1.8e-03; t cov 0.9550-0.9582; F 0.9609; N-p max err 0.0415
+  V-1 p=15 (DC + 7 lines)  kaiser(beta=8.0) N-2p   20: nu    32.30 CDF err -1.4e-03/-7.3e-04; t cov 0.9524-0.9551; F 0.9565; N-p max err 0.0288
+  V-1 p=15 (DC + 7 lines)  kaiser(beta=8.0) N-2p   30: nu    41.96 CDF err -1.1e-03/-6.5e-04; t cov 0.9530-0.9540; F 0.9561; N-p max err 0.0216
+  V-1 p=15 (DC + 7 lines)  kaiser(beta=8.0) N-2p   50: nu    60.60 CDF err -1.0e-03/-6.6e-04; t cov 0.9527-0.9534; F 0.9555; N-p max err 0.0153
+  V-1 p=15 (DC + 7 lines)  kaiser(beta=8.0) N-2p  100: nu   110.18 CDF err -4.8e-04/-3.5e-04; t cov 0.9517-0.9518; F 0.9531; N-p max err 0.0084
+  V-1 p=15 (DC + 7 lines)  kaiser(beta=8.0) N-2p  200: nu   209.46 CDF err -2.2e-04/-1.8e-04; t cov 0.9509-0.9510; F 0.9517; N-p max err 0.0044
+  V-2 smallest tested N - 2p with every t and F coverage within 0.005: {'p=2 (one line) | hann': 100, 'p=2 (one line) | blackman_harris4': 200, 'p=2 (one line) | kaiser(beta=8.0)': 100, 'p=7 (DC + 3 lines) | hann': 50, 'p=7 (DC + 3 lines) | blackman_harris4': 200, 'p=7 (DC + 3 lines) | kaiser(beta=8.0)': 100, 'p=15 (DC + 7 lines) | hann': 50, 'p=15 (DC + 7 lines) | blackman_harris4': 100, 'p=15 (DC + 7 lines) | kaiser(beta=8.0)': 100}
+  (6.89 s)
+[L_low_snr_coverage]
+  L-1 amplitude delta, s known                   min 0.8535 at  0.0, max 0.9625; within +-0.005 from rho = 2.9
+  L-1 amplitude rice, s known                    min 0.9500 at  9.6, max 0.9750; within +-0.005 from rho = 0.1
+  L-1 amplitude delta, s estimated, nu=100       min 0.8549 at  0.0, max 0.9619; within +-0.005 from rho = 2.9
+  L-1 amplitude rice, s estimated, nu=100        min 0.9466 at  0.1, max 0.9715; within +-0.005 from rho = 0.1
+  L-1 amplitude delta, s estimated, nu=50        min 0.8563 at  0.0, max 0.9616; within +-0.005 from rho = 2.8
+  L-1 amplitude rice, s estimated, nu=50         min 0.9431 at  0.1, max 0.9680; within +-0.005 from rho = None
+  L-1 amplitude delta, s estimated, nu=20        min 0.8603 at  0.0, max 0.9608; within +-0.005 from rho = 2.8
+  L-1 amplitude rice, s estimated, nu=20         min 0.9320 at  0.1, max 0.9567; within +-0.005 from rho = None
+  L-2 MC Rice rho 0.5 nu None: 0.9518 [0.9497064855304046, 0.9539276118516068] predicted 0.9500
+  L-2 MC Rice rho 0.5 nu 20: 0.9366 [0.9341676096148244, 0.938968772290044] predicted 0.9353
+  L-2 MC Rice rho 2.0 nu None: 0.9492 [0.9470027349118707, 0.9513317617773767] predicted 0.9500
+  L-2 MC Rice rho 2.0 nu 20: 0.9385 [0.9361520254381762, 0.9408840658904003] predicted 0.9370
+  L-3 anisotropy 0.1: rho 1.0 Rice coverage (worst of 2 phases) 0.9483
+  L-3 anisotropy 0.1: rho 3.0 Rice coverage (worst of 2 phases) 0.9436
+  L-3 anisotropy 0.5: rho 1.0 Rice coverage (worst of 2 phases) 0.9415
+  L-3 anisotropy 0.5: rho 3.0 Rice coverage (worst of 2 phases) 0.9262
+  L-3 anisotropy 2.0: rho 1.0 Rice coverage (worst of 2 phases) 0.9258
+  L-3 anisotropy 2.0: rho 3.0 Rice coverage (worst of 2 phases) 0.8919
+  L-4 phase delta                                  min 0.5934 at  0.00, max 0.9490; within +-0.005 from 5.45; >= 0.945 from 5.45
+  L-4 phase projected chi2_2 disk                  min 0.9678 at  0.00, max 0.9856; within +-0.005 from None; >= 0.945 from 0.0
+  L-4 phase arcsin(z s/|c_hat|)                    min 0.9017 at  0.00, max 0.9500; within +-0.005 from 1.05; >= 0.945 from 1.05
+  (13.28 s)
+[D_detection]
+  D-1 rectangular rho 0.500 (s = 0.6063 bins): Pfa 0.0050, Pd 0.764 (isolated 0.9), SNR x1.32 (1.2 dB) to restore; eps=0.01 bins q=40 dB Pfa 0.071
+  D-1 rectangular rho 0.700 (s = 0.4505 bins): Pfa 0.0050, Pd 0.525 (isolated 0.9), SNR x1.94 (2.9 dB) to restore; eps=0.01 bins q=40 dB Pfa 0.088
+  D-1 rectangular rho 0.800 (s = 0.3608 bins): Pfa 0.0050, Pd 0.333 (isolated 0.9), SNR x2.76 (4.4 dB) to restore; eps=0.01 bins q=40 dB Pfa 0.096
+  D-1 rectangular rho 0.900 (s = 0.2505 bins): Pfa 0.0050, Pd 0.129 (isolated 0.9), SNR x5.26 (7.2 dB) to restore; eps=0.01 bins q=40 dB Pfa 0.103
+  D-1 rectangular rho 0.950 (s = 0.1760 bins): Pfa 0.0050, Pd 0.050 (isolated 0.9), SNR x10.24 (10.1 dB) to restore; eps=0.01 bins q=40 dB Pfa 0.106
+  D-1 hann        rho 0.500 (s = 0.7780 bins): Pfa 0.0050, Pd 0.779 (isolated 0.9), SNR x1.29 (1.1 dB) to restore; eps=0.01 bins q=40 dB Pfa 0.021
+  D-1 hann        rho 0.700 (s = 0.5707 bins): Pfa 0.0050, Pd 0.533 (isolated 0.9), SNR x1.92 (2.8 dB) to restore; eps=0.01 bins q=40 dB Pfa 0.026
+  D-1 hann        rho 0.800 (s = 0.4549 bins): Pfa 0.0050, Pd 0.337 (isolated 0.9), SNR x2.74 (4.4 dB) to restore; eps=0.01 bins q=40 dB Pfa 0.029
+  D-1 hann        rho 0.900 (s = 0.3146 bins): Pfa 0.0050, Pd 0.130 (isolated 0.9), SNR x5.22 (7.2 dB) to restore; eps=0.01 bins q=40 dB Pfa 0.032
+  D-1 hann        rho 0.950 (s = 0.2201 bins): Pfa 0.0050, Pd 0.050 (isolated 0.9), SNR x10.22 (10.1 dB) to restore; eps=0.01 bins q=40 dB Pfa 0.033
+  D-2 MC residual-sigma F test, rho 0.950: Pfa 0.0047 [0.003799698671968488, 0.005748583075475893] (nominal 0.005); Pd 0.0491 (sigma known 0.0505)
+  D-3 rectangular      q  0 dB: worst Pfa for spacing in [d, d + 7/8] 1:0.011 2:0.010 4:0.010 8:0.010 16:0.010
+  D-3 rectangular      q 20 dB: worst Pfa for spacing in [d, d + 7/8] 1:0.248 2:0.069 4:0.024 8:0.014 16:0.011
+  D-3 rectangular      q 40 dB: worst Pfa for spacing in [d, d + 7/8] 1:1.000 2:1.000 4:1.000 8:0.861 16:0.260
+  D-3 rectangular      q 60 dB: worst Pfa for spacing in [d, d + 7/8] 1:1.000 2:1.000 4:1.000 8:1.000 16:1.000
+  D-3 hann             q  0 dB: worst Pfa for spacing in [d, d + 7/8] 1:0.014 2:0.010 4:0.010 8:0.010 16:0.010
+  D-3 hann             q 20 dB: worst Pfa for spacing in [d, d + 7/8] 1:0.883 2:0.011 4:0.010 8:0.010 16:0.010
+  D-3 hann             q 40 dB: worst Pfa for spacing in [d, d + 7/8] 1:1.000 2:0.255 4:0.012 8:0.010 16:0.010
+  D-3 hann             q 60 dB: worst Pfa for spacing in [d, d + 7/8] 1:1.000 2:1.000 4:0.563 8:0.014 16:0.010
+  D-3 blackman_harris4 q  0 dB: worst Pfa for spacing in [d, d + 7/8] 1:0.016 2:0.010 4:0.010 8:0.010 16:0.010
+  D-3 blackman_harris4 q 20 dB: worst Pfa for spacing in [d, d + 7/8] 1:0.972 2:0.081 4:0.010 8:0.010 16:0.010
+  D-3 blackman_harris4 q 40 dB: worst Pfa for spacing in [d, d + 7/8] 1:1.000 2:1.000 4:0.010 8:0.010 16:0.010
+  D-3 blackman_harris4 q 60 dB: worst Pfa for spacing in [d, d + 7/8] 1:1.000 2:1.000 4:0.010 8:0.010 16:0.010
+  D-5 Pfa at the W-rule budget (lambda 0.08): 0.0119; lambda for Pfa = 2 alpha: 0.386
+  D-4 MC unmodelled hann 1.5 bins q 20 dB: 0.0817 [0.07789097973874198, 0.08553114956206162] predicted 0.0806
+  (10.3 s)
+wrote /home/claude/wt/m2.6-r4/results/research/m2_6/round4_statistics.json in 37.4 s
