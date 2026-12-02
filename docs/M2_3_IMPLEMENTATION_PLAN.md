@@ -599,10 +599,10 @@ Paula's Revenge is in owner testing (Private Beta 1); its GUI programme continue
 | R15 step | Status | Where |
 |---|---|---|
 | 1. Reference module and fold calculator with analytic tests | **done** (Stage A). `reference/aliasing.py` (R2) is replaced by C13's split: production `analysis/folding.py` (integration authority); references `reference/folding.py`, `phase.py` and `convergence.py`, with `kernels.py` (M2.4), `series.py` (M2.6) and `nonlinear.py` (M2.5) owned by the workstreams | `tests/analytic/test_folding.py` (LAB-FOLD-001…010, LAB-PHASE-001/002, LAB-CONV-001…003) |
-| 2. Shared line estimator and statistics | not started (Stage B; introduces candidate configuration 8.0.0 with its settings) | — |
+| 2. Shared line estimator and statistics | **implemented, candidate** (Stage B, checkpoint 17 §4). Contract C19; `analysis/lines.py` (`spectrum.lines` revision 1), frozen at `32dbceb`; candidate configuration 8.0.0 (not promoted; default 4.0.0). Pre-registered at `57e74c7` with amendment 1 at `80b8cb2`, both before any evaluation. Study run once on the freeze: ST-1…ST-6 and SB-10 met. SB-3 and SB-4 were checked against the independent M2.6 reference, and so was the canonical ρ | `docs/M2_3_STAGE_B_PREREGISTRATION.md`; `tests/analytic/test_lines.py`; LAB-LINE-001…005, N01; `tests/integration/test_lines_reference_m2_6.py` (LAB-LINE-R01…R03); `results/m2.3/stage_b/statistics.json`; `docs/reports/M2_3_STAGE_B_EVIDENCE.md` |
 | 3–12 | not started | — |
 
-Stage A carries no measurement configuration and no `METHOD_ID`. Report method registries and the default configuration (4.0.0) are unchanged.
+Stage A carries no measurement configuration and no `METHOD_ID`. Stage B adds `spectrum.lines` revision 1 to the method registry. It is used only under configuration 8.0.0, in the LAB-LINE cases, and is not wired into any CLI command. The default configuration (4.0.0) is unchanged. Stage C (resampler, wavetable and oscillator fixtures, R15 step 3 onwards) has not started. Preparation of the later stages is limited to the plans of M2.4–M2.6.
 
 ## 15. Bibliography (re-verified 2026-12-01 by web search; DOI or publisher links)
 

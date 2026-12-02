@@ -200,3 +200,60 @@ Their results, wall times and integration commits are recorded in §6 when they 
 - No agent bypassed hooks or permissions, and no permission was refused in round 2.
 - The agents raised 23 contract questions. They are decided, or marked **[open]**, in `docs/MATHEMATICAL_CONTRACTS.md` under "Round-2 decisions of the integration authority".
 - Spent research seeds are recorded there.
+
+**Round 3 (checkpoint 17).** The three workstreams started at 10:49 UTC on 2026-12-02, in worktrees created from
+`c1638e8`. Each owned its reference module (C13) and the checkpoint-17 §5 items of its milestone. The integration
+authority worked in the main tree at the same time on:
+- the regenerated M2.2 baseline (r2);
+- the M2.3 Stage B pre-registration, implementation and study;
+- the report schema-3 proposal;
+- local computing and the CI budget.
+
+| Workstream | Branch head | Elapsed | Deliverables | Integration check | Merge |
+|---|---|---|---|---|---|
+| C, M2.4 | `6d2e6d0` | 40 min | conditioning study (12/12 claims); exact guards in `kernels.py`; `reference/multirate.py`; mock-converter validation (9 cases); `docs/M2_4_PREREGISTRATION.md` (AC-RS-1…14 draft) | adds plus `kernels.py` additions and one whitelist line; earlier results and the failed checks ZL-3, FD-4a, FD-5 unchanged; tests re-run; both scripts re-run on the merged head: values identical (runtimes and commit only) | `7f060d3` |
+| D, M2.5 | `1959563` | 41 min | C2 cause **established** under rules committed before the run (`4a8a25a`); sweep limits L1–L6, with check V1b **failed** and kept; A1–A10 pre-registration draft; ADAA1 references; shared-record mapping | adds plus `nonlinear.py` additions and one whitelist line; round-2 C2 files unchanged; tests re-run; three scripts re-run: identical | `fbce7d0` |
+| E, M2.6 | `f4f9294` | 36 min | `reference/estimators.py` (sandwich, d, ν, exact residual law, canonical ρ, Rice/delta intervals, CRB); dof study; window study; CI-limitation section | adds plus plan append; tests re-run; both scripts re-run: identical. `round3_dof.json` was produced on an uncommitted tree (`worktree_clean: false`, script hash recorded), and the clean re-run reproduced every value | `0ddbf39` |
+
+**Integration overhead (elapsed).**
+- Adds-only checks, merges and test re-runs: under 2 min (890 tests in 19 s).
+- Research-script reproduction: 2 min 24 s of compute (85 s, 38 s, 1 s, 3 s, 5 s, 11 s, 1 s).
+- Contract decisions on 25 questions (M2.4 Q1–Q8, M2.5 CQ-R3-1…9, M2.6 CQ-10…17): one commit (`MATHEMATICAL_CONTRACTS.md`, "Round-3 decisions").
+- SB-3 integration test against the merged M2.6 reference: one commit.
+- As in rounds 1 and 2, summed agent time is not a sequential baseline, and no production speed-up is claimed.
+
+**Failed and repeated work (as reported).**
+- **M2.4:**
+  - 16 first-run test failures across three new files, all in the tests or fixtures;
+  - exact Schur–Cohn was too slow, so Thiran's criterion became the default and the recursion a cross-check;
+  - both scripts were run twice: first on uncommitted code, then clean;
+  - one weak mutant was strengthened.
+- **M2.5:**
+  - the sweep-limits script ran twice; run 2 added a labelled post-hoc diagnostic;
+  - the pre-registration numbers took four sizing runs;
+  - one patch attempt was aborted before writing;
+  - one first-run test failure;
+  - a commit message was amended before anything was pushed.
+- **M2.6:**
+  - a singular-versus-not-converged classification defect was fixed;
+  - a CRB test constant was off by 2;
+  - an Imhof overflow was fixed;
+  - the windows script ran three times after a grid-end slope defect;
+  - three Monte Carlo cells were re-run post hoc and are labelled; one stayed low (z ≈ −2.6) and is attributed to chance, with re-running stopped.
+- **Integration authority:**
+  - the first Stage B resolution measure (per-coefficient correlation) understated dependence and depended on the frame origin; it was corrected by amendment 1 before any evaluation;
+  - three first-run Stage B test defects;
+  - the schema-3 test sweep (66 s) was cut to the baseline run's reports, with the full sweep kept as a recorded command;
+  - PyYAML is not a pinned dependency, so the CI-policy test reads the workflow without it;
+  - the SB-3 test first used the spent root 20261202 as a fixture seed and now uses a label root;
+  - LAB-LINE-N01 keeps [20261202, 3] as a fixed fixture generator, which is disclosed as not statistical evidence.
+
+**Seeds.** Spent and reserved roots of round 3 are listed in `docs/MATHEMATICAL_CONTRACTS.md`, "Round-3 decisions":
+- spent: M2.6 569177142998195345; M2.3 Stage B study 1716288729057577909;
+- reserved: five M2.4 and twelve M2.5 pre-registration roots;
+- M2.4 and M2.5 round 3 were deterministic.
+
+**Integration findings.**
+- No agent bypassed hooks or permissions, and no permission was refused in round 3.
+- The agents raised 25 contract questions. They are decided, marked **[open]**, or marked **[owner]** in `docs/MATHEMATICAL_CONTRACTS.md`.
+
