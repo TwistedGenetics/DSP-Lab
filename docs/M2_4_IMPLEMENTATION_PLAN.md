@@ -1140,3 +1140,25 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m
 ```
 
 No root was spent and no random number was drawn in round 4.
+
+## Round 5 (checkpoint 19)
+
+### R5.0 Pre-declared claims of the round-5 statistics review script (committed before the script was written)
+
+Script: `scripts/research/m2_4/round5_statistics_review.py` → `results/research/m2_4/round5_statistics_review.json`. Design calculation only: no random number, no seed, no calibration or held-out population, no production code. It recomputes every statistical number of AC-RS-7 and AC-RS-8 (Revision 2, R2-4) by two routes and judges the claims below. The tolerances are declared here and are not changed after the run; a claim that is not verified stays recorded as not verified.
+
+Routes. (A) SciPy closed forms (`binom`, `beta`, `f`, `ncf`, `ncx2`), as round 4. (B) independent: exact binomial sums in integer arithmetic (the float probability taken as its exact rational value); the Clopper–Pearson threshold from the exact tail inequality; the noncentral-F detection probability from the Poisson-mixture series Pd(ν) = Σ_k e^{−λ/2}(λ/2)^k/k! · Σ_{j≤k} b_j with b_0 = P_FA, b_j = b_{j−1}·q·(ν/2 + j − 1)/j, q = 1 − P_FA^{2/ν} (standard library only); (C) for Pd(ν) a third route by direct numerical integration, Pd = ∫ Q₁(√λ, √(2c s/ν)) f_{χ²_ν}(s) ds with composite Gauss–Legendre nodes (NumPy only, Q₁ by its own Poisson series).
+
+| Claim | Statement | Tolerance |
+|---|---|---|
+| R5-BIN | largest \|route A − route B\| over every binomial probability used (sizes, powers, band contents) | ≤ 10⁻¹² |
+| R5-CP | the passing count of AC-RS-7 (9) and every band limit of AC-RS-8 from route B differ from route A in | 0 cases |
+| R5-NCF | largest \|Pd_A − Pd_B\| over SNR ∈ {6, 9, 12, 15} dB and ν ∈ {50, 100, 1000, 10000} | ≤ 10⁻⁹ |
+| R5-QUAD | largest \|Pd_C − Pd_B\| on the same grid | ≤ 10⁻⁹ |
+| R5-THR | largest relative difference between the closed-form threshold c_ν = (ν/2)(P_FA^{−2/ν} − 1) and SciPy `f.isf` | ≤ 10⁻¹² |
+| R5-LIM | at ν = 10⁵, for each SNR: \|ν·(Pd(∞) − Pd(ν)) − C(λ)\|/C(λ), with C(λ) = t²·e^{−(t+λ/2)}·√(λ/(2t))·I₁(√(2λt)), t = −ln P_FA (first-order term of the ν → ∞ expansion; I₁ by its power series) | ≤ 0.05 |
+| R5-FWER | AC-RS-7 family-wise size at the boundary p = 0.01: the Bonferroni bound 6 × (exact size) | ≤ 0.05 |
+| R5-REPRO | largest \|route B − committed round-4 value\| over the S1 numbers of `round4_preregistration_package.json` (power, sizes, Pd, band contents; band limits and the passing count equal) | ≤ 10⁻⁹ |
+| R5-PROV | earlier result files under `results/research/m2_4/` that differ from their committed blobs, before and after the run | 0 |
+
+R5-LIM is an asymptotic statement checked at one ν; its tolerance (5 %) is **provisional** (the second-order term is not bounded analytically). Every other tolerance is a rounding-level agreement between two computations of the same exact quantity.
