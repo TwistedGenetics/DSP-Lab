@@ -59,6 +59,7 @@ __all__ = [
     "convert_delay",
     "latency_record",
     "linear_phase_prototype_latency",
+    "per_line_check",
 ]
 
 _U = 2.0 ** -53
@@ -80,6 +81,7 @@ EXACTNESS: dict[str, str] = {
     "convert_delay": "exact",
     "latency_record": "exact",
     "linear_phase_prototype_latency": "exact",
+    "per_line_check": "exact",
 }
 
 #: C15 coordinate suffixes, in a fixed order.
@@ -472,3 +474,79 @@ def linear_phase_prototype_latency(taps_len: int, j0: int, *, L: int, M: int, fs
     taps_len, j0 = _int(taps_len, "taps_len", 1), _int(j0, "j0")
     tau_h = Fraction(2 * j0 + taps_len - 1, 2)
     return latency_record(tau_h, "high_rate_samples", L=L, M=M, fs_in_hz=fs_in_hz)
+
+
+# ===================================================================================== P13 per-line decision (round 4)
+
+def _exact_complex(v: Any, name: str) -> tuple[Fraction, Fraction]:
+    z = complex(v)
+    if not (math.isfinite(z.real) and math.isfinite(z.imag)):
+        raise ValueError(f"{name} must be finite")
+    return Fraction(z.real), Fraction(z.imag)
+
+
+def _nonneg(v: Any, name: str) -> Fraction:
+    q = _rational(v, name)
+    if q < 0:
+        raise ValueError(f"{name} must be >= 0")
+    return q
+
+
+def _le_sqrt_sum(a: Fraction, b: Fraction, r: Fraction, e: Fraction) -> bool:
+    """Exact sqrt(a) <= r sqrt(b) + e for a, b, r, e >= 0, by two exact squarings (no square root is taken)."""
+    if a <= e * e:
+        return True
+    lhs = a + e * e - r * r * b          # sqrt(a) > e here: the condition is lhs <= 2 e sqrt(a)
+    if lhs <= 0:
+        return True
+    return lhs * lhs <= 4 * e * e * a
+
+
+def per_line_check(c_meas: Any, c_pred: Any, *, eps_rel: Any, eps_abs_reference: Any,
+                   eps_abs_measurement: Any = 0.0) -> dict[str, Any]:
+    """P13 per-line decision with the round-3 rule of the integration authority (checkpoint 17, M2.4 Q3), decided
+    exactly. A measured complex line c_meas is compared with its prediction c_pred:
+
+        within  <=>  |c_meas - c_pred| <= eps_rel |c_pred| + eps_abs,   eps_abs = eps_abs_reference + eps_abs_measurement
+
+    * ``eps_abs_reference`` is the line scale times the reference's own a-priori bound (for an L/M line
+      sum_t (|A_t| / L) ``kernels.fir_response_error_bound(h)`` over its components; near a Keys zero
+      A ``keys_response_error_bound``). ``eps_abs_measurement`` is the declared a-priori rounding of the device
+      and of the line read (the round-3 validation construction; M2.4 pre-registration revision 2, R2-1). Neither
+      widens any other tolerance.
+    * The line is ``reference_limited`` iff eps_abs_reference > eps_rel |c_pred|: the reference cannot certify the
+      relative part. Such a line is still checked against the full tolerance, is reported, and is never counted as
+      a pass (status "reference_limited" when within, "fail" otherwise).
+    * ``c_pred=None`` means "no predicted line at this bin": the check is |c_meas| <= eps_abs and the status is
+      "pass" or "fail" (an absent line is an exact zero of the prediction, not a float evaluation).
+
+    Returns {"status": "pass" | "fail" | "reference_limited", "within_tolerance", "reference_limited",
+    "predicted_line", "deviation_abs", "tolerance_abs"}; the two floats are informational (rounded), the decision
+    is exact.
+
+    Units and coordinates (C2, C15): c_meas, c_pred and both eps_abs in the same amplitude unit (peak, C4); eps_rel
+    dimensionless.
+
+    Phase convention (C3, C17): c_meas and c_pred are cosine-phase complex amplitudes at the same origin (C15).
+
+    Exactness (C10): exact. Every float input is converted to its exact rational value and the inequality
+    sqrt(a) <= r sqrt(b) + e (a = |c_meas - c_pred|^2, b = |c_pred|^2) is decided by two exact squarings, so the
+    outcome on the boundary does not depend on rounding. Smoothness class: n/a (a decision).
+    """
+    rm, im_m = _exact_complex(c_meas, "c_meas")
+    r = _nonneg(eps_rel, "eps_rel")
+    e_ref = _nonneg(eps_abs_reference, "eps_abs_reference")
+    e_meas = _nonneg(eps_abs_measurement, "eps_abs_measurement")
+    e = e_ref + e_meas
+    if c_pred is None:
+        rp = ip = Fraction(0)
+    else:
+        rp, ip = _exact_complex(c_pred, "c_pred")
+    a = (rm - rp) ** 2 + (im_m - ip) ** 2
+    b = rp * rp + ip * ip
+    within = _le_sqrt_sum(a, b if c_pred is not None else Fraction(0), r, e)
+    limited = c_pred is not None and e_ref * e_ref > r * r * b
+    status = "fail" if not within else ("reference_limited" if limited else "pass")
+    return {"status": status, "within_tolerance": bool(within), "reference_limited": bool(limited),
+            "predicted_line": c_pred is not None, "deviation_abs": math.sqrt(float(a)),
+            "tolerance_abs": float(r) * math.sqrt(float(b)) + float(e)}
