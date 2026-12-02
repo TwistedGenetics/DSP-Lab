@@ -8,6 +8,7 @@ module, not from production. One capture per pre-registered study family (A-E, s
 with a test seed that is not the study's (the study root is spent)."""
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import sys
 from pathlib import Path
@@ -24,7 +25,11 @@ _spec = importlib.util.spec_from_file_location("stage_b_statistics_r", ROOT / "s
 S = importlib.util.module_from_spec(_spec)
 sys.modules[_spec.name] = S
 _spec.loader.exec_module(S)
-TEST_SEED = 20261202  # tests only; not a study root
+# Fixture root from a label (the M2.6 round-2 rule); the agreement tested is algebraic, so this is not statistical
+# evidence. Not a study root and not a spent root.
+SEED_LABEL = ("DSP-LAB M2.3 Stage B SB-3 reference integration test fixture "
+              "(deterministic agreement, not statistical evidence)")
+TEST_SEED = int(hashlib.sha256(SEED_LABEL.encode()).hexdigest()[:16], 16) % 2**63  # 3476959494557341653
 SB3_TOL = 1e-9        # pre-registered: relative Frobenius
 SB4_TOL = 1e-9
 
