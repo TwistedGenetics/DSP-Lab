@@ -950,8 +950,9 @@ def test_every_public_function_states_exactness_units_and_phase():
 
 
 def test_module_imports_only_numpy_stdlib_and_reference_analytic():
-    """Stricter than the shared independence test: no SciPy, no analysers, and the only DSP-Lab import is the M1
-    reference module (for the THD definitions)."""
+    """Stricter than the shared independence test: no SciPy, no analysers, and the only DSP-Lab imports are the M1
+    reference module (for the THD definitions) and, from round 3, the shared convergence module (record and
+    exception; round-2 decision of the integration authority on imports within the reference library)."""
     tree = ast.parse(Path(nl.__file__).read_text(encoding="utf-8"))
     names = set()
     for node in ast.walk(tree):
@@ -960,7 +961,7 @@ def test_module_imports_only_numpy_stdlib_and_reference_analytic():
         elif isinstance(node, ast.ImportFrom) and node.module:
             names.add(node.module)
     allowed = {"__future__", "math", "dataclasses", "fractions", "numbers", "typing", "numpy",
-               "dsp_lab.reference.analytic"}
+               "dsp_lab.reference.analytic", "dsp_lab.reference.convergence"}
     assert names <= allowed, names - allowed
     # C1: no FFT call anywhere in the reference (DFT-equivalent sums are direct)
     used = {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)} | {

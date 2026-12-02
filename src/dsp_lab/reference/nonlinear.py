@@ -3,8 +3,10 @@
 Owner: the M2.5 workstream (``docs/MATHEMATICAL_CONTRACTS.md`` C13). Other workstreams request additions through the
 integration authority.
 
-INDEPENDENCE RULE (C10, C13): this module imports only the standard library, NumPy and ``dsp_lab.reference.analytic``
-(for the M1 THD and THD+N definitions, which are referenced, not duplicated). It never imports ``dsp_lab.analysis``,
+INDEPENDENCE RULE (C10, C13): this module imports only the standard library, NumPy, ``dsp_lab.reference.analytic``
+(for the M1 THD and THD+N definitions, which are referenced, not duplicated) and ``dsp_lab.reference.convergence``
+(the shared convergence record and exception, integration authority; round-2 decision on imports within the
+reference library). It never imports ``dsp_lab.analysis``,
 ``dsp_lab.runner``, ``dsp_lab.signals`` or SciPy, and it calls no FFT: DFT-equivalent sums are direct (C1). Every
 function is deterministic.
 
@@ -28,7 +30,9 @@ Conventions (every function, unless its docstring says otherwise)
 * **Exactness (C10, C13).** Each public function states one class (:data:`EXACTNESS` lists them all):
     - ``exact``: a closed form or exact rational arithmetic; a float result is correct to rounding;
     - ``certified bound``: a rigorous upper bound (with an outward rounding margin);
-    - ``converged with record``: a numerical value returned with a :class:`QuadratureRecord`;
+    - ``converged with record``: a numerical value returned with a :class:`QuadratureRecord`, which maps onto the
+      shared :class:`dsp_lab.reference.convergence.ConvergenceRecord` (one record per line,
+      :meth:`QuadratureRecord.to_convergence_records`);
     - ``numerical rule``: the quadrature rule itself, which is not a reference value; its error is bounded by a
       ``certified bound`` function or recorded by a ``converged with record`` function.
 * **Smoothness classes (C10, P6).** ``polynomial`` (finite series), ``analytic`` (geometric decay at the strip
@@ -53,6 +57,10 @@ Provenance
   Sequences, ch. 2; standard).
 * Two-tone products: the multinomial theorem applied to (A1 (e^{ju1} + e^{-ju1})/2 + A2 (e^{ju2} + e^{-ju2})/2)^n
   (plan N3.4, verified in round 1, V3).
+* ADAA1 (first-order antiderivative antialiasing; Parker, Zavalishin and Le Bivic 2016; Bilbao, Esqueda, Parker and
+  Valimaki 2017): y[n] = (F(x[n]) - F(x[n-1]))/(x[n] - x[n-1]) with F' = f. For a polynomial f the divided
+  difference is the exact symmetric polynomial sum_n a_n/(n+1) sum_i x[n]^i x[n-1]^(n-i); for f(x) = x it is the
+  two-tap mean, H = (1 + e^{-j omega})/2 (plan N3.7, verified in round 1, V8).
 """
 
 from __future__ import annotations
@@ -66,6 +74,7 @@ from typing import Callable, Sequence
 
 import numpy as np
 
+import dsp_lab.reference.convergence as _conv
 from dsp_lab.reference.analytic import thd_ratio, thdn_ratio_deterministic
 
 EXACT = "exact"
@@ -78,10 +87,12 @@ _BOUND_MARGIN = 1e-12
 _EPS = np.finfo(np.float64).eps
 
 
-class ReferenceNotConverged(ArithmeticError):
-    """A numerical reference failed its declared convergence criterion (shared code, C9/P1)."""
-
-    code = "REFERENCE_NOT_CONVERGED"
+#: The shared exception (round-2 decision of the integration authority): this name is the class
+#: :class:`dsp_lab.reference.convergence.ReferenceNotConverged` itself, an ArithmeticError carrying ``code`` =
+#: "REFERENCE_NOT_CONVERGED" (C9, P1) and, when available, the failed shared ConvergenceRecord in ``record``.
+#: Kept here so that ``nonlinear.ReferenceNotConverged`` stays a public name.
+ReferenceNotConverged = _conv.ReferenceNotConverged
+assert CONVERGED == _conv.CONVERGED and CERTIFIED_BOUND == _conv.CERTIFIED and EXACT == _conv.EXACT
 
 
 # ----------------------------------------------------------------------------------------------- input helpers
@@ -679,12 +690,37 @@ def strip_halfwidth(singularities: Sequence[complex], amplitude) -> float:
 
 @dataclass(frozen=True)
 class QuadratureRecord:
-    """Convergence record (C10) of a ``converged with record`` value.
+    """Convergence record (C10) of a ``converged with record`` vector [b_0, ..., b_K].
 
     Fields: the rule; the smoothness class (``analytic``); the doubled parameter (quadrature points) and its values;
-    the successive differences max_k |b_k(L_i) - b_k(L_{i-1})| (output units); the strip half-width eta and its
-    source, where known; the requested tolerance and the declared accuracy epsilon_ref (output units); whether the
-    criterion was met. Provisional local type until ``reference/convergence.py`` (shared infrastructure, C13) exists.
+    the successive differences max_k |b_k(L_i) - b_k(L_{i-1})| (output units, sup norm over the orders); the strip
+    half-width eta and its source, where known; the requested tolerance and the declared accuracy epsilon_ref
+    (output units); whether the criterion was met; and (from round 3) ``coefficient_history``, the vector
+    [b_0(L_i), ..., b_K(L_i)] at every grid, which the shared record needs.
+
+    Mapping onto the shared :class:`dsp_lab.reference.convergence.ConvergenceRecord` (round-2 decision; this type
+    keeps its fields so existing callers keep working):
+
+    ========================  ==============================================================================
+    QuadratureRecord          ConvergenceRecord
+    ========================  ==============================================================================
+    (one per order k)         ``quantity`` = "b_k ...": one shared record per line (P13 is per line)
+    smoothness_class          ``smoothness_class`` ("analytic")
+    parameter, points         ``parameter``, ``parameters`` (as floats; each doubles the previous)
+    coefficient_history       ``values`` = b_k(L_i)
+    successive_differences    ``successive_differences`` = |b_k(L_i) - b_k(L_{i-1})| per order; their maximum over
+                              k equals this record's sup-norm value at every step
+    declared_accuracy         ``declared_accuracy`` (the same epsilon_ref for every order; an exact zero, from a
+                              zero drive, becomes the smallest positive float, a true bound)
+    converged                 ``accepted``; when converged is False, or the geometric condition e^{-eta L/2} <= 1/2
+                              is not met, ``accepted`` is False with a reason
+    exactness                 ``exactness`` (``converged with record``)
+    rule, strip_halfwidth,    no shared field: named in ``quantity`` (rule and eta) and kept on this record
+    strip_halfwidth_source,
+    tolerance
+    ========================  ==============================================================================
+
+    Units: as the coefficients (output units). Phase: phi = 0 cosine coefficients (as returned with this record).
     """
 
     rule: str
@@ -698,6 +734,45 @@ class QuadratureRecord:
     declared_accuracy: float
     converged: bool
     exactness: str = CONVERGED
+    coefficient_history: tuple[tuple[float, ...], ...] | None = None
+
+    def _geometric_ok(self) -> bool:
+        eta = self.strip_halfwidth
+        return eta is None or math.isinf(eta) or math.exp(-eta * self.points[-1] / 2) <= 0.5
+
+    def to_convergence_records(self) -> tuple[_conv.ConvergenceRecord, ...]:
+        """One shared :class:`~dsp_lab.reference.convergence.ConvergenceRecord` per order k = 0..K (see the class
+        docstring for the field mapping), built by :func:`dsp_lab.reference.convergence.record`. Raises ValueError
+        if the record has no coefficient history or fewer than two grids."""
+        hist = self.coefficient_history
+        if hist is None or len(hist) < 2 or len(hist) != len(self.points):
+            raise ValueError("the mapping needs the coefficient history at two or more grids")
+        declared = self.declared_accuracy if self.declared_accuracy > 0.0 else math.ulp(0.0)
+        eta = "unknown" if self.strip_halfwidth is None else f"{self.strip_halfwidth:.6g} rad"
+        out = []
+        for k in range(len(hist[0])):
+            rec = _conv.record(f"b_{k} of g(A cos u), output units ({self.rule}; strip half-width {eta})",
+                               self.smoothness_class, self.parameter, [float(L) for L in self.points],
+                               [row[k] for row in hist], declared)
+            if not self.converged:
+                rec.accepted = False
+                rec.reasons.append("the quadrature reference did not converge (REFERENCE_NOT_CONVERGED)")
+            elif not self._geometric_ok():
+                rec.accepted = False
+                rec.reasons.append("geometric condition e^{-eta L/2} <= 1/2 not met at the last grid")
+            out.append(rec)
+        return tuple(out)
+
+    def to_convergence_record(self) -> _conv.ConvergenceRecord:
+        """The shared record of the binding order: the order whose last successive difference is largest, which
+        equals this record's sup-norm successive difference. Accepted iff every per-order record is."""
+        recs = self.to_convergence_records()
+        k = max(range(len(recs)), key=lambda i: recs[i].successive_differences[-1])
+        rec = recs[k]
+        if not all(r.accepted for r in recs) and rec.accepted:
+            rec.accepted = False
+            rec.reasons.append("another order failed its record")
+        return rec
 
 
 def smooth_saturation_coefficients(g: Callable[[np.ndarray], np.ndarray], amplitude, max_order: int, *,
@@ -714,7 +789,9 @@ def smooth_saturation_coefficients(g: Callable[[np.ndarray], np.ndarray], amplit
     (:func:`strip_halfwidth`), that condition is also required. Declared accuracy epsilon_ref = D + 8 eps max|y|
     (rounding of the samples and sums). Units: A in input units, b_k in output units.
     NOT valid for clips, quantisers or any g with kinks or jumps: use the closed forms (P6). Phase: phi = 0; psi_k is
-    0 or pi. Raises :class:`ReferenceNotConverged` (code REFERENCE_NOT_CONVERGED) if max_points is reached.
+    0 or pi. Raises :class:`ReferenceNotConverged` (the shared exception, code REFERENCE_NOT_CONVERGED) if max_points
+    is reached; its ``record`` is the shared record of the binding order (not accepted), or None if only one grid
+    was computed. The returned record maps onto the shared type (:meth:`QuadratureRecord.to_convergence_records`).
 
     Exactness: converged with record.
     """
@@ -731,26 +808,35 @@ def smooth_saturation_coefficients(g: Callable[[np.ndarray], np.ndarray], amplit
         L *= 2
     points, diffs = [L], []
     prev = periodic_trapezoid_cosine_coefficients(g, amp, L, kmax)
+    history = [tuple(float(v) for v in prev)]
     y_scale = max(abs(float(v)) for v in np.asarray(g(np.array([amp, 0.0, -amp]))))
+    rule = "periodic trapezoid (direct sums, offset 0)"
     while True:
         if 2 * L > max_points:
+            failed = QuadratureRecord(
+                rule=rule, smoothness_class="analytic", parameter="quadrature_points", points=tuple(points),
+                successive_differences=tuple(diffs), strip_halfwidth=eta,
+                strip_halfwidth_source=strip_halfwidth_source, tolerance=tol, declared_accuracy=tol, converged=False,
+                coefficient_history=tuple(history))
             raise ReferenceNotConverged(
                 f"periodic trapezoid did not reach tolerance {tol:g} within {max_points} points "
-                f"(last successive difference {diffs[-1] if diffs else float('nan'):.3g})")
+                f"(last successive difference {diffs[-1] if diffs else float('nan'):.3g})",
+                failed.to_convergence_record() if len(points) >= 2 else None)
         L *= 2
         cur = periodic_trapezoid_cosine_coefficients(g, amp, L, kmax)
         d = max(abs(a - b) for a, b in zip(cur, prev))
         points.append(L)
         diffs.append(d)
+        history.append(tuple(float(v) for v in cur))
         geometric_ok = eta is None or math.isinf(eta) or math.exp(-eta * L / 2) <= 0.5
         if d <= tol and geometric_ok:
             break
         prev = cur
     record = QuadratureRecord(
-        rule="periodic trapezoid (direct sums, offset 0)", smoothness_class="analytic",
+        rule=rule, smoothness_class="analytic",
         parameter="quadrature_points", points=tuple(points), successive_differences=tuple(diffs),
         strip_halfwidth=eta, strip_halfwidth_source=strip_halfwidth_source, tolerance=tol,
-        declared_accuracy=diffs[-1] + 8.0 * _EPS * y_scale, converged=True)
+        declared_accuracy=diffs[-1] + 8.0 * _EPS * y_scale, converged=True, coefficient_history=tuple(history))
     return cur, record
 
 
@@ -874,6 +960,112 @@ def two_tone_products(poly_coeffs: Sequence, f1, f2, amplitude1, amplitude2, pha
     return out
 
 
+# ------------------------------------------------------------------------------------------------------ ADAA1
+
+def _nu_fraction(nu) -> Fraction:
+    """Normalised frequency (cycles per sample) as an exact rational (a float converts to its binary value)."""
+    if isinstance(nu, bool):
+        raise TypeError("nu must be a number, not bool")
+    v = _fraction(nu, "nu")
+    return v
+
+
+def _cos_sin_pi(x: Fraction) -> tuple[float, float]:
+    """cos(pi x) and sin(pi x) with the argument reduced exactly modulo 2 (C1 exact argument reduction)."""
+    r = x - 2 * math.floor((x + 1) / 2)          # r in [-1, 1)
+    t = math.pi * float(r)
+    return math.cos(t), math.sin(t)
+
+
+def adaa1_linear_response(nu) -> complex:
+    """Frequency response of first-order ADAA (ADAA1) where f is linear: the two-tap mean (x[n] + x[n-1])/2, so
+
+        H(nu) = (1 + e^{-j 2 pi nu})/2 = e^{-j pi nu} cos(pi nu),
+
+    a half-sample delay and a droop of 20 log10|cos(pi nu)| dB. Units: nu = f/fs in cycles per sample (int, Fraction or
+    float; reduced exactly modulo 1); H dimensionless (output per input unit). Phase: the complex gain applied to the
+    cosine-phase amplitude of a line at nu (C3), arg H = -pi nu (wrapped) where cos(pi nu) > 0. A reference for
+    F-NL-08 (plan N3.7, N5.9 item 1): an ADAA1 processor's small-signal response, not an error.
+
+    Exactness: exact (closed form; cos and sin of an exactly reduced argument).
+    """
+    c2, s2 = _cos_sin_pi(2 * _nu_fraction(nu))
+    return complex((1.0 + c2) / 2.0, -s2 / 2.0)
+
+
+def adaa1_polynomial_kernel(poly_coeffs: Sequence) -> dict[tuple[int, int], Fraction]:
+    """Exact ADAA1 kernel of the polynomial f(x) = sum_n a_n x^n as monomials in a = x[n] and b = x[n-1]:
+
+        (F(a) - F(b))/(a - b) = sum_n a_n/(n + 1) sum_{i=0..n} a^i b^(n-i),   F(x) = sum_n a_n x^(n+1)/(n + 1),
+
+    returned as {(p, q): coefficient of a^p b^q}. Symmetric (coefficient (p, q) = coefficient (q, p)); at a = b it is
+    f(a); it adds no order above deg f. This is the mathematically exact divided difference, with no ill-conditioning
+    and no fallback (a device's division form differs near small increments, plan N3.7). Units: a_n in output units
+    per input unit^n; coefficients the same. Phase: not applicable (a two-sample kernel, not a line).
+
+    Exactness: exact (rational).
+    """
+    coeffs = _poly_fractions(poly_coeffs)
+    out: dict[tuple[int, int], Fraction] = {}
+    for n, a_n in enumerate(coeffs):
+        if a_n == 0:
+            continue
+        w = a_n / (n + 1)
+        for i in range(n + 1):
+            out[(i, n - i)] = out.get((i, n - i), Fraction(0)) + w
+    return out
+
+
+def adaa1_polynomial_lines(poly_coeffs: Sequence, amplitude, nu, phase_rad: float = 0.0) -> list[complex]:
+    """Steady-state lines [c_0, ..., c_D] (D = deg f) of the ADAA1 output for x[n] = A cos(2 pi nu n + phi) and a
+    polynomial f, from the exact kernel (:func:`adaa1_polynomial_kernel`).
+
+    With theta = 2 pi nu n + phi and omega = 2 pi nu, the monomial a^p b^q expands by the binomial theorem into
+    (A/2)^(p+q) sum C(p, i) C(q, l) e^{j m theta} e^{-j s omega}, m = (2i - p) + (2l - q), s = 2l - q. The symmetry of
+    the kernel pairs s with m - s, so line m is
+        c_m = 2 e^{j m (phi - omega/2)} sum_s R_{m,s} cos((s - m/2) omega)   (m >= 1),   c_0 = sum_s R_{0,s} cos(s omega),
+    with exact rational R_{m,s}. Hence psi_m = arg c_m - m arg c_1 is 0 or pi (C17): ADAA1 shows memory only through
+    the level-versus-frequency test, never through psi (V8). At nu = 0 the lines equal
+    :func:`chebyshev_cosine_coefficients` of f. Units: A peak input units; nu cycles per sample (int, Fraction or
+    float, reduced exactly); c_m in output units, cosine phase (C3), phase reference n = 0. Lines are UNFOLDED: line m
+    lies at m nu cycles per sample and folds when m nu > 1/2 (``reference/folding.py``).
+
+    Exactness: exact (rational R_{m,s}; cos and sin of exactly reduced arguments).
+    """
+    kernel = adaa1_polynomial_kernel(poly_coeffs)
+    amp = _fraction(amplitude, "amplitude")
+    v = _nu_fraction(nu)
+    phi = float(phase_rad)
+    if not math.isfinite(phi):
+        raise ValueError("phase_rad must be finite")
+    degree = len(_poly_fractions(poly_coeffs)) - 1
+    R: dict[tuple[int, int], Fraction] = {}
+    half = amp / 2
+    for (p, q), c in kernel.items():
+        scale = c * half ** (p + q)
+        for i in range(p + 1):
+            for l in range(q + 1):
+                m = (2 * i - p) + (2 * l - q)
+                if m < 0:
+                    continue
+                s_ = 2 * l - q
+                R[(m, s_)] = R.get((m, s_), Fraction(0)) + scale * comb(p, i) * comb(q, l)
+    out = []
+    for m in range(degree + 1):
+        terms = [(s_, r) for (mm, s_), r in R.items() if mm == m and r != 0]
+        # cos((s - m/2) omega) = cos(pi (2 s - m) nu)
+        real = math.fsum(float(r) * _cos_sin_pi((2 * s_ - m) * v)[0] for s_, r in terms)
+        if m == 0:
+            out.append(complex(real, 0.0))
+            continue
+        arg = math.remainder(m * phi, 2.0 * math.pi)
+        cr, sr = _cos_sin_pi(-m * v)                  # e^{-j m omega/2} = e^{-j pi m nu}
+        ca, sa = math.cos(arg), math.sin(arg)
+        rot = complex(cr * ca - sr * sa, cr * sa + sr * ca)
+        out.append(2.0 * real * rot)
+    return out
+
+
 # ---------------------------------------------------------------------------------------- THD and THD+N values
 
 def _magnitudes(values: Sequence) -> list[float]:
@@ -987,5 +1179,8 @@ EXACTNESS: dict[str, str] = {
     "harmonic_thdn": EXACT,
     "harmonic_tail_power": EXACT,
     "full_order_thd": EXACT,
+    "adaa1_linear_response": EXACT,
+    "adaa1_polynomial_kernel": EXACT,
+    "adaa1_polynomial_lines": EXACT,
 }
 """Exactness class of every public function (C10, C13)."""

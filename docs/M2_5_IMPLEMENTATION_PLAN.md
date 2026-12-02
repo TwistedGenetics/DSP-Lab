@@ -1243,3 +1243,228 @@ protected engine.
   - the sweep script needed three runs: a division by zero for an absent order, then C1 and C2 as above.
 - **Not measured:** active agent effort and integration overhead. Only the test and script run times above were
   measured, on the shared 2-CPU machine (load average about 1.3 during the runs).
+
+## Round 3 (checkpoint 17)
+
+Status: **independent reference library and research only.** Authority: independent engineering checkpoint 17, §5
+(`docs/governance/reviews/2026-12-02_17_CONDITIONAL_AUTHORISATION_CONTINUED_PARALLEL_DEVELOPMENT.txt`): "Resolve the
+failed C2 research criterion without retrospective threshold relaxation; investigate sweep deconvolution limitations;
+submit A1 through A10 for pre-registration review". No M2.5 production code is authorised, and this round adds none:
+no `dsp_lab.analysis`, `runner` or `signals` code, no lab case and no configuration. Branch `research/m2.5-round3`
+from `c1638e8`; worktree `/home/claude/wt/m2.5-r3`. Sections N1–N19 and R2.1–R2.6 above are left as written. Where
+this round supersedes one of their statements, R3.7 says so.
+
+### R3.1 C2: cause of the failing cell (pre-registered)
+
+- **Round-2 C2 stays FAILED.** Its threshold, value and label are unchanged. `round2_sweep_k2.py` and
+  `round2_sweep_k2.json` are byte-identical: SHA-256 `d7b4e842…a8a682d` and `334c3010…5409430`, checked before this
+  round, inside the C2 script (`round2_files_unchanged: true`) and at the end.
+- **Pre-registration first.** `results/research/m2_5/round3_c2_preregistration.md` was committed on its own, as
+  `4a8a25a`, before the script existed and before any round-3 computation. It fixes the hypotheses, interventions,
+  controls, grid, model formula and decision rules. The experiment is deterministic, so no seed was used.
+  `scripts/research/m2_5/round3_c2.py` refuses to run if that file differs from its committed version, and it
+  records the commit. Result: `results/research/m2_5/round3_c2.json` (commit `3f725cb`). One run, 1.3 s.
+- **Hypotheses** (derivation in the pre-registration, §2):
+  - **H1.** The isolated order-4 component starts at t = 0 with instantaneous frequency 4f₁ = 160 Hz, which is the
+    lower band edge. Its first-order onset echo is stationary at τ₄ exactly at that edge.
+  - **H2.** The onset step of a cosine-type component (y(0⁺) = 1), divided twice by the stimulus end-truncation term
+    (ON×END), gives a second-order echo stationary at f** = f₁ exp((T_e + t_s − τ_k)/(2L)). That is 400√k Hz for
+    t_s = 0, so 800 Hz for k = 4, inside the flat band. Its stationary-phase level is
+    pred₂ = w|T_on||E_X|/|X_s|²·√(f**/(2L))/∫w.
+  - **H3.** Discretisation (alternative).
+  - **H4.** FFT length or regularisation (alternative).
+- **Outcome against the pre-registered rules:**
+
+| Rule | Inputs (measured) | Outcome |
+|---|---|---|
+| R0 reproduction | cosine 0.0 and sine 0.0 difference from round 2; padding control 1.6e-16 | passed |
+| H1: sine-type reduction ≥ 3 under onset extension to 120 Hz and to 80 Hz | 9.22× and 9.99× | **established** |
+| H2(a): cosine, extension → + end fade, ≥ 3 | 59.3× | |
+| H2(b): cosine, extension → + step cancellation, ≥ 3 | 22.4× | |
+| H2(c): fade change / pred₂ within [1/1.5, 1.5] | 0.853 (G0: 6.36e-7 vs 7.45e-7); 0.857 (G1: 5.82e-7 vs 6.79e-7) | **established** |
+| H3: half-jump onset; 96 kHz versus 48 kHz with matched end time, both within (1/1.15, 1.15) | 0.9992; 1.0078 | **refuted** |
+| H4: nfft ×2; β ×1e-3; β ×1e3, each within (1/1.10, 1.10) | 1.0000; 1.0000; 0.972 | **refuted** |
+| residuals ≤ 2.5e-7 (cosine; both mechanisms removed) | extension + fade 9.7e-9; extension + step cancellation 2.6e-8 | passed |
+| **cause of the cell** | | **ESTABLISHED** |
+
+- **Attribution** (descriptive, vectors). e(G0) = 8.34e-7 + 9.34e-7j (|e| = 1.25e-6) splits into three parts:
+  - onset-extension part, 8.15e-7 + 3.56e-7j (H1, with H2's shift from 800 to 693 Hz);
+  - end-fade part, 1.0e-8 + 5.82e-7j (H2);
+  - residual, 8.5e-9 − 4.8e-9j.
+- **Descriptive matrices.** With only the stimulus end faded (G2), the whole C2 region outside row k = 4 drops to
+  ≤ 3.9e-8, for both component types. Row 4 keeps the band-edge onset echo of H1 for every component (all onsets at
+  t = 0 are stationary at 4f₁ at τ₄): up to 5.7e-7 (sine type) and 6.2e-7 (cosine type).
+- **Meaning.** The failing cell is the sum of two mechanisms of an **isolated test component**:
+  - the band-edge onset echo;
+  - the ON×END echo of its onset step.
+  
+  A polynomial's output has no onset step: y(0) = g(0), and the even-order cosine steps cancel the DC shift. So
+  neither mechanism enters the k = 2 result of round 2, and the round-2 conclusion on H-END is unaffected. The cause
+  is identified, but C2 itself is not re-labelled. H2 is new and second order; it also explains the round-2 DC
+  rectangle and the "floor" of isolated cosine components (R3.2, S6). **Rule for analyser test design** (lab only):
+  isolated test components with an onset step are not representative of device outputs; acceptance fixtures use
+  device outputs, or components with smooth onsets below the band.
+
+### R3.2 Sweep deconvolution limitations (derived, verified; laboratory stimuli only)
+
+Script `scripts/research/m2_5/round3_sweep_limits.py`, results `results/research/m2_5/round3_sweep_limits.json`
+(about 4.6 s). The verification criteria V1a–V6b were fixed in the script's docstring before its first run. V6b was
+formulated after the C2 run had printed DC-rectangle values, so it is a consistency check, not a blind prediction.
+Every rule below applies to the laboratory stimulus, its band plan and its evaluation. **None is a requirement on a
+device.**
+
+| # | Limitation | Derivation (summary) | Verification | Lab-stimulus rule |
+|---|---|---|---|---|
+| L1 | **End truncation (H-END)**: order j leaks into order k < j | First-order term −(Y_j/X_s)(E/X_s), stationary at f* = f_T k/j (round 2). Bounding \|E\| over φ_T: **B(k, j) = w(f_T k/j)·jk/(πL(j² − k²)∫w)**. f_T enters only through w, so the leakage is set by L, the band integral and the order ratio. Polynomial: relative error of order k ≤ Σ_{j>k} B(k, j)\|b_j\|/\|b_k\| plus the non-H-END floor | V1a **passed**: measured ≤ B at all 40 flat-band points (6 configurations: f₂ = 4, 5, 6 kHz; f₁L = 9, 17, 34; hi = 3.2 and 2.4 kHz), measured/B = 0.457–0.936. V1c passed: cubic k = 2: 3.26e-4 ≤ 3.50e-4; quartic k = 3: 9.54e-5 ≤ 1.02e-4. V1b (the φ_T-specific P within factor 1.5) **FAILED**: 0.616 at f₂ = 6 kHz. It stays failed; see the post-hoc note below | Plan check: Σ_{j>k} B(k,j)\|b_j\|/\|b_k\| ≤ the leakage budget of order k. No first-order echo lies in band if f₂ > j_max·hi/k_min; otherwise fade (L2) |
+| L2 | **Fade length** | A raised-cosine fade from f_a over D = L ln(f_T/f_a) turns the end step into env″ jumps of (π/D)²/2 at both ends: \|E_b(f)\| ≤ ¼(π/D)²[(2π(f_b − f))⁻³ + (2π(f_b + f))⁻³], read at f_b k/j | f₂ = 4 kHz, hi = 3.2 kHz, max upper triangle, measured/predicted: 3250 Hz (D = 88 ms) 7.0e-9/1.3e-8; 3300 Hz 1.9e-8/1.5e-8; 3400 Hz 7.9e-9/2.0e-8; 3600 Hz 2.4e-8/4.5e-8; 3800 Hz (22 ms) 1.30e-7/1.57e-7; 3950 Hz (5.3 ms) 1.40e-6/1.82e-6. Abrupt: 3.26e-4. V2a and V2b passed | Fade above the band (f_a ≥ hi + 50 Hz here) with D long enough that P_fade ≤ budget. A fade shorter than about 20 ms at f₂ = 4 kHz leaves ≥ 1e-7. The floor is about 1e-8 |
+| L3 | **Onset (f₁) and the lower band edge** | Order k starts at f_on = k f₁. If f_on > lo, the band weight below the onset is missing: self-error ≈ W(f_on)/∫w, W = ∫_lo^{f_on} w. If f_on ≤ lo, a first-order onset echo remains at the edge (C2 H1) | Sine-type order 4 with the end fade, measured/predicted: lo = 100 Hz 3.10e-4/3.09e-4; 120 Hz 9.44e-5/9.38e-5; 140 Hz 1.31e-5/1.20e-5. Order 5 at lo = 160 Hz: 9.85e-5/9.76e-5 (round 2's 9.9e-5 explained). Onset at or below the edge: 5.8e-7 (0 Hz below), 1.2e-7 (10 Hz), 2.7e-8 (20 Hz ≈ one Fresnel width √(lo/L) = 19.4 Hz), 3.1e-9 (40 Hz), 3.8e-10 (80 Hz). V3a and V3b passed | k_max·f₁ ≤ lo − √(lo/L) (onset at least one Fresnel width below the band). At the edge itself, about 6e-7 |
+| L4 | **Record length** (L, nfft) | B ∝ 1/L. The deconvolution's cross-correlation spans 2ns − 1 samples, so nfft < 2ns wraps | measured(k=2, j=3)·L = 1.30e-4, 1.38e-4, 1.27e-4 for f₁L = 9, 17, 34 (V4a, spread 8.6 % < 15 %). nfft ×2, ×4 and ×8 agree within 1e-9 (V4b). ×1 (131072 < 2ns) shifts k = 3 by 4.0e-8 | Leakage scales as 1/L: double the sweep to halve it. nfft ≥ 2ns |
+| L5 | **Non-integer alignment** | (a) τ_k·fs is not an integer: the response at τ_k + δ is u·g(δ), g(δ) = Σw e^{j2πfδ}/Σw, so arg g ≈ 2πm₁δ and 1 − \|g\| ≈ 2π²σ_f²δ². (b) A peak search moves the evaluation point by the echo's slope. (c) f₁L ∉ ℤ: phase −2πf₁L(k − 1) | (a) nearest sample: k = 2: δ = 0.20 sample gives phase 0.0445 rad and loss 2.0e-4; k = 3: δ = −0.31 gives −0.068 rad and 4.6e-4. The pulse model holds to 1.3e-9 (V5a); the moments to 1 % and 10 % (V5b). (b) relative error at the searched peak / at exact τ_k: k = 1 7.9e-6/6.2e-6; k = 2 5.6e-4/3.3e-4; k = 3 1.1e-6/2.9e-7. (c) f₁L = 17.37: phase reproduced to 1.2e-9 (V5c) | Evaluate the analytic response at the exact fractional τ_k = −L ln k (direct sums), never at the nearest sample and never at a searched peak when L is known. Synchronised generator (f₁L ∈ ℤ); otherwise phases are withheld (`sweep_phase_not_meaningful`, N5.8) |
+| L6 | **DC** | A constant output a₀ over the record is a rectangle. Its echo at τ_k is second order (C2 H2 for a step): ON(rect)×END(X) with level L1, plus END(rect)×ON(X) with level L2, both at f** = √(k f₁ f_T); \|L1 − L2\| ≤ \|echo\| ≤ L1 + L2. A polynomial's even-order DC shift b₀ does not produce it (its step cancels) | Abrupt stimulus, k = 1…4: 3.3e-8, 2.3e-7, 3.8e-7, 5.6e-7, inside the [\|L1 − L2\|/1.5, 1.5(L1 + L2)] envelopes (V6a). With the end fade, L1 vanishes and the measured/L2 ratio is 1.00, 1.00, 0.99 for k = 1–3 (V6b; post-hoc formulation) | Remove the device's static offset before deconvolution (for example the mean of a pre-roll). Budget \|a₀\|(L1 + L2)/\|b_k\| otherwise |
+
+**Post-hoc diagnostic of V1b** (added after the failure; labelled; V1b stays failed). Every V1b failure is at
+f₂ = 6 kHz. If the end phase and frequency are taken at (ns − ½)/fs instead of ns/fs, measured/P becomes 0.995–1.025
+at all 40 points, in every configuration. (ns − ½)/fs is the continuous end time to which the sampled sum corresponds
+under the midpoint rule. With ns/fs the ratios are 0.62–0.95. The round-2 H-END model used ns/fs, and its 0.92–0.95
+agreement at f₂ = 4 kHz is the same half-sample convention error, smaller there. B does not depend on φ_T and is
+unaffected. The pre-registered C2 model pred₂ also used ns/fs (0.853 and 0.857, inside its factor 1.5). Whether the
+midpoint convention tightens pred₂ was not evaluated.
+
+Folding (N5.8 item 6: order k valid for f < fs/(2k)) is unchanged and was not re-examined.
+
+### R3.3 Shared-record mapping (round-2 decision)
+
+- `nonlinear.ReferenceNotConverged` **is** `dsp_lab.reference.convergence.ReferenceNotConverged`: the same class, the
+  same code `REFERENCE_NOT_CONVERGED`, an ArithmeticError. `smooth_saturation_coefficients` raises it with the failed
+  shared record of the binding order, or with `None` if only one grid was computed.
+- `QuadratureRecord` keeps every round-2 field. It gains `coefficient_history` (default `None`) and two methods:
+  - `to_convergence_records()`: one shared `ConvergenceRecord` per line (P13), built by `convergence.record`. The
+    `parameters` are the grids, the `values` are b_k(L_i), and the per-order differences maximise to the sup-norm
+    record;
+  - `to_convergence_record()`: the binding order.
+  
+  Non-convergence, or a failed geometric condition e^{−ηL/2} ≤ ½, withholds acceptance with a reason. An exact zero
+  declared accuracy (zero drive) is mapped to `math.ulp(0.0)`, which is a true bound. The rule, η and its source have
+  no shared field: they are named in `quantity` and kept on the local record (CQ-R3-1).
+- `nonlinear.py` now imports `dsp_lab.reference.convergence`, as permitted by the round-2 decision on imports within
+  the reference library. The round-2 test's whitelist was extended by that one module; this is the only change to
+  the round-2 test file.
+
+### R3.4 Pre-registration package A1–A10
+
+`docs/M2_5_PREREGISTRATION.md` is a proposal for independent review and has not been evaluated. For each of A1–A10 it
+gives: the quantity and estimator, the reference and its exactness class, the threshold and its justification, the
+procedure and α, the sample size with power, the fixtures and seeds, the mutations and the evaluation order.
+
+- Statistics: family-wise α = 0.05 with Bonferroni.
+- Sample sizes: n = 2000 per coverage family, with power ≥ 0.99 against a true coverage of 0.92 and 0.80–0.86
+  against 0.93; n = 1000 per false-positive family (≤ 4 events pass; P(pass) is 0.95 at 0.2 % and 1.5 × 10⁻⁵ at
+  2 %).
+- Seeds: twelve roots from SHA-256 of stated labels, checked against every spent root
+  (`scripts/research/m2_5/round3_preregistration_numbers.py`).
+- Heritage: intentional distortion is separated from defects through class-I (characteristic) and class-D (defect)
+  fixtures.
+- Also included: the refined production module boundary (R2.4 rows 1–5; BLA and sweep later) and a list of open
+  items.
+
+### R3.5 ADAA1 reference (Q7; optional item, done)
+
+`reference/nonlinear.py` gains three functions, all **exact**, with units, phase and exactness in their docstrings:
+- `adaa1_linear_response(ν)` = e^{−jπν}cos(πν);
+- `adaa1_polynomial_kernel(a)`: the exact rational divided difference;
+- `adaa1_polynomial_lines(a, A, ν, φ)`: unfolded steady-state lines. The kernel's symmetry makes
+  c_m = 2e^{jm(φ − ω/2)}Σ_s R_{m,s}cos((s − m/2)ω), so ψ_m ∈ {0, π}, which proves V8's observation.
+
+They are checked against:
+- the ADAA1 division form in exact rational arithmetic with a direct DFT (per line, 1e-12 relative);
+- the static Chebyshev lines at ν = 0;
+- exact divided differences;
+- round 1's V8 droop values (at the exact frequencies 37, 1001, 2049 and 3001 per 8192).
+
+The leakage bound B(k, j) of R3.2 is **not** made a reference function this round. It exists in the script only
+(Q7, second part: open).
+
+### R3.6 Tests and mutations
+
+- **Command:** `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q
+  tests/analytic/test_reference_nonlinear_round3.py tests/analytic/test_reference_nonlinear.py
+  tests/analytic/test_reference_independence.py`.
+- **Result:** 156 passed (51 new, 102 round-2, 3 independence) in 1.4–1.9 s. `tests/analytic/test_folding.py`
+  (shared convergence tests, unchanged) passed 30. The full suite was not run (instruction).
+- **In-file checks:**
+  - mutations: record values of the next order (with independent recomputation); ADAA1 kernel without 1/(n + 1);
+    ADAA1 delay sign;
+  - guards: a failed quadrature never maps to an accepted record; the geometric condition withholds acceptance.
+- **Source-level mutants** (`scripts/research/m2_5/round3_reference_mutants.py`, isolated `sys.path`, about 19 s):
+  - control: 153 passed;
+  - **10 of 10 killed**: ADAA1 kernel 1/(n+1) (28 failures); rotation sign (23); linear-response delay sign (9); DC
+    doubled (8); mapping takes the next order (4); geometric condition ignored (1); non-convergence ignored (1);
+    exception without record (1); history not recorded (9); zero accuracy passed (1).
+
+### R3.7 Superseded statements (insertions only; the earlier text stays)
+
+- **R2.3 "Decision"**: "The cause of that cell is not established. A candidate is the onset step…". Superseded by
+  R3.1: the cause is established, as H1 + H2. C2 stays failed.
+- **R2.3 consequence 2**: "verified within 8 % in the flat band". Refined by R3.2: the deviation is the half-sample
+  end-time convention (post hoc). B is the φ_T-free envelope.
+- **R2.3 consequence 3**: "an observation… not tested further". Superseded by R3.2 L3: the missing-band model is
+  verified, and the rule is now k_max·f₁ ≤ lo − √(lo/L).
+- **R2.5 Q1 and Q3**: answered by the round-2 decision and implemented (R3.3). **Q7**: the ADAA1 parts are done
+  (R3.5); the leakage-bound reference is open; the quintic finite-F BLA is open.
+- **N16 "Sweep"**: the unidentified k = 2 limitation was replaced in round 2. The round-3 limits L1–L6 add to it.
+
+### R3.8 Open contract questions (for the integration authority)
+
+- **CQ-R3-1.** `ConvergenceRecord` has no field for the rule, the analytic rate (η and its source) or the requested
+  tolerance. They are written into `quantity`. Should the shared record gain an optional notes or metadata field?
+- **CQ-R3-2.** `convergence.record` requires a declared accuracy > 0. Exact zeros are mapped to `math.ulp(0.0)`.
+  Accept this, or allow 0 for exactly-zero values?
+- **CQ-R3-3.** Granularity: the mapping gives one shared record per line (P13), plus a binding-order summary. Is that
+  the intended unit, or one record per reference call?
+- **CQ-R3-4.** The local exception name aliases the shared class; it is not a subclass. Is that acceptable for every
+  workstream (catching and identity)?
+- **CQ-R3-5.** Analytic models of sampled truncation: should the contracts state the midpoint correspondence (end
+  time (ns − ½)/fs; compare the C14 half-jump convention)? Post hoc, it moved the H-END model from 0.62–0.95 to
+  0.995–1.025.
+- **CQ-R3-6.** Should the sweep stimulus rules (fade, band edges, exact-τ_k evaluation, nfft ≥ 2ns, DC removal) become
+  a contract entry for lab stimuli, or stay in the M2.5 plan?
+- **CQ-R3-7.** ADAA1 references are placed in `reference/nonlinear.py`, which the C13 table does not list. Please
+  confirm.
+- **CQ-R3-8.** The A1–A10 roots of `docs/M2_5_PREREGISTRATION.md` §5 should be checked against the other workstreams'
+  round-3 roots and registered as reserved (not spent).
+- **CQ-R3-9.** `docs/TEST_INVENTORY.md` was not edited. The new test file needs the integration authority's
+  regeneration.
+
+### R3.9 Record of this round
+
+- **Commits** (branch `research/m2.5-round3`):
+  - `4a8a25a`: pre-registration, on its own;
+  - `3f725cb`: C2 script and result;
+  - `0ce0cd6`: sweep limits;
+  - `400b911`: shared-record mapping;
+  - `080d323`: A1–A10 proposal and numbers;
+  - `ad0a392`: ADAA1 and mutants;
+  - this plan section.
+- **Environment:** CPython 3.13.18, NumPy 2.5.3, SciPy 1.18.1, Linux x86_64, shared 2-CPU machine;
+  `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`. Each JSON records interpreter, libraries, platform, commit, dirty
+  flag, command and threads. `round3_c2.json` records the pre-registration commit and the file's SHA-256 (`b0c0d9dd…`).
+- **Commands** (from the worktree root; prefix `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src
+  /tmp/venvt/bin/python`): `scripts/research/m2_5/round3_c2.py`; `round3_sweep_limits.py`;
+  `round3_preregistration_numbers.py`; `round3_reference_mutants.py`; and the pytest command of R3.6.
+- **Failed or repeated work:**
+  - C2: one run. R0 passed exactly, so there was no repeat.
+  - Sweep limits: two runs. Run 1: V1b failed. Run 2 added the labelled post-hoc diagnostic, and a discriminating
+    version of a descriptive DC check: in run 1 that check used only the faded stimulus, where it could not
+    discriminate. All run-1 values were unchanged (checked field by field).
+  - Pre-registration numbers: four runs while choosing sample sizes for power: coverage n from 1000 to 2000, the
+    exposure design added, then detection n from 1000 to 2000. No data were involved: these are design
+    calculations. The committed JSON is from the fourth run.
+  - Shared-record mapping:
+    - the first patch attempt aborted on a no-op anchor check before writing anything;
+    - one new test first assumed that tanh(8x) at K = 31 records two grids with `max_points = 64`. The initial grid
+      is already 64, so no record exists there; the test now uses 256, corrected before its first run.
+  - ADAA1: one first-run test failure, test-side: the round-1 droop values had been compared at rounded frequencies
+    (0.122 against the exact 1001/8192; difference 1.8e-3 dB).
+  - One commit message stated 32 ADAA1 test items instead of 39. It was amended before anything was pushed.
+- **Not changed:** `MATHEMATICAL_CONTRACTS.md`, `errors.py`, configurations, `TEST_INVENTORY.md`, the registers,
+  other reference modules, and the round-2 scripts and results. Nothing was pushed.

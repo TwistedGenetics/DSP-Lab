@@ -1,0 +1,190 @@
+{
+  "claim": "every source-level mutant of the round-3 additions to reference/nonlinear.py is killed by the unmodified test files; the unmutated control passes",
+  "environment": {
+    "command": "python scripts/research/m2_5/round3_reference_mutants.py",
+    "git_branch": "research/m2.5-round3",
+    "git_commit": "080d32323b0c16da945f79a513196ca14f27a2cb",
+    "git_worktree_dirty": true,
+    "implementation": "CPython",
+    "imports_dsp_lab_analysis": false,
+    "machine": "x86_64",
+    "numpy": "2.5.3",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "thread_env": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "mutants": {
+    "ADAA1 kernel without 1/(n+1)": {
+      "from": "        w = a_n / (n + 1)\n",
+      "to": "        w = a_n\n"
+    },
+    "ADAA1 linear response: delay sign": {
+      "from": "    return complex((1.0 + c2) / 2.0, -s2 / 2.0)",
+      "to": "    return complex((1.0 + c2) / 2.0, s2 / 2.0)"
+    },
+    "ADAA1 lines: DC doubled": {
+      "from": "            out.append(complex(real, 0.0))\n            continue",
+      "to": "            out.append(complex(2.0 * real, 0.0))\n            continue"
+    },
+    "ADAA1 lines: half-sample rotation sign": {
+      "from": "        cr, sr = _cos_sin_pi(-m * v)",
+      "to": "        cr, sr = _cos_sin_pi(m * v)"
+    },
+    "coefficient history not recorded after the first grid": {
+      "from": "        history.append(tuple(float(v) for v in cur))\n",
+      "to": "        pass\n"
+    },
+    "record mapping: geometric condition ignored": {
+      "from": "            elif not self._geometric_ok():",
+      "to": "            elif False:"
+    },
+    "record mapping: non-convergence ignored": {
+      "from": "            if not self.converged:\n                rec.accepted = False",
+      "to": "            if False:\n                rec.accepted = False"
+    },
+    "record mapping: values of the next order": {
+      "from": "                               [row[k] for row in hist], declared)",
+      "to": "                               [row[min(k + 1, len(row) - 1)] for row in hist], declared)"
+    },
+    "shared exception raised without its record": {
+      "from": "                failed.to_convergence_record() if len(points) >= 2 else None)",
+      "to": "                None)"
+    },
+    "zero declared accuracy passed to the shared record": {
+      "from": "        declared = self.declared_accuracy if self.declared_accuracy > 0.0 else math.ulp(0.0)",
+      "to": "        declared = self.declared_accuracy"
+    }
+  },
+  "runs": {
+    "ADAA1 kernel without 1/(n+1)": {
+      "exit_code": 1,
+      "failed": 28,
+      "failing_tests": [
+        "test_adaa1_kernel_equals_exact_divided_difference",
+        "test_adaa1_lines_against_exact_division_form_and_direct_dft",
+        "test_adaa1_lines_at_zero_frequency_are_the_static_lines",
+        "test_adaa1_relative_phases_are_zero_or_pi_and_linear_case_matches",
+        "test_mutation_adaa1_missing_antiderivative_factor_is_detected"
+      ],
+      "passed": 125,
+      "summary": "28 failed, 125 passed in 1.46s"
+    },
+    "ADAA1 linear response: delay sign": {
+      "exit_code": 1,
+      "failed": 9,
+      "failing_tests": [
+        "test_adaa1_linear_response_closed_form",
+        "test_adaa1_relative_phases_are_zero_or_pi_and_linear_case_matches"
+      ],
+      "passed": 144,
+      "summary": "9 failed, 144 passed in 1.42s"
+    },
+    "ADAA1 lines: DC doubled": {
+      "exit_code": 1,
+      "failed": 8,
+      "failing_tests": [
+        "test_adaa1_boundaries",
+        "test_adaa1_lines_against_exact_division_form_and_direct_dft",
+        "test_adaa1_lines_at_zero_frequency_are_the_static_lines"
+      ],
+      "passed": 145,
+      "summary": "8 failed, 145 passed in 1.25s"
+    },
+    "ADAA1 lines: half-sample rotation sign": {
+      "exit_code": 1,
+      "failed": 23,
+      "failing_tests": [
+        "test_adaa1_lines_against_exact_division_form_and_direct_dft",
+        "test_adaa1_relative_phases_are_zero_or_pi_and_linear_case_matches",
+        "test_mutation_adaa1_delay_sign_is_detected",
+        "test_mutation_adaa1_missing_antiderivative_factor_is_detected"
+      ],
+      "passed": 130,
+      "summary": "23 failed, 130 passed in 1.60s"
+    },
+    "coefficient history not recorded after the first grid": {
+      "exit_code": 1,
+      "failed": 9,
+      "failing_tests": [
+        "test_existing_public_names_still_work",
+        "test_mapping_of_a_zero_drive_uses_a_true_positive_accuracy",
+        "test_mapping_withholds_acceptance_when_the_geometric_condition_fails",
+        "test_mutation_accepting_a_failed_quadrature_is_detected",
+        "test_mutation_mapping_with_shifted_orders_is_detected",
+        "test_non_convergence_raises_the_shared_exception_with_a_failed_shared_record",
+        "test_quadrature_record_maps_onto_shared_records_per_line"
+      ],
+      "passed": 144,
+      "summary": "9 failed, 144 passed in 1.38s"
+    },
+    "control (unmutated)": {
+      "exit_code": 0,
+      "failed": 0,
+      "failing_tests": [],
+      "passed": 153,
+      "summary": "153 passed in 1.35s"
+    },
+    "record mapping: geometric condition ignored": {
+      "exit_code": 1,
+      "failed": 1,
+      "failing_tests": [
+        "test_mapping_withholds_acceptance_when_the_geometric_condition_fails"
+      ],
+      "passed": 152,
+      "summary": "1 failed, 152 passed in 1.27s"
+    },
+    "record mapping: non-convergence ignored": {
+      "exit_code": 1,
+      "failed": 1,
+      "failing_tests": [
+        "test_mutation_accepting_a_failed_quadrature_is_detected"
+      ],
+      "passed": 152,
+      "summary": "1 failed, 152 passed in 1.41s"
+    },
+    "record mapping: values of the next order": {
+      "exit_code": 1,
+      "failed": 4,
+      "failing_tests": [
+        "test_mutation_mapping_with_shifted_orders_is_detected",
+        "test_quadrature_record_maps_onto_shared_records_per_line"
+      ],
+      "passed": 149,
+      "summary": "4 failed, 149 passed in 1.31s"
+    },
+    "shared exception raised without its record": {
+      "exit_code": 1,
+      "failed": 1,
+      "failing_tests": [
+        "test_non_convergence_raises_the_shared_exception_with_a_failed_shared_record"
+      ],
+      "passed": 152,
+      "summary": "1 failed, 152 passed in 1.36s"
+    },
+    "zero declared accuracy passed to the shared record": {
+      "exit_code": 1,
+      "failed": 1,
+      "failing_tests": [
+        "test_mapping_of_a_zero_drive_uses_a_true_positive_accuracy"
+      ],
+      "passed": 152,
+      "summary": "1 failed, 152 passed in 1.22s"
+    }
+  },
+  "runtime_s": 19.12,
+  "summary": {
+    "control_passed": true,
+    "killed": 10,
+    "mutants": 10,
+    "survivors": []
+  },
+  "test_files": [
+    "tests/analytic/test_reference_nonlinear.py",
+    "tests/analytic/test_reference_nonlinear_round3.py"
+  ]
+}

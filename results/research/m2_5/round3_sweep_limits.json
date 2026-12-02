@@ -1,0 +1,1152 @@
+{
+  "S1_hend_leakage": {
+    "V1a": true,
+    "V1b": false,
+    "V1c": true,
+    "flat_band_points": 40,
+    "flat_band_ratio_measured_over_B": [
+      0.45723489797622013,
+      0.9361186522124388
+    ],
+    "flat_band_ratio_measured_over_P": [
+      0.616447559146591,
+      0.9520648323481705
+    ],
+    "flat_band_ratio_measured_over_P_by_config": {
+      "f1L17_f2_4k": [
+        0.9044740416878478,
+        0.9520648323481705
+      ],
+      "f1L17_f2_4k_hi2400": [
+        0.9035323658501763,
+        0.9341120323181364
+      ],
+      "f1L17_f2_5k": [
+        0.8271333103172149,
+        0.8784820115329015
+      ],
+      "f1L17_f2_6k": [
+        0.616447559146591,
+        0.7079214657177847
+      ],
+      "f1L34_f2_4k": [
+        0.8494240661380209,
+        0.9212212402124447
+      ],
+      "f1L9_f2_4k": [
+        0.8677360590546959,
+        0.9284217412150839
+      ]
+    },
+    "polynomial_bound": {
+      "cubic (V4)": {
+        "1": {
+          "bound": 1.976022786528183e-05,
+          "holds": true,
+          "relative_error_exact_tau": 6.239697055579656e-06
+        },
+        "2": {
+          "bound": 0.0003498163025136792,
+          "holds": true,
+          "relative_error_exact_tau": 0.0003258407658875393
+        }
+      },
+      "quartic": {
+        "1": {
+          "bound": 4.4766628699598646e-05,
+          "holds": true,
+          "relative_error_exact_tau": 2.4770266605790736e-05
+        },
+        "2": {
+          "bound": 0.00015014398070027076,
+          "holds": true,
+          "relative_error_exact_tau": 8.408239668778463e-05
+        },
+        "3": {
+          "bound": 0.00010246407150024251,
+          "holds": true,
+          "relative_error_exact_tau": 9.543705829678149e-05
+        }
+      }
+    },
+    "post_hoc_flat_band_ratio_measured_over_P_midpoint": {
+      "f1L17_f2_4k": [
+        0.9993096101716232,
+        1.0245896130110492
+      ],
+      "f1L17_f2_4k_hi2400": [
+        0.9982691980968935,
+        1.0175125729215757
+      ],
+      "f1L17_f2_5k": [
+        1.0046023568730778,
+        1.0130501362190651
+      ],
+      "f1L17_f2_6k": [
+        1.0026720485064156,
+        1.015826509654741
+      ],
+      "f1L34_f2_4k": [
+        0.9993098990364048,
+        1.0157537722855137
+      ],
+      "f1L9_f2_4k": [
+        0.9953425078272649,
+        1.0221816107558819
+      ]
+    },
+    "rows": [
+      {
+        "B": 0.00019323127917426629,
+        "P": 0.00018884898186519392,
+        "P_midpoint_post_hoc": 0.00017519343580583988,
+        "config": "f1L17_f2_4k",
+        "f_star_hz": 1999.9537462057383,
+        "j": 2,
+        "k": 1,
+        "measured": 0.00017941921624494605,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00010869259453552478,
+        "P": 0.0001057647584001302,
+        "P_midpoint_post_hoc": 9.655042655868169e-05,
+        "config": "f1L17_f2_4k",
+        "f_star_hz": 1333.3024974704922,
+        "j": 3,
+        "k": 1,
+        "measured": 9.785583759310248e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00034781630251367923,
+        "P": 0.00034199071036324996,
+        "P_midpoint_post_hoc": 0.0003240783404823645,
+        "config": "f1L17_f2_4k",
+        "f_star_hz": 2666.6049949409844,
+        "j": 3,
+        "k": 2,
+        "measured": 0.0003255973283266193,
+        "weight": 1.0
+      },
+      {
+        "B": 7.729251166970651e-05,
+        "P": 7.50949698731622e-05,
+        "P_midpoint_post_hoc": 6.815434615516506e-05,
+        "config": "f1L17_f2_4k",
+        "f_star_hz": 999.9768731028691,
+        "j": 4,
+        "k": 1,
+        "measured": 6.937172669387784e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00019323127917426629,
+        "P": 0.00018884898186519392,
+        "P_midpoint_post_hoc": 0.00017519343580583988,
+        "config": "f1L17_f2_4k",
+        "f_star_hz": 1999.9537462057383,
+        "j": 4,
+        "k": 2,
+        "measured": 0.00017950137459438157,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00020092814300048503,
+        "P": 0.0001982827050287979,
+        "P_midpoint_post_hoc": 0.0001903287941044411,
+        "config": "f1L17_f2_4k",
+        "f_star_hz": 2999.9306193086077,
+        "j": 4,
+        "k": 3,
+        "measured": 0.00019072770282392503,
+        "weight": 0.4043792630876118
+      },
+      {
+        "B": 6.038477474195822e-05,
+        "P": 5.862612351300122e-05,
+        "P_midpoint_post_hoc": 5.306244065158989e-05,
+        "config": "f1L17_f2_4k",
+        "f_star_hz": 799.9814984822954,
+        "j": 5,
+        "k": 1,
+        "measured": 5.3025806882295186e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00013802234226733306,
+        "P": 0.00013451160945940384,
+        "P_midpoint_post_hoc": 0.00012350177531821307,
+        "config": "f1L17_f2_4k",
+        "f_star_hz": 1599.9629969645907,
+        "j": 5,
+        "k": 2,
+        "measured": 0.00012492497798534334,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00027173148633881193,
+        "P": 0.00026648164800691733,
+        "P_midpoint_post_hoc": 0.00025024702215210723,
+        "config": "f1L17_f2_4k",
+        "f_star_hz": 2399.9444954468863,
+        "j": 5,
+        "k": 3,
+        "measured": 0.00025098999675617604,
+        "weight": 1.0
+      },
+      {
+        "B": 5.4633066926513736e-11,
+        "P": 5.40418803784054e-11,
+        "P_midpoint_post_hoc": 1.7684490486794676e-10,
+        "config": "f1L17_f2_4k",
+        "f_star_hz": 3199.9259939291815,
+        "j": 5,
+        "k": 4,
+        "measured": 4.330984935951318e-06,
+        "weight": 8.482022241943976e-08
+      },
+      {
+        "B": 0.00019323127917426629,
+        "P": 0.00018230267332985207,
+        "P_midpoint_post_hoc": 0.00015861975278921514,
+        "config": "f1L17_f2_5k",
+        "f_star_hz": 2499.9264421401454,
+        "j": 2,
+        "k": 1,
+        "measured": 0.00016014961917463387,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00010869259453552478,
+        "P": 0.00010136595410354413,
+        "P_midpoint_post_hoc": 8.513102917391327e-05,
+        "config": "f1L17_f2_5k",
+        "f_star_hz": 1666.6176280934303,
+        "j": 3,
+        "k": 1,
+        "measured": 8.613614860261444e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 0.0,
+        "P": 0.0,
+        "P_midpoint_post_hoc": 0.0,
+        "config": "f1L17_f2_5k",
+        "f_star_hz": 3333.2352561868606,
+        "j": 3,
+        "k": 2,
+        "measured": 1.1871420519926936e-07,
+        "weight": 0.0
+      },
+      {
+        "B": 7.729251166970651e-05,
+        "P": 7.178662724065828e-05,
+        "P_midpoint_post_hoc": 5.948539404702146e-05,
+        "config": "f1L17_f2_5k",
+        "f_star_hz": 1249.9632210700727,
+        "j": 4,
+        "k": 1,
+        "measured": 5.999394718305162e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00019323127917426629,
+        "P": 0.00018230267332985207,
+        "P_midpoint_post_hoc": 0.00015861975278921514,
+        "config": "f1L17_f2_5k",
+        "f_star_hz": 2499.9264421401454,
+        "j": 4,
+        "k": 2,
+        "measured": 0.0001600122690046421,
+        "weight": 1.0
+      },
+      {
+        "B": 0.0,
+        "P": 0.0,
+        "P_midpoint_post_hoc": 0.0,
+        "config": "f1L17_f2_5k",
+        "f_star_hz": 3749.889663210218,
+        "j": 4,
+        "k": 3,
+        "measured": 9.107266558020817e-08,
+        "weight": 0.0
+      },
+      {
+        "B": 6.038477474195822e-05,
+        "P": 5.597600559278033e-05,
+        "P_midpoint_post_hoc": 4.608750764671047e-05,
+        "config": "f1L17_f2_5k",
+        "f_star_hz": 999.9705768560582,
+        "j": 5,
+        "k": 1,
+        "measured": 4.629961880429133e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00013802234226733306,
+        "P": 0.00012924777895979264,
+        "P_midpoint_post_hoc": 0.00010996022894605367,
+        "config": "f1L17_f2_5k",
+        "f_star_hz": 1999.9411537121164,
+        "j": 5,
+        "k": 2,
+        "measured": 0.00011139522491247927,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00010989993196238553,
+        "P": 0.0001046190439734979,
+        "P_midpoint_post_hoc": 9.341934999597875e-05,
+        "config": "f1L17_f2_5k",
+        "f_star_hz": 2999.9117305681743,
+        "j": 5,
+        "k": 3,
+        "measured": 9.392252104932555e-05,
+        "weight": 0.40444312671721583
+      },
+      {
+        "B": 0.0,
+        "P": 0.0,
+        "P_midpoint_post_hoc": 0.0,
+        "config": "f1L17_f2_5k",
+        "f_star_hz": 3999.8823074242327,
+        "j": 5,
+        "k": 4,
+        "measured": 4.376475990343789e-07,
+        "weight": 0.0
+      },
+      {
+        "B": 7.818562988934698e-05,
+        "P": 6.296540669070928e-05,
+        "P_midpoint_post_hoc": 4.8037726436522075e-05,
+        "config": "f1L17_f2_6k",
+        "f_star_hz": 2999.8588269153306,
+        "j": 2,
+        "k": 1,
+        "measured": 4.7855439746872395e-05,
+        "weight": 0.40462201680523474
+      },
+      {
+        "B": 0.00010869259453552478,
+        "P": 8.302566882973498e-05,
+        "P_midpoint_post_hoc": 5.559992856332241e-05,
+        "config": "f1L17_f2_6k",
+        "f_star_hz": 1999.9058846102205,
+        "j": 3,
+        "k": 1,
+        "measured": 5.598642411643431e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 0.0,
+        "P": 0.0,
+        "P_midpoint_post_hoc": 0.0,
+        "config": "f1L17_f2_6k",
+        "f_star_hz": 3999.811769220441,
+        "j": 3,
+        "k": 2,
+        "measured": 1.846307355623572e-08,
+        "weight": 0.0
+      },
+      {
+        "B": 7.729251166970651e-05,
+        "P": 5.787655715702885e-05,
+        "P_midpoint_post_hoc": 3.635946552434113e-05,
+        "config": "f1L17_f2_6k",
+        "f_star_hz": 1499.9294134576653,
+        "j": 4,
+        "k": 1,
+        "measured": 3.6718604308132563e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 7.818562988934698e-05,
+        "P": 6.296540669070928e-05,
+        "P_midpoint_post_hoc": 4.8037726436522075e-05,
+        "config": "f1L17_f2_6k",
+        "f_star_hz": 2999.8588269153306,
+        "j": 4,
+        "k": 2,
+        "measured": 4.785248280313052e-05,
+        "weight": 0.40462201680523474
+      },
+      {
+        "B": 0.0,
+        "P": 0.0,
+        "P_midpoint_post_hoc": 0.0,
+        "config": "f1L17_f2_6k",
+        "f_star_hz": 4499.788240372996,
+        "j": 4,
+        "k": 3,
+        "measured": 6.162820359123971e-08,
+        "weight": 0.0
+      },
+      {
+        "B": 6.038477474195822e-05,
+        "P": 4.47889295833689e-05,
+        "P_midpoint_post_hoc": 2.7179863939404762e-05,
+        "config": "f1L17_f2_6k",
+        "f_star_hz": 1199.9435307661322,
+        "j": 5,
+        "k": 1,
+        "measured": 2.76100263184563e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00013802234226733306,
+        "P": 0.00010747919328044583,
+        "P_midpoint_post_hoc": 7.588406214633942e-05,
+        "config": "f1L17_f2_6k",
+        "f_star_hz": 2399.8870615322644,
+        "j": 5,
+        "k": 2,
+        "measured": 7.608682804125828e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 0.0,
+        "P": 0.0,
+        "P_midpoint_post_hoc": 0.0,
+        "config": "f1L17_f2_6k",
+        "f_star_hz": 3599.8305922983973,
+        "j": 5,
+        "k": 3,
+        "measured": 6.779880658795768e-08,
+        "weight": 0.0
+      },
+      {
+        "B": 0.0,
+        "P": 0.0,
+        "P_midpoint_post_hoc": 0.0,
+        "config": "f1L17_f2_6k",
+        "f_star_hz": 4799.774123064529,
+        "j": 5,
+        "k": 4,
+        "measured": 2.543959769079575e-07,
+        "weight": 0.0
+      },
+      {
+        "B": 0.00036499241621811647,
+        "P": 0.0003393930673958875,
+        "P_midpoint_post_hoc": 0.0003028208286291321,
+        "config": "f1L9_f2_4k",
+        "f_star_hz": 1999.8448192295818,
+        "j": 2,
+        "k": 1,
+        "measured": 0.00030141044299005073,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00020530823412269052,
+        "P": 0.00018812108430727933,
+        "P_midpoint_post_hoc": 0.00016303938904958914,
+        "config": "f1L9_f2_4k",
+        "f_star_hz": 1333.229879486388,
+        "j": 3,
+        "k": 1,
+        "measured": 0.00016665586531536391,
+        "weight": 1.0
+      },
+      {
+        "B": 0.0006569863491926095,
+        "P": 0.0006231811291627783,
+        "P_midpoint_post_hoc": 0.0005761817767659634,
+        "config": "f1L9_f2_4k",
+        "f_star_hz": 2666.459758972776,
+        "j": 3,
+        "k": 2,
+        "measured": 0.0005785749090296888,
+        "weight": 1.0
+      },
+      {
+        "B": 0.0001459969664872466,
+        "P": 0.00013307423598656631,
+        "P_midpoint_post_hoc": 0.00011406713941559718,
+        "config": "f1L9_f2_4k",
+        "f_star_hz": 999.9224096147909,
+        "j": 4,
+        "k": 1,
+        "measured": 0.00011635475034444966,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00036499241621811647,
+        "P": 0.0003393930673958875,
+        "P_midpoint_post_hoc": 0.0003028208286291321,
+        "config": "f1L9_f2_4k",
+        "f_star_hz": 1999.8448192295818,
+        "j": 4,
+        "k": 2,
+        "measured": 0.0003018094236984379,
+        "weight": 1.0
+      },
+      {
+        "B": 0.0003800495050159434,
+        "P": 0.00036473733380054245,
+        "P_midpoint_post_hoc": 0.00034417008492168246,
+        "config": "f1L9_f2_4k",
+        "f_star_hz": 2999.7672288443728,
+        "j": 4,
+        "k": 3,
+        "measured": 0.0003436032141041469,
+        "weight": 0.4049317825828472
+      },
+      {
+        "B": 0.00011406013006816139,
+        "P": 0.000103709869629762,
+        "P_midpoint_post_hoc": 8.842984261847253e-05,
+        "config": "f1L9_f2_4k",
+        "f_star_hz": 799.9379276918328,
+        "j": 5,
+        "k": 1,
+        "measured": 8.999279355760597e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00026070886872722607,
+        "P": 0.00024013584275506955,
+        "P_midpoint_post_hoc": 0.0002103424965726108,
+        "config": "f1L9_f2_4k",
+        "f_star_hz": 1599.8758553836656,
+        "j": 5,
+        "k": 2,
+        "measured": 0.00021107196793085083,
+        "weight": 1.0
+      },
+      {
+        "B": 0.0005132705853067263,
+        "P": 0.00048271939558274413,
+        "P_midpoint_post_hoc": 0.00043975375491858557,
+        "config": "f1L9_f2_4k",
+        "f_star_hz": 2399.813783075498,
+        "j": 5,
+        "k": 3,
+        "measured": 0.00044294120702415913,
+        "weight": 1.0
+      },
+      {
+        "B": 9.293701021440669e-10,
+        "P": 8.986725359778047e-10,
+        "P_midpoint_post_hoc": 2.1329598749142735e-09,
+        "config": "f1L9_f2_4k",
+        "f_star_hz": 3199.751710767331,
+        "j": 5,
+        "k": 4,
+        "measured": 1.4260211514254945e-05,
+        "weight": 7.63881708919138e-07
+      },
+      {
+        "B": 9.661563958713984e-05,
+        "P": 8.80926044649277e-05,
+        "P_midpoint_post_hoc": 7.772306039883681e-05,
+        "config": "f1L34_f2_4k",
+        "f_star_hz": 1999.9537462057383,
+        "j": 2,
+        "k": 1,
+        "measured": 7.838935752690887e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 5.434629726776615e-05,
+        "P": 4.861241567166454e-05,
+        "P_midpoint_post_hoc": 4.1453342941973116e-05,
+        "config": "f1L34_f2_4k",
+        "f_star_hz": 1333.3024974704922,
+        "j": 3,
+        "k": 1,
+        "measured": 4.1449880582698965e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00017390815125685165,
+        "P": 0.00016268308280264747,
+        "P_midpoint_post_hoc": 0.00014946286028778502,
+        "config": "f1L34_f2_4k",
+        "f_star_hz": 2666.6049949409844,
+        "j": 3,
+        "k": 2,
+        "measured": 0.00014986711130103873,
+        "weight": 1.0
+      },
+      {
+        "B": 3.864625583485593e-05,
+        "P": 3.4331881972440075e-05,
+        "P_midpoint_post_hoc": 2.889275949159172e-05,
+        "config": "f1L34_f2_4k",
+        "f_star_hz": 999.9768731028691,
+        "j": 4,
+        "k": 1,
+        "measured": 2.9323741327422948e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 9.661563958713984e-05,
+        "P": 8.80926044649277e-05,
+        "P_midpoint_post_hoc": 7.772306039883681e-05,
+        "config": "f1L34_f2_4k",
+        "f_star_hz": 1999.9537462057383,
+        "j": 4,
+        "k": 2,
+        "measured": 7.844190476701454e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 0.0001004640709275545,
+        "P": 9.539437722941488e-05,
+        "P_midpoint_post_hoc": 8.955734539117093e-05,
+        "config": "f1L34_f2_4k",
+        "f_star_hz": 2999.9306193086077,
+        "j": 4,
+        "k": 3,
+        "measured": 8.965604760248074e-05,
+        "weight": 0.40437926078244973
+      },
+      {
+        "B": 3.01923873709812e-05,
+        "P": 2.6735667164522887e-05,
+        "P_midpoint_post_hoc": 2.2357700983677344e-05,
+        "config": "f1L34_f2_4k",
+        "f_star_hz": 799.9814984822954,
+        "j": 5,
+        "k": 1,
+        "measured": 2.2709919113801803e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 6.90111711336713e-05,
+        "P": 6.215268386690321e-05,
+        "P_midpoint_post_hoc": 5.36695729286458e-05,
+        "config": "f1L34_f2_4k",
+        "f_star_hz": 1599.9629969645907,
+        "j": 5,
+        "k": 2,
+        "measured": 5.3632535504652e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00013586574316941537,
+        "P": 0.0001257096311155587,
+        "P_midpoint_post_hoc": 0.00011358419094022483,
+        "config": "f1L34_f2_4k",
+        "f_star_hz": 2399.9444954468863,
+        "j": 5,
+        "k": 3,
+        "measured": 0.00011419061575601981,
+        "weight": 1.0
+      },
+      {
+        "B": 2.2912021741391506e-11,
+        "P": 2.196506732161777e-11,
+        "P_midpoint_post_hoc": 4.6407938386042636e-11,
+        "config": "f1L34_f2_4k",
+        "f_star_hz": 3199.9259939291815,
+        "j": 5,
+        "k": 4,
+        "measured": 1.0303365887760555e-06,
+        "weight": 7.114382880235442e-08
+      },
+      {
+        "B": 0.0002622424503080385,
+        "P": 0.0002562950468171521,
+        "P_midpoint_post_hoc": 0.00023776252002230707,
+        "config": "f1L17_f2_4k_hi2400",
+        "f_star_hz": 1999.9537462057383,
+        "j": 2,
+        "k": 1,
+        "measured": 0.0002392675983748423,
+        "weight": 1.0
+      },
+      {
+        "B": 0.00014751137829827163,
+        "P": 0.00014353788640023452,
+        "P_midpoint_post_hoc": 0.00013103272175826367,
+        "config": "f1L17_f2_4k_hi2400",
+        "f_star_hz": 1333.3024974704922,
+        "j": 3,
+        "k": 1,
+        "measured": 0.00013232570795522903,
+        "weight": 1.0
+      },
+      {
+        "B": 0.0,
+        "P": 0.0,
+        "P_midpoint_post_hoc": 0.0,
+        "config": "f1L17_f2_4k_hi2400",
+        "f_star_hz": 2666.6049949409844,
+        "j": 3,
+        "k": 2,
+        "measured": 1.771056371450671e-07,
+        "weight": 0.0
+      },
+      {
+        "B": 0.0001048969801232154,
+        "P": 0.0001019146019707612,
+        "P_midpoint_post_hoc": 9.249518406776129e-05,
+        "config": "f1L17_f2_4k_hi2400",
+        "f_star_hz": 999.9768731028691,
+        "j": 4,
+        "k": 1,
+        "measured": 9.411501272364254e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 0.0002622424503080385,
+        "P": 0.0002562950468171521,
+        "P_midpoint_post_hoc": 0.00023776252002230707,
+        "config": "f1L17_f2_4k_hi2400",
+        "f_star_hz": 1999.9537462057383,
+        "j": 4,
+        "k": 2,
+        "measured": 0.0002394082870554419,
+        "weight": 1.0
+      },
+      {
+        "B": 0.0,
+        "P": 0.0,
+        "P_midpoint_post_hoc": 0.0,
+        "config": "f1L17_f2_4k_hi2400",
+        "f_star_hz": 2999.9306193086077,
+        "j": 4,
+        "k": 3,
+        "measured": 1.6146987518091544e-07,
+        "weight": 0.0
+      },
+      {
+        "B": 8.195076572126203e-05,
+        "P": 7.956402476767657e-05,
+        "P_midpoint_post_hoc": 7.201331231290101e-05,
+        "config": "f1L17_f2_4k_hi2400",
+        "f_star_hz": 799.9814984822954,
+        "j": 5,
+        "k": 1,
+        "measured": 7.188867153490083e-05,
+        "weight": 1.0
+      },
+      {
+        "B": 0.0001873160359343132,
+        "P": 0.00018255146998069307,
+        "P_midpoint_post_hoc": 0.00016760955221764242,
+        "config": "f1L17_f2_4k_hi2400",
+        "f_star_hz": 1599.9629969645907,
+        "j": 5,
+        "k": 2,
+        "measured": 0.00016917696286750485,
+        "weight": 1.0
+      },
+      {
+        "B": 3.589051155876821e-11,
+        "P": 3.519710872249331e-11,
+        "P_midpoint_post_hoc": 1.0500354963335773e-10,
+        "config": "f1L17_f2_4k_hi2400",
+        "f_star_hz": 2399.9444954468863,
+        "j": 5,
+        "k": 3,
+        "measured": 2.9648134818737853e-06,
+        "weight": 9.73226932669471e-08
+      },
+      {
+        "B": 0.0,
+        "P": 0.0,
+        "P_midpoint_post_hoc": 0.0,
+        "config": "f1L17_f2_4k_hi2400",
+        "f_star_hz": 3199.9259939291815,
+        "j": 5,
+        "k": 4,
+        "measured": 6.049577058095345e-07,
+        "weight": 0.0
+      }
+    ]
+  },
+  "S2_fade": {
+    "V2a": true,
+    "V2b": true,
+    "abrupt_max_upper": 0.0003255973283266193,
+    "rows": [
+      {
+        "V2a_holds": true,
+        "V2b_holds": null,
+        "fade_duration_s": 0.08823690098581523,
+        "fade_from_hz": 3250.0,
+        "measured_max_upper": 7.009364308923936e-09,
+        "predicted_max_upper": 1.3435441973518467e-08
+      },
+      {
+        "V2a_holds": true,
+        "V2b_holds": null,
+        "fade_duration_s": 0.08174822533023016,
+        "fade_from_hz": 3300.0,
+        "measured_max_upper": 1.8919182567385596e-08,
+        "predicted_max_upper": 1.5281387620072723e-08
+      },
+      {
+        "V2a_holds": true,
+        "V2b_holds": null,
+        "fade_duration_s": 0.06906071599161565,
+        "fade_from_hz": 3400.0,
+        "measured_max_upper": 7.873152173854008e-09,
+        "predicted_max_upper": 2.0438850318587862e-08
+      },
+      {
+        "V2a_holds": true,
+        "V2b_holds": null,
+        "fade_duration_s": 0.04476839010963745,
+        "fade_from_hz": 3600.0,
+        "measured_max_upper": 2.423328961409319e-08,
+        "predicted_max_upper": 4.457190925352941e-08
+      },
+      {
+        "V2a_holds": true,
+        "V2b_holds": true,
+        "fade_duration_s": 0.02178982106977027,
+        "fade_from_hz": 3800.0,
+        "measured_max_upper": 1.2980641017644482e-07,
+        "predicted_max_upper": 1.5740251378994476e-07
+      },
+      {
+        "V2a_holds": true,
+        "V2b_holds": true,
+        "fade_duration_s": 0.00533615339297682,
+        "fade_from_hz": 3950.0,
+        "measured_max_upper": 1.3982167860579552e-06,
+        "predicted_max_upper": 1.8197340382729205e-06
+      }
+    ]
+  },
+  "S3_onset_lower_edge": {
+    "V3a": true,
+    "V3b": true,
+    "rows": [
+      {
+        "band_low_hz": 100.0,
+        "check_holds": true,
+        "fresnel_width_hz": 19.40285000290664,
+        "measured_self_error": 0.00030961801738427485,
+        "onset_hz": 160.0,
+        "onset_minus_low_hz": 60.0,
+        "order": 4,
+        "predicted_missing_band_fraction": 0.0003090765859122221
+      },
+      {
+        "band_low_hz": 120.0,
+        "check_holds": true,
+        "fresnel_width_hz": 19.40285000290664,
+        "measured_self_error": 9.441581298860395e-05,
+        "onset_hz": 160.0,
+        "onset_minus_low_hz": 40.0,
+        "order": 4,
+        "predicted_missing_band_fraction": 9.376932470910692e-05
+      },
+      {
+        "band_low_hz": 140.0,
+        "check_holds": true,
+        "fresnel_width_hz": 19.40285000290664,
+        "measured_self_error": 1.3128813797875352e-05,
+        "onset_hz": 160.0,
+        "onset_minus_low_hz": 20.0,
+        "order": 4,
+        "predicted_missing_band_fraction": 1.1975078768558761e-05
+      },
+      {
+        "band_low_hz": 150.0,
+        "check_holds": null,
+        "fresnel_width_hz": 19.40285000290664,
+        "measured_self_error": 3.011833610656033e-06,
+        "onset_hz": 160.0,
+        "onset_minus_low_hz": 10.0,
+        "order": 4,
+        "predicted_missing_band_fraction": 1.5100609718068753e-06
+      },
+      {
+        "band_low_hz": 155.0,
+        "check_holds": null,
+        "fresnel_width_hz": 19.40285000290664,
+        "measured_self_error": 1.3316529791450443e-06,
+        "onset_hz": 160.0,
+        "onset_minus_low_hz": 5.0,
+        "order": 4,
+        "predicted_missing_band_fraction": 1.8905045591254483e-07
+      },
+      {
+        "band_low_hz": 160.0,
+        "check_holds": true,
+        "fresnel_width_hz": 19.40285000290664,
+        "measured_self_error": 5.787703049296712e-07,
+        "onset_hz": 160.0,
+        "onset_minus_low_hz": 0.0,
+        "order": 4,
+        "predicted_missing_band_fraction": 0.0
+      },
+      {
+        "band_low_hz": 170.0,
+        "check_holds": true,
+        "fresnel_width_hz": 19.40285000290664,
+        "measured_self_error": 1.1457170649850073e-07,
+        "onset_hz": 160.0,
+        "onset_minus_low_hz": -10.0,
+        "order": 4,
+        "predicted_missing_band_fraction": 0.0
+      },
+      {
+        "band_low_hz": 180.0,
+        "check_holds": true,
+        "fresnel_width_hz": 19.40285000290664,
+        "measured_self_error": 2.7385003501842213e-08,
+        "onset_hz": 160.0,
+        "onset_minus_low_hz": -20.0,
+        "order": 4,
+        "predicted_missing_band_fraction": 0.0
+      },
+      {
+        "band_low_hz": 200.0,
+        "check_holds": true,
+        "fresnel_width_hz": 19.40285000290664,
+        "measured_self_error": 3.14170929606233e-09,
+        "onset_hz": 160.0,
+        "onset_minus_low_hz": -40.0,
+        "order": 4,
+        "predicted_missing_band_fraction": 0.0
+      },
+      {
+        "band_low_hz": 240.0,
+        "check_holds": true,
+        "fresnel_width_hz": 19.40285000290664,
+        "measured_self_error": 3.759020633782376e-10,
+        "onset_hz": 160.0,
+        "onset_minus_low_hz": -80.0,
+        "order": 4,
+        "predicted_missing_band_fraction": 0.0
+      },
+      {
+        "band_low_hz": 160.0,
+        "check_holds": true,
+        "fresnel_width_hz": 21.693045781865617,
+        "measured_self_error": 9.851260638915712e-05,
+        "onset_hz": 200.0,
+        "onset_minus_low_hz": 40.0,
+        "order": 5,
+        "predicted_missing_band_fraction": 9.75724750580357e-05
+      }
+    ]
+  },
+  "S4_record_length": {
+    "L_scaling": {
+      "f1L17_f2_4k": {
+        "B_k2_j3": 0.00034781630251367923,
+        "L_s": 0.425,
+        "measured_k2_j3": 0.00032559732832661883,
+        "measured_times_L": 0.000138378864538813
+      },
+      "f1L34_f2_4k": {
+        "B_k2_j3": 0.00017390815125685165,
+        "L_s": 0.85,
+        "measured_k2_j3": 0.000149867111301039,
+        "measured_times_L": 0.00012738704460588316
+      },
+      "f1L9_f2_4k": {
+        "B_k2_j3": 0.0006569863491926095,
+        "L_s": 0.225,
+        "measured_k2_j3": 0.0005785749090296879,
+        "measured_times_L": 0.00013017935453167977
+      }
+    },
+    "V4a": true,
+    "V4b": true,
+    "nfft": {
+      "1": {
+        "nfft": 131072,
+        "relative_errors": {
+          "1": 6.240463768081285e-06,
+          "2": 0.0003258440033442856,
+          "3": 3.332332800976348e-07
+        },
+        "two_ns": 187890
+      },
+      "2": {
+        "nfft": 262144,
+        "relative_errors": {
+          "1": 6.2396970403963996e-06,
+          "2": 0.00032584076136840055,
+          "3": 2.933322391304671e-07
+        },
+        "two_ns": 187890
+      },
+      "4": {
+        "nfft": 524288,
+        "relative_errors": {
+          "1": 6.239697055579656e-06,
+          "2": 0.0003258407658875393,
+          "3": 2.933303987779031e-07
+        },
+        "two_ns": 187890
+      },
+      "8": {
+        "nfft": 1048576,
+        "relative_errors": {
+          "1": 6.2396970525171336e-06,
+          "2": 0.0003258407671982654,
+          "3": 2.9332894089986235e-07
+        },
+        "two_ns": 187890
+      }
+    }
+  },
+  "S5_alignment": {
+    "V5a": true,
+    "V5b": true,
+    "V5c": true,
+    "nearest_sample": [
+      {
+        "delta_samples": 0.20248342288464727,
+        "dev_from_pulse_model": 8.159446968868764e-11,
+        "k": 2,
+        "magnitude_loss": 0.00019889430190211943,
+        "phase_error_rad_nearest_sample": 0.044528430294944396,
+        "predicted_loss": 0.00019890640276544203,
+        "predicted_phase_2pi_m1_delta": 0.04452843036657096
+      },
+      {
+        "delta_samples": -0.3093111705592122,
+        "dev_from_pulse_model": 1.3180296366681675e-09,
+        "k": 3,
+        "magnitude_loss": 0.00046408571930678377,
+        "phase_error_rad_nearest_sample": -0.06802107989906996,
+        "predicted_loss": 0.00046415285354822766,
+        "predicted_phase_2pi_m1_delta": -0.0680210790771492
+      }
+    ],
+    "not_synchronised_f1L_17_37": {
+      "2": {
+        "deviation": 8.621805360357951e-11,
+        "measured_phase_rad": -2.324778563740432,
+        "predicted_phase_rad": -2.3247785636564586
+      },
+      "3": {
+        "deviation": 1.2172098997378373e-09,
+        "measured_phase_rad": 1.633628179435616,
+        "predicted_phase_rad": 1.633628179866669
+      }
+    },
+    "peak_search_vs_exact_tau_relative_error": {
+      "1": {
+        "exact_tau": 6.239697055579656e-06,
+        "peak_search": 7.944224764387444e-06
+      },
+      "2": {
+        "exact_tau": 0.0003258407658875393,
+        "peak_search": 0.0005636174980485463
+      },
+      "3": {
+        "exact_tau": 2.933303987779031e-07,
+        "peak_search": 1.1099789710501204e-06
+      }
+    },
+    "pulse_moments": {
+      "m1_hz": 1680.000000000088,
+      "std_hz": 752.5082657683146
+    }
+  },
+  "S6_dc": {
+    "V6a": true,
+    "V6b": true,
+    "even_order_dc_shift_descriptive": {
+      "abrupt": {
+        "isolated_cos_part_error_at_tau2": 2.5458578564340704e-07,
+        "x_squared_error_at_tau2": 1.402587093835154e-07
+      },
+      "end_fade": {
+        "isolated_cos_part_error_at_tau2": 5.444291354783984e-11,
+        "x_squared_error_at_tau2": 2.8812263770451286e-11
+      }
+    },
+    "rows": [
+      {
+        "L1_on_rect_x_end_X": 2.653498877499805e-07,
+        "L2_end_rect_x_on_X": 2.735702059727717e-07,
+        "L2_with_end_fade": 2.735702059727717e-07,
+        "V6a_holds": true,
+        "V6b_holds": true,
+        "f_double_star_hz": 399.99537459383083,
+        "k": 1,
+        "measured_abrupt": 3.3131698351933036e-08,
+        "measured_with_end_fade": 2.7396254607314105e-07
+      },
+      {
+        "L1_on_rect_x_end_X": 5.715986224497956e-07,
+        "L2_end_rect_x_on_X": 2.901188472536602e-07,
+        "L2_with_end_fade": 2.901188472536602e-07,
+        "V6a_holds": true,
+        "V6b_holds": true,
+        "f_double_star_hz": 565.6788836371022,
+        "k": 2,
+        "measured_abrupt": 2.3074052299465216e-07,
+        "measured_with_end_fade": 2.902664122859687e-07
+      },
+      {
+        "L1_on_rect_x_end_X": 6.58903374068859e-07,
+        "L2_end_rect_x_on_X": 2.2023992407368182e-07,
+        "L2_with_end_fade": 2.2023992407368182e-07,
+        "V6a_holds": true,
+        "V6b_holds": true,
+        "f_double_star_hz": 692.8123115890604,
+        "k": 3,
+        "measured_abrupt": 3.8183500645976183e-07,
+        "measured_with_end_fade": 2.1943849019847262e-07
+      },
+      {
+        "L1_on_rect_x_end_X": 7.156403407644418e-07,
+        "L2_end_rect_x_on_X": 1.773491114963015e-07,
+        "L2_with_end_fade": 1.773491114963015e-07,
+        "V6a_holds": true,
+        "V6b_holds": null,
+        "f_double_star_hz": 799.9907491876614,
+        "k": 4,
+        "measured_abrupt": 5.591708770100668e-07,
+        "measured_with_end_fade": 1.1860637192334819e-07
+      }
+    ]
+  },
+  "all_checks_pass": false,
+  "checks": {
+    "V1a": true,
+    "V1b": false,
+    "V1c": true,
+    "V2a": true,
+    "V2b": true,
+    "V3a": true,
+    "V3b": true,
+    "V4a": true,
+    "V4b": true,
+    "V5a": true,
+    "V5b": true,
+    "V5c": true,
+    "V6a": true,
+    "V6b": true
+  },
+  "claim": "limitations of exponential-sweep deconvolution for laboratory stimuli (derived, verified)",
+  "environment": {
+    "command": "python scripts/research/m2_5/round3_sweep_limits.py",
+    "git_branch": "research/m2.5-round3",
+    "git_commit": "3f725cb35d349ff4aa2c682eb61bc1a37a89c052",
+    "git_worktree_dirty": true,
+    "implementation": "CPython",
+    "imports_dsp_lab_analysis": false,
+    "machine": "x86_64",
+    "numpy": "2.5.3",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "thread_env": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "run_history": [
+    "run 1: V1b FAILED (flat-band measured/P down to 0.616, all failing points at f2 = 6 kHz); V1a and every other check passed. The criterion was not changed and stays failed",
+    "run 1 -> run 2 changes (no V-criterion, threshold or configuration changed): a labelled post-hoc diagnostic of V1b (P with the end phase at (ns - 1/2)/fs) and per-configuration ratio ranges were added; the descriptive even-order DC check, which in run 1 used only the faded stimulus and so could not discriminate, now also uses the abrupt stimulus",
+    "run 2: the outcome recorded in this file; every V-check value equals run 1"
+  ],
+  "runtime_s": 4.611,
+  "scope": "laboratory stimulus design and evaluation only; never a requirement on a device"
+}
