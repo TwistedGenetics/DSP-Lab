@@ -1,0 +1,177 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.17, pytest-9.1.1, pluggy-1.6.0
+rootdir: D:\a\DSP-Lab\DSP-Lab
+configfile: pyproject.toml
+testpaths: tests
+collected 2243 items
+
+tests\analytic\test_aliasing_stage_c.py ..............................   [  1%]
+tests\analytic\test_band_power_edges.py ................................ [  2%]
+..                                                                       [  2%]
+tests\analytic\test_band_power_endpoints.py ............................ [  4%]
+...............................                                          [  5%]
+tests\analytic\test_folding.py ..............................            [  6%]
+tests\analytic\test_fundamental_inference.py ........................... [  8%]
+......................                                                   [  9%]
+tests\analytic\test_lab_registry_analytic.py ........................... [ 10%]
+........................................................................ [ 13%]
+.............                                                            [ 13%]
+tests\analytic\test_lines.py ........................................... [ 15%]
+................                                                         [ 16%]
+tests\analytic\test_m2_4_mock_converter_fixtures.py ...................  [ 17%]
+tests\analytic\test_m2_5_round4_facts.py ........................FFFF.   [ 18%]
+tests\analytic\test_measurement_config.py .............................. [ 20%]
+.................................................                        [ 22%]
+tests\analytic\test_reference_estimators.py ............................ [ 23%]
+................................................                         [ 25%]
+tests\analytic\test_reference_estimators_round4.py ..................... [ 26%]
+.............                                                            [ 27%]
+tests\analytic\test_reference_independence.py ...                        [ 27%]
+tests\analytic\test_reference_kernels.py ............................... [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 41%]
+..................................................................       [ 44%]
+tests\analytic\test_reference_kernels_conditioning.py .................. [ 45%]
+.............................                                            [ 46%]
+tests\analytic\test_reference_kernels_validation.py .................... [ 47%]
+......................................                                   [ 49%]
+tests\analytic\test_reference_multirate.py ............................. [ 50%]
+................................................                         [ 52%]
+tests\analytic\test_reference_multirate_round4.py ...................... [ 53%]
+.                                                                        [ 53%]
+tests\analytic\test_reference_nonlinear.py ............................. [ 54%]
+........................................................................ [ 58%]
+.                                                                        [ 58%]
+tests\analytic\test_reference_nonlinear_round3.py ...................... [ 59%]
+.............................                                            [ 60%]
+tests\analytic\test_reference_selfcheck.py ............                  [ 60%]
+tests\analytic\test_reference_series.py ................................ [ 62%]
+.........................                                                [ 63%]
+tests\analytic\test_thd_order_limit.py ...........                       [ 64%]
+tests\analytic\test_transfer_reference.py .............................. [ 65%]
+.                                                                        [ 65%]
+tests\integration\test_ci_budget_policy.py .............                 [ 65%]
+tests\integration\test_cli.py ..............                             [ 66%]
+tests\integration\test_comparator_malformed_evidence.py ................ [ 67%]
+...................................                                      [ 68%]
+tests\integration\test_compare_platforms.py ............................ [ 70%]
+...................                                                      [ 70%]
+tests\integration\test_compare_platforms_method_metadata.py ............ [ 71%]
+............                                                             [ 72%]
+tests\integration\test_config_cli.py .....                               [ 72%]
+tests\integration\test_dependency_locks.py .........                     [ 72%]
+tests\integration\test_dsp_id_audit.py ...                               [ 72%]
+tests\integration\test_exit_codes.py .............................       [ 74%]
+tests\integration\test_io_and_signals.py .......                         [ 74%]
+tests\integration\test_lines_reference_m2_6.py ...............           [ 75%]
+tests\integration\test_m2_1_baseline.py ......                           [ 75%]
+tests\integration\test_m2_1_closure_addendum.py .........                [ 75%]
+tests\integration\test_m2_1_maintenance_verification.py .....            [ 75%]
+tests\integration\test_m2_2_acceptance_record.py ..                      [ 76%]
+tests\integration\test_m2_2_proposed_baseline.py .....                   [ 76%]
+tests\integration\test_m2_2_proposed_baseline_r2.py .......              [ 76%]
+tests\integration\test_measurement_gate.py ...........                   [ 77%]
+tests\integration\test_production_guard.py .............                 [ 77%]
+tests\integration\test_report_schema3_implementation.py ..............   [ 78%]
+tests\integration\test_report_schema3_proposal.py .............          [ 78%]
+tests\integration\test_retained_fixtures.py ............................ [ 80%]
+...................                                                      [ 80%]
+tests\integration\test_runtime_guard.py ....                             [ 81%]
+tests\integration\test_secondary_acceptance.py .............             [ 81%]
+tests\integration\test_transfer_cli.py ......                            [ 81%]
+tests\integration\test_transfer_cli_corrective.py ...................... [ 82%]
+....                                                                     [ 83%]
+tests\negative\test_analyzer_mutations.py ..........................     [ 84%]
+tests\negative\test_corrective_mutations.py ...............              [ 84%]
+tests\negative\test_defective_signals.py ..........................      [ 86%]
+tests\negative\test_e2_e3_thresholds.py ...................              [ 86%]
+tests\negative\test_final_corrections.py ..............................  [ 88%]
+tests\negative\test_fit_conditioning.py ..............                   [ 88%]
+tests\negative\test_kernel_model_mutation_fixtures.py ........           [ 89%]
+tests\negative\test_lab_registry_negative.py ........................... [ 90%]
+......................                                                   [ 91%]
+tests\negative\test_latency_validity.py ..............................   [ 92%]
+tests\negative\test_m2_1_maintenance.py ...............                  [ 93%]
+tests\negative\test_mismatch_contract_mutations.py ..................... [ 94%]
+....................................                                     [ 96%]
+tests\negative\test_narrowband_finding.py .......x                       [ 96%]
+tests\negative\test_secondary_paths.py ................................  [ 97%]
+tests\negative\test_secondary_paths_rev2.py .........                    [ 98%]
+tests\negative\test_secondary_paths_rev3.py ..............               [ 98%]
+tests\negative\test_transfer_mutations.py ..........................     [100%]
+
+================================== FAILURES ===================================
+_ test_failed_round2_round3_records_are_byte_identical[results/research/m2_5/round2_sweep_k2.json] _
+
+rel = 'results/research/m2_5/round2_sweep_k2.json'
+
+    @pytest.mark.parametrize("rel", sorted(FROZEN))
+    def test_failed_round2_round3_records_are_byte_identical(rel):
+>       assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == FROZEN[rel]
+E       AssertionError: assert 'fc7f7fe4fc96...bcbce9e7d87a8' == '334c30108760...d7db055409430'
+E         
+E         - 334c301087602b649f8278445964bff28eea2e4c3f0e8b47a0cd7db055409430
+E         + fc7f7fe4fc96e9318dfc60f1e9f513baf43270be08d7e9ba9a9bcbce9e7d87a8
+
+tests\analytic\test_m2_5_round4_facts.py:144: AssertionError
+_ test_failed_round2_round3_records_are_byte_identical[results/research/m2_5/round3_sweep_limits.json] _
+
+rel = 'results/research/m2_5/round3_sweep_limits.json'
+
+    @pytest.mark.parametrize("rel", sorted(FROZEN))
+    def test_failed_round2_round3_records_are_byte_identical(rel):
+>       assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == FROZEN[rel]
+E       AssertionError: assert '852bc37ec5c1...3c931da88b924' == '12b7a1b0cb76...ba59b5d8b7012'
+E         
+E         - 12b7a1b0cb76229a05d899512bf920d50e90cadc04f21e4f9ccba59b5d8b7012
+E         + 852bc37ec5c152e1fc80b61ba9fe34fd04f501cde04ea361eae3c931da88b924
+
+tests\analytic\test_m2_5_round4_facts.py:144: AssertionError
+_ test_failed_round2_round3_records_are_byte_identical[scripts/research/m2_5/round2_sweep_k2.py] _
+
+rel = 'scripts/research/m2_5/round2_sweep_k2.py'
+
+    @pytest.mark.parametrize("rel", sorted(FROZEN))
+    def test_failed_round2_round3_records_are_byte_identical(rel):
+>       assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == FROZEN[rel]
+E       AssertionError: assert '3acc2aa1cc89...6811cf1b69d74' == 'd7b4e8425732...927dc2a8a682d'
+E         
+E         - d7b4e84257324cd100f09bc908b92cfea15064d77813d4a6f26927dc2a8a682d
+E         + 3acc2aa1cc892dd22b2433e9c625252375970430bfbad05e08f6811cf1b69d74
+
+tests\analytic\test_m2_5_round4_facts.py:144: AssertionError
+_ test_failed_round2_round3_records_are_byte_identical[scripts/research/m2_5/round3_sweep_limits.py] _
+
+rel = 'scripts/research/m2_5/round3_sweep_limits.py'
+
+    @pytest.mark.parametrize("rel", sorted(FROZEN))
+    def test_failed_round2_round3_records_are_byte_identical(rel):
+>       assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == FROZEN[rel]
+E       AssertionError: assert 'fbe2ecc22557...a5efee032af4b' == 'ea9ccf47a1e4...b228d3cb3d4a3'
+E         
+E         - ea9ccf47a1e441e649a70e893d3849baf5011d9635b2adb3be2b228d3cb3d4a3
+E         + fbe2ecc2255778beffc76f4fd88edb51ad07ad50ceeef96e297a5efee032af4b
+
+tests\analytic\test_m2_5_round4_facts.py:144: AssertionError
+- generated xml file: D:\a\DSP-Lab\DSP-Lab\results\m1\win32-amd64\pytest-junit.xml -
+=========================== short test summary info ===========================
+XFAIL tests/negative/test_narrowband_finding.py::test_f_m2_2_c1_strong_echo_in_narrow_band - F-M2.2-C1: narrow-band self-masking in the frozen analyser (configuration 7.0.0); owner decision requested in M2_2_TARGETED_CLOSURE_REPORT.md
+FAILED tests/analytic/test_m2_5_round4_facts.py::test_failed_round2_round3_records_are_byte_identical[results/research/m2_5/round2_sweep_k2.json] - AssertionError: assert 'fc7f7fe4fc96...bcbce9e7d87a8' == '334c30108760...d7db055409430'
+  
+  - 334c301087602b649f8278445964bff28eea2e4c3f0e8b47a0cd7db055409430
+  + fc7f7fe4fc96e9318dfc60f1e9f513baf43270be08d7e9ba9a9bcbce9e7d87a8
+FAILED tests/analytic/test_m2_5_round4_facts.py::test_failed_round2_round3_records_are_byte_identical[results/research/m2_5/round3_sweep_limits.json] - AssertionError: assert '852bc37ec5c1...3c931da88b924' == '12b7a1b0cb76...ba59b5d8b7012'
+  
+  - 12b7a1b0cb76229a05d899512bf920d50e90cadc04f21e4f9ccba59b5d8b7012
+  + 852bc37ec5c152e1fc80b61ba9fe34fd04f501cde04ea361eae3c931da88b924
+FAILED tests/analytic/test_m2_5_round4_facts.py::test_failed_round2_round3_records_are_byte_identical[scripts/research/m2_5/round2_sweep_k2.py] - AssertionError: assert '3acc2aa1cc89...6811cf1b69d74' == 'd7b4e8425732...927dc2a8a682d'
+  
+  - d7b4e84257324cd100f09bc908b92cfea15064d77813d4a6f26927dc2a8a682d
+  + 3acc2aa1cc892dd22b2433e9c625252375970430bfbad05e08f6811cf1b69d74
+FAILED tests/analytic/test_m2_5_round4_facts.py::test_failed_round2_round3_records_are_byte_identical[scripts/research/m2_5/round3_sweep_limits.py] - AssertionError: assert 'fbe2ecc22557...a5efee032af4b' == 'ea9ccf47a1e4...b228d3cb3d4a3'
+  
+  - ea9ccf47a1e441e649a70e893d3849baf5011d9635b2adb3be2b228d3cb3d4a3
+  + fbe2ecc2255778beffc76f4fd88edb51ad07ad50ceeef96e297a5efee032af4b
+============ 4 failed, 2238 passed, 1 xfailed in 570.54s (0:09:30) ============
