@@ -183,20 +183,25 @@ Analytic: 100; negative (defective input, device or threshold): 46.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 42 (370 test functions)
+## pytest modules: 48 (573 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
 | `tests/analytic/test_band_power_edges.py` | 5 | LAB-M1-006: band-power accuracy at bin and band boundaries, across FFT |
 | `tests/analytic/test_band_power_endpoints.py` | 8 | Band power at the spectrum endpoints (M1 acceptance response, additional |
+| `tests/analytic/test_folding.py` | 15 | M2.3 Stage A: exact folding primitives (review document 16 section 19 step 7; contracts C2, C3, C16, C17, C10). |
 | `tests/analytic/test_fundamental_inference.py` | 10 | LAB-M1-001: dominant frequency vs inferred musical fundamental. |
 | `tests/analytic/test_lab_registry_analytic.py` | 2 | Every analytic lab case (LAB-*-NNN) must PASS against its independent reference. |
 | `tests/analytic/test_measurement_config.py` | 36 | LAB-M1-012: versioned measurement configuration. |
-| `tests/analytic/test_reference_independence.py` | 1 | dsp_lab.reference must not depend on the analyzers it is used to check. |
+| `tests/analytic/test_reference_independence.py` | 3 | dsp_lab.reference must not depend on the analyzers it is used to check. |
+| `tests/analytic/test_reference_kernels.py` | 70 | Tests of the independent kernel reference ``dsp_lab.reference.kernels`` (contract C16; owner M2.4, C13). |
+| `tests/analytic/test_reference_nonlinear.py` | 49 | M2.5 reference tests: ``dsp_lab.reference.nonlinear`` (contract C13; review document 16 §§7, 10). |
 | `tests/analytic/test_reference_selfcheck.py` | 8 | Check the closed-form references themselves against brute-force summation |
+| `tests/analytic/test_reference_series.py` | 45 | Tests of the independent oscillator-spectra reference ``dsp_lab.reference.series`` (C13 owner: M2.6). |
 | `tests/analytic/test_thd_order_limit.py` | 9 | LAB-M1-005: limited-order THD is labelled as such and the excluded orders are reported. |
 | `tests/analytic/test_transfer_reference.py` | 20 | M2.1 reference and independence tests. |
 | `tests/integration/test_cli.py` | 14 | End-to-end CLI tests: real files, real exit codes, schema-valid reports. |
+| `tests/integration/test_comparator_malformed_evidence.py` | 10 | Evidence-comparator robustness (F-M2.1-A1 and F-M2.1-A2, corrected under review document 16 section 19 step 4). |
 | `tests/integration/test_compare_platforms.py` | 15 | LAB-M1-013: the cross-platform comparator rejects incompatible evidence. |
 | `tests/integration/test_compare_platforms_method_metadata.py` | 17 | M2.1 maintenance V-2 (review document 11 section 4.2, decision Q-2): the comparator cross-checks method |
 | `tests/integration/test_config_cli.py` | 5 | CLI behaviour of the versioned measurement configuration (LAB-M1-012). |
@@ -205,12 +210,13 @@ Analytic: 100; negative (defective input, device or threshold): 46.
 | `tests/integration/test_exit_codes.py` | 6 | Non-zero failure status (M1 exit criterion) and verdict semantics. |
 | `tests/integration/test_io_and_signals.py` | 6 | File I/O normalisation and generator determinism. |
 | `tests/integration/test_m2_1_baseline.py` | 6 | The accepted M2.1 baseline is immutable and its evidence is preserved |
-| `tests/integration/test_m2_1_closure_addendum.py` | 4 | M2.1 maintenance addendum (review document 13, section 5): duplicate-key rejection of the evidence comparator. |
+| `tests/integration/test_m2_1_closure_addendum.py` | 4 | M2.1 maintenance addendum (review document 13, section 5; corrected under review document 16, section 19 step 4). |
 | `tests/integration/test_m2_1_maintenance_verification.py` | 5 | M2.1 maintenance: remaining targeted verification of V-1 and V-2 (review document 12, section 13). |
 | `tests/integration/test_m2_2_proposed_baseline.py` | 4 | The PROPOSED M2.2 baseline manifest (review document 13 section 11; not accepted, tag not created). |
 | `tests/integration/test_measurement_gate.py` | 9 | Enforceable limitation handling at the orchestration layer (review document 13 section 6). |
 | `tests/integration/test_retained_fixtures.py` | 5 | Retained compact lossless fixtures (review document 13 section 9; docs/governance/EVIDENCE_RETENTION_POLICY.md). |
 | `tests/integration/test_runtime_guard.py` | 4 | Orchestration-layer runtime guard (review document 13 section 8): the complete result (same outcome as a direct |
+| `tests/integration/test_secondary_acceptance.py` | 12 | Gate enforcement across acceptance paths (review document 16, section 19 step 2). |
 | `tests/integration/test_transfer_cli.py` | 5 | `dsp-lab transfer`: end-to-end from WAV files to a schema-valid report with |
 | `tests/integration/test_transfer_cli_corrective.py` | 14 | `dsp-lab transfer` after the M2.1 corrective actions: periodic stimulus |
 | `tests/negative/test_analyzer_mutations.py` | 1 | Mutation tests: deliberately defective ANALYZERS must be caught by the |

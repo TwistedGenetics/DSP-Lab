@@ -133,6 +133,7 @@ The rules are enforced by `tests/analytic/test_reference_independence.py`:
 | `reference/convergence.py` | convergence records, smoothness classes, certified-bound type (C10) | shared infrastructure | all |
 | `reference/kernels.py` | interpolation and fractional-delay kernel spectra: ZOH, linear, Keys cubic, Lagrange, windowed sinc, Thiran, Farrow (C16) | **M2.4 workstream** | M2.3 (wavetable images), M2.4, M2.6 |
 | `reference/series.py` | Fourier series of oscillator waveforms, step-plus-ramp, Bessel J_n and Jacobi–Anger, phase-accumulator arithmetic | **M2.6 workstream** | M2.3 (oscillator and FM fixtures), M2.6 |
+| `reference/multirate.py` (planned) | prototype recovery index maps, round-trip and linear-phase rules, latency unit conversions (C15) | **M2.4 workstream** | M2.4 |
 | `reference/nonlinear.py` | Chebyshev expansions, closed-form clip harmonics, quantiser staircase, periodic quadrature of smooth nonlinearities, two-tone IMD combinatorics | **M2.5 workstream** | M2.3 (nonlinear fixtures), M2.5 |
 | `reference/analytic.py`, `reference/transfer.py` (existing) | M1 and M2.1 references | existing | unchanged |
 | validity, trust and gate (C9) | `runner/measurement_gate.py` | integration authority | all |
@@ -151,7 +152,7 @@ M2.3 plan R2's `reference/aliasing.py` is replaced by `folding.py`, `kernels.py`
 
 ## C14. Discontinuity sampling convention (adopted, from P7)
 
-A reference waveform sampled exactly at a jump takes the **half-jump value** (the mean of the one-sided limits). Its sampled spectrum then equals the folded Fourier series at O(M⁻²) when the jumps lie on the sampling grid; verified in `scripts/research/m2_6/trivial_waveform_series.py` (V-TW-3). A device's own convention is declared and modelled, never assumed. Fixtures choose frequencies so that no sample falls on a jump unless the convention itself is under test.
+A reference waveform sampled exactly at a jump takes the **half-jump value** (the mean of the one-sided limits). Its sampled spectrum then equals the folded Fourier series at O(M⁻²) when the jumps lie on the sampling grid; verified in `scripts/research/m2_6/trivial_waveform_series.py` (V-TW-3). A device's own convention is declared and modelled, never assumed. Declared names: `half_jump` (the reference convention), `right` (the value after the jump) and `left` (the value before it). Fixtures choose frequencies so that no sample falls on a jump unless the convention itself is under test.
 
 ## C15. Multirate time coordinates (adopted, from P4 and doc 16 §6)
 
@@ -170,7 +171,7 @@ A reference waveform sampled exactly at a jump takes the **half-jump value** (th
 
 | Reference | Contract |
 |---|---|
-| Zero-order hold, hold factor Q | continuous: H(f) = sinc(f/f_hold) e^{−jπ f/f_hold}. Discrete hold of a sampled table: the exact discrete form, where the continuous form errs by up to 10.2 dB at Q = 2 (M2.4 ZL-4) |
+| Zero-order hold, hold factor Q | continuous: H(f) = sinc(f/f_hold) e^{−jπ f/f_hold}. Discrete hold of a sampled table: the exact discrete form (`reference/kernels.py`). The continuous form errs against it by 20·log₁₀\|x/sin x\|: 2.42 dB at ν = 0.8, 13.55 dB at ν = 2.7, unbounded as ν → Q. (The 10.2 dB figure, ZL-6c, is a device hold against the half-value end-tap model at ν = 0.8; M2.4 round 2.) Normalisation: interpolator responses have unit DC gain; L/M converter taps keep their raw gain L, with the factor 1/L explicit in the image amplitudes (A/L)·H |
 | Linear interpolation | triangle kernel, H(ν) = sinc²(ν) on the table grid; images at multiples of the table rate |
 | Cubic (Keys, parameter a) | Park–Schowengerdt closed form (verified to 2.6 × 10⁻¹⁴ against quadrature, M2.6 V-WT-2; a = −0.5, −0.75, −1 in M2.4 KS-1) |
 | Lagrange (order N) | closed-form coefficients; error slope N+1 (M2.4 FD-1/FD-2) |
@@ -186,14 +187,39 @@ A reference waveform sampled exactly at a jump takes the **half-jump value** (th
 - **Wrapping:** phases are reported wrapped to (−π, π]. Unwrapped phase appears only in named fields (`_unwrapped_rad`) with its unwrapping rule.
 - **Phase reference:** t = 0 is the first sample of the analysed frame after declared settling (C3). Under multirate it is the common origin of C15.
 - **Relative harmonic (shape) phase:** ψ_k = arg c_k − k·arg c_1 (cosine phase), wrapped. It is invariant to time shift. For a memoryless device driven by a cosine it is 0 or π. In sine phase the same quantity carries an offset (k−1)π/2. The two are never mixed (field `relative_phase_cos_rad`).
+- **FM phase:** the phase of a frequency-modulated component is integrated from the frame origin (t = 0 of C3), so the integration constant is part of the declared fixture (M2.6 round 2, `fm_sidebands`).
 - **Alignment:** C15.
 
 ## C18. Uncertainty from the actual estimator (adopted, from P8)
 
 - Intervals use the covariance of the estimator actually used: analytic, sandwich or bootstrap, as stated.
-- The Cramér–Rao bound is reported as an **efficiency ratio**, var/CRB. It is never substituted for the estimator covariance. The Hann-weighted M1 frequency fit has var/CRB ≈ 2.3–2.6, so a CRB interval would cover only about 78–80 % (M2.6 V-CRB-3/4).
+- The Cramér–Rao bound is reported as an **efficiency ratio**, var/CRB. It is never substituted for the estimator covariance. For the Hann-weighted M1 frequency fit the ratio is the constant R_Hann = 3π²(2π² − 15)/(4(π² − 6)²) = 2.3427919, independent of SNR, record length, f₀ and harmonic content. A nominal 95 % interval built from the CRB therefore covers 0.7996. The round-1 figures 2.3–2.6 were Monte Carlo scatter around this constant. Derived and Monte-Carlo-confirmed in M2.6 round 2 (`results/research/m2_6/round2_estimator_efficiency.json`); the closed form was re-verified by quadrature at integration.
 - Efficiency, confidence interval and measurement accuracy are separate fields.
 - The M1 frequency estimator is **not** changed by this contract. A change needs separate engineering justification.
+
+## Round-2 decisions of the integration authority (review document 16; 2026-12-02)
+
+Questions raised by the M2.4, M2.5 and M2.6 round-2 workstreams (plans §R2.x, §2.9, R2.5):
+
+- **Exactness labels (C10).** The labels are *exact*, *certified bound* and *converged with record*. A bare numerical rule without a record (M2.5 Q2, "numerical rule") is a building block, not a reference value: it may be public but must not be cited as an expected value unless it is wrapped with a record.
+- **Certified bounds and floating point (M2.4 Q3).** A certified bound states its floating-point model in its record (`bound_kind`), for example "elementary functions within 4 ulp". Interval arithmetic is not required. **[open]** Independent review should confirm that a stated libm-accuracy assumption is acceptable for "certified".
+- **Shared records and exceptions.**
+  - `reference/convergence.py` provides `ConvergenceRecord` and `ReferenceNotConverged`, which carries the code `REFERENCE_NOT_CONVERGED` without importing `errors` (M2.6 CQ-8, M2.5 Q3).
+  - Local record and exception types (`QuadratureRecord`, local `ReferenceNotConverged`, `CertifiedPowerBound`) migrate or map onto these in round 3. Until then they keep their fields and the shared code string (M2.5 Q1, M2.4 Q3).
+- **Imports within the reference library (M2.5 Q5).** A reference module may import another reference module (for example `nonlinear.py` → `analytic.py`), with no cycles. NumPy and the standard library remain the only external imports.
+- **Per-line comparisons (P13; M2.4 Q4, M2.5 Q6).** The criterion is |Δc| ≤ ε_rel·|c| + ε_abs. ε_abs is declared and justified per test, for example from the reference's rounding near a spectral zero, and is never used to widen a tolerance elsewhere.
+- **Folding interface (M2.4 Q6, M2.5 Q4, M2.6 CQ-6).**
+  - `analysis/folding.py` and `reference/folding.py` accept any non-negative rational frequency, unbounded above (image sets above fs_out included), with a complex cosine-phase amplitude.
+  - Lines at 0 Hz and fs/2 are real (C16).
+  - Product sets keep one representative per conjugate pair (f ≥ 0). Labels at 0 Hz are kept. Coincident labels are not merged by the producer; merging is the coherent summation of `lines()`.
+  - Adapters from `ImageComponentSet` and two-tone product sets are a Stage B integration step.
+- **Placement.**
+  - Float accumulator emulation and the Gibbs limit belong to `series.py` (M2.6 CQ-7).
+  - The harmonic-fit sandwich and CRB reference (M2.6 CQ-2) and the effective-degrees-of-freedom rule for a residual-based σ̂ (CQ-3) are **[open]**, to be decided with `analysis/lines.py` in Stage B.
+  - The bias test including short records (CQ-9) is noted for pre-registration (M2.3 plan R16).
+- **Spent seeds (research, round 2).** These are recorded in `docs/PARALLEL_PROGRAMME.md`, integration record round 2, and must not be reused as fresh evidence:
+  - M2.6: 1309319215251134699;
+  - M2.4: 20261202, 2026120403, and 2026120402 (a reproduction of round 1).
 
 ## Open items
 
