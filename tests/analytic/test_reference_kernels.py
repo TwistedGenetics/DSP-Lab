@@ -1065,7 +1065,7 @@ def _line_errors(cs: K.ImageComponentSet, image_case) -> tuple[float, float]:
 
 
 def test_lm_components_per_line_relative(image_case):
-    """P13: each line relative to its own level (images here are near -110 dB re the intended line)."""
+    """P13: each line relative to its own level (images here at -129 to -159 dB re the intended line)."""
     L, n_in, c, h, j0, v = image_case
     cs = K.lm_image_components(F(c, n_in) * FS, FS, L, 1, h, j0=j0, amplitude=1.0, phase_rad=0.25)
     rel, _ = _line_errors(cs, image_case)
@@ -1133,7 +1133,7 @@ def test_mutation_lm_components_is_detected(mutant_name, image_case):
     rel, absolute = _line_errors(mutant, image_case)
     assert rel > 1e-3                                  # the per-line criterion (P13) exposes it
     if mutant_name == "mirrored_image_index":
-        assert absolute < 1e-4                         # an absolute 1e-4 A criterion would miss it (P13 finding)
+        assert absolute < 1e-6                         # an absolute 1e-6 A criterion would miss it (P13 finding)
 
 
 # ===================================================================================== certified power bound

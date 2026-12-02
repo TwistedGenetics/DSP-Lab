@@ -562,3 +562,241 @@ Filter design, bounds and standards:
 Statistics (as cited and verified in `docs/M2_3_IMPLEMENTATION_PLAN.md` §15): Clopper and Pearson 1934; Rice 1944; Rife and Boorstyn 1974; Kay 1993/1998.
 
 Every entry above was matched against a publisher, DOI registry, library catalogue or indexing record on 2026-12-01, except where marked. No text, figures or code were copied from any source (OWNER-013); every formula used is stated here and checked numerically or against an exact rational computation.
+
+## Round 2 (review document 16)
+
+| | |
+|---|---|
+| Authority | Review document 16 §7 (shared independent reference library; C13 ownership of `reference/kernels.py` by M2.4) and §9 (continued M2.4 reference development; investigate ZL-3, FD-4a, FD-5; submit the production module boundary and acceptance specification before integration). M2.4 production code (`dsp_lab.analysis`, `dsp_lab.runner`, lab cases, configuration) is **not** authorised and none was written |
+| Branch | `research/m2.4-round2`, worktree `/home/claude/wt/m2.4-r2`, from `1cef54d` |
+| Files | added: `src/dsp_lab/reference/kernels.py`, `tests/analytic/test_reference_kernels.py`, `scripts/research/m2_4/round2_failed_checks.py`, `results/research/m2_4/round2_failed_checks.json`; changed: this section only. Round-1 scripts and result files are byte-identical (SHA-256 checked before and after) |
+| Contracts applied | C2, C3, C10, C13–C17; decisions P6 (smoothness class, certified bound), P12 (exact argument reduction), P13 (per-line relative checks) |
+| Environment | Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1 (tests only), `OMP_NUM_THREADS=1`, shared two-CPU Linux machine (three agents) |
+
+### R2.1 `reference/kernels.py`: contents and exactness classes
+
+Conventions (module docstring):
+- ν is cycles per sample of a stated rate: table or input rate for kernel spectra (images at the integers), high rate (`_high_rate_samples`) for prototypes, the single rate for fractional delays.
+- Time origin t = 0 at input sample 0 (C15). A discrete response is referenced to index j = 0, not to the first tap.
+- Sign convention exp(−j2πνj). Line amplitudes are cosine-phase complex amplitudes (C3, C17).
+- Rational inputs (`int`, `Fraction`) are reduced exactly in integer arithmetic. Float inputs are reduced exactly: x − rint(x), and a Veltkamp split for j·ν (P12).
+- No FFT, no SciPy, NumPy and the standard library only. Fixed summation orders; deterministic.
+- A-priori bounds use binary64 round-to-nearest, γ_k = ku/(1 − ku), and sin/cos ≤ 4 ulp (an assumption; budget 16u in the certificate).
+
+| Function | Content | Exactness (C10) | Smoothness class | A-priori accuracy |
+|---|---|---|---|---|
+| `hold_continuous_response(ν)` | e^{−jπν} sinc ν (causal hold on [0, 1)) | exact | jump | exact zeros at non-zero integers; relative error a few u |
+| `hold_discrete_response(ν, Q)`, `hold_taps(Q)` | (1/Q)Σ_{j<Q} e^{−j2πνj/Q} = e^{−jπν(Q−1)/Q} sin πν/(Q sin(πν/Q)); taps ones(Q) | exact | finite sum | ν reduced exactly modulo Q; exactly 1 at ν = kQ |
+| `linear_continuous_response(ν)` | sinc²ν | exact | kink | exact zeros |
+| `linear_discrete_response(ν, Q)`, `linear_taps(Q)` | (sin πν/(Q sin(πν/Q)))²; taps 1 − \|j\|/Q (correctly rounded) | exact | finite sum | as the hold |
+| `keys_kernel(t, a)`, `keys_taps(Q, a)` | Keys (1981) piecewise cubic; taps k(j/Q) evaluated in rationals and correctly rounded | exact | C¹ | taps correctly rounded |
+| `keys_continuous_response(ν, a)` | Park–Schowengerdt closed form for \|ν\| ≥ ½; 16-node Gauss–Legendre per unit piece for \|ν\| < ½ | exact (\|ν\| ≥ ½); certified bound (\|ν\| < ½) | piecewise analytic, C¹ joints at the break points | quadrature remainder 1.5–2.1 × 10⁻³⁵ for a ∈ [−1, 0] (`keys_quadrature_remainder_bound`) |
+| `lagrange_fd_coefficients(N, D)`, `..._exact` | Π_{k≠n}(D − k)/(n − k) | exact (rational D: exact rationals) | polynomial in D | float: \|ĥ − h\| ≤ γ_{2N+1}\|h\| |
+| `lagrange_fd_response(N, D, ν)` | direct sum | exact | trigonometric polynomial | as `fir_response` |
+| `fir_response(taps, ν, j0)` | windowed-sinc (any FIR) response by direct summation | exact | trigonometric polynomial | ≤ γ_{len+8}Σ\|h\| |
+| `thiran_coefficients(N, D)`, `..._exact` | a_k = (−1)^k C(N,k) Π_n (D − N + n)/(D − N + k + n) | exact (equal to the exact Taylor solution, N = 1…8) | rational in D | float: ≤ γ_{3N+4}\|a_k\| |
+| `thiran_response`, `thiran_phase_delay`, `thiran_group_delay` | e^{−j2πνN} conj(A)/A; τ_p = N + 2 arg A/(2πν) (value from atan2, branch from the stable root factorisation); τ_g = N − 2 Re{Σ k a_k e^{−j2πνk}/A} | exact | analytic for D > N − 1 | rounding level; τ_p(0) = τ_g(0) = D, τ_p(½) = N |
+| `farrow_lagrange_matrix_exact(N)`, `farrow_lagrange_matrix(N)` | branch coefficients in the centred variable d = D − N/2 | exact | polynomial | correctly rounded |
+| `farrow_lagrange_filter(x, D, N)` | Horner in d_i, delay per sample | exact structure | polynomial | per-sample bound γ_{3N+4}Σ_m (m+1)\|d\|^m Σ_n \|C_nm\|\|x\| (returned on request) |
+| `lm_image_components(f, fs_in, L, M, taps)` | unfolded set g_i = f + i·fs_in (exact `Fraction`), s_i = (A/L)e^{jφ}H(g_i/fs_h); M fixes fs_out only. **No folding** (`reference/folding.py`, integration authority) | exact | n/a | phases (jp mod q)/q exact |
+| `certified_power_bound(taps, band)` | upper bound of max \|H\|² and lower bound of min \|H\|² over a band: Taylor order K − 1 at the in-band grid points and both band edges, Bernstein remainder (πn/G)^K/K!·(Σ\|h\|)², rounding terms E_m | certified bound (`bound_type = "certified_bound"`, record of grid, order, remainder and rounding) | analytic | enclosure under the stated floating-point model |
+
+`EXACTNESS` in the module maps every public function to its class, and a test enforces that the two agree.
+
+### R2.2 Tests (`tests/analytic/test_reference_kernels.py`)
+
+Command:
+
+```
+OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q tests/analytic/test_reference_kernels.py tests/analytic/test_reference_independence.py
+```
+
+Result on the final state of the branch: **384 passed** (381 kernel tests in 70 functions, plus the 3 independence tests). Runtime 2.5–4.1 s reported by pytest over the last five runs (3.1–4.5 s wall), at load average 1.0–1.3 from the other agents on the shared machine. The full suite was not run (instruction). Tolerances are a-priori rounding bounds stated in the test file.
+
+**Second, mathematically distinct computation per function:**
+
+| Function | Second computation |
+|---|---|
+| hold, triangle (continuous) | `scipy.integrate.quad` (absolute tolerance only, because QUADPACK warns where an integral vanishes) |
+| hold, triangle (discrete) | `scipy.signal.freqz`, with tolerance 8u(2π max\|ν\| + 8): freqz does not reduce ωk; triangle also by a Poisson sum with an a-priori tail bound |
+| ZOH image ratio, ZL-3x relation | closed forms \|sin(πν/Q)/sin(π(k ± ν)/Q)\| and \|x/sin x\| |
+| Keys response | Taylor series with **exact rational moments** in 130-digit Decimal arithmetic (both branches; error ≤ 8u), plain `quad`, and Poisson sum of the sampled kernel against `keys_taps` |
+| Keys quadrature bound | the bound holds where truncation is measurable (2–8 nodes) and is within a factor 100 of the actual error (measured factor 3–53) |
+| Keys taps | exact rational evaluation; exact partition of unity per phase |
+| Lagrange | exact rational solve of the moment (Vandermonde) system; freqz; exact Nyquist value; error slope N + 1 |
+| `fir_response` | freqz; exact rational path; 60-digit Decimal evaluation against the stated bound; exact phase for taps at index 3 × 10⁶ |
+| Thiran coefficients | exact rational solve of the 2N × N Taylor system (consistent, rank N, N = 1…8); N − 2Σk a_k/Σa_k = D exactly |
+| Thiran delays and response | freqz with unwrapping (phase delay ≤ 10⁻¹²), `scipy.signal.group_delay` (≤ 10⁻¹⁰), \|H\| = 1 |
+| Farrow | exact rational output of the direct Lagrange FIR (Fractions), per-sample bound; `np.convolve` for constant D |
+| L/M image set | naive direct-sum converter on a periodic input, time-domain synthesis with exact phase (9 cases incl. 160/147, DC input, input at Nyquist); `scipy.signal.upfirdn` validates the test converter; per-line complex DFT at M = 1 (P13) |
+| certificate | dense freqz grid and Brent refinement; an aliasing comb with exactly known extrema |
+
+**Boundaries tested:** ν = 0; Nyquist of every rate (hold ν = ½ gives −2j/π; discrete ν = Q/2; Keys K(½) = 48/π⁴ for every a; Lagrange, FIR, Thiran τ_p(½) = N; certificate band [½, ½]); D = 0 and D = N for Lagrange and Farrow; Thiran at D = N − 1 + 10⁻³, D = N (pure delay), D = N + 20, the singular D = N − 1, and unstable D < N − 1 (LAB-RS-N07: pole radius > 1, phase delay refused); N = 1 (Lagrange [1 − D, D], Thiran a₁ = (1 − D)/(1 + D), Farrow = linear interpolation); Q = 1 (identity); L = 1; one-tap and two-tap certificates.
+
+**Mutation tests (28 mutants in 27 test items).** Each mutant is rejected by the same criterion that accepts the real function.
+
+| Mutant | Caught by |
+|---|---|
+| sinpi without argument reduction | 80-digit reference, relative error > 10⁻⁶ |
+| hold phase sign e^{+jπν} | quadrature, > 10⁻³ |
+| continuous hold used for the discrete hold (Q = 2) | freqz, > 0.1; magnitude error is exactly 20 log₁₀\|x/sin x\| (2.42 dB at ν = 0.8, 13.55 dB at ν = 2.7) |
+| hold delay Q/2 instead of (Q − 1)/2 | freqz |
+| sinc instead of sinc²; missing 1/Q | quadrature; freqz |
+| Keys wrong a (−0.5 for −0.75); sign of the a-term; a not doubled | exact-moment series, relative > 10⁻⁹ |
+| Keys without the quadrature switch | series at ν = 10⁻⁶…10⁻³: error > 10⁻¹⁰ (cancellation) |
+| Lagrange delay from the centre; sign in the product | exact moment system |
+| FIR phase without exact reduction | taps at index 3 × 10⁶: error > 10⁻¹¹ |
+| FIR conjugated phase | freqz |
+| Thiran (−1)^{k+1}; D off by one | exact Taylor system (all 32 cases) |
+| Thiran missing conjugation (A/A) | phase delay against freqz (delay N instead of D) |
+| Farrow monomial variable with centred coefficients; one coefficient × (1 + 10⁻⁶) | exact output against the a-priori bound |
+| L/M off-by-one image index (H at g_{i+1}); mirrored index (H at g_{L−i}); missing 1/L; conjugated input phase | **per-line** relative error > 10⁻³ (the real function: 1.4 × 10⁻⁸ at the −159 dB line). The mirrored-index mutant changes only image lines at −129 to −159 dB: per-line error 2.7, absolute error 5.4 × 10⁻⁷ A, so an absolute criterion at 10⁻⁶ A misses it (P13) |
+| L/M dropped component | time-domain synthesis |
+| L/M loop i = 1…L instead of 0…L − 1 | **equivalent mutant**: f + L·fs_in aliases to f at fs_h, and the signal is identical to 10⁻¹². Only the label contract (g₀ = f) exposes it |
+| certificate = grid maximum (no Taylor terms, no remainder) | enclosure of the refined maximum (G = 256) |
+| certificate without remainder; without Bernstein's n^K | aliasing comb h = [1, 0…0, ∓1], n = G = 64: the grid sees only zeros or only maxima. The real certificate encloses (upper ≥ 4, lower ≤ 0); the mutants give 1.7 × 10⁻¹³ and 4.8 × 10⁻³ |
+
+Mutation **not exposed** (recorded, not claimed): on a well-sampled smooth design (129 taps, G ≥ 4096), dropping the remainder still encloses the refined maximum, because the absolute-value Taylor terms over-cover. The remainder matters only when the grid aliases the response, so the comb test is the exposing case.
+
+**Certificate figures (design 1, 4× Kaiser sinc, 129 taps, β = 10; default G = 2¹⁵, K = 6):**
+- stopband [0.15, 0.5] cycles per high-rate sample: certified −99.891 dB re L², refined −99.900 dB, gap 0.0087 dB;
+- passband [0, 0.1]: certified ripple 1.8538 × 10⁻⁴ dB, refined 1.8533 × 10⁻⁴ dB;
+- remainder bound 2.5 × 10⁻¹³ and rounding bound E₀ = 1.6 × 10⁻¹²: the gap is now dominated by the explicit rounding term, which round 1 lacked (R16);
+- 0.1 s per band.
+
+### R2.3 The failed round-1 checks
+
+Script `scripts/research/m2_4/round2_failed_checks.py`; results in `results/research/m2_4/round2_failed_checks.json` (commit `100c5ac`, clean tree, 0.79 s). It reproduces each failure by calling the unchanged round-1 functions, and calls none of their `main` functions. Its tolerances were declared in the script before its first run. All 11 claims were verified on the first run. A re-run at the commit gave an identical JSON apart from provenance. The original failures and their notes in R3 and R19 stay as recorded.
+
+**ZL-3 (continuous-limit order 2 within 0.05, Q ≥ 8, ν ≤ 2.6): mis-specified check; the reference is correct.**
+- The relative errors are exactly e_h(x) = x/sin x − 1 and e_l(x) = (x/sin x)² − 1, x = πν/Q. The order observed between Q and 2Q is therefore exactly p(x) = log₂(e(x)/e(x/2)) = 2 + c x² + O(x⁴), with c_h = 7/(80 ln 2) = 0.12624 and c_l = 3/(20 ln 2) = 0.21640. Both coefficients were confirmed to 7 × 10⁻⁸ at x = 10⁻³.
+- Every round-1 observed order equals the exact p(x), computed in 50 digits, to 8.4 × 10⁻¹¹.
+- The criterion fails exactly when x > x*:
+  - x* = 0.622 for the hold and 0.477 for linear interpolation (deviation 0.05);
+  - x* = 0.281 and 0.215 for deviation 0.01.
+- The exact order predicts the four failing pairs exactly (0 mismatches): linear (Q = 8, ν = 1.3), (8, 2.6), (16, 2.6) and hold (8, 2.6). The worst is p_l(1.021) = 2.244.
+- The pre-declared scope reached x = 1.02, where the tolerance 0.05 cannot hold. The regime is pre-asymptotic, not a defect.
+- **Correct check:** the observed order against the exact p(x), within a rounding tolerance. Alternatively ZL-3x (exact error formula), or an order-2 check restricted to x ≤ x*.
+- The ZL-3x mismatch of 1.97 × 10⁻¹⁰ is float64 cancellation in e(x) at x = 1.8 × 10⁻³: the float relative error is ≤ 2.96u/e(x) at every pair (0 violations of 16u/e).
+- Consequence for references: `kernels.py` provides the exact discrete forms. The continuous limit is never the reference for a discrete device.
+
+**FD-4a (Thiran closed form against the float64 least-squares Taylor solution within 10⁻⁸): mis-specified tolerance, and a real limitation of that second computation.**
+- Reproduced: 1.037 × 10⁻⁶ at N = 6, with the scaled residual at rounding level (≤ 6.2 × 10⁻¹⁶).
+- The 2-norm condition number of the round-1 scaled matrix grows by 10^2.76 per order:
+
+  | N | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+  |---|---|---|---|---|---|---|---|---|
+  | κ₂ (round-1 scaling) | 1.0 | 83–93 | 3.2–3.5 × 10⁴ | 2.9–3.4 × 10⁷ | 4.6–6.3 × 10¹⁰ | 1.2–1.8 × 10¹⁴ | 6.1 × 10¹⁶–1.6 × 10¹⁷ | 2.3 × 10¹⁷–5.0 × 10¹⁸ |
+  | LS relative error | 2 × 10⁻¹⁶ | ≤ 1.7 × 10⁻¹⁵ | ≤ 3.2 × 10⁻¹⁴ | ≤ 1.6 × 10⁻¹² | ≤ 1.4 × 10⁻¹⁰ | 1.7 × 10⁻⁷–1.1 × 10⁻⁶ | 0.73–0.81 | 0.85–0.91 |
+
+- Every forward error lies within 2·(2N)·κ₂·u (0 violations in 24 cases).
+- For N ≥ 7 the float64 solve keeps no correct digit. κu exceeds 10⁻⁸ from N = 5.
+- Round 1's scaling (1/p! and abscissae / s) **raised** κ: at N = 6, 1.2–1.8 × 10¹⁴ against 1.6–2.6 × 10¹¹ unscaled. Column equilibration does not help (7.9–8.3 × 10¹³).
+- The float64 closed form itself is within γ_{3N+4} of the exact rational coefficients for N = 1…8: 0 violations, worst 5.8 × 10⁻¹⁶ relative.
+- Verdict:
+  - The fixed tolerance 10⁻⁸ ignored a condition number that grows by about three decades per order. It tested the auxiliary solve, not the closed form: **mis-specified**.
+  - It also shows a **real limitation**: a float64 Taylor solve is not a usable second computation for N ≥ 6.
+- **Correct check:** the exact rational solve (FD-4x, now a test for N = 1…8), and the float closed form against exact rationals within γ_{3N+4}. A float solve, if used at all, needs the tolerance c·κ·u computed from the matrix.
+
+**FD-5 (monomial Farrow against direct Lagrange within 10⁻¹³ relative, D ∈ [0, N]): mis-specified tolerance for the monomial form; a real property of that structure; the centred reference is unaffected.**
+- Reproduced with the round-1 seed: 2.397 × 10⁻¹² (N = 7); the centred form gives 7.1 × 10⁻¹⁵.
+- The Farrow matrix is the inverse of a Vandermonde matrix: on nodes 0…N for the monomial form, on nodes −N/2…N/2 for the centred form. Measured:
+
+  | N | 2 | 4 | 6 | 8 |
+  |---|---|---|---|---|
+  | κ₂(V), monomial / centred | 13.9 / 3.2 | 2.6 × 10³ / 42.5 | 1.6 × 10⁶ / 2.1 × 10³ | 2.0 × 10⁹ / 2.0 × 10⁵ |
+  | max amplification Σ_m \|D\|^m Σ_n \|C_nm\|, monomial / centred | 17 / 4 | 769 / 29 | 4.0 × 10⁴ / 234 | 2.2 × 10⁶ / 1.95 × 10³ |
+  | Lebesgue constant max_D Σ\|h_n(D)\| (intrinsic) | 1.25 | 2.21 | 4.55 | 10.95 |
+  | measured max relative error, monomial / centred (seed 2026120403, 400 samples) | 7.3 × 10⁻¹⁶ / 1.7 × 10⁻¹⁶ | 1.6 × 10⁻¹⁴ / 6.6 × 10⁻¹⁶ | 8.6 × 10⁻¹³ / 3.1 × 10⁻¹⁵ | 1.4 × 10⁻¹¹ / 1.3 × 10⁻¹⁴ |
+
+- The amplification ratio, monomial over centred, grows from 1.5 (N = 1) to 1143 (N = 8).
+- Every measured error of both forms lies within its a-priori per-sample bound (0 violations).
+- The centred form meets the original 10⁻¹³ for N ≤ 8 (worst 1.3 × 10⁻¹⁴).
+- The monomial form crossed 10⁻¹³ at N = 5 in the round-1 sample and at N = 6 in this sample. The tolerance sits at the edge of the monomial rounding distribution: a fixed 10⁻¹³ without a rounding analysis was **mis-specified**.
+- **Real limitation:** the monomial structure amplifies rounding by up to Φ_mono/Λ ≈ 2 × 10⁵ at N = 8. A device implementing it in float32 would show errors about 2²⁹ times larger. That is a device characteristic to be measured (LAB-RS-012, N08), not a reference defect.
+- **Correct check:** the float output against the exact rational output, per sample, within the a-priori bound γ_{3N+4}Σ(m+1)\|d\|^mΣ\|C_nm\|\|x\|. This is `farrow_lagrange_filter(..., return_bound=True)` and is now a test for N = 1…8. The reference uses the centred form.
+
+### R2.4 Proposed production module boundary (for review before integration)
+
+R2 is superseded where C13 decided ownership:
+- `reference/aliasing.py` no longer exists in the plan;
+- kernel spectra, the unfolded L/M set and the certificate are in `reference/kernels.py`;
+- folding is in `reference/folding.py` and `analysis/folding.py`.
+
+| Module | Responsibility | May import | Must not import | Owner (C13) | Status |
+|---|---|---|---|---|---|
+| `reference/kernels.py` | R2.1 | NumPy, stdlib | analysis, runner, signals, SciPy, any FFT | M2.4 | **done (this round)** |
+| `reference/folding.py` | fold at fs_out, conjugation for r < 0, real lines at DC and Nyquist, coherent sums; consumes `ImageComponentSet` | NumPy, stdlib | as above | integration authority | not present; interface requirement in R2.6 Q6 |
+| `reference/multirate.py` (**proposed**) | REF-PROTO index maps, REF-RT round-trip taps, the REF-RT-LP rule, REF-NYQ, the REF-LM-PLAN residue rule (an M2.4 planning rule, P5), latency unit conversions (C15) | NumPy, stdlib, `reference.kernels` | as above | M2.4 (needs a C13 table entry) | research scripts only |
+| `reference/convergence.py` | certified-bound record type (C10) | NumPy, stdlib | — | shared infrastructure | `CertifiedPowerBound` is a candidate (Q3) |
+| `analysis/resampling.py` | route A (prototype recovery from impulse captures, M2.1 transfer at fs_h, band figures by its **own** certificate implementation), route B (lines via `analysis/lines.py`, component classes via `analysis/folding.py`), FD error, latency, round trips, ratio estimate, time-varying tracks, record | `analysis.lines`, `analysis.folding`, `analysis.transfer`, `analysis.impulse`, `config`, `errors` | `dsp_lab.reference`, `signals.resamplers` | M2.4 production | **not authorised** |
+| `signals/resamplers.py` | mock converters (correct, defective N01–N11, heritage H01–H05) as direct time-domain sums | NumPy, stdlib | analysis, reference, FFT, SciPy | M2.4 production | not authorised |
+| `runner/cases_m2_4.py`, gate extension | LAB-RS-* cases; R5.9 gate conditions | analysis, reference (expected values), policy | — | M2.4 production; gate: integration authority | not authorised |
+
+Independence:
+- The production certificate must be a second implementation, for example FFT-based derivative sums with its own rounding term. It is compared with `kernels.certified_power_bound`, which uses direct sums.
+- The production component classifier uses `analysis/folding.py`; the tests compare it with `kernels.lm_image_components` + `reference/folding.py`.
+
+Shared files touched only by the integration authority at integration:
+- `errors.py`: the `RESAMPLE_*` codes of the C9 registry;
+- the configuration candidate (R8);
+- `TEST_INVENTORY.md`;
+- the C13 table (`multirate.py`);
+- the limitations register.
+
+**Dependencies:**
+- Route A, the FD and latency analysis, and the certificate depend only on accepted M2.1 and on `kernels.py`.
+- Route B and image detection wait for M2.3 `analysis/folding.py` and `analysis/lines.py`.
+
+### R2.5 Proposed acceptance specification for M2.4 (to be pre-registered; owner approval needed)
+
+| ID | Criterion | Evidence |
+|---|---|---|
+| AC-RS-1 | Reference library: `test_reference_kernels.py` and the independence tests pass on Linux x64, macOS ARM64 and Windows x64 with identical outcomes. Values agree within the stated a-priori bounds; bitwise identity is not claimed (BLAS summation order) | CI logs, three platforms |
+| AC-RS-2 | Exact component map: every fixture component (LAB-RS-001…014) found with the correct class, (k, m, sign r) and bin. Each line meets \|c_meas − c_pred\| ≤ ε_rel\|c_pred\| + ε_abs, **per line** (P13). For deterministic renders, ε_abs is the a-priori rounding bound of the device sum plus the line read; ε_rel is proposed at 10⁻⁹. For noisy captures, the CI of the line estimator | per-line table |
+| AC-RS-3 | Route A recovers every declared prototype bitwise within one process; across platforms within γ_{L_h}Σ\|h\| | PP-5 port |
+| AC-RS-4 | Band figures reported as certificates (`band_figure_certified`) with refined estimate ≤ certificate and gap ≤ `certificate_max_gap_db` (proposed 0.01 dB at the default grid; 0.0087 dB measured on design 1). The production certificate agrees with `kernels.certified_power_bound`: each encloses the other's refined value | certificate records |
+| AC-RS-5 | FD error curves match the references within a-priori bounds: Lagrange γ_{2N+1}, Thiran γ_{3N+4} (exact rationals converted once), Farrow by the per-sample bound. Latency in input, output and high-rate samples and in seconds (C15). The round-trip linear-phase rule (REF-RT-LP) has 0 disagreements | tests |
+| AC-RS-6 | Defective converters N01–N11: 100 % flagged by the named check. N07 (Thiran D < N − 1): unstable (pole radius > 1) | negative tests |
+| AC-RS-7 | Negative controls: one-sided CP 95 % upper bound of false image, alias or anomaly reports < 1 % per family, pre-registered n = 1000. 0 reports on the identity, integer-delay, single-rate-filter and band-limited-resampler controls | statistics archive |
+| AC-RS-8 | Coverage of nominal 95 % intervals in 931–967 of 1000; detection probability within the Marcum-Q interval at pre-registered SNRs | statistics archive |
+| AC-RS-9 | Collisions: 100 % `collision_unresolved` with the contributor list | LM case 6 |
+| AC-RS-10 | Profiles: identical characterisation under P1–P4 (H04); no automatic fix recommendation under P2/P3 | contract test |
+| AC-RS-11 | Mutation suite: every R10 and R2.2 mutation exposed, or justified at contract level. Equivalent mutants are identified as equivalent, not counted as exposed | mutation report |
+| AC-RS-12 | No regression: M1, M2.1, M2.2 and M2.3 results and the default configuration unchanged; full suite passes | full-suite log |
+| AC-RS-13 | Records: commands, versions, commit IDs, seeds and archives (C11). Seeds exclude every spent root, including 2026120401–2026120403 and 20261202 of this workstream | freeze record |
+| AC-RS-14 | Performance: the analytic test files of M2.4 under 60 s single-threaded on the reference machine; analyser timings reported separately from research timings | timing log |
+
+Gates:
+- the owner approves profiles, tolerances and pre-registration;
+- the independent reviewer checks the evidence;
+- the integration authority integrates.
+
+### R2.6 Questions for the integration authority
+
+1. **C16 hold row wording.** "the continuous form errs by up to 10.2 dB at Q = 2 (M2.4 ZL-4)":
+   - The 10.2 dB is ZL-6c: the device hold against the half-value end-tap (Poisson) model, at ν = 0.8.
+   - The direct continuous-against-discrete magnitude error is 20 log₁₀\|x/sin x\|, x = πν/Q. That is 2.42 dB at ν = 0.8, 13.55 dB at ν = 2.7, and unbounded as ν → Q (tested).
+   - Proposed wording: "differs by the factor x/sin x in magnitude; see ZL-6c for the sinc-model comparison".
+2. **Normalisation.** The discrete hold and linear responses here have unit DC gain and take ν in table samples. `fir_response` and `lm_image_components` use raw taps (DC gain L). Should C16 fix one convention per function family?
+3. **Certified-bound record.** `reference/convergence.py` does not exist yet. Should `CertifiedPowerBound` (upper, lower, grid_max, grid_min, bound_type, smoothness_class, record with grid, order, remainder and rounding terms) be adopted or mapped? Is a floating-point model with an assumed sin/cos ≤ 4 ulp acceptable as "certified", or does C10 require directed rounding or interval arithmetic?
+4. **Per-line checks near kernel zeros.** Keys spectra keep absolute accuracy (about 10⁻²⁰) but lose relative accuracy near their integer zeros (order 3 for a = −½: 3 × 10⁻¹² relative at distance 10⁻³). P13 per-line relative checks therefore need an absolute floor, ε_rel\|c\| + ε_abs. Propose adding this to the P13 convention.
+5. **`reference/multirate.py`.** Add it to the C13 table with M2.4 ownership (R2.4)?
+6. **`reference/folding.py` interface.** It should accept an `ImageComponentSet`: exact non-negative `Fraction` frequencies, which may exceed fs_out; cosine-phase complex amplitudes; and fs_out as a `Fraction`. Please confirm.
+7. **Research seeds to exclude.** Register as spent:
+   - 20261202: fixture seed of the Farrow tests (deterministic, not statistical);
+   - 2026120403: FD-5 extension;
+   - 2026120402: re-used here only to reproduce round 1.
+
+### R2.7 Failed and repeated work (this round)
+
+- **Hold sign error, caught before any commit.** `hold_discrete_response` first applied the sign (−1)^{k(Q−1)} to the Dirichlet ratio while taking the phase at the reduced r. For even Q and odd k the error was 2.0. The freqz comparison over ν ∈ [−9, 9] caught it, and a test retains it.
+- **First certificate design, redesigned.** Cells meeting the band were expanded at grid points outside it, which gave 4.4 × 10⁻⁷ instead of about 10⁻⁹ on a coarse grid. Expansion is now at in-band grid points plus both edges.
+- **SciPy's oscillatory quadrature replaced.** QUADPACK's `weight='cos'` raised roundoff warnings, which are errors under `filterwarnings = error`. The exact-moment Decimal series and plain `quad` replaced it.
+- **Four test tolerances corrected before acceptance:**
+  - freqz's own rounding grows with \|ω\|k;
+  - a Lagrange slope window reached the rounding floor;
+  - Farrow N = 8 needed 5 × 10⁻¹⁴ rather than 10⁻¹⁴;
+  - a hand-typed dB constant was replaced by its formula.
+- **One mutant replaced.** "Remainder over a quarter cell" was not exposed on a coarse grid. The aliasing-comb mutants replace it.
+- **Investigation script run twice.** The first run was on uncommitted code. The re-run at `100c5ac` produced an identical JSON except for provenance, so the committed result carries a clean provenance.
