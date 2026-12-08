@@ -1766,3 +1766,208 @@ def detection_probability(n: int, fs: Any, freqs: Sequence[Any], weights: Any, a
         sl = math.sqrt(lam)
         prob = nd.cdf(-zc - sl) + (1.0 - nd.cdf(zc - sl))
     return DetectionProbability(int(line), k, thr, lam, float(prob), mu[rows].copy())
+
+
+# ======================================================================================================= round 5
+# Checkpoint 19 section 8 (M2.6): a phase interval that is valid at low SNR (LIM-104) and the law of a local-probe
+# noise reference for coloured noise (LIM-101). Additions only; nothing above this line is changed.
+__all__ += [
+    "PHASE_CONDITIONAL_SNR_FRACTION", "von_mises_tail", "ConditionalPhaseInterval", "conditional_phase_ci",
+]
+
+# Fraction of alpha = 1 - level that ``conditional_phase_ci`` spends on the lower confidence bound for the SNR; the
+# rest is the von Mises tail. Provisional (a design choice, not derived): a small fraction keeps the high-SNR
+# half-width close to the delta method (z_{1 - 0.9 alpha/2} = 2.005 against 1.960 at level 0.95, coverage -> 0.955)
+# at the price of a later exit from the whole circle (|c_hat|/s > sqrt(-2 ln(0.1 alpha)) = 3.255).
+PHASE_CONDITIONAL_SNR_FRACTION = 0.1
+
+_VM_PANELS = 12          # Gauss-Legendre panels on each side of h
+_VM_CUTOFF = 375.0       # the integrand exp(-2 kappa sin^2(phi/2)) is dropped where it is below exp(-750)
+
+
+def _von_mises_integrals(h: float, kappa: float, npts: int) -> tuple[float, float]:
+    """(int_0^h g, int_h^pi g) for g(phi) = exp(-2 kappa sin^2(phi/2)) = exp(kappa (cos phi - 1)), by composite
+    Gauss-Legendre with ``npts`` nodes on 12 equal panels of [0, min(h, phi_c)] and of [min(h, phi_c), phi_c];
+    phi_c = pi for kappa <= 375, else 2 asin(sqrt(375/kappa)), beyond which g < exp(-750).
+
+    Units: radians. Convention: 0 <= h <= pi, kappa >= 0. Exactness: analytic integrand, panels at most 3.3 standard
+    deviations (1/sqrt(kappa)) wide; the omitted part is at most pi exp(-750) (certified).
+    """
+    phi_c = math.pi if kappa <= _VM_CUTOFF else 2.0 * math.asin(math.sqrt(_VM_CUTOFF / kappa))
+    t, w = np.polynomial.legendre.leggauss(npts)
+    out = []
+    for lo, hi in ((0.0, min(h, phi_c)), (min(h, phi_c), phi_c)):
+        if hi <= lo:
+            out.append(0.0)
+            continue
+        edges = np.linspace(lo, hi, _VM_PANELS + 1)
+        half = 0.5 * (edges[1:] - edges[:-1])
+        phi = half[:, None] * t[None, :] + 0.5 * (edges[1:] + edges[:-1])[:, None]
+        out.append(math.fsum((half[:, None] * w[None, :] * np.exp(-2.0 * kappa * np.sin(0.5 * phi) ** 2)
+                              ).ravel().tolist()))
+    return out[0], out[1]
+
+
+def _von_mises_tail_value(h: float, kappa: float, npts: int = 32) -> float:
+    """P(|phi| > h) for the von Mises law of concentration kappa, from ``_von_mises_integrals`` with npts nodes.
+
+    Units: probability; h in radians. Convention: phi in (-pi, pi], mode 0. Exactness: as ``von_mises_tail``, without
+    the record.
+    """
+    if h <= 0.0:
+        return 1.0
+    if h >= math.pi:
+        return 0.0
+    if kappa == 0.0:
+        return 1.0 - h / math.pi
+    below, above = _von_mises_integrals(h, kappa, npts)
+    return above / (below + above)
+
+
+def von_mises_tail(h: float, kappa: float) -> tuple[float, Any]:
+    """P(|phi| > h) for phi ~ von Mises(0, kappa): density exp(kappa cos phi) / (2 pi I_0(kappa)) on (-pi, pi].
+
+    This is the exact conditional law of the phase error of c_hat = c + s (n_1 + j n_2) given |c_hat| = r s:
+    kappa = r |c| / s (isotropic complex Gaussian noise). Computed as int_h^pi g / int_0^pi g with
+    g = exp(kappa (cos phi - 1)) (no Bessel function, no overflow), Gauss-Legendre with 16, 32, 64 nodes per panel.
+    Non-increasing in h and in kappa (monotone likelihood ratio in cos phi).
+
+    Returns (probability, ConvergenceRecord). Units: probability; h in radians, kappa dimensionless. Convention:
+    0 <= h <= pi (h <= 0 gives 1, h >= pi gives 0); kappa >= 0 (kappa = 0 is the uniform law, 1 - h/pi). Exactness:
+    converged_with_record (analytic integrand, declared 1e-13 absolute) with a certified truncation (relative
+    omitted mass <= pi exp(-750) sqrt(kappa)).
+    """
+    h, kappa = float(h), float(kappa)
+    if not kappa >= 0.0 or math.isinf(kappa):
+        raise ValueError("kappa must be finite and >= 0")
+    if math.isnan(h):
+        raise ValueError("h must be a number")
+    vals = [_von_mises_tail_value(h, kappa, npts) for npts in (16, 32, 64)]
+    rec = _convergence_record("von_mises_tail", "analytic", "points", [16, 32, 64], vals, 1e-13)
+    if not rec.accepted:
+        raise ReferenceNotConverged("REFERENCE_NOT_CONVERGED: " + "; ".join(rec.reasons), rec)
+    rec.reasons.append("phi truncated where exp(kappa (cos phi - 1)) < exp(-750) (certified)")
+    return vals[-1], rec
+
+
+def _von_mises_half_width(kappa: float, tail: float) -> float:
+    """The h in [0, pi] with P(|phi| > h | kappa) = tail (the tail decreases in h), by bisection.
+
+    Units: radians. Convention: 0 < tail < 1. Exactness: bisection to float64 resolution (at most 80 halvings) on the
+    32-node tail (converged to about 1e-15).
+    """
+    lo, hi = 0.0, math.pi
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if mid <= lo or mid >= hi:
+            break
+        if _von_mises_tail_value(mid, kappa) > tail:
+            lo = mid
+        else:
+            hi = mid
+    return hi          # the upper end: tail(hi) <= target, so the rounding is on the conservative side
+
+
+def _snr_lower_bound(r: float, alpha_snr: float) -> float:
+    """One-sided lower confidence bound rho_L(r) for rho = |c|/s from r = |c_hat|/s at level 1 - alpha_snr: 0 when
+    F(r; 0) <= 1 - alpha_snr, else the rho with F(r; rho) = 1 - alpha_snr (F the Rice CDF, decreasing in rho).
+    P(rho_L(R) > rho) = P(F(R; rho) > 1 - alpha_snr) = alpha_snr for every rho.
+
+    Units: dimensionless. Convention: isotropic, s known. Exactness: certified Rice CDF, bisection to 1e-12.
+    """
+    if rice_cdf(r, 0.0, 1.0) <= 1.0 - alpha_snr:
+        return 0.0
+    return _rice_quantile_bound(r, 1.0, 1.0 - alpha_snr)
+
+
+def _conditional_half_width(r: float, alpha_snr: float, alpha_phase: float) -> tuple[float, float, float]:
+    """(half-width, rho_L, kappa_L) of the conditional phase interval at observed r = |c_hat|/s: kappa_L = r rho_L,
+    half-width = the von Mises(kappa_L) quantile with two-sided tail alpha_phase; pi (whole circle) when rho_L = 0.
+
+    Units: radians, dimensionless, dimensionless. Convention: isotropic, s known. Exactness: as its two parts.
+    """
+    rho_l = _snr_lower_bound(r, alpha_snr)
+    if rho_l <= 0.0:
+        return math.pi, 0.0, 0.0
+    kappa = r * rho_l
+    return _von_mises_half_width(kappa, alpha_phase), rho_l, kappa
+
+
+@dataclass(frozen=True)
+class ConditionalPhaseInterval:
+    """A conservative confidence interval for arg c of one interior line, valid at every SNR:
+    [lower, upper] = estimate -/+ half_width (radians, not wrapped); ``full_circle`` when the data do not exclude
+    |c| = 0 at level 1 - alpha_snr (no phase claim).
+
+    Units: radians; ``snr_hat``, ``snr_lower_bound`` and ``kappa`` dimensionless. Convention: cosine phase (C3, C17),
+    arg c = atan2(b, a); s^2 is the mean eigenvalue of the covariance; ``anisotropy`` = lambda_max/lambda_min - 1.
+    Exactness: certified bound (coverage >= level for every true SNR) for an isotropic covariance known exactly;
+    ``valid`` is False when the anisotropy exceeds 1e-3.
+    """
+
+    estimate: float
+    half_width: float
+    lower: float
+    upper: float
+    level: float
+    method: str
+    snr_hat: float
+    snr_lower_bound: float
+    kappa: float
+    alpha_snr: float
+    alpha_phase: float
+    anisotropy: float
+    full_circle: bool
+    valid: bool
+    reason: str
+
+
+def conditional_phase_ci(a_hat: float, b_hat: float, cov_ab: Any, *, level: float = 0.95,
+                         snr_fraction: float = PHASE_CONDITIONAL_SNR_FRACTION) -> ConditionalPhaseInterval:
+    """Confidence interval for arg c, c = a + jb, with coverage >= level at EVERY true SNR (LIM-104), from
+    (a_hat, b_hat) and its 2 x 2 covariance s^2 I (isotropic, known).
+
+    Construction (alpha = 1 - level, alpha_snr = snr_fraction * alpha, alpha_phase = alpha - alpha_snr; r = |c_hat|/s):
+    1. rho_L(r): the one-sided lower confidence bound for rho = |c|/s at level 1 - alpha_snr by inversion of the Rice
+       CDF. If rho_L = 0 the interval is the whole circle.
+    2. Given |c_hat|, the phase error phi = arg c_hat - arg c is exactly von Mises with kappa = r rho. The half-width
+       is the von Mises quantile at kappa_L = r rho_L: P(|phi| > h | kappa_L) = alpha_phase.
+    Proof of coverage: P(miss) <= P(rho_L > rho) + P(|phi| > h, rho_L <= rho). The first term is alpha_snr exactly.
+    On {rho_L <= rho} the true kappa = r rho >= kappa_L and the von Mises tail is non-increasing in kappa, so the
+    conditional miss probability is <= alpha_phase for every r. Hence P(miss) <= alpha for every rho >= 0.
+
+    It is conservative, not exact: an interval with coverage exactly ``level`` for every rho does not exist short of
+    randomisation, because as rho -> 0 the phase carries no information and only the whole circle covers. The
+    coverage tends to 1 - alpha_phase at high SNR (0.955 at the defaults) and is close to 1 at low SNR, where most
+    intervals are the whole circle. The exact chi^2_2-disk alternative is ``phase_ci(method="projected")``
+    (narrower below about rho = 4, wider above; coverage 0.968 to 0.986).
+
+    Units: radians; a, b in amplitude units; cov_ab in amplitude units squared. Convention: C3, C17. Exactness:
+    certified bound (conservative) for an isotropic known covariance; the numerical parts are the certified Rice CDF
+    (bisection 1e-12) and the converged von Mises tail (1e-13), with rounding taken on the conservative side. With
+    an anisotropic covariance the proof does not apply: ``valid`` is False above an anisotropy of 1e-3 and s^2 is
+    then the mean eigenvalue. With s estimated from nu degrees of freedom the coverage error is O(1/nu) and is not
+    certified.
+    """
+    C = np.asarray(cov_ab, dtype=np.float64)
+    if C.shape != (2, 2):
+        raise ValueError("cov_ab must be the 2 x 2 covariance of (a, b) of an interior line")
+    if not 0.0 < level < 1.0:
+        raise ValueError("level must be in (0, 1)")
+    if not 0.0 < snr_fraction < 1.0:
+        raise ValueError("snr_fraction must be in (0, 1)")
+    ev = np.linalg.eigvalsh(0.5 * (C + C.T))
+    if ev[0] <= 0:
+        raise ValueError("cov_ab must be positive definite")
+    aniso = float(ev[1] / ev[0] - 1.0)
+    s = math.sqrt(float(0.5 * (ev[0] + ev[1])))
+    r = math.hypot(a_hat, b_hat) / s
+    est = math.atan2(b_hat, a_hat)
+    alpha = 1.0 - level
+    a_snr = snr_fraction * alpha
+    a_ph = alpha - a_snr
+    hw, rho_l, kappa = _conditional_half_width(r, a_snr, a_ph)
+    valid = aniso <= 1e-3
+    reason = "" if valid else f"anisotropy {aniso:.3g} > 1e-3: the coverage proof needs an isotropic covariance"
+    return ConditionalPhaseInterval(est, hw, est - hw, est + hw, level, "conditional", r, rho_l, kappa, a_snr, a_ph,
+                                    aniso, hw >= math.pi, valid, reason)

@@ -2039,3 +2039,24 @@ a result, not a criterion). No threshold for "useful" is set, because none can b
 **Discipline.** The script is run once on a clean committed tree; the result is committed as it comes out, including
 a failure. Any later analysis is labelled post hoc. The rule above is not changed after the reference function
 exists.
+
+**Amendment 1 to E5-P (committed before the script exists and before any coverage of a new interval was computed).**
+*What was seen.* After `conditional_phase_ci` was written, its half-widths (deterministic; no coverage, no random
+number) were printed next to the existing `projected` interval for |ĉ|/s = 2.5 … 30. The conditional interval is the
+whole circle up to 3.255 and **wider than `projected` for every |ĉ|/s below about 8** (0.986 against 0.659 rad at 4;
+0.457 against 0.420 at 6), narrower above (0.2345 against 0.2473 at 10). It therefore does not serve the LIM-104
+range (SNR 3 to 5.5) better than the interval that already exists. *What is added.* A second new interval,
+`calibrated_phase_ci`: arg ĉ ± arcsin(q s/|ĉ|) (whole circle for |ĉ| ≤ q s) with q the root of
+2Φ(−q) + exp(−q²/2) = 2(1 − level) (q ≈ 2.265 at 0.95), derived so that the worst-case coverage, at ρ → 0, equals the
+level (§5.4). *What is not changed.* Rules P1–P4 above, their levels and the design; the conditional interval is
+evaluated exactly as registered, with its default fraction 0.1, whatever the outcome.
+
+Additional rules for the calibrated interval (its own family, level 0.05; same draws):
+- **C1 (validity, deterministic).** Its predicted coverage is ≥ 0.95 at each of the six SNRs. Prediction: the
+  one-dimensional closed form coverage(ρ) = 2Φ(q) − 1 − ∫_{−q}^{q} φ(y) Φ(−√(q² − y²) − ρ) dy evaluated with
+  `scipy.integrate.quad` and `scipy.stats.norm` (distinct from the module's own quadrature).
+- **C2 (validity, simulated).** At each SNR the one-sided Clopper–Pearson upper bound at level 1 − 0.05/6 of the
+  observed coverage is ≥ 0.95.
+- **C3 (prediction agrees with simulation).** At each SNR the two-sided Clopper–Pearson interval at level 1 − 0.05/6
+  contains the predicted coverage.
+The verdicts for the conditional interval (P1–P4) and for the calibrated interval (C1–C3) are reported separately.
