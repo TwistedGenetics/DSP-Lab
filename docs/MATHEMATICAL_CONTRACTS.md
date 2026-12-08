@@ -473,6 +473,59 @@ review.
 5357519435059469170. Reserved, not spent: 6243691988499733736 (LP Monte Carlo, if authorised). Gate revision 2 used
 no new root (Stage C fixture label, streams 0 and 30–33).
 
+## Round-7 decisions of the integration authority (2026-12-08, after OWNER-025)
+
+Three workstreams, all completed and merged (`docs/PARALLEL_PROGRAMME.md`). Subject to independent review.
+
+**M2.4 production increment 1** (`analysis/resampling.py`, `signals/resamplers.py`)
+- Implemented: ratio declaration, stimulus plan, prototype recovery, certified band figures, component lines.
+  Deferred: fractional delay, latency, round trips (interface 2.6), later interfaces (2.7), four defects, three
+  heritage fixtures.
+- New error codes `RESAMPLE_RATIO_INVALID`, `RESAMPLE_PLAN_INFEASIBLE`, `RESAMPLE_PHASE_COVERAGE_INSUFFICIENT` stay
+  module constants for now. Registering them in `errors.py` is **[open]**: it belongs with the configuration and
+  lab-case integration, in one reviewed step.
+- **[open]** for review: the FFT rounding model used for "certified" band figures (Higham Thm 24.2 with μ = 16u,
+  labelled provisional by its author); a component exactly on fs_out/2; unplanned bins without a noise reference
+  (withheld, as implemented); DC and Nyquist lines `not_identifiable` even for an intended tone (kept, per C20);
+  the interface additions listed in `docs/M2_4_PRODUCTION_INCREMENT_1.md`.
+- Stated gap: the mutation "FFT rounding term omitted" cannot be exposed by any declared check.
+- The deep-stopband gap of R3-4 is 0.0069 dB with the production certificate (below 0.01 dB); the 0.0122 and
+  0.0150 dB figures were the reference's. R3-4's proposed reading is therefore not needed for production and stays
+  [open] only for the reference.
+
+**M2.5 production increment 1** (`analysis/nonlinear_lines.py`, `analysis/static_curve.py`, `signals/nonlinear*.py`)
+- Implemented: spec sections 1 and 3. Deferred: IMD (section 2), `thd_plus_noise`, A2(b), A5(b), tanh and H-NL-03
+  fixtures. Uncertainty fields are computed but not validated.
+- The capture threshold defaults to the registered "floor + 6 dB" rule; the additive rule of R3-2 is available only
+  on request. No switch is made before review.
+- New codes `NONLINEAR_PLAN_INFEASIBLE`, `LEVEL_SWEEP_INSUFFICIENT`: module constants, as for M2.4. **[open]**.
+- `lines.measure` raising `ILL_CONDITIONED` where the spec expects `NO_FUNDAMENTAL` is **not** translated: the
+  production line module is unchanged, and the difference is recorded for the spec's next revision.
+- The 1 dB compression point lies 0.184 dB from the exact root on the 3 dB level grid. It is an interpolation
+  error of the declared grid, reported, not corrected by tuning. A finer grid near the top is **[open]**.
+- Provisional constants (`min_level_steps = 3`, memory-test levels) and the proposed N8 configuration keys are
+  **[open]**; no configuration file is changed.
+
+**M2.6 round 6**
+- **E6-LP (coloured noise, pre-registered, one run): A1–A4 PASS.** The withhold rule, derived in advance from
+  `local_probe_law`, allowed 16 of 24 cells (coverage 0.9435–0.9600) and withheld 8, all as predicted (worst:
+  variance under-reported 4.7 times, coverage 0.623 against 0.615 predicted).
+- Post hoc, labelled so: the record's own tests do not license LP. In one allowed cell the slope test rejects 48 %
+  of trials and the kept trials cover 0.928. **Decision:** LP is licensed only by a *declared* noise colour checked
+  with `local_probe_declared_check`; record-internal tests are diagnostics, never a licence. Who declares the colour
+  (CQ-30) is **[open]**. LP stays a reference; the gate still withholds under coloured noise.
+- **E6-T (estimated-scale phase interval, pre-registered, one run): T1–T3 PASS, T4 FAIL; overall FAIL as
+  registered, and recorded so.** T4 was a prediction that the known-scale quantile under-covers at ν = 16; it
+  covered 0.9498. The estimated-scale interval itself met its coverage rules. It is not adopted by the gate on this
+  result; a corrected pre-registration would be a new experiment.
+- **Shared functions:** `clopper_pearson` and the SciPy-free F, t, noncentral-F and binomial functions, class
+  "converged with record" (accepted for G1; an enclosure the agent first relied on is false for b < 1 and was
+  withdrawn). The public name is `reference/distributions.py`; the code lives in `estimators.py` because a guard
+  test forbids that import. Widening the guard (CQ-29) is **[open]**. Existing scripts are not rewired.
+
+**Seeds (round 7).** Spent: 6243691988499733736 (E6-LP), 5390672648421093896 (E6-T), 2439252599816443446 (throwaway
+pilot, not evidence). M2.4 and M2.5 increments used none. No reserved binding seed was used.
+
 ## Open items
 
 - **[open]** The window for non-coherent line estimation in M2.3 (Hann versus Blackman-Harris, or a declared choice per plan).

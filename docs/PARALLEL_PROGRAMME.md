@@ -362,3 +362,17 @@ Integration authority, in the main tree: the 310 Twisted Tracker reference rende
 `recurring`; click-scan characterisation (LIM-106); Revision 3 addenda of the M2.4 and M2.5 pre-registrations.
 Not resumed: guard revision 3, schema-3 activation, M2.7–M2.10 round 2.
 
+**Round 7 (2026-12-08, OWNER-025): completed.** Three agents from `78f93b0`.
+
+| Workstream | Delivered | Merge |
+|---|---|---|
+| C, M2.4 production increment 1 | plan note before code; `analysis/resampling.py`, `signals/resamplers.py`; 87 tests (1 skipped for cost), 13 mutations; seven defects exposed, two heritage fixtures pass without defect status | merged |
+| D, M2.5 production increment 1 | plan note before code; `analysis/nonlinear_lines.py`, `analysis/static_curve.py`, fixtures; 37 tests, 17 mutations; IMD not started | merged |
+| E, M2.6 round 6 | LP with E6-LP (PASS); shared Clopper–Pearson and SciPy-free distributions; estimated-scale phase interval with E6-T (**FAIL as registered**, on T4) | merged |
+
+Events: one agent asked for web access, which nobody could approve; it was told to work offline and did. The session
+server restarted once; the running agent resumed from its transcript and lost nothing (it had committed).
+Integration authority, in the main tree: product test 02 (Beta 3 drum correction; cross-build tolerance).
+Not advanced: M2.3 (gate revision 2 wiring waits for review; Stage E not started), guard revision 3, schema-3
+activation, M2.7–M2.10.
+
