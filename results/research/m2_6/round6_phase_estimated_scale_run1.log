@@ -1,0 +1,27 @@
+E6-T estimated-scale phase interval; seed root 5390672648421093896; T = 4000 per cell
+  nu=   4 rho=0.5: q_nu 3.3231 predicted 0.96268 (reference 0.96268); with q = 2.2668: 0.89236
+  nu=   4 rho=2.0: q_nu 3.3231 predicted 0.97053 (reference 0.97053); with q = 2.2668: 0.91344
+  nu=   4 rho=4.0: q_nu 3.3231 predicted 0.97071 (reference 0.97071); with q = 2.2668: 0.91397
+  nu=   4 rho=8.0: q_nu 3.3231 predicted 0.97071 (reference 0.97071); with q = 2.2668: 0.91397
+  nu=  16 rho=0.5: q_nu 2.4732 predicted 0.96637 (reference 0.96637); with q = 2.2668: 0.94983
+  nu=  16 rho=2.0: q_nu 2.4732 predicted 0.97487 (reference 0.97487); with q = 2.2668: 0.96216
+  nu=  16 rho=4.0: q_nu 2.4732 predicted 0.97502 (reference 0.97502); with q = 2.2668: 0.96238
+  nu=  16 rho=8.0: q_nu 2.4732 predicted 0.97502 (reference 0.97502); with q = 2.2668: 0.96238
+  nu=  32 rho=0.5: q_nu 2.3661 predicted 0.96710 (reference 0.96710); with q = 2.2668: 0.95903
+  nu=  32 rho=2.0: q_nu 2.3661 predicted 0.97566 (reference 0.97566); with q = 2.2668: 0.96953
+  nu=  32 rho=4.0: q_nu 2.3661 predicted 0.97580 (reference 0.97580); with q = 2.2668: 0.96970
+  nu=  32 rho=8.0: q_nu 2.3661 predicted 0.97580 (reference 0.97580); with q = 2.2668: 0.96970
+  nu=   4 rho=0.5: coverage 0.9657 [0.9567, 0.9734] predicted 0.9627; full circle 0.921; hw 2.966; known-scale q: 0.8872 (predicted 0.8924)
+  nu=   4 rho=2.0: coverage 0.9732 [0.9651, 0.9800] predicted 0.9705; full circle 0.712; hw 2.481; known-scale q: 0.9163 (predicted 0.9134)
+  nu=   4 rho=4.0: coverage 0.9705 [0.9620, 0.9776] predicted 0.9707; full circle 0.245; hw 1.323; known-scale q: 0.9167 (predicted 0.9140)
+  nu=   4 rho=8.0: coverage 0.9738 [0.9657, 0.9804] predicted 0.9707; full circle 0.002; hw 0.418; known-scale q: 0.9173 (predicted 0.9140)
+  nu=  16 rho=0.5: coverage 0.9683 [0.9595, 0.9756] predicted 0.9664; full circle 0.911; hw 2.956; known-scale q: 0.9547 (predicted 0.9498)
+  nu=  16 rho=2.0: coverage 0.9758 [0.9679, 0.9822] predicted 0.9749; full circle 0.568; hw 2.177; known-scale q: 0.9607 (predicted 0.9622)
+  nu=  16 rho=4.0: coverage 0.9780 [0.9705, 0.9841] predicted 0.9750; full circle 0.059; hw 0.811; known-scale q: 0.9667 (predicted 0.9624)
+  nu=  16 rho=8.0: coverage 0.9740 [0.9659, 0.9806] predicted 0.9750; full circle 0.000; hw 0.314; known-scale q: 0.9615 (predicted 0.9624)
+  nu=  32 rho=0.5: coverage 0.9688 [0.9600, 0.9761] predicted 0.9671; full circle 0.897; hw 2.927; known-scale q: 0.9583 (predicted 0.9590)
+  nu=  32 rho=2.0: coverage 0.9735 [0.9654, 0.9802] predicted 0.9757; full circle 0.547; hw 2.139; known-scale q: 0.9692 (predicted 0.9695)
+  nu=  32 rho=4.0: coverage 0.9780 [0.9705, 0.9841] predicted 0.9758; full circle 0.040; hw 0.737; known-scale q: 0.9702 (predicted 0.9697)
+  nu=  32 rho=8.0: coverage 0.9782 [0.9708, 0.9843] predicted 0.9758; full circle 0.000; hw 0.301; known-scale q: 0.9722 (predicted 0.9697)
+verdicts {'T1': True, 'T2': True, 'T3': True, 'T4': False, 'PASS': False}
+wrote /home/claude/wt/m2.6-r7/results/research/m2_6/round6_phase_estimated_scale.json
