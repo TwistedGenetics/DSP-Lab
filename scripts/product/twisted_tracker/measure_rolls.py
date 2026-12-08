@@ -13,6 +13,10 @@ that the build offers (hard / tail3 / ramp1 / build), this reports:
   bass_db_re_hard         energy below 150 Hz over the whole render, relative to the hard mode
   energy_db_re_hard       total energy relative to the hard mode
   level_spread_db         spread of the per-hit peak level over hits 4..16 (flat velocity; intervals >= 5.5 ms)
+  hf_burst_db_over_single energy above 4 kHz in the 5 ms around a repeated hit (1 ms before to 4 ms after, Hann
+                          window), largest over the repeated hits, relative to the same window of the single
+                          full-velocity hit: a broadband measure of an added edge, independent of the step measure
+                          (intervals >= 5.5 ms)
 
     python measure_rolls.py --rolls DIR --out results.json
 """
@@ -31,6 +35,15 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3] / "src"))
 from dsp_lab.analysis import discontinuity as D  # noqa: E402
 
 BASS_HZ = 150.0
+HF_HZ = 4000.0
+
+
+def _hf(x: np.ndarray, at: int, sr: int) -> float:
+    a, b = at - int(0.001 * sr), at + int(0.004 * sr)
+    seg = x[a:b] * np.hanning(b - a)
+    X = np.abs(np.fft.rfft(seg)) ** 2
+    f = np.fft.rfftfreq(seg.size, 1.0 / sr)
+    return float(X[f >= HF_HZ].sum())
 
 
 def _left(p: pathlib.Path) -> tuple[int, np.ndarray]:
@@ -65,7 +78,7 @@ def main() -> int:
             sr, x = _left(a.rolls / f"{name}.wav")
             at = idx[name][2][0][0] + idx[name][1]
             onset = float(np.abs(np.diff(x))[at - 7:at + 9].max())
-            singles[name[: -len("_single")]] = (float(np.abs(x).max()), x[at:at + int(0.004 * sr)].copy(), onset)
+            singles[name[: -len("_single")]] = (float(np.abs(x).max()), x[at:at + int(0.004 * sr)].copy(), onset, _hf(x, at, sr))
     rows = []
     for name in sorted(n for n in idx if "_roll" in n):
         sr, lat, hits = idx[name]
@@ -75,7 +88,7 @@ def main() -> int:
         machine, drum_mode = head.split("_", 1)
         drum, mode = drum_mode.rsplit("_", 1)
         _, x = _left(a.rolls / f"{name}.wav")
-        peak1, att1, on1 = singles[head]
+        peak1, att1, on1, hf1 = singles[head]
         pos = [h[0] + lat for h in hits]
         rec = {"file": name, "machine": machine, "drum": drum, "mode": mode, "gap_us": gap_us, "pattern": pattern,
                "decay": decay, "peak_abs": float(np.abs(x).max()),
@@ -93,6 +106,8 @@ def main() -> int:
             rec["worst_step_over_onset"] = float(d[pos[0] + 9:pos[-1] + 16].max()) / on1
             rec["attack_step_ratio_min"] = None
         n4 = att1.size
+        if gap >= int(0.0055 * sr) - 1 and hf1 > 0:
+            rec["hf_burst_db_over_single"] = 10.0 * math.log10(max(max(_hf(x, p, sr) for p in pos[1:]), 1e-300) / hf1)
         if pattern == "flat" and gap >= n4 and decay == "default":
             cs = []
             for p in pos[1:]:

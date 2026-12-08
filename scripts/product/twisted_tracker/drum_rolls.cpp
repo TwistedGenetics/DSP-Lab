@@ -32,17 +32,27 @@ static void wav (const std::string& path, const std::vector<float>& l, const std
 }
 struct Hit { int at; int note; int vel; };
 struct Result { std::vector<float> L, R; long allocs = 0; double seconds = 0; int latency = 0; };
-// mode: 0 the build's own behaviour, 1 hard, 2 tail 3 ms, 3 ramp 1 ms (1..3 need HAVE_REHIT)
+// mode: 0 the build's own behaviour, 1 hard, 2 tail 3 ms, 3 ramp 1 ms (1..3 need HAVE_REHIT), 4 per-drum fades (HAVE_TAILFIT)
 static Result run (bool is909, int sr, const std::vector<Hit>& hits, double secs, int mode, int decaySlot, float decay, int block, bool vary = false)
 {
     Instrument in; makeBuiltin (in, is909 ? kDrum909Key : kDrum808Key);
     auto vals = builtinDefaults (is909 ? kDrum909Key : kDrum808Key);
     if (decaySlot >= 0) vals[(size_t) drumParam (is909, decaySlot, drums::Decay)] = decay;
     else if (decaySlot == -2) for (int s = 0; s < drumSlots (is909); ++s) vals[(size_t) drumParam (is909, s, drums::Decay)] = decay;
+    // (sensitivity runs) TT_TUNE (semitones) and TT_TONE (0..100) set every drum's TUNE and TONE
+    if (const char* e = std::getenv ("TT_TUNE")) for (int q = 0; q < drumSlots (is909); ++q) vals[(size_t) drumParam (is909, q, drums::Tune)] = (float) std::atof (e);
+    if (const char* e = std::getenv ("TT_TONE")) for (int q = 0; q < drumSlots (is909); ++q) vals[(size_t) drumParam (is909, q, drums::Tone)] = (float) std::atof (e);
     writeBuiltinState (in, vals);
     auto s = createBuiltinSynth (in, sr); s->prepare (sr, 4096); s->update (in);
 #ifdef HAVE_REHIT
-    if (mode > 0) if (auto* d = dynamic_cast<DrumSynth*> (s.get())) d->setRehitStudy (mode == 1 ? DrumSynth::Rehit::Hard : mode == 2 ? DrumSynth::Rehit::Tail : DrumSynth::Rehit::Ramp, mode == 3 ? 1.0 : 3.0);
+    if (mode > 0) if (auto* d = dynamic_cast<DrumSynth*> (s.get()))
+    {
+        auto how = mode == 1 ? DrumSynth::Rehit::Hard : mode == 3 ? DrumSynth::Rehit::Ramp : DrumSynth::Rehit::Tail;   // (2 and 5..7: tail)
+#ifdef HAVE_TAILFIT
+        if (mode == 4) how = DrumSynth::Rehit::TailFit;
+#endif
+        d->setRehitStudy (how, mode == 3 ? 1.0 : mode == 5 ? 1.5 : mode == 6 ? 1.0 : mode == 7 ? 2.0 : 3.0);   // (5..7: one fade for every drum, 1.5 / 1 / 2 ms)
+    }
 #else
     (void) mode;
 #endif
@@ -67,12 +77,17 @@ int main (int argc, char** argv)
 {
     const std::string dir = argc > 1 ? argv[1] : ".";
     const int sr = 48000;
-#ifdef HAVE_REHIT
+#if defined(HAVE_TAILFIT)
+    const bool uniform = std::getenv ("TT_QUICK") != nullptr;   // (sensitivity runs also try one shorter fade for every drum)
+    const std::vector<int> modes = uniform ? std::vector<int> { 1, 2, 4, 5, 6, 7 } : std::vector<int> { 0, 1, 2, 3, 4 };
+    const char* mname[] = { "build", "hard", "tail3", "ramp1", "tailfit", "tail15", "tail1", "tail2" };
+#elif defined(HAVE_REHIT)
     const int modes[] = { 0, 1, 2, 3 }; const char* mname[] = { "build", "hard", "tail3", "ramp1" };
 #else
     const int modes[] = { 0 }; const char* mname[] = { "build" };
 #endif
     const double gaps_ms[] = { 88.235, 44.118, 22.0, 11.0, 5.5, 2.0, 1.0 };
+    const bool quick = std::getenv ("TT_QUICK") != nullptr;   // (sensitivity runs: ringing drums, two intervals, flat velocity, no real-time part)
     FILE* idx = std::fopen ((dir + "/rolls_index.tsv").c_str(), "w");
     FILE* rt = std::fopen ((dir + "/realtime.tsv").c_str(), "w");
     std::fprintf (rt, "case\tmode\tallocations\trender_seconds\taudio_seconds\tblock_variants_identical\n");
@@ -90,28 +105,49 @@ int main (int argc, char** argv)
                 { auto r = run (is909, sr, { { sr / 10, 60 + slot, 127 } }, 2.5, mode, -1, -1, 256);
                   const std::string nm = mk + "_" + d + "_" + mname[mode] + "_single"; wav (dir + "/" + nm + ".wav", r.L, r.R, sr);
                   std::fprintf (idx, "%s\t%d\t%d\t%d:127,\n", nm.c_str(), sr, r.latency, sr / 10); }
-                if (! rings && mode > 1) continue;            // (the correction does not touch the other drums: build and hard only)
+                if ((! rings && mode > 1) || (quick && ! rings)) continue;            // (the correction does not touch the other drums: build and hard only)
                 for (double g : gaps_ms)
-                    for (int pat = 0; pat < 3; ++pat)         // 0 all 127; 1 accents 127/50; 2 crescendo 20..127
+                    for (int pat = 0; pat < 4; ++pat)         // 0 all 127; 1 accents 127/50; 2 crescendo 20..127; 3 ghosts 127/12
                         for (int longDecay = 0; longDecay < 2; ++longDecay)
                         {
                             if (! rings && (pat > 0 || g < 5.0)) continue;
+                            if (quick && (pat > 0 || g < 5.0)) continue;
                             std::vector<Hit> hits; std::string hs;
                             for (int i = 0; i < 16; ++i)
                             {
                                 const int at = sr / 10 + (int) (i * g * 0.001 * sr);
-                                const int vel = pat == 0 ? 127 : pat == 1 ? (i % 2 ? 50 : 127) : 20 + (107 * i) / 15;
+                                const int vel = pat == 0 ? 127 : pat == 1 ? (i % 2 ? 50 : 127) : pat == 2 ? 20 + (107 * i) / 15 : (i % 2 ? 12 : 127);
                                 hits.push_back ({ at, 60 + slot, vel }); hs += std::to_string (at) + ":" + std::to_string (vel) + ",";
                             }
                             auto r = run (is909, sr, hits, 16 * g * 0.001 + 2.2, mode, longDecay ? slot : -1, 100.0f, 256);
                             char nm[160]; std::snprintf (nm, sizeof nm, "%s_%s_%s_roll%.0fus_%s_%s", mk.c_str(), d.c_str(), mname[mode], g * 1000.0,
-                                                         pat == 0 ? "flat" : pat == 1 ? "accent" : "cresc", longDecay ? "long" : "default");
+                                                         pat == 0 ? "flat" : pat == 1 ? "accent" : pat == 2 ? "cresc" : "ghost", longDecay ? "long" : "default");
                             wav (dir + "/" + nm + ".wav", r.L, r.R, sr);
                             std::fprintf (idx, "%s\t%d\t%d\t%s\n", nm, sr, r.latency, hs.c_str());
                         }
             }
+            if (! quick)
+            {   // a two-bar pattern at 170 BPM for listening: kick with doubles, snare, hats, and a tom fill that speeds up
+                const double s16 = 60.0 / 170.0 / 4.0; std::vector<Hit> hits;
+                auto at = [&] (double sixteenths) { return sr / 10 + (int) (sixteenths * s16 * sr); };
+                for (int bar = 0; bar < 2; ++bar)
+                {
+                    const double b = bar * 16.0;
+                    for (double k : { 0.0, 0.5, 6.0, 10.0, 10.5, 11.0 }) hits.push_back ({ at (b + k), 60, k == 0.5 || k == 10.5 ? 90 : 127 });   // kick, with 32nd doubles
+                    for (double sn : { 4.0, 12.0 }) hits.push_back ({ at (b + sn), 62, 127 });
+                    for (int h = 0; h < 16; h += 2) hits.push_back ({ at (b + h), 65, h % 4 ? 80 : 110 });
+                }
+                // the fill over the last beat and a half: low, mid, high tom at 16ths, then 32nds, then 64ths; and a 64th kick run
+                double p = 26.0;
+                for (int i = 0; i < 2; ++i, p += 1.0) hits.push_back ({ at (p), 64, 127 });
+                for (int i = 0; i < 4; ++i, p += 0.5) hits.push_back ({ at (p), 66, 110 + 5 * i });
+                for (int i = 0; i < 8; ++i, p += 0.25) hits.push_back ({ at (p), 68, 95 + 4 * i });
+                for (int i = 0; i < 8; ++i) hits.push_back ({ at (22.0 + i * 0.25), 60, 100 + 3 * i });
+                auto r = run (is909, sr, hits, 4.2, mode, -1, -1, 256);
+                const std::string nm = mk + "_PATTERN_" + mname[mode]; wav (dir + "/" + nm + ".wav", r.L, r.R, sr);
+            }
             // real time: every drum rolled together at 5.3 ms for 8 s, longest decays (a ring always fading), and a 16th pattern
-            for (int kind = 0; kind < 2; ++kind)
+            for (int kind = 0; kind < 2 && ! quick; ++kind)
             {
                 std::vector<Hit> hits; const double gap = kind == 0 ? 0.0053 : 0.088235;
                 for (int i = 0; i * gap < 7.5; ++i) for (int slot = 0; slot < drumSlots (is909); ++slot) hits.push_back ({ sr / 10 + (int) (i * gap * sr) + slot, 60 + slot, 127 });

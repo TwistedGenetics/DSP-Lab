@@ -1,0 +1,110 @@
+{
+ "note": "each file plays the same passage three times, in this order: original, 3 ms fade, per-drum fades; 0.7 s of silence between; mono, 16-bit, all scaled by -6 dB",
+ "files": [
+  {
+   "file": "1_909_pattern.wav",
+   "what": "909 kit, two bars at 170 BPM: kick doubles, a 64th kick run in bar 2, then a tom fill at 16ths, 32nds and 64ths",
+   "order": [
+    "original (clicks)",
+    "3 ms fade (in the build)",
+    "per-drum fades (proposal)"
+   ],
+   "peak_before_scaling": {
+    "hard": 1.3912172317504883,
+    "tail3": 1.292528748512268,
+    "tailfit": 1.2251249551773071
+   },
+   "seconds": 13.8
+  },
+  {
+   "file": "2_808_pattern.wav",
+   "what": "808 kit, the same two bars",
+   "order": [
+    "original (clicks)",
+    "3 ms fade (in the build)",
+    "per-drum fades (proposal)"
+   ],
+   "peak_before_scaling": {
+    "hard": 1.153870940208435,
+    "tail3": 1.2994794845581055,
+    "tailfit": 1.2994794845581055
+   },
+   "seconds": 14.0
+  },
+  {
+   "file": "3_909_kick_64ths.wav",
+   "what": "909 kick, 16 hits 22 ms apart (64ths at 170 BPM), default settings",
+   "order": [
+    "original (clicks)",
+    "3 ms fade (in the build)",
+    "per-drum fades (proposal)"
+   ],
+   "peak_before_scaling": {
+    "hard": 0.9421768188476562,
+    "tail3": 1.3172099590301514,
+    "tailfit": 0.8663726449012756
+   },
+   "seconds": 7.7
+  },
+  {
+   "file": "4_909_high_tom_32nds.wav",
+   "what": "909 high tom, 16 hits at 32nds, default settings",
+   "order": [
+    "original (clicks)",
+    "3 ms fade (in the build)",
+    "per-drum fades (proposal)"
+   ],
+   "peak_before_scaling": {
+    "hard": 0.5367677211761475,
+    "tail3": 0.7770041823387146,
+    "tailfit": 0.5273619294166565
+   },
+   "seconds": 6.8
+  },
+  {
+   "file": "5_808_low_tom_fast_long.wav",
+   "what": "808 low tom, 16 hits 11 ms apart, longest decay",
+   "order": [
+    "original (clicks)",
+    "3 ms fade (in the build)",
+    "per-drum fades (proposal)"
+   ],
+   "peak_before_scaling": {
+    "hard": 0.5188589096069336,
+    "tail3": 0.6510159969329834,
+    "tailfit": 0.5103209018707275
+   },
+   "seconds": 8.5
+  },
+  {
+   "file": "6_909_kick_tuned_down_no_attack.wav",
+   "what": "909 kick tuned down an octave with ATTACK at 0, 32nds, longest decay: the setting where the per-drum fade is weakest",
+   "order": [
+    "original (clicks)",
+    "3 ms fade (in the build)",
+    "per-drum fades (proposal)"
+   ],
+   "peak_before_scaling": {
+    "hard": 0.6491520404815674,
+    "tail3": 0.964421272277832,
+    "tailfit": 0.643840491771698
+   },
+   "seconds": 10.1
+  },
+  {
+   "file": "7_808_low_tom_tuned_down_no_noise.wav",
+   "what": "808 low tom tuned down an octave with NOISE at 0, 32nds, longest decay",
+   "order": [
+    "original (clicks)",
+    "3 ms fade (in the build)",
+    "per-drum fades (proposal)"
+   ],
+   "peak_before_scaling": {
+    "hard": 0.5049596428871155,
+    "tail3": 0.5018296837806702,
+    "tailfit": 0.5018296837806702
+   },
+   "seconds": 10.1
+  }
+ ]
+}
