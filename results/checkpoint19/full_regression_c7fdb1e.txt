@@ -1,0 +1,9 @@
+Full regression on a clean checkout of committed head c7fdb1e (git worktree, scripts/run_m1_checks.sh), 2026-12-08
+CPython 3.13.18, NumPy 2.5.3, SciPy 1.18.1, Linux x64, OMP_NUM_THREADS=1
+============ 2792 passed, 1 skipped, 1 xfailed in 663.50s (0:11:03) ============
+pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0
+validate-lab: Overall: PASS (PASS=176; total=176)
+
+CRLF suite (scripts/review/crlf_suite.sh, core.autocrlf=true checkout of c7fdb1e):
+2792 passed, 1 skipped, 1 xfailed in 682.53s (0:11:22)
+exit 0
