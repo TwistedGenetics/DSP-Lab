@@ -1,0 +1,170 @@
+"""Memoryless nonlinear fixtures with exactly known harmonics (M2.5; interface spec section 6).
+
+CHARACTERISTIC fixtures only (Heritage DSP Protection Policy, pre-registration section 2, class I): each function
+is a declared model of intentional behaviour (waveshaping polynomial, saturation by hard clipping, bit reduction by
+a uniform quantiser). A measurement of one of them is compared with the declared model; a large distortion is not a
+failure. Defect fixtures (class D) live in dsp_lab.signals.nonlinear_defects and are never mixed with these.
+
+Every fixture has an entry in ``SPEC`` (equation, arithmetic, exact harmonics, class). Input and output units are
+equal (a memoryless map of sample values). Drive convention (C3): x[n] = A cos(2 pi c n / N + phi), frame origin
+n = 0, so the output lines are c_k = b_k e^{j k phi} with b_k the cosine coefficients of g(A cos u).
+"""
+from __future__ import annotations
+
+import math
+from fractions import Fraction
+from typing import Any, Sequence
+
+import numpy as np
+
+from dsp_lab import errors
+from dsp_lab.errors import MeasurementError
+
+# Proposed code (interface spec 0.1); not yet registered in dsp_lab.errors (protected file).
+NONLINEAR_PLAN_INFEASIBLE = "NONLINEAR_PLAN_INFEASIBLE"
+
+CHARACTERISTIC = "characteristic"
+
+#: Declared model of every fixture in this module.
+SPEC: dict[str, dict[str, str]] = {
+    "coherent_tone": {
+        "equation": "x[n] = A cos(2 pi ((c n) mod N) / N + phi), n = 0..N-1",
+        "arithmetic": "float64; phase reduced exactly in integers before the float division",
+        "harmonics": "one line at f0 = c fs / N with c_1 = A e^{j phi}",
+        "class": CHARACTERISTIC,
+    },
+    "polynomial": {
+        "equation": "y = sum_n a_n x^n",
+        "arithmetic": "float64, Horner from the highest degree",
+        "harmonics": "exact (Chebyshev): b_k = sum_{n>=k, n-k even} a_n A^n 2^{1-n} C(n, (n-k)/2), "
+                     "b_0 = sum_{n even} a_n A^n 2^{-n} C(n, n/2); zero above the degree",
+        "class": CHARACTERISTIC,
+    },
+    "hard_clip": {
+        "equation": "y = min(max(x, -c_minus), c_plus); symmetric when c_minus = c_plus; one-sided when "
+                    "c_minus = inf",
+        "arithmetic": "float64 comparisons; exact (no rounding)",
+        "harmonics": "exact closed form of the clipped cosine (kink class, |b_k| <= V / (pi k^2)); the sampled "
+                     "record also holds the folded orders m N +- k",
+        "class": CHARACTERISTIC,
+    },
+    "quantiser_mid_tread": {
+        "equation": "y = step * floor(x / step + 1/2) (levels m step, thresholds (m + 1/2) step; 0 is a level)",
+        "arithmetic": "float64; exact when step is a power of two and |x| < 2^52 step",
+        "harmonics": "exact staircase closed form b_k = (2 / (pi k)) sum_i h_i sin(k t_i) (jump class)",
+        "class": CHARACTERISTIC,
+    },
+    "quantiser_mid_rise": {
+        "equation": "y = step * (floor(x / step) + 1/2) (levels (m + 1/2) step, thresholds m step; 0 is a "
+                    "threshold)",
+        "arithmetic": "float64; exact when step is a power of two and |x| < 2^52 step",
+        "harmonics": "exact staircase closed form b_k = (2 / (pi k)) sum_i h_i sin(k t_i) (jump class)",
+        "class": CHARACTERISTIC,
+    },
+}
+
+QUANTISER_RULES = ("mid-tread", "mid-rise")
+
+
+def _array(x: Any, name: str = "x") -> np.ndarray:
+    a = np.asarray(x, dtype=np.float64)
+    if a.ndim != 1:
+        raise MeasurementError(errors.BAD_SHAPE, f"{name} must be one-dimensional")
+    if not np.all(np.isfinite(a)):
+        raise MeasurementError(errors.NON_FINITE, f"{name} contains non-finite samples")
+    return a
+
+
+def _positive_int(v: Any, name: str) -> int:
+    if isinstance(v, bool) or not isinstance(v, int) or v < 1:
+        raise MeasurementError(errors.BAD_ARGUMENT, f"{name} must be an integer >= 1, got {v!r}")
+    return v
+
+
+def coherent_tone_plan(fs: Any, n: int, cycles: int) -> dict[str, Any]:
+    """Plan of a coherent tone: f0 = cycles * fs / n exactly (Hz), 0 < f0 < fs / 2.
+
+    ``coprime`` states gcd(cycles, n) = 1 (then distinct orders below n / 2 never collide). The record is a plan,
+    not a signal; :func:`coherent_tone` makes the samples."""
+    if isinstance(fs, bool) or not isinstance(fs, (int, Fraction)) or fs <= 0:
+        raise MeasurementError(errors.BAD_ARGUMENT, f"fs must be a positive exact rational, got {fs!r}")
+    n = _positive_int(n, "n")
+    cycles = _positive_int(cycles, "cycles")
+    if 2 * cycles >= n:
+        raise MeasurementError(errors.BAD_ARGUMENT, f"cycles = {cycles} must be below n / 2 = {n / 2}")
+    f0 = Fraction(cycles) * Fraction(fs) / n
+    return {"fs_hz": Fraction(fs), "n": n, "cycles": cycles, "f0_hz": f0, "coherent": True,
+            "coprime": math.gcd(cycles, n) == 1, "phase_convention": "cosine, frame origin n = 0 (C3)"}
+
+
+def coherent_tone(n: int, cycles: int, amplitude: float = 1.0, phase_rad: float = 0.0) -> np.ndarray:
+    """x[n] = A cos(2 pi ((c n) mod N) / N + phi) (SPEC['coherent_tone'])."""
+    n = _positive_int(n, "n")
+    cycles = _positive_int(cycles, "cycles")
+    a, ph = float(amplitude), float(phase_rad)
+    if not (math.isfinite(a) and math.isfinite(ph)):
+        raise MeasurementError(errors.BAD_ARGUMENT, "amplitude and phase_rad must be finite")
+    k = (cycles * np.arange(n, dtype=np.int64)) % n
+    return a * np.cos(2.0 * np.pi * (k / n) + ph)
+
+
+def polynomial(x: Any, coefficients: Sequence[float]) -> np.ndarray:
+    """y = sum_n a_n x^n, coefficients [a_0, ..., a_D] (SPEC['polynomial'])."""
+    x = _array(x)
+    c = [float(v) for v in coefficients]
+    if not c or not all(math.isfinite(v) for v in c):
+        raise MeasurementError(errors.BAD_ARGUMENT, "coefficients must be a non-empty finite sequence")
+    y = np.full_like(x, c[-1])
+    for a in reversed(c[:-1]):
+        y = y * x + a
+    return y
+
+
+def hard_clip(x: Any, c_plus: float, c_minus: float | None = None) -> np.ndarray:
+    """y = min(max(x, -c_minus), c_plus) (SPEC['hard_clip']). ``c_minus=None`` means symmetric (c_minus =
+    c_plus); ``math.inf`` on either side means that side does not clip. An intentional saturation characteristic."""
+    x = _array(x)
+    cp = float(c_plus)
+    cm = cp if c_minus is None else float(c_minus)
+    if math.isnan(cp) or math.isnan(cm) or -cm > cp:
+        raise MeasurementError(errors.BAD_ARGUMENT, f"clip levels need -c_minus <= c_plus, got ({cp}, {cm})")
+    return np.minimum(np.maximum(x, -cm), cp)
+
+
+def _step(step: Any) -> float:
+    q = float(step)
+    if not math.isfinite(q) or q <= 0.0:
+        raise MeasurementError(errors.BAD_ARGUMENT, f"step must be finite and > 0, got {step!r}")
+    return q
+
+
+def quantiser_mid_tread(x: Any, step: float) -> np.ndarray:
+    """y = step * floor(x / step + 1/2) (SPEC['quantiser_mid_tread']): zero is an output level."""
+    q = _step(step)
+    return q * np.floor(_array(x) / q + 0.5)
+
+
+def quantiser_mid_rise(x: Any, step: float) -> np.ndarray:
+    """y = step * (floor(x / step) + 1/2) (SPEC['quantiser_mid_rise']): zero is a threshold, never an output."""
+    q = _step(step)
+    return q * (np.floor(_array(x) / q) + 0.5)
+
+
+def quantiser(x: Any, step: float, rule: str) -> np.ndarray:
+    """Uniform quantiser with a declared rule ('mid-tread' or 'mid-rise'); bit reduction as a characteristic."""
+    if rule == "mid-tread":
+        return quantiser_mid_tread(x, step)
+    if rule == "mid-rise":
+        return quantiser_mid_rise(x, step)
+    raise MeasurementError(errors.BAD_ARGUMENT, f"rule must be one of {QUANTISER_RULES}, got {rule!r}")
+
+
+def threshold_distance(x: Any, step: float, rule: str) -> float:
+    """Smallest distance (input units) of any sample of x from a threshold of the declared quantiser. A fixture
+    generator requires it to be at least 1e-9 (pre-registration R2-2(n)), so that float64 rounding of x cannot move
+    a sample across a threshold."""
+    q = _step(step)
+    if rule not in QUANTISER_RULES:
+        raise MeasurementError(errors.BAD_ARGUMENT, f"rule must be one of {QUANTISER_RULES}, got {rule!r}")
+    u = _array(x) / q - (0.5 if rule == "mid-tread" else 0.0)
+    return float(np.min(np.abs(u - np.round(u))) * q) if u.size else math.inf
