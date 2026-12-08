@@ -1,0 +1,846 @@
+{
+  "A6": {
+    "A6b_feasibility": {
+      "D-NL-01 actual (0.5, 0.55)": {
+        "delta": 0.050000000000000044,
+        "delta_over_se": 775.7014988876654,
+        "per_capture_exposure": 1.0,
+        "required_delta_over_se": 6.38,
+        "se": 6.445778443344337e-05,
+        "se_condition_0p0078_met": true,
+        "snr_db_at_which_se_reaches_0p0078": -1.656384579729881
+      },
+      "D-NL-02 actual c=0.45": {
+        "delta": 0.04999999999999999,
+        "delta_over_se": 1324.6020966980993,
+        "per_capture_exposure": 1.0,
+        "required_delta_over_se": 6.38,
+        "se": 3.774718470145672e-05,
+        "se_condition_0p0078_met": true,
+        "snr_db_at_which_se_reaches_0p0078": -6.30420073011674
+      }
+    },
+    "M-A6a": {
+      "D-NL-01_via_A6b": {
+        "claimed_se": 4.4894087646984865e-05,
+        "conclusion": "the forced symmetric fit still excludes the declared value: A6(b) does NOT expose M-A6a (confirms R2-2(h)); A6(a) does",
+        "declared_minus_fit_in_se": -552.738218445219,
+        "per_capture_declared_excluded": 1.0,
+        "pseudo_true_c": 0.5248146780247179
+      },
+      "acceptance_region_n2000_8_families": [
+        1872,
+        1926
+      ],
+      "asymmetry_scan": [
+        {
+          "asymmetry": 1e-05,
+          "exposure_best_parameter": 0.005867916992849063,
+          "pseudo_true_c": 0.6000049999913969,
+          "se": 5.251925339398728e-05
+        },
+        {
+          "asymmetry": 3e-05,
+          "exposure_best_parameter": 0.17858074154270953,
+          "pseudo_true_c": 0.6000149999225715,
+          "se": 5.252031798835239e-05
+        },
+        {
+          "asymmetry": 0.0001,
+          "exposure_best_parameter": 1.0,
+          "pseudo_true_c": 0.6000499991396436,
+          "se": 5.2524044138064074e-05
+        },
+        {
+          "asymmetry": 0.0003,
+          "exposure_best_parameter": 1.0,
+          "pseudo_true_c": 0.6001499922557736,
+          "se": 5.2534690941888775e-05
+        },
+        {
+          "asymmetry": 0.001,
+          "exposure_best_parameter": 1.0,
+          "pseudo_true_c": 0.6004999139140257,
+          "se": 5.2571962141016105e-05
+        },
+        {
+          "asymmetry": 0.003,
+          "exposure_best_parameter": 1.0,
+          "pseudo_true_c": 0.6014992242700559,
+          "se": 5.267851270458751e-05
+        },
+        {
+          "asymmetry": 0.01,
+          "exposure_best_parameter": 1.0,
+          "pseudo_true_c": 0.6049913480628359,
+          "se": 5.3052086232505694e-05
+        }
+      ],
+      "claimed_se": 6.880947218432034e-05,
+      "parameters": {
+        "c_minus": {
+          "bias_in_se": -2399.702743775019,
+          "coverage": 0.0,
+          "exposure_by_A6a": 1.0
+        },
+        "c_plus": {
+          "bias_in_se": 1960.1621189634752,
+          "coverage": 0.0,
+          "exposure_by_A6a": 1.0
+        }
+      },
+      "pseudo_true_c": 0.7348777208015757
+    },
+    "M-A6b": {
+      "line_sigma": 6.669063875273782e-05,
+      "note": "exposure depends only on r (Gaussian linear regime); a mis-scaling inside the band is not exposed with probability >= 0.99 by A6(a) at n = 2000",
+      "r_band_with_exposure_below_0p99": [
+        0.9,
+        1.12
+      ],
+      "reading_i_sigma2_omitted": {
+        "coverage": 1.0,
+        "exposure_by_A6a": 1.0,
+        "r": 165.66858051852495
+      },
+      "reading_ii_equal_line_variance": {
+        "coverage": [
+          0.961511524553553,
+          0.9562323752138011
+        ],
+        "exposure_by_A6a": [
+          0.34861384150953595,
+          0.0595197219006079
+        ],
+        "r_c_plus_c_minus": [
+          1.0559450796295566,
+          1.0287482273189252
+        ]
+      },
+      "table": [
+        {
+          "coverage": 0.6729049923088593,
+          "exposure_by_A6a": 1.0,
+          "r": 0.5
+        },
+        {
+          "coverage": 0.8831121433775098,
+          "exposure_by_A6a": 0.9999999999999988,
+          "r": 0.8
+        },
+        {
+          "coverage": 0.9222625633817958,
+          "exposure_by_A6a": 0.9894178855330346,
+          "r": 0.9
+        },
+        {
+          "coverage": 0.9373920868769117,
+          "exposure_by_A6a": 0.37626125621638945,
+          "r": 0.95
+        },
+        {
+          "coverage": 0.95,
+          "exposure_by_A6a": 0.004712578082324224,
+          "r": 1.0
+        },
+        {
+          "coverage": 0.960406236340545,
+          "exposure_by_A6a": 0.26042478072446973,
+          "r": 1.05
+        },
+        {
+          "coverage": 0.9689132412245145,
+          "exposure_by_A6a": 0.9249217048955357,
+          "r": 1.1
+        },
+        {
+          "coverage": 0.9857125923023451,
+          "exposure_by_A6a": 0.9999999999993796,
+          "r": 1.25
+        },
+        {
+          "coverage": 0.9999114245616787,
+          "exposure_by_A6a": 1.0,
+          "r": 2.0
+        }
+      ]
+    },
+    "definition": "single level A = 1, phase 0, plan P1 (N = 2^14, c = 37), lines k = 0..41 (clip) or 0..31 (tanh); SNR 40 dB = noise variance 1e-4 x mean square of the noise-free output (the pre-registration does not define the SNR reference: stated assumption)",
+    "families": {
+      "D-NL-01 actual (0.5, 0.55)": {
+        "corr": -9.598507364419068e-05,
+        "se": [
+          6.260536348159498e-05,
+          6.445778443344337e-05
+        ],
+        "sigma": 0.004609821099319546,
+        "theta": [
+          0.5,
+          0.55
+        ]
+      },
+      "D-NL-02 actual c=0.45": {
+        "corr": null,
+        "se": [
+          3.774718470145672e-05
+        ],
+        "sigma": 0.004037140385928777,
+        "theta": [
+          0.45
+        ]
+      },
+      "asymmetric clip (0.6, 0.9)": {
+        "corr": 5.6672007480418204e-05,
+        "se": [
+          8.716589040144033e-05,
+          0.00012552091161141242
+        ],
+        "sigma": 0.006036147571676578,
+        "theta": [
+          0.6,
+          0.9
+        ]
+      },
+      "biased tanh d=2, beta=0.3": {
+        "corr": -0.5611725184132914,
+        "se": [
+          0.0002935337684264787,
+          8.347288126842797e-05
+        ],
+        "sigma": 0.008279144758084897,
+        "theta": [
+          2.0,
+          0.3
+        ]
+      },
+      "one-sided clip c+=0.3": {
+        "corr": null,
+        "se": [
+          6.63811960893651e-05
+        ],
+        "sigma": 0.005377888548206143,
+        "theta": [
+          0.3
+        ]
+      },
+      "symmetric clip c=0.5": {
+        "corr": null,
+        "se": [
+          4.2460750441167395e-05
+        ],
+        "sigma": 0.004421543062066996,
+        "theta": [
+          0.5
+        ]
+      },
+      "tanh d=2": {
+        "corr": null,
+        "se": [
+          0.0004336492420261522
+        ],
+        "sigma": 0.008023014402394866,
+        "theta": [
+          2.0
+        ]
+      }
+    }
+  },
+  "M-A8c": {
+    "L2_joint_fit": {
+      "bias": 0.0,
+      "capture_false_claim_rate_mutant": 0.0009995126543413946,
+      "conclusion": "with the fundamental fitted jointly at its exact frequency the leakage floor is never used: M-A8c is an EQUIVALENT mutant for that analyser and family",
+      "exposure": 1.667525034910199e-14
+    },
+    "M": 40,
+    "N": 4096,
+    "alpha_capture": 0.001,
+    "cases": [
+      {
+        "capture_false_claim_rate_L1_mutant": 1.0,
+        "exposure_L1": 1.0,
+        "lines_tested": 40,
+        "max_leak_dbc": -38.92393474653902,
+        "max_noncentrality": 5247.409154997534,
+        "snr_db": 40.0,
+        "tone_bin": 37.5,
+        "weights": "rectangular"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 1.0,
+        "exposure_L1": 1.0,
+        "lines_tested": 40,
+        "max_leak_dbc": -38.92393474653902,
+        "max_noncentrality": 524740.9154997534,
+        "snr_db": 60.0,
+        "tone_bin": 37.5,
+        "weights": "rectangular"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 1.0,
+        "exposure_L1": 1.0,
+        "lines_tested": 40,
+        "max_leak_dbc": -38.92393474653902,
+        "max_noncentrality": 52474091.549975336,
+        "snr_db": 80.0,
+        "tone_bin": 37.5,
+        "weights": "rectangular"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 1.0,
+        "exposure_L1": 1.0,
+        "lines_tested": 40,
+        "max_leak_dbc": -38.92393474653902,
+        "max_noncentrality": 5247409154.997534,
+        "snr_db": 100.0,
+        "tone_bin": 37.5,
+        "weights": "rectangular"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 1.0,
+        "exposure_L1": 1.0,
+        "lines_tested": 40,
+        "max_leak_dbc": -38.92393474653902,
+        "max_noncentrality": 524740915499.7533,
+        "snr_db": 120.0,
+        "tone_bin": 37.5,
+        "weights": "rectangular"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 0.000999654870003197,
+        "exposure_L1": 1.6711057316091845e-14,
+        "lines_tested": 40,
+        "max_leak_dbc": -104.06349862780328,
+        "max_noncentrality": 0.0010713190464439644,
+        "snr_db": 40.0,
+        "tone_bin": 37.5,
+        "weights": "hann"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 0.0010154125105824585,
+        "exposure_L1": 2.115243679096198e-14,
+        "lines_tested": 40,
+        "max_leak_dbc": -104.06349862780328,
+        "max_noncentrality": 0.10713190464439643,
+        "snr_db": 60.0,
+        "tone_bin": 37.5,
+        "weights": "hann"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 0.11575518212152114,
+        "exposure_L1": 1.0,
+        "lines_tested": 40,
+        "max_leak_dbc": -104.06349862780328,
+        "max_noncentrality": 10.713190464439643,
+        "snr_db": 80.0,
+        "tone_bin": 37.5,
+        "weights": "hann"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 1.0,
+        "exposure_L1": 1.0,
+        "lines_tested": 40,
+        "max_leak_dbc": -104.06349862780328,
+        "max_noncentrality": 1071.3190464439642,
+        "snr_db": 100.0,
+        "tone_bin": 37.5,
+        "weights": "hann"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 1.0,
+        "exposure_L1": 1.0,
+        "lines_tested": 40,
+        "max_leak_dbc": -104.06349862780328,
+        "max_noncentrality": 107131.90464439645,
+        "snr_db": 120.0,
+        "tone_bin": 37.5,
+        "weights": "hann"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 0.9999983209351182,
+        "exposure_L1": 1.0,
+        "lines_tested": 5,
+        "max_leak_dbc": -56.9713612278672,
+        "max_noncentrality": 82.26659685034586,
+        "snr_db": 40.0,
+        "tone_bin": 301.5,
+        "weights": "rectangular"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 1.0,
+        "exposure_L1": 1.0,
+        "lines_tested": 5,
+        "max_leak_dbc": -56.9713612278672,
+        "max_noncentrality": 8226.659685034587,
+        "snr_db": 60.0,
+        "tone_bin": 301.5,
+        "weights": "rectangular"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 1.0,
+        "exposure_L1": 1.0,
+        "lines_tested": 5,
+        "max_leak_dbc": -56.9713612278672,
+        "max_noncentrality": 822665.9685034587,
+        "snr_db": 80.0,
+        "tone_bin": 301.5,
+        "weights": "rectangular"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 1.0,
+        "exposure_L1": 1.0,
+        "lines_tested": 5,
+        "max_leak_dbc": -56.9713612278672,
+        "max_noncentrality": 82266596.85034586,
+        "snr_db": 100.0,
+        "tone_bin": 301.5,
+        "weights": "rectangular"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 1.0,
+        "exposure_L1": 1.0,
+        "lines_tested": 5,
+        "max_leak_dbc": -56.9713612278672,
+        "max_noncentrality": 8226659685.034587,
+        "snr_db": 120.0,
+        "tone_bin": 301.5,
+        "weights": "rectangular"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 0.00012499375067909213,
+        "exposure_L1": 1.339492297301201e-28,
+        "lines_tested": 5,
+        "max_leak_dbc": -158.40986321146045,
+        "max_noncentrality": 3.938060353948718e-09,
+        "snr_db": 40.0,
+        "tone_bin": 301.5,
+        "weights": "hann"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 0.00012499380242936287,
+        "exposure_L1": 1.3395011064360846e-28,
+        "lines_tested": 5,
+        "max_leak_dbc": -158.40986321146045,
+        "max_noncentrality": 3.938060353948718e-07,
+        "snr_db": 60.0,
+        "tone_bin": 301.5,
+        "weights": "hann"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 0.00012499897767137558,
+        "exposure_L1": 1.3403823305968377e-28,
+        "lines_tested": 5,
+        "max_leak_dbc": -158.40986321146045,
+        "max_noncentrality": 3.938060353948717e-05,
+        "snr_db": 80.0,
+        "tone_bin": 301.5,
+        "weights": "hann"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 0.00012551868984367331,
+        "exposure_L1": 1.4316956463975247e-28,
+        "lines_tested": 5,
+        "max_leak_dbc": -158.40986321146045,
+        "max_noncentrality": 0.003938060353948718,
+        "snr_db": 100.0,
+        "tone_bin": 301.5,
+        "weights": "hann"
+      },
+      {
+        "capture_false_claim_rate_L1_mutant": 0.00020254898982374758,
+        "exposure_L1": 2.8185590547168786e-25,
+        "lines_tested": 5,
+        "max_leak_dbc": -158.40986321146045,
+        "max_noncentrality": 0.39380603539487175,
+        "snr_db": 120.0,
+        "tone_bin": 301.5,
+        "weights": "hann"
+      }
+    ],
+    "exposure_condition": {
+      "capture_rate_for_exposure_0p99": 0.026590000000000003,
+      "leak_over_component_sigma": 2.523663961846992,
+      "single_line_noncentrality": 6.368879792325256,
+      "threshold_over_component_sigma": 4.60361482600273
+    },
+    "model": "Leakage control: a tone at bin c + 1/2 (non-coherent, worst case) through a linear gain; the analyser tests the\nharmonic frequencies k f0, k = 2..41 (M = 40). Prototype detectors:\n  L1: the harmonic lines are fitted WITHOUT the fundamental in the model (single-line / DFT-style product test):\n      the fundamental leaks into every tested line with the exact bias B a (estimators.wls_bias_matrix);\n  L2: the fundamental is fitted jointly at its exact frequency: the bias is exactly zero.\nThe mutant ignores the leakage floor and applies the noise threshold alone.",
+    "x_min_of_1000_for_CP_lower_above_1pct": 16
+  },
+  "M-A8d": {
+    "model": "Aliasing asymmetric clip (0.6, 0.9), A = 1, phi = 1.3 rad. Memory phase test (N5.6): dist(psi_k, {0, pi}) against\nz sigma_psi (+ the alias floor in the conforming analyser; omitted by the mutant). delta_k is the exact phase\ndeviation of the noise-free sampled lines (direct-sum DFT), i.e. the expectation the test sees.",
+    "plans": {
+      "P1 (2^14, 37)": {
+        "by_snr": [
+          {
+            "conforming_capture_rate": 0.0009984459829859293,
+            "max_delta_over_sigma_psi": 2.5319427647743687e-05,
+            "mutant_capture_rate": 0.0009995148603877402,
+            "mutant_exposure": 1.6675805240988455e-14,
+            "snr_db": 40
+          },
+          {
+            "conforming_capture_rate": 0.0009888751681405017,
+            "max_delta_over_sigma_psi": 0.00025319427647743685,
+            "mutant_capture_rate": 0.000999515087026337,
+            "mutant_exposure": 1.6675862248885642e-14,
+            "snr_db": 60
+          },
+          {
+            "conforming_capture_rate": 0.0008978703912906338,
+            "max_delta_over_sigma_psi": 0.002531942764774369,
+            "mutant_capture_rate": 0.000999537750946744,
+            "mutant_exposure": 1.6681563968896452e-14,
+            "snr_db": 80
+          },
+          {
+            "conforming_capture_rate": 0.00033450006880642036,
+            "max_delta_over_sigma_psi": 0.025319427647743687,
+            "mutant_capture_rate": 0.0010018051935627437,
+            "mutant_exposure": 1.7261249955230963e-14,
+            "snr_db": 100
+          },
+          {
+            "conforming_capture_rate": 2.46237019663198e-09,
+            "max_delta_over_sigma_psi": 0.25319427647743686,
+            "mutant_capture_rate": 0.0012392197183147546,
+            "mutant_exposure": 4.1656750956271884e-13,
+            "snr_db": 120
+          },
+          {
+            "conforming_capture_rate": 0.0,
+            "max_delta_over_sigma_psi": 2.5319427647743686,
+            "mutant_capture_rate": 0.2871496892281,
+            "mutant_exposure": 1.0,
+            "snr_db": 140
+          },
+          {
+            "conforming_capture_rate": 0.0,
+            "max_delta_over_sigma_psi": 25.319427647743684,
+            "mutant_capture_rate": 1.0,
+            "mutant_exposure": 1.0,
+            "snr_db": 160
+          }
+        ],
+        "delta_within_floor": true,
+        "lines_tested": 34,
+        "lowest_tabulated_snr_db_with_exposure_0p99": 140,
+        "max_alias_floor_rad": 0.00013895282773749752,
+        "max_delta_rad": 1.3585680694205848e-05,
+        "z": 4.177973705593272
+      },
+      "P2 (2^16, 101)": {
+        "by_snr": [
+          {
+            "conforming_capture_rate": 0.0009993811893193039,
+            "max_delta_over_sigma_psi": 2.765188839145913e-07,
+            "mutant_capture_rate": 0.0009995148580989044,
+            "mutant_exposure": 1.6675804665263456e-14,
+            "snr_db": 40
+          },
+          {
+            "conforming_capture_rate": 0.0009981789360756776,
+            "max_delta_over_sigma_psi": 2.765188839145913e-06,
+            "mutant_capture_rate": 0.0009995148581261049,
+            "mutant_exposure": 1.667580467210533e-14,
+            "snr_db": 60
+          },
+          {
+            "conforming_capture_rate": 0.0009862319121175522,
+            "max_delta_over_sigma_psi": 2.7651888391459135e-05,
+            "mutant_capture_rate": 0.0009995148608279436,
+            "mutant_exposure": 1.667580535171551e-14,
+            "snr_db": 80
+          },
+          {
+            "conforming_capture_rate": 0.0008740181081795528,
+            "max_delta_over_sigma_psi": 0.0002765188839145913,
+            "mutant_capture_rate": 0.0009995151310188133,
+            "mutant_exposure": 1.6675873314623714e-14,
+            "snr_db": 100
+          },
+          {
+            "conforming_capture_rate": 0.0002514819403438562,
+            "max_delta_over_sigma_psi": 0.002765188839145913,
+            "mutant_capture_rate": 0.0009995421502636548,
+            "mutant_exposure": 1.6682670945649058e-14,
+            "snr_db": 120
+          },
+          {
+            "conforming_capture_rate": 2.3293700301962872e-11,
+            "max_delta_over_sigma_psi": 0.02765188839145913,
+            "mutant_capture_rate": 0.0010022455668757813,
+            "mutant_exposure": 1.737598343044024e-14,
+            "snr_db": 140
+          },
+          {
+            "conforming_capture_rate": 0.0,
+            "max_delta_over_sigma_psi": 0.2765188839145913,
+            "mutant_capture_rate": 0.0012877883588010564,
+            "mutant_exposure": 7.368018897257274e-13,
+            "snr_db": 160
+          }
+        ],
+        "delta_within_floor": true,
+        "lines_tested": 34,
+        "lowest_tabulated_snr_db_with_exposure_0p99": null,
+        "max_alias_floor_rad": 8.684511402225126e-06,
+        "max_delta_rad": 7.40698133938622e-08,
+        "z": 4.177973705593272
+      },
+      "P3 (2^14, 1001)": {
+        "by_snr": [
+          {
+            "conforming_capture_rate": 0.0009984459829859293,
+            "max_delta_over_sigma_psi": 2.5319427647743687e-05,
+            "mutant_capture_rate": 0.0009995148603877402,
+            "mutant_exposure": 1.6675805240988455e-14,
+            "snr_db": 40
+          },
+          {
+            "conforming_capture_rate": 0.0009888751681405017,
+            "max_delta_over_sigma_psi": 0.00025319427647743685,
+            "mutant_capture_rate": 0.000999515087026337,
+            "mutant_exposure": 1.6675862248885642e-14,
+            "snr_db": 60
+          },
+          {
+            "conforming_capture_rate": 0.0008978703912906338,
+            "max_delta_over_sigma_psi": 0.002531942764774369,
+            "mutant_capture_rate": 0.000999537750946744,
+            "mutant_exposure": 1.6681563968896452e-14,
+            "snr_db": 80
+          },
+          {
+            "conforming_capture_rate": 0.00033450006880642036,
+            "max_delta_over_sigma_psi": 0.025319427647743687,
+            "mutant_capture_rate": 0.0010018051935627437,
+            "mutant_exposure": 1.7261249955230963e-14,
+            "snr_db": 100
+          },
+          {
+            "conforming_capture_rate": 2.46237019663198e-09,
+            "max_delta_over_sigma_psi": 0.25319427647743686,
+            "mutant_capture_rate": 0.0012392197183147546,
+            "mutant_exposure": 4.1656750956271884e-13,
+            "snr_db": 120
+          },
+          {
+            "conforming_capture_rate": 0.0,
+            "max_delta_over_sigma_psi": 2.5319427647743686,
+            "mutant_capture_rate": 0.2871496892281,
+            "mutant_exposure": 1.0,
+            "snr_db": 140
+          },
+          {
+            "conforming_capture_rate": 0.0,
+            "max_delta_over_sigma_psi": 25.319427647743684,
+            "mutant_capture_rate": 1.0,
+            "mutant_exposure": 1.0,
+            "snr_db": 160
+          }
+        ],
+        "delta_within_floor": true,
+        "lines_tested": 34,
+        "lowest_tabulated_snr_db_with_exposure_0p99": 140,
+        "max_alias_floor_rad": 0.00013895282773749752,
+        "max_delta_rad": 1.3585680694205848e-05,
+        "z": 4.177973705593272
+      },
+      "small (2^10, 37)": {
+        "by_snr": [
+          {
+            "conforming_capture_rate": 0.000933240636508792,
+            "max_delta_over_sigma_psi": 0.003697188848617695,
+            "mutant_capture_rate": 0.0009995600769024948,
+            "mutant_exposure": 1.668718243670285e-14,
+            "snr_db": 40
+          },
+          {
+            "conforming_capture_rate": 0.0005004468415508168,
+            "max_delta_over_sigma_psi": 0.036971888486176954,
+            "mutant_capture_rate": 0.0010040409939993111,
+            "mutant_exposure": 1.7851135147497118e-14,
+            "snr_db": 60
+          },
+          {
+            "conforming_capture_rate": 6.918235383457372e-07,
+            "max_delta_over_sigma_psi": 0.36971888486176957,
+            "mutant_capture_rate": 0.0014959930979605573,
+            "mutant_exposure": 6.687473757621211e-12,
+            "snr_db": 80
+          },
+          {
+            "conforming_capture_rate": 0.0,
+            "max_delta_over_sigma_psi": 3.6971888486176954,
+            "mutant_capture_rate": 0.8759872460992439,
+            "mutant_exposure": 1.0,
+            "snr_db": 100
+          },
+          {
+            "conforming_capture_rate": 0.0,
+            "max_delta_over_sigma_psi": 36.97188848617695,
+            "mutant_capture_rate": 1.0,
+            "mutant_exposure": 1.0,
+            "snr_db": 120
+          },
+          {
+            "conforming_capture_rate": 0.0,
+            "max_delta_over_sigma_psi": 369.71888486176954,
+            "mutant_capture_rate": 1.0,
+            "mutant_exposure": 1.0,
+            "snr_db": 140
+          },
+          {
+            "conforming_capture_rate": 0.0,
+            "max_delta_over_sigma_psi": 3697.1888486176954,
+            "mutant_capture_rate": 1.0,
+            "mutant_exposure": 1.0,
+            "snr_db": 160
+          }
+        ],
+        "delta_within_floor": true,
+        "lines_tested": 34,
+        "lowest_tabulated_snr_db_with_exposure_0p99": 100,
+        "max_alias_floor_rad": 0.0356169029728883,
+        "max_delta_rad": 0.0067743548103713636,
+        "z": 4.177973705593272
+      },
+      "small (2^8, 37)": {
+        "by_snr": [
+          {
+            "conforming_capture_rate": 0.0005689305611478179,
+            "max_delta_over_sigma_psi": 0.006797292348221891,
+            "mutant_capture_rate": 0.0009996578361353148,
+            "mutant_exposure": 1.6711804887269624e-14,
+            "snr_db": 40
+          },
+          {
+            "conforming_capture_rate": 1.8796816336763555e-06,
+            "max_delta_over_sigma_psi": 0.06797292348221892,
+            "mutant_capture_rate": 0.0010138583579201166,
+            "mutant_exposure": 2.0669994755965718e-14,
+            "snr_db": 60
+          },
+          {
+            "conforming_capture_rate": 0.0,
+            "max_delta_over_sigma_psi": 0.6797292348221893,
+            "mutant_capture_rate": 0.0029407238648215817,
+            "mutant_exposure": 8.790417138542186e-08,
+            "snr_db": 80
+          },
+          {
+            "conforming_capture_rate": 0.0,
+            "max_delta_over_sigma_psi": 6.797292348221892,
+            "mutant_capture_rate": 0.9999999999999996,
+            "mutant_exposure": 1.0,
+            "snr_db": 100
+          },
+          {
+            "conforming_capture_rate": 0.0,
+            "max_delta_over_sigma_psi": 67.97292348221892,
+            "mutant_capture_rate": 1.0,
+            "mutant_exposure": 1.0,
+            "snr_db": 120
+          },
+          {
+            "conforming_capture_rate": 0.0,
+            "max_delta_over_sigma_psi": 679.7292348221893,
+            "mutant_capture_rate": 1.0,
+            "mutant_exposure": 1.0,
+            "snr_db": 140
+          },
+          {
+            "conforming_capture_rate": 0.0,
+            "max_delta_over_sigma_psi": 6797.292348221892,
+            "mutant_capture_rate": 1.0,
+            "mutant_exposure": 1.0,
+            "snr_db": 160
+          }
+        ],
+        "delta_within_floor": true,
+        "lines_tested": 34,
+        "lowest_tabulated_snr_db_with_exposure_0p99": 100,
+        "max_alias_floor_rad": 0.5808853465386531,
+        "max_delta_rad": 0.02691898525834091,
+        "z": 4.177973705593272
+      }
+    }
+  },
+  "R5-MC": {
+    "R5-MC-a": "SUPPORTED",
+    "R5-MC-b": "SUPPORTED",
+    "chi2_99_interval": [
+      3772.397186585034,
+      4233.115607465755
+    ],
+    "chi2_statistic": [
+      3908.9023769093105,
+      3929.8162208236336
+    ],
+    "coverage": [
+      0.9535,
+      0.95075
+    ],
+    "coverage_cp99": [
+      [
+        0.944244245638232,
+        0.9616564041697695
+      ],
+      [
+        0.9412611326762109,
+        0.959146740436015
+      ]
+    ],
+    "coverage_standard_error": 0.0034460121880225555,
+    "covered": [
+      3814,
+      3803
+    ],
+    "empirical_sd": [
+      8.617837107839096e-05,
+      0.0001244304016826314
+    ],
+    "linearised_se": [
+      8.716589040144033e-05,
+      0.00012552091161141242
+    ],
+    "mean_error_in_se": [
+      -2.8968402990667257,
+      -0.13326466200195589
+    ],
+    "n": 4000,
+    "root": 4369278130279365780,
+    "sd_ratio": [
+      0.9886708055352686,
+      0.9913121254874486
+    ],
+    "sd_ratio_standard_error": 0.011181737692078706
+  },
+  "environment": {
+    "command": "python scripts/research/m2_5/round5_mutation_exposure.py",
+    "git_branch": "research/m2.5-round5",
+    "git_commit": "1888acf459427624baee37e5bb8adae760b9d5fb",
+    "git_worktree_dirty": false,
+    "implementation": "CPython",
+    "imports_dsp_lab_analysis": false,
+    "machine": "x86_64",
+    "numpy": "2.5.3",
+    "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
+    "thread_env": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "root": {
+    "collides_with_known_root": false,
+    "known_roots_checked": 49,
+    "label": "DSP-LAB M2.5 round 5 exploratory A6 linearised standard error check (checkpoint 19 section 7)",
+    "root": 4369278130279365780
+  },
+  "rules": "results/research/m2_5/round5_preregistration.md",
+  "runtime_s": 68.882,
+  "title": "M2.5 round 5: exposure of M-A6a, M-A6b, M-A8c, M-A8d (prototype estimators; exploratory)"
+}
