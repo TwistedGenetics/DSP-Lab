@@ -172,7 +172,11 @@ def threshold_distance(x: Any, step: float, rule: str) -> float:
 
 # ------------------------------------------------------------------------------- two-tone drive (increment 2)
 
-SPEC["coherent_two_tone"] = {
+#: Declared models of the fixtures added in increment 2. Kept apart from SPEC, whose key set is pinned by the
+#: increment-1 tests (which must pass unchanged); same fields, same class.
+SPEC_INCREMENT_2: dict[str, dict[str, str]] = {}
+
+SPEC_INCREMENT_2["coherent_two_tone"] = {
     "equation": "x[n] = A1 cos(2 pi ((c1 n) mod N) / N + phi1) + A2 cos(2 pi ((c2 n) mod N) / N + phi2)",
     "arithmetic": "float64; each phase reduced exactly in integers before the float division",
     "harmonics": "two lines, c(f1) = A1 e^{j phi1} at f1 = c1 fs / N and c(f2) = A2 e^{j phi2} at f2 = c2 fs / N. "
@@ -225,20 +229,20 @@ def coherent_two_tone_plan(fs: Any, n: int, cycles1: int, cycles2: int, max_orde
 
 def coherent_two_tone(n: int, cycles1: int, cycles2: int, amplitude1: float = 1.0, amplitude2: float = 1.0,
                       phase1_rad: float = 0.0, phase2_rad: float = 0.0) -> np.ndarray:
-    """Sum of two coherent tones (SPEC['coherent_two_tone'])."""
+    """Sum of two coherent tones (SPEC_INCREMENT_2['coherent_two_tone'])."""
     return (coherent_tone(n, cycles1, amplitude1, phase1_rad) + coherent_tone(n, cycles2, amplitude2, phase2_rad))
 
 
 # ------------------------------------------------------- F-NL-04 and H-NL-03 characteristic fixtures (increment 2)
 
-SPEC["tanh_saturation"] = {
+SPEC_INCREMENT_2["tanh_saturation"] = {
     "equation": "y = tanh(drive (x + bias)) - tanh(drive bias)",
     "arithmetic": "float64 (libm tanh)",
     "harmonics": "analytic class: geometric decay at rate asinh(pi / (2 drive A)) for bias = 0; converged "
                  "reference values with a record (no closed form); odd orders only for bias = 0",
     "class": CHARACTERISTIC,
 }
-SPEC["clipped_quantiser"] = {
+SPEC_INCREMENT_2["clipped_quantiser"] = {
     "equation": "y = Q(min(max(x, -clip), clip)), Q the declared uniform quantiser (mid-tread or mid-rise)",
     "arithmetic": "float64; exact when step is a power of two",
     "harmonics": "staircase (jump class) of the quantiser levels reached below the clip level",
@@ -247,7 +251,7 @@ SPEC["clipped_quantiser"] = {
 
 
 def tanh_saturation(x: Any, drive: float, bias: float = 0.0) -> np.ndarray:
-    """y = tanh(drive (x + bias)) - tanh(drive bias) (SPEC['tanh_saturation'], F-NL-04): an intentional
+    """y = tanh(drive (x + bias)) - tanh(drive bias) (SPEC_INCREMENT_2['tanh_saturation'], F-NL-04): an intentional
     saturation characteristic; ``bias`` (input units) makes it asymmetric."""
     x = _array(x)
     d, b = float(drive), float(bias)
@@ -257,7 +261,7 @@ def tanh_saturation(x: Any, drive: float, bias: float = 0.0) -> np.ndarray:
 
 
 def clipped_quantiser(x: Any, clip: float, step: float, rule: str = "mid-tread") -> np.ndarray:
-    """Uniform quantiser after a symmetric input clip (SPEC['clipped_quantiser'], H-NL-03): a sampler-era
+    """Uniform quantiser after a symmetric input clip (SPEC_INCREMENT_2['clipped_quantiser'], H-NL-03): a sampler-era
     converter characteristic."""
     c = float(clip)
     if not math.isfinite(c) or c <= 0.0:

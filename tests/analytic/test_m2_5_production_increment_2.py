@@ -287,7 +287,7 @@ def test_coherent_two_tone_plan_and_fixture_against_the_production_plan_and_the_
         with pytest.raises(MeasurementError) as e:
             S.coherent_two_tone_plan(*args)
         assert e.value.code == errors.BAD_ARGUMENT
-    assert S.SPEC["coherent_two_tone"]["class"] == S.CHARACTERISTIC
+    assert S.SPEC_INCREMENT_2["coherent_two_tone"]["class"] == S.CHARACTERISTIC
 
 
 # ------------------------------------------------------------------------------------- A4(a): measurement
@@ -822,8 +822,11 @@ def test_c_clipped_quantiser_fixture_sample_level_rule_and_lines():
             assert bad == [], (plan, phi, bad)
     # with this clip level a mid-rise quantiser has the clipped samples exactly on a threshold: not a valid fixture
     assert S.threshold_distance(S.hard_clip(x, clip), float(step), "mid-rise") == 0.0
-    for name in ("tanh_saturation", "clipped_quantiser"):
-        assert S.SPEC[name]["class"] == S.CHARACTERISTIC
+    for name, spec in S.SPEC_INCREMENT_2.items():
+        assert set(spec) == {"equation", "arithmetic", "harmonics", "class"} and callable(getattr(S, name))
+        assert spec["class"] == S.CHARACTERISTIC
+    assert set(S.SPEC_INCREMENT_2) == {"coherent_two_tone", "tanh_saturation", "clipped_quantiser"}
+    assert not set(S.SPEC_INCREMENT_2) & set(S.SPEC)
     with pytest.raises(MeasurementError) as e:
         S.clipped_quantiser(x, 0.0, float(step))
     assert e.value.code == errors.BAD_ARGUMENT
