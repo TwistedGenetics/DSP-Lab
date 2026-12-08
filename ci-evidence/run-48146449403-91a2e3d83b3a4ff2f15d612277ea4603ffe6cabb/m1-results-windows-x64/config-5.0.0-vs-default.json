@@ -1,0 +1,60 @@
+{
+  "before": {
+    "file": "results/m1/win32-amd64/validate-lab-config-5.0.0.json",
+    "commit": "91a2e3d83b3a4ff2f15d612277ea4603ffe6cabb",
+    "platform": "win32-amd64",
+    "schema_version": "dsp-lab.report/2"
+  },
+  "after": {
+    "file": "results/m1/win32-amd64/validate-lab.json",
+    "commit": "91a2e3d83b3a4ff2f15d612277ea4603ffe6cabb",
+    "platform": "win32-amd64",
+    "schema_version": "dsp-lab.report/2",
+    "measurement_config": {
+      "config_id": "dsp-lab-m2",
+      "version": "4.0.0",
+      "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"
+    }
+  },
+  "checks_before": 1120,
+  "checks_after": 1518,
+  "checks_compared": 1120,
+  "checks_with_changed_tolerance_expected_or_verdict": 0,
+  "missing_in_after": [],
+  "changed": [],
+  "cases_added_in_after": [
+    "LAB-SP-001",
+    "LAB-SP-002",
+    "LAB-SP-003",
+    "LAB-SP-004",
+    "LAB-SP-005",
+    "LAB-SP-006",
+    "LAB-SP-007",
+    "LAB-SP-008",
+    "LAB-SP-009",
+    "LAB-SP-010",
+    "LAB-SP-011",
+    "LAB-SP-012",
+    "LAB-SP-013",
+    "LAB-SP-014",
+    "LAB-SP-015",
+    "LAB-SP-016",
+    "LAB-SP-017",
+    "LAB-SP-018",
+    "LAB-SP-019",
+    "LAB-SP-020",
+    "LAB-SP-021",
+    "LAB-SP-022",
+    "LAB-SP-023",
+    "LAB-SP-024",
+    "LAB-SP-025",
+    "LAB-SP-N01",
+    "LAB-SP-N02",
+    "LAB-SP-N03"
+  ],
+  "numeric_measurements_compared": 740,
+  "max_abs_measured_difference": 0.0,
+  "measurements_not_identical": 0,
+  "measurement_differences": [],
+  "require_identical_measurements": true
+}
