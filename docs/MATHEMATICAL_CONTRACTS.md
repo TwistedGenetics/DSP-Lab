@@ -434,7 +434,7 @@ M2.5 completed; see `docs/PARALLEL_PROGRAMME.md`. Decisions are subject to indep
 - **A8 target 10⁻³ per capture:** follows from 12 families at 0.95 pass-all (bound 1.04 × 10⁻³) once the owner fixes
   α = 0.05. **[owner]** only through α.
 
-**Seeds.** Spent: M2.5 round 5 exploratory root 4369278130279365780. M2.4 round 5 used none. Fixture roots (not
+**Seeds.** Spent: M2.5 round 5 exploratory root 4369278130279365780. Spent (round 6): product-audio click characterisation root 5357519435059469170. M2.4 round 5 used none. Fixture roots (not
 evidence): Stage D lab cases, label "DSP-LAB M2.3 Stage D lab cases (deterministic fixtures, not statistical
 evidence)".
 
