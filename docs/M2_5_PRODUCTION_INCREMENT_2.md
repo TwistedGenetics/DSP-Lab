@@ -160,3 +160,102 @@ Target: the new test file under about 90 s on the shared machine. CPython 3.13, 
 configuration 8.0.0 active in the tests. Command:
 `PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /tmp/venvt/bin/python -m pytest
 tests/analytic/test_m2_5_production_increment_2.py -q`.
+
+## 6. Status (added after implementation; sections 1 to 5 are unchanged)
+
+Commits on `work/m2.5-production-2`: plan `40fbcf6` (before code); two-tone fixture `56abea7`; `imd.py` `3c206ba`;
+`thd_plus_noise` `609a4d1`; tests as first written `f31b681`; test corrections `c45632d`; (c) fixtures and tests
+`382e670`, `cfc59b4`; fixture declarations moved `23e76d2`. Environment: CPython 3.13, NumPy 2.5.3, SciPy 1.18.1,
+configuration 8.0.0 active in the tests. No random number was drawn; no seed root was derived, spent or reserved.
+
+### 6.1 What passed
+
+49 tests in `tests/analytic/test_m2_5_production_increment_2.py`, about 7 s. With the increment-1 file
+(unchanged, 37 tests), `test_reference_independence.py`, `test_reference_nonlinear.py`,
+`test_reference_nonlinear_round3.py` and `test_m2_5_round4_facts.py`: 271 passed in 28 s.
+
+| Check | Result |
+|---|---|
+| `product_plan` against the reference labels, `zone_fold` / `edge_kind` and brute-force groups (bins 263 + 331; SMPTE-frequency layout; 19 + 20 kHz at 192 kHz) | exact equality; 31 products at Q = 5; 0, 0 and 1 colliding lines; (3, 2) with (5, 0) at 192 kHz and none for Q ≤ 4, as R2-2(c); (4, 1) at 192 kHz is observed at Nyquist |
+| Exact truth: Laurent-polynomial expansion written in the test against `two_tone_products` | equal as rationals for every label the reference lists; the others are exactly 0 |
+| A4(a) collision-free: P-c3, P-q5, P-a5 × 2 layouts, Q = 5 | every product found with its (m₁, m₂) and order; lines within tolerance against the exact truth and against the direct-sum DFT; ψ within δψ and equal to 0 or π; products whose exact coefficient is 0 are `below_noise_floor`, reported, phase `phase_not_meaningful` |
+| A4(a) folded and colliding: P-a5 at 192 kHz (Q = 5); P-a3 at 48 kHz (Q = 3) | conjugated products pass (Im c ≠ 0); 100 % of colliding lines `collision_unresolved`, values `null`, contributors equal to the brute-force group, 0 attributions; the observed line equals the coherent sum of the exact contributions |
+| Largest line error over all 8 captures | 1.0 × 10⁻¹⁶ (tolerance ≥ 4 × 10⁻¹⁴) |
+| M-A4b sensitivity (cross-compression) | margin 5.2 × 10⁷, as R2-3 |
+| A requested line that also holds unrequested content (quintic at 48 kHz measured to Q = 3) | reported as measured (the coherent sum); no cause is named anywhere in the record |
+| Two-tone fixture | plan collisions equal to `product_plan` (integer-bin fold against `folding.py`); samples equal to `reference.folding.sampled` within 4 ulp |
+| `thd_plus_noise`, noise-free (P-a3, P-a5; 2 levels; 2 bands) | ratio, `p_harmonic`, `p_harmonic_lines` against `harmonic_thdn` and Σ b_k²/2 within 1e-9; `valid` |
+| `thd_plus_noise`, known added power (2 layouts × 2 levels × 2 polynomials × 3 bands, one with both edges on a bin) | `p_band`, `noise_dof`, σ̂², `p_noise_band`, `p_harmonic`, `thdn_ratio` within 1e-9 of the exact bookkeeping; full band: ν = 2·8188 + 1 (Nyquist bin) |
+| `thd_plus_noise`, reference source (3 reference lengths) | σ̂², ν, `p_noise_band`, `p_harmonic` = P_h within 1e-9 |
+| Validity on both sides (third harmonic at 1.01 and 0.99 of the bound from `scipy.stats.f`) | `valid` / `below_noise_floor` with `p_harmonic_upper_bound`; interval equals the section-3 formula |
+| Withheld THD+N (no noise bin; no harmonic order) | status `withheld` with reason; every field present with `null` |
+| A2(b): M2.5 `thd` against M1 `distortion.harmonic-ls` revision 1 (4 polynomials × 2 levels) | largest difference 2.4 × 10⁻¹⁶ (M1 tolerance 1e-9 + 1e-9·THD) |
+| Error paths (`imd`, `thd_plus_noise`, fixtures) | every listed code, both sides where a boundary exists |
+| Records | JSON-ready; `content` as specified; `named_aggregates` present, `withheld`, with its reason; no "defect", "alias", "fail" or "pass" in any record |
+| Import boundary; module constants; registered threshold rule still the default | pass |
+| (c) tanh fixture (dA ∈ {0.5, 2, 8}; biased d = 2, β = 0.3; P1, P3; 2 phases; K = 31) | all lines against the direct-sum DFT; on P1 the 48 lines per phase that are not reference-limited against the converged reference; 80 per phase are `reference_limited` (counted, not passed) |
+| (c) H-NL-03 fixture (12-bit mid-tread after a clip at 0.5; P1, P3; 2 phases; K = 25) | threshold distance ≥ 1e-9 (2.8 × 10⁻⁷); sample-level rule in exact rationals on every 7th sample; lines against the direct-sum DFT |
+| Mutations: 11 of `imd.py`, 9 of `thd_plus_noise` (lists in the test file) | all 20 rejected by the named check; each check first passes on the unmutated module |
+
+### 6.2 Deferred
+
+- A3, A4(b), A4(c), A5(b), A8: every statistical criterion. The THD+N interval, validity decision and upper
+  bound, and every IMD uncertainty, interval and detection decision, are computed and labelled unvalidated.
+- A5(b) was not started and `static_curve.py` is unchanged: the 1 dB-point interval stays `withheld`.
+- `thd_plus_noise` for non-coherent records (leakage in the inter-harmonic bins) and for coloured noise.
+- Named IMD aggregates; level sweeps of products (slope per order, N5.4); `synchronised_faded_sweep`; spec §4
+  and §5; lab cases; configuration keys; registration of the error code.
+- Not run: the tanh static curve; the staircase closed form of the clipped quantiser (model level); the
+  H-NL-03 sample-level check on every sample (every 7th, for run time).
+
+### 6.3 Deviations from the spec and from sections 1 to 4, with reasons
+
+1. **The 48 kHz colliding layout is refused at Q = 5 and Q = 4.** The reference reproduces the 11 colliding
+   lines of R2-2(c), but two of them hold a tone ((1, 0) with (3, 1); (0, 1) with (4, 0)), and spec §2 refuses a
+   plan whose tone is in a collision group. The pre-registered fixture and the spec rule cannot both hold. The
+   refusal is implemented as specified and tested; the colliding-layout checks run at Q = 3 (2 colliding lines,
+   4 products) with a cubic. **The section-4 expectation "at 48 kHz 11 colliding lines" measured at Q = 5 was
+   therefore not executed as written.** Found by the first plan computation, before any test was run.
+2. **Additional keyword arguments:** `product_plan(..., require_coherent=True)`; `measure_products(...,
+   phase_threshold=None, require_coherent=True)`. Additional fields: `Product.m`, `ProductPlan.coherent`,
+   `signed_value`, `observed_line`, `attributed_products`.
+3. **Phase threshold reference** is max(|c(f₁)|, |c(f₂)|) (the spec says |c₁|); declared in section 2.
+4. **Collision bounds withheld; Nyquist product `not_identifiable`:** as increment 1, deviations 3 and 4.
+5. **`thd_plus_noise`:** the interval method differs from the spec's string (section 3, declared before code);
+   `noise_excess_upper_bound`, `tested_weight`, `noise_sigma2`, `p_harmonic_lines` and the bin bookkeeping are
+   extra fields; a `withheld` status exists when the band holds no noise bin or `max_order` = 1; the bin powers
+   come from `numpy.fft.rfft` with exact rational band membership, not from `analysis/spectrum.py` (which takes
+   float edges). The band must contain the orders 1…K unfolded.
+6. **Section 3.2 wording.** The row "p_band = P_h + n_C a²/2" holds for layout (ii) without a Nyquist bin; the
+   tests use the general form (noise power = a²/4 per unit weight). No tolerance changed.
+7. **Fixture declarations** of increment 2 are in `signals.nonlinear.SPEC_INCREMENT_2`, not in `SPEC`: an
+   increment-1 test pins the key set of `SPEC`, and that file must pass unchanged.
+8. **H-NL-03 is mid-tread only:** with the clip at 0.5 a mid-rise 12-bit quantiser has every clipped sample
+   exactly on a threshold (distance 0), which R2-2(n) excludes.
+
+### 6.4 Test corrections after the first run (honest record)
+
+No production line was changed in response to a test result. Five test errors were corrected: (a) the truth
+helper required the reference to list every label, but `two_tone_products(include_zero=True)` lists only labels
+that some term of the polynomial can reach; the others are now asserted to be exactly 0. (b) Two hand-counted
+numbers of zero products (21 and 9; actual 23 and 13) were replaced by the count taken from the exact truth.
+(c) A THD+N capture with no content at any requested line raises `ILL_CONDITIONED` from `lines.py`
+(increment 1, question 3; not translated, round-7 decision), not `NO_FUNDAMENTAL`; the test now covers both
+cases. (d) A wrong attribute name of the reference record. (e) The increment-1 file failed once (item 7
+above), which was fixed in the fixture module, not in that file. The A2(b) comparison was seen once in a smoke
+script before its test was written; its tolerance was already committed in section 4.
+
+### 6.5 Questions for the integration authority
+
+1. **F-NL-05 against spec §2 (deviation 1).** Should a plan with a tone in a collision stay refused (then the
+   48 kHz layout needs Q ≤ 3 or other frequencies), or be allowed on request with the tone reported
+   `collision_unresolved` and every relative phase withheld?
+2. **Unrequested content on a requested line.** With Q below the device's degree, folded higher products add
+   to requested lines and the record cannot know it. Should the plan carry a declared device order, or a
+   status that says the plan is complete only up to Q?
+3. Is max(|c(f₁)|, |c(f₂)|) accepted as the phase-threshold reference?
+4. **THD+N.** Are the validity rule (exact F under white Gaussian noise), the normal-approximation interval
+   and the provisional upper bound acceptable to carry into the A3 experiment, or should the spec's χ² wording
+   be kept and evaluated as written?
+5. Should `SPEC_INCREMENT_2` be merged into `SPEC` (this needs a one-line change of an increment-1 test)?
+6. `NONLINEAR_PLAN_INFEASIBLE` is still a module constant, now used by `imd.py` as well.
