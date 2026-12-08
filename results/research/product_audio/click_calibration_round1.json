@@ -1,0 +1,172 @@
+{
+ "label": "DSP-LAB product audio click calibration round 1 (exploratory)",
+ "root": 5357519435059469170,
+ "fs_hz": 48000,
+ "samples": 96000,
+ "trials_per_cell": 200,
+ "threshold": 4.0,
+ "method": {
+  "id": "time.discontinuities",
+  "revision": 1
+ },
+ "step_definition": "added from a random sample onward; size = ratio x RMS of the preceding 5 ms",
+ "acceptance_rule": null,
+ "rows": [
+  {
+   "material": "sine_55Hz",
+   "clean_within_signal_events_per_second": 0.0,
+   "clean_max_score": 0.9643737535571053,
+   "detection": {
+    "0.01": 1.0,
+    "0.03": 1.0,
+    "0.1": 1.0,
+    "0.3": 1.0,
+    "1.0": 1.0,
+    "3.0": 1.0
+   }
+  },
+  {
+   "material": "sine_220Hz",
+   "clean_within_signal_events_per_second": 0.0,
+   "clean_max_score": 0.9992435481829027,
+   "detection": {
+    "0.01": 1.0,
+    "0.03": 1.0,
+    "0.1": 1.0,
+    "0.3": 1.0,
+    "1.0": 1.0,
+    "3.0": 1.0
+   }
+  },
+  {
+   "material": "sine_1000Hz",
+   "clean_within_signal_events_per_second": 0.0,
+   "clean_max_score": 0.9998831248621793,
+   "detection": {
+    "0.01": 0.0,
+    "0.03": 0.0,
+    "0.1": 1.0,
+    "0.3": 1.0,
+    "1.0": 1.0,
+    "3.0": 1.0
+   }
+  },
+  {
+   "material": "sine_5000Hz",
+   "clean_within_signal_events_per_second": 0.0,
+   "clean_max_score": 0.9999951608559872,
+   "detection": {
+    "0.01": 0.0,
+    "0.03": 0.0,
+    "0.1": 0.0,
+    "0.3": 0.0,
+    "1.0": 0.0,
+    "3.0": 1.0
+   }
+  },
+  {
+   "material": "sine_12000Hz",
+   "clean_within_signal_events_per_second": 0.0,
+   "clean_max_score": 0.999999000008276,
+   "detection": {
+    "0.01": 0.0,
+    "0.03": 0.0,
+    "0.1": 0.0,
+    "0.3": 0.0,
+    "1.0": 0.0,
+    "3.0": 0.0
+   }
+  },
+  {
+   "material": "drum_tone",
+   "clean_within_signal_events_per_second": 1.5,
+   "clean_max_score": 52.19239020454964,
+   "detection": {
+    "0.01": 0.98,
+    "0.03": 0.98,
+    "0.1": 0.995,
+    "0.3": 1.0,
+    "1.0": 1.0,
+    "3.0": 1.0
+   }
+  },
+  {
+   "material": "white_noise",
+   "clean_within_signal_events_per_second": 0.0,
+   "clean_max_score": 2.0360122278090995,
+   "detection": {
+    "0.01": 0.0,
+    "0.03": 0.0,
+    "0.1": 0.0,
+    "0.3": 0.0,
+    "1.0": 0.0,
+    "3.0": 0.0
+   }
+  },
+  {
+   "material": "lowpassed_noise",
+   "clean_within_signal_events_per_second": 0.0,
+   "clean_max_score": 1.9997766078708272,
+   "detection": {
+    "0.01": 0.0,
+    "0.03": 0.0,
+    "0.1": 0.0,
+    "0.3": 0.0,
+    "1.0": 0.0,
+    "3.0": 0.0
+   }
+  },
+  {
+   "material": "bandlimited_saw",
+   "clean_within_signal_events_per_second": 110.0,
+   "clean_max_score": 24.04520800450237,
+   "detection": {
+    "0.01": 0.0,
+    "0.03": 0.0,
+    "0.1": 0.0,
+    "0.3": 0.0,
+    "1.0": 0.765,
+    "3.0": 0.92
+   }
+  },
+  {
+   "material": "naive_saw",
+   "clean_within_signal_events_per_second": 109.5,
+   "clean_max_score": 799999.999689138,
+   "detection": {
+    "0.01": 0.8,
+    "0.03": 0.8,
+    "0.1": 0.8,
+    "0.3": 0.8,
+    "1.0": 0.8,
+    "3.0": 0.915
+   }
+  },
+  {
+   "material": "8bit_hold_sine",
+   "clean_within_signal_events_per_second": 0.0,
+   "clean_max_score": 1.099986030177417,
+   "detection": {
+    "0.01": 0.0,
+    "0.03": 0.0,
+    "0.1": 0.0,
+    "0.3": 0.0,
+    "1.0": 0.92,
+    "3.0": 1.0
+   }
+  },
+  {
+   "material": "8bit_hold_noise",
+   "clean_within_signal_events_per_second": 0.0,
+   "clean_max_score": 2.579105038479243,
+   "detection": {
+    "0.01": 0.0,
+    "0.03": 0.0,
+    "0.1": 0.0,
+    "0.3": 0.0,
+    "1.0": 0.0,
+    "3.0": 0.0
+   }
+  }
+ ]
+}
