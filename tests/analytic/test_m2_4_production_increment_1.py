@@ -529,7 +529,9 @@ class LineCase:
         x = R.tone_input(self.n_in, list(self.tones))
         y = (converter or self.render)(x)
         s = self.settle if settle is None else settle
-        return np.concatenate([y, y])[: s + y.size] if y.size == self.n_out else y    # periodic steady state
+        if y.size != self.n_out:
+            return y
+        return np.tile(y, s // y.size + 2)[: s + y.size]                 # periodic steady state
 
 
 def _line_cases() -> dict[str, LineCase]:
