@@ -98,3 +98,110 @@ k ≥ 1), M-A1b (DC doubled), M-A1c (sine phase), M-A1d (factor k dropped in ψ_
 **Not claimed.** Interval coverage, detection probabilities, false-claim rates and the validity of any uncertainty
 field: these are statistical (A3, A5(b), A8) and are not evaluated in this increment. The uncertainty fields are
 computed by the delta method from the `lines.py` covariance and are reported as such.
+
+## 5. Status (added after implementation; sections 1 to 4 are unchanged)
+
+Commits on `work/m2.5-production`: plan `81e118a` (before code); signals `0b8f5e9`; `nonlinear_lines.py`
+`7635bac`; `static_curve.py` `5ac3caf`; tests `b9bed10`. Environment: CPython 3.13, NumPy 2.5.3, SciPy 1.18.1,
+configuration 8.0.0 active in the tests (it holds the `lines` keys). Command:
+`PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /tmp/venvt/bin/python -m pytest
+tests/analytic/test_m2_5_production_increment_1.py -q`.
+
+### 5.1 What passed
+
+37 tests, about 14 s, all deterministic (no random number, no seed root).
+
+| Check | Result |
+|---|---|
+| `harmonic_plan` against `reference.folding.zone_fold` / `edge_kind` and brute-force groups (5 plans, including P3 and two colliding plans) | exact equality |
+| A1 polynomials: 4 polynomials × 4 levels × 2 phases on P1 (160 lines), P-a5 on P2, orders above the degree | all lines and phases within tolerance; largest observed line error about 1.4 × 10⁻¹⁶ |
+| A1 phase-threshold boundary (1.01 × 10⁻⁴ and 0.99 × 10⁻⁴ of \|c₁\|) | `ok` / `phase_not_meaningful` |
+| A1 fixture without a fundamental (T₃, T₅ at A = 1; R2-2(b)) | `NO_FUNDAMENTAL` by default; with `require_fundamental=False` the lines pass and every phase is `phase_undefined_no_fundamental` |
+| A1 hard clip: 5 clips × P1, P3 × 2 phases at K = 41 against the direct-sum DFT; closed form + 4α_k on P1 | pass; largest deviation from the direct sum about 4 × 10⁻¹⁷; P3 exercises 17 conjugated orders per capture |
+| Collisions, Nyquist and DC (constructed plan fs/8, N = 64) | `collision_unresolved`, contributors listed, 0 attributions, values `null`; Nyquist order `not_identifiable`; THD withheld with the orders |
+| R3-1 quantiser sample-level rule (8-bit mid-tread and mid-rise, P1 and P3) | every sample equals its declared rule in exact rational arithmetic; the other rule matches no sample; thresholds ≥ 1e-9 away |
+| A1 quantiser lines against the direct-sum DFT; staircase closed form within the Koksma bound | pass |
+| A2(a) THD against `harmonic_thd` (4 polynomials, 2 levels, every K) | pass |
+| THD uncertainty against a finite-difference delta method | relative 1e-5 |
+| `claim_threshold` | default = registered rule; additive rule only on request; factor 4.60 for M = 40 |
+| A5(a) static curve: P-c3 (T_K = 0) and clip c = 0.5 at K = 41 (T_K = 0.031) over 21 levels | P-c3 error ≤ 1e-9 max\|g\|; clip error 5.2 × 10⁻³ ≤ T_K |
+| Memory tests: memoryless, Hammerstein (phase test fires), linear-phase post-filter (phase test blind, level test fires), no bound declared, linear gain | statuses as planned; withheld curves keep every field with `null` |
+| Compression: gains, DC shift (P-a3: 0.05A²), 1 dB point against an independent Fritsch–Carlson + bisection | point within 1e-8 dB; `not_reached`; `level_dependence_non_monotonic` |
+| Error paths | every code listed in section 2 |
+| Mutations: 10 of `nonlinear_lines.py` (M-A1b, c, d, e, f; collision attributed; M-A2a, b, c; phase threshold ignored) and 7 of `static_curve.py` (M-A5b, M-A5d, phase test disabled, gain reference, interpolant slopes, Chebyshev argument, truncation claimed) | all 17 rejected by the named check; each check first passes on the unmutated module |
+
+Also run and passing: `tests/analytic/test_reference_independence.py`, `test_reference_nonlinear.py`,
+`test_reference_nonlinear_round3.py`, `test_m2_5_round4_facts.py`.
+
+### 5.2 Deferred
+
+- `thd_plus_noise` (A3), A2(b) (M1 regression of THD), A5(b) (interval coverage), `imd.py` (§2, A4),
+  `coherent_two_tone_plan`, `synchronised_faded_sweep`, §4, §5, lab cases, configuration keys, gate conditions.
+- Not run from the planned grid: F-NL-04 (tanh), H-NL-03 (quantiser after clipping), the full P2 grid (one P2
+  capture only, for run time), the tanh static curve, M-A1a (the |X|/N scaling lives in `lines.py`, which this
+  increment does not own) and M-A5a (no slope model is implemented, so there is nothing to mutate).
+- No uncertainty, interval, p-value or detection rate is validated. They are computed and labelled as unvalidated.
+
+### 5.3 Deviations from the spec and from section 4, with reasons
+
+1. **Additional keyword arguments** (spec signatures otherwise unchanged): `measure_harmonics(...,
+   require_coherent=True, require_fundamental=True)`; `level_sweep(..., full_scale=1.0, min_level_steps=None,
+   weighting=None, phase_threshold=None)`; `memory_tests(..., truncation_bound=None, alias_floor_rad=0.0,
+   phase_alpha=None, level_alpha=None, x_fraction=0.95, points=65)`; `static_curve(..., level=None)`;
+   `compression(..., compression_db=1.0)`. Reason: the N8 configuration keys do not exist, R2-2(b) needs a capture
+   without a fundamental, and the level test needs a bound the analyser cannot produce.
+2. **Weighting.** `weighting=None` means rectangular for a coherent plan (spec §1: the exact DFT-bin solution) and
+   the configured weighting (Hann in 8.0.0) otherwise.
+3. **`peak_amplitude_bounds` of a collided order is `null` with status `withheld`.** The folding bounds need the
+   contributors' magnitudes, which one line does not give. The measured coherent sum is reported as
+   `observed_line`.
+4. **An order observed exactly at Nyquist** has status `not_identifiable` (the sampled line holds only Re c_k); the
+   spec lists four per-order statuses and does not cover this case.
+5. **Numerical floor.** An order (and the fundamental) also counts as not detected when its amplitude is at or
+   below `a_priori_relative_accuracy · ‖θ‖` of the `lines.py` record. In a noise-free capture the residual variance
+   is at rounding level, so the F statistic alone would "detect" rounding noise.
+6. **Memory tests.** Overall `memory_not_detected` needs both tests to have run. The level test runs only with a
+   declared `truncation_bound`; without it the overall status is `memory_not_tested` and the curve is withheld. A
+   linear device has no harmonic phase, so its phase test is `memory_not_tested`. Neither test compares two drive
+   frequencies (plan N5.6 test 2), so a Wiener-type input filter is outside what these tests can show; the record
+   says so. The alphas default to `lines.false_alarm_probability` (provisional) with Bonferroni correction.
+7. **Polarity.** With the output only, b̂₁ = |ĉ₁| > 0: a device with negative fundamental gain is reported as
+   g(−x). Every curve record states this.
+8. **Compression.** The interval of the 1 dB point is `withheld` (A5(b) not run). **Correction of section 4:**
+   section 4 said an expanding curve gives `level_dependence_non_monotonic`; a purely expanding curve is monotone
+   and is reported `not_reached`. The non-monotonic status is tested with a curve that expands and then compresses.
+   This was corrected before any test was run.
+9. **Clip gain reference.** For the clip, the per-level gain and the 1 dB point are compared with the direct-sum
+   DFT of the same samples (R2-2(n)(2)), with the closed form checked within α₁. Section 4 named the closed form
+   alone; at 1e-9 that comparison fails by the certified aliasing of the sampled clip (3.6 × 10⁻⁹ relative
+   observed). Found on the first run.
+10. **THD tolerance.** Where the reference THD is 0 (P-c3 at K = 2), a relative tolerance is empty; the check adds
+    the A1 line floor 1e-13·√(K − 1). Found on the first run.
+
+### 5.4 Test corrections made after the first run (honest record)
+
+Four assertions of the first test run failed because the test was wrong, not the production code; no production
+line was changed in response. (a) An invented sanity bound "quantiser THD > 1e-3" (actual 1.9 × 10⁻⁴ at K = 25)
+was replaced by equality with the THD of the direct-sum lines. (b) and (c) are items 9 and 10 above. (d) An
+invented bound of 0.05 dB on the interpolation error of the 1 dB point was removed: the measured error against the
+exact root of 1 − 0.15A² is **0.184 dB** (−1.581 dB interpolated, −1.397 dB exact), because the crossing lies in
+the last 3 dB step, where the Fritsch–Carlson end slope is the secant. The pre-registration reports this error
+apart and sets no tolerance on it. One mutant ("+2·target") crashed the root finder instead of failing a check
+and was replaced by a mutant of the interpolant slopes. One error-path case was replaced (5.5, item 3).
+
+### 5.5 Questions for the integration authority
+
+1. **Error codes to register:** `NONLINEAR_PLAN_INFEASIBLE` (`nonlinear_lines.py`, `signals/nonlinear.py`) and
+   `LEVEL_SWEEP_INSUFFICIENT` (`static_curve.py`), defined as module string constants. No test enumerates codes.
+2. **Configuration keys** (candidate after 8.0.0): `method_defaults.nonlinear.phase_threshold`;
+   `measurement_validity.nonlinear.{leakage_margin_db, alpha_capture, min_level_steps,
+   memory_phase_false_alarm_probability, memory_level_false_alarm_probability}`. The modules already read them
+   when present. `min_level_steps = 3` is provisional.
+3. **`lines.py` behaviour:** a capture with no content at any requested line (for example the wrong f₀) raises
+   `ILL_CONDITIONED` from the refinement check of `lines.measure` (θ at rounding level), not `NO_FUNDAMENTAL`. It
+   is propagated unchanged. Should `measure_harmonics` translate it?
+4. Is `not_identifiable` accepted for an order at Nyquist, and `withheld` for the collision bounds (items 3, 4)?
+5. Should `LevelCapture` carry the stimulus phase, so that the polarity of g is observable (item 7)?
+6. The 3 dB level grid gives a 0.18 dB interpolation error of the 1 dB point when it falls in the last step. Is a
+   finer grid near the top of the sweep wanted in the stimulus plan?
+7. R3-2 stays a proposal: `claim_threshold` defaults to the registered rule. Nothing calls it yet.
