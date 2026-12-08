@@ -1,0 +1,10 @@
+Full regression on a clean checkout of committed head a279d7f (git worktree, scripts/run_m1_checks.sh), 2026-12-08
+CPython 3.13.18, NumPy 2.5.3, SciPy 1.18.1, Linux x64, OMP_NUM_THREADS=1
+A first attempt was stopped at 98 % by a 10-minute limit I set on the command (no failure had been reported); this is the complete second run.
+================= 2452 passed, 1 xfailed in 603.57s (0:10:03) ==================
+pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0
+validate-lab: Overall: PASS (PASS=167; total=167)
+
+CRLF suite (scripts/review/crlf_suite.sh, core.autocrlf=true checkout of a279d7f):
+2452 passed, 1 xfailed in 575.86s (0:09:35)
+exit 0
