@@ -1975,3 +1975,67 @@ source is claimed for them.
 records script SHA-256 `9e491aeb8f00…` and NumPy 2.5.3, SciPy 1.18.1 and CPython 3.13.18. It is deterministic given
 the seed root and the library versions. Section W reads the committed `round3_windows.json`, whose SHA-256 is recorded
 in the JSON.
+
+## Round 5 (checkpoint 19)
+
+**Authority.** Checkpoint 19 (`docs/governance/reviews/2026-12-02_19_ENGINEERING_DIRECTION_ACCELERATED_PARALLEL_DEVELOPMENT.txt`),
+§8 (M2.6): continue reference development; phase uncertainty, low-SNR validity, coloured-noise reference
+measurements, effective degrees of freedom; preserve the accepted M1 estimator; coordinate shared statistical
+functions with M2.3, M2.4 and M2.5 and avoid duplicate implementations.
+
+**Branch.** `research/m2.6-round5b`, worktree `/home/claude/wt/m2.6-r6`, from commit `bf8bf42`. An earlier attempt at
+this round (worktree `/home/claude/wt/m2.6-r5`) was interrupted by a usage limit with an uncommitted 843-line
+addition to `reference/estimators.py`; see §5.7.
+
+**Status.** Exploratory research, **not pre-registered binding evidence**. Three bounded items: (1) a shared
+statistics catalogue; (2) a phase interval valid at low SNR (LIM-104) with one pre-registered coverage experiment;
+(3) a coloured-noise procedure for a PSD estimated from the record itself. Additions only: every existing signature
+and behaviour of `reference/estimators.py` is unchanged. Nothing under `analysis/` or `runner/` is edited; no
+contract, register or configuration is edited. The M1 estimator is neither modified nor imported.
+
+### 5.3 Pre-registration of the phase-interval coverage experiment E5-P (written and committed before the reference function, its tests and the script)
+
+**Question.** At SNR ρ = |c|/s ∈ {1.5, 2, 3, 4, 5.5, 8}, what is the coverage of (a) the existing delta-method phase
+interval and (b) the new conditional phase interval `conditional_phase_ci` (§5.4), nominal level 0.95?
+
+**Design.**
+- Model: ĉ = ρe^{jψ} + (n₁ + jn₂), n₁, n₂ independent N(0, 1) (s = 1, isotropic, covariance known and passed to the
+  functions as the identity). ψ = 0.7 rad for every trial (both intervals are rotation-equivariant, so ψ does not
+  matter; it is fixed and non-zero to avoid a coincidence with the wrap point).
+- T = 4000 independent trials per SNR; the same draws are used for both intervals. A trial covers when the wrapped
+  error |wrap(arg ĉ − ψ)| is ≤ the half-width (a full-circle interval always covers).
+- (a) `phase_ci(method="delta")`; (b) `conditional_phase_ci` with its default split (the fraction 0.1 of α given to
+  the SNR bound). The `arcsin` and `projected` intervals are evaluated on the same draws **for context only** (no
+  rule).
+- Predictions, computed in the script before any random number is drawn:
+  (a) `phase_interval_coverage(ρ, 0.95, "delta")` (round 4, converged with record);
+  (b) one-dimensional quadrature over r = |ĉ| of the Rice density times the von Mises probability
+  P(|φ| ≤ h(r) | κ = rρ), where h(r) is the half-width returned by the reference function at that r; the Rice density
+  and the von Mises probability are taken from SciPy (`scipy.special.i0e`, `scipy.stats.vonmises`), a computation
+  distinct from the reference function's own quadrature.
+- Seed root: **3236298130695892696** = int(SHA-256(label)[:16 hex], 16) mod 2⁶³, label "DSP-LAB M2.6 research round
+  5b phase-interval coverage at low SNR (checkpoint 19; exploratory, not pre-registered evidence)". Streams:
+  SeedSequence(root, spawn_key = (2, i)) for SNR index i = 0 … 5. The script asserts that the root is not in the
+  spent or reserved lists of `docs/MATHEMATICAL_CONTRACTS.md` (rounds 2–5) and of the two pre-registrations.
+- Size: T = 4000 gives a Monte Carlo standard error of 0.0034 at 0.95. It is chosen for the run-time limit (the
+  reference function is scalar, about 3 ms per interval), not for power: the experiment cannot separate 0.945 from
+  0.95 by Monte Carlo alone, which is why P1 and P4 rest on the deterministic predictions and P2 and P3 check those
+  predictions against the simulated procedure.
+
+**Acceptance rules** (family-wise level 0.05; Clopper–Pearson intervals; all four must hold for PASS):
+- **P1 (validity, deterministic).** The predicted coverage of the conditional interval is ≥ 0.95 at each of the six
+  SNRs.
+- **P2 (validity, simulated).** At each of the six SNRs, the one-sided Clopper–Pearson upper bound at level
+  1 − 0.05/6 of the observed conditional coverage is ≥ 0.95 (the data do not reject "coverage ≥ 0.95").
+- **P3 (prediction agrees with simulation).** For each of the 12 cells (6 SNRs × 2 intervals), the two-sided
+  Clopper–Pearson interval at level 1 − 0.05/12 of the observed coverage contains the predicted coverage.
+- **P4 (the documented defect is reproduced).** The predicted delta-method coverage is < 0.945 at ρ = 1.5, 2, 3 and 4
+  and within 0.95 ± 0.005 at ρ = 5.5 and 8 (the LIM-104 statement: valid from 5.44).
+
+**Reported without a rule** (descriptive): the fraction of full-circle intervals, the mean half-width of each
+interval, and the over-coverage of the conditional interval (it is conservative by construction; how conservative is
+a result, not a criterion). No threshold for "useful" is set, because none can be derived.
+
+**Discipline.** The script is run once on a clean committed tree; the result is committed as it comes out, including
+a failure. Any later analysis is labelled post hoc. The rule above is not changed after the reference function
+exists.
