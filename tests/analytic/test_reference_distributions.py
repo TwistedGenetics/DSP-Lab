@@ -6,7 +6,8 @@ Second computations (C13): SciPy on the grids stated below (the reference module
 exact rational finite sums for integer parameters; closed forms (F with 2 numerator dof, t with 1 and 2 dof); the
 sigma-known limit of the noncentral F against ``reference.estimators.rice_cdf``. The Clopper-Pearson helper is
 compared with the script copies in each of their three argument conventions; the scripts are loaded by AST and are
-not run or edited. Mutation tests monkeypatch the module's own helpers.
+not run or edited. Mutation tests monkeypatch the helpers where the code lives (``reference.estimators``; the
+distributions module re-exports the public names).
 
 Deterministic: no random numbers. Observed agreement is asserted at the tolerances in the tests (relative 2e-10
 for the beta function on the grid; the worst case is a = 2000, where the lgamma cancellation dominates).
@@ -90,7 +91,7 @@ def test_beta_inc_record_is_accepted_and_refusal_is_raised(monkeypatch):
         v, rec = D.beta_inc_record(a, b, x)
         assert rec.accepted and rec.exactness == "converged with record" and rec.successive_differences[-1] <= 1e-13
         assert v == D.beta_inc(a, b, x)
-    monkeypatch.setattr(D, "_CF_MAX_TERMS", 6)
+    monkeypatch.setattr(E, "_CF_MAX_TERMS", 6)
     with pytest.raises(ReferenceNotConverged):
         D.beta_inc(500.0, 2000.0, 0.2)
 
@@ -100,11 +101,11 @@ def test_continued_fraction_sign_pattern_is_an_enclosure_only_while_m_is_below_b
     have signs - + + - - + + ...; for b = 1/2 (Student t) every convergent is below the limit: no enclosure. This
     is why the module states 'converged with record' and not 'certified bound'."""
     for a, b, x in ((16, 16, Fraction(1, 10)), (16, 16, Fraction(2, 5)), (3, 40, Fraction(1, 20))):
-        c = D._cf_convergents(Fraction(a), Fraction(b), x, 90)
+        c = E._cf_convergents(Fraction(a), Fraction(b), x, 90)
         lim = c[-1]
         for n, v in enumerate(c[:24], start=1):
             assert (v < lim) == (n % 4 in (0, 1)), (a, b, x, n)
-    c = D._cf_convergents(Fraction(5, 2), Fraction(1, 2), Fraction(2, 5), 90)
+    c = E._cf_convergents(Fraction(5, 2), Fraction(1, 2), Fraction(2, 5), 90)
     assert all(v < c[-1] for v in c[:40]) and all(u < v for u, v in zip(c[:40], c[1:41]))
     assert float(c[1]) == pytest.approx(1 / (1 - 3.0 * 0.4 * 2.5 / (2.5 * 3.5)), rel=1e-14)   # C_2 = 1/(1 + d_1)
 
@@ -305,14 +306,14 @@ def test_noncentral_f_limits_bound_quantile_and_boundaries():
 # ------------------------------------------------------------------ mutations
 def test_mutation_wrong_sign_of_the_odd_coefficients_is_caught(monkeypatch):
     assert beta_grid_ok() and f_grid_ok()
-    orig = D._cf_coefficient
-    monkeypatch.setattr(D, "_cf_coefficient", lambda a, b, x, n: abs(orig(a, b, x, n)))
+    orig = E._cf_coefficient
+    monkeypatch.setattr(E, "_cf_coefficient", lambda a, b, x, n: abs(orig(a, b, x, n)))
     assert caught(beta_grid_ok) and caught(f_grid_ok)
 
 
 def test_mutation_prefactor_without_the_one_over_a_is_caught(monkeypatch):
-    orig = D._log_prefactor
-    monkeypatch.setattr(D, "_log_prefactor", lambda a, b, x, xc: orig(a, b, x, xc) + math.log(a))
+    orig = E._log_prefactor
+    monkeypatch.setattr(E, "_log_prefactor", lambda a, b, x, xc: orig(a, b, x, xc) + math.log(a))
     assert caught(beta_grid_ok) and caught(t_grid_ok)
     assert caught(lambda: rel(D.binomial_cdf(3, 60, 0.05), float(stats.binom.cdf(3, 60, 0.05))) < 1e-10)
 
@@ -323,12 +324,12 @@ def test_mutation_fixed_switch_point_loses_the_tail(monkeypatch):
     def check():
         return rel(D.f_sf(60.0, 4, 50), float(stats.f.sf(60.0, 4, 50))) < 1e-9
     assert check()
-    orig = D._beta_pair
+    orig = E._beta_pair
 
     def no_tail(a, b, x, xc):
         lo = orig(a, b, x, xc)[0]
         return lo, 1.0 - lo
-    monkeypatch.setattr(D, "_beta_pair", no_tail)
+    monkeypatch.setattr(E, "_beta_pair", no_tail)
     assert caught(check)
 
 
@@ -344,8 +345,8 @@ def test_mutation_alpha_taken_for_the_level_is_caught(monkeypatch):
 
 def test_mutation_noncentrality_not_halved_is_caught(monkeypatch):
     assert ncf_grid_ok()
-    orig = D._poisson_window
-    monkeypatch.setattr(D, "_poisson_window", lambda mu: orig(2.0 * mu))
+    orig = E._poisson_window
+    monkeypatch.setattr(E, "_poisson_window", lambda mu: orig(2.0 * mu))
     assert caught(ncf_grid_ok)
 
 

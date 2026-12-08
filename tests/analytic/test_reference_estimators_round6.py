@@ -268,7 +268,7 @@ def test_mutation_noise_scale_normalised_by_j_instead_of_2j_is_caught(monkeypatc
 
 def test_mutation_normal_quantile_in_place_of_t_is_caught(monkeypatch):
     assert design_matches_scipy() and estimate_matches_brute_force()
-    monkeypatch.setattr(D, "t_isf", lambda q, nu: scipy.stats.norm.isf(q))
+    monkeypatch.setattr(E, "t_isf", lambda q, nu: scipy.stats.norm.isf(q))
     assert caught(design_matches_scipy) and caught(estimate_matches_brute_force)
 
 
