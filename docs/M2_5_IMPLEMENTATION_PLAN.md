@@ -1630,3 +1630,67 @@ and record fields for:
   - `ci-evidence/`, `results/m2.2/`, `docs/reports/`, `docs/governance/`.
 
   No tag was created and nothing was pushed.
+
+## Round 5 (checkpoint 19)
+
+Status: **research and recommendations only.** Authority: independent engineering checkpoint 19, §7
+(`docs/governance/reviews/2026-12-02_19_ENGINEERING_DIRECTION_ACCELERATED_PARALLEL_DEVELOPMENT.txt`). Branch
+`research/m2.5-round5` from `b4af6d9`. No production code; `reference/nonlinear.py` and the pre-registration are
+unchanged; no binding experiment was begun and no reserved root was used. The original **C2 and V1b outcomes stay
+FAILED**. Earlier sections are left as written.
+
+### R5.1 Mutation exposure for A6 and A8
+
+Reference-side prototypes; `scripts/research/m2_5/round5_mutation_exposure.py` → `round5_mutation_exposure.json`.
+Details and open items O1–O4: `docs/M2_5_ENGINEERING_RECOMMENDATIONS.md` §1.
+- **M-A6a:** exposed by A6(a) with probability 1.0 (forced symmetric fit 1960–2400 SE from the true levels); not
+  exposed by A6(b). Resolved.
+- **M-A6b:** exposure depends only on the interval scale ratio r; 1.0 if σ̂² is omitted (r = 166); not reliably exposed
+  for 0.90 < r < 1.12. The definition must be fixed (O2).
+- **A6(b) feasibility:** SE(ĉ) = 4–6 × 10⁻⁵ at SNR 40 dB against the limit 0.0078. Resolved for the stated SNR
+  definition (O1).
+- **M-A8c:** exposed (1.0) only if the leakage control uses an unmodelled fundamental and enough leakage (rectangular
+  weights, or Hann with SNR ≥ 80 dB); an equivalent mutant if the fundamental is fitted jointly. Open: fixture (O3).
+- **M-A8d:** not exposable on the pre-registered plans at realistic noise (needs SNR ≥ 140 dB at N = 2¹⁴).
+  Recommended: a deterministic noise-free check (O4).
+- **R5-MC** (root 4369278130279365780, n = 4000): linearised SE SUPPORTED (sd/SE 0.989, 0.991 ± 0.011; coverage
+  0.9535, 0.9508 ± 0.0034).
+
+### R5.2 Engineering recommendations
+
+`docs/M2_5_ENGINEERING_RECOMMENDATIONS.md`; numbers from `round5_recommendations.py` → `round5_recommendations.json`.
+- A8 target 10⁻³ per capture, derived from 12 families and a 0.95 family-wise pass probability (bound 1.04 × 10⁻³).
+- One measurement accuracy for all profiles; U₉₅ ≤ T/4; structural separations computed for P2–P4.
+- Detection threshold B + s√(2 ln(M/α)). **Finding:** the N5.3 "floor + 6 dB" rule has a worst-case per-line
+  false-claim probability of 1.6 % (630 × α_line) and should be replaced.
+- n = 2000 (coverage) and 1000 (A8) kept, with halved and doubled alternatives.
+- Intervals z·s + B with bounds added linearly; reference accuracy and when the direct sum binds.
+- Three owner decisions, listed at the end of that document.
+
+### R5.3 Review of C21 and CQ-R4-2
+
+`docs/M2_5_C21_CQR42_REVIEW.md`. C21 is half of an exact midpoint identity (the start moves to −½/fs too) and a
+first-order endpoint statement; limits stated. CQ-R4-2: no counter-example to the alias bound (worst measured/bound
+0.47 for clips, 0.018 for quantisers); the closed-form cross-check cannot detect a wrong quantiser rule
+(mid-rise for mid-tread undetected in 16 of 16 cases), so a sample-level comparison is recommended.
+
+### R5.4 Not done, failed or repeated (honest record)
+
+- **R5-C21-a REFUTED by its own criterion** (7.9 × 10⁻⁹ against 10⁻⁹): recorded as failed; the cause is only
+  hypothesised post hoc (argument rounding) and not tested.
+- **R5-C21-b not run** (scope narrowed by the coordinator): the chirp correction in the review is a derivation only.
+- **Task 4 (deterministic development tests under `tests/analytic/`) not delivered**; no test was added in round 5.
+- No addendum to the pre-registration was written; O2–O4 are proposals for a reviewed revision.
+- The work was interrupted by a usage limit after the exposure script was drafted and resumed on 2026-12-08. Each
+  script was run once, on a clean tree, at the commit of the script; no development run preceded either.
+- The exposure script took 69 s (most of it the Monte Carlo fit), above the "seconds" guideline.
+
+### R5.5 Record
+
+- **Commits:** `9e161d4` rules; `1888acf`, `51097b2` exposure script and result; `0df162e`, `9c0063e` recommendation
+  numbers; then the documents and this section.
+- **Seeds:** one new exploratory root, 4369278130279365780 (label in `round5_preregistration.md`), now spent.
+- **Environment:** CPython 3.13, NumPy 2.5.3, SciPy 1.18.1, Linux x86_64, single thread.
+- **Not changed:** contracts, `errors.py`, configurations, inventory, limitations register, `analysis/*`,
+  `reference/*`, the pre-registration, every earlier result file.
+
