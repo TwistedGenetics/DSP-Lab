@@ -349,3 +349,16 @@ Integration authority, in the main tree: M2.2 owner acceptance package and visib
 **Lesson recorded:** seven concurrent agents exhausted the weekly allowance in one burst and lost most of their
 uncommitted work. Later rounds use at most two or three agents, each told to commit early.
 
+**Round 6 (2026-12-08, owner instruction after OWNER-024): completed.** Three agents from `bf8bf42`, each told to
+commit after every step. None lost work.
+
+| Workstream | Delivered | Merge |
+|---|---|---|
+| B2, M2.3 line-claim gate revision 2 | design before code (`cfbfd8e`); `evaluate(..., revision=2)` beside revision 1; 50 tests, 8 mutations; no new root | merged; **not in force** |
+| E, M2.6 round 5 | shared statistics catalogue (32 functions); E5-P pre-registered and run once (P1–P4, C1–C3 PASS; it took 376 s against a two-minute limit); calibrated and conditional phase intervals; `local_probe_law`; procedure LP written, not validated | merged |
+| P, product audio measurements | `scripts/product/audio_measure.py` (aliasing, distortion, resample); 18 tests, 6 mutations; nothing under `src/` changed | merged |
+
+Integration authority, in the main tree: the 310 Twisted Tracker reference renders retained; `repeat_hit_steps` and
+`recurring`; click-scan characterisation (LIM-106); Revision 3 addenda of the M2.4 and M2.5 pre-registrations.
+Not resumed: guard revision 3, schema-3 activation, M2.7–M2.10 round 2.
+

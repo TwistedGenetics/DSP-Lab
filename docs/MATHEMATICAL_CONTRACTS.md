@@ -438,6 +438,41 @@ M2.5 completed; see `docs/PARALLEL_PROGRAMME.md`. Decisions are subject to indep
 evidence): Stage D lab cases, label "DSP-LAB M2.3 Stage D lab cases (deterministic fixtures, not statistical
 evidence)".
 
+## Round-6 decisions of the integration authority (2026-12-08, after OWNER-024)
+
+Three workstreams, all completed and merged (see `docs/PARALLEL_PROGRAMME.md`). Decisions are subject to independent
+review.
+
+- **Gate revision 2: implemented, not in force.** `line_gate.evaluate(..., revision=2)` exists beside revision 1;
+  the default and every production path stay on revision 1. Wiring it into `aliasing_entry` is **[open]** until
+  reviewed: `_gated_status` must then treat `not_assessed` and `conditional` non-detections as withheld, never as
+  `below_noise_floor`.
+- **Phase interval at low SNR (LIM-104): reference available, not adopted.** E5-P (pre-registered, amendment 1 before
+  the script; one run): the delta-method interval covers 0.882, 0.911, 0.933, 0.941 at SNR 1.5, 2, 3, 4; the
+  calibrated arcsin interval (q = 2.2668) covers 0.976–0.977 at every SNR tested. The amendment text says q ≈ 2.265;
+  the computed value is 2.2668 and is the one used. Both new intervals assume isotropic, known covariance. Until an
+  estimated-scale version is validated, revision 2's rule stands: a phase interval is withheld below 5.5 and is at
+  best `approximate`. **[open]** CQ-25, CQ-28.
+- **Hann overlap threshold:** 2 bins (first zero of the weight transform) stands for revision 2. The agent's own
+  finding that the hann noise correlation is still 1/6 at 2 bins is recorded; 3 bins is **[open]** for review. Not
+  changed after seeing the fixtures.
+- **Short records:** N < 512 makes claims conditional (not withheld), as designed before the code. **[open]** for
+  review.
+- **Coloured noise:** procedure LP is written and its exact law implemented (`local_probe_law`); the procedure is
+  not validated by experiment. Its table shows the reported covariance up to 2.5 times too large where the PSD is
+  steep (N = 256, AR(1) 0.9). Revision 1 behaviour (withhold) stays. A pre-registered LP experiment is **[open]**
+  (CQ-26).
+- **Shared statistics catalogue adopted as the map** (`docs/M2_6_SHARED_STATISTICS_CATALOGUE.md`). Nothing is
+  rewired in this round. Eleven script copies of Clopper–Pearson agree to rounding; a shared helper and a SciPy-free
+  F/t/noncentral-F/binomial reference (gap G1) are **[open]**.
+- **"Certified bound" by a proved inequality (CQ-27):** accepted as an exactness class, with the proof cited.
+- **Product audio measurements** (`scripts/product/audio_measure.py`): the characteristic note reads "does not mean
+  anything is wrong". Unexplained peaks are ungated estimates and are labelled so; they are never called aliasing.
+
+**Seeds (round 6).** Spent: M2.6 E5-P root 3236298130695892696; product-audio click characterisation root
+5357519435059469170. Reserved, not spent: 6243691988499733736 (LP Monte Carlo, if authorised). Gate revision 2 used
+no new root (Stage C fixture label, streams 0 and 30–33).
+
 ## Open items
 
 - **[open]** The window for non-coherent line estimation in M2.3 (Hann versus Blackman-Harris, or a declared choice per plan).

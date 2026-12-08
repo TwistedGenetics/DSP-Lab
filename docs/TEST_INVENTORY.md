@@ -207,25 +207,29 @@ Analytic: 118; negative (defective input, device or threshold): 49.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 69 (888 test functions)
+## pytest modules: 74 (982 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
 | `tests/analytic/test_aliasing_stage_c.py` | 26 | M2.3 Stage C: aliasing identification and LIM-101 enforcement (docs/M2_3_STAGE_C_DESIGN.md, contract C20). |
+| `tests/analytic/test_audio_measure.py` | 18 | scripts/product/audio_measure.py (aliasing, distortion, resample): LAB-AM tests T-1 .. T-12 and mutations M-1 .. M-6. |
 | `tests/analytic/test_band_power_edges.py` | 5 | LAB-M1-006: band-power accuracy at bin and band boundaries, across FFT |
 | `tests/analytic/test_band_power_endpoints.py` | 8 | Band power at the spectrum endpoints (M1 acceptance response, additional |
-| `tests/analytic/test_discontinuity.py` | 13 | Discontinuity, dropout, retrigger and render-comparison measurements (dsp_lab.analysis.discontinuity): LAB-CLK |
+| `tests/analytic/test_discontinuity.py` | 20 | Discontinuity, dropout, retrigger and render-comparison measurements (dsp_lab.analysis.discontinuity): LAB-CLK |
 | `tests/analytic/test_folding.py` | 15 | M2.3 Stage A: exact folding primitives (review document 16 section 19 step 7; contracts C2, C3, C16, C17, C10). |
 | `tests/analytic/test_fundamental_inference.py` | 10 | LAB-M1-001: dominant frequency vs inferred musical fundamental. |
 | `tests/analytic/test_lab_registry_analytic.py` | 2 | Every analytic lab case (LAB-*-NNN) must PASS against its independent reference. |
+| `tests/analytic/test_line_gate_revision_2.py` | 30 | M2.3 line-claim gate, revision 2 (docs/M2_3_GATE_REVISION_2_DESIGN.md). |
 | `tests/analytic/test_lines.py` | 20 | M2.3 Stage B: spectral line measurement (dsp_lab.analysis.lines) against independent computations. |
 | `tests/analytic/test_m2_4_mock_converter_fixtures.py` | 5 | M2.4 round 4: the specified mock-converter fixtures (``tests/analytic/m2_4_mock_converters.py``) are the round-3 |
 | `tests/analytic/test_m2_4_round5_deterministic.py` | 11 | M2.4 round 5 (checkpoint 19 section 6): deterministic development checks through the specified mock converters. |
 | `tests/analytic/test_m2_5_round4_facts.py` | 13 | M2.5 round 4 (checkpoint 18): regression tests for the facts that pre-registration Revision 2 and V1b-R1 rest on. |
+| `tests/analytic/test_m2_6_shared_statistics.py` | 13 | M2.6 round 5, item 1: numerical agreement of the duplicate and near-duplicate implementations listed in |
 | `tests/analytic/test_measurement_config.py` | 36 | LAB-M1-012: versioned measurement configuration. |
 | `tests/analytic/test_oscillator_models_stage_d.py` | 15 | M2.3 Stage D: oscillator reference models (docs/M2_3_STAGE_D_DESIGN.md): D-1, D-7, D-8 (mutations), D-9. |
 | `tests/analytic/test_reference_estimators.py` | 37 | Tests of the independent line-estimator reference ``dsp_lab.reference.estimators`` (owner: M2.6; decision CQ-2, |
 | `tests/analytic/test_reference_estimators_round4.py` | 34 | Tests of the round-4 additions to ``dsp_lab.reference.estimators`` (owner: M2.6; checkpoint 18 section 6): |
+| `tests/analytic/test_reference_estimators_round5.py` | 21 | Tests of the round-5 additions to ``dsp_lab.reference.estimators`` (owner: M2.6; checkpoint 19 section 8): phase |
 | `tests/analytic/test_reference_independence.py` | 3 | dsp_lab.reference must not depend on the analyzers it is used to check. |
 | `tests/analytic/test_reference_kernels.py` | 70 | Tests of the independent kernel reference ``dsp_lab.reference.kernels`` (contract C16; owner M2.4, C13). |
 | `tests/analytic/test_reference_kernels_conditioning.py` | 26 | Round-3 tests of ``dsp_lab.reference.kernels``: usable ranges, guards, exact fallbacks, a-priori error bounds and |
@@ -238,6 +242,7 @@ Analytic: 118; negative (defective input, device or threshold): 49.
 | `tests/analytic/test_reference_series.py` | 45 | Tests of the independent oscillator-spectra reference ``dsp_lab.reference.series`` (C13 owner: M2.6). |
 | `tests/analytic/test_thd_order_limit.py` | 9 | LAB-M1-005: limited-order THD is labelled as such and the excluded orders are reported. |
 | `tests/analytic/test_transfer_reference.py` | 20 | M2.1 reference and independence tests. |
+| `tests/analytic/test_twisted_tracker_reference.py` | 5 | Retained Twisted Tracker reference renders (scripts/product/twisted_tracker/reference.py): the fixed-point storage |
 | `tests/integration/test_ci_budget_policy.py` | 3 | CI budget policy of the m1-core workflow (checkpoint 17 section 7): LAB-CIB-001..003. |
 | `tests/integration/test_cli.py` | 14 | End-to-end CLI tests: real files, real exit codes, schema-valid reports. |
 | `tests/integration/test_comparator_malformed_evidence.py` | 12 | Evidence-comparator robustness (F-M2.1-A1 and F-M2.1-A2, corrected under review document 16 section 19 step 4). |
