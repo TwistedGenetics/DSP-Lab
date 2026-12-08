@@ -128,3 +128,88 @@ contributor list truncated (C2); non-reduced ratio accepted (D1).
 `tests/analytic/test_m2_4_production_increment_1.py`, target below 90 s on the shared machine; import-graph test of
 both new modules (interface section 5, item 1); bitwise identity of the moved templates with the frozen round-3
 templates (item 2).
+
+## Status (added after the tests ran; sections 1 to 5 above are unchanged since commit `2a1ce10`)
+
+**Commits (branch `work/m2.4-production`).** `2a1ce10` this note before code; `43195d1` `signals/resamplers.py`;
+then `analysis/resampling.py`, the test file and one test-side correction (hashes in the final report). Environment:
+CPython 3.13, NumPy 2.5.3, SciPy 1.18.1 (through `analysis.lines` only), Linux, one thread.
+
+**Run.** `PYTHONPATH=src /tmp/venvt/bin/python -m pytest tests/analytic/test_m2_4_production_increment_1.py`:
+87 passed, 1 skipped (147 separate captures of the 160/147 mock, covered by the spaced capture; cost), 11 s.
+With `test_reference_independence.py`, the six reference kernel and multirate files, the fixture test,
+`test_lines.py` and `test_folding.py`: 801 passed, 1 skipped, 24 s. The full suite and `validate-lab` were not run
+(no lab case was added or changed).
+
+### What passed
+
+| Check | Outcome |
+|---|---|
+| D1, D2 | exact on 8 rate pairs; both sides of `max_ratio_denominator` |
+| P1 to P3 | exact agreement with `tone_output_bins` and `plan_collisions` for every coprime L, M ≤ 7, u ∈ {2, 5, 6, 8}, every admissible bin singly and more than 2000 tone pairs, plus 160/147 |
+| P4 | every boundary of the list; u = 2T + 1 refused, u = 2T + 2 accepted |
+| A1 | bitwise on 8 prototypes (97, 65, 129, 49, 4, 5, 15 and 1281 taps; ratios 3/2, 2/3, 4/1, 1/3, 1/1, 5/7, 8/3, 160/147), separate captures and one spaced capture, equal to `multirate.recover_prototype` |
+| A2 | coverage 1/3 refused with the coverage in the details; withheld taps are NaN; minimal spacing passes and S − M is refused; exact-length capture passes and one sample shorter is refused |
+| B1 | FFT sums within the sum of both a-priori bounds; measured error 1.8 × 10⁻¹⁵ against a production bound 4.2 × 10⁻¹² (97 taps) and 2.0 × 10⁻¹³ against 2.9 × 10⁻¹¹ (1281 taps), so the provisional FFT model has a margin of 150 to 2300 on these fixtures |
+| B2, B3, B6 | hold on 10 tap sets and 18 bands, at the default settings and at the coarsest admissible ones (2 cells per lobe, order 3); an added dense direct-sum check (4001 reference points per band) lies inside every certificate |
+| B4 | largest gap 0.0069 dB (97 taps, stopband at −112.2 dB re L²); 0.0045 dB at −111.0 dB (129 taps). Every asserted band is below 0.01 dB; the three stopbands deeper than −100 dB, which the rule does not assert, are also below it. The reference's own grid-to-certificate distance on the same bands is 0.207 and 0.083 dB (two-sided edge cells), so the two certificates are not equally tight |
+| B5 | within 1 ulp |
+| C1 to C4 | 11 correct converters × 2 weightings: 0 `fail`; every intended line `pass`; `reference_limited` lines 0 to 8 per case (25 on the rectangular runs), counted and not counted as pass; largest \|c_meas − c_pred\| 1.5 × 10⁻¹⁶ |
+| Defects | N01, N03, N04, N05, N06, N09, N11 each exposed by its named check; the correct converter passes the same check |
+| Heritage | H02 and H03 pass C1 against their declared kernels with 0 `fail`; their strong images are measured and carry no defect status |
+| Mutations | 13 of 13 production mutants rejected by their named check (fold at fs_in, dropped component, inverted conjugation, Nyquist counted as folded, collisions not grouped, ratio not reduced, k₀ sign, branch phase ignored, remainder omitted, derivative terms omitted, origin rotation omitted, unplanned line called image, contributors truncated) |
+
+### Failed or repeated work
+
+- The first run of the test file failed `test_c3` only. Cause: the test helper built a settled capture from two
+  periods, so `settle` = 131 > N_out produced a short capture and `LENGTH_MISMATCH`. The helper was corrected
+  (tiling); no production code and no tolerance was changed. The file was then run once more (87 passed).
+- Before the test file existed, one exploratory smoke script was run on the draft module (one ratio, one prototype,
+  one band pair, one line set). It printed a stopband gap of 0.0069 dB and line residues near 10⁻¹⁷. No criterion of
+  section 4 was written or changed after it: section 4 was committed at `2a1ce10`, before the module.
+- The mutant "FFT rounding term omitted" was considered and not written: the measured FFT error is far below the
+  direct-sum bound of the reference, so no check of section 4 can reject it. It is a stated gap, not a killed mutant.
+
+### Deviations from the interface, with reasons
+
+1. `plan_converter_stimulus(..., *, collisions_intended=False)`: added keyword (reading 2).
+2. `ConverterPlan.tone_bins`, `.separable`; `PrototypeRecovery.taps_recovered`, `.unassigned_peak_abs`, `.L`, `.M`:
+   added fields.
+3. `recover_prototype(..., min_phase_coverage_fraction=Fraction(1))`: added keyword; it is the plan R8 key, and no
+   configuration file may be changed in this round.
+4. `BandFigure.rounding_term` is named `rounding_term_power_re_l2` (unit suffix), and eight fields are added
+   (`refined_max_db`, `refined_min_db`, `certified_upper_db`, `certified_lower_db` and the four `*_power` values).
+5. `band_figures` uses its own remainder bound Σ C(K,k) S_k S_{K−k} instead of Bernstein's inequality, and a
+   one-sided enclosure clipped to the band. The pre-registered mutant "Bernstein degree omitted" therefore has no
+   literal counterpart; "remainder omitted" and "derivative terms omitted" replace it.
+6. `component_lines`: unplanned bins are read from the residual of the planned fit (reading 5); `NON_STATIONARY` is
+   not raised; added line fields `detected`, `line_kind`, `contributor_kinds`, `amplitude_numerical_bound`; added
+   statuses `line_detected` and `detection_withheld_no_noise_reference`; kinds `unplanned` and `mixed`.
+7. `declare_ratio`: `max_ratio_denominator` that is not a positive integer raises `CONFIG_INVALID`; a rate of a
+   non-numeric type raises `BAD_ARGUMENT`.
+8. The capture needs N_out ≥ 64 (`measurement_validity.lines.min_samples`) and at most 512 lines per fit
+   (`method_defaults.lines.max_lines`), i.e. N_out ≤ 1022; the 160/147 template (N_out = 960) was not run through
+   `component_lines` (cost of the pairwise resolution loop in `analysis.lines`), only through the plan and route A.
+9. `signals/resamplers.py` is a copy of the fixture module plus additions; the fixture module and its test were left
+   in place and not retargeted (they are round-4 evidence and not assigned to this task).
+
+### Deferred
+
+2.6 (`fractional_delay_error`, `latency`, `round_trip`), 2.7, N02, N07, N08, N10, H01, H04, H05, the status
+`band_figure_tone_sampled`, `NON_STATIONARY`, lab cases, gate conditions, configuration keys.
+
+### Questions for the integration authority
+
+1. Register `RESAMPLE_RATIO_INVALID`, `RESAMPLE_PLAN_INFEASIBLE`, `RESAMPLE_PHASE_COVERAGE_INSUFFICIENT` in
+   `errors.py`. A test asserts that they are not yet there, so it will fail on purpose when they are added; the
+   module constants should then be replaced by `errors.*`.
+2. Is the FFT rounding model (Higham Theorem 24.2 with μ = 16u, applied to pocketfft) acceptable for a figure called
+   "certified", or should the grid values be recomputed by direct sums where the certificate is binding?
+3. Reading 1: is a component exactly on fs_out/2 "not folded"?
+4. Reading 5: is "detection withheld" the wanted behaviour for unplanned bins without a noise reference, or should a
+   leave-one-out F test on the residual be added (new statistics, needing review)?
+5. Reading 6 marks every line on output DC or Nyquist `not_identifiable` (C20 "edge line"), including an intended
+   tone on Nyquist. Its real value is still measured and passes C1. Is that the wanted status?
+6. `METHOD_ID = "resampling.converter"`, revision 1, is a proposal; it is not in any registry.
+7. The production certificate is tighter than `kernels.certified_power_bound` at band edges on a skirt (one-sided
+   cells). Should the reference adopt the same clipping, so that R3-4 can be closed?
