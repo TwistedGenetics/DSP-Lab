@@ -84,10 +84,11 @@ def test_probe_layout_values_and_boundaries():
     assert len(E.local_probe_frequencies(256, 1, [F(11, 256)], 0)) == 2           # 11 bins: 4 and 7 (11 - 7 = 4)
     # upper edge: 128 - 4 = 124; line at 100 bins keeps offsets up to 22 (i = 0 .. 6)
     assert len(E.local_probe_frequencies(256, 1, [F(100, 256)], 0)) == 7
-    # another modelled line 10.5 bins above: the pair at offset 10 is 0.5 bins from it (dropped), 7 and 13 are kept
+    # another modelled line 10.5 bins above: the pairs at offsets 7, 10 and 13 have their upper member 3.5, 0.5 and
+    # 2.5 bins from it and are dropped whole; 4 (6.5 bins away) and 16 (5.5 bins) are kept
     other = FA + F(21, 2 * 256)
     kept = [u * 256 - b0 for u, _ in E.local_probe_frequencies(256, 1, [FA, other], 0)]
-    assert 10 not in kept and 7 in kept and 13 not in kept and 16 in kept       # 13 is 2.5 bins away: dropped too
+    assert kept == [4, 16, 19, 22, 25]
     with pytest.raises(ValueError):
         E.local_probe_frequencies(256, 1, [FA], 1)
     with pytest.raises(ValueError):
