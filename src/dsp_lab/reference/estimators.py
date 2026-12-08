@@ -2511,3 +2511,152 @@ def local_probe_declared_check(design: LocalProbeDesign, autocovariance: Any) ->
             reasons.append(f"predicted coverage {c:.4f} at covariance_ratio_{which} is outside "
                            f"{design.level} +- {LP_COVERAGE_TOLERANCE}")
     return LocalProbeDeclaredCheck(bool(reasons), tuple(reasons), law, cmin, cmax)
+
+
+# ----------------------------------------------------------------------- calibrated arcsin, estimated noise scale
+__all__ += ["calibrated_phase_quantile_estimated_scale", "calibrated_phase_coverage_estimated_scale",
+            "calibrated_phase_ci_estimated_scale"]
+
+
+def _calibration_defect_t(q: float, nu: float, alpha: float) -> float:
+    """2 P(T_nu > q) + (1 + q^2/nu)^(-nu/2) - 2 alpha: twice the worst-case miss probability of the arcsin interval
+    with multiplier q and a noise scale estimated with nu degrees of freedom, minus twice alpha. Decreasing in q.
+    Tends to ``_calibration_defect`` as nu -> infinity.
+
+    Units: probability. Convention: q >= 0, nu > 0. Exactness: closed form; the t tail as ``distributions.t_sf``.
+    """
+    return 2.0 * _dist.t_sf(q, nu) + math.exp(-0.5 * nu * math.log1p(q * q / nu)) - 2.0 * alpha
+
+
+def calibrated_phase_quantile_estimated_scale(nu: float, level: float = 0.95) -> float:
+    """The multiplier q_nu of the calibrated arcsin phase interval arg c_hat +- arcsin(q_nu s_hat/|c_hat|) when the
+    noise scale s_hat is ESTIMATED with nu degrees of freedom: the root of
+
+        2 P(T_nu > q) + (1 + q^2/nu)^(-nu/2) = 2 (1 - level).
+
+    Derivation (CQ-28). Model: c_hat = c + s (n_1 + j n_2), n_i independent N(0, 1); nu s_hat^2/s^2 ~ chi^2_nu,
+    independent of c_hat. Given U = s_hat/s = u the interval is the known-scale arcsin interval with multiplier q u,
+    whose miss probability at true SNR rho is 2 Phi(-qu) + int_{-qu}^{qu} phi(y) Phi(-sqrt(q^2u^2 - y^2) - rho) dy
+    (``calibrated_phase_quantile``): decreasing in rho for every u, with limit Phi(-qu) + exp(-q^2u^2/2)/2 as
+    rho -> 0. The unconditional miss probability is the mixture over U, hence also decreasing in rho, and
+
+        sup_rho P(miss) = E[Phi(-qU)] + E[exp(-q^2 U^2/2)]/2 = P(T_nu > q) + (1 + q^2/nu)^(-nu/2)/2,
+
+    because Phi(-qU) = P(Z < -qU | U) with Z/U ~ T_nu, and E exp(-t chi^2_nu) = (1 + 2t)^(-nu/2) at t = q^2/(2 nu).
+    The supremum is approached as rho -> 0 and is set to 1 - level. q_nu decreases to the known-scale value 2.2668
+    as nu -> infinity (level 0.95: 2.3661 at nu = 32, 2.4732 at nu = 16, 3.3231 at nu = 4, 16.34 at nu = 1).
+
+    Units: dimensionless (multiples of s_hat). Convention: isotropic covariance s^2 I; nu real >= 1 (Satterthwaite
+    values allowed; the chi^2 law is then a two-moment approximation and the bound is not certified). Exactness:
+    certified bound by the proof above (worst case attained in the limit) when the model holds exactly; exact
+    equation, bisection to float64 on the conservative (larger) side; t tail converged with record.
+    """
+    nu = float(nu)
+    if not (nu >= 1.0 and math.isfinite(nu)):
+        raise ValueError("nu must be finite and >= 1")
+    if not 0.0 < level < 1.0:
+        raise ValueError("level must be in (0, 1)")
+    alpha = 1.0 - level
+    lo, hi = 0.0, 4.0
+    while _calibration_defect_t(hi, nu, alpha) > 0.0:
+        lo, hi = hi, 2.0 * hi
+        if hi > 1e12:
+            raise ValueError("level too close to 1 for this nu")
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if mid <= lo or mid >= hi:
+            break
+        if _calibration_defect_t(mid, nu, alpha) > 0.0:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
+def _arcsin_miss(q: np.ndarray, rho: float) -> np.ndarray:
+    """Miss probability of the known-scale arcsin interval with multiplier q (array) at true SNR rho:
+    2 Phi(-q) + int_{-q}^{q} phi(y) Phi(-sqrt(q^2 - y^2) - rho) dy, by y = q sin t, 8 panels x 32 Gauss-Legendre
+    nodes (the integrand is analytic in t; the round-5 record of ``calibrated_phase_coverage`` shows 1e-13 at 16).
+
+    Units: probability. Convention: s = 1. Exactness: converged (fixed rule; see ``calibrated_phase_coverage``).
+    """
+    edges = np.linspace(-0.5 * math.pi, 0.5 * math.pi, 9)
+    half = 0.5 * (edges[1:] - edges[:-1])
+    t, w = np.polynomial.legendre.leggauss(32)
+    tt = (half[:, None] * t[None, :] + 0.5 * (edges[1:] + edges[:-1])[:, None]).ravel()
+    ww = (half[:, None] * w[None, :]).ravel()
+    sin_t, cos_t = np.sin(tt), np.cos(tt)
+    out = np.empty(q.size)
+    root2, norm = math.sqrt(2.0), 1.0 / math.sqrt(2.0 * math.pi)
+    for i, qi in enumerate(q.tolist()):
+        tail = np.array([0.5 * math.erfc((qi * c + rho) / root2) for c in cos_t.tolist()])
+        dens = np.exp(-0.5 * (qi * sin_t) ** 2) * norm
+        out[i] = math.erfc(qi / root2) + float(np.sum(ww * dens * tail * qi * cos_t))
+    return out
+
+
+def calibrated_phase_coverage_estimated_scale(snr: float, nu: float, level: float = 0.95) -> tuple[float, Any]:
+    """Coverage of the estimated-scale calibrated arcsin interval at true SNR rho = |c|/s:
+    1 - int_0^inf f_U(u) miss(q_nu u, rho) du, f_U the density of U = sqrt(chi^2_nu/nu),
+    f_U(u) = 2 (nu/2)^(nu/2)/Gamma(nu/2) u^(nu-1) exp(-nu u^2/2). Equals ``level`` in the limit rho -> 0 (the value
+    returned at snr = 0), increases with rho and tends to 1 - 2 P(T_nu > q_nu).
+
+    The u integral runs over [0, 1 + 9 sqrt(2/nu)] (the density beyond is below 1e-17 of its mass for nu >= 1) in 32
+    uniform panels of v = u^(1/4) (the integrand is then proportional to v^(4 nu - 1), at least three times
+    differentiable at 0 for any nu >= 1, and the nodes cluster where, for small nu, it varies on the scale 1/q_nu),
+    8, 16, 32 Gauss-Legendre nodes each. Returns (coverage, ConvergenceRecord).
+
+    Units: snr dimensionless. Convention: as ``calibrated_phase_quantile_estimated_scale``; nu >= 1. Exactness:
+    converged with record (declared 1e-9; smoothness class C^3 or better in the integration variable). For nu above
+    about 2000 the density of U is narrower than the panels and the function raises ReferenceNotConverged instead
+    of returning an unconverged value (use ``calibrated_phase_coverage`` there: q_nu is within 2e-4 of q).
+    """
+    if snr < 0:
+        raise ValueError("snr must be >= 0")
+    nu = float(nu)
+    q = calibrated_phase_quantile_estimated_scale(nu, level)
+    logc = math.log(2.0) + 0.5 * nu * math.log(0.5 * nu) - math.lgamma(0.5 * nu)
+    edges = np.linspace(0.0, (1.0 + 9.0 * math.sqrt(2.0 / nu)) ** 0.25, 33)        # in v, u = v^4
+    half = 0.5 * (edges[1:] - edges[:-1])
+    vals = []
+    for npts in (8, 16, 32):
+        t, w = np.polynomial.legendre.leggauss(npts)
+        v = (half[:, None] * t[None, :] + 0.5 * (edges[1:] + edges[:-1])[:, None]).ravel()
+        u, wu = v ** 4, (half[:, None] * w[None, :]).ravel() * 4.0 * v ** 3
+        dens = np.exp(logc + (nu - 1.0) * np.log(u) - 0.5 * nu * u * u)
+        vals.append(1.0 - math.fsum((wu * dens * _arcsin_miss(q * u, float(snr))).tolist()))
+    rec = _convergence_record("calibrated_phase_coverage_estimated_scale", "C^3", "points", [8, 16, 32], vals, 1e-9)
+    if not rec.accepted:
+        raise ReferenceNotConverged("REFERENCE_NOT_CONVERGED: " + "; ".join(rec.reasons), rec)
+    return min(1.0, max(0.0, vals[-1])), rec
+
+
+def calibrated_phase_ci_estimated_scale(a_hat: float, b_hat: float, cov_ab: Any, nu: float, *,
+                                        level: float = 0.95) -> PhaseInterval:
+    """Calibrated arcsin confidence interval for arg c, c = a + jb, when ``cov_ab`` is an ESTIMATED covariance
+    s_hat^2 I with nu degrees of freedom (for example g_hat G_LL of procedure LP, or a residual-based covariance):
+    arg c_hat +- arcsin(q_nu s_hat/|c_hat|), the whole circle when |c_hat| <= q_nu s_hat, with
+    q_nu = ``calibrated_phase_quantile_estimated_scale(nu, level)``. Coverage >= level at EVERY true SNR; exact
+    coverage ``calibrated_phase_coverage_estimated_scale``. The method label is "calibrated_t".
+
+    Units: radians; a, b in amplitude units; cov_ab in amplitude units squared. Convention: C3, C17; s_hat^2 is the
+    largest eigenvalue of cov_ab; ``snr_hat`` = |c_hat|/s_hat. Exactness: certified bound (proof in
+    ``calibrated_phase_quantile_estimated_scale``) under its model: isotropic covariance known up to the scale,
+    nu s_hat^2/s^2 ~ chi^2_nu exactly and independent of c_hat. ``valid`` is False when the anisotropy
+    lambda_max/lambda_min - 1 exceeds 1e-3. With a Satterthwaite nu, or a scale that is not independent of the
+    estimate (hann residual mode, LIM-101), the bound is NOT certified; that is the caller's condition to state.
+    """
+    C = np.asarray(cov_ab, dtype=np.float64)
+    if C.shape != (2, 2):
+        raise ValueError("cov_ab must be the 2 x 2 covariance of (a, b) of an interior line")
+    q = calibrated_phase_quantile_estimated_scale(nu, level)
+    ev = np.linalg.eigvalsh(0.5 * (C + C.T))
+    if ev[0] <= 0:
+        raise ValueError("cov_ab must be positive definite")
+    aniso = float(ev[1] / ev[0] - 1.0)
+    snr = math.hypot(a_hat, b_hat) / math.sqrt(float(ev[1]))
+    est = math.atan2(b_hat, a_hat)
+    hw = math.asin(q / snr) if snr > q else math.pi
+    valid = aniso <= 1e-3
+    reason = "" if valid else f"anisotropy {aniso:.3g} > 1e-3: the coverage proof needs an isotropic covariance"
+    return PhaseInterval(est, hw, est - hw, est + hw, level, "calibrated_t", snr, hw >= math.pi, valid, reason)

@@ -19,6 +19,7 @@ from fractions import Fraction as F
 
 import numpy as np
 import pytest
+import scipy.integrate
 import scipy.stats
 
 from dsp_lab.reference import distributions as D
@@ -302,3 +303,127 @@ def test_round6_public_items_are_exported_and_documented():
         assert doc and "Units:" in doc and "Convention:" in doc and "Exactness:" in doc, name
     assert (E.LP_GUARD_BINS, E.LP_STEP_BINS, E.LP_MAX_PAIRS, E.LP_MIN_PAIRS, E.LP_EDGE_BINS) == (4, 3, 8, 4, 4)
     assert E.LP_COLOUR_ALPHA == 0.001 and E.LP_COVERAGE_TOLERANCE == 0.005
+
+
+# ------------------------------------------------------------------ calibrated arcsin, estimated scale (CQ-28)
+NU_GRID = (1.0, 2.0, 3.7, 4.0, 8.0, 16.0, 32.0, 50.0, 200.0)
+
+
+def quantile_solves_its_equation() -> bool:
+    for nu in NU_GRID:
+        for level in (0.9, 0.95, 0.99):
+            q = E.calibrated_phase_quantile_estimated_scale(nu, level)
+            lhs = 2 * scipy.stats.t.sf(q, nu) + (1 + q * q / nu) ** (-nu / 2)       # SciPy t: a distinct computation
+            if abs(lhs - 2 * (1 - level)) > 2e-11:
+                return False
+    return True
+
+
+def test_estimated_scale_quantile_equation_limit_and_monotonicity():
+    assert quantile_solves_its_equation()
+    q = [E.calibrated_phase_quantile_estimated_scale(nu) for nu in NU_GRID]
+    assert all(a > b for a, b in zip(q, q[1:])) and q[-1] > E.calibrated_phase_quantile()
+    assert q[3] == pytest.approx(3.3231, abs=5e-5) and q[5] == pytest.approx(2.4732, abs=5e-5)
+    assert q[6] == pytest.approx(2.3661, abs=5e-5)
+    assert E.calibrated_phase_quantile_estimated_scale(1e7) == pytest.approx(E.calibrated_phase_quantile(), abs=1e-6)
+    # conservative side of the bisection: the defect at the returned value is <= 0
+    assert E._calibration_defect_t(E.calibrated_phase_quantile_estimated_scale(16.0), 16.0, 1 - 0.95) <= 0.0
+    for bad in ((0.5, 0.95), (math.inf, 0.95), (8.0, 1.0), (8.0, 0.0)):
+        with pytest.raises(ValueError):
+            E.calibrated_phase_quantile_estimated_scale(*bad)
+
+
+def coverage_by_scipy(rho: float, nu: float) -> float:
+    """Second computation: the chi density of U from scipy.stats.chi, the known-scale miss probability with
+    scipy.stats.norm on a single 240-node panel, and the u integral by scipy.integrate.quad (adaptive)."""
+    q = E.calibrated_phase_quantile_estimated_scale(nu)
+
+    t, w = np.polynomial.legendre.leggauss(240)                 # one panel in t, y = qq sin t (smooth integrand)
+    tt, ww = 0.5 * math.pi * t, 0.5 * math.pi * w
+
+    def miss(qq: float) -> float:
+        y, root = qq * np.sin(tt), qq * np.cos(tt)
+        inner = float(np.sum(ww * scipy.stats.norm.pdf(y) * scipy.stats.norm.cdf(-root - rho) * root))
+        return 2 * scipy.stats.norm.sf(qq) + inner
+    scale = 1 / math.sqrt(nu)
+    val = scipy.integrate.quad(lambda u: scipy.stats.chi.pdf(u, nu, scale=scale) * miss(q * u), 0, 1 + 9 * math.sqrt(2 / nu),
+                               epsabs=1e-12, epsrel=1e-11, limit=200)[0]
+    return 1 - val
+
+
+def coverage_is_calibrated() -> bool:
+    ok = True
+    for nu in (1.0, 2.5, 4.0, 16.0, 31.7, 200.0):
+        q = E.calibrated_phase_quantile_estimated_scale(nu)
+        c = [E.calibrated_phase_coverage_estimated_scale(rho, nu)[0] for rho in (0.0, 0.5, 1.0, 2.0, 4.0, 8.0, 60.0)]
+        ok = ok and abs(c[0] - 0.95) < 1e-9 and all(a < b + 1e-12 for a, b in zip(c, c[1:]))
+        ok = ok and abs(c[-1] - (1 - 2 * scipy.stats.t.sf(q, nu))) < 1e-9
+    return ok
+
+
+def test_estimated_scale_coverage_is_level_at_zero_increases_and_has_the_stated_limit():
+    assert coverage_is_calibrated()
+    c, rec = E.calibrated_phase_coverage_estimated_scale(2.0, 16.0)
+    assert rec.accepted and rec.successive_differences[-1] <= 1e-9
+    with pytest.raises(ValueError):
+        E.calibrated_phase_coverage_estimated_scale(-1.0, 8.0)
+    with pytest.raises(ArithmeticError):                # refused, not silently unconverged, for a very narrow law
+        E.calibrated_phase_coverage_estimated_scale(2.0, 1e5)
+    # nu -> infinity meets the known-scale coverage of round 5
+    assert E.calibrated_phase_coverage_estimated_scale(3.0, 2000.0)[0] == pytest.approx(
+        E.calibrated_phase_coverage(3.0)[0], abs=2e-5)
+
+
+@pytest.mark.parametrize("rho,nu", [(0.0, 4.0), (3.0, 16.0), (5.5, 31.7), (2.0, 1.0)])
+def test_estimated_scale_coverage_equals_the_scipy_double_integral(rho, nu):
+    assert E.calibrated_phase_coverage_estimated_scale(rho, nu)[0] == pytest.approx(coverage_by_scipy(rho, nu), abs=2e-9)
+
+
+def test_estimated_scale_ci_values_boundaries_and_flags():
+    nu = 16.0
+    q = E.calibrated_phase_quantile_estimated_scale(nu)
+    ci = E.calibrated_phase_ci_estimated_scale(3.0, 4.0, 0.25 * np.eye(2), nu)      # |c| = 5, s_hat = 0.5: snr 10
+    assert ci.method == "calibrated_t" and ci.valid and not ci.full_circle
+    assert ci.estimate == pytest.approx(math.atan2(4.0, 3.0)) and ci.snr_hat == pytest.approx(10.0)
+    assert ci.half_width == pytest.approx(math.asin(q / 10.0), rel=1e-12)
+    known = E.calibrated_phase_ci(3.0, 4.0, 0.25 * np.eye(2))
+    assert ci.half_width > known.half_width                                         # the price of estimating s
+    wide = E.calibrated_phase_ci_estimated_scale(3.0, 4.0, 0.25 * np.eye(2), 1e7)
+    assert wide.half_width == pytest.approx(known.half_width, abs=1e-6)
+    for r, full in ((q * 0.999, True), (q * 1.001, False)):                         # the whole-circle boundary
+        c = E.calibrated_phase_ci_estimated_scale(r, 0.0, np.eye(2), nu)
+        assert c.full_circle is full and (c.half_width == math.pi) is full
+    aniso = E.calibrated_phase_ci_estimated_scale(3.0, 4.0, np.diag([0.25, 0.26]), nu)
+    assert not aniso.valid and "anisotropy" in aniso.reason
+    for call in (lambda: E.calibrated_phase_ci_estimated_scale(1, 1, np.eye(3), nu),
+                 lambda: E.calibrated_phase_ci_estimated_scale(1, 1, np.diag([1.0, -1.0]), nu),
+                 lambda: E.calibrated_phase_ci_estimated_scale(1, 1, np.eye(2), 0.2)):
+        with pytest.raises(ValueError):
+            call()
+
+
+def test_mutation_known_scale_quantile_with_an_estimated_scale_is_caught(monkeypatch):
+    """The defect CQ-28 is about: using q = 2.2668 with an estimated scale under-covers at low SNR (0.9273 at
+    nu = 16, rho -> 0)."""
+    assert coverage_is_calibrated() and quantile_solves_its_equation()
+    monkeypatch.setattr(E, "calibrated_phase_quantile_estimated_scale", lambda nu, level=0.95: E.calibrated_phase_quantile(level))
+    assert caught(coverage_is_calibrated) and caught(quantile_solves_its_equation)
+    q0 = E.calibrated_phase_quantile()
+    worst = 1 - scipy.stats.t.sf(q0, 16) - 0.5 * (1 + q0 * q0 / 16) ** -8          # 0.9273
+    assert E.calibrated_phase_coverage_estimated_scale(0.0, 16.0)[0] == pytest.approx(worst, abs=1e-9)
+    assert 0.92 < worst < 0.93
+
+
+def test_mutation_chi_square_term_with_the_wrong_exponent_is_caught(monkeypatch):
+    assert quantile_solves_its_equation()
+    monkeypatch.setattr(E, "_calibration_defect_t", lambda q, nu, alpha: 2.0 * D.t_sf(q, nu)
+                        + (1.0 + q * q / nu) ** (-nu) - 2.0 * alpha)
+    assert caught(quantile_solves_its_equation) and caught(coverage_is_calibrated)
+
+
+def test_estimated_scale_items_are_exported_and_documented():
+    for name in ("calibrated_phase_quantile_estimated_scale", "calibrated_phase_coverage_estimated_scale",
+                 "calibrated_phase_ci_estimated_scale"):
+        assert name in E.__all__
+        doc = getattr(E, name).__doc__
+        assert "Units:" in doc and "Convention:" in doc and "Exactness:" in doc
