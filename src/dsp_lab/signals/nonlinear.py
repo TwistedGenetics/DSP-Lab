@@ -168,3 +168,62 @@ def threshold_distance(x: Any, step: float, rule: str) -> float:
         raise MeasurementError(errors.BAD_ARGUMENT, f"rule must be one of {QUANTISER_RULES}, got {rule!r}")
     u = _array(x) / q - (0.5 if rule == "mid-tread" else 0.0)
     return float(np.min(np.abs(u - np.round(u))) * q) if u.size else math.inf
+
+
+# ------------------------------------------------------------------------------- two-tone drive (increment 2)
+
+SPEC["coherent_two_tone"] = {
+    "equation": "x[n] = A1 cos(2 pi ((c1 n) mod N) / N + phi1) + A2 cos(2 pi ((c2 n) mod N) / N + phi2)",
+    "arithmetic": "float64; each phase reduced exactly in integers before the float division",
+    "harmonics": "two lines, c(f1) = A1 e^{j phi1} at f1 = c1 fs / N and c(f2) = A2 e^{j phi2} at f2 = c2 fs / N. "
+                 "Through a polynomial g the product (m1, m2) at m1 f1 + m2 f2 is exactly "
+                 "2 E(m1, m2) e^{j (m1 phi1 + m2 phi2)}, E the coefficient of z1^m1 z2^m2 in "
+                 "g((A1/2)(z1 + 1/z1) + (A2/2)(z2 + 1/z2)); (0, 0) is E(0, 0)",
+    "class": CHARACTERISTIC,
+}
+
+
+def _observed_bin(b: int, n: int) -> int:
+    """Bin in 0..n/2 at which the sampled real line of (unfolded) bin b is observed."""
+    r = b % n
+    return min(r, n - r)
+
+
+def coherent_two_tone_plan(fs: Any, n: int, cycles1: int, cycles2: int, max_order: int) -> dict[str, Any]:
+    """Plan of a coherent two-tone drive: f_i = cycles_i * fs / n exactly (Hz), 0 < f_i < fs / 2, f1 != f2.
+
+    Every product (m1, m2) with |m1| + |m2| <= max_order (one representative per conjugate pair, plus (0, 0)) is
+    placed at its observed bin min(b mod n, n - b mod n), b = m1 c1 + m2 c2, in integer arithmetic. The plan is
+    refused (NONLINEAR_PLAN_INFEASIBLE) if a tone shares its observed bin with another product; other collisions
+    are listed in ``collisions`` (groups of [m1, m2]) and are a property of the layout, not a fault."""
+    if isinstance(fs, bool) or not isinstance(fs, (int, Fraction)) or fs <= 0:
+        raise MeasurementError(errors.BAD_ARGUMENT, f"fs must be a positive exact rational, got {fs!r}")
+    n = _positive_int(n, "n")
+    c1, c2 = _positive_int(cycles1, "cycles1"), _positive_int(cycles2, "cycles2")
+    if isinstance(max_order, bool) or not isinstance(max_order, int) or max_order < 2:
+        raise MeasurementError(errors.BAD_ARGUMENT, f"max_order must be an integer >= 2, got {max_order!r}")
+    if c1 == c2 or 2 * c1 >= n or 2 * c2 >= n:
+        raise MeasurementError(errors.BAD_ARGUMENT, f"cycles must differ and lie below n / 2 = {n / 2}, got "
+                                                    f"({c1}, {c2})")
+    by_bin: dict[int, list[list[int]]] = {}
+    for m1 in range(-max_order, max_order + 1):
+        for m2 in range(-(max_order - abs(m1)), max_order - abs(m1) + 1):
+            b = m1 * c1 + m2 * c2
+            if (m1, m2) != (0, 0) and (b < 0 or (b == 0 and (m1 < 0 or (m1 == 0 and m2 < 0)))):
+                continue
+            by_bin.setdefault(_observed_bin(b, n), []).append([m1, m2])
+    collisions = [sorted(g) for _, g in sorted(by_bin.items()) if len(g) > 1]
+    for tone in ([1, 0], [0, 1]):
+        for g in collisions:
+            if tone in g:
+                raise MeasurementError(NONLINEAR_PLAN_INFEASIBLE, f"the tone {tone} shares its observed bin with "
+                                                                  f"the products {g}", collision=g)
+    return {"fs_hz": Fraction(fs), "n": n, "cycles1": c1, "cycles2": c2, "max_order": max_order,
+            "f1_hz": Fraction(c1) * Fraction(fs) / n, "f2_hz": Fraction(c2) * Fraction(fs) / n, "coherent": True,
+            "collisions": collisions, "phase_convention": "cosine, frame origin n = 0 (C3)"}
+
+
+def coherent_two_tone(n: int, cycles1: int, cycles2: int, amplitude1: float = 1.0, amplitude2: float = 1.0,
+                      phase1_rad: float = 0.0, phase2_rad: float = 0.0) -> np.ndarray:
+    """Sum of two coherent tones (SPEC['coherent_two_tone'])."""
+    return (coherent_tone(n, cycles1, amplitude1, phase1_rad) + coherent_tone(n, cycles2, amplitude2, phase2_rad))
