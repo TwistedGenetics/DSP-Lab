@@ -212,3 +212,35 @@ Observed against the tolerances stated in the test file before its first run (no
 
 The two wide tolerances (1.0 dB and 0.05 dB) could be tightened, but only by a decision made before a new run.
 
+
+## 6. Repeated hits, per-cycle events and the retained Twisted Tracker reference (2026-12-08)
+
+**Repeated hits (`discontinuity.repeat_hit_steps`).** For a sound triggered several times at known sample positions:
+the largest sample-to-sample step at each repeated hit, as a multiple of the step at the first hit. A first hit starts
+from rest; a repeated hit that starts with a jump many times larger points at an envelope or gain reset on a running
+oscillator, or at a voice cut. This is the measure behind product test 01 (808 low tom: 24.5×). It needs the trigger
+positions and the render's latency; it does not depend on the click scan. A hard cut can be intentional (Paula
+retriggers cut hard): the number is reported, not judged.
+
+**Per-cycle events (`discontinuity.recurring`).** A saw or pulse has a steep flank every cycle, and the scan reports
+each one (110 per second on a 110 Hz saw, band-limited or not). `recurring` labels events that repeat at an audio-rate
+period (at most 25 ms) and leaves the rest as isolated. Nothing is removed. Repetitions slower than 40 per second are
+never grouped, so retrigger clicks on 16ths or 32nds stay isolated.
+
+**What the scan cannot see (LIM-106).** Steps inside bright or noisy material (hats, cymbals, snares, a 12 kHz tone,
+8-bit held noise) are not found, even at three times the local RMS. No absence of clicks may be concluded there.
+
+**Retained reference renders.** `results/product/twisted_tracker/reference_4f3c585/` holds the 310 headless renders of
+product commit `4f3c5858` (280 drum, 30 player; 35.5 MB) in fixed-point archives with a step of 2.4 × 10⁻⁷, plus the
+SHA-256 of every original float render.
+
+```sh
+python scripts/product/twisted_tracker/reference.py verify  --ref results/product/twisted_tracker/reference_4f3c585
+python scripts/product/twisted_tracker/reference.py compare --ref results/product/twisted_tracker/reference_4f3c585 \
+    --drums NEW/drums --player NEW/player --out comparison.json      # a future build, rendered with the same drivers
+python scripts/product/twisted_tracker/reference.py unpack  --ref results/product/twisted_tracker/reference_4f3c585 --out DIR
+```
+
+`compare` reports, per render: bit-identical to the original or not, the largest difference and where it starts.
+A build made with another compiler or on another platform will not be bit-identical; then the size of the difference
+is what matters, and no tolerance has been set for it yet.
