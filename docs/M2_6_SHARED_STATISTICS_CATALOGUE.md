@@ -63,7 +63,7 @@ integration authority. It was compiled by reading `src/dsp_lab/reference`, `src/
 | S18 | Exact (Rice-inversion) amplitude interval, isotropic known σ | reference only: `amplitude_ci(method="rice")`, `rice_cdf`, `_rice_quantile_bound`; scripts use `stats.rice` for predictions | exact (certified CDF; bisection 10⁻¹²) | M2.6; proposed R7 for M2.3 below SNR 3 | Reference/SciPy pair only | `test_d10_rice_cdf_equals_scipy` |
 | S19 | Delta-method phase interval arg ĉ ± q·√(hᵀCh) | production: `analysis/lines.py: measure` (`u_phase_rad`; **no interval and no phase flag**, LIM-104); reference: `phase_ci(method="delta")`, exact coverage `phase_interval_coverage` | asymptotic; coverage curve converged with record | M2.3 (reported u only), M2.6 | Near-duplicate (same standard deviation) | `test_d8_delta_method_…` |
 | S20 | Arcsin and projected phase intervals | reference only: `phase_ci(method="arcsin" \| "projected")` | arcsin: asymptotic, valid from SNR 1.1; projected: exact, conservative (0.968–0.986) | M2.6; LIM-104 mitigation | None | round-4 tests |
-| S21 | Conditional (von Mises) phase interval, certified ≥ level at every SNR | reference only: `conditional_phase_ci`, `von_mises_tail` (round 5, plan §5.4) | certified bound (conservative) | M2.6; LIM-104 | None | `tests/analytic/test_reference_estimators_round5.py` |
+| S21 | Phase intervals certified ≥ level at every SNR: calibrated arcsin (recommended for LIM-104) and conditional (von Mises; high SNR only) | reference only: `calibrated_phase_ci`, `calibrated_phase_quantile`, `calibrated_phase_coverage`; `conditional_phase_ci`, `von_mises_tail` (round 5, plan §5.2–5.4) | certified bound (conservative: 0.95–0.977 and 0.984–0.9995 at SNR 1.5–8) | M2.6; LIM-104 | None | `tests/analytic/test_reference_estimators_round5.py`; experiment E5-P |
 | S22 | Student-t and normal quantiles | `stats.t.ppf`, `stats.norm.ppf` (production, scripts); `statistics.NormalDist` (reference, `analysis/secondary.py`) | library | all | No duplicate. **No reference-layer t quantile exists** (gap G1) | none |
 
 ### 1.5 Binomial criteria, power and sample size
@@ -83,7 +83,7 @@ integration authority. It was compiled by reading `src/dsp_lab/reference`, `src/
 |---|---|---|---|---|---|---|
 | S29 | Exact coloured covariance BCBᵀ for a known autocovariance | reference only: `wls_covariance_coloured`, `ar1_autocovariance`, `ar1_psd` | exact | M2.6; LIM-101 | None | round-4 tests |
 | S30 | Covariance and dof from a noise-only capture (same-estimator segments) | reference only: `segment_reference_law` (law); **no production implementation** (the gate withholds instead) | exact moments | M2.3 (rule CQ-18), M2.6 | None | round-4 tests |
-| S31 | Covariance and dof when the PSD near the line is estimated from the record itself (local probes) | reference: `local_probe_law` (round 5, plan §5.5) if delivered; otherwise the written procedure only | exact moments; ν two-moment | M2.6 proposal for M2.3 | None | `test_reference_estimators_round5.py` if delivered |
+| S31 | Covariance and dof when the PSD near the line is estimated from the record itself (local probes) | reference only: `local_probe_law` (law and calibration of the scale; round 5, plan §5.5). The procedure itself is written, **not implemented and not validated by experiment** | exact moments; ν two-moment | M2.6 proposal for M2.3 | None | `tests/analytic/test_reference_estimators_round5.py` |
 | S32 | Band-power statistics in white noise (mean, relative standard deviation; Hann) | `reference/analytic.py: white_noise_band_power_stats, hann_white_noise_band_power_stats, hann_band_power_relative_std`; research `m2_7_10/m2_10_spectral_random_error.py` | exact / as stated there | M1, M2.10 | Outside M2.3–M2.6; listed so that M2.10 does not re-derive it | none |
 
 ## 2. Gaps (functions used by several milestones with no reference-layer implementation)
@@ -143,7 +143,7 @@ and the tie rule in S25.
   the three differ by a factor that is easy to lose (the catalogue found no error).
 - **R-5. Intervals (S17–S21): the reference module is the single home of the interval mathematics**; `lines.py`
   revision 1 stays as accepted. A later `lines.py` revision that adds a phase interval or a Rice interval should be
-  verified against `phase_ci`, `conditional_phase_ci` and `amplitude_ci`, not carry its own derivation.
+  verified against `phase_ci`, `calibrated_phase_ci` and `amplitude_ci`, not carry its own derivation.
 - **R-6. Gap G1: decide once** whether a SciPy-free F / t / noncentral-F / binomial reference is required. If yes, it
   is one M2.6 work item with tests (the unreviewed draft in the interrupted worktree is a starting point, not
   evidence).
