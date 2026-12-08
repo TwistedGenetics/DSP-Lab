@@ -2313,3 +2313,104 @@ here and verified numerically; no literature source is claimed for them.
 **Result provenance.** Both JSON files record `git_head`, `worktree_clean` true, the script SHA-256, NumPy 2.5.3,
 SciPy 1.18.1 and CPython 3.13. `round5_phase_coverage.json` is deterministic given the seed root and the library
 versions. No lab case was added or changed, so `validate-lab` was not run.
+
+## Round 6 (after OWNER-024/025; Round-6 decisions of the integration authority)
+
+**Authority.** "Round-6 decisions" in `docs/MATHEMATICAL_CONTRACTS.md` (CQ-24 to CQ-28: a pre-registered LP
+experiment, a shared Clopper–Pearson helper, gap G1 and an estimated-scale phase interval are open and taken up
+here); agent rules, rounds 6 and 7. **No binding experiment is run and no reserved binding seed is used.**
+
+**Branch.** `research/m2.6-round6`, worktree `/home/claude/wt/m2.6-r7`, from commit `78f93b0`.
+
+**Status.** Exploratory research, **not pre-registered binding evidence**. Three bounded items: (1) validation
+experiment E6-LP of the coloured-noise procedure LP of §5.5, with LP as a reference function; (2) shared helpers: one
+Clopper–Pearson function and SciPy-free distribution functions (gap G1); (3) the calibrated arcsin phase interval
+with an estimated noise scale. Additions only: every existing signature and behaviour is unchanged; nothing under
+`analysis/`, `runner/` or `signals/` is edited; no contract, register or configuration is edited; existing research
+scripts and results are untouched.
+
+### 6.1 Pre-registration of the LP validation experiment E6-LP (written and committed before the LP reference function, its tests and the script)
+
+**Question.** Where procedure LP (§5.5) is allowed by a withhold rule fixed in advance, does its amplitude interval
+cover at the nominal 0.95 and is its reported variance the true one? Where the rule says "withhold", is the defect
+that the exact law predicts the one observed?
+
+**Design.**
+- *Record.* x[n] = A cos(2π f n + ψ) + e[n], n = 0 … N − 1, fs = 1, ψ = 0.7 rad, one modelled line.
+  N ∈ {256, 1024, 4096}. Line frequency f ∈ {f_A = 13713/102400 ≈ 0.13392, f_B = 21037/100000 = 0.21037}
+  cycles per sample (the same physical frequency at every N; non-coherent at every N: 34.28/137.13/548.52 bins and
+  53.85/215.42/861.68 bins).
+- *Noise models* (stationary Gaussian, innovation variance 1, drawn exactly from the stationary law: the first one
+  or two samples from the stationary covariance, then the recursion): **white**; **AR(1)** φ = 0.5; **AR(1)**
+  φ = 0.9; **resonant AR(2)** with poles 0.95·e^{±j2π·0.2} (a₁ = 1.9 cos(0.4π), a₂ = −0.9025; resonance at 0.2
+  cycles per sample, next to f_B, half-power width about (1 − 0.95)/π = 0.016 cycles per sample = 4.1 bins at
+  N = 256).
+- 4 models × 3 lengths × 2 lines = **24 cells**.
+- *Amplitude.* A is set per cell so that the true SNR A/√λ_max(Σ_LL) = 20, Σ_LL the exact coloured covariance of
+  the line in the joint fit. At SNR 20 the delta-method amplitude interval's own error is negligible
+  (`delta_method_coverage(20)` is recorded), so the experiment isolates the noise-scale estimate.
+- *Procedure LP as in §5.5, fixed here:* hann weights; guard 4 bins, step 3 bins, at most 8 symmetric pairs, at
+  least 4, pairs dropped within 4 bins of 0 or fs/2; ĝ, Ĉov = ĝG_LL, ν = design dof; record tests (slope, curvature,
+  contamination) each at α_c = 0.001 (provisional, the gate's `COLOUR_ALPHA`). **Amplitude interval:**
+  |ĉ| ± t_{ν,0.975}·√(ĝ·dᵀG_LL d), d = (â, b̂)/|ĉ|. A trial covers when |A − |ĉ|| ≤ half-width.
+- *Trials.* T = 2000 independent records per cell (Monte Carlo SE 0.0049 at 0.95). **Run-time clause:** a pilot of
+  50 trials per cell is timed on the throwaway root 2439252599816443446 (label "DSP-LAB M2.6 research round 6
+  local-probe pilot timing (throwaway; not evidence)"; its outputs are not recorded as evidence and no rule is
+  evaluated on them). If the extrapolated run exceeds 120 s, T is reduced to the largest multiple of 500 that fits,
+  before the evidence root is touched; the tolerances below are then recomputed from the same formulas. The T used
+  is recorded.
+- *Seed root:* **6243691988499733736** (reserved for exactly this in the Round-6 decisions; spent by this
+  experiment). Streams: SeedSequence(root, spawn_key = (6, cell index)), cells ordered model × N × line as listed.
+
+**Withhold rule (design level), fixed before the experiment and derived from the exact law, not from data.** For a
+declared stationary noise autocovariance (in E6-LP: the cell's true model, playing the role of the declared worst
+case of §5.5 rule 5), compute `local_probe_law` for the joint design. Under the two-moment law ĝ ≈ E ĝ·χ²_{ν_s}/ν_s,
+independent of the line estimate, the pivot of a coefficient direction with calibration ratio κ = true/reported
+variance is √κ·T_{ν_s}, so the interval θ̂ ± t_{ν_d,(1+level)/2}·√(ĝG) covers with probability
+
+  c(κ, ν_s, ν_d) = 1 − 2·P(T_{ν_s} > t_{ν_d,(1+level)/2}/√κ),
+
+ν_s the Satterthwaite dof under the declared noise and ν_d the design dof the procedure uses. **LP must withhold**
+when any of these holds:
+- **W1** fewer than 4 symmetric probe pairs (§5.5 rule 1), or the line–probe canonical correlation exceeds 0.05
+  (§5.5 rule 4);
+- **W2** c(κ, ν_s, ν_d) lies outside **[level − 0.005, level + 0.005]** for κ = `covariance_ratio_min` or
+  κ = `covariance_ratio_max`. The tolerance 0.005 is the project's existing meaning of "valid" for a 0.95 interval
+  (LIM-104, `PHASE_DELTA_MIN_SNR`, P4 of E5-P: "within 0.95 ± 0.005"); it is not a new number. The rule is
+  two-sided: an interval that is much too wide is not a calibrated interval and its non-detections are not
+  trustworthy.
+A cell that is not withheld is **allowed**; with ν_d < 50 its result is at most `approximate` (§5.5 rule 1), which
+is the case for every cell here (ν_d ≤ 32). The classification of the 24 cells is computed by the script from the
+law before any random number is drawn and is written to the result. It was **not** computed before this text was
+committed; the round-5 table (other line positions, AR(1) only) suggests that AR(1) 0.9 and the AR(2) model at
+N = 256 will be withheld, and that is a prediction, not a design input.
+
+**Quantities judged and acceptance rules** (family-wise level 0.05 per rule; every per-cell statement at level
+1 − 0.05/24; Clopper–Pearson intervals, two-sided unless stated). All four must hold for PASS; each verdict is also
+reported alone.
+- **A1 (coverage where LP is allowed).** In every allowed cell the Clopper–Pearson interval of the observed
+  amplitude coverage (all T trials, the record tests ignored) meets [0.945, 0.955]. *Binomial tolerance at T = 2000:*
+  the covering count must lie in 1857 … 1937 (observed coverage 0.9285 … 0.9685). The rule cannot resolve 0.005; it
+  rejects a coverage error of about 0.03 or more. That is the stated resolution of this experiment.
+- **A2 (reported variance against the exact law).** In every cell where LP is computable (W1 not triggered),
+  |mean(ĝ)/E_law ĝ − 1| ≤ 3.078·√(2/(ν_s T)) (3.078 = Φ⁻¹(1 − 0.05/48); the mean of T independent ĝ has relative
+  standard deviation √(2/(ν_s T)) exactly, normal by the central limit theorem). The ratio of reported to true
+  amplitude variance, mean(ĝ)·dᵀG_LL d/dᵀΣ_LL d at the true phase direction, is reported next to its exact value
+  1/κ_d; in allowed cells it is inside the range implied by W2 by construction of the rule.
+- **A3 (the predicted coverage is the observed one, allowed or withheld).** In every computable cell the
+  Clopper–Pearson interval of the observed coverage contains c(κ_d, ν_s, ν_d) with κ_d the ratio in the true phase
+  direction. This is the check that the withhold rule's formula describes the procedure; its approximations
+  (two-moment law of ĝ, independence, delta method at SNR 20) are part of what is tested. A failure of A3 in a
+  withheld cell does not make LP unsafe there (it withholds); it is recorded as a failure of the prediction.
+- **A4 (size of the record tests in white noise).** In each of the 6 white cells the one-sided Clopper–Pearson
+  lower bound (level 1 − 0.05/6) of the fraction of trials in which any of the three record tests rejects is
+  ≤ 3α_c = 0.003 (union bound; the F laws are exact for independent probes in white noise).
+
+**Reported without a rule:** the rejection rate of each record test in every cell (the power of the slope and
+curvature tests where W2 withholds was never measured; it is a result, not a criterion); coverage among the trials
+that no record test rejects; the mean half-width relative to the true-covariance half-width; the detection
+statistic is **not** evaluated (no line-absent records in this design).
+
+**Discipline.** One run on a clean committed tree; the result is committed as it comes out, including failure.
+Later analysis is labelled post hoc. Nothing above changes after the reference function exists; if the function
+forces a change of design, it is made as a dated amendment before the script is run.
