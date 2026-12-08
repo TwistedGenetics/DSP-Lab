@@ -29,6 +29,7 @@ METHOD_REVISION = 1
 CONSISTENCY_ALPHA = 0.01          # provisional method constant (design section 4); Bonferroni over predicted lines
 
 INTENDED, ALIAS, EDGE, PROBE = "intended", "alias", "edge", "probe"
+IMAGE = "image"                   # Stage E (docs/M2_3_STAGE_E_DESIGN.md section 4): declared, never measured
 MODEL_CONSISTENT, MODEL_INCONSISTENT = "model_consistent", "model_inconsistent"
 COLLISION, NOT_IDENTIFIABLE = "collision_unresolved", "not_identifiable"
 BELOW_FLOOR, BLACK_BOX = "below_noise_floor", "black_box_anomaly"
@@ -43,6 +44,14 @@ def contribution_role(frequency: Fraction, fs: Fraction, observed_kind: str) -> 
     if 2 * frequency < fs:
         return INTENDED
     return EDGE if observed_kind != folding.INTERIOR else ALIAS
+
+
+@dataclass(frozen=True)
+class ImageComponent(folding.Component):
+    """A component that the caller declares to be an image of a declared sample-rate conversion kernel (M2.3
+    Stage E, docs/M2_3_STAGE_E_DESIGN.md sections 3 and 4). No new field: the type is the declaration. In ``plan``
+    its contribution has the role IMAGE unless the Stage C rule gives EDGE. A model of plain folding.Component
+    records is planned exactly as before."""
 
 
 @dataclass
@@ -60,13 +69,20 @@ class PlannedLine:
 
 
 def plan(components: Sequence[folding.Component], fs: Any) -> list[PlannedLine]:
-    """Fold and group the declared components (Stage A) and assign roles. Sorted by observed frequency."""
+    """Fold and group the declared components (Stage A) and assign roles. Sorted by observed frequency.
+    Contributions of ImageComponent records get the role IMAGE (Stage E), edges excepted."""
     fs = folding.rational(fs, "sample rate")
     if not components:
         raise MeasurementError(errors.BAD_ARGUMENT, "the declared device model has no component")
     out = []
+    declared: dict[Fraction, list[bool]] = {}
+    if any(isinstance(c, ImageComponent) for c in components):       # Stage E path; never taken by plain components
+        for c in components:
+            declared.setdefault(folding.fold(c.frequency, fs).observed, []).append(isinstance(c, ImageComponent))
     for ln in folding.lines(components, fs):
         roles = [contribution_role(c["frequency_hz"], fs, ln.kind) for c in ln.contributions]
+        if declared:
+            roles = [IMAGE if (img and r != EDGE) else r for r, img in zip(roles, declared[ln.observed])]
         out.append(PlannedLine(ln.observed, ln.kind, ln.amplitude, ln.contributions, roles))
     return out
 
