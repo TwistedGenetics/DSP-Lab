@@ -1993,6 +1993,46 @@ statistics catalogue; (2) a phase interval valid at low SNR (LIM-104) with one p
 and behaviour of `reference/estimators.py` is unchanged. Nothing under `analysis/` or `runner/` is edited; no
 contract, register or configuration is edited. The M1 estimator is neither modified nor imported.
 
+### 5.1 Files
+
+| File | Kind |
+|---|---|
+| `docs/M2_6_SHARED_STATISTICS_CATALOGUE.md` | new: the map of shared statistical functions (item 1) |
+| `tests/analytic/test_m2_6_shared_statistics.py` | new: 28 agreement tests of duplicate implementations |
+| `src/dsp_lab/reference/estimators.py` | additions (round-5 block at the end of the module; nothing above it changed) |
+| `tests/analytic/test_reference_estimators_round5.py` | new: 36 tests, 5 mutations |
+| `scripts/research/m2_6/round5_phase_coverage.py` → `results/research/m2_6/round5_phase_coverage.json` | experiment E5-P; seed root 3236298130695892696 |
+| `results/research/m2_6/round5_phase_coverage_run1.log` | console output of the single run |
+| `docs/M2_6_IMPLEMENTATION_PLAN.md` | this section, appended |
+
+### 5.2 Reference additions and exactness classes
+
+Conventions are those of the module (C3 cosine phase, C17 time origin, midpoint weights). s is the per-component
+standard deviation of ĉ; ρ = |c|/s; r = |ĉ|/s.
+
+| Public item | Content | Exactness (C10) | Second computation in the tests |
+|---|---|---|---|
+| `calibrated_phase_quantile` | q solving 2Φ(−q) + e^{−q²/2} = 2(1 − level); q = 2.2668 at 0.95 | exact equation; bisection to float64, conservative side | the equation evaluated with `scipy.stats.norm` (10⁻¹⁵) |
+| `calibrated_phase_coverage` | exact coverage of arg ĉ ± arcsin(q/r): 1 − 2Φ(−q) − ∫φ(y)Φ(−√(q² − y²) − ρ)dy, y = q sin t | converged with record (analytic, 10⁻¹³), no truncation | polar double integral of the round-4 definition by `scipy.integrate.quad` (2 × 10⁻⁹); closed form at ρ = 0; the same law with z reproduces the round-4 arcsin value 0.9017 |
+| `calibrated_phase_ci` → `PhaseInterval` (method `calibrated`) | arg ĉ ± arcsin(q s/\|ĉ\|), whole circle for \|ĉ\| ≤ q s; coverage ≥ level at **every** ρ, equality only as ρ → 0 | **certified bound** (worst case attained and proved), isotropic known covariance; `valid` False above anisotropy 10⁻³ | coverage curve on a 0.1 grid (monotone, ≥ level, limit 2Φ(q) − 1 = 0.97660); E5-P |
+| `von_mises_tail` | P(\|φ\| > h) for von Mises(κ): ∫_h^π g/∫_0^π g, g = e^{κ(cos φ − 1)}, 12 + 12 Gauss–Legendre panels, cut where g < e⁻⁷⁵⁰ | converged with record (analytic, 10⁻¹³) plus certified truncation | Bessel Fourier series with `scipy.special.ive` (5 × 10⁻¹³, κ up to 10⁶); `scipy.integrate.quad`; uniform and normal limits |
+| `conditional_phase_ci` → `ConditionalPhaseInterval`; `PHASE_CONDITIONAL_SNR_FRACTION` = 0.1 (provisional design choice) | Rice lower confidence bound ρ_L for the SNR at level 1 − α₁, then the von Mises(r ρ_L) quantile at tail α − α₁; whole circle when ρ_L = 0 | **certified bound** (Bonferroni split plus monotonicity of the von Mises tail in κ), isotropic known covariance | Rice-density quadrature with SciPy's Rice and von Mises laws; defining equations of ρ_L and h against SciPy; E5-P |
+| `local_probe_law` → `LocalProbeLaw` | exact mean, variance and Satterthwaite dof of the record-internal noise scale ĝ (§5.5), the design-only dof, the calibration ratio of the reported line covariance ĝG_LL against the true BCBᵀ, and the line–probe canonical correlation, for a given noise autocovariance | exact moments (float64); ν two-moment | brute-force N × N matrices with `scipy.linalg.toeplitz` (10⁻¹⁰); white case exactly unbiased; orthogonal rectangular case ν = 2J |
+
+**Derivations used.**
+- *Calibrated arcsin.* With true phase 0 and ĉ = (ρ + n₁) + jn₂, the interval arg ĉ ± arcsin(q/r) (whole circle for
+  r ≤ q) covers iff |n₂| ≤ q and not (Re ĉ < −√(q² − n₂²)). The first event does not depend on ρ. The second has
+  probability ∫_{−q}^{q} φ(y)Φ(−√(q² − y²) − ρ)dy, decreasing in ρ; at ρ = 0 it is ½P(|n₂| ≤ q, r > q) =
+  ½(e^{−q²/2} − 2Φ(−q)). So sup_ρ P(miss) = Φ(−q) + ½e^{−q²/2}, reached as ρ → 0; q is chosen to make it 1 − level.
+  With q = z the same formula gives the round-4 arcsin value 0.9017 at ρ = 0 (checked).
+- *Conditional.* The joint density of (r, φ) is ∝ r exp(−(r² + ρ² − 2rρ cos φ)/2), so φ | r is von Mises(rρ)
+  exactly. P(miss) ≤ P(ρ_L > ρ) + P(|φ| > h, ρ_L ≤ ρ) ≤ α₁ + α₂, because P(ρ_L(R) > ρ) = P(F(R; ρ) > 1 − α₁) = α₁ and,
+  on ρ_L ≤ ρ, the von Mises tail at κ = rρ is no larger than at κ_L = rρ_L (monotone likelihood ratio in cos φ;
+  checked numerically on a grid of 61 κ values).
+- *An exact interval is not practical.* A non-randomised interval with coverage exactly 0.95 for every ρ > 0 cannot
+  exist with a useful width: as ρ → 0 the phase error is uniform and coverage is the expected width over 2π. Both new
+  intervals are therefore certified conservative, and stated so.
+
 ### 5.3 Pre-registration of the phase-interval coverage experiment E5-P (written and committed before the reference function, its tests and the script)
 
 **Question.** At SNR ρ = |c|/s ∈ {1.5, 2, 3, 4, 5.5, 8}, what is the coverage of (a) the existing delta-method phase
