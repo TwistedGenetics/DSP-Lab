@@ -278,3 +278,40 @@ def test_t10_rejects_bad_requests():
         with pytest.raises(MeasurementError):
             D.repeat_hit_steps(y, bad)
 
+
+# ---- T-11: recurring (per-cycle) events are separated from isolated jumps ----
+
+def _saw(f0: float = 110.0, n: int = FS) -> np.ndarray:
+    return 0.4 * (2 * ((f0 * np.arange(n) / FS) % 1.0) - 1)
+
+
+def test_t11_saw_cycles_are_recurring_and_an_inserted_jump_stays_isolated():
+    x = _saw()
+    r = D.recurring(D.scan(x, FS))
+    assert r["counts"]["isolated"] == 0 and r["counts"]["recurring"] >= 100
+    assert all(abs(p - 1 / 110.0) < 2 / FS for p in r["recurring_periods_s"])
+    y = x.copy()
+    y[20000:] += 0.3                                      # one jump between two cycle flanks
+    r2 = D.recurring(D.scan(y, FS))
+    assert [e["sample"] for e in r2["isolated_within_signal"]] == [20000]
+    assert r2["counts"]["recurring"] >= 100 - 8           # the run is split around the jump, nothing else is lost
+
+
+def test_t11_rhythmic_retrigger_clicks_are_never_grouped():
+    """Clicks every 44 ms (32nd notes at 170 BPM) are a rhythm, not a waveform period: all stay isolated."""
+    y, hits = _ringing("envelope", n_hits=10, gap=2117)
+    r = D.recurring(D.scan(y, FS))
+    assert r["counts"]["recurring"] == 0 and r["counts"]["isolated"] >= 5
+
+
+def test_t11_mutations():
+    res = D.scan(_saw(), FS)
+    # without the period bound a rhythm would be hidden: with a 1 s bound the retrigger clicks are (wrongly) grouped
+    y, _ = _ringing("envelope", n_hits=10, gap=2117)
+    assert D.recurring(D.scan(y, FS), max_period_s=1.0)["counts"]["recurring"] > 0
+    # a run shorter than min_run is not a period
+    short = dict(res, events=res["events"][:3])
+    assert D.recurring(short)["counts"]["recurring"] == 0
+    with pytest.raises(MeasurementError):
+        D.recurring(res, min_run=2)
+

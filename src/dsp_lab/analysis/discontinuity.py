@@ -288,3 +288,47 @@ def repeat_hit_steps(x: Any, hit_samples: Sequence[int], *, before: int = 6, aft
             "content": "measurement only: a large ratio means the repeated hit starts with a jump the first hit does "
                        "not have; a hard cut can be an intentional characteristic; no verdict"}
 
+
+RECURRING_MAX_PERIOD_S = 0.025     # 40 Hz: slower repetitions are rhythm (retriggers, rolls), never grouped
+RECURRING_MIN_RUN = 4
+RECURRING_TOLERANCE = 2            # samples
+
+
+def recurring(result: dict[str, Any], *, max_period_s: float = RECURRING_MAX_PERIOD_S, min_run: int = RECURRING_MIN_RUN,
+              tolerance: int = RECURRING_TOLERANCE) -> dict[str, Any]:
+    """Split the within-signal events of a `scan` result into those that recur at an audio-rate period and the rest.
+
+    A waveform with a steep flank every cycle (a saw or pulse, band-limited or not; hard sync) gives one event per
+    cycle: that is the waveform's shape, not a click (characterisation round 1: 110 events per second on a 110 Hz saw).
+    Events are `recurring` when at least `min_run` consecutive within-signal events are spaced by the same interval
+    (within `tolerance` samples) and that interval is at most `max_period_s`. Slower repetitions are never grouped,
+    so retrigger clicks on a rhythm (16ths, 32nds, rolls slower than 40 per second) stay isolated. Nothing is
+    dropped: every event is returned, labelled. Measurement only.
+    """
+    if min_run < 3 or tolerance < 0 or not (max_period_s > 0):
+        raise MeasurementError(errors.BAD_ARGUMENT, "min_run >= 3, tolerance >= 0 and a positive period are required")
+    fs = float(result["fs_hz"])
+    ev = [e for e in result["events"] if e["class"] == WITHIN]
+    pos = np.array([e["sample"] for e in ev], dtype=np.int64)
+    flag = np.zeros(pos.size, dtype=bool)
+    period = np.zeros(pos.size)
+    gaps = np.diff(pos)
+    i = 0
+    while i < gaps.size:
+        j = i
+        while j + 1 < gaps.size and abs(int(gaps[j + 1]) - int(gaps[i])) <= tolerance:
+            j += 1
+        run = j - i + 2                                   # events in this equally spaced run
+        if run >= min_run and gaps[i] / fs <= max_period_s:
+            flag[i:j + 2] = True
+            period[i:j + 2] = float(np.mean(gaps[i:j + 1])) / fs
+        i = j + 1
+    out_rec = [dict(e, recurring=True, period_s=float(p)) for e, f, p in zip(ev, flag, period) if f]
+    out_iso = [dict(e, recurring=False) for e, f in zip(ev, flag) if not f]
+    periods = sorted({round(e["period_s"], 6) for e in out_rec})
+    return {"method": {"id": "time.discontinuities.recurring", "revision": 1},
+            "isolated_within_signal": out_iso, "recurring_within_signal": out_rec,
+            "counts": {"isolated": len(out_iso), "recurring": len(out_rec)}, "recurring_periods_s": periods,
+            "content": "measurement only: recurring events are a per-cycle waveform feature (reported, not removed); "
+                       "isolated events are single jumps; neither is a verdict"}
+
