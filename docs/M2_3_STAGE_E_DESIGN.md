@@ -265,3 +265,91 @@ import line at the end of `runner/cases_m2_1_ca.py`: 001 device equals model (E-
 and negative controls (E-2); 003 hard clip spectral error and series convergence (E-3, E-7); 004 quantisers (E-4);
 005 ADAA1 residual alias (E-5); 006 oversampling residual (E-6); 007 image role (E-8, E-9); 008 unexplained and
 withheld (E-10); N01 invalid model requests.
+
+## 9. Status (2026-12-08, after implementation)
+
+Everything below is deterministic and analytic. No statistical property is claimed, no reserved seed was used, and
+8.0.0 is still a candidate. Sections 1 to 8 are as committed in `8b3c22e`, before any code; they were not edited.
+
+### Implemented
+
+| Item | Where | Evidence |
+|---|---|---|
+| Additive image role (`IMAGE`, `ImageComponent`, one path in `plan`) | `analysis/aliasing.py` (`1ae83ce`) | E-11: plan of plain components equals the Stage C algorithm; gated identification byte-identical with the Stage C plan substituted; source of `contribution_role`, `_theta`, `_consistency_p`, `identify`, `spectral_error` identical to 315c746; Stage C and D tests (63) and lab cases pass unmodified |
+| Declared models (a) to (e), declared curves, sampled models, `mark_images`, `role_summary` | `runner/nonlinear_models.py` revision 1 | E-1 to E-10 |
+| Fixture devices: exact-phase tone, ADAA1 polynomial (division form), oversampled waveshaper, windowed-sinc prototype | `signals/nonlinear_devices_stage_e.py` | E-1, E-13 |
+| Lab cases LAB-NLA-001 … 008, N01 | `runner/cases_m2_3_stage_e.py`, registered at the end of `cases_m2_1_ca.py` | validate-lab: 9 of 9 pass; whole lab 176 of 176 pass (167 before this stage) |
+| Tests: 48 (E-1 … E-13, ten mutations) | `tests/analytic/test_nonlinear_models_stage_e.py` | about 14 s |
+
+Observed values (fixtures of section 6; one run on the committed tree):
+- E-1: every device equals its model within 6·10⁻¹⁶ (bound 10⁻¹²); ADAA1 3·10⁻¹⁶ against the derived bound
+  3.3·10⁻¹⁰; oversampled clip (K = 2000) 3.2·10⁻⁷ against the certified bound 1.05·10⁻³.
+- E-2: 8 lines `model_consistent`; largest line error 0.26 of its C-2 bound; identified alias power 2.3249·10⁻⁴
+  (model −4.7·10⁻⁸ from it, propagated bound 4.0·10⁻⁷).
+- E-3: alias error to intended −30.3 dB (symmetric clip) and −30.8 dB (asymmetric), equal to the reference within
+  10⁻⁹ relative. E-7: errors 1.2·10⁻⁷, 2.5·10⁻⁸, 1.7·10⁻⁹ for M = 4, 16, 64.
+- E-4: quantisation error to tone −49.2, −72.9, −97.0 dB (mid-tread) and −48.9, −73.4, −97.4 dB (mid-rise); the
+  error power is 0.93 to 1.06 times step²/12 (recorded, not a criterion). Closed-form cross-check at 8 bits, folded
+  to order 3q: largest difference 2.3·10⁻⁴ (no acceptance; `reference_limited`).
+- E-5: predicted alias reduction of ADAA1 −6.742 dB, measured −6.745 dB.
+- E-6: for L = 2, 4 and 8 harmonic 5 (25005 Hz, in the transition band of every prototype because the cutoff
+  scales with L) is identified, residual alias power 8.87·10⁻⁷ in each case; harmonics 6 and 7 are
+  `below_noise_floor` with a detection limit. With this prototype family the residual of the first folded harmonic
+  does not improve with L; that is a property of the fixture filters, reported as measured.
+- E-9: image power kept apart from alias power in every converter; folded images (3/2) have role `image`.
+
+### Withheld, and why
+
+1. **Identification of clip and quantiser devices at non-coherent fundamentals** (truncated series in `identify`):
+   no claim and no acceptance. The omitted harmonics are real lines; the behaviour of the consistency test next to
+   unmodelled lines is a statistical question (section 5).
+2. **ADAA1 of non-polynomial curves** (clip, tanh): no independent reference exists; the only route would repeat the
+   device formula.
+3. **The interpolation filter of an oversampled stage** and the intermodulation of its images in the curve.
+4. **Spectral-error acceptance for the oversampled clip:** the reference is limited by the certified tail bound.
+5. **The closed-form quantiser series as a binding model** (jump class, no summable tail bound).
+6. **Preparation-note fixtures not built:** soft clips (tanh, cubic at three drives; the tanh reference is "converged
+   with record"), 12-bit and 16-bit quantisers under `identify`, the defect fixtures (missing decimation filter,
+   wrong ADAA delay compensation, non-uniform quantiser step) and the noise-only control (Stage C has one). The
+   first two defects appear here only as *model* mutations (M5 to M7), which keeps defect and characteristic
+   fixtures apart.
+7. **Models of unknown devices from a fitted static curve** (preparation question 1): not started.
+8. **All statistics** (R15 step 11), and the image aggregate for image-only collisions (`role_summary` counts only
+   `model_consistent` image lines).
+9. **Bookkeeping in files this task does not own:** `docs/TEST_INVENTORY.md` (nine new cases), the R19 row of the
+   implementation plan, and the limitations register are not updated.
+
+### Amendments made during implementation
+
+No criterion or tolerance of section 7 was changed after a result was seen. Differences from the committed text:
+
+1. **E-4 cross-check.** The unaccepted closed-form cross-check is recorded for the 8-bit steps only. For 12 and 16
+   bits the series to order 3q costs tens of seconds (LAB-NLA-004 took 29 s on its first run). The accepted
+   criterion (all three steps, both rules) is unchanged.
+2. **Checks added in the lab cases beyond section 7** (written before their first run): E-5 requires all three
+   alias lines to be identified in both captures; E-10 (2) requires at least one undetected residual alias line, so
+   that the withheld path is exercised (two were found); E-11 (3) also pins `_theta`.
+3. **Ratio tolerances.** E-5 (3) and E-9 (4) say "within the propagated bounds"; the cases use the sum of the two
+   relative bounds times 1.01 (margin for the second-order term).
+4. **Registration.** A comment line and the import line were appended to `cases_m2_1_ca.py`, in the form of the
+   Stage D entry.
+5. **First-run failure, recorded.** LAB-NLA-007 failed two checks on its first run because the case code compared
+   dictionaries serialised in different key order (the roles were as designed). The case code now sorts; no
+   criterion changed. Everything else passed on its first run.
+6. **Feasibility probes before the design.** Before committing the design I ran two read-only one-line checks of
+   existing code (that `kernels.fir_response` accepts exact rationals, and the two fixture roots). No Stage E code
+   existed and no device was measured.
+
+### Questions for the integration authority
+
+1. **Reason text for image lines.** The unchanged `aliasing_entry.identify` lists image lines in `excluded_lines`
+   with the reason written for mixed and edge lines. Should the entry point get an image aggregate and reason of its
+   own (then `role_summary` moves there)?
+2. **Folded images.** A folded image has the role `image` with m ≥ 1 in its contribution. Is a separate role wanted
+   for it?
+3. **Sample evaluation of static curves.** `sampled_static_model` evaluates the declared curve in the runner. A
+   reference function in `reference/nonlinear.py` (M2.5 owner) would be the cleaner home.
+4. **Unmodelled lines and the consistency test** (withheld item 1): is this to be added to the R15 step 11
+   pre-registration?
+5. **`ImageComponent` as a subclass.** The declaration is carried by the component's type so that the unchanged
+   entry point passes it through. Is that acceptable, or should the role be an explicit argument of a revision 2?
