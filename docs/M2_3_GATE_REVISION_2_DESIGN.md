@@ -211,3 +211,54 @@ Revision 2 permits nothing that revision 1 withholds.
 3. R4-R R3 relaxations (20 ≤ N − 2p < 50 flagged; rectangular exact) and R6 (declared worst-case unmodelled content
    (d, q) with the bias budget) are not implemented.
 4. Should a local residual **deficit** be reported as a separate condition?
+
+## 7. Status (after implementation; sections 1 to 6 were committed first, in `cfbfd8e`, and are unchanged)
+
+**Implemented** (`src/dsp_lab/runner/line_gate.py`, commit `9390729`; tests in
+`tests/analytic/test_line_gate_revision_2.py`, commit `a84f628`):
+
+| Item | Code | Boundary tested |
+|---|---|---|
+| Revision switch | `evaluate(m, noise=..., revision=1 \| 2)`; default 1 | default equals revision 1; the revision-1 body and helpers hash to the `bf8bf42` text |
+| Phase interval (LIM-104) | `PHASE_LOW_SNR`, `PHASE_COVERAGE_NOT_SHOWN`; best status `approximate` | ρ̂_φ = 5.5(1 ± 10⁻⁹); anisotropy 10⁻³(1 ± 10⁻⁶) |
+| Main-lobe separation | `OVERLAPPING_COMPONENTS`, `WINDOW_NOT_CHARACTERISED` | spacing H_w − 0.001, H_w, H_w + 0.001 bins, both weightings; own image at 2b = 1.998 and 2 bins, at DC and Nyquist |
+| Unmodelled neighbour | `UNMODELLED_NEIGHBOUR_SUSPECTED`, `NEIGHBOUR_CHECK_NOT_ASSESSED` | p-value at α; with and without a neighbour; N = 511 and 512 |
+| Model-check margin | `MODEL_CHECK_UNSUPPORTED` | N − 2p = 49 and 50 |
+| Noise dof (kept) | `SHORT_RECORD`, now also for phase | ν = 49.999 and 50 |
+| Detection limit | limit with α, Pd, ν on every "not detected"; `DETECTION_LIMIT_NOT_COMPUTABLE` → `not_assessed`; `check_output_r2` | limit None, 0, ∞, NaN, negative |
+
+**Details fixed during implementation** (no rule changed):
+- A residual that is identically zero is not tested (nothing to test); it raises no flag.
+- A degenerate covariance block (λ_min ≤ 0) counts as anisotropic: the phase interval is withheld.
+
+**Observed on the fixtures** (deterministic fixtures; not statistical evidence):
+- A neighbour 3 bins from a line at 0.3 × the noise standard deviation in amplitude (3 × 10⁻⁵ against σ = 10⁻⁴,
+  N = 8192) is flagged locally while the global model check passes and revision 1 permits the line.
+- With rectangular weights the 19-harmonic saw fixture has anisotropy up to 0.042, so phase intervals of several
+  lines are withheld; with hann the largest is 5.5 × 10⁻⁴.
+- A 66-sample record with a probe 1.39 bins from a modelled harmonic is withheld by the separation rule.
+
+**Still withheld, and why**
+- Phase below 5.5, and any `permitted` phase claim: needs the arcsin interval in `lines.py`, or a coverage
+  computation with estimated σ and selection on ρ̂ (pre-registration first).
+- Amplitude below |ĉ|/u = 3: the Rice inversion is not in `lines.py`.
+- Coloured noise: no per-line covariance in `lines.py`; revision 1's behaviour is kept.
+- N − 2p < 50 and ν < 50: not relaxed (hard rule 3).
+- Lines inside one another's main lobe; lines with a local residual excess.
+
+**Not established**
+- The size and power of the residual check, and the calibration of A₉₀, are not measured (deferred study, G1 §10).
+- Revision 2 is not wired into `aliasing_entry.py`; no lab case uses it; `validate-lab` was not run (no lab case
+  added or changed).
+- `docs/TEST_INVENTORY.md`, `docs/LIMITATIONS_REGISTER.md` and `docs/MATHEMATICAL_CONTRACTS.md` are not updated
+  (protected files): the new test file, the LIM-101/LIM-104 mitigation text and a C20 note are for the integration
+  authority.
+
+**Open questions for the integration authority**
+1. to 4. as in §6.
+5. Wiring (§5): `_gated_status` compares with `withheld` only, so `not_assessed` and `conditional` non-detections
+   would be kept as `below_noise_floor` unless the mapping is changed with the switch to revision 2.
+6. Should `NEIGHBOUR_CHECK_NOT_ASSESSED` (N < 512) withhold rather than make claims conditional? Short lab cases
+   would lose their claims.
+7. The phase rule withholds many rectangular-weight lines for anisotropy. Is 10⁻³ (the committed Rice flag) the
+   right bound for the delta phase interval, or should a bound be computed for it?
