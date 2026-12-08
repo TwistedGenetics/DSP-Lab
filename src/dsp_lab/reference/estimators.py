@@ -1773,6 +1773,7 @@ def detection_probability(n: int, fs: Any, freqs: Sequence[Any], weights: Any, a
 # noise reference for coloured noise (LIM-101). Additions only; nothing above this line is changed.
 __all__ += [
     "PHASE_CONDITIONAL_SNR_FRACTION", "von_mises_tail", "ConditionalPhaseInterval", "conditional_phase_ci",
+    "calibrated_phase_quantile", "calibrated_phase_coverage", "calibrated_phase_ci",
 ]
 
 # Fraction of alpha = 1 - level that ``conditional_phase_ci`` spends on the lower confidence bound for the SNR; the
@@ -1939,8 +1940,9 @@ def conditional_phase_ci(a_hat: float, b_hat: float, cov_ab: Any, *, level: floa
     It is conservative, not exact: an interval with coverage exactly ``level`` for every rho does not exist short of
     randomisation, because as rho -> 0 the phase carries no information and only the whole circle covers. The
     coverage tends to 1 - alpha_phase at high SNR (0.955 at the defaults) and is close to 1 at low SNR, where most
-    intervals are the whole circle. The exact chi^2_2-disk alternative is ``phase_ci(method="projected")``
-    (narrower below about rho = 4, wider above; coverage 0.968 to 0.986).
+    intervals are the whole circle (always for |c_hat|/s <= sqrt(-2 ln alpha_snr), 3.255 at the defaults). It is
+    WIDER than ``calibrated_phase_ci`` for |c_hat|/s below about 12 and than ``phase_ci(method="projected")`` below
+    about 8, and narrower above: it is the high-SNR choice, not the low-SNR one.
 
     Units: radians; a, b in amplitude units; cov_ab in amplitude units squared. Convention: C3, C17. Exactness:
     certified bound (conservative) for an isotropic known covariance; the numerical parts are the certified Rice CDF
@@ -1971,3 +1973,105 @@ def conditional_phase_ci(a_hat: float, b_hat: float, cov_ab: Any, *, level: floa
     reason = "" if valid else f"anisotropy {aniso:.3g} > 1e-3: the coverage proof needs an isotropic covariance"
     return ConditionalPhaseInterval(est, hw, est - hw, est + hw, level, "conditional", r, rho_l, kappa, a_snr, a_ph,
                                     aniso, hw >= math.pi, valid, reason)
+
+
+# ----------------------------------------------------------------------------------------------- calibrated arcsin
+def _calibration_defect(q: float, alpha: float) -> float:
+    """2 Phi(-q) + exp(-q^2/2) - 2 alpha: twice (the miss probability of the arcsin(q/r) interval at rho = 0) minus
+    twice alpha. Decreasing in q.
+
+    Units: probability. Convention: q >= 0. Exactness: exact closed form (erfc, exp).
+    """
+    return math.erfc(q / math.sqrt(2.0)) + math.exp(-0.5 * q * q) - 2.0 * alpha
+
+
+def calibrated_phase_quantile(level: float = 0.95) -> float:
+    """The q with 2 Phi(-q) + exp(-q^2/2) = 2 (1 - level): the multiplier of the calibrated arcsin phase interval
+    arg c_hat +- arcsin(q s/|c_hat|), whose smallest coverage over all true SNRs (reached as rho -> 0) is ``level``.
+
+    Derivation (isotropic, s = 1, true phase 0, c_hat = (rho + n_1) + j n_2): the interval misses iff |n_2| > q, or
+    |n_2| <= q and Re c_hat < -sqrt(q^2 - n_2^2) (the estimate is in the half-plane behind the origin and outside the
+    disk of radius q). The first event has probability 2 Phi(-q) for every rho. The second has probability
+    int_{-q}^{q} phi(y) Phi(-sqrt(q^2 - y^2) - rho) dy, which decreases in rho; at rho = 0 it is half of
+    P(|n_2| <= q, |c_hat| > q) = (exp(-q^2/2) - 2 Phi(-q))/2. Hence sup_rho P(miss) = Phi(-q) + exp(-q^2/2)/2.
+    q = 2.2668 at level 0.95 (delta and arcsin use z = 1.960; the chi^2_2 disk of ``projected`` uses 2.448).
+
+    Units: dimensionless (multiples of s). Convention: isotropic 2 x 2 covariance s^2 I, s known. Exactness: exact
+    equation; bisection to float64 resolution, the returned value on the conservative (larger) side.
+    """
+    if not 0.0 < level < 1.0:
+        raise ValueError("level must be in (0, 1)")
+    alpha = 1.0 - level
+    lo, hi = 0.0, 40.0
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if mid <= lo or mid >= hi:
+            break
+        if _calibration_defect(mid, alpha) > 0.0:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
+def calibrated_phase_coverage(snr: float, level: float = 0.95) -> tuple[float, Any]:
+    """Exact coverage of the calibrated arcsin phase interval as a function of the true SNR rho = |c|/s:
+    1 - 2 Phi(-q) - int_{-q}^{q} phi(y) Phi(-sqrt(q^2 - y^2) - rho) dy, q = ``calibrated_phase_quantile(level)``.
+    Equals ``level`` at rho = 0, increases with rho and tends to 2 Phi(q) - 1 (0.9765 at level 0.95).
+
+    The integral is taken in t with y = q sin t (the integrand is then analytic on [-pi/2, pi/2]), 8 panels,
+    Gauss-Legendre with 16, 32, 64 nodes. Returns (coverage, ConvergenceRecord).
+
+    Units: snr dimensionless. Convention: isotropic, s known; at rho = 0 "coverage" is that of any fixed direction.
+    Exactness: converged_with_record (analytic integrand, declared 1e-13); no truncation.
+    """
+    if snr < 0:
+        raise ValueError("snr must be >= 0")
+    q = calibrated_phase_quantile(level)
+    rho = float(snr)
+    edges = np.linspace(-0.5 * math.pi, 0.5 * math.pi, 9)
+    half = 0.5 * (edges[1:] - edges[:-1])
+    vals = []
+    for npts in (16, 32, 64):
+        t, w = np.polynomial.legendre.leggauss(npts)
+        tt = (half[:, None] * t[None, :] + 0.5 * (edges[1:] + edges[:-1])[:, None]).ravel()
+        ww = (half[:, None] * w[None, :]).ravel()
+        y, root = q * np.sin(tt), q * np.cos(tt)
+        tail = np.array([0.5 * math.erfc((v + rho) / math.sqrt(2.0)) for v in root.tolist()])
+        dens = np.exp(-0.5 * y * y) / math.sqrt(2.0 * math.pi)
+        vals.append(1.0 - math.erfc(q / math.sqrt(2.0)) - math.fsum((ww * dens * tail * root).tolist()))
+    rec = _convergence_record("calibrated_phase_coverage", "analytic", "points", [16, 32, 64], vals, 1e-13)
+    if not rec.accepted:
+        raise ReferenceNotConverged("REFERENCE_NOT_CONVERGED: " + "; ".join(rec.reasons), rec)
+    return min(1.0, max(0.0, vals[-1])), rec
+
+
+def calibrated_phase_ci(a_hat: float, b_hat: float, cov_ab: Any, *, level: float = 0.95) -> PhaseInterval:
+    """Calibrated arcsin confidence interval for arg c, c = a + jb: arg c_hat +- arcsin(q s/|c_hat|), the whole
+    circle when |c_hat| <= q s, with q = ``calibrated_phase_quantile(level)``. Coverage >= level for EVERY true SNR
+    (LIM-104), with equality only in the limit rho -> 0; exact coverage ``calibrated_phase_coverage``.
+
+    It is the narrowest of the intervals of this module that are valid at every SNR for |c_hat|/s below about 12
+    (q = 2.267 against 2.448 for ``projected``; ``conditional_phase_ci`` is narrower above). Its price against the
+    arcsin interval (valid only from rho = 1.02) is a factor of about q/z = 1.16 in width.
+
+    Units: radians; a, b in amplitude units; cov_ab in amplitude units squared. Convention: C3, C17; s^2 is the
+    largest eigenvalue of cov_ab; ``snr_hat`` = |c_hat|/s. Exactness: certified bound (worst case attained, proved
+    in ``calibrated_phase_quantile``) for an isotropic covariance known exactly. ``valid`` is False when the
+    anisotropy lambda_max/lambda_min - 1 exceeds 1e-3 (the proof needs isotropy). With s estimated from nu degrees
+    of freedom the coverage error is O(1/nu) and is not certified.
+    """
+    C = np.asarray(cov_ab, dtype=np.float64)
+    if C.shape != (2, 2):
+        raise ValueError("cov_ab must be the 2 x 2 covariance of (a, b) of an interior line")
+    q = calibrated_phase_quantile(level)
+    ev = np.linalg.eigvalsh(0.5 * (C + C.T))
+    if ev[0] <= 0:
+        raise ValueError("cov_ab must be positive definite")
+    aniso = float(ev[1] / ev[0] - 1.0)
+    snr = math.hypot(a_hat, b_hat) / math.sqrt(float(ev[1]))
+    est = math.atan2(b_hat, a_hat)
+    hw = math.asin(q / snr) if snr > q else math.pi
+    valid = aniso <= 1e-3
+    reason = "" if valid else f"anisotropy {aniso:.3g} > 1e-3: the coverage proof needs an isotropic covariance"
+    return PhaseInterval(est, hw, est - hw, est + hw, level, "calibrated", snr, hw >= math.pi, valid, reason)
