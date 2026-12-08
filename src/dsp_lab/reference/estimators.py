@@ -2163,3 +2163,351 @@ def local_probe_law(n: int, fs: Any, freqs: Sequence[Any], weights: Any, line: i
     corr = _canonical_correlation(Sigma, L, flat)
     return LocalProbeLaw(int(line), len(L), len(P), mean, var, 2.0 * mean * mean / var, design, 2 * len(P),
                          float(ev[0]), float(ev[-1]), corr)
+
+
+# =============================================================================================== round 6
+# Procedure LP (plan M2.6 sections 5.5 and 6.1) as a reference function, its withhold rule, the AR(2) noise model of
+# its validation experiment, and the calibrated arcsin phase interval with an estimated noise scale (CQ-28).
+from dsp_lab.reference import distributions as _dist  # noqa: E402  (reference -> reference only; no cycle)
+
+__all__ += [
+    "LP_GUARD_BINS", "LP_STEP_BINS", "LP_MAX_PAIRS", "LP_MIN_PAIRS", "LP_EDGE_BINS", "LP_COLOUR_ALPHA",
+    "LP_MAX_LINE_PROBE_CORRELATION", "LP_COVERAGE_TOLERANCE", "LP_APPROXIMATE_BELOW_DOF",
+    "ar2_autocovariance", "ar2_psd", "local_probe_frequencies", "LocalProbeDesign", "local_probe_design",
+    "LocalProbeResult", "local_probe_estimate", "local_probe_predicted_coverage", "LocalProbeDeclaredCheck",
+    "local_probe_declared_check",
+]
+
+LP_GUARD_BINS = 4            # nearest probe; the round-4 distance at which the hann PSD rule holds to 1.5 %
+LP_STEP_BINS = 3             # hann: estimates 3 or more bins apart are uncorrelated in white noise
+LP_MAX_PAIRS = 8
+LP_MIN_PAIRS = 4             # nu >= 16: the K >= 8 rule of R2 in degrees of freedom
+LP_EDGE_BINS = 4             # probes stay this far from 0 and fs/2
+LP_COLOUR_ALPHA = 0.001      # PROVISIONAL: the gate's COLOUR_ALPHA, per record test
+LP_MAX_LINE_PROBE_CORRELATION = 0.05
+LP_COVERAGE_TOLERANCE = 0.005    # "valid" = within level +- 0.005 (LIM-104, PHASE_DELTA_MIN_SNR, E5-P rule P4)
+LP_APPROXIMATE_BELOW_DOF = 50.0  # the gate's MIN_NOISE_DOF: below it a result is at most "approximate"
+
+
+def _check_ar2(a1: float, a2: float, innovation_variance: float) -> tuple[float, float, float]:
+    a1, a2, s2 = float(a1), float(a2), float(innovation_variance)
+    if not (abs(a2) < 1.0 and a1 + a2 < 1.0 and a2 - a1 < 1.0):
+        raise ValueError("AR(2) needs a stationary pair: |a2| < 1, a1 + a2 < 1, a2 - a1 < 1")
+    if not s2 > 0:
+        raise ValueError("innovation_variance must be > 0")
+    return a1, a2, s2
+
+
+def ar2_autocovariance(n_lags: int, a1: float, a2: float, innovation_variance: float = 1.0) -> np.ndarray:
+    """Autocovariance r[k], k = 0 .. n_lags - 1, of the stationary AR(2) process
+    e[n] = a1 e[n-1] + a2 e[n-2] + u[n], u white with variance ``innovation_variance``:
+    r[0] = s_u^2 (1 - a2)/((1 + a2)((1 - a2)^2 - a1^2)), r[1] = a1 r[0]/(1 - a2), r[k] = a1 r[k-1] + a2 r[k-2]
+    (Yule-Walker). Complex poles rho e^{+-j w0} correspond to a1 = 2 rho cos w0, a2 = -rho^2 (a resonance at w0).
+
+    Units: (signal units)^2; lags in samples. Convention: stationary start. Exactness: exact closed form for r[0],
+    r[1]; the recursion is the stable (decaying) direction, float64 relative error of a few ulp per lag relative to
+    r[0].
+    """
+    n_lags = _check_n(n_lags)
+    a1, a2, s2 = _check_ar2(a1, a2, innovation_variance)
+    r = np.empty(max(n_lags, 2), dtype=np.float64)
+    r[0] = s2 * (1.0 - a2) / ((1.0 + a2) * ((1.0 - a2) ** 2 - a1 * a1))
+    r[1] = a1 * r[0] / (1.0 - a2)
+    for k in range(2, n_lags):
+        r[k] = a1 * r[k - 1] + a2 * r[k - 2]
+    return r[:n_lags]
+
+
+def ar2_psd(nu: Any, a1: float, a2: float, innovation_variance: float = 1.0) -> np.ndarray:
+    """Two-sided PSD of the AR(2) process per unit normalised frequency,
+    S(nu) = s_u^2/|1 - a1 e^{-j 2 pi nu} - a2 e^{-j 4 pi nu}|^2, so that int_{-1/2}^{1/2} S d nu = r[0].
+
+    Units: (signal units)^2 per cycle/sample; nu in cycles per sample. Convention: as ``ar2_autocovariance``.
+    Exactness: exact closed form; float64 evaluation.
+    """
+    a1, a2, s2 = _check_ar2(a1, a2, innovation_variance)
+    w = 2.0 * math.pi * np.asarray(nu, dtype=np.float64)
+    return s2 / np.abs(1.0 - a1 * np.exp(-1j * w) - a2 * np.exp(-2j * w)) ** 2
+
+
+def local_probe_frequencies(n: int, fs: Any, freqs: Sequence[Any], line: int, *, guard_bins: int = LP_GUARD_BINS,
+                            step_bins: int = LP_STEP_BINS, max_pairs: int = LP_MAX_PAIRS,
+                            edge_bins: int = LP_EDGE_BINS) -> list[tuple[Fraction, Fraction]]:
+    """Step 1 of procedure LP: the symmetric probe pairs (upper, lower) = f_L +- (guard + i step) fs/N, i = 0 ..
+    max_pairs - 1, innermost first. A pair is dropped (both members) when either member is within ``edge_bins`` bins
+    of 0 or fs/2, or within ``guard_bins`` bins of another modelled line.
+
+    Units: Hz (exact Fractions). Convention: C2 (frequencies in [0, fs/2]); bins are fs/N. Exactness: exact.
+    """
+    n = _check_n(n)
+    nus = _normalised(fs, freqs)
+    if not 0 <= int(line) < len(nus):
+        raise ValueError("line must index a modelled line")
+    if min(guard_bins, step_bins, max_pairs) < 1 or edge_bins < 0:
+        raise ValueError("guard, step and max_pairs must be >= 1 and edge >= 0")
+    fsq, b0 = _as_fraction(fs, "fs"), nus[int(line)] * n
+    others = [nu * n for i, nu in enumerate(nus) if i != int(line)]
+    pairs = []
+    for i in range(int(max_pairs)):
+        off = guard_bins + i * step_bins
+        up, lo = b0 + off, b0 - off
+        if lo < edge_bins or up > Fraction(n, 2) - edge_bins:
+            continue
+        if any(abs(p - o) < guard_bins for p in (up, lo) for o in others):
+            continue
+        pairs.append((up * fsq / n, lo * fsq / n))
+    return pairs
+
+
+@dataclass(frozen=True, eq=False)
+class LocalProbeDesign:
+    """Everything procedure LP derives from the design alone (no data): the probe layout, the joint estimator, the
+    white-structure blocks, the design-only degrees of freedom, the critical values of the interval and of the three
+    record tests, and the structural withhold verdict.
+
+    ``status`` is "computable" or "withheld"; ``reasons`` lists the structural rules that withhold (fewer than
+    ``LP_MIN_PAIRS`` pairs; rectangular weights; white-noise line-probe canonical correlation above
+    ``LP_MAX_LINE_PROBE_CORRELATION``; N - 2p' < 50). When withheld for lack of pairs the numerical fields are empty.
+    ``slope_bounds`` and ``curvature_bounds`` are the two-sided critical values (lower, upper) of the F ratios at
+    ``colour_alpha``; ``contamination_bound`` is the F(2, 2J - 2) critical value at colour_alpha/J.
+
+    Units: frequencies in Hz; ``estimator`` in 1/sample (theta = estimator @ x); G blocks dimensionless (variance of
+    theta per unit sigma^2). Convention: module conventions; probes ordered pair by pair (upper, lower), innermost
+    first. Exactness: exact layout; float64 linear algebra; critical values as ``reference.distributions``.
+    """
+
+    n: int
+    line: int
+    level: float
+    colour_alpha: float
+    pairs: tuple[tuple[Fraction, Fraction], ...]
+    status: str
+    reasons: tuple[str, ...]
+    estimator: np.ndarray | None = None
+    line_rows: tuple[int, ...] = ()
+    probe_rows: tuple[tuple[int, int], ...] = ()
+    g_line: np.ndarray | None = None
+    probe_inverses: tuple[np.ndarray, ...] = ()
+    nominal_dof: int = 0
+    design_dof: float = 0.0
+    line_probe_correlation: float = 0.0
+    t_critical: float = math.nan
+    slope_bounds: tuple[float, float] = (math.nan, math.nan)
+    curvature_bounds: tuple[float, float] = (math.nan, math.nan)
+    curvature_inner_pairs: int = 0
+    contamination_bound: float = math.nan
+    joint_freqs: tuple[Any, ...] = ()
+    fs: Any = 1
+    weights: Any = "hann"
+
+
+def local_probe_design(n: int, fs: Any, freqs: Sequence[Any], weights: Any, line: int, *, level: float = 0.95,
+                       colour_alpha: float = LP_COLOUR_ALPHA, guard_bins: int = LP_GUARD_BINS,
+                       step_bins: int = LP_STEP_BINS, max_pairs: int = LP_MAX_PAIRS,
+                       edge_bins: int = LP_EDGE_BINS) -> LocalProbeDesign:
+    """Steps 1, 2 and 5 of procedure LP for an interior line: probe layout, joint fit [modelled lines, probes] with
+    the measurement's own weights, design-only dof nu = (tr A G_PP)^2/tr((A G_PP)^2), and the critical values
+    t_{nu,(1+level)/2}; F(J, J) two-sided at ``colour_alpha`` (slope: upper against lower probes);
+    F(4 m_i, 4 (m - m_i)) two-sided (curvature: inner m_i = m // 2 pairs against the outer ones);
+    F(2, 2J - 2) at colour_alpha/J (contamination: one probe against the rest).
+
+    Units: Hz; level and colour_alpha are probabilities. Convention: module conventions; the line must be interior
+    (two coefficients). Exactness: exact layout; float64 estimator (as ``wls_covariance``); quantiles by bisection.
+    """
+    n = _check_n(n)
+    if not 0.0 < level < 1.0 or not 0.0 < colour_alpha < 1.0:
+        raise ValueError("level and colour_alpha must be in (0, 1)")
+    base = list(freqs)
+    if len(_line_indices(fs, base, line)) != 2:
+        raise ValueError("procedure LP needs an interior line (0 < f < fs/2)")
+    pairs = tuple(local_probe_frequencies(n, fs, base, line, guard_bins=guard_bins, step_bins=step_bins,
+                                          max_pairs=max_pairs, edge_bins=edge_bins))
+    reasons = []
+    if len(pairs) < LP_MIN_PAIRS:
+        reasons.append(f"{len(pairs)} symmetric probe pairs survive, fewer than {LP_MIN_PAIRS}")
+        return LocalProbeDesign(n, int(line), level, colour_alpha, pairs, "withheld", tuple(reasons))
+    if _resolve_weights(weights, n).label == "rectangular":
+        reasons.append("rectangular weights: the local PSD rule fails (R2)")
+    probes = [f for pair in pairs for f in pair]
+    allf = base + probes
+    _, _, B = _estimator_matrix(n, fs, allf, weights)
+    G = B @ B.T
+    L = _line_indices(fs, allf, line)
+    P = [tuple(_line_indices(fs, allf, len(base) + j)) for j in range(len(probes))]
+    A = _probe_form(G, P)
+    AG = A @ G
+    design = float(np.trace(AG)) ** 2 / float(np.sum(AG * AG.T))
+    corr = _canonical_correlation(G, L, [i for idx in P for i in idx])
+    if corr > LP_MAX_LINE_PROBE_CORRELATION:
+        reasons.append(f"line-probe canonical correlation {corr:.3g} > {LP_MAX_LINE_PROBE_CORRELATION}")
+    if n - B.shape[0] < 50:
+        reasons.append(f"N - 2p' = {n - B.shape[0]} < 50")
+    m, J = len(pairs), 2 * len(pairs)
+    mi = m // 2
+    half = 0.5 * colour_alpha
+    return LocalProbeDesign(
+        n, int(line), level, colour_alpha, pairs, "withheld" if reasons else "computable", tuple(reasons),
+        estimator=B, line_rows=tuple(L), probe_rows=tuple(P), g_line=G[np.ix_(L, L)].copy(),
+        probe_inverses=tuple(np.linalg.inv(G[np.ix_(idx, idx)]) for idx in P), nominal_dof=2 * J,
+        design_dof=design, line_probe_correlation=corr, t_critical=_dist.t_isf(0.5 * (1.0 - level), design),
+        slope_bounds=(_dist.f_quantile(half, J, J), _dist.f_isf(half, J, J)),
+        curvature_bounds=(_dist.f_quantile(half, 4 * mi, 4 * (m - mi)), _dist.f_isf(half, 4 * mi, 4 * (m - mi))),
+        curvature_inner_pairs=mi, contamination_bound=_dist.f_isf(colour_alpha / J, 2, 2 * J - 2),
+        joint_freqs=tuple(allf), fs=fs, weights=weights)
+
+
+@dataclass(frozen=True, eq=False)
+class LocalProbeResult:
+    """Output of procedure LP for one record. ``status``: "withheld" (the numbers are observations only: no interval,
+    no detection, no non-detection; withheld is never absence), "approximate" (dof below
+    ``LP_APPROXIMATE_BELOW_DOF``) or "permitted". ``reasons`` names every rule that withheld.
+
+    ``noise_scale`` = g_hat (a variance per sample); ``covariance`` = g_hat G_LL of (a, b);
+    ``amplitude_half_width`` = t_nu sqrt(g_hat d'G_LL d), d = (a, b)/|c_hat|; ``detection_f`` =
+    theta_L' cov^-1 theta_L/2 ~ F(2, nu) without a line. ``slope_ratio``, ``curvature_ratio``,
+    ``contamination_ratio`` are the three record-test statistics and ``*_rejects`` their verdicts.
+
+    Units: a, b, amplitude in signal units; covariance and noise_scale in (signal units)^2; ratios dimensionless.
+    Convention: C3 (c = a + jb, cosine phase), C17. Exactness: float64 evaluation of the stated formulas; the t and F
+    laws hold under the flat-PSD and independence conditions of plan section 5.5 (two-moment dof otherwise).
+    """
+
+    status: str
+    reasons: tuple[str, ...]
+    a: float
+    b: float
+    amplitude: float
+    noise_scale: float
+    covariance: np.ndarray
+    dof: float
+    amplitude_half_width: float
+    amplitude_low: float
+    amplitude_high: float
+    detection_f: float
+    slope_ratio: float
+    curvature_ratio: float
+    contamination_ratio: float
+    slope_rejects: bool
+    curvature_rejects: bool
+    contamination_rejects: bool
+
+
+def _probe_quadratics(theta: np.ndarray, design: LocalProbeDesign) -> np.ndarray:
+    """q_j = z_j' G_jj^-1 z_j for each probe (chi^2_2 times the local noise level when no line is at the probe).
+
+    Units: (signal units)^2. Convention: probe order of the design. Exactness: float64.
+    """
+    return np.array([float(theta[list(idx)] @ inv @ theta[list(idx)])
+                     for idx, inv in zip(design.probe_rows, design.probe_inverses)])
+
+
+def local_probe_estimate(x: Any, design: LocalProbeDesign) -> LocalProbeResult:
+    """Steps 2 to 6 of procedure LP for one record x of N samples and a design from ``local_probe_design``: the
+    joint WLS fit, the local noise scale g_hat = (1/(2J)) sum_j q_j, the reported covariance g_hat G_LL, the
+    delta-method amplitude interval with the t quantile of the design dof, and the three withholding tests.
+
+    The numbers are returned whatever the status; a caller must not form a claim from a "withheld" result.
+
+    Units: x in signal units. Convention: sample 0 is time zero (C3, C17). Exactness: see ``LocalProbeResult``.
+    """
+    if design.estimator is None:
+        raise ValueError("the design has no probes (withheld for lack of pairs): nothing can be estimated")
+    xv = np.asarray(x, dtype=np.float64)
+    if xv.shape != (design.n,) or not np.all(np.isfinite(xv)):
+        raise ValueError(f"x must be a finite 1-D record of {design.n} samples")
+    theta = design.estimator @ xv
+    q = _probe_quadratics(theta, design)
+    J = q.size
+    m = J // 2
+    g = float(np.sum(q)) / (2.0 * J)
+    ab = theta[list(design.line_rows)]
+    amp = float(math.hypot(ab[0], ab[1]))
+    cov = g * design.g_line
+    d = ab / amp if amp > 0 else np.array([1.0, 0.0])
+    hw = design.t_critical * math.sqrt(max(0.0, float(d @ cov @ d)))
+    det = float(ab @ np.linalg.solve(cov, ab)) / 2.0 if g > 0 else math.inf
+    up, lo = float(np.sum(q[0::2])), float(np.sum(q[1::2]))
+    mi = design.curvature_inner_pairs
+    inner, outer = float(np.sum(q[:2 * mi])) / (4.0 * mi), float(np.sum(q[2 * mi:])) / (4.0 * (m - mi))
+    slope = up / lo if lo > 0 else math.inf
+    curv = inner / outer if outer > 0 else math.inf
+    rest = (float(np.sum(q)) - q) / (2.0 * J - 2.0)
+    contam = float(np.max(np.where(rest > 0, 0.5 * q / np.where(rest > 0, rest, 1.0), np.inf)))
+    s_rej = not design.slope_bounds[0] <= slope <= design.slope_bounds[1]
+    c_rej = not design.curvature_bounds[0] <= curv <= design.curvature_bounds[1]
+    k_rej = contam > design.contamination_bound
+    reasons = list(design.reasons)
+    if s_rej:
+        reasons.append("slope test rejects: the PSD differs between the upper and lower probes")
+    if c_rej:
+        reasons.append("curvature test rejects: the PSD differs between the inner and outer probes")
+    if k_rej:
+        reasons.append("contamination test rejects: a probe holds a line or a narrow feature")
+    if reasons:
+        status = "withheld"
+    else:
+        status = "approximate" if design.design_dof < LP_APPROXIMATE_BELOW_DOF else "permitted"
+    return LocalProbeResult(status, tuple(reasons), float(ab[0]), float(ab[1]), amp, g, cov, design.design_dof, hw,
+                            amp - hw, amp + hw, det, slope, curv, contam, s_rej, c_rej, k_rej)
+
+
+def local_probe_predicted_coverage(kappa: float, satterthwaite_dof: float, design_dof: float,
+                                   level: float = 0.95) -> float:
+    """Coverage of the LP interval theta_hat +- t_{nu_d,(1+level)/2} sqrt(g_hat G) in a coefficient direction whose
+    true variance is kappa times the reported one in expectation, when g_hat ~ E[g_hat] chi^2_{nu_s}/nu_s
+    independently of the line estimate: the pivot is sqrt(kappa) T_{nu_s}, so
+
+        c = 1 - 2 P(T_{nu_s} > t_{nu_d,(1+level)/2}/sqrt(kappa)).
+
+    kappa = 1 and nu_s = nu_d give ``level`` exactly. This is the formula of the pre-registered withhold rule W2
+    (plan section 6.1).
+
+    Units: probability. Convention: kappa = true/reported variance (``LocalProbeLaw.covariance_ratio_*``).
+    Exactness: exact under the stated law; the chi^2 law of g_hat is a two-moment approximation in coloured noise.
+    """
+    if not (kappa > 0 and satterthwaite_dof > 0 and design_dof > 0 and 0.0 < level < 1.0):
+        raise ValueError("kappa and the dof must be > 0 and level in (0, 1)")
+    tcrit = _dist.t_isf(0.5 * (1.0 - level), design_dof)
+    return 1.0 - 2.0 * _dist.t_sf(tcrit / math.sqrt(kappa), satterthwaite_dof)
+
+
+@dataclass(frozen=True)
+class LocalProbeDeclaredCheck:
+    """Verdict of the design-level withhold rule of procedure LP for a declared noise autocovariance (rule 5 of plan
+    section 5.5 with the tolerance fixed in section 6.1): ``withhold`` is True when the structural design is
+    withheld, or the line-probe canonical correlation under the declared noise exceeds
+    ``LP_MAX_LINE_PROBE_CORRELATION``, or the predicted coverage at either extreme calibration ratio is outside
+    level +- ``LP_COVERAGE_TOLERANCE``. ``law`` is None when the design has no probes.
+
+    Units: probabilities. Convention: ratios are true/reported. Exactness: exact moments; two-moment coverage.
+    """
+
+    withhold: bool
+    reasons: tuple[str, ...]
+    law: LocalProbeLaw | None
+    coverage_at_ratio_min: float
+    coverage_at_ratio_max: float
+
+
+def local_probe_declared_check(design: LocalProbeDesign, autocovariance: Any) -> LocalProbeDeclaredCheck:
+    """Apply the design-level withhold rule to a declared stationary noise autocovariance (lags 0 .. N - 1), using
+    the exact ``local_probe_law`` of the design's joint fit and ``local_probe_predicted_coverage``.
+
+    Units: autocovariance in (signal units)^2. Convention: the declared noise is the worst case the device class
+    allows; the rule is two-sided (an interval that is much too wide is also withheld). Exactness: as the law.
+    """
+    reasons = list(design.reasons)
+    if design.estimator is None:
+        return LocalProbeDeclaredCheck(True, tuple(reasons), None, math.nan, math.nan)
+    nbase = len(design.joint_freqs) - 2 * len(design.pairs)
+    law = local_probe_law(design.n, design.fs, design.joint_freqs[:nbase], design.weights, design.line,
+                          design.joint_freqs[nbase:], autocovariance)
+    if law.line_probe_correlation > LP_MAX_LINE_PROBE_CORRELATION:
+        reasons.append(f"line-probe canonical correlation {law.line_probe_correlation:.3g} under the declared noise")
+    cmin = local_probe_predicted_coverage(law.covariance_ratio_min, law.satterthwaite_dof, law.design_dof, design.level)
+    cmax = local_probe_predicted_coverage(law.covariance_ratio_max, law.satterthwaite_dof, law.design_dof, design.level)
+    for c, which in ((cmin, "min"), (cmax, "max")):
+        if abs(c - design.level) > LP_COVERAGE_TOLERANCE:
+            reasons.append(f"predicted coverage {c:.4f} at covariance_ratio_{which} is outside "
+                           f"{design.level} +- {LP_COVERAGE_TOLERANCE}")
+    return LocalProbeDeclaredCheck(bool(reasons), tuple(reasons), law, cmin, cmax)
