@@ -257,3 +257,34 @@ def retrigger(x: Any, fs: float, trigger_samples: Sequence[int], template: Any) 
                        "is a one-sample cut of a sounding voice; whether cutting, fading or overlapping is intended "
                        "is the product's voice policy (vintage samplers and trackers cut by design) and is not "
                        "decided here"}
+
+
+def repeat_hit_steps(x: Any, hit_samples: Sequence[int], *, before: int = 6, after: int = 10) -> dict[str, Any]:
+    """Largest sample-to-sample step at each hit of a repeated sound, and its ratio to the step at the first hit.
+
+    A sound that is triggered again while it is still sounding should start as it does from silence. If the engine
+    instead jumps (an envelope or gain reset on a running oscillator, a voice cut), the step at the repeated hit is
+    much larger than the sound's own onset step. The window is [hit - before, hit + after) samples; `hit_samples`
+    are output positions (add any known latency before calling). The first hit is the reference: it must start from
+    rest for the ratio to mean anything, and that is reported (`first_hit_from_silence`). Measurement only: a hard
+    cut can be intentional (Paula retriggers cut hard), so no verdict is given.
+    """
+    a = _mono(x)
+    hits = [int(h) for h in hit_samples]
+    if len(hits) < 2 or before < 1 or after < 1:
+        raise MeasurementError(errors.BAD_ARGUMENT, "at least two hits and positive window lengths are required")
+    if any(h - before < 1 or h + after > a.size for h in hits) or any(b <= c for b, c in zip(hits[1:], hits)):
+        raise MeasurementError(errors.BAD_ARGUMENT, "hits must be increasing and their windows inside the signal")
+    d = np.abs(np.diff(a))
+    steps = [float(d[h - before - 1:h + after - 1].max()) for h in hits]
+    lead = a[max(0, hits[0] - before - 64):hits[0] - before]
+    quiet = bool(lead.size == 0 or float(np.sqrt(np.mean(lead ** 2))) < 10 ** (SILENCE_DBFS / 20))
+    onset = steps[0]
+    ratios = [(s / onset) if onset > 0 else None for s in steps[1:]]
+    finite = [r for r in ratios if r is not None]
+    return {"method": {"id": "time.repeat-hit-steps", "revision": 1}, "window_samples": [-before, after],
+            "first_hit_onset_step": onset, "first_hit_from_silence": quiet, "repeat_steps": steps[1:],
+            "repeat_step_over_onset": ratios, "worst_step_over_onset": max(finite) if finite else None,
+            "content": "measurement only: a large ratio means the repeated hit starts with a jump the first hit does "
+                       "not have; a hard cut can be an intentional characteristic; no verdict"}
+

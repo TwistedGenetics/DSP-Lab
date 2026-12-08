@@ -212,3 +212,69 @@ def test_t10_command_line_tool_end_to_end(tmp_path):
     assert tool.main(["golden", "verify", *wavs, "--manifest", man]) == 0
     write_wav_float32(str(tmp_path / "poly.wav"), r["faded"], FS)
     assert tool.main(["golden", "verify", *wavs, "--manifest", man]) == 1
+
+
+# ---- T-10: repeated-hit steps (the drum-retrigger mechanism: envelope reset on a running oscillator) ----
+
+def _ringing(reset: str, n_hits: int = 6, gap: int = 4235) -> tuple[np.ndarray, list[int]]:
+    """A decaying 82 Hz sine hit repeatedly. reset = "envelope": the envelope jumps back to 1 while the phase runs on
+    (a jump of (1 - env) * sine); "restart": the old voice fades over 2 ms and the new one starts at phase 0."""
+    hits = [4800 + k * gap for k in range(n_hits)]
+    n = hits[-1] + 20000
+    t = np.arange(n) / FS
+    y = np.zeros(n)
+    if reset == "envelope":
+        env = np.zeros(n)
+        for h in hits:
+            env[h:] = np.exp(-(np.arange(n - h)) / (0.25 * FS))
+        y = np.where(np.arange(n) >= hits[0], np.sin(2 * np.pi * 82 * (t - hits[0] / FS)), 0.0) * env
+    else:
+        for i, h in enumerate(hits):
+            m = np.arange(n - h)
+            v = np.sin(2 * np.pi * 82 * m / FS) * np.exp(-m / (0.25 * FS))
+            if i + 1 < len(hits):
+                L = 96
+                g = np.ones(m.size)
+                c = hits[i + 1] - h
+                g[c:c + L] = 1 - np.arange(L) / L
+                g[c + L:] = 0
+                v = v * g
+            y[h:] += v
+    return y, hits
+
+
+def test_t10_envelope_reset_on_running_oscillator_is_measured_and_predicted():
+    y, hits = _ringing("envelope")
+    r = D.repeat_hit_steps(y, hits)
+    assert r["first_hit_from_silence"]
+    # constructed expectation: the jump at hit k is (1 - env_before) * |sin(phase)|, plus at most one onset step
+    gap = hits[1] - hits[0]
+    env_before = math.exp(-gap / (0.25 * FS))
+    for k, step in enumerate(r["repeat_steps"], start=1):
+        phase = 2 * np.pi * 82 * (hits[k] - hits[0]) / FS
+        expected = (1 - env_before) * abs(math.sin(phase))
+        assert abs(step - expected) <= 1.2 * r["first_hit_onset_step"]
+    assert r["worst_step_over_onset"] > 10
+
+
+def test_t10_restart_with_faded_tail_has_onset_sized_steps():
+    y, hits = _ringing("restart")
+    r = D.repeat_hit_steps(y, hits)
+    assert r["worst_step_over_onset"] < 2.0
+    # the two engines differ by an order of magnitude on the same pattern
+    assert D.repeat_hit_steps(_ringing("envelope")[0], hits)["worst_step_over_onset"] > 5 * r["worst_step_over_onset"]
+
+
+def test_t10_mutation_wrong_hit_positions_miss_the_jump():
+    y, hits = _ringing("envelope")
+    shifted = [h + 200 for h in hits]          # a latency error of 200 samples: the window no longer holds the jump
+    assert D.repeat_hit_steps(y, shifted)["first_hit_from_silence"] is False
+    assert D.repeat_hit_steps(y, shifted)["worst_step_over_onset"] < 2.0
+
+
+def test_t10_rejects_bad_requests():
+    y, hits = _ringing("envelope")
+    for bad in ([hits[0]], [hits[1], hits[0]], [2, hits[1]], [hits[0], y.size - 3]):
+        with pytest.raises(MeasurementError):
+            D.repeat_hit_steps(y, bad)
+

@@ -1,0 +1,3148 @@
+{
+ "format": "dsp-lab-reference-renders/1",
+ "scale_bits": 22,
+ "encoding": "int32 little-endian second differences, LZMA (xz)",
+ "meta": {
+  "product": "Twisted Tracker (formerly Paula's Revenge)",
+  "product_repository": "TwistedGenetics/Paula-s-Revenge",
+  "product_branch": "integration/beta-2",
+  "product_commit": "4f3c5858a1e9563dbebfe2ae8e650598b6efe629",
+  "compiler": "g++ 13.3.0, Release, Linux x64",
+  "drivers": "scripts/product/twisted_tracker/drum_render.cpp, player_render.cpp at DSP-Lab bf8bf42",
+  "rendered": "2026-12-08"
+ },
+ "groups": {
+  "drums_808_44100": {
+   "archive": "drums_808_44100.xz",
+   "sha256": "b733527639773735b37492ad6fbafaa617681ab4879d3d3baa140c2bbec26f46",
+   "bytes": 7598036,
+   "raw_bytes": 35191800
+  },
+  "drums_808_48000": {
+   "archive": "drums_808_48000.xz",
+   "sha256": "d58794a78dde8b30aa4561302b05e22a3e5cd159348212b9d86f7dfb03fe100b",
+   "bytes": 8055140,
+   "raw_bytes": 38304000
+  },
+  "drums_909_44100": {
+   "archive": "drums_909_44100.xz",
+   "sha256": "66798f510119a505aa48eb11afb2bc3f5180d738c0d157e0caf8ce2653590f9b",
+   "bytes": 8850920,
+   "raw_bytes": 32281200
+  },
+  "drums_909_48000": {
+   "archive": "drums_909_48000.xz",
+   "sha256": "3dac603d3e5e55520029e1cc2b5471bcae5073f379e7500398aa31e630910435",
+   "bytes": 9508140,
+   "raw_bytes": 35136000
+  },
+  "player": {
+   "archive": "player.xz",
+   "sha256": "60d0a58c405fd5665ff03ffb6f7aefc353507d0b1f6f3118c8f8c8d1d6e5280a",
+   "bytes": 1473616,
+   "raw_bytes": 17280000
+  }
+ },
+ "files": {
+  "808_44100_CLAP_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 0,
+   "peak": 0.3160775899887085,
+   "original_float_wav_sha256": "bf3961cde66126cd03d2f867f1c6eeb01308b34e8fef011efd9bba6c5e22648c"
+  },
+  "808_44100_CLAP_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 176400,
+   "peak": 0.5146791934967041,
+   "original_float_wav_sha256": "394422c13e2da51d7ce5b0fc0f51ee6046754b0c80b386637fc20da9c66c1e6f"
+  },
+  "808_44100_CLAP_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 617400,
+   "peak": 0.5636803507804871,
+   "original_float_wav_sha256": "e37004fa4777cfdf07babe7a5d00f95acbaa7d2162714c4db52e0df3345403ed"
+  },
+  "808_44100_CLAP_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 1234800,
+   "peak": 0.5636803507804871,
+   "original_float_wav_sha256": "cd5f122ed006659ceb08820373feb3693fd925348e8d4ae93bdff47d2b12cce2"
+  },
+  "808_44100_CLAP_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 1852200,
+   "peak": 0.6132214069366455,
+   "original_float_wav_sha256": "a68bd5ba9fc2871d2357e8f823ae8342010fe16dfa507459ad3da736e9014769"
+  },
+  "808_44100_CLAP_single": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 2469600,
+   "peak": 0.2828667163848877,
+   "original_float_wav_sha256": "1faa43e84ac34c233f0d5faae134b1766523a017e4e2cfa2b7790fe58a33f44d"
+  },
+  "808_44100_CLAVE_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 2910600,
+   "peak": 0.4896082878112793,
+   "original_float_wav_sha256": "fc900891d83a7b8af6005d48c808b19aff75ed94913de8f24bdfff4049ba370d"
+  },
+  "808_44100_CLAVE_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 3087000,
+   "peak": 0.5322437882423401,
+   "original_float_wav_sha256": "4b73e6854e01ba90aadab8640ce212f37b624a043843ffc0176bb5ad70e08075"
+  },
+  "808_44100_CLAVE_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 3528000,
+   "peak": 0.5321565866470337,
+   "original_float_wav_sha256": "c693ab89f30209be288139155aa9163ead24732d9da258d9458f535294a3f2ab"
+  },
+  "808_44100_CLAVE_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 4145400,
+   "peak": 0.5316279530525208,
+   "original_float_wav_sha256": "8da0eb6fce45e118f17f26f15ab1a6764962e9ffbdf0e1cd85a09765d0ce66ed"
+  },
+  "808_44100_CLAVE_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 4762800,
+   "peak": 0.5264546871185303,
+   "original_float_wav_sha256": "fc105bc1d7810705e18856f26769054730124a9a88c4f78b24fb895e7176a6c6"
+  },
+  "808_44100_CLAVE_single": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 5380200,
+   "peak": 0.4865608811378479,
+   "original_float_wav_sha256": "22daa59f385e92d80a543235f37b4ee453cfa12ec95de1471dc54a73696b874c"
+  },
+  "808_44100_CLOSED_HAT_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 5821200,
+   "peak": 0.3225380778312683,
+   "original_float_wav_sha256": "e1917688ef9c97dc5ce1666ca2d8f7b3e4290969f7a4a569399e8cfeb8b1d446"
+  },
+  "808_44100_CLOSED_HAT_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 5997600,
+   "peak": 0.32203635573387146,
+   "original_float_wav_sha256": "4f9575177eb4cc0bc5b6ee74354173bd5ed07c86d5c8173c56f71a81d97bfc1b"
+  },
+  "808_44100_CLOSED_HAT_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 6438600,
+   "peak": 0.3225380778312683,
+   "original_float_wav_sha256": "06798460d6b8927fabe4fc301e06d479b88a35fc938bfeac461fd7801b382d15"
+  },
+  "808_44100_CLOSED_HAT_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 7056000,
+   "peak": 0.3225380778312683,
+   "original_float_wav_sha256": "fa7b77a271c102e9882fa11da3ca528e8a3ea03e12063f3e42d2da563b1d18c0"
+  },
+  "808_44100_CLOSED_HAT_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 7673400,
+   "peak": 0.3225380778312683,
+   "original_float_wav_sha256": "7dcc49722d79cc911fb4c0a13dea3a25f00bd7ef94c9be2804b6520d0c6da384"
+  },
+  "808_44100_CLOSED_HAT_single": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 8290800,
+   "peak": 0.32203635573387146,
+   "original_float_wav_sha256": "f80e652fca0161aaed1b14b0c529b0007cb70bb3283f2c115687ea3e64c051f7"
+  },
+  "808_44100_COWBELL_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 8731800,
+   "peak": 0.5793057680130005,
+   "original_float_wav_sha256": "fe6bcefe686063a686da317f4c26e05b31f46dfca8a79d1288823184a1b98ac1"
+  },
+  "808_44100_COWBELL_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 8908200,
+   "peak": 0.7852345705032349,
+   "original_float_wav_sha256": "a853b099bc70d5c58b51e928b4e6c28de4aa22618b0c939873c97eecc52ddd28"
+  },
+  "808_44100_COWBELL_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 9349200,
+   "peak": 0.7869009971618652,
+   "original_float_wav_sha256": "6576e51f41df30007ff8a09a3215529f63e21da2f82cb2bef82f36393f7e11ff"
+  },
+  "808_44100_COWBELL_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 9966600,
+   "peak": 0.7869009971618652,
+   "original_float_wav_sha256": "0b02e4f9a8058c35d2d816f9a5ea64de3a7e7522827c89acb46e624da7440781"
+  },
+  "808_44100_COWBELL_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 10584000,
+   "peak": 0.7869009971618652,
+   "original_float_wav_sha256": "1a1387ce723871b8dcd1f2fcd3ca3bbcfdecfcf4162f325128c347be60fbb27f"
+  },
+  "808_44100_COWBELL_single": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 11201400,
+   "peak": 0.5669438242912292,
+   "original_float_wav_sha256": "9e0ba59065b25f1ab2eb26d71365a07746a688e18ed21e159fd9e4bf67b9551b"
+  },
+  "808_44100_CYMBAL_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 11642400,
+   "peak": 0.32990097999572754,
+   "original_float_wav_sha256": "5ba111579b64dfe25132598b4b471ea2b35bf425325d032d344ac27106ac3535"
+  },
+  "808_44100_CYMBAL_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 11818800,
+   "peak": 0.32987743616104126,
+   "original_float_wav_sha256": "82a0e0611305e3efbd302171d2378f21201d87f66a9d9f5a1fb392a2136f010a"
+  },
+  "808_44100_CYMBAL_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 12259800,
+   "peak": 0.32990097999572754,
+   "original_float_wav_sha256": "ae7ebf11385bd2d35f95270d6af902e2e975b11e89e404586b33031f876ec5b3"
+  },
+  "808_44100_CYMBAL_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 12877200,
+   "peak": 0.32990097999572754,
+   "original_float_wav_sha256": "964e2c4ab40d5a7de6d948761f2363c5b321ffbf7e48efac71ed72b5192cc6ae"
+  },
+  "808_44100_CYMBAL_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 13494600,
+   "peak": 0.32990097999572754,
+   "original_float_wav_sha256": "c288963fc3f8bed4f38155d4e1a7d1e111082147941d4768f7a56b0db6323fe8"
+  },
+  "808_44100_CYMBAL_single": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 14112000,
+   "peak": 0.32987743616104126,
+   "original_float_wav_sha256": "6f11b765b1dd8987664e8d4c985edd8426491fedf5e2b4fc927ef6777dcd4e0b"
+  },
+  "808_44100_HI_TOM_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 14553000,
+   "peak": 0.5087157487869263,
+   "original_float_wav_sha256": "ac9d47077c3d59e6d2d5a84c0e6ee4a0adc83c94638ac6861bd111f48838d141"
+  },
+  "808_44100_HI_TOM_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 14729400,
+   "peak": 0.5244042873382568,
+   "original_float_wav_sha256": "e2cea73011955a80e3683442a4fff89d3bbe0fd2e3535adce227375051339b11"
+  },
+  "808_44100_HI_TOM_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 15170400,
+   "peak": 0.5221349596977234,
+   "original_float_wav_sha256": "19ce63ac6cf0a1fe98718ff64ceb6fed843ae43cc2a48af6d90ad517b9e35302"
+  },
+  "808_44100_HI_TOM_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 15787800,
+   "peak": 0.526485800743103,
+   "original_float_wav_sha256": "bbbc71d76887e8bb19fda75081f7b9a7a6961a42520be7b6affe78b815c262b8"
+  },
+  "808_44100_HI_TOM_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 16405200,
+   "peak": 0.5369963049888611,
+   "original_float_wav_sha256": "083cbb4230c25d8897b0b693ce0a8470b67f861e6b3a4e0fa40d3bc9d8ce2578"
+  },
+  "808_44100_HI_TOM_single": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 17022600,
+   "peak": 0.5036524534225464,
+   "original_float_wav_sha256": "0cc72b50a59aa8732cc78e34bf212b2f47d9026377c3ee8f869ab61477921816"
+  },
+  "808_44100_KICK_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 17463600,
+   "peak": 0.6437897086143494,
+   "original_float_wav_sha256": "31b7d66bbfb164530d42348594bb86ac61c25b49b42e7b8232633b045ff6ca23"
+  },
+  "808_44100_KICK_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 17640000,
+   "peak": 0.6681975722312927,
+   "original_float_wav_sha256": "e55725e6faeba46ebd64f4bb61e64beec9815ea7400c8c28d1e38b8506616477"
+  },
+  "808_44100_KICK_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 18081000,
+   "peak": 0.6713461875915527,
+   "original_float_wav_sha256": "c532d83f7a79d3a36b55a25d7f7ec2aff4a6171fb68ac8c1e2cab57ac92054bd"
+  },
+  "808_44100_KICK_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 18698400,
+   "peak": 0.6529049873352051,
+   "original_float_wav_sha256": "a36cbf5df8102cb29d46bab9a1ed4778a9625bc833c9c768b9dc302f3a7ed2c1"
+  },
+  "808_44100_KICK_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 19315800,
+   "peak": 0.649497926235199,
+   "original_float_wav_sha256": "6e10697d6d69a1ccf8d5cb39cb0fee7a371ed5ad315160f757b6fe218ea3b2e1"
+  },
+  "808_44100_KICK_single": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 19933200,
+   "peak": 0.6375859975814819,
+   "original_float_wav_sha256": "fbbc38cf34f3199659762d6f646cc710089def8fbb83eb716d9caae3b1e5b868"
+  },
+  "808_44100_LOW_TOM_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 20374200,
+   "peak": 0.5009099841117859,
+   "original_float_wav_sha256": "a8d8b09ec069bd056450132cceccc47d1d0a1b42d2975d679a677eb86c471dad"
+  },
+  "808_44100_LOW_TOM_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 20550600,
+   "peak": 0.5350448489189148,
+   "original_float_wav_sha256": "6e6d5ee307693bf7ee3015b658d2a14cb107375b3d85bc02bb4ca4337ebe8605"
+  },
+  "808_44100_LOW_TOM_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 20991600,
+   "peak": 0.5204092264175415,
+   "original_float_wav_sha256": "39c68dc630672da452ed988a60f04d8dc3b3d6367c3594caa9c3358ffbc23eb0"
+  },
+  "808_44100_LOW_TOM_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 21609000,
+   "peak": 0.5205907225608826,
+   "original_float_wav_sha256": "6d4264262f0dd79fadab3eee2ad0a43b4d5f1d76ddee41e45fa544f43cf33648"
+  },
+  "808_44100_LOW_TOM_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 22226400,
+   "peak": 0.5257598757743835,
+   "original_float_wav_sha256": "2d4f202a8a413486af30a1d2e6d1f32d56c905667c38092971cb9822c34de1f1"
+  },
+  "808_44100_LOW_TOM_single": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 22843800,
+   "peak": 0.48605936765670776,
+   "original_float_wav_sha256": "266ec0309068489df820a805fd3055db80a59e6f37fd41676a96795c49bd4bfc"
+  },
+  "808_44100_MID_TOM_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 23284800,
+   "peak": 0.5165517926216125,
+   "original_float_wav_sha256": "c69b64df13a407a5d96e444944479603b6702537191a3d6ea4b1630ed56ead0e"
+  },
+  "808_44100_MID_TOM_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 23461200,
+   "peak": 0.5315722823143005,
+   "original_float_wav_sha256": "8ec45866b3d7cef4b03ddca556cec4a65ea9470aa143ddaf94248552fc37b798"
+  },
+  "808_44100_MID_TOM_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 23902200,
+   "peak": 0.529346764087677,
+   "original_float_wav_sha256": "79496954e80fd9f1aa6f1cff6a0eb5b864a48d67ac9327f84b7b0b6a8fd99409"
+  },
+  "808_44100_MID_TOM_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 24519600,
+   "peak": 0.5253024101257324,
+   "original_float_wav_sha256": "9085ac38f79cf986c86fef7b6553c4d7fb9e493acdcce89b6d9f3a54fd699117"
+  },
+  "808_44100_MID_TOM_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 25137000,
+   "peak": 0.5365453362464905,
+   "original_float_wav_sha256": "1c0ce46eaccf071fda22007c4fc9a72dcb4f18f6314d9a69f4594094290b3061"
+  },
+  "808_44100_MID_TOM_single": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 25754400,
+   "peak": 0.5063283443450928,
+   "original_float_wav_sha256": "cafd52f533219b1420a4aec9b6520cb8613b023a956a8eb3b1d2f4882f268bd2"
+  },
+  "808_44100_OPEN_HAT_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 26195400,
+   "peak": 0.32275786995887756,
+   "original_float_wav_sha256": "0f2047783e99b032a04bd0b4f9ab7b9e57ce029bd8587109814fdbc2571647d8"
+  },
+  "808_44100_OPEN_HAT_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 26371800,
+   "peak": 0.3226987421512604,
+   "original_float_wav_sha256": "5976d83a22fb6e3943499b5487e37031b5ebca40d45793da9f9fcb0919103bd9"
+  },
+  "808_44100_OPEN_HAT_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 26812800,
+   "peak": 0.36295488476753235,
+   "original_float_wav_sha256": "807f84898f44152c4a304f09b1ef96d2ebb2a02d8bf915c692f1dc1877892f72"
+  },
+  "808_44100_OPEN_HAT_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 27430200,
+   "peak": 0.36295488476753235,
+   "original_float_wav_sha256": "b488c03f696329e1162e93468dd04fd407fe5ce42d9a65cdf100746ecbc6b7c8"
+  },
+  "808_44100_OPEN_HAT_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 28047600,
+   "peak": 0.3901831805706024,
+   "original_float_wav_sha256": "f468fcad079212e7d0bd7cfb1c32eeb8d7b8acd58ae253a520cc8603c761e847"
+  },
+  "808_44100_OPEN_HAT_single": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 28665000,
+   "peak": 0.3226987421512604,
+   "original_float_wav_sha256": "1dd4ca719b9f1d96b4f4f18baf37251bdba1ba835c36f7ea64cb6802627db8e6"
+  },
+  "808_44100_RIM_SHOT_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 29106000,
+   "peak": 0.42413464188575745,
+   "original_float_wav_sha256": "5617cd41e6b498b19c581ee11472734e46dee7e897bcdbbd3bad3e0a3a0e3157"
+  },
+  "808_44100_RIM_SHOT_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 29282400,
+   "peak": 0.40865203738212585,
+   "original_float_wav_sha256": "9c7a135b22461986f299e6a42870dbe79802525ef4ce52db6c4e03a4717e2939"
+  },
+  "808_44100_RIM_SHOT_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 29723400,
+   "peak": 0.5065707564353943,
+   "original_float_wav_sha256": "a16bd7b826ce2a8618edada3acf78c3d6b7d164cb255477eea5982a02dc15556"
+  },
+  "808_44100_RIM_SHOT_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 30340800,
+   "peak": 0.5065173506736755,
+   "original_float_wav_sha256": "4840d1855b61589c6d18ee682c997d47511ca7fdc17d63a0462b67b0c9ae2f8c"
+  },
+  "808_44100_RIM_SHOT_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 30958200,
+   "peak": 0.49685218930244446,
+   "original_float_wav_sha256": "56958b33881449cd76f3c12267f5fa4db5a067ac0eb29458d37b40e872e401fd"
+  },
+  "808_44100_RIM_SHOT_single": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 31575600,
+   "peak": 0.40865203738212585,
+   "original_float_wav_sha256": "edf3a48e95cebb79c9e51631f7468ab79652d10c26f8066ac70173c01f3d9847"
+  },
+  "808_44100_SNARE_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 32016600,
+   "peak": 0.4811835289001465,
+   "original_float_wav_sha256": "55ffefc363e40bb694151a7e6eb3fa2f54d752b9fff8ec46a6a7c18c66c1fdb7"
+  },
+  "808_44100_SNARE_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 32193000,
+   "peak": 0.48205846548080444,
+   "original_float_wav_sha256": "f15cf1929dd47f6671a5e460821594277cdc8e3a935b1b510912f3982d2a096a"
+  },
+  "808_44100_SNARE_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 32634000,
+   "peak": 0.4893755614757538,
+   "original_float_wav_sha256": "7fc9a4a7a0eb0cf143d9a8b89a4609a4848dd8d30cf6d76b346c53b5efae6a7e"
+  },
+  "808_44100_SNARE_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 33251400,
+   "peak": 0.4893755614757538,
+   "original_float_wav_sha256": "17fd8cb79fc8fab630d39ed7a38528e670d88f4315e1e89cd52f0b28f60bbd17"
+  },
+  "808_44100_SNARE_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 33868800,
+   "peak": 0.5127974152565002,
+   "original_float_wav_sha256": "1cb182d7441560ba32cd2c0695e3fbdc70f658a5e3d56e1bd5bc01557a3f5561"
+  },
+  "808_44100_SNARE_single": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 34486200,
+   "peak": 0.42716532945632935,
+   "original_float_wav_sha256": "4eefa49c5d445feb0381a7bd4222897cff5855b98c52cbd80a6b285ad5def467"
+  },
+  "808_44100_choke": {
+   "kind": "drums",
+   "group": "drums_808_44100",
+   "fs_hz": 44100,
+   "samples": 66150,
+   "right_equals_left": true,
+   "offset": 34927200,
+   "peak": 0.36295488476753235,
+   "original_float_wav_sha256": "30075a0c9e30a49e9bccc8904c2acb1db100b9e1bcd017a05c2442080531ec7f"
+  },
+  "808_48000_CLAP_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 0,
+   "peak": 0.38371530175209045,
+   "original_float_wav_sha256": "d8b0d61930c3e42f68e27faee656296146be94c7f2ce412481fac6ca5abc8826"
+  },
+  "808_48000_CLAP_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 192000,
+   "peak": 0.45584601163864136,
+   "original_float_wav_sha256": "ffdcbc025fb385fe0956b1887e8205b5e7b2efd0aa7b8fb3c197d2ae730c85b7"
+  },
+  "808_48000_CLAP_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 672000,
+   "peak": 0.49966540932655334,
+   "original_float_wav_sha256": "684200965cfca270574cfa979b083e3ad57ab48cd56524721985ceb453790d94"
+  },
+  "808_48000_CLAP_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 1344000,
+   "peak": 0.49966540932655334,
+   "original_float_wav_sha256": "fcd38edcd70f240538f7d9e07e1fd244436a5e9167e44a8d08f28a72458a04cb"
+  },
+  "808_48000_CLAP_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 2016000,
+   "peak": 0.5471950173377991,
+   "original_float_wav_sha256": "dbb99b917540c77281c6e01024accea645da3f620e61af8ce9ab1b5aa41cdeaa"
+  },
+  "808_48000_CLAP_single": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 2688000,
+   "peak": 0.345628559589386,
+   "original_float_wav_sha256": "baead92ce362e2ff5a5054a1c215d649ffdba66948de15baa3e40890982af3e5"
+  },
+  "808_48000_CLAVE_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 3168000,
+   "peak": 0.4896796643733978,
+   "original_float_wav_sha256": "deb1ade7dd5a1c2bb8850f58fc5ab147bc607be84a0374efc87b67d953ae9eb0"
+  },
+  "808_48000_CLAVE_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 3360000,
+   "peak": 0.5335498452186584,
+   "original_float_wav_sha256": "e38c2a5cba7826428d56b9dd611b794e57cd190da38910ba9d7cba6a04f2b65a"
+  },
+  "808_48000_CLAVE_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 3840000,
+   "peak": 0.5297989845275879,
+   "original_float_wav_sha256": "06b5921aa6b6272349163366c273bb7951976520014835036d7e77ae8430fe86"
+  },
+  "808_48000_CLAVE_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 4512000,
+   "peak": 0.5328291058540344,
+   "original_float_wav_sha256": "47183716eff9afa94697dc0d1eff858789dc3643d895eb013fe6ea74e5e1f4aa"
+  },
+  "808_48000_CLAVE_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 5184000,
+   "peak": 0.5262416005134583,
+   "original_float_wav_sha256": "aa6553babb67b6af48e461d6f741b04d6a4193e8284a291fd22b2c5fa427a19b"
+  },
+  "808_48000_CLAVE_single": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 5856000,
+   "peak": 0.48621007800102234,
+   "original_float_wav_sha256": "eafac687b02fee916e9100b78d36c17d1cd168f01d8a8bb137bf9c7a462072a4"
+  },
+  "808_48000_CLOSED_HAT_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 6336000,
+   "peak": 0.36887431144714355,
+   "original_float_wav_sha256": "f2a2a8b54c4f5f85cd526773cc8b49d46a935c0b110279da69f4fff9ae2d6b05"
+  },
+  "808_48000_CLOSED_HAT_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 6528000,
+   "peak": 0.3680501878261566,
+   "original_float_wav_sha256": "5c0701c390e82b9422463eb95f982aa48f2041cf3094d6b1e9ea83c9b0fb7742"
+  },
+  "808_48000_CLOSED_HAT_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 7008000,
+   "peak": 0.36887431144714355,
+   "original_float_wav_sha256": "6ace6fa429aaca9624a4e410e04f41c8ed4e8a00af727d4c7c2fd979ead770d8"
+  },
+  "808_48000_CLOSED_HAT_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 7680000,
+   "peak": 0.36887431144714355,
+   "original_float_wav_sha256": "705f71107c20d86732a76ac378b12fee97d2f3a80352476d6b9dccae9bce52ba"
+  },
+  "808_48000_CLOSED_HAT_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 8352000,
+   "peak": 0.36887431144714355,
+   "original_float_wav_sha256": "3b1012f9e6372bde147929a6546101b242b296417890569a3b7bcf7a1f7471d0"
+  },
+  "808_48000_CLOSED_HAT_single": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 9024000,
+   "peak": 0.3680501878261566,
+   "original_float_wav_sha256": "0c5a6b3475b52e858a5c8bba525efd680c5eb3990b1d0bccbe42cf9094acffdb"
+  },
+  "808_48000_COWBELL_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 9504000,
+   "peak": 0.5775347948074341,
+   "original_float_wav_sha256": "c0a09777342b35d64c3d4e214f3b14addb3ae9331061cc396f0080e582b07210"
+  },
+  "808_48000_COWBELL_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 9696000,
+   "peak": 0.7761878371238708,
+   "original_float_wav_sha256": "06242da0fc8bc236924bb75c5b62c0084f24c809792ca3ed0327c37b7cd8dcab"
+  },
+  "808_48000_COWBELL_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 10176000,
+   "peak": 0.777845025062561,
+   "original_float_wav_sha256": "35ec325d8ef5246861e821a39194a27d39dff2e84f7618b7a272f371850b11fc"
+  },
+  "808_48000_COWBELL_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 10848000,
+   "peak": 0.777845025062561,
+   "original_float_wav_sha256": "c68a88eb5eee33867e4ca1396b0d7be08161e34865b36de734f83f179b56c591"
+  },
+  "808_48000_COWBELL_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 11520000,
+   "peak": 0.777845025062561,
+   "original_float_wav_sha256": "8c23eed529b66981a4b486edf0ddfb382272f9ad123ec0f4baad00780a379d43"
+  },
+  "808_48000_COWBELL_single": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 12192000,
+   "peak": 0.5652010440826416,
+   "original_float_wav_sha256": "212962fb51d9f3718afd55c6f8c81f87d5c5bd54239b51e623e696c3ef3cf309"
+  },
+  "808_48000_CYMBAL_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 12672000,
+   "peak": 0.3397051692008972,
+   "original_float_wav_sha256": "0a98d90d12b796b0c31afc516cb7dee4324aafe6ecc7403e18ec5f1a3fdc1ec3"
+  },
+  "808_48000_CYMBAL_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 12864000,
+   "peak": 0.33968377113342285,
+   "original_float_wav_sha256": "44230e8798698a202efba1949b50a99cdc8ba42006f843e33212cab8d7e8cf29"
+  },
+  "808_48000_CYMBAL_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 13344000,
+   "peak": 0.3397051692008972,
+   "original_float_wav_sha256": "55a8dfd84a306ac7d367af5a5185153860e549e7b19829fea2d9fc61e4d927b4"
+  },
+  "808_48000_CYMBAL_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 14016000,
+   "peak": 0.3397051692008972,
+   "original_float_wav_sha256": "86ccaf95e830f3226cc87ca66538d31926d515e07119f1f4e4ded7cfd2e8df53"
+  },
+  "808_48000_CYMBAL_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 14688000,
+   "peak": 0.3397051692008972,
+   "original_float_wav_sha256": "5fa52458cf462ef00eebd56cb9c637b54fdca0a405a747327f4877aaf6312a7f"
+  },
+  "808_48000_CYMBAL_single": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 15360000,
+   "peak": 0.33968377113342285,
+   "original_float_wav_sha256": "f0f15f3dcf4d4697e46186d165d84e27844632bf5476ea8505e99b4f136d137b"
+  },
+  "808_48000_HI_TOM_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 15840000,
+   "peak": 0.5145434141159058,
+   "original_float_wav_sha256": "e79c6f934d4eaf78a4571ba1202c1d0aa3a8a29342135d9e71e010fe63f964d9"
+  },
+  "808_48000_HI_TOM_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 16032000,
+   "peak": 0.543477475643158,
+   "original_float_wav_sha256": "4d059f502f7accfc6862c1ffbab9d70e2afadf91777cc47c712cff47abab8d47"
+  },
+  "808_48000_HI_TOM_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 16512000,
+   "peak": 0.5412068963050842,
+   "original_float_wav_sha256": "12269b0668400c37435b050a0064295515f5e8d1cc4c521726427317d2e03f1e"
+  },
+  "808_48000_HI_TOM_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 17184000,
+   "peak": 0.5288719534873962,
+   "original_float_wav_sha256": "aaf227e0829c8a72a0bc024d3c8a89c49fe25c154673762578e81f40d9d94ade"
+  },
+  "808_48000_HI_TOM_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 17856000,
+   "peak": 0.5376223921775818,
+   "original_float_wav_sha256": "09d19e07cc4f6b7de90cfcb1520fc18b89f6cb5d2d48de50d74d39848b8e476d"
+  },
+  "808_48000_HI_TOM_single": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 18528000,
+   "peak": 0.5101484656333923,
+   "original_float_wav_sha256": "c05eb3fe8be4cb8b79d5fc2f0adca0871772647f668b8405371bc925ba8c6025"
+  },
+  "808_48000_KICK_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 19008000,
+   "peak": 0.6437864899635315,
+   "original_float_wav_sha256": "939cc469f9b67968b6b118692d2c225f1761bb628c725905f1226893b2a53396"
+  },
+  "808_48000_KICK_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 19200000,
+   "peak": 0.6682115197181702,
+   "original_float_wav_sha256": "5ac9e32069f909e5e73bbfc8d6f3cfcad5de45b2438ed5e1e3bcd7d83ee740b1"
+  },
+  "808_48000_KICK_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 19680000,
+   "peak": 0.671335756778717,
+   "original_float_wav_sha256": "deda0ab368cf5f553d0dd1dfeb9ac9bbf62307bf7df226307ca5a1c106c8c11f"
+  },
+  "808_48000_KICK_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 20352000,
+   "peak": 0.6529003381729126,
+   "original_float_wav_sha256": "6b80952ce681890a158dcc5872fe5d7034d31c32d69b94013289d616ca0853ee"
+  },
+  "808_48000_KICK_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 21024000,
+   "peak": 0.6495094895362854,
+   "original_float_wav_sha256": "20fbb32a33177dd2cde01833afdaa37eb53f16ded9f91d0d1bc41f006dd6b6e7"
+  },
+  "808_48000_KICK_single": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 21696000,
+   "peak": 0.637573778629303,
+   "original_float_wav_sha256": "54723c3752126ab60c566ba7b44709d0d9144600220bf8297d78a253284a544b"
+  },
+  "808_48000_LOW_TOM_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 22176000,
+   "peak": 0.5020226240158081,
+   "original_float_wav_sha256": "eb76943757a39096f8c75e311c3b9181505da91f2d9c45e412154d31dcea519a"
+  },
+  "808_48000_LOW_TOM_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 22368000,
+   "peak": 0.5316025614738464,
+   "original_float_wav_sha256": "a38e5cd39d3e5745d44fea31bbcef6ab81b4ad637b017242695ab84e756a5ad6"
+  },
+  "808_48000_LOW_TOM_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 22848000,
+   "peak": 0.5234092473983765,
+   "original_float_wav_sha256": "5677e620df628631a68a6e3b6853dd6351447a15a1e1270f6b0893bda5bc0fc2"
+  },
+  "808_48000_LOW_TOM_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 23520000,
+   "peak": 0.5234092473983765,
+   "original_float_wav_sha256": "9823c481e65f3010d09e2520b21f3c40d12545328e981691ddefd958f3b83dbf"
+  },
+  "808_48000_LOW_TOM_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 24192000,
+   "peak": 0.5215227603912354,
+   "original_float_wav_sha256": "6a7555fa213edaa9c857526c19d9b322c8ee490a08feb229d28128633eaf27e6"
+  },
+  "808_48000_LOW_TOM_single": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 24864000,
+   "peak": 0.48242172598838806,
+   "original_float_wav_sha256": "cc885ce8ab9a2841ed74d0f4e7498b6264480d0b8de9605527d531503febb3f1"
+  },
+  "808_48000_MID_TOM_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 25344000,
+   "peak": 0.5160924196243286,
+   "original_float_wav_sha256": "bb6b47fb42d946da317684261e2da6e735c723d023213d02593bc6e69ab97b57"
+  },
+  "808_48000_MID_TOM_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 25536000,
+   "peak": 0.5179405808448792,
+   "original_float_wav_sha256": "f11f53fd787da1470d821077ccacb0ac02b8cbc5d014b2f9e7422f827dec675c"
+  },
+  "808_48000_MID_TOM_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 26016000,
+   "peak": 0.5196378231048584,
+   "original_float_wav_sha256": "9918b29c0a5c2d7a3533b4e45f8453ed0c95e73cbf38a26bdb0985a9e21f80f0"
+  },
+  "808_48000_MID_TOM_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 26688000,
+   "peak": 0.5196378231048584,
+   "original_float_wav_sha256": "9b67f72a4ea3787252ecc2d616aeafb5cf3c32d24325700f885ce9c45d7655f7"
+  },
+  "808_48000_MID_TOM_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 27360000,
+   "peak": 0.5240186452865601,
+   "original_float_wav_sha256": "5b999cc4d9306c6f70db7b7953668eabb425d755d2c4ba2f5f32adbafd168426"
+  },
+  "808_48000_MID_TOM_single": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 28032000,
+   "peak": 0.504905641078949,
+   "original_float_wav_sha256": "1bee07ac7dbc6ed6976962e25085f97ef4aa3f36f3d73c0519021204b229f20a"
+  },
+  "808_48000_OPEN_HAT_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 28512000,
+   "peak": 0.3692355751991272,
+   "original_float_wav_sha256": "1edef6028e04d12ba10b3b6603cb3dfa5c87f9f3ba14a6dfdb88417ac47fd82b"
+  },
+  "808_48000_OPEN_HAT_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 28704000,
+   "peak": 0.3691386580467224,
+   "original_float_wav_sha256": "331c05aec4b7b6d3820c7252d9db4a31c0ee93c01d68c02bb4def9093e98ef35"
+  },
+  "808_48000_OPEN_HAT_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 29184000,
+   "peak": 0.3692355751991272,
+   "original_float_wav_sha256": "8b19c82bc3679e0735db82cd7e98ed474b21c440f8994a77315d807bee45ec78"
+  },
+  "808_48000_OPEN_HAT_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 29856000,
+   "peak": 0.3692355751991272,
+   "original_float_wav_sha256": "3562f68721ed458d44403f2396c9cf97e5304b19b1ffb572146bdcac6ac98f79"
+  },
+  "808_48000_OPEN_HAT_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 30528000,
+   "peak": 0.38606128096580505,
+   "original_float_wav_sha256": "869d4a24b8b91c20d5e6240d43d3cb9d20dc8a174503c4e3d06ea743cb53d22d"
+  },
+  "808_48000_OPEN_HAT_single": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 31200000,
+   "peak": 0.3691386580467224,
+   "original_float_wav_sha256": "ed5a91765113949dd26d194e5d34114a3774709a6aee090e2d28160c47187e42"
+  },
+  "808_48000_RIM_SHOT_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 31680000,
+   "peak": 0.4242395758628845,
+   "original_float_wav_sha256": "e1c68fc1a067571751b5730843c4b0f5f493fcfb0b0c8cf066fe05f08e718f03"
+  },
+  "808_48000_RIM_SHOT_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 31872000,
+   "peak": 0.40871089696884155,
+   "original_float_wav_sha256": "ddc23ddc4c952d3aba3c217d9106c1f14c676647913219560bfe046d62e106f8"
+  },
+  "808_48000_RIM_SHOT_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 32352000,
+   "peak": 0.5069246888160706,
+   "original_float_wav_sha256": "0e2a5906c7fec102180bffb26a3e64a4caec7cd64892d2b28a332020f8a4e8c0"
+  },
+  "808_48000_RIM_SHOT_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 33024000,
+   "peak": 0.5068710446357727,
+   "original_float_wav_sha256": "65f9fab2488edcc7883e36be9e1278c1b6a5d5ccbcbf40783a5f5eba39cf4d78"
+  },
+  "808_48000_RIM_SHOT_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 33696000,
+   "peak": 0.4973525106906891,
+   "original_float_wav_sha256": "6116b9e6b22470d097b1459051a1391e2967387d4224881f0d03026ddb61f264"
+  },
+  "808_48000_RIM_SHOT_single": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 34368000,
+   "peak": 0.40871089696884155,
+   "original_float_wav_sha256": "7d6f9d7a18de519c2610e50da18d3693f0506138beef6668c07f5112f770a217"
+  },
+  "808_48000_SNARE_panic_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 34848000,
+   "peak": 0.5112802386283875,
+   "original_float_wav_sha256": "48eb0a0d59be739d920b4eb4e84fb5940bf82f00f13a873bf9255578abb222c2"
+  },
+  "808_48000_SNARE_retrig16": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 35040000,
+   "peak": 0.4794163703918457,
+   "original_float_wav_sha256": "e4117fe33beace0e14a5f478cb7f9a3c408f7097f4fdd6fea39440ccf3432fdc"
+  },
+  "808_48000_SNARE_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 35520000,
+   "peak": 0.5112802386283875,
+   "original_float_wav_sha256": "9e1271a075efe4a4b9b9e4f3b4d735f782721a428298fa5d1464ab9194b2e9d9"
+  },
+  "808_48000_SNARE_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 36192000,
+   "peak": 0.5112802386283875,
+   "original_float_wav_sha256": "dab7ba20df43621fc82520a9c0520e6e66c8365f1db1d4619404eb369212b7a1"
+  },
+  "808_48000_SNARE_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 36864000,
+   "peak": 0.5112802386283875,
+   "original_float_wav_sha256": "9d7b93a2dedca42a35d4d2d3ce8d5ff4d6cb742bf5b5ca77b917f8a5cd019877"
+  },
+  "808_48000_SNARE_single": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 37536000,
+   "peak": 0.4794163703918457,
+   "original_float_wav_sha256": "8d2036e3bce98cc4ad24cb20037a547356a0339b1d4fbea1314fbd500cbdcf58"
+  },
+  "808_48000_choke": {
+   "kind": "drums",
+   "group": "drums_808_48000",
+   "fs_hz": 48000,
+   "samples": 72000,
+   "right_equals_left": true,
+   "offset": 38016000,
+   "peak": 0.3692355751991272,
+   "original_float_wav_sha256": "7183081431e6746ee58d789915da374d0b9acd110dcb91640baa553bf78df26d"
+  },
+  "909_44100_CLAP_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 0,
+   "peak": 0.45313215255737305,
+   "original_float_wav_sha256": "db8709fb589d05e69a0de3f04077ad554f5f0823515f61a3ddf533ea6a433abc"
+  },
+  "909_44100_CLAP_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 176400,
+   "peak": 0.707324206829071,
+   "original_float_wav_sha256": "18ff3379a8daa11e7b2ceb9f6f7ac84e2210f184a318f035f4054245fc8d04a7"
+  },
+  "909_44100_CLAP_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 617400,
+   "peak": 0.7991684675216675,
+   "original_float_wav_sha256": "52ddbea54cd5bc210fa4d5e96babcf6ad21934b6064160adeb8e41c83a6259cd"
+  },
+  "909_44100_CLAP_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 1234800,
+   "peak": 0.7991684675216675,
+   "original_float_wav_sha256": "34c46e6265ae0ce500aaf20a5e1d738b8cd098db68b37b54b912bed867ea91b8"
+  },
+  "909_44100_CLAP_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 1852200,
+   "peak": 0.7991684675216675,
+   "original_float_wav_sha256": "aca933c59861a49d31376e3174a814d66e0085a3ec67ddea105d9cbd90b6f565"
+  },
+  "909_44100_CLAP_single": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 2469600,
+   "peak": 0.4056813418865204,
+   "original_float_wav_sha256": "a36a7966d38e8e92efdcc88b54838db19d94b0a5fad4e25e132edad8a8b95e1f"
+  },
+  "909_44100_CLOSED_HAT_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 2910600,
+   "peak": 0.3651323616504669,
+   "original_float_wav_sha256": "f7b57d8ca6401dccf2c7566e1002beaa371cc86c4e542bcc0a1f5fb90cb5bb39"
+  },
+  "909_44100_CLOSED_HAT_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 3087000,
+   "peak": 0.3645646572113037,
+   "original_float_wav_sha256": "dbe332cbfb56e3e884d5b755c4b80c1088c0ddd4cdbaa7619117e2cc4d4fa844"
+  },
+  "909_44100_CLOSED_HAT_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 3528000,
+   "peak": 0.3651323616504669,
+   "original_float_wav_sha256": "3680e1d01b92463bbf16373c768a710decdf7dc8763f2fed18dffceef2f6c216"
+  },
+  "909_44100_CLOSED_HAT_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 4145400,
+   "peak": 0.3651323616504669,
+   "original_float_wav_sha256": "086adb940abe8bc8131e0f1cff7eb1859c40b1687d9d81a86c1d0bd2c3c02f8b"
+  },
+  "909_44100_CLOSED_HAT_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 4762800,
+   "peak": 0.3651323616504669,
+   "original_float_wav_sha256": "678573a40cf57f9aa293f8a7d2fa1ecace4d89803f2c87b84829aedcbee054d4"
+  },
+  "909_44100_CLOSED_HAT_single": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 5380200,
+   "peak": 0.3645646572113037,
+   "original_float_wav_sha256": "9f0020b2dd49c67fb0c91d1ea7205c6db09485804de9ee7e31885c5f20d70160"
+  },
+  "909_44100_CRASH_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 5821200,
+   "peak": 0.3316797614097595,
+   "original_float_wav_sha256": "1a069fb6323d76fd226c4eca262229d5342ae20fe9794aa1d049eb6cb801e241"
+  },
+  "909_44100_CRASH_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 5997600,
+   "peak": 0.32869037985801697,
+   "original_float_wav_sha256": "f96464772f02552aa8c58b026546d5fa1ac408d748cd1dfa2dbe8a1c0a501354"
+  },
+  "909_44100_CRASH_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 6438600,
+   "peak": 0.3316797614097595,
+   "original_float_wav_sha256": "7dc2f9f2addd4e216de793ea3f619c6f45e6279c283056072f57f97467116564"
+  },
+  "909_44100_CRASH_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 7056000,
+   "peak": 0.3617469370365143,
+   "original_float_wav_sha256": "d34b87a7f781ab7f6b3a0c57b6065ae3120f2e989667342b27cbd663b27f7368"
+  },
+  "909_44100_CRASH_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 7673400,
+   "peak": 0.37746310234069824,
+   "original_float_wav_sha256": "91949a3f30b953cfcd3e81df80b7bdb36bbedb0eac917e0b1843820ed98a6d33"
+  },
+  "909_44100_CRASH_single": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 8290800,
+   "peak": 0.32869037985801697,
+   "original_float_wav_sha256": "3d4536a55528b6c433a93718cd402ea14cc316371e973a4e3d5610cd2193aa47"
+  },
+  "909_44100_HI_TOM_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 8731800,
+   "peak": 0.5324413180351257,
+   "original_float_wav_sha256": "9a6e7302aa57e2e113a80a774f58afb608c77d84a529e5b46f1b099bb10b92d0"
+  },
+  "909_44100_HI_TOM_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 8908200,
+   "peak": 0.5349025726318359,
+   "original_float_wav_sha256": "0bfc0cb7c03be5dbf05e73efd4289d342cadee37f12ebacdd7d64545a2106b3d"
+  },
+  "909_44100_HI_TOM_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 9349200,
+   "peak": 0.5324413180351257,
+   "original_float_wav_sha256": "11d44e55b046c16c3178868669fe95bc0068153e79edc44d569ae6522a288e52"
+  },
+  "909_44100_HI_TOM_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 9966600,
+   "peak": 0.5324413180351257,
+   "original_float_wav_sha256": "882c9bc2820d92b57cb4dbde9c3d969d8e5b0fc86b94725853545c22e4fcee95"
+  },
+  "909_44100_HI_TOM_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 10584000,
+   "peak": 0.534020185470581,
+   "original_float_wav_sha256": "edde8e73289b3b2e1c6d3a91d644b2ea1559843fc39379eeb046c93c3c8f2bfe"
+  },
+  "909_44100_HI_TOM_single": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 11201400,
+   "peak": 0.5238775610923767,
+   "original_float_wav_sha256": "ba627b8a8a55a9ef781193dd23298fb58d0636899b56c1f15328681dc9eb0a4c"
+  },
+  "909_44100_KICK_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 11642400,
+   "peak": 0.7752063274383545,
+   "original_float_wav_sha256": "1e04d2de2184ae468cf445110fdfe65524c20b04a7adf83735f99864bf0caba8"
+  },
+  "909_44100_KICK_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 11818800,
+   "peak": 0.957525908946991,
+   "original_float_wav_sha256": "2c13105355763c5f9332ce2620b098a390f2024d0e0ed328f54ad4fcb60d648f"
+  },
+  "909_44100_KICK_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 12259800,
+   "peak": 0.8289880156517029,
+   "original_float_wav_sha256": "e0b8159f2ae451d4c8ab56a8481cd634abdd86c43b8b244bc831151382613850"
+  },
+  "909_44100_KICK_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 12877200,
+   "peak": 0.9429382085800171,
+   "original_float_wav_sha256": "43b09cdf08563c9517b2916134e05b5b71120a8d1ccedb9d99eb26b8620a3082"
+  },
+  "909_44100_KICK_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 13494600,
+   "peak": 0.9623162150382996,
+   "original_float_wav_sha256": "3ad9ecee8e1c2900806d1c251ae63aff982233c1470d595cdb74597790e14d75"
+  },
+  "909_44100_KICK_single": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 14112000,
+   "peak": 0.7737287282943726,
+   "original_float_wav_sha256": "98684b7cb589a090d99d889683b341c101c47d4a0d7a6590e909716369b4e5ef"
+  },
+  "909_44100_LOW_TOM_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 14553000,
+   "peak": 0.5126842260360718,
+   "original_float_wav_sha256": "33bfb8957f9f209346f65ea3be31ea1c67e2f0806eab06e7875cf6dd32a8ff34"
+  },
+  "909_44100_LOW_TOM_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 14729400,
+   "peak": 0.5418470501899719,
+   "original_float_wav_sha256": "c45cd5577375ca208130ab2105932c0d70d3c1d6e5904998030392a8dad341e9"
+  },
+  "909_44100_LOW_TOM_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 15170400,
+   "peak": 0.5395634174346924,
+   "original_float_wav_sha256": "174323db20b5be5a2354c62471db6c5be433e03a217aa74f1878fb89e7fb2c79"
+  },
+  "909_44100_LOW_TOM_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 15787800,
+   "peak": 0.5271551012992859,
+   "original_float_wav_sha256": "2456825aea5446f6ca373d556e86b55d56de8ed107abe6ef0b0ca695ded69ce1"
+  },
+  "909_44100_LOW_TOM_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 16405200,
+   "peak": 0.5211945176124573,
+   "original_float_wav_sha256": "c830351e228ebda1c60720e1c3319c84a19efcf685f70062cf1ed411651f8b5f"
+  },
+  "909_44100_LOW_TOM_single": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 17022600,
+   "peak": 0.5066581964492798,
+   "original_float_wav_sha256": "09f44e408a704cbcb3b5bb6d54f0cf20a75c7a30dec4b6dc61ed1a2e63244d9c"
+  },
+  "909_44100_MID_TOM_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 17463600,
+   "peak": 0.5125640034675598,
+   "original_float_wav_sha256": "8d71b41384f260082c5c8465a41dde96cc6d967549d5e67db7069130f3613acb"
+  },
+  "909_44100_MID_TOM_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 17640000,
+   "peak": 0.525170624256134,
+   "original_float_wav_sha256": "c2dd1afdefca4e67c9e6138ddbab8b00bbee8349e4a0aa5589191154d68d3225"
+  },
+  "909_44100_MID_TOM_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 18081000,
+   "peak": 0.5275607109069824,
+   "original_float_wav_sha256": "83bcb74b8692e9ded37d1f591d3f788d9fce49f05168e53af56350e23aa6fdd5"
+  },
+  "909_44100_MID_TOM_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 18698400,
+   "peak": 0.5275607109069824,
+   "original_float_wav_sha256": "d373d750d9c187710682248b53ae9dbc46cf2bcd70ff62aa902472c5ed5ad12a"
+  },
+  "909_44100_MID_TOM_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 19315800,
+   "peak": 0.5374490022659302,
+   "original_float_wav_sha256": "4990317943c116fdeb252d8f61c54b5a7b447281580ff132271d6d5353e39db4"
+  },
+  "909_44100_MID_TOM_single": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 19933200,
+   "peak": 0.4999408423900604,
+   "original_float_wav_sha256": "221afa69a40ba0ab57f03f7fae364fcf153ca7e4eca1723c223f49bac4c86a81"
+  },
+  "909_44100_OPEN_HAT_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 20374200,
+   "peak": 0.3653811514377594,
+   "original_float_wav_sha256": "9cf4db0d746ebda1c504771bd4f3b6deea4a7980425202976d3df754cecf84a3"
+  },
+  "909_44100_OPEN_HAT_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 20550600,
+   "peak": 0.3653140664100647,
+   "original_float_wav_sha256": "cf03aa943d5d7af7fecd83cb09ded66cc69560077f908b6c0b128fddebcbd85e"
+  },
+  "909_44100_OPEN_HAT_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 20991600,
+   "peak": 0.3653811514377594,
+   "original_float_wav_sha256": "821362be2f5d1466007a55697fd4a3c5ab15b421d8ad95dc8b07dc7c0f58a595"
+  },
+  "909_44100_OPEN_HAT_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 21609000,
+   "peak": 0.3653811514377594,
+   "original_float_wav_sha256": "58a5d52ab5880fe151f1874d69ce1a07fb9d244a4c42f4e43fb8e4f44bb5b4e9"
+  },
+  "909_44100_OPEN_HAT_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 22226400,
+   "peak": 0.3777243196964264,
+   "original_float_wav_sha256": "639c4ec635d2aa354c06aac75f52ad3934845024800b2994e5a2d9610c483ee3"
+  },
+  "909_44100_OPEN_HAT_single": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 22843800,
+   "peak": 0.3653140664100647,
+   "original_float_wav_sha256": "756d666483caa5cc04a4f04b25619b0100e1733d7005883bf0847ec416f5ce82"
+  },
+  "909_44100_RIDE_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 23284800,
+   "peak": 0.5368823409080505,
+   "original_float_wav_sha256": "4da304df9ccfe15814bad1f9f56ecc13f2d67a54d5381670122dbf3edcc79e86"
+  },
+  "909_44100_RIDE_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 23461200,
+   "peak": 0.6259740591049194,
+   "original_float_wav_sha256": "11951b67d4370c848f9b519b8661f21f88d5d2b2df7080c186da96b7006094ed"
+  },
+  "909_44100_RIDE_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 23902200,
+   "peak": 0.6324182748794556,
+   "original_float_wav_sha256": "46a9f250b7f657e95d3846c8df2f54b72378941e6a5d9f207f3f2815fe0d10aa"
+  },
+  "909_44100_RIDE_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 24519600,
+   "peak": 0.6324182748794556,
+   "original_float_wav_sha256": "868b94ffb86c6d10bd887f580464d3347be561392ee93e14549e9eb7dc9eebd6"
+  },
+  "909_44100_RIDE_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 25137000,
+   "peak": 0.6324182748794556,
+   "original_float_wav_sha256": "c5dfddb7898a612247c81a65f990aa7f2394027ff14591c353884cfa374c8747"
+  },
+  "909_44100_RIDE_single": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 25754400,
+   "peak": 0.5368154644966125,
+   "original_float_wav_sha256": "0e2d6fe1eed3525bdbc16cd8fc36c755e105175df1f7856c3beb7b775a0e14a9"
+  },
+  "909_44100_RIM_SHOT_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 26195400,
+   "peak": 0.44301193952560425,
+   "original_float_wav_sha256": "4d16ca558c048d319431e0cfae95d6248d7df0535e7f948c29a26822bcea6061"
+  },
+  "909_44100_RIM_SHOT_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 26371800,
+   "peak": 0.43053925037384033,
+   "original_float_wav_sha256": "05e4d9199baebadf5d8dc1d25304b76d655e7e9b938f3b6e642bbd1cf15cb748"
+  },
+  "909_44100_RIM_SHOT_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 26812800,
+   "peak": 0.44444990158081055,
+   "original_float_wav_sha256": "598e84fd732c318e6f2ca04e87847af6fbcca650766710193373a1f37525de4a"
+  },
+  "909_44100_RIM_SHOT_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 27430200,
+   "peak": 0.47863802313804626,
+   "original_float_wav_sha256": "39c2c5b681a0a550757b990ad028ffa4a3ba28b4d11d9d394ce051350512a7e7"
+  },
+  "909_44100_RIM_SHOT_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 28047600,
+   "peak": 0.483243852853775,
+   "original_float_wav_sha256": "4856a090e512f1d63139c65a1ea126d735fdb63f3aaf05f1967222a24b0430a0"
+  },
+  "909_44100_RIM_SHOT_single": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 28665000,
+   "peak": 0.43053925037384033,
+   "original_float_wav_sha256": "a90cdf4d706bdde26fd4b6c5023cbd8419424d505e8a1ead2bef449860a1ee94"
+  },
+  "909_44100_SNARE_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 44100,
+   "right_equals_left": true,
+   "offset": 29106000,
+   "peak": 0.45237281918525696,
+   "original_float_wav_sha256": "e052379e7c16f11750b50c11f243507102dbb33edbeb8cb5bb80a819657955f6"
+  },
+  "909_44100_SNARE_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 29282400,
+   "peak": 0.4532211720943451,
+   "original_float_wav_sha256": "985385cac5f81829578cd1067708c9afb7177ec62faad15f935194f5a2821243"
+  },
+  "909_44100_SNARE_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 29723400,
+   "peak": 0.45590969920158386,
+   "original_float_wav_sha256": "3c097a3f2e7352efc5725c01e8b329f2b27cd1be07ca3ca07056bebd43d96110"
+  },
+  "909_44100_SNARE_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 30340800,
+   "peak": 0.4636169970035553,
+   "original_float_wav_sha256": "798697704b972a3310cadfeed3587bb825e5b99b583dc997d1d1230b388ab211"
+  },
+  "909_44100_SNARE_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 154350,
+   "right_equals_left": true,
+   "offset": 30958200,
+   "peak": 0.48996472358703613,
+   "original_float_wav_sha256": "8fe7f345e8dce694f03b37d3fa0d6ecd8669da3bb9e60b5e94397bbec87023af"
+  },
+  "909_44100_SNARE_single": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 110250,
+   "right_equals_left": true,
+   "offset": 31575600,
+   "peak": 0.4299981892108917,
+   "original_float_wav_sha256": "4e76c193f4a43b4a654b1ed3a25afc41b767ed561aa22879e4da66fbc0ba1534"
+  },
+  "909_44100_choke": {
+   "kind": "drums",
+   "group": "drums_909_44100",
+   "fs_hz": 44100,
+   "samples": 66150,
+   "right_equals_left": true,
+   "offset": 32016600,
+   "peak": 0.3653811514377594,
+   "original_float_wav_sha256": "b0f963531a6fe16d5b66809fb1085f9f9a5741cc28f495806f249e8e6757874b"
+  },
+  "909_48000_CLAP_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 0,
+   "peak": 0.3614210784435272,
+   "original_float_wav_sha256": "199083cef69bcd55bc70c2b5094bcb5290a2b35417b369cfc4f3cf518239a9d2"
+  },
+  "909_48000_CLAP_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 192000,
+   "peak": 0.4580093324184418,
+   "original_float_wav_sha256": "1a5b805729263b968f3244c2fa42ccae0cd1ee75d5471cc56c21d697a293840b"
+  },
+  "909_48000_CLAP_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 672000,
+   "peak": 0.5085036754608154,
+   "original_float_wav_sha256": "17f893faeb4faaa09168236f06929972a414c6ce259fb62a6869988aba84085d"
+  },
+  "909_48000_CLAP_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 1344000,
+   "peak": 0.5085036754608154,
+   "original_float_wav_sha256": "dbbb052ce141a9f06c225b33b4fe5b6d430884c675e4d8fa777ef6da4f2efb1e"
+  },
+  "909_48000_CLAP_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 2016000,
+   "peak": 0.5867586135864258,
+   "original_float_wav_sha256": "c81c28e3369a151b342f79626a657c8460ff59a75810094e81f5a12768feb5b8"
+  },
+  "909_48000_CLAP_single": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 2688000,
+   "peak": 0.3000814914703369,
+   "original_float_wav_sha256": "c2cc852537dc341cdb3e3ca5e3fbe6e6000aa463ce6be7ad6ab55da990b6b735"
+  },
+  "909_48000_CLOSED_HAT_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 3168000,
+   "peak": 0.3474644720554352,
+   "original_float_wav_sha256": "3c243e7c66a9473e987c5e217f450ceae06591dcd819a912ef9f81c1d0411816"
+  },
+  "909_48000_CLOSED_HAT_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 3360000,
+   "peak": 0.38352638483047485,
+   "original_float_wav_sha256": "aaae0ab35d2cabb4827f490eb8c049bfe22d9a6ed4fa13e89564eb634a361228"
+  },
+  "909_48000_CLOSED_HAT_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 3840000,
+   "peak": 0.3474644720554352,
+   "original_float_wav_sha256": "6f8baf50ee898701e21e45ee30da7f2a8620ef8cecfc2db95d318bc93ae4ab36"
+  },
+  "909_48000_CLOSED_HAT_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 4512000,
+   "peak": 0.4205963611602783,
+   "original_float_wav_sha256": "ed659d85baae1f881839da48cda3da7c39f6b1bc27865a48a455738d76a7a49b"
+  },
+  "909_48000_CLOSED_HAT_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 5184000,
+   "peak": 0.4205963611602783,
+   "original_float_wav_sha256": "cfad88637abb07a229d264cd8623925a92f8328e910f1a5738ab853c0de9b152"
+  },
+  "909_48000_CLOSED_HAT_single": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 5856000,
+   "peak": 0.3469638526439667,
+   "original_float_wav_sha256": "2134d68d2e9daa47139650f52874a708f38af76aa59980f21e603dded3c8f96e"
+  },
+  "909_48000_CRASH_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 6336000,
+   "peak": 0.285716712474823,
+   "original_float_wav_sha256": "6c66b77e96091825e6131111913084825a6a1947b861e140d1326f80679de893"
+  },
+  "909_48000_CRASH_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 6528000,
+   "peak": 0.31154826283454895,
+   "original_float_wav_sha256": "2823b2c2ddf9c9681ff085979d8ad0754666c8270c9b51a5933273c78aba061d"
+  },
+  "909_48000_CRASH_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 7008000,
+   "peak": 0.32511264085769653,
+   "original_float_wav_sha256": "1416e7efbac99df49d6d72d365e8fca3c1121399b8a53a98bc54255f62960276"
+  },
+  "909_48000_CRASH_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 7680000,
+   "peak": 0.32511264085769653,
+   "original_float_wav_sha256": "051afa8a3cba1d3d6b4fd669e9cafd1501795fc23faea86c0eb400ca4cfa4a98"
+  },
+  "909_48000_CRASH_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 8352000,
+   "peak": 0.3293384909629822,
+   "original_float_wav_sha256": "98c429226d7ab7eea326bf9fb4dc2f827896f01ad170739080056c6a943442e3"
+  },
+  "909_48000_CRASH_single": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 9024000,
+   "peak": 0.27164751291275024,
+   "original_float_wav_sha256": "170b503f646431e7c76e5f9ad308c9f301d82a8577c83445a9a3735ae624a09f"
+  },
+  "909_48000_HI_TOM_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 9504000,
+   "peak": 0.5301045179367065,
+   "original_float_wav_sha256": "c7315a57d1d8c3a505a2fb2886edb7aa21acd699c1785abcccf84d2ff099be7d"
+  },
+  "909_48000_HI_TOM_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 9696000,
+   "peak": 0.5465050935745239,
+   "original_float_wav_sha256": "55aeb5c7d9982a2f03a40c7a799e1944a504ff1b9fd47858de1a61c86fc04589"
+  },
+  "909_48000_HI_TOM_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 10176000,
+   "peak": 0.5353384613990784,
+   "original_float_wav_sha256": "f8dcc55bb253cd1d75bb61d89361a06a6cb5481f7762a5b58c359792c7dadc10"
+  },
+  "909_48000_HI_TOM_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 10848000,
+   "peak": 0.5353384613990784,
+   "original_float_wav_sha256": "597e445df8ae76a1711178fc0639b2a7b5a6620b7ff83484534760ff79e1124b"
+  },
+  "909_48000_HI_TOM_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 11520000,
+   "peak": 0.5358761548995972,
+   "original_float_wav_sha256": "1982a7a427db99aaff337136c8eb83673d7b0c82b9ad4b5cf58992c78f20060a"
+  },
+  "909_48000_HI_TOM_single": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 12192000,
+   "peak": 0.5156038999557495,
+   "original_float_wav_sha256": "13117479d6a8ab268d664e1ca9e568b4211f44fe4798b614f0f967a5a66a308f"
+  },
+  "909_48000_KICK_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 12672000,
+   "peak": 0.8005480170249939,
+   "original_float_wav_sha256": "fa4c406cc8a9724df9d892dc000e27b74c575ad97d3257ecc0f721bacceda5f9"
+  },
+  "909_48000_KICK_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 12864000,
+   "peak": 0.8563050627708435,
+   "original_float_wav_sha256": "1f5136c458ad2d062865e44f81afd3f223b2a78df7a5350de491bbd5be009437"
+  },
+  "909_48000_KICK_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 13344000,
+   "peak": 0.859425961971283,
+   "original_float_wav_sha256": "0917f5cdc4b3ba792365341597ef94735e1740f6bdad01b6d37dde785bb7219e"
+  },
+  "909_48000_KICK_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 14016000,
+   "peak": 0.8418195843696594,
+   "original_float_wav_sha256": "a1d3b4c4dcad59077ef3d6cde1711770e2b4a2c6ab9298c61e277fc53cd66d1d"
+  },
+  "909_48000_KICK_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 14688000,
+   "peak": 0.9614916443824768,
+   "original_float_wav_sha256": "d4cc9eeb8616e53a5e71d0db5bd833efaa6da546da706feb086743b42f3515b1"
+  },
+  "909_48000_KICK_single": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 15360000,
+   "peak": 0.7990925312042236,
+   "original_float_wav_sha256": "19c9e9dcbe9b988f6589608f415cc40f8136ce4e5789e509b6b34d999f9d1917"
+  },
+  "909_48000_LOW_TOM_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 15840000,
+   "peak": 0.5165796279907227,
+   "original_float_wav_sha256": "b2209b6023fc7fef8213331a291820bd4e8df7671194708999a6139c9f097281"
+  },
+  "909_48000_LOW_TOM_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 16032000,
+   "peak": 0.5339418649673462,
+   "original_float_wav_sha256": "f0d9008fda1c4a1b1126cfd526a7a2ca97478a33b710d0f078b0ea6558416499"
+  },
+  "909_48000_LOW_TOM_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 16512000,
+   "peak": 0.5316579341888428,
+   "original_float_wav_sha256": "9b525ecec98caa54b0abde06907a8ec1ea51e2551968fbf36094b37c41ebb9e2"
+  },
+  "909_48000_LOW_TOM_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 17184000,
+   "peak": 0.5215834379196167,
+   "original_float_wav_sha256": "817855a8e84fb2934f5e8e090f8d3f372847eb331a04d4fbc71ae6ab035e222c"
+  },
+  "909_48000_LOW_TOM_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 17856000,
+   "peak": 0.5190404653549194,
+   "original_float_wav_sha256": "ebfa8bd1fcb2c670433454b4884c1bd5de0d3b67736dd3c73073d969475a6761"
+  },
+  "909_48000_LOW_TOM_single": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 18528000,
+   "peak": 0.5061273574829102,
+   "original_float_wav_sha256": "bc9f6760082b13417679a1903898cd95727ab84c64c2f6869f31645e0c43ede8"
+  },
+  "909_48000_MID_TOM_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 19008000,
+   "peak": 0.5101321935653687,
+   "original_float_wav_sha256": "8d2c659307ba93489befe4d4de1ae2800559d5ae253179852a039b9ebca1fd11"
+  },
+  "909_48000_MID_TOM_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 19200000,
+   "peak": 0.5179958939552307,
+   "original_float_wav_sha256": "7f96165594cad8c4e3b6799e012446aac432ff8fa85d77c85ed840c499a91c57"
+  },
+  "909_48000_MID_TOM_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 19680000,
+   "peak": 0.5127377510070801,
+   "original_float_wav_sha256": "ff340954e72a494f16a0d322d7134a00fc9d0f082a8af45d7b5223a2224222b3"
+  },
+  "909_48000_MID_TOM_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 20352000,
+   "peak": 0.5210679769515991,
+   "original_float_wav_sha256": "fc18b7478ce67917a7dbc89f43af9a4d75bb214e62e121bf071c389db38bdb05"
+  },
+  "909_48000_MID_TOM_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 21024000,
+   "peak": 0.5334417223930359,
+   "original_float_wav_sha256": "00da0d464177c9339d957570f2672bc8ba1db45b1ad6ab9ace62dd24085c11ab"
+  },
+  "909_48000_MID_TOM_single": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 21696000,
+   "peak": 0.5055646300315857,
+   "original_float_wav_sha256": "c45769ad77601d84c7e01166e9121576abc3253ad193c3ae2f4089b9e872a9bc"
+  },
+  "909_48000_OPEN_HAT_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 22176000,
+   "peak": 0.34768375754356384,
+   "original_float_wav_sha256": "761ff98020f65cc75ba1627bd2231c3b131558488b4cfe4d55648c3d31789626"
+  },
+  "909_48000_OPEN_HAT_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 22368000,
+   "peak": 0.43321147561073303,
+   "original_float_wav_sha256": "9554ded8cf7258c6335b430519f056a9c57b6de916336d89f16285ac3b4664d4"
+  },
+  "909_48000_OPEN_HAT_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 22848000,
+   "peak": 0.402446448802948,
+   "original_float_wav_sha256": "0d7e06c47e13993929168d69483e80188eb7298ab60178f63f9c7fb4d733acd8"
+  },
+  "909_48000_OPEN_HAT_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 23520000,
+   "peak": 0.43792301416397095,
+   "original_float_wav_sha256": "4fa0139946055eb91a79e9d36322303db8475897eeb01ad179c67b495bcaa24c"
+  },
+  "909_48000_OPEN_HAT_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 24192000,
+   "peak": 0.43792301416397095,
+   "original_float_wav_sha256": "7b0ccea5cae2e56e93c08d3ad08a16c7d85ebcf55bf45cf681b2d18c72de4356"
+  },
+  "909_48000_OPEN_HAT_single": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 24864000,
+   "peak": 0.3476250469684601,
+   "original_float_wav_sha256": "5978b7992a4f848e2a8b0abfdf9aaa277560741b30513e605318c4bc10a4bfcb"
+  },
+  "909_48000_RIDE_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 25344000,
+   "peak": 0.5328478217124939,
+   "original_float_wav_sha256": "f0833737f7ae98130fcb204d577d0ec80a61e65effebfbb63b184dd3e1f7e7c1"
+  },
+  "909_48000_RIDE_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 25536000,
+   "peak": 0.5395801067352295,
+   "original_float_wav_sha256": "a72e2c8e3ad26e533eab20fd82f678e868802f700f4aea87cd8620e9f4bb9efd"
+  },
+  "909_48000_RIDE_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 26016000,
+   "peak": 0.5451198816299438,
+   "original_float_wav_sha256": "15b6b68909d28ea92eaaeca36c59f726da48c834ba56fd6b66c62bc6f81e4c36"
+  },
+  "909_48000_RIDE_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 26688000,
+   "peak": 0.5451198816299438,
+   "original_float_wav_sha256": "b58f926b3dedf894d3974591a960b1543b7fec8d4cd80d9c093af31a00049fe2"
+  },
+  "909_48000_RIDE_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 27360000,
+   "peak": 0.5706561803817749,
+   "original_float_wav_sha256": "31f65ed111b59df7d0a433ed7044520286cc37a759b630851f611912ad64f1d1"
+  },
+  "909_48000_RIDE_single": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 28032000,
+   "peak": 0.5327876210212708,
+   "original_float_wav_sha256": "4e636482feeca7ed0622aceec287c027ed7bee09bbc1dadc9f53c1f935db860d"
+  },
+  "909_48000_RIM_SHOT_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 28512000,
+   "peak": 0.43679869174957275,
+   "original_float_wav_sha256": "f3521cef31e4f3cf61a18e0b127bd2c0a6493b6e29d3c17d69fb208c3243ee8b"
+  },
+  "909_48000_RIM_SHOT_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 28704000,
+   "peak": 0.43130382895469666,
+   "original_float_wav_sha256": "5ee48ceb6e37c6faa99488dec94da11ea5cd7637b146b22ed8b3dedafeeeb7bd"
+  },
+  "909_48000_RIM_SHOT_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 29184000,
+   "peak": 0.4468382000923157,
+   "original_float_wav_sha256": "747f79255d1445820533c96cfe848f1ef4c2dae651d28d9372199130f1b40688"
+  },
+  "909_48000_RIM_SHOT_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 29856000,
+   "peak": 0.47491002082824707,
+   "original_float_wav_sha256": "c302d14d9e15a9e4f284c53d574545914ef9ec0eda8307b6eab3cb2876c51cb7"
+  },
+  "909_48000_RIM_SHOT_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 30528000,
+   "peak": 0.4833846688270569,
+   "original_float_wav_sha256": "7253958f1c7fb12afc57b401c792936651b931da747a58c6037bb3820d512c31"
+  },
+  "909_48000_RIM_SHOT_single": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 31200000,
+   "peak": 0.42330098152160645,
+   "original_float_wav_sha256": "f45040db7ec7fb25855816aa5d5d1b62e55286ea33c91597d2e6d532f03b994f"
+  },
+  "909_48000_SNARE_panic_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 48000,
+   "right_equals_left": true,
+   "offset": 31680000,
+   "peak": 0.43786224722862244,
+   "original_float_wav_sha256": "ecdac2d40523261385ad9dfb71583d69e1f5808e02af9f436e2f3e455458c87d"
+  },
+  "909_48000_SNARE_retrig16": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 31872000,
+   "peak": 0.4654462933540344,
+   "original_float_wav_sha256": "b59cf4345b735504348b9adfa123e6d7caa4e4515aea90598d1fcdae6eabca7e"
+  },
+  "909_48000_SNARE_retrig16_accent_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 32352000,
+   "peak": 0.4582735300064087,
+   "original_float_wav_sha256": "8e119bf518e27cf52e2f179836eaa84eb6d393ae894242d0f7683606c1b5b7c3"
+  },
+  "909_48000_SNARE_retrig16_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 33024000,
+   "peak": 0.5272489786148071,
+   "original_float_wav_sha256": "458d035a3e3e8525a0105869a7f694908494f88436a2a2cda8af14695bb12d1f"
+  },
+  "909_48000_SNARE_retrig32_long": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 168000,
+   "right_equals_left": true,
+   "offset": 33696000,
+   "peak": 0.4647444486618042,
+   "original_float_wav_sha256": "19cf069dc8f86e8ce96d1532330b461fcdba20e3f1647e1443b7979972396276"
+  },
+  "909_48000_SNARE_single": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 120000,
+   "right_equals_left": true,
+   "offset": 34368000,
+   "peak": 0.4339809715747833,
+   "original_float_wav_sha256": "16a9e24f2f02b913cff6d0835371d27dabb474f286213195aab972e9c5b0ad2c"
+  },
+  "909_48000_choke": {
+   "kind": "drums",
+   "group": "drums_909_48000",
+   "fs_hz": 48000,
+   "samples": 72000,
+   "right_equals_left": true,
+   "offset": 34848000,
+   "peak": 0.34768375754356384,
+   "original_float_wav_sha256": "ad0951344ba2c9bc7879fff57f0a869eefc5b2ecf3c70c2295eb8c8d3f562db3"
+  },
+  "A1200_808KICK_retrig16": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 0,
+   "peak": 0.6558226943016052,
+   "original_float_wav_sha256": "f0cb1a62d946af61d298892a36f80cf206eb5a19e11a49ae79b4ad5dbb3120ee"
+  },
+  "A1200_808KICK_single": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 576000,
+   "peak": 0.6447795033454895,
+   "original_float_wav_sha256": "42e0fb876356272e19873407d4c880cf169ffba521f92ca4fde8c72c57facfa7"
+  },
+  "A1200_909KICK_retrig16": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 1152000,
+   "peak": 0.796872079372406,
+   "original_float_wav_sha256": "9e254beba680d38228c9ae832089d500df65abe15b10469f4b412b468be95a5c"
+  },
+  "A1200_909KICK_single": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 1728000,
+   "peak": 0.7823219895362854,
+   "original_float_wav_sha256": "66587fd6564907d17de3d71ab3f4746887c289592e2f212dc40a22648716b21d"
+  },
+  "A1200_SAMPLE_retrig16": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 2304000,
+   "peak": 0.38598236441612244,
+   "original_float_wav_sha256": "41aa923d44a9040d0629adfb8074a16b633f76e9a2a45158084dc74cbe9fec7b"
+  },
+  "A1200_SAMPLE_single": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 2880000,
+   "peak": 0.37627729773521423,
+   "original_float_wav_sha256": "6578669e348ab8bdc26b5a2dfdebb49c06571294e179467ab31d28434e1b0976"
+  },
+  "A500_808KICK_retrig16": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 3456000,
+   "peak": 0.6550382971763611,
+   "original_float_wav_sha256": "2dc781464ac5302c30ed4c69a2b6554726828913e93fa5689a2405addb2e0e8e"
+  },
+  "A500_808KICK_single": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 4032000,
+   "peak": 0.6447597146034241,
+   "original_float_wav_sha256": "709d7e670fb4a07092982d2fb2d678aad7a44f3c3f3424595dc68572b9377ea7"
+  },
+  "A500_909KICK_retrig16": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 4608000,
+   "peak": 0.7807221412658691,
+   "original_float_wav_sha256": "83bb9e1fc075e3283cedc8eb1af14b489d3360087dcf0b21c58b0485e909fad3"
+  },
+  "A500_909KICK_single": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 5184000,
+   "peak": 0.7582932710647583,
+   "original_float_wav_sha256": "c1bf44dbbbf1baf62b9aa6a210e2443014aab71258bbabc08d8d0439ccde4b1e"
+  },
+  "A500_SAMPLE_retrig16": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 5760000,
+   "peak": 0.3850805163383484,
+   "original_float_wav_sha256": "b9ec7a1d9079405da4d5f27519280a8cad25dd9b9546c018d143f393a39d72dc"
+  },
+  "A500_SAMPLE_single": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 6336000,
+   "peak": 0.37539225816726685,
+   "original_float_wav_sha256": "3c83a4a627c9e8909a80dd93e615bd6360abafad87a08c11381754c9db754e1b"
+  },
+  "CLEAN_808KICK_retrig16": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 6912000,
+   "peak": 0.6682115197181702,
+   "original_float_wav_sha256": "e86ae55fdb2e29029bb74dfee84f2d3e72d38443224073fda4c0ab20b0aafa06"
+  },
+  "CLEAN_808KICK_single": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 7488000,
+   "peak": 0.637573778629303,
+   "original_float_wav_sha256": "7996b3a6f45c4aa781a5effad0841c48376848c96feb25674dd3f585568eda23"
+  },
+  "CLEAN_909KICK_retrig16": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 8064000,
+   "peak": 0.8563050627708435,
+   "original_float_wav_sha256": "0eecb969e2508978db3db3dddb2efc71a8d1e1843f9ddd7554dcecaf46001ed3"
+  },
+  "CLEAN_909KICK_single": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 8640000,
+   "peak": 0.7990925312042236,
+   "original_float_wav_sha256": "2db6d8e393c7d6bd43c179358887c5db143db66b68adfc025ad51bd88fa37a59"
+  },
+  "CLEAN_SAMPLE_retrig16": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 9216000,
+   "peak": 0.367882639169693,
+   "original_float_wav_sha256": "d34866674b5329da9a934e05b08b2854aa31d6705deb4c98acc9febba238e248"
+  },
+  "CLEAN_SAMPLE_single": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 9792000,
+   "peak": 0.367882639169693,
+   "original_float_wav_sha256": "0f3074d87192905a368880b90fc5f3b8485a25d23667467ebcc3b47d300289ce"
+  },
+  "S1000_808KICK_retrig16": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 10368000,
+   "peak": 0.6829594373703003,
+   "original_float_wav_sha256": "cdd33f01ec6709199337c54876be732d92c4498dafe2a7dec8a55f81d0501fca"
+  },
+  "S1000_808KICK_single": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 10944000,
+   "peak": 0.6386080980300903,
+   "original_float_wav_sha256": "eb2894366d11f2284288c560664212d07e6b3cb163bdd0b22a3a31be9e96b14b"
+  },
+  "S1000_909KICK_retrig16": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 11520000,
+   "peak": 0.8416479229927063,
+   "original_float_wav_sha256": "2beb4aaf1e47ef508ecdf53b9c1ba09e64107ac1a141dcf4167846e8b7159460"
+  },
+  "S1000_909KICK_single": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 12096000,
+   "peak": 0.775573194026947,
+   "original_float_wav_sha256": "15cd65653c11ea61b7afe4a029b8627c1c32097aac81ff624acf3968d2de158f"
+  },
+  "S1000_SAMPLE_retrig16": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 12672000,
+   "peak": 0.383833646774292,
+   "original_float_wav_sha256": "51f3e30a83026badd78f234b12be0e769b61d38115a173065750d9bfe2599977"
+  },
+  "S1000_SAMPLE_single": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 13248000,
+   "peak": 0.37349069118499756,
+   "original_float_wav_sha256": "eba5ac4f3b3671cc0d48e9a54beef60d0debebb2909e20660de2f62d078a1183"
+  },
+  "S950_808KICK_retrig16": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 13824000,
+   "peak": 0.7286130785942078,
+   "original_float_wav_sha256": "8797e8cf3394b27a0b94ac01046c1549f22afc8d3053b055505722f50dcc9c39"
+  },
+  "S950_808KICK_single": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 14400000,
+   "peak": 0.6710855960845947,
+   "original_float_wav_sha256": "13e7bcaa6f0aebc8f19a38657c8a0b9dfbb25485689cfd3f8d053f3787fdadd6"
+  },
+  "S950_909KICK_retrig16": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 14976000,
+   "peak": 0.8386725187301636,
+   "original_float_wav_sha256": "b6ee5737818bdf0fbace3c4dae448ae79e52fd02ac6851b8b7ee672d04fd266e"
+  },
+  "S950_909KICK_single": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 15552000,
+   "peak": 0.7588273882865906,
+   "original_float_wav_sha256": "79656588e0cb5ec5fb75b1e12659bd9fd21128980284df06c7cbedee80a787ba"
+  },
+  "S950_SAMPLE_retrig16": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 16128000,
+   "peak": 0.4041866362094879,
+   "original_float_wav_sha256": "cf5cd58386f9400c3fe3ffd5a6102b6a8633d9de3c9693509fcf2ab227e844e8"
+  },
+  "S950_SAMPLE_single": {
+   "kind": "player",
+   "group": "player",
+   "fs_hz": 48000,
+   "samples": 144000,
+   "right_equals_left": true,
+   "offset": 16704000,
+   "peak": 0.38570377230644226,
+   "original_float_wav_sha256": "d8472c78074c8cc97098931812e1aa55ea078fc5882cc01d04defbbf84603b8b"
+  }
+ }
+}
