@@ -680,3 +680,36 @@ hypothesis is ESTABLISHED and the competitor K1 REFUTED on new conditions, so CQ
 |---|---|---|---|
 | 1 | 17 (round 3) | `080d323` | First proposal: A1–A10, roots, acceptance regions and power for coverage, false-positive, detection and exposure designs |
 | 2 | 18 (round 4) | this commit | Per-criterion package (seven items each); corrections R2-2(a)–(n); A3(c) replaced; A1(D) added for D-NL-05; plan P3; F-NL-05 amplitudes and phases; defect parameters; A8 design target; reconciliation with the P13 `reference_limited` rule; inline markers on superseded round-3 statements (insertions only; the round-3 text is recoverable exactly by deleting them) |
+
+## Revision 3 (round 5 addendum, 2026-12-08)
+
+**Status:** proposal for independent review. Nothing has been evaluated; no reserved root has been used; no
+criterion is changed after seeing data. Sources: `docs/M2_5_ENGINEERING_RECOMMENDATIONS.md`,
+`docs/M2_5_C21_CQR42_REVIEW.md`, and the round-5 decisions in `docs/MATHEMATICAL_CONTRACTS.md`. Insertions only.
+
+- **R3-1 Quantiser fixtures (decided).** Every quantiser fixture gets a sample-level check of the quantiser rule
+  (mid-rise or mid-tread, as declared) in addition to the closed-form cross-check, which does not distinguish the
+  two (16 of 16 cases).
+- **R3-2 Capture threshold (proposed; replaces the "floor + 6 dB" wording of N5.3 if adopted).** A line is claimed
+  iff |ĉ| > B + s·√(2 ln(M/α_capture)) = B + 4.60 s for M = 40, with B the summed certified bias floors. Every
+  non-detection reports A₉₀ = B + 5.79 s. Reason: the "floor + 6 dB" rule has a worst-case false-claim rate of
+  1.6 %; the additive rule is bounded by α_capture for every bias phase. Nothing was ever evaluated against N5.3, so
+  this is not a retrospective change.
+- **R3-3 Mutant and fixture definitions (proposed).**
+  - O1: the A6 SNR reference is the output mean square.
+  - O2: M-A6b is defined as "σ̂² omitted from the covariance". A mis-scaling of the interval below about 10 % is
+    listed as not exposable by A6(a) at n = 2000, and is not claimed.
+  - O3: the leakage control uses rectangular weights, a tone at bin 37.5, N = 4096, SNR 40 dB, fundamental not
+    jointly fitted. With the fundamental fitted, M-A8c is reported as an equivalent mutant.
+  - O4: M-A8d moves to the deterministic, noise-free step. On the pre-registered noisy plans it is not exposable at
+    any realistic noise level and is not claimed there.
+- **R3-4 C21 (unchanged; extension open).** The end-time convention (ns − ½)/fs stands. The start-time extension
+  (−½/fs) is not adopted: check R5-C21-a was REFUTED by its own criterion (7.9 × 10⁻⁹ against 10⁻⁹) and stays so.
+- **R3-5 Owner items ([owner]).** Family-wise α = 0.05 (fixes the A8 target 10⁻³ per capture: 12 families at 0.95
+  pass-all, bound 1.04 × 10⁻³); power 0.80 at n = 2000 (recommended) or 0.99 at n = 4000; the agreement tolerances
+  of profiles P1–P4. No binding experiment starts before these are set and this revision is reviewed.
+
+| Revision | Checkpoint | Commit | Change |
+|---|---|---|---|
+| 3 | 19 (round 5) addendum, 2026-12-08 | this commit | R3-1 decided; R3-2, R3-3 proposed; R3-4 records the refuted check; R3-5 owner items. No evaluation data exist |
+

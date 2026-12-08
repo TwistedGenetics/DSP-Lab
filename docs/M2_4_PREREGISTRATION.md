@@ -612,3 +612,37 @@ Reference-independence rules that apply to every criterion:
 |---|---|---|---|---|
 | 1 (round 3) | 2026-12-02 | `c1e1239`, `555abd1`, documentation commit of round 3 | AC-RS-1…14 proposed | none |
 | 2 (round 4) | 2026-12-02 | `aed465a` (code), `bf47598` (design result), this commit | R2-0 items 1–7. No threshold, α, n, SNR or family changed. Superseded round-3 passages marked in place, none deleted | none (no calibration or held-out data exist; design calculations only) |
+
+## Revision 3 (round 5 addendum, 2026-12-08)
+
+| | |
+|---|---|
+| Status | **Proposal for independent mathematical review.** Still not evaluated: no calibration or held-out population exists, no reserved root has been used, and no criterion is changed after seeing data (there are none). The source is `docs/M2_4_MATHEMATICAL_REVIEW.md` and the round-5 decisions in `docs/MATHEMATICAL_CONTRACTS.md`. Insertions only: Revisions 1 and 2 stand as written except where R3 says "replaces" |
+| Not changed | No threshold, α, n, SNR, family or seed. Family-wise α stays 0.05 pending the owner (R3-5) |
+
+- **R3-1 Detection fixtures (decided; adds to AC-RS-8 and R2-C13).** Every AC-RS-8 detection fixture carries a
+  noise-reference variance σ̂² estimated from N_ref independent noise-only samples, with ν = N_ref − 1 ≥ 1000. The
+  declared ν and the independent quadrature check of Pd(ν) are recorded per fixture (the two fields R2-C13 already
+  requires). A detection fixture without such a reference is not evaluated: the case is ERROR, not PASS.
+- **R3-2 Group delay (decided reading; open extension).** The AC-RS-5 τ_g clause applies to Thiran and linear-phase
+  fixtures only, for which a certified reference exists. For other FIR and Lagrange fixtures τ_g is reported and
+  not judged. Adding `kernels.fir_group_delay` as a certified reference would widen the clause by a later revision.
+- **R3-3 Round-trip accuracy and rejection figures (proposed additions, [open]).** (a) AC-RS-9 judges the round-trip
+  passband magnitude as well as delay, at the AC-RS-2 tolerance. (b) Every AC-RS-2 record reports the measured image
+  and alias rejection in dB with its certificate, as fields, without a new threshold. Neither is adopted until the
+  independent review answers.
+- **R3-4 Certificate gap on deep stopbands ([open]).** The certificate-to-grid gap is 0.0122 and 0.0150 dB on the two
+  deepest stopbands against `certificate_max_gap_db` = 0.01 dB. This was observed on designs, not on evaluation data
+  (post hoc to the review script, labelled so). Proposed reading: the 0.01 dB limit applies to passbands and to
+  stopbands shallower than −100 dB; deeper stopbands report the gap and are judged against the certificate bound
+  alone. The limit is not raised.
+- **R3-5 Chance failure of a correct system ([owner]).** With the AC-RS-7 rule "count ≤ 9" (size 0.004837 per
+  family, family-wise ≤ 0.0290), a correct system fails at least one of the 13 held-out statements with probability
+  about 2.9 %. Engineering recommendation: accept; it is the stated risk at α = 0.05.
+- **R3-6 Over-detection.** The 15 dB detection band has no power against over-detection. No criterion claims it;
+  this is recorded as a stated gap, with the AC-RS-7 false-positive rule as the only control.
+
+| Revision | Date | Commit | Change | Data seen before the change |
+|---|---|---|---|---|
+| 3 (round 5) | 2026-12-08 | this commit | R3-1 decided; R3-2 decided reading; R3-3, R3-4 proposed; R3-5 for the owner; R3-6 stated gap | none (the R3-4 numbers are design computations, not evaluation data) |
+
