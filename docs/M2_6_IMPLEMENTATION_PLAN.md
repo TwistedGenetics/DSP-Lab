@@ -2687,3 +2687,77 @@ adding §6.3–6.10 and the catalogue update.
 **Result provenance.** Both JSON files record `git_head` (`ae198dc`, `b921a8d`), `worktree_clean` true, the script
 SHA-256, NumPy 2.5.3, SciPy 1.18.1, CPython 3.13. No lab case was added or changed, so `validate-lab` was not run.
 The literature statement about the continued fraction (DLMF §8.17) was not re-verified online; nothing rests on it.
+
+## Round 7 (OWNER-027: outstanding M2.6 validation that the line-claim gate depends on)
+
+**Authority.** OWNER-027 ("M2.6 outstanding validation and review requirements"; "M2.3 measurement gate review and
+validation"); "Round-7 decisions" in `docs/MATHEMATICAL_CONTRACTS.md` ("a corrected pre-registration would be a new
+experiment"); agent rules, rounds 6 to 9. **No binding experiment is run and no reserved root is used.**
+
+**Branch.** `work/gate-r2-validation`, worktree `/home/claude/wt/gate-r9`, from commit `df9acef`.
+
+**Status.** Exploratory research, not pre-registered binding evidence. One item: experiment E6-T2. Nothing in
+`reference/estimators.py` changes; no contract, register or configuration is edited.
+
+### 7.1 Pre-registration of E6-T2 (written and committed before its script exists)
+
+**Relation to E6-T.** E6-T (§6.2, §6.5) **failed as registered on rule T4 and stays recorded as failed.** E6-T2 is a
+new experiment with a new root, a larger grid and new rules. It is not a re-run and does not change the E6-T verdict.
+T4 was a prediction that *another* interval (the known-scale quantile used with an estimated scale) under-covers; that
+prediction was wrong at ν = 16. E6-T2 has **no rule about any comparison interval**: comparison intervals are
+reported, not judged.
+
+**What is already known (and is not evidence for E6-T2).** The reference function and its proof (§6.3a); the E6-T
+table (§6.5: 12 cells, the estimated-scale interval covered 0.9657 to 0.9782). Nothing has been computed on the grid
+below, except the tolerance, which is a property of the binomial law.
+
+**Question.** Does arg ĉ ± arcsin(q_ν ŝ/|ĉ|) (`calibrated_phase_ci_estimated_scale`, nominal level 0.95) cover at
+least the nominal level, within the binomial tolerance of the experiment, at every cell of an SNR by
+degrees-of-freedom grid that includes the worst case ρ = 0 and the degrees of freedom the gate uses (ν ≥ 50)?
+
+**Design.**
+- Model (the one of the proof): ĉ = ρe^{jψ} + (n₁ + jn₂), n₁, n₂ independent N(0, 1), ψ = 0.7 rad; ŝ² = χ²_ν/ν
+  independent of ĉ; the function receives the covariance ŝ²I and ν.
+- **Grid:** ν ∈ {4, 8, 16, 32, 50, 100} × ρ ∈ {0, 0.5, 1, 2, 3, 4, 5.5, 8}: **48 cells**, ordered ν × ρ as listed.
+  At ρ = 0 the proved coverage equals the level exactly, so that column tests the bound where it is tight.
+- **Trials:** T = 10 000 independent trials per cell (Monte Carlo standard error 0.0022 at 0.95). A trial covers
+  when |wrap(arg ĉ − ψ)| ≤ half-width (a whole-circle interval covers).
+- **Run-time clause.** A pilot of 200 trials per cell is timed on the throwaway root 5095159411090736761 (label
+  "DSP-LAB M2.6 research round 7 E6-T2 pilot timing (throwaway; not evidence)"). The pilot prints the time only: no
+  coverage is computed from it and no rule is evaluated. If the extrapolated run exceeds 150 s, T is reduced to the
+  largest multiple of 1000 that fits, before the evidence root is touched, and k_min is recomputed from the same
+  formula. The T used is recorded.
+- **Seed root 4363811741964249049** = int(SHA-256(label)[:16 hex], 16) mod 2⁶³, label "DSP-LAB M2.6 research round
+  7 experiment E6-T2 estimated-scale phase-interval coverage grid (exploratory, OWNER-027; not binding evidence)".
+  Streams SeedSequence(root, spawn_key = (8, cell index)). The script asserts that neither root appears in
+  `docs/MATHEMATICAL_CONTRACTS.md`, `docs/M2_4_PREREGISTRATION.md`, `docs/M2_5_PREREGISTRATION.md` or
+  `docs/PARALLEL_PROGRAMME.md`, nor in the spent and reserved lists carried by the E6-T script.
+
+**Binomial tolerance.** Family-wise level 0.05 over the 48 cells; per-cell level α_c = 0.05/48. k_min is the
+smallest covering count k for which the one-sided Clopper–Pearson upper bound of k/T at confidence 1 − α_c is ≥ 0.95
+(the data do not reject "coverage ≥ 0.95"). At T = 10 000: **k_min = 9432**, i.e. a tolerance of 0.0068 below the
+nominal level (computed from the binomial law with `reference.distributions.clopper_pearson`; no simulated number).
+The experiment therefore resolves an under-coverage of about 0.007 or more per cell, not less.
+
+**Acceptance rules** (both must hold for PASS; each is also reported alone):
+- **U1 (coverage, simulated).** In **every** one of the 48 cells the covering count is ≥ k_min (observed coverage
+  ≥ 0.95 − tolerance).
+- **U2 (coverage, deterministic).** In every cell the predicted coverage 1 − E_U[miss(q_νU, ρ)] is ≥ 0.95 − 10⁻⁹,
+  computed in the script before any random number is drawn by a computation distinct from the reference (SciPy's
+  chi density and normal law, `scipy.integrate.quad` over the scale).
+
+**Reported, not judged** (no threshold; none of these can change the verdict):
+- per cell, whether the two-sided Clopper–Pearson interval at 1 − α_c contains the U2 prediction (a check of the
+  simulation against the formula; with 48 cells an occasional miss is expected by chance and is reported as it is);
+- on the same draws, two comparison intervals: (i) the known-scale calibrated quantile 2.2668 used with the estimated
+  covariance (`calibrated_phase_ci`), and (ii) the delta-method interval arg ĉ ± t_{ν,0.975}·ŝ/|ĉ| (the form of the
+  gate's phase claim: `u_phase_rad` with the t quantile). Their observed coverage is listed. **No rule predicts or
+  requires their under-coverage or their coverage.**
+- the fraction of whole-circle intervals and the mean half-width of each interval.
+
+**Discipline.** One run on a clean committed tree; the result is committed as it comes out, including a failure.
+Later analysis is labelled post hoc. Nothing above changes after the script exists.
+
+**Limits stated in advance.** The model of the proof only: an independent χ²_ν scale and an isotropic block. A
+Satterthwaite ν, a residual-based scale with hann weights and an anisotropic block are not tested here (the gate
+populations of E-G2, `docs/M2_3_GATE_REVISION_2_VALIDATION.md`, use the production estimator instead).
