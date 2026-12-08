@@ -1,0 +1,44 @@
+--- Source/engine/DrumSynth.cpp	2026-12-08 18:18:20.912928191 +0000
++++ DrumSynth_candidate.cpp	2026-12-08 18:22:00.192568734 +0000
+@@ -1,6 +1,7 @@
+ // Paula's Revenge - 808 and 909 drum synths (see DrumSynth.h)
+-#include "DrumSynth.h"
+-#include "BuiltinSynths.h"
++#include "Source/engine/DrumSynth.h"
++#include <map>
++#include "Source/engine/BuiltinSynths.h"
+ #include <algorithm>
+ #include <cmath>
+ #include <cstring>
+@@ -348,17 +349,30 @@
+     const float out = p[(size_t) drumOutParam (is909, drums::OutLevel)] * 0.01f;
+     const float dg = 1.0f + drive * 5.0f, dn = 1.0f / std::tanh (dg);
+     for (auto& w : v) w.coefs = false;   // (the filters follow the controls: set again once a chunk)
++    static std::map<const DrumSynth*, std::array<Voice, drums::kSlots>> tails;
+     for (int i = 0; i < n; ++i)
+     {
++        float tl_l = 0, tl_r = 0;
+         while (ev < (int) events.size() && events[(size_t) ev].offset <= i)
+         {
+             const auto& e = events[(size_t) ev++];
+             if (e.panic) { for (auto& w : v) if (w.active) w.fadeStep = (float) (1.0 / (0.004 * fs)); continue; }
+             int slot = ((e.note % 12) + 12) % 12;
+             if (drumKind (is909, slot) == drums::None) slot = 0;   // (the 909's B: its kick again)
++            // DSP-LAB CANDIDATE (experiment only): a drum hit again while it still sounds hands the old voice to a tail
++            // that fades over 2 ms, and the new hit starts from rest (phase 0, filters reset), as a first hit does
++            if (v[(size_t) slot].active) { auto& tl = tails[this][(size_t) slot]; tl = v[(size_t) slot]; tl.fadeStep = std::max (tl.fadeStep, (float) (1.0 / (0.002 * fs))); v[(size_t) slot].active = false; }
+             trigger (slot, e.vel);
+         }
+-        float l = 0, r = 0;
++        if (auto it = tails.find (this); it != tails.end())
++            for (int s2 = 0; s2 < drums::kSlots; ++s2)
++            {
++                auto& w = it->second[(size_t) s2];
++                if (! w.active) continue;
++                const float y = voiceOut (s2, w);
++                tl_l += y * w.panL; tl_r += y * w.panR;
++            }
++        float l = tl_l, r = tl_r;
+         for (int s = 0; s < drums::kSlots; ++s)
+         {
+             auto& w = v[(size_t) s];

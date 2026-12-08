@@ -4,6 +4,10 @@ Prepared on 2026-12-08 for testing Twisted Tracker: the reported 808 and 909 cli
 regression. DSP-Lab works on **rendered WAV files only**. It does not read or change any product repository, and it
 needs nothing installed or configured on the Mac or PC beyond what DSP-Lab already uses.
 
+**Update, 2026-12-08 (OWNER-024):** Twisted Tracker is the new name of Paula's Revenge, and read-only access to its
+repository is authorised. Its engine builds headless outside the repository, so DSP-Lab now makes the renders itself:
+see `scripts/product/twisted_tracker/` and `docs/reports/PRODUCT_TEST_TWISTED_TRACKER_01.md`.
+
 Everything here **measures**. Nothing decides on its own that a sound is wrong. The Heritage DSP Protection Policy
 applies: Amiga, Akai and 8-bit characteristics (stepping, quantisation, imaging, intentional aliasing, hard voice
 cuts that the original machines make) are described, never reported as defects. The policy's genuine-defect list,
