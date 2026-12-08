@@ -2414,3 +2414,40 @@ statistic is **not** evaluated (no line-absent records in this design).
 **Discipline.** One run on a clean committed tree; the result is committed as it comes out, including failure.
 Later analysis is labelled post hoc. Nothing above changes after the reference function exists; if the function
 forces a change of design, it is made as a dated amendment before the script is run.
+
+### 6.2 Pre-registration of the estimated-scale phase-interval experiment E6-T (written and committed after the reference function and its tests, before the script; items 1 and 2 were complete)
+
+**What existed when this was written.** `calibrated_phase_ci_estimated_scale` and its deterministic tests (commit
+`124c6d0`): the quantile equation, the exact coverage at ρ → 0 (equal to the level) and its limit. No random number
+had been drawn for this interval. One deterministic number about the defect was already known and is not made a
+rule: the known-scale quantile 2.2668 used with a scale estimated at ν = 16 covers 0.9273 as ρ → 0.
+
+**Question.** With the noise scale estimated from ν degrees of freedom, does arg ĉ ± arcsin(q_ν ŝ/|ĉ|) cover at
+least 0.95 at low and moderate SNR, and does the exact coverage formula describe the simulated procedure?
+
+**Design.**
+- Model (the one of the proof): ĉ = ρe^{jψ} + (n₁ + jn₂), n₁, n₂ independent N(0, 1), ψ = 0.7; ŝ² = χ²_ν/ν
+  independent of ĉ; the function receives the covariance ŝ²I and ν.
+- ν ∈ {4, 16, 32} × ρ ∈ {0.5, 2, 4, 8}: **12 cells**, T = 4000 trials each (Monte Carlo SE 0.0034 at 0.95). Each
+  trial calls the reference function; a trial covers when |wrap(arg ĉ − ψ)| ≤ half-width (a whole circle covers).
+- On the same draws, for context: `calibrated_phase_ci` (known-scale q = 2.2668) given the same estimated
+  covariance, which is the misuse CQ-28 is about.
+- Predictions, computed in the script before any random number is drawn, by a computation distinct from the
+  reference (SciPy's chi density and normal law, `scipy.integrate.quad` over the scale): coverage(ρ, ν; q) =
+  1 − E_U[miss(qU, ρ)] for q = q_ν and for q = 2.2668.
+- Seed root **5390672648421093896** = int(SHA-256(label)[:16 hex], 16) mod 2⁶³, label "DSP-LAB M2.6 research round
+  6 estimated-scale phase-interval coverage (exploratory, not pre-registered binding evidence)"; streams
+  SeedSequence(root, spawn_key = (7, cell index)), cells ordered ν × ρ. The script asserts the root is not in the
+  spent or reserved lists (rounds 2–6, both pre-registrations, the two roots of E6-LP).
+
+**Acceptance rules** (family-wise 0.05 per rule; Clopper–Pearson; all must hold for PASS):
+- **T1 (validity, deterministic).** The predicted coverage with q_ν is ≥ 0.95 in each of the 12 cells.
+- **T2 (validity, simulated).** In each cell the one-sided Clopper–Pearson upper bound at level 1 − 0.05/12 of the
+  observed coverage is ≥ 0.95.
+- **T3 (prediction agrees with simulation).** In each cell the two-sided Clopper–Pearson interval at level
+  1 − 0.05/12 contains the predicted coverage with q_ν.
+- **T4 (the defect is real, deterministic).** With the known-scale quantile 2.2668 the predicted coverage at
+  ρ = 0.5 is < 0.945 for ν = 4 and for ν = 16. (ν = 32 is reported without a rule: its value is not known to me.)
+
+**Reported without a rule:** observed coverage of the known-scale interval; fraction of whole-circle intervals; mean
+half-width. **Discipline:** one run on a clean committed tree; the result is committed as it comes out.
