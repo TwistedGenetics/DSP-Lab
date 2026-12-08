@@ -1,6 +1,6 @@
 """Tests of the round-5 additions to ``dsp_lab.reference.estimators`` (owner: M2.6; checkpoint 19 section 8): phase
 intervals that are valid at every SNR (LIM-104): the calibrated arcsin interval and the conditional (von Mises)
-interval.
+interval; and the law of a local-probe noise scale for coloured noise (LIM-101; brute-force N x N second computation).
 
 Every function has (C13): closed-form and boundary tests; a second, mathematically distinct computation written here
 (``scipy.special.ive`` Fourier series and ``scipy.integrate.quad`` for the von Mises tail; a polar double integral
@@ -267,9 +267,120 @@ def test_mutation_uncalibrated_quantile_is_caught(monkeypatch):
     assert caught(check)                                           # coverage 0.9017 at rho = 0
 
 
+# ------------------------------------------------------------------ local-probe noise scale (coloured noise)
+from fractions import Fraction as F  # noqa: E402
+
+import scipy.linalg  # noqa: E402
+
+N_LP = 256
+LINE = [F(3423, 100) / N_LP]                                        # 34.23 bins, fs = 1
+PROBES = [(F(3423, 100) + s * (4 + 3 * i)) / N_LP for i in range(8) for s in (1, -1)]
+
+
+def brute_probe_moments(n, freqs, probes, wname, r):
+    """Second computation: N x N matrices. B from a design matrix and weights formed here; C = toeplitz(r);
+    g = e'Qe with Q = B_P' A B_P; E g = tr(QC), Var g = 2 tr(QCQC); the true line covariance B_L C B_L'."""
+    X = E.design_matrix(n, 1, list(freqs) + list(probes))
+    w = np.sin(np.pi * (np.arange(n) + 0.5) / n) ** 2 if wname == "hann" else np.ones(n)
+    B = np.linalg.solve(X.T @ (w[:, None] * X), X.T * w[None, :])
+    C = scipy.linalg.toeplitz(r)
+    G = B @ B.T
+    A = np.zeros_like(G)
+    J = len(probes)
+    for j in range(J):
+        idx = [2 * len(freqs) + 2 * j, 2 * len(freqs) + 2 * j + 1]
+        A[np.ix_(idx, idx)] = np.linalg.inv(G[np.ix_(idx, idx)]) / (2 * J)
+    QC = B.T @ A @ B @ C
+    mean, var = float(np.trace(QC)), 2 * float(np.trace(QC @ QC))
+    SL = (B @ C @ B.T)[:2, :2]
+    ev = np.sort(np.linalg.eigvals(np.linalg.solve(mean * G[:2, :2], SL)).real)
+    return mean, var, ev
+
+
+@pytest.mark.parametrize("phi", [0.0, 0.5, 0.9, -0.5])
+def test_local_probe_law_equals_brute_force(phi):
+    r = E.ar1_autocovariance(N_LP, phi)
+    law = E.local_probe_law(N_LP, 1, LINE, "hann", 0, PROBES, r)
+    mean, var, ev = brute_probe_moments(N_LP, LINE, PROBES, "hann", r)
+    assert law.mean == pytest.approx(mean, rel=1e-10) and law.variance == pytest.approx(var, rel=1e-10)
+    assert law.satterthwaite_dof == pytest.approx(2 * mean * mean / var, rel=1e-10)
+    assert (law.covariance_ratio_min, law.covariance_ratio_max) == pytest.approx(tuple(ev), rel=1e-9)
+    assert law.k == 2 and law.n_probes == 16 and law.nominal_dof == 32
+
+
+def test_local_probe_law_white_noise_is_unbiased_with_design_dof():
+    s2 = 0.37
+    r = np.zeros(N_LP)
+    r[0] = s2
+    law = E.local_probe_law(N_LP, 1, LINE, "hann", 0, PROBES, r)
+    assert law.mean == pytest.approx(s2, rel=1e-12)
+    assert law.covariance_ratio_min == pytest.approx(1.0, abs=1e-10)
+    assert law.covariance_ratio_max == pytest.approx(1.0, abs=1e-10)
+    assert law.satterthwaite_dof == pytest.approx(law.design_dof, rel=1e-10)
+    assert 31.99 < law.design_dof <= 32.0 + 1e-9                    # hann, probes 3 bins apart: independent
+    assert law.line_probe_correlation < 1e-4
+    # rectangular weights, on-bin line and probes: orthogonal regressors, dof exactly 2J and zero correlation
+    rect = E.local_probe_law(64, 64, [10], "rectangular", 0, [12, 8, 14, 6], np.r_[1.0, np.zeros(63)])
+    assert rect.design_dof == pytest.approx(8.0, rel=1e-12) and rect.line_probe_correlation < 1e-12
+    # probes one bin apart with hann are correlated: the dof fall below 2J
+    close = E.local_probe_law(N_LP, 1, LINE, "hann", 0, [(F(3423, 100) + d) / N_LP for d in (4, 5, 6, 7)], r)
+    assert close.design_dof < 0.8 * close.nominal_dof
+
+
+def test_local_probe_law_quantifies_the_flat_psd_error():
+    """AR(1) 0.9, N = 256, line at 34 bins: the PSD is convex over the +-25-bin span, the probe mean exceeds the PSD
+    at the line and the reported covariance is too LARGE (ratio 0.431): the procedure must detect this and withhold."""
+    law = E.local_probe_law(N_LP, 1, LINE, "hann", 0, PROBES, E.ar1_autocovariance(N_LP, 0.9))
+    assert law.covariance_ratio_max == pytest.approx(0.431, abs=1e-3)
+    assert law.satterthwaite_dof < 0.5 * law.design_dof             # unequal probe variances cost dof
+    n = 4096                                                        # same line in bins, 16 times finer in frequency
+    line = [F(3423, 100) / n]
+    probes = [(F(3423, 100) + s * (4 + 3 * i)) / n for i in range(8) for s in (1, -1)]
+    fine = E.local_probe_law(n, 1, line, "hann", 0, probes, E.ar1_autocovariance(n, 0.9))
+    assert abs(fine.covariance_ratio_max - 1.0) < 0.02 and fine.satterthwaite_dof > 30.0
+
+
+def test_local_probe_law_boundaries():
+    r = E.ar1_autocovariance(N_LP, 0.3)
+    with pytest.raises(ValueError):
+        E.local_probe_law(N_LP, 1, LINE, "hann", 0, [], r)
+    with pytest.raises(ValueError):
+        E.local_probe_law(N_LP, 1, LINE, "hann", 0, [0], r)                     # DC probe
+    with pytest.raises(ValueError):
+        E.local_probe_law(N_LP, 1, LINE, "hann", 1, PROBES, r)                  # a probe is not a line
+    with pytest.raises(ValueError):
+        E.local_probe_law(N_LP, 1, LINE, "hann", 0, [LINE[0]], r)               # duplicate frequency
+
+
+def test_mutation_probe_form_without_the_white_structure_is_caught(monkeypatch):
+    def check():
+        r = np.r_[0.37, np.zeros(N_LP - 1)]
+        return abs(E.local_probe_law(N_LP, 1, LINE, "hann", 0, PROBES, r).mean - 0.37) < 1e-10
+    assert check()
+
+    def mutant(G, probes):                                         # identity instead of G_jj^-1
+        A = np.zeros_like(G)
+        for idx in probes:
+            A[np.ix_(idx, idx)] = np.eye(2) / (2.0 * len(probes))
+        return A
+    monkeypatch.setattr(E, "_probe_form", mutant)
+    assert caught(check)
+
+
+def test_mutation_white_covariance_in_place_of_the_coloured_one_is_caught(monkeypatch):
+    def check():
+        r = E.ar1_autocovariance(N_LP, 0.9)
+        law = E.local_probe_law(N_LP, 1, LINE, "hann", 0, PROBES, r)
+        return abs(law.mean - brute_probe_moments(N_LP, LINE, PROBES, "hann", r)[0]) < 1e-9 * law.mean
+    assert check()
+    monkeypatch.setattr(E, "_lagged_apply", lambda r, Y, shift: r[0] * Y)
+    assert caught(check)
+
+
 def test_round5_public_items_are_exported_and_documented():
     for name in ("von_mises_tail", "conditional_phase_ci", "ConditionalPhaseInterval", "calibrated_phase_quantile",
-                 "calibrated_phase_coverage", "calibrated_phase_ci", "PHASE_CONDITIONAL_SNR_FRACTION"):
+                 "calibrated_phase_coverage", "calibrated_phase_ci", "PHASE_CONDITIONAL_SNR_FRACTION", "LocalProbeLaw",
+                 "local_probe_law"):
         assert name in E.__all__
         obj = getattr(E, name)
         if callable(obj):

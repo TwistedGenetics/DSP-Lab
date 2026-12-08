@@ -1774,6 +1774,7 @@ def detection_probability(n: int, fs: Any, freqs: Sequence[Any], weights: Any, a
 __all__ += [
     "PHASE_CONDITIONAL_SNR_FRACTION", "von_mises_tail", "ConditionalPhaseInterval", "conditional_phase_ci",
     "calibrated_phase_quantile", "calibrated_phase_coverage", "calibrated_phase_ci",
+    "LocalProbeLaw", "local_probe_law",
 ]
 
 # Fraction of alpha = 1 - level that ``conditional_phase_ci`` spends on the lower confidence bound for the SNR; the
@@ -2075,3 +2076,90 @@ def calibrated_phase_ci(a_hat: float, b_hat: float, cov_ab: Any, *, level: float
     valid = aniso <= 1e-3
     reason = "" if valid else f"anisotropy {aniso:.3g} > 1e-3: the coverage proof needs an isotropic covariance"
     return PhaseInterval(est, hw, est - hw, est + hw, level, "calibrated", snr, hw >= math.pi, valid, reason)
+
+
+# ----------------------------------------------------------------------------------------------- local probes
+@dataclass(frozen=True)
+class LocalProbeLaw:
+    """Exact first two moments of the local-probe noise scale g = (1/(2J)) sum_j z_j' G_jj^-1 z_j, where z_j is the
+    WLS estimate of the (a, b) pair of probe frequency j in the joint fit [modelled lines, J probes] of the record
+    itself, and G = B B' is the white-noise covariance structure of that fit (sigma^2 = 1). The procedure reports the
+    line covariance g G_LL (plan M2.6 section 5.5).
+
+    ``mean`` = E[g] and ``variance`` = Var[g] under the given noise autocovariance (no line at the probes);
+    ``satterthwaite_dof`` = 2 mean^2/variance; ``design_dof`` = the same from G alone (what the procedure can compute
+    without knowing the noise; equal to ``satterthwaite_dof`` in white noise); ``nominal_dof`` = 2J;
+    ``covariance_ratio_min``/``max`` = the extreme eigenvalues of (mean G_LL)^-1 Sigma_LL, Sigma = B C B' the true
+    covariance: 1 when the reported covariance is unbiased, above 1 where it is too small;
+    ``line_probe_correlation`` = the largest canonical correlation between the line's coefficients and the probe
+    coefficients under Sigma (0 means g is independent of the line estimate).
+
+    Units: mean in (signal units)^2 (a variance per sample, as sigma^2), variance in (signal units)^4; the rest
+    dimensionless. Convention: stationary Gaussian noise; module conventions. Exactness: exact moments (float64
+    evaluation); the chi^2 law with ``satterthwaite_dof`` is a two-moment approximation.
+    """
+
+    line: int
+    k: int
+    n_probes: int
+    mean: float
+    variance: float
+    satterthwaite_dof: float
+    design_dof: float
+    nominal_dof: int
+    covariance_ratio_min: float
+    covariance_ratio_max: float
+    line_probe_correlation: float
+
+
+def _probe_form(G: np.ndarray, probes: Sequence[Sequence[int]]) -> np.ndarray:
+    """A = blockdiag(G_jj^-1)/(2J) on the probe coordinates (zero elsewhere), so that g = theta' A theta.
+
+    Units: 1/(units of G). Convention: probes are index pairs in layout order. Exactness: float64 2 x 2 inverses.
+    """
+    A = np.zeros_like(G)
+    for idx in probes:
+        A[np.ix_(idx, idx)] = np.linalg.inv(G[np.ix_(idx, idx)]) / (2.0 * len(probes))
+    return A
+
+
+def local_probe_law(n: int, fs: Any, freqs: Sequence[Any], weights: Any, line: int, probe_freqs: Sequence[Any],
+                    autocovariance: Any) -> LocalProbeLaw:
+    """Law of the noise scale estimated from the record itself at probe frequencies near line ``line``, and the
+    calibration of the line covariance g G_LL that the local-probe procedure reports, under a given stationary noise
+    autocovariance (lags 0 .. N-1). It is the tool that says, for a declared worst-case noise colour, whether the
+    procedure may be used or must withhold.
+
+    The model fitted is [freqs, probe_freqs] jointly (the probes are extra regressors, so modelled lines do not leak
+    into them). Probes must be interior frequencies (two coefficients each), distinct from every modelled line.
+    In white noise mean = sigma^2 and both covariance ratios are 1 exactly. Under coloured noise the ratios measure
+    the error of assuming a PSD that is flat across the probe span and across the weighting's main lobe.
+
+    Units: autocovariance in (signal units)^2; frequencies in Hz. Convention: module conventions (C3, midpoint
+    weights); stationary Gaussian noise; no signal at the probe frequencies. Exactness: exact moments; float64
+    evaluation (relative error <= about (N + 8 p kappa(M)) eps, p counting the probe coefficients).
+    """
+    n = _check_n(n)
+    base, probes = list(freqs), list(probe_freqs)
+    if not probes:
+        raise ValueError("at least one probe frequency is required")
+    allf = base + probes
+    L = _line_indices(fs, allf, line)
+    if not 0 <= int(line) < len(base):
+        raise ValueError("line must index a modelled line, not a probe")
+    P = [_line_indices(fs, allf, len(base) + j) for j in range(len(probes))]
+    if any(len(idx) != 2 for idx in P):
+        raise ValueError("probe frequencies must be interior (0 < f < fs/2)")
+    G = wls_covariance(n, fs, allf, weights, 1.0)
+    Sigma = wls_covariance_coloured(n, fs, allf, weights, autocovariance)
+    A = _probe_form(G, P)
+    AS, AG = A @ Sigma, A @ G
+    mean = float(np.trace(AS))
+    var = 2.0 * float(np.sum(AS * AS.T))
+    design = float(np.trace(AG)) ** 2 / float(np.sum(AG * AG.T))
+    GL, SL = G[np.ix_(L, L)], Sigma[np.ix_(L, L)]
+    ev = np.sort(np.linalg.eigvals(np.linalg.solve(mean * GL, SL)).real)
+    flat = [i for idx in P for i in idx]
+    corr = _canonical_correlation(Sigma, L, flat)
+    return LocalProbeLaw(int(line), len(L), len(P), mean, var, 2.0 * mean * mean / var, design, 2 * len(P),
+                         float(ev[0]), float(ev[-1]), corr)
