@@ -149,3 +149,27 @@ and the tie rule in S25.
   evidence).
 - **R-7. Coloured noise (S29–S31): M2.6 owns the reference**; M2.3 consumes it through the gate. M2.4 fixes ν ≥ 1000
   by design (round-5 decision) and M2.5 uses a white synthetic floor, so neither needs its own correction.
+
+## 5. Round-6 update (M2.6 round 6; plan §6)
+
+Sections 1–4 describe the state at `bf8bf42` and are left as written. This section records what round 6 added.
+Nothing in production, in the existing scripts or in the pre-registrations is rewired.
+
+| # | Function | Shared implementation (reference layer, SciPy-free) | Class | Closes | Agreement test |
+|---|---|---|---|---|---|
+| S33 | Regularised incomplete beta I_x(a, b) | `reference/distributions.py: beta_inc`, `beta_inc_record` | converged with record (not certified) | G1 (base) | `tests/analytic/test_reference_distributions.py` (SciPy grid 2 × 10⁻¹⁰; exact rational sums) |
+| S34 | Central F and Student t: CDF, survival, quantile (S1, S22) | `f_cdf`, `f_sf`, `f_quantile`, `f_isf`, `t_cdf`, `t_sf`, `t_quantile`, `t_isf` | converged with record | G1 | same file (SciPy 10⁻⁹; closed forms) |
+| S35 | Binomial CDF and survival (S25, S26) | `binomial_cdf`, `binomial_sf` | converged with record | G1 | same file (exact sums 10⁻¹²) |
+| S36 | Clopper–Pearson interval (S23, S24) | `clopper_pearson(x, n, level, side)`; `level` is the confidence level; `side` ∈ two-sided, upper, lower | exact definition; bisection | R-1 (interval) | `test_clopper_pearson_agrees_with_each_script_convention` (the three conventions and the 99 % default copy, 10⁻¹²) |
+| S37 | Noncentral F: CDF, survival with certified truncation, quantile (S4, S5) | `noncentral_f_cdf`, `noncentral_f_sf`, `noncentral_f_sf_bound`, `noncentral_f_quantile` | terms converged; truncation certified | G1 | same file (`scipy.stats.ncf`, 450 points, 5 × 10⁻¹²; σ-known limit against `rice_cdf`) |
+| S38 | Procedure LP (S31): design, estimate, record tests, design-level withhold rule | `reference/estimators.py: local_probe_design`, `local_probe_estimate`, `local_probe_declared_check`, `local_probe_predicted_coverage`; AR(2) model `ar2_autocovariance`, `ar2_psd` | float64 formulas; two-moment law | G2 (reference side) | `tests/analytic/test_reference_estimators_round6.py`; experiment E6-LP (A1–A4 PASS) |
+| S39 | Phase interval with an estimated scale (S21 extended) | `calibrated_phase_quantile_estimated_scale`, `calibrated_phase_coverage_estimated_scale`, `calibrated_phase_ci_estimated_scale` | certified bound by proof under its model | CQ-28 | same file; experiment E6-T (T1–T3 PASS, T4 FAIL) |
+
+- **G1 is closed in the reference layer** for F, t, noncentral F, beta and binomial. The functions are imported from
+  `dsp_lab.reference.distributions`; the code lives in `reference/estimators.py` (plan §6.8 item 2, CQ-29).
+- **R-1.** New scripts and tests should call `distributions.clopper_pearson`; the eleven script copies stay as
+  committed evidence. `binomial_band` was not written (CQ-34).
+- **S31 status changed:** LP is implemented as a reference function and validated by one pre-registered experiment
+  within the limits stated in plan §6.4. It is still not a production route.
+- **Not done:** no SciPy-free `detection_limit` (A₉₀) wrapper; no comparison test between `noncentral_f_sf` and
+  `runner/line_gate.py: detection_limit`.

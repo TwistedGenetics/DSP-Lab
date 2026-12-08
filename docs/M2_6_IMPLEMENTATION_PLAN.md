@@ -2451,3 +2451,239 @@ least 0.95 at low and moderate SNR, and does the exact coverage formula describe
 
 **Reported without a rule:** observed coverage of the known-scale interval; fraction of whole-circle intervals; mean
 half-width. **Discipline:** one run on a clean committed tree; the result is committed as it comes out.
+
+### 6.3 Files
+
+| File | Kind |
+|---|---|
+| `src/dsp_lab/reference/estimators.py` | additions (round-6 block at the end; nothing above it changed) |
+| `src/dsp_lab/reference/distributions.py` | new: public name of the SciPy-free distribution functions (re-exports; see §6.8 item 2) |
+| `tests/analytic/test_reference_distributions.py` | new: 25 tests, 5 mutations |
+| `tests/analytic/test_reference_estimators_round6.py` | new: 24 tests, 7 mutations |
+| `scripts/research/m2_6/round6_local_probe_validation.py` → `results/research/m2_6/round6_local_probe_validation.json`, `…_run1.log` | experiment E6-LP; root 6243691988499733736 |
+| `scripts/research/m2_6/round6_phase_estimated_scale.py` → `results/research/m2_6/round6_phase_estimated_scale.json`, `…_run1.log` | experiment E6-T; root 5390672648421093896 |
+| `docs/M2_6_SHARED_STATISTICS_CATALOGUE.md` | §5 appended |
+| `docs/M2_6_IMPLEMENTATION_PLAN.md` | this section, appended |
+
+No existing script, result, test, contract, register or configuration file was edited.
+
+### 6.3a Reference additions and exactness classes
+
+| Public item | Content | Exactness (C10) | Second computation in the tests |
+|---|---|---|---|
+| `beta_inc`, `beta_inc_record` | regularised incomplete beta I_x(a, b): Gauss continued fraction, convergent by convergent, complement branch for x > (a + 1)/(a + b + 2) | **converged with record** (four-convergent agreement to 9 × 10⁻¹⁶; record at K and 2K terms). Not certified: see §6.8 item 3 | `scipy.special.betainc` on 144 (a, b) pairs × 11 x (relative 2 × 10⁻¹⁰; worst observed 6.8 × 10⁻¹² at a = 2000); exact rational binomial sums (5 × 10⁻¹³) |
+| `f_cdf`, `f_sf`, `f_quantile`, `f_isf` | central F through one `beta_inc`; quantiles by bisection on the beta variable | converged with record | SciPy on 48 (d1, d2) pairs (10⁻⁹; observed 6 × 10⁻¹¹); k = 2 closed form (ν/2)(α^(−2/ν) − 1) (10⁻¹¹) |
+| `t_cdf`, `t_sf`, `t_quantile`, `t_isf` | Student t, real ν > 0 | converged with record | SciPy for ν = 1 … 10⁵ (10⁻⁹; observed 9 × 10⁻¹¹); Cauchy and ν = 2 closed forms; T² ~ F(1, ν) |
+| `binomial_cdf`, `binomial_sf` | I_{1−p}(n − k, k + 1) and its complement | converged with record | exact rational sums (10⁻¹²); SciPy to n = 4000 (10⁻¹⁰) |
+| `clopper_pearson(x, n, level, side)` | the one shared helper (catalogue R-1): level is the confidence level; side "two-sided", "upper", "lower" | exact definition; bisection | agreement with **each of the three script conventions** — (x, n, conf), (x, n, alpha), hard-coded 95 % — and a 99 % default copy, on the catalogue grid at three levels (10⁻¹²; observed 2 × 10⁻¹⁵); SciPy binomial tails at the bounds |
+| `noncentral_f_cdf`, `noncentral_f_sf`, `noncentral_f_sf_bound`, `noncentral_f_quantile` | Poisson mixture of central beta terms | terms converged with record; truncation **certified** (omitted Poisson weight, returned); weights' lgamma rounding (≈ 10⁻¹³ at λ = 200) outside the certificate | `scipy.stats.ncf` on 450 points (5 × 10⁻¹²; observed 3 × 10⁻¹³); ν → ∞ against `rice_cdf` (2 × 10⁻⁷); λ = 0 equals central F |
+| `ar2_autocovariance`, `ar2_psd` | stationary AR(2) (Yule–Walker closed form and recursion) | exact | inverse Fourier integral of the PSD on 2¹⁶ points (10⁻⁹); a₂ = 0 equals AR(1) |
+| `local_probe_frequencies`, `local_probe_design` → `LocalProbeDesign` | LP steps 1, 2, 5: layout, joint estimator, design dof, critical values, structural withholds | exact layout; float64 algebra | SciPy t and F quantiles (10⁻⁹); layout boundaries by hand |
+| `local_probe_estimate` → `LocalProbeResult` | LP steps 2–6 for one record: ĝ, ĝG_LL, amplitude interval, slope / curvature / contamination tests, status | float64 evaluation of the stated formulas; the t and F laws under the flat-PSD condition | brute-force weighted least squares written in the test with SciPy's t (10⁻⁶ … 10⁻⁹); each record test at 0.98 and 1.02 of its boundary |
+| `local_probe_predicted_coverage`, `local_probe_declared_check` → `LocalProbeDeclaredCheck`; `LP_*` constants | the pre-registered design-level withhold rule W1/W2 | exact under the two-moment law | `scipy.stats.t` (10⁻¹⁰); white allowed, AR(1) 0.9 at N = 256 withheld |
+| `calibrated_phase_quantile_estimated_scale` | q_ν solving 2P(T_ν > q) + (1 + q²/ν)^(−ν/2) = 2(1 − level) | **certified bound** by proof (worst case attained as ρ → 0) under the stated model; bisection, conservative side | the equation with `scipy.stats.t` (2 × 10⁻¹¹), ν = 1 … 200, three levels; ν → ∞ limit 2.2668 |
+| `calibrated_phase_coverage_estimated_scale` | exact coverage 1 − E_U[miss(q_νU, ρ)] | converged with record (10⁻⁹); refuses above ν ≈ 2000 | SciPy chi density with adaptive quadrature (2 × 10⁻⁹); level at ρ = 0; limit 1 − 2P(T_ν > q_ν) |
+| `calibrated_phase_ci_estimated_scale` → `PhaseInterval` (method `calibrated_t`) | arg ĉ ± arcsin(q_ν ŝ/\|ĉ\|), whole circle for \|ĉ\| ≤ q_ν ŝ | certified bound under the model; `valid` False above anisotropy 10⁻³ | values, whole-circle boundary, ν → ∞ equals `calibrated_phase_ci`; E6-T |
+
+**Derivation of the estimated-scale interval (CQ-28).** Model: ĉ = c + s(n₁ + jn₂), nᵢ independent N(0, 1);
+νŝ²/s² ~ χ²_ν independent of ĉ. Given U = ŝ/s = u the interval is the known-scale arcsin interval with multiplier
+qu. Its miss probability (§5.2) is 2Φ(−qu) + ∫_{−qu}^{qu} φ(y)Φ(−√(q²u² − y²) − ρ)dy, decreasing in ρ for every u,
+with limit Φ(−qu) + ½e^{−q²u²/2} as ρ → 0. The unconditional miss probability is the mixture over U and is therefore
+also decreasing in ρ, so
+
+  sup_ρ P(miss) = E Φ(−qU) + ½ E e^{−q²U²/2} = P(T_ν > q) + ½(1 + q²/ν)^{−ν/2},
+
+since Φ(−qU) = P(Z < −qU | U) with Z/U ~ T_ν, and E e^{−tχ²_ν} = (1 + 2t)^{−ν/2} at t = q²/(2ν). Setting it to
+1 − level defines q_ν: 16.34, 3.3231, 2.7138, 2.4732, 2.3661, 2.3295, 2.2822 at ν = 1, 4, 8, 16, 32, 50, 200, and
+2.2668 as ν → ∞ (level 0.95). **What is not certified:** a Satterthwaite ν (two-moment χ² law), a scale that is not
+independent of the estimate (hann residual mode, LIM-101), an anisotropic block. LP's ĝ in white noise with hann
+probes meets the model up to the line–probe correlation (≤ 2.5 × 10⁻⁵).
+
+### 6.4 Result of E6-LP (single run; `results/research/m2_6/round6_local_probe_validation.json`, produced at `ae198dc`, tree clean, 21.5 s)
+
+**Verdicts, as registered: A1 PASS, A2 PASS, A3 PASS, A4 PASS.** Nothing failed; nothing was re-run. T = 2000 was
+kept (pilot of 50 trials per cell on the throwaway root: extrapolated 11 s). The rule allowed 16 of 24 cells and
+withheld 8, all computable (8 pairs everywhere, ν_d = 32).
+
+"κ" = true/reported covariance and "pred." = c(κ_d, ν_s, ν_d) from the exact law; "cov." = observed amplitude
+coverage (SE ≤ 0.005); "rep/true" = observed reported over true amplitude variance (exact value in brackets);
+"rej." = fraction of trials in which any record test rejects; "kept cov." = coverage among the trials no record test
+rejects (descriptive).
+
+| Model | N | line | rule | κ | ν_s | pred. | cov. | rep/true (exact) | rej. | kept cov. |
+|---|---|---|---|---|---|---|---|---|---|---|
+| white | 256 | A / B | allowed | 1.000 | 32.0 | 0.9500 | 0.9440 / 0.9535 | 0.989 / 0.998 (1) | 0.0035 / 0.0030 | 0.944 / 0.953 |
+| white | 1024 | A / B | allowed | 1.000 | 32.0 | 0.9500 | 0.9600 / 0.9470 | 1.000 / 1.002 (1) | 0.0055 / 0.0030 | 0.960 / 0.947 |
+| white | 4096 | A / B | allowed | 1.000 | 32.0 | 0.9500 | 0.9535 / 0.9490 | 1.007 / 0.992 (1) | 0.0015 / 0.0025 | 0.953 / 0.949 |
+| AR(1) 0.5 | 256 | A | **withhold** | 0.875 | 26.4 | 0.9615 | 0.9595 | 1.137 (1.143) | 0.047 | 0.959 |
+| AR(1) 0.5 | 256 | B | **withhold** | 0.882 | 27.7 | 0.9612 | 0.9570 | 1.130 (1.134) | 0.028 | 0.957 |
+| AR(1) 0.5 | 1024 | A / B | allowed | 0.990 / 0.992 | 31.5 / 31.7 | 0.9510 / 0.9508 | 0.9500 / 0.9495 | 1.003 / 1.007 | 0.0055 / 0.004 | 0.950 / 0.950 |
+| AR(1) 0.5 | 4096 | A / B | allowed | 0.999 | 32.0 | 0.9501 / 0.9500 | 0.9515 / 0.9555 | 0.997 / 0.999 | 0.0045 / 0.002 | 0.951 / 0.955 |
+| AR(1) 0.9 | 256 | A | **withhold** | 0.433 | 13.0 | 0.9915 | 0.9930 | 2.331 (2.312) | 0.669 | 0.985 |
+| AR(1) 0.9 | 256 | B | **withhold** | 0.771 | 24.0 | 0.9708 | 0.9620 | 1.297 (1.297) | 0.097 | 0.960 |
+| AR(1) 0.9 | 1024 | A / B | allowed | 0.963 / 0.986 | 30.5 / 31.5 | 0.9536 / 0.9514 | 0.9480 / 0.9515 | 1.036 / 1.019 | 0.008 / 0.003 | 0.949 / 0.951 |
+| AR(1) 0.9 | 4096 | A / B | allowed | 0.998 / 0.999 | 31.9 / 32.0 | 0.9502 / 0.9501 | 0.9435 / 0.9550 | 1.009 / 0.999 | 0.005 / 0.0045 | 0.944 / 0.955 |
+| AR(2) | 256 | A | **withhold** | 0.147 | 7.8 | 0.9992 | 1.0000 | 6.95 (6.81) | 0.995 | 1.000 (10 trials) |
+| AR(2) | 256 | B | **withhold** | **4.742** | 6.1 | **0.6147** | **0.6230** | 0.210 (0.211) | 0.835 | **0.539** (330 trials) |
+| AR(2) | 1024 | A | **withhold** | 0.861 | 26.9 | 0.9631 | 0.9620 | 1.169 (1.162) | 0.036 | 0.961 |
+| AR(2) | 1024 | B | allowed | 0.982 | **18.8** | 0.9460 | 0.9495 | 1.019 (1.019) | **0.510** | **0.928** (980 trials) |
+| AR(2) | 4096 | A | allowed | 0.991 | 31.7 | 0.9509 | 0.9540 | 1.008 (1.009) | 0.005 | 0.954 |
+| AR(2) | 4096 | B | **withhold** | 0.888 | 26.6 | 0.9602 | 0.9590 | 1.132 (1.126) | 0.047 | 0.959 |
+
+- **A1.** All 16 allowed cells have covering counts 1887 … 1920, inside 1857 … 1937.
+- **A2.** |mean ĝ/E_law − 1| ≤ 0.020 in every cell (largest: AR(2), N = 256, f_A, 0.020 against a tolerance 0.035).
+- **A3.** All 24 Clopper–Pearson intervals contain the predicted coverage, including the two gross cells (0.6230
+  observed against 0.6147; 0.9930 against 0.9915).
+- **A4.** White-noise rejection fractions 0.0015 … 0.0055; the lower bounds are 0.0002 … 0.0023, all ≤ 0.003. Over
+  the six white cells: slope 10, curvature 19, contamination 10 rejections in 12 000 trials each (12 expected at
+  α_c = 0.001).
+
+**What the result means (the first three points follow from the registered rules; the rest is post hoc).**
+1. **Where the design-level rule allows LP, its amplitude interval is calibrated within the resolution of this
+   experiment (about ±0.02 per cell) and its reported variance is the true one within 4 %.**
+2. **The exact law predicts the failure.** In all 8 withheld cells the observed coverage is the predicted one. The
+   failure is anti-conservative in one of them: a line 2.7 bins from a resonance 4 bins wide (AR(2), N = 256, f_B)
+   has its variance under-reported by a factor 4.7 and a nominal 0.95 interval covers 0.62.
+3. **The rule's cost:** at N = 256 every coloured model is withheld; at N = 4096 only the line next to the
+   resonance is.
+4. *Post hoc.* **The three record tests do not replace the design-level rule.** For moderate miscalibration
+   (κ 0.86–0.89, six cells) they reject in only 3–10 % of trials. In the anti-conservative cell they reject 83.5 %
+   and the remaining 16.5 % of trials cover 0.54.
+5. *Post hoc.* **The record tests can harm an allowed cell.** At AR(2), N = 1024, f_B (line on the resonance,
+   locally symmetric) the unconditional coverage is 0.9495, but the slope test rejects 48 % of trials and the trials
+   it keeps cover 0.928 (980 trials; SE 0.008): conditioning on "the probes look flat" selects records whose ĝ is
+   small. The registered rule A1 ignores the record tests, so this is not a failure of A1; it is a finding against
+   using slope-test survival as a licence. The Satterthwaite dof there are 18.8 of 32.
+6. *Post hoc.* The curvature test rejected 19 times in 12 000 white trials against 12 expected (Poisson upper
+   tail about 0.04, one of three tests): not evidence of a wrong size, noted.
+
+**Limits of the evidence.** One line per record, SNR 20, hann weights, 8 pairs; four noise models that were also
+the "declared" models (the rule was given the truth: a wrong declaration is not tested); amplitude interval only
+(no detection statistic, no line-absent records, no phase); T = 2000 resolves 0.03, not 0.005.
+
+### 6.5 Result of E6-T (single run; `results/research/m2_6/round6_phase_estimated_scale.json`, produced at `b921a8d`, tree clean, 2.7 s)
+
+**Verdicts, as registered: T1 PASS, T2 PASS, T3 PASS, T4 FAIL. Overall: FAIL (T4).** Nothing was re-run.
+
+| ν | ρ | q_ν | predicted | observed [CP at 1 − 0.05/12] | whole circle | mean half-width (rad) | known-scale q = 2.2668: predicted / observed |
+|---|---|---|---|---|---|---|---|
+| 4 | 0.5 | 3.3231 | 0.9627 | 0.9657 [0.9567, 0.9734] | 0.92 | 2.97 | **0.8924** / 0.8872 |
+| 4 | 2 | | 0.9705 | 0.9732 [0.9651, 0.9800] | 0.71 | 2.48 | 0.9134 / 0.9163 |
+| 4 | 4 | | 0.9707 | 0.9705 [0.9620, 0.9776] | 0.25 | 1.32 | 0.9140 / 0.9167 |
+| 4 | 8 | | 0.9707 | 0.9738 [0.9657, 0.9804] | 0.00 | 0.42 | 0.9140 / 0.9173 |
+| 16 | 0.5 | 2.4732 | 0.9664 | 0.9683 [0.9595, 0.9756] | 0.91 | 2.96 | **0.9498** / 0.9547 |
+| 16 | 2 | | 0.9749 | 0.9758 [0.9679, 0.9822] | 0.57 | 2.18 | 0.9622 / 0.9607 |
+| 16 | 4 | | 0.9750 | 0.9780 [0.9705, 0.9841] | 0.06 | 0.81 | 0.9624 / 0.9667 |
+| 16 | 8 | | 0.9750 | 0.9740 [0.9659, 0.9806] | 0.00 | 0.31 | 0.9624 / 0.9615 |
+| 32 | 0.5 | 2.3661 | 0.9671 | 0.9688 [0.9600, 0.9761] | 0.90 | 2.93 | 0.9590 / 0.9583 |
+| 32 | 2 | | 0.9757 | 0.9735 [0.9654, 0.9802] | 0.55 | 2.14 | 0.9695 / 0.9692 |
+| 32 | 4 | | 0.9758 | 0.9780 [0.9705, 0.9841] | 0.04 | 0.74 | 0.9697 / 0.9702 |
+| 32 | 8 | | 0.9758 | 0.9782 [0.9708, 0.9843] | 0.00 | 0.30 | 0.9697 / 0.9722 |
+
+- **T1–T3.** The estimated-scale interval covers ≥ 0.95 in every cell by prediction (0.9627 … 0.9758; the
+  reference's own coverage function agrees with the script's SciPy prediction to the digits shown) and by
+  simulation; all 12 intervals contain the prediction.
+- **T4 failed as written.** I predicted that the known-scale quantile under-covers (< 0.945) at ρ = 0.5 for ν = 4
+  **and** ν = 16. It does for ν = 4 (0.8924). For ν = 16 the value at ρ = 0.5 is 0.9498: the defect at ν = 16
+  (0.9273 as ρ → 0, exact) is confined to SNR well below 0.5, because the coverage rises steeply from ρ = 0. The
+  rule is recorded as failed; it is not reworded.
+- *Post hoc.* The defect that matters at practical SNR is the small-ν one: with ν = 4 the known-scale quantile
+  covers 0.89–0.914 at **every** SNR tested, including 8. With ν ≥ 16 and ρ ≥ 2 the known-scale interval covers
+  0.962–0.970, i.e. it is still above 0.95 there, only because the calibrated interval is conservative away from
+  ρ → 0. The price of q_ν against q is a factor 1.044 in width at ν = 32, 1.091 at ν = 16, 1.466 at ν = 4.
+
+**Limits.** The model of the proof exactly (independent χ²_ν scale, isotropic); three ν, four ρ, one level. It does
+not test LP's ĝ or a residual-based scale as the source of ŝ.
+
+### 6.6 What this gives the gate (`docs/M2_3_GATE_REVISION_2_DESIGN.md`); proposals, nothing is wired
+
+- *Coloured noise without a reference.* Revision 2 withholds. E6-LP supports replacing that, in a later revision,
+  by: LP computable (≥ 4 pairs, hann) **and** a declared worst-case noise colour for the device class that passes
+  `local_probe_declared_check` → amplitude interval `approximate` (ν_d = 32 < 50). Without a declared colour LP has
+  no validated licence: the record tests alone are not one (§6.4 points 4 and 5).
+- *Phase.* With a scale from ν dof the interval to verify against is `calibrated_phase_ci_estimated_scale`. The
+  known-scale q must not be used with ν below about 16 (§6.5).
+- *Detection limit at finite ν.* `noncentral_f_sf` and `f_isf` are the SciPy-free reference for A₉₀
+  (`runner/line_gate.py: detection_limit` uses SciPy); no comparison test with the gate was added in this round.
+
+### 6.7 Seed roots
+
+- **6243691988499733736** (reserved for the LP Monte Carlo in the Round-6 decisions): **spent** by E6-LP. Streams
+  SeedSequence(root, spawn_key = (6, cell)), cells 0 … 23.
+- **2439252599816443446**, label "DSP-LAB M2.6 research round 6 local-probe pilot timing (throwaway; not
+  evidence)": **spent** as a throwaway (50 trials per cell, timing only; run twice, the second time after the code
+  move of §6.8 item 2 to compare the deterministic lines). No rule was evaluated on it; the pilot prints no
+  simulated quantity.
+- **5390672648421093896**, label "DSP-LAB M2.6 research round 6 estimated-scale phase-interval coverage
+  (exploratory, not pre-registered binding evidence)": **spent** by E6-T. Streams (7, cell), cells 0 … 11.
+- All three were asserted absent from the spent and reserved lists (rounds 2–6; 18 reserved roots of M2.4 and
+  M2.5). No reserved binding seed was used. The tests of this round use no random numbers.
+
+### 6.8 Failed or repeated work (this round)
+
+1. **E6-T rule T4 failed** (§6.5): my prediction about ν = 16 at ρ = 0.5 was wrong. Recorded as FAIL.
+2. **Order and placement of the distribution functions.** LP needs t and F quantiles in the reference layer, so
+   item 2(b) was written before the LP function (after the E6-LP pre-registration). It was first a self-contained
+   module `reference/distributions.py` imported by `estimators.py`. The existing guard test
+   `test_estimators_imports_only_numpy_the_standard_library_and_shared_reference_infrastructure` then failed (it
+   allows only `reference.convergence`); I had not run it before the E6-LP and E6-T runs. That test is not mine to
+   edit, so the code was moved **verbatim** into the round-6 block of `estimators.py` and `distributions.py`
+   re-exports the public names (commit `f2d5039`, after both results). No formula changed; the 24 deterministic
+   "law" lines of E6-LP were regenerated with the pilot mode and are identical to the committed log; both
+   committed scripts run unchanged. The evidence runs themselves were **not** repeated. Whether the guard should
+   allow reference-to-reference imports is a question (§6.9).
+3. **A recalled theorem that is false as I recalled it.** I wrote the incomplete-beta module claiming that the
+   continued fraction's convergents enclose the limit (DLMF §8.17(v), from memory; the page could not be read:
+   web access was refused and then forbidden). An exact-rational check showed the alternation holds only while
+   m < b and that for b = 1/2 (the Student t case) all convergents lie on one side. The claim was removed before
+   the first commit; the class is "converged with record", and the test records both behaviours.
+4. **A commit made with a failing test.** `8c240cb` was committed although one new layout test failed (a wrong
+   expectation of mine; the shell chain tested the exit status of `tail`). Corrected in `720d7ea`; later commits
+   test `PIPESTATUS`.
+5. **Test expectations corrected before or at their first commit:** two layout counts and a short-record fixture;
+   the ratio range of the withhold tolerance (0.955 … 1.045 at ν = 32, not 0.93 … 1.08); a 1 ulp difference between
+   0.05 and 1 − 0.95; three wrong constants typed from memory in a docstring (q_ν) and one in a mutation test
+   (0.9386 for 0.9273), replaced by computed values; the SciPy double integral of the phase test raised an
+   integration warning and was replaced by a smooth substitution.
+6. **Coverage quadrature for the estimated scale** needed two changes before it converged for small and
+   non-integer ν (integration in v = u^(1/4)); above ν ≈ 2000 it refuses instead of returning an unconverged value.
+7. **Memoisation hid a mutation.** The q_ν memo (added for the run time of E6-T, before its script was committed)
+   made one mutation test pass for the wrong reason; the test now clears the memo, and a test bounds the memo.
+8. **Process interruption.** The session's server stopped once after the code move was tested and before it was
+   committed; the work was resumed from the uncommitted tree, re-tested and committed. Nothing was lost.
+
+**Measured times:** new tests 3.9 s (25) and 13.2 s (24); E6-LP 21.5 s; E6-T 2.7 s.
+
+### 6.9 Questions for the integration authority (no contract edited)
+
+| ID | Contract | Question or proposal |
+|---|---|---|
+| CQ-29 | C13 | `test_reference_estimators.py` allows `estimators.py` to import only `reference.convergence`, while the agent rules allow reference-to-reference imports. Decide: widen that allow-list to `reference.distributions` and move the distribution code back into its own module, or keep it in `estimators.py` as delivered |
+| CQ-30 | C6, C20, LIM-101 | Adopt the design-level rule (declared worst-case colour passes `local_probe_declared_check`, tolerance 0.95 ± 0.005) as the licence for LP, and **not** the record tests (§6.4 points 4, 5). Who declares the worst-case colour of a device class, and where is it recorded? |
+| CQ-31 | C20 | Should the slope test remain a withholding test at all? In an allowed cell it rejected 48 % of records and the kept ones covered 0.928 (post hoc, one cell). A pre-registered experiment on conditional coverage would be needed before any production use |
+| CQ-32 | LIM-104, CQ-28 | Adopt `calibrated_phase_ci_estimated_scale` as the reference for a phase claim with an estimated scale; state the minimum ν for which the gate may use it with a Satterthwaite dof (not certified) |
+| CQ-33 | C10 | The distribution functions are "converged with record", not certified. Is that sufficient for a reference that checks SciPy-based verdicts (S1, S4, S5, S23–S25), given agreement of 10⁻⁹ or better on the stated grids? |
+| CQ-34 | catalogue R-1 | A shared `binomial_band(n, p0, level)` was recommended with the Clopper–Pearson helper; only `clopper_pearson` was asked for and delivered. Add the band (quantile form) in a later round? |
+
+### 6.10 Verification record (round 6)
+
+**Base commit.** `78f93b0`.
+
+**Commits.** `d8cac93` pre-registration E6-LP; `10d2a8c` distributions and tests; `8c240cb`, `720d7ea` LP reference
+and tests; `ae198dc` E6-LP script; `759f0c9` E6-LP result; `124c6d0` estimated-scale phase interval and tests;
+`26ae100` pre-registration E6-T; `b921a8d` E6-T script; `5d0276d` E6-T result; `f2d5039` code move; then the commit
+adding §6.3–6.10 and the catalogue update.
+
+**Commands.**
+- `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q
+  tests/analytic/test_reference_distributions.py tests/analytic/test_reference_estimators_round6.py
+  tests/analytic/test_m2_6_shared_statistics.py tests/analytic/test_reference_estimators_round5.py
+  tests/analytic/test_reference_estimators.py tests/analytic/test_reference_estimators_round4.py
+  tests/integration/test_lines_reference_m2_6.py tests/analytic/test_reference_independence.py
+  tests/analytic/test_line_gate_revision_2.py` → 291 passed, 29 s (the full suite was not run);
+- `… scripts/research/m2_6/round6_local_probe_validation.py --pilot` (throwaway), then without the flag (21.5 s);
+- `… scripts/research/m2_6/round6_phase_estimated_scale.py` (2.7 s).
+
+**Result provenance.** Both JSON files record `git_head` (`ae198dc`, `b921a8d`), `worktree_clean` true, the script
+SHA-256, NumPy 2.5.3, SciPy 1.18.1, CPython 3.13. No lab case was added or changed, so `validate-lab` was not run.
+The literature statement about the continued fraction (DLMF §8.17) was not re-verified online; nothing rests on it.
