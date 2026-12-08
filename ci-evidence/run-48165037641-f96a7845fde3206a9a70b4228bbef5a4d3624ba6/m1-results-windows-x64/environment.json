@@ -1,0 +1,47 @@
+{
+  "lab_version": "0.3.0.dev1",
+  "lab_revision": {
+    "commit": "f96a7845fde3206a9a70b4228bbef5a4d3624ba6",
+    "branch": "development/m2-advanced",
+    "working_tree": "clean"
+  },
+  "python": {
+    "version": "3.13.17",
+    "implementation": "CPython",
+    "executable_bits": 64,
+    "reference_version": "3.13.17",
+    "is_reference_version": true
+  },
+  "platform": {
+    "system": "Windows",
+    "release": "2022Server",
+    "machine": "AMD64",
+    "platform_tag": "win32-amd64"
+  },
+  "analyzer_methods": {
+    "aliasing.identify": 1,
+    "time.discontinuities": 1,
+    "distortion.harmonic-ls": 1,
+    "frequency.weighted-vp-sine-fit": 1,
+    "fundamental.harmonic-comb": 1,
+    "impulse.response": 3,
+    "latency.xcorr-phase-slope": 1,
+    "levels": 1,
+    "transfer.linearity-assessment": 2,
+    "spectrum.lines": 1,
+    "nonlinear.harmonic-lines": 1,
+    "resampling.converter": 1,
+    "impulse.secondary-paths": 3,
+    "spectrum": 1,
+    "nonlinear.static-curve": 1,
+    "transfer.h-estimate": 5,
+    "integrity": 1
+  },
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pip": "26.2.2",
+    "setuptools": "84.2.1"
+  },
+  "float64_eps": 2.220446049250313e-16
+}
