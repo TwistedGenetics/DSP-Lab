@@ -22,7 +22,8 @@ What a fold means here: the plan states where each REQUESTED order is observed. 
 aliasing. Orders that share one observed frequency are reported 'collision_unresolved' with the contributors and no
 attribution, because one steady-state line cannot separate them.
 
-Not implemented in this increment: thd_plus_noise (criterion A3).
+thd_plus_noise (increment 2, docs/M2_5_PRODUCTION_INCREMENT_2.md section 3) is implemented for coherent plans; its
+interval and validity decision are computed but not validated (criterion A3 is statistical and deferred).
 """
 from __future__ import annotations
 
@@ -32,6 +33,7 @@ from fractions import Fraction
 from typing import Any
 
 import numpy as np
+from scipy import stats
 
 from dsp_lab import config, errors
 from dsp_lab.analysis import folding
@@ -414,3 +416,153 @@ def thd(measurement: HarmonicMeasurement, max_order: int | None = None) -> dict[
                                    "note": "orders above K are not measured; the tail is a property of the "
                                            "device model and is not certified by the analyser"}})
     return rec
+
+
+# ------------------------------------------------------------------------------------------------ THD+N
+
+#: One-sided level of the noise bound that a noise-subtracted harmonic power must exceed to be 'valid'
+#: (plan N5.3; pre-registration R2-2(e): "the one-sided 95 % noise upper bound").
+THDN_VALIDITY_LEVEL = 0.95
+INTER_HARMONIC_BINS, REFERENCE = "inter_harmonic_bins", "reference"
+
+
+@dataclass(frozen=True)
+class ThdnMeasurement:
+    """THD+N record (no verdict). ``values`` holds the fields of interface spec section 1; ``harmonics`` the
+    line measurement that gave the fundamental."""
+    values: dict[str, Any]
+    harmonics: HarmonicMeasurement = field(repr=False)
+
+    def __getitem__(self, key: str) -> Any:
+        return self.values[key]
+
+    def to_dict(self) -> dict[str, Any]:
+        return dict(self.values)
+
+
+def _bin_powers(a: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """(P_b, w_b) for b = 0..floor(N/2): one-sided mean-square power per DFT bin (sum = mean square of the
+    record) and the number of real noise degrees of freedom of the bin (2 interior, 1 at DC and Nyquist)."""
+    n = a.size
+    w = np.full(n // 2 + 1, 2.0)
+    w[0] = 1.0
+    if n % 2 == 0:
+        w[-1] = 1.0
+    return w * np.abs(np.fft.rfft(a) / n) ** 2, w
+
+
+def _band_bins(lo: Fraction, hi: Fraction, fs: Fraction, n: int) -> tuple[int, int]:
+    """First and last bin b with lo <= b fs / n <= hi (exact; edges inclusive)."""
+    return math.ceil(lo * n / fs), math.floor(hi * n / fs)
+
+
+def thd_plus_noise(x: Any, fs: Any, f0: Any, band_hz: tuple[Any, Any], max_order: int, *, noise: Any = None
+                   ) -> ThdnMeasurement:
+    """THD+N of a coherent capture in the band ``band_hz`` = (lo, hi) (exact rationals, Hz, edges inclusive), with
+    the noise separated from the harmonic power of the orders 2..max_order (plan N5.3; definitions in
+    docs/M2_5_PRODUCTION_INCREMENT_2.md section 3).
+
+    Powers are mean squares in output units squared. The counted bins are the band bins except DC and the
+    fundamental. The noise level comes from the counted bins that hold no requested order ('inter_harmonic_bins',
+    2 degrees of freedom per interior bin) or from ``noise``, a noise-only capture ('reference'). White noise
+    only. ``thdn_ratio`` = sqrt(p_band) / (|c_1| / sqrt 2) is the M1 definition (harmonics and noise);
+    ``p_harmonic`` = p_band - p_noise_band is 'valid' only above the one-sided 95 % bound of what noise alone
+    leaves after the subtraction. The interval and the validity decision are not validated (criterion A3 is
+    deferred). A large value is a measured property, not a fault."""
+    a = _signal(x)
+    fs_q = folding.rational(fs, "sample rate")
+    f0_q = folding.rational(f0, "fundamental")
+    K = _int(max_order, "max_order", 1)
+    if not isinstance(band_hz, (tuple, list)) or len(band_hz) != 2:
+        raise MeasurementError(errors.BAD_ARGUMENT, f"band_hz must be (lo, hi), got {band_hz!r}")
+    lo, hi = folding.rational(band_hz[0], "band edge"), folding.rational(band_hz[1], "band edge")
+    if fs_q <= 0 or f0_q <= 0:
+        raise MeasurementError(errors.BAD_ARGUMENT, f"f0 and fs must be positive, got f0 = {f0_q}, fs = {fs_q}")
+    if not (0 <= lo < hi and 2 * hi <= fs_q):
+        raise MeasurementError(errors.BAD_ARGUMENT, f"band [{lo}, {hi}] Hz must satisfy 0 <= lo < hi <= fs / 2")
+    if not (lo <= f0_q and K * f0_q <= hi):
+        raise MeasurementError(errors.BAD_ARGUMENT, f"band [{lo}, {hi}] Hz does not contain the orders 1..{K} of "
+                                                    f"f0 = {f0_q} Hz", f0_hz=str(f0_q), max_order=K)
+    n = int(a.size)
+    m = measure_harmonics(a, fs_q, f0_q, K, noise=noise, weighting="rectangular", require_coherent=True)
+    cycles = int(f0_q * n / fs_q)
+    power, weight = _bin_powers(a)
+    b_lo, b_hi = _band_bins(lo, hi, fs_q, n)
+    counted = np.zeros(power.size, dtype=bool)
+    counted[b_lo:b_hi + 1] = True
+    counted[0] = False                          # DC is not distortion or noise (M1 definition)
+    counted[cycles] = False                     # the fundamental
+    harmonic = np.zeros(power.size, dtype=bool)
+    harmonic[[k * cycles for k in range(2, K + 1)]] = True
+    noise_bins = counted & ~harmonic
+    p_band = float(np.sum(power[counted]))
+    w_counted = float(np.sum(weight[counted]))
+    amp1 = float(m.orders[1]["amplitude"])
+    line_amps = [m.orders[k]["amplitude"] for k in range(2, K + 1)]
+    p_lines = None if any(v is None for v in line_amps) else math.fsum(float(v) ** 2 / 2.0 for v in line_amps)
+    ratio = math.sqrt(p_band) / (amp1 / math.sqrt(2.0))
+    level = float(config.active().method("lines", "ci_level"))
+    rec: dict[str, Any] = {
+        "method": {"id": METHOD_ID, "revision": METHOD_REVISION}, "fs_hz": str(fs_q), "n": n,
+        "f0_hz": str(f0_q), "max_order": K, "band_hz": [str(lo), str(hi)], "band_edges": "inclusive, exact",
+        "band_bins": [b_lo, b_hi], "counted_bins": int(np.sum(counted)), "counted_weight": w_counted,
+        "excluded_from_band": ["dc", "fundamental"], "p_band": p_band, "p_noise_band": None,
+        "noise_source": None, "noise_dof": None, "noise_sigma2": None, "noise_model": "white",
+        "p_harmonic": None, "p_harmonic_lines": p_lines,
+        "p_harmonic_interval": None, "valid": None, "validity_level": THDN_VALIDITY_LEVEL,
+        "noise_excess_upper_bound": None, "p_harmonic_upper_bound": None,
+        "fundamental_amplitude": amp1, "thdn_ratio": ratio,
+        "thdn_ratio_db": 20.0 * math.log10(ratio) if ratio > 0.0 else None,
+        "definition": "thdn_ratio = sqrt(p_band) / (|c_1| / sqrt 2): harmonics 2..K and noise in the band, DC and "
+                      "the fundamental excluded (M1 definition); p_harmonic = p_band - p_noise_band",
+        "units": {"power": "output units squared (mean square)", "frequency": "Hz", "ratio": "dimensionless"},
+        "validation": "interval coverage and validity rate not validated (criterion A3 deferred)",
+        "status": OK, "reason": None,
+        "settings": {"weighting": "rectangular", "ci_level": level,
+                     "configuration": m.settings["configuration"]},
+        "content": CONTENT}
+    if noise is None:
+        source, dof = INTER_HARMONIC_BINS, float(np.sum(weight[noise_bins]))
+        sigma2 = n * float(np.sum(power[noise_bins])) / dof if dof > 0 else None
+        tested = harmonic
+    else:
+        r = _signal(noise)
+        rp, rw = _bin_powers(r)
+        r_lo, r_hi = _band_bins(lo, hi, fs_q, int(r.size))
+        sel = np.zeros(rp.size, dtype=bool)
+        sel[r_lo:r_hi + 1] = True
+        sel[0] = False
+        source, dof = REFERENCE, float(np.sum(rw[sel]))
+        sigma2 = int(r.size) * float(np.sum(rp[sel])) / dof if dof > 0 else None
+        tested = counted
+    rec.update({"noise_source": source, "noise_dof": dof})
+    w_t = float(np.sum(weight[tested]))
+    if sigma2 is None or w_t <= 0:
+        rec.update({"status": WITHHELD, "reason": "no_noise_bins_in_band" if sigma2 is None
+                    else "no_harmonic_order_requested"})
+        if sigma2 is not None:
+            rec.update({"noise_sigma2": sigma2, "p_noise_band": sigma2 * w_counted / n,
+                        "p_harmonic": p_band - sigma2 * w_counted / n})
+        return ThdnMeasurement(rec, m)
+    unit = sigma2 / n                                        # noise power per unit weight
+    p_noise = unit * w_counted
+    p_h = p_band - p_noise
+    excess = unit * w_t * (float(stats.f.ppf(THDN_VALIDITY_LEVEL, w_t, dof)) - 1.0)
+    valid = bool(p_h > excess)
+    lam = max(p_h, 0.0) / unit if unit > 0.0 else 0.0
+    se = unit * math.sqrt(2.0 * w_t + 4.0 * lam + 2.0 * w_t * w_t / dof)
+    z = float(stats.norm.ppf(0.5 + level / 2.0))
+    rec.update({"noise_sigma2": sigma2, "p_noise_band": p_noise, "p_harmonic": p_h, "tested_weight": w_t,
+                "noise_excess_upper_bound": excess, "valid": valid,
+                "p_harmonic_interval": {"level": level, "low": p_h - z * se, "high": p_h + z * se,
+                                        "standard_error": se,
+                                        "method": "normal approximation from the moments of the window sums "
+                                                  "(non-central chi-square of the tested window, chi-square of "
+                                                  "the noise estimate); coverage not validated"},
+                "status": OK if valid else BELOW_NOISE_FLOOR})
+    if not valid:
+        rec.update({"p_harmonic_upper_bound": max(p_h, 0.0) + excess,
+                    "p_harmonic_upper_bound_note": "provisional formula: max(p_harmonic, 0) + "
+                                                   "noise_excess_upper_bound; not validated",
+                    "reason": "p_harmonic does not exceed the one-sided bound of the noise contribution"})
+    return ThdnMeasurement(rec, m)
