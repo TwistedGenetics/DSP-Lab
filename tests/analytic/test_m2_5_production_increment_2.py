@@ -781,7 +781,7 @@ def test_c_tanh_fixture_lines_against_the_direct_sum_dft_and_the_converged_refer
     limited = checked = 0
     for drive, bias in ((0.5, 0.0), (2.0, 0.0), (8.0, 0.0), (2.0, 0.3)):
         b, rec = RN.tanh_saturation_coefficients(drive, 1.0, K, bias)
-        assert rec.converged and rec.epsilon_ref <= 1e-14
+        assert rec.converged and rec.declared_accuracy <= 1e-14
         for plan in (P1, P3):
             for phi in (0.0, 1.3):
                 y = S.tanh_saturation(S.coherent_tone(plan[0], plan[1], 1.0, phi), drive, bias)
@@ -791,11 +791,11 @@ def test_c_tanh_fixture_lines_against_the_direct_sum_dft_and_the_converged_refer
                     continue                                       # model level on P1, where no order folds
                 for o in m.orders:
                     k = o["order"]
-                    if rec.epsilon_ref > EPS_REL * abs(b[k]):
+                    if rec.declared_accuracy > EPS_REL * abs(b[k]):
                         limited += 1                               # reference_limited (R2-2(n)): reported, never PASS
                         continue
                     got = (complex(*o["complex_amplitude"]) * np.exp(-1j * k * phi)).real
-                    assert abs(got - b[k]) <= EPS_REL * abs(b[k]) + EPS_FLOOR * abs(b[1]) + rec.epsilon_ref, (drive, k)
+                    assert abs(got - b[k]) <= EPS_REL * abs(b[k]) + EPS_FLOOR * abs(b[1]) + rec.declared_accuracy, (drive, k)
                     checked += 1
     assert checked > 0 and limited > 0
     even = NL.measure_harmonics(S.tanh_saturation(S.coherent_tone(P1[0], P1[1], 1.0, 0.0), 2.0), FS, _f0(P1), 6)
