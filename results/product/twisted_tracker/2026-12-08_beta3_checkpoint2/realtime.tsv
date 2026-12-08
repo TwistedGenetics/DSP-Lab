@@ -1,0 +1,17 @@
+case	mode	allocations	render_seconds	audio_seconds	block_variants_identical
+808_all_drums_5300us	build	0	1.3681	8.0	1
+808_all_drums_16ths	build	0	1.0704	8.0	1
+808_all_drums_5300us	hard	0	1.1178	8.0	1
+808_all_drums_16ths	hard	0	1.0241	8.0	1
+808_all_drums_5300us	tail3	0	1.3083	8.0	1
+808_all_drums_16ths	tail3	0	1.0520	8.0	1
+808_all_drums_5300us	ramp1	0	1.1480	8.0	1
+808_all_drums_16ths	ramp1	0	1.0359	8.0	1
+909_all_drums_5300us	build	0	1.4352	8.0	1
+909_all_drums_16ths	build	0	1.1336	8.0	1
+909_all_drums_5300us	hard	0	1.1326	8.0	1
+909_all_drums_16ths	hard	0	1.0944	8.0	1
+909_all_drums_5300us	tail3	0	1.4331	8.0	1
+909_all_drums_16ths	tail3	0	1.1346	8.0	1
+909_all_drums_5300us	ramp1	0	1.2618	8.0	1
+909_all_drums_16ths	ramp1	0	1.1145	8.0	1

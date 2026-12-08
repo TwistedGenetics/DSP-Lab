@@ -1,0 +1,43 @@
+{
+ "purpose": "compiler and floating-point variants of the reference commit 4f3c5858 against the retained reference: measured basis of the provisional cross-build tolerance",
+ "reference_build": "g++ 13.3.0 -O3, x86-64, no FMA",
+ "variants": {
+  "clang": {
+   "build": "clang++ 18 -O3, x86-64, no FMA",
+   "files": 310,
+   "bit_identical": 310,
+   "largest_abs_difference": 0.0,
+   "median_abs_difference": 0.0,
+   "largest_in": null,
+   "within_tolerance_1e-5": 310
+  },
+  "gcc_fma": {
+   "build": "g++ 13.3.0 -O3 -mfma -mavx2 (fused multiply-add contraction active)",
+   "files": 310,
+   "bit_identical": 10,
+   "largest_abs_difference": 1.1324882507324219e-06,
+   "median_abs_difference": 2.384185791015625e-07,
+   "largest_in": "909_48000_RIDE_retrig32_long",
+   "within_tolerance_1e-5": 310
+  },
+  "clang_fma": {
+   "build": "clang++ -O3 -mfma -mavx2 -ffp-contract=fast",
+   "files": 310,
+   "bit_identical": 0,
+   "largest_abs_difference": 1.1920928955078125e-06,
+   "median_abs_difference": 2.384185791015625e-07,
+   "largest_in": "909_48000_RIDE_retrig32_long",
+   "within_tolerance_1e-5": 310
+  },
+  "gcc_o2": {
+   "build": "g++ 13.3.0, flags \"-O2 -O3\" (effective -O3): a rebuild control, not a different optimisation level",
+   "files": 310,
+   "bit_identical": 310,
+   "largest_abs_difference": 0.0,
+   "median_abs_difference": 0.0,
+   "largest_in": null,
+   "within_tolerance_1e-5": 310
+  }
+ },
+ "note": "differences include up to 1.2e-7 of fixed-point storage rounding for files that are not bit-identical"
+}

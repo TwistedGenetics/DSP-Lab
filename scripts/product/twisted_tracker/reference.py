@@ -27,6 +27,12 @@ from scipy.io import wavfile
 SCALE_BITS = 22
 SCALE = float(2 ** SCALE_BITS)
 FORMAT = "dsp-lab-reference-renders/1"
+# Provisional cross-build tolerance on the largest absolute sample difference (-100 dBFS). Measured basis
+# (docs/reports/PRODUCT_TEST_TWISTED_TRACKER_02.md section 5): clang against g++ on x86-64 is bit-identical on all 310
+# renders; fused multiply-add contraction (as ARM64 compilers apply by default) moves them by at most 1.2e-6. The
+# product's own heritage test uses the same 1e-5. A real macOS or Windows pair has not been measured yet, and the
+# platform maths libraries are not covered by the compiler experiment: hence provisional.
+PROVISIONAL_CROSS_BUILD_TOLERANCE = 1.0e-5
 
 
 def _sha(b: bytes) -> str:
@@ -106,7 +112,7 @@ def _db(v: float) -> float | None:
     return 20.0 * math.log10(v) if v > 0 else None
 
 
-def compare(ref: pathlib.Path, dirs: list[pathlib.Path]) -> dict:
+def compare(ref: pathlib.Path, dirs: list[pathlib.Path], tolerance: float | None = None) -> dict:
     index, data = load(ref)
     found = {f.stem: f for d in dirs for f in sorted(d.glob("*.wav"))}
     rows, missing = [], sorted(set(index["files"]) - set(found))
@@ -126,16 +132,22 @@ def compare(ref: pathlib.Path, dirs: list[pathlib.Path]) -> dict:
             rms = float(np.sqrt(np.mean(diff ** 2)))
             row.update({"comparable": True, "max_abs_difference": m, "max_abs_difference_db_re_peak": _db(m / rec["peak"]) if rec["peak"] else None,
                         "rms_difference_dbfs": _db(rms), "within_storage_precision": bool(m <= half_step * 1.0000001),
+                        "within_tolerance": (bool(m <= tolerance) if tolerance is not None else None),
                         "first_differing_sample": int(np.argmax(diff.max(axis=1) > half_step * 1.0000001)) if m > half_step * 1.0000001 else None})
         rows.append(row)
     comparable = [r for r in rows if r.get("comparable")]
     return {"purpose": "new renders against the retained reference; measurement only, no verdict",
-            "reference_meta": index["meta"], "storage_half_step": half_step,
+            "reference_meta": index["meta"], "storage_half_step": half_step, "tolerance": tolerance,
+            "tolerance_note": "a difference within the tolerance is consistent with another compiler or processor; "
+                              "it is not proof that nothing changed, and a difference beyond it is a change in the "
+                              "audio, reported with its size, not a verdict",
             "summary": {"reference_files": len(index["files"]), "compared": len(rows), "missing": missing,
                         "extra": sorted(set(found) - set(index["files"])),
                         "bit_identical": sum(r["bit_identical_to_original"] for r in rows),
                         "within_storage_precision": sum(r["within_storage_precision"] for r in comparable),
                         "not_comparable": len(rows) - len(comparable),
+                        "within_tolerance": (sum(bool(r["within_tolerance"]) for r in comparable) if tolerance is not None else None),
+                        "beyond_tolerance": (sorted(r["file"] for r in comparable if not r["within_tolerance"]) if tolerance is not None else None),
                         "largest_difference_db_re_peak": max((r["max_abs_difference_db_re_peak"] for r in comparable
                                                               if r["max_abs_difference_db_re_peak"] is not None), default=None)},
             "files": rows}
@@ -152,6 +164,8 @@ def main() -> int:
     p = sub.add_parser("compare"); p.add_argument("--ref", type=pathlib.Path, required=True)
     p.add_argument("--drums", type=pathlib.Path, required=True); p.add_argument("--player", type=pathlib.Path, required=True)
     p.add_argument("--out", type=pathlib.Path, required=True)
+    p.add_argument("--tolerance", type=float, default=None,
+                   help=f"largest absolute difference treated as a compiler or platform effect (provisional: {PROVISIONAL_CROSS_BUILD_TOLERANCE})")
     a = ap.parse_args()
     if a.cmd == "pack":
         idx = pack(a.drums, a.player, a.out, json.loads(a.meta))
@@ -173,7 +187,7 @@ def main() -> int:
             wavfile.write(a.out / f"{name}.wav", index["files"][name]["fs_hz"], x.astype(np.float32))
         print(f"{len(data)} files written")
         return 0
-    res = compare(a.ref, [a.drums, a.player])
+    res = compare(a.ref, [a.drums, a.player], a.tolerance)
     a.out.write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(res["summary"]))
     return 0

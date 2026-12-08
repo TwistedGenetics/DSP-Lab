@@ -98,3 +98,27 @@ def test_committed_reference_is_intact_and_complete():
     rec = json.loads((ROOT / "results" / "product" / "twisted_tracker" / "2026-12-08" / "retrigger_measurements.json").read_text())
     known = {**rec["baseline_render_sha256"]["drums"], **rec["baseline_render_sha256"]["player"]}
     assert {f"{k}.wav": v["original_float_wav_sha256"] for k, v in idx["files"].items()} == known
+
+
+def test_tolerance_separates_a_rounding_sized_difference_from_a_change(tmp_path):
+    drums, player = _renders(tmp_path)
+    R.pack(drums, player, tmp_path / "ref", {})
+    f = drums / "808_48000_KICK_single.wav"
+    sr, x = wavfile.read(f)
+    y = x.copy()
+    y[100, 0] += np.float32(1.2e-6)                       # the size fused multiply-add was measured to cause
+    wavfile.write(f, sr, y)
+    g = drums / "909_44100_RIDE_single.wav"
+    sr2, x2 = wavfile.read(g)
+    z = x2.copy()
+    z[200, 1] += np.float32(1e-3)                         # a change
+    wavfile.write(g, sr2, z)
+    s = R.compare(tmp_path / "ref", [drums, player], R.PROVISIONAL_CROSS_BUILD_TOLERANCE)["summary"]
+    assert s["within_tolerance"] == 2 and s["beyond_tolerance"] == ["909_44100_RIDE_single"] and s["bit_identical"] == 1
+    # without a tolerance nothing is classed: the fields stay empty rather than defaulting to "same"
+    s0 = R.compare(tmp_path / "ref", [drums, player])["summary"]
+    assert s0["within_tolerance"] is None and s0["beyond_tolerance"] is None
+    # mutation: a tolerance as loose as -40 dBFS would hide the change
+    assert R.compare(tmp_path / "ref", [drums, player], 1e-2)["summary"]["beyond_tolerance"] == []
+    assert R.PROVISIONAL_CROSS_BUILD_TOLERANCE == 1e-5
+
