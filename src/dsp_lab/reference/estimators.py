@@ -1766,3 +1766,400 @@ def detection_probability(n: int, fs: Any, freqs: Sequence[Any], weights: Any, a
         sl = math.sqrt(lam)
         prob = nd.cdf(-zc - sl) + (1.0 - nd.cdf(zc - sl))
     return DetectionProbability(int(line), k, thr, lam, float(prob), mu[rows].copy())
+
+
+# ======================================================================================================= round 5
+# Checkpoint 19 section 8 (M2.6): a phase interval that is valid at low SNR (LIM-104) and the law of a local-probe
+# noise reference for coloured noise (LIM-101). Additions only; nothing above this line is changed.
+__all__ += [
+    "PHASE_CONDITIONAL_SNR_FRACTION", "von_mises_tail", "ConditionalPhaseInterval", "conditional_phase_ci",
+    "calibrated_phase_quantile", "calibrated_phase_coverage", "calibrated_phase_ci",
+    "LocalProbeLaw", "local_probe_law",
+]
+
+# Fraction of alpha = 1 - level that ``conditional_phase_ci`` spends on the lower confidence bound for the SNR; the
+# rest is the von Mises tail. Provisional (a design choice, not derived): a small fraction keeps the high-SNR
+# half-width close to the delta method (z_{1 - 0.9 alpha/2} = 2.005 against 1.960 at level 0.95, coverage -> 0.955)
+# at the price of a later exit from the whole circle (|c_hat|/s > sqrt(-2 ln(0.1 alpha)) = 3.255).
+PHASE_CONDITIONAL_SNR_FRACTION = 0.1
+
+_VM_PANELS = 12          # Gauss-Legendre panels on each side of h
+_VM_CUTOFF = 375.0       # the integrand exp(-2 kappa sin^2(phi/2)) is dropped where it is below exp(-750)
+
+
+def _von_mises_integrals(h: float, kappa: float, npts: int) -> tuple[float, float]:
+    """(int_0^h g, int_h^pi g) for g(phi) = exp(-2 kappa sin^2(phi/2)) = exp(kappa (cos phi - 1)), by composite
+    Gauss-Legendre with ``npts`` nodes on 12 equal panels of [0, min(h, phi_c)] and of [min(h, phi_c), phi_c];
+    phi_c = pi for kappa <= 375, else 2 asin(sqrt(375/kappa)), beyond which g < exp(-750).
+
+    Units: radians. Convention: 0 <= h <= pi, kappa >= 0. Exactness: analytic integrand, panels at most 3.3 standard
+    deviations (1/sqrt(kappa)) wide; the omitted part is at most pi exp(-750) (certified).
+    """
+    phi_c = math.pi if kappa <= _VM_CUTOFF else 2.0 * math.asin(math.sqrt(_VM_CUTOFF / kappa))
+    t, w = np.polynomial.legendre.leggauss(npts)
+    out = []
+    for lo, hi in ((0.0, min(h, phi_c)), (min(h, phi_c), phi_c)):
+        if hi <= lo:
+            out.append(0.0)
+            continue
+        edges = np.linspace(lo, hi, _VM_PANELS + 1)
+        half = 0.5 * (edges[1:] - edges[:-1])
+        phi = half[:, None] * t[None, :] + 0.5 * (edges[1:] + edges[:-1])[:, None]
+        out.append(math.fsum((half[:, None] * w[None, :] * np.exp(-2.0 * kappa * np.sin(0.5 * phi) ** 2)
+                              ).ravel().tolist()))
+    return out[0], out[1]
+
+
+def _von_mises_tail_value(h: float, kappa: float, npts: int = 32) -> float:
+    """P(|phi| > h) for the von Mises law of concentration kappa, from ``_von_mises_integrals`` with npts nodes.
+
+    Units: probability; h in radians. Convention: phi in (-pi, pi], mode 0. Exactness: as ``von_mises_tail``, without
+    the record.
+    """
+    if h <= 0.0:
+        return 1.0
+    if h >= math.pi:
+        return 0.0
+    if kappa == 0.0:
+        return 1.0 - h / math.pi
+    below, above = _von_mises_integrals(h, kappa, npts)
+    return above / (below + above)
+
+
+def von_mises_tail(h: float, kappa: float) -> tuple[float, Any]:
+    """P(|phi| > h) for phi ~ von Mises(0, kappa): density exp(kappa cos phi) / (2 pi I_0(kappa)) on (-pi, pi].
+
+    This is the exact conditional law of the phase error of c_hat = c + s (n_1 + j n_2) given |c_hat| = r s:
+    kappa = r |c| / s (isotropic complex Gaussian noise). Computed as int_h^pi g / int_0^pi g with
+    g = exp(kappa (cos phi - 1)) (no Bessel function, no overflow), Gauss-Legendre with 16, 32, 64 nodes per panel.
+    Non-increasing in h and in kappa (monotone likelihood ratio in cos phi).
+
+    Returns (probability, ConvergenceRecord). Units: probability; h in radians, kappa dimensionless. Convention:
+    0 <= h <= pi (h <= 0 gives 1, h >= pi gives 0); kappa >= 0 (kappa = 0 is the uniform law, 1 - h/pi). Exactness:
+    converged_with_record (analytic integrand, declared 1e-13 absolute) with a certified truncation (relative
+    omitted mass <= pi exp(-750) sqrt(kappa)).
+    """
+    h, kappa = float(h), float(kappa)
+    if not kappa >= 0.0 or math.isinf(kappa):
+        raise ValueError("kappa must be finite and >= 0")
+    if math.isnan(h):
+        raise ValueError("h must be a number")
+    vals = [_von_mises_tail_value(h, kappa, npts) for npts in (16, 32, 64)]
+    rec = _convergence_record("von_mises_tail", "analytic", "points", [16, 32, 64], vals, 1e-13)
+    if not rec.accepted:
+        raise ReferenceNotConverged("REFERENCE_NOT_CONVERGED: " + "; ".join(rec.reasons), rec)
+    rec.reasons.append("phi truncated where exp(kappa (cos phi - 1)) < exp(-750) (certified)")
+    return vals[-1], rec
+
+
+def _von_mises_half_width(kappa: float, tail: float) -> float:
+    """The h in [0, pi] with P(|phi| > h | kappa) = tail (the tail decreases in h), by bisection.
+
+    Units: radians. Convention: 0 < tail < 1. Exactness: bisection to float64 resolution (at most 80 halvings) on the
+    32-node tail (converged to about 1e-15).
+    """
+    lo, hi = 0.0, math.pi
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if mid <= lo or mid >= hi:
+            break
+        if _von_mises_tail_value(mid, kappa) > tail:
+            lo = mid
+        else:
+            hi = mid
+    return hi          # the upper end: tail(hi) <= target, so the rounding is on the conservative side
+
+
+def _snr_lower_bound(r: float, alpha_snr: float) -> float:
+    """One-sided lower confidence bound rho_L(r) for rho = |c|/s from r = |c_hat|/s at level 1 - alpha_snr: 0 when
+    F(r; 0) <= 1 - alpha_snr, else the rho with F(r; rho) = 1 - alpha_snr (F the Rice CDF, decreasing in rho).
+    P(rho_L(R) > rho) = P(F(R; rho) > 1 - alpha_snr) = alpha_snr for every rho.
+
+    Units: dimensionless. Convention: isotropic, s known. Exactness: certified Rice CDF, bisection to 1e-12.
+    """
+    if rice_cdf(r, 0.0, 1.0) <= 1.0 - alpha_snr:
+        return 0.0
+    return _rice_quantile_bound(r, 1.0, 1.0 - alpha_snr)
+
+
+def _conditional_half_width(r: float, alpha_snr: float, alpha_phase: float) -> tuple[float, float, float]:
+    """(half-width, rho_L, kappa_L) of the conditional phase interval at observed r = |c_hat|/s: kappa_L = r rho_L,
+    half-width = the von Mises(kappa_L) quantile with two-sided tail alpha_phase; pi (whole circle) when rho_L = 0.
+
+    Units: radians, dimensionless, dimensionless. Convention: isotropic, s known. Exactness: as its two parts.
+    """
+    rho_l = _snr_lower_bound(r, alpha_snr)
+    if rho_l <= 0.0:
+        return math.pi, 0.0, 0.0
+    kappa = r * rho_l
+    return _von_mises_half_width(kappa, alpha_phase), rho_l, kappa
+
+
+@dataclass(frozen=True)
+class ConditionalPhaseInterval:
+    """A conservative confidence interval for arg c of one interior line, valid at every SNR:
+    [lower, upper] = estimate -/+ half_width (radians, not wrapped); ``full_circle`` when the data do not exclude
+    |c| = 0 at level 1 - alpha_snr (no phase claim).
+
+    Units: radians; ``snr_hat``, ``snr_lower_bound`` and ``kappa`` dimensionless. Convention: cosine phase (C3, C17),
+    arg c = atan2(b, a); s^2 is the mean eigenvalue of the covariance; ``anisotropy`` = lambda_max/lambda_min - 1.
+    Exactness: certified bound (coverage >= level for every true SNR) for an isotropic covariance known exactly;
+    ``valid`` is False when the anisotropy exceeds 1e-3.
+    """
+
+    estimate: float
+    half_width: float
+    lower: float
+    upper: float
+    level: float
+    method: str
+    snr_hat: float
+    snr_lower_bound: float
+    kappa: float
+    alpha_snr: float
+    alpha_phase: float
+    anisotropy: float
+    full_circle: bool
+    valid: bool
+    reason: str
+
+
+def conditional_phase_ci(a_hat: float, b_hat: float, cov_ab: Any, *, level: float = 0.95,
+                         snr_fraction: float = PHASE_CONDITIONAL_SNR_FRACTION) -> ConditionalPhaseInterval:
+    """Confidence interval for arg c, c = a + jb, with coverage >= level at EVERY true SNR (LIM-104), from
+    (a_hat, b_hat) and its 2 x 2 covariance s^2 I (isotropic, known).
+
+    Construction (alpha = 1 - level, alpha_snr = snr_fraction * alpha, alpha_phase = alpha - alpha_snr; r = |c_hat|/s):
+    1. rho_L(r): the one-sided lower confidence bound for rho = |c|/s at level 1 - alpha_snr by inversion of the Rice
+       CDF. If rho_L = 0 the interval is the whole circle.
+    2. Given |c_hat|, the phase error phi = arg c_hat - arg c is exactly von Mises with kappa = r rho. The half-width
+       is the von Mises quantile at kappa_L = r rho_L: P(|phi| > h | kappa_L) = alpha_phase.
+    Proof of coverage: P(miss) <= P(rho_L > rho) + P(|phi| > h, rho_L <= rho). The first term is alpha_snr exactly.
+    On {rho_L <= rho} the true kappa = r rho >= kappa_L and the von Mises tail is non-increasing in kappa, so the
+    conditional miss probability is <= alpha_phase for every r. Hence P(miss) <= alpha for every rho >= 0.
+
+    It is conservative, not exact: an interval with coverage exactly ``level`` for every rho does not exist short of
+    randomisation, because as rho -> 0 the phase carries no information and only the whole circle covers. The
+    coverage tends to 1 - alpha_phase at high SNR (0.955 at the defaults) and is close to 1 at low SNR, where most
+    intervals are the whole circle (always for |c_hat|/s <= sqrt(-2 ln alpha_snr), 3.255 at the defaults). It is
+    WIDER than ``calibrated_phase_ci`` for |c_hat|/s below about 12 and than ``phase_ci(method="projected")`` below
+    about 8, and narrower above: it is the high-SNR choice, not the low-SNR one.
+
+    Units: radians; a, b in amplitude units; cov_ab in amplitude units squared. Convention: C3, C17. Exactness:
+    certified bound (conservative) for an isotropic known covariance; the numerical parts are the certified Rice CDF
+    (bisection 1e-12) and the converged von Mises tail (1e-13), with rounding taken on the conservative side. With
+    an anisotropic covariance the proof does not apply: ``valid`` is False above an anisotropy of 1e-3 and s^2 is
+    then the mean eigenvalue. With s estimated from nu degrees of freedom the coverage error is O(1/nu) and is not
+    certified.
+    """
+    C = np.asarray(cov_ab, dtype=np.float64)
+    if C.shape != (2, 2):
+        raise ValueError("cov_ab must be the 2 x 2 covariance of (a, b) of an interior line")
+    if not 0.0 < level < 1.0:
+        raise ValueError("level must be in (0, 1)")
+    if not 0.0 < snr_fraction < 1.0:
+        raise ValueError("snr_fraction must be in (0, 1)")
+    ev = np.linalg.eigvalsh(0.5 * (C + C.T))
+    if ev[0] <= 0:
+        raise ValueError("cov_ab must be positive definite")
+    aniso = float(ev[1] / ev[0] - 1.0)
+    s = math.sqrt(float(0.5 * (ev[0] + ev[1])))
+    r = math.hypot(a_hat, b_hat) / s
+    est = math.atan2(b_hat, a_hat)
+    alpha = 1.0 - level
+    a_snr = snr_fraction * alpha
+    a_ph = alpha - a_snr
+    hw, rho_l, kappa = _conditional_half_width(r, a_snr, a_ph)
+    valid = aniso <= 1e-3
+    reason = "" if valid else f"anisotropy {aniso:.3g} > 1e-3: the coverage proof needs an isotropic covariance"
+    return ConditionalPhaseInterval(est, hw, est - hw, est + hw, level, "conditional", r, rho_l, kappa, a_snr, a_ph,
+                                    aniso, hw >= math.pi, valid, reason)
+
+
+# ----------------------------------------------------------------------------------------------- calibrated arcsin
+def _calibration_defect(q: float, alpha: float) -> float:
+    """2 Phi(-q) + exp(-q^2/2) - 2 alpha: twice (the miss probability of the arcsin(q/r) interval at rho = 0) minus
+    twice alpha. Decreasing in q.
+
+    Units: probability. Convention: q >= 0. Exactness: exact closed form (erfc, exp).
+    """
+    return math.erfc(q / math.sqrt(2.0)) + math.exp(-0.5 * q * q) - 2.0 * alpha
+
+
+def calibrated_phase_quantile(level: float = 0.95) -> float:
+    """The q with 2 Phi(-q) + exp(-q^2/2) = 2 (1 - level): the multiplier of the calibrated arcsin phase interval
+    arg c_hat +- arcsin(q s/|c_hat|), whose smallest coverage over all true SNRs (reached as rho -> 0) is ``level``.
+
+    Derivation (isotropic, s = 1, true phase 0, c_hat = (rho + n_1) + j n_2): the interval misses iff |n_2| > q, or
+    |n_2| <= q and Re c_hat < -sqrt(q^2 - n_2^2) (the estimate is in the half-plane behind the origin and outside the
+    disk of radius q). The first event has probability 2 Phi(-q) for every rho. The second has probability
+    int_{-q}^{q} phi(y) Phi(-sqrt(q^2 - y^2) - rho) dy, which decreases in rho; at rho = 0 it is half of
+    P(|n_2| <= q, |c_hat| > q) = (exp(-q^2/2) - 2 Phi(-q))/2. Hence sup_rho P(miss) = Phi(-q) + exp(-q^2/2)/2.
+    q = 2.2668 at level 0.95 (delta and arcsin use z = 1.960; the chi^2_2 disk of ``projected`` uses 2.448).
+
+    Units: dimensionless (multiples of s). Convention: isotropic 2 x 2 covariance s^2 I, s known. Exactness: exact
+    equation; bisection to float64 resolution, the returned value on the conservative (larger) side.
+    """
+    if not 0.0 < level < 1.0:
+        raise ValueError("level must be in (0, 1)")
+    alpha = 1.0 - level
+    lo, hi = 0.0, 40.0
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if mid <= lo or mid >= hi:
+            break
+        if _calibration_defect(mid, alpha) > 0.0:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
+def calibrated_phase_coverage(snr: float, level: float = 0.95) -> tuple[float, Any]:
+    """Exact coverage of the calibrated arcsin phase interval as a function of the true SNR rho = |c|/s:
+    1 - 2 Phi(-q) - int_{-q}^{q} phi(y) Phi(-sqrt(q^2 - y^2) - rho) dy, q = ``calibrated_phase_quantile(level)``.
+    Equals ``level`` at rho = 0, increases with rho and tends to 2 Phi(q) - 1 (0.9765 at level 0.95).
+
+    The integral is taken in t with y = q sin t (the integrand is then analytic on [-pi/2, pi/2]), 8 panels,
+    Gauss-Legendre with 16, 32, 64 nodes. Returns (coverage, ConvergenceRecord).
+
+    Units: snr dimensionless. Convention: isotropic, s known; at rho = 0 "coverage" is that of any fixed direction.
+    Exactness: converged_with_record (analytic integrand, declared 1e-13); no truncation.
+    """
+    if snr < 0:
+        raise ValueError("snr must be >= 0")
+    q = calibrated_phase_quantile(level)
+    rho = float(snr)
+    edges = np.linspace(-0.5 * math.pi, 0.5 * math.pi, 9)
+    half = 0.5 * (edges[1:] - edges[:-1])
+    vals = []
+    for npts in (16, 32, 64):
+        t, w = np.polynomial.legendre.leggauss(npts)
+        tt = (half[:, None] * t[None, :] + 0.5 * (edges[1:] + edges[:-1])[:, None]).ravel()
+        ww = (half[:, None] * w[None, :]).ravel()
+        y, root = q * np.sin(tt), q * np.cos(tt)
+        tail = np.array([0.5 * math.erfc((v + rho) / math.sqrt(2.0)) for v in root.tolist()])
+        dens = np.exp(-0.5 * y * y) / math.sqrt(2.0 * math.pi)
+        vals.append(1.0 - math.erfc(q / math.sqrt(2.0)) - math.fsum((ww * dens * tail * root).tolist()))
+    rec = _convergence_record("calibrated_phase_coverage", "analytic", "points", [16, 32, 64], vals, 1e-13)
+    if not rec.accepted:
+        raise ReferenceNotConverged("REFERENCE_NOT_CONVERGED: " + "; ".join(rec.reasons), rec)
+    return min(1.0, max(0.0, vals[-1])), rec
+
+
+def calibrated_phase_ci(a_hat: float, b_hat: float, cov_ab: Any, *, level: float = 0.95) -> PhaseInterval:
+    """Calibrated arcsin confidence interval for arg c, c = a + jb: arg c_hat +- arcsin(q s/|c_hat|), the whole
+    circle when |c_hat| <= q s, with q = ``calibrated_phase_quantile(level)``. Coverage >= level for EVERY true SNR
+    (LIM-104), with equality only in the limit rho -> 0; exact coverage ``calibrated_phase_coverage``.
+
+    It is the narrowest of the intervals of this module that are valid at every SNR for |c_hat|/s below about 12
+    (q = 2.267 against 2.448 for ``projected``; ``conditional_phase_ci`` is narrower above). Its price against the
+    arcsin interval (valid only from rho = 1.02) is a factor of about q/z = 1.16 in width.
+
+    Units: radians; a, b in amplitude units; cov_ab in amplitude units squared. Convention: C3, C17; s^2 is the
+    largest eigenvalue of cov_ab; ``snr_hat`` = |c_hat|/s. Exactness: certified bound (worst case attained, proved
+    in ``calibrated_phase_quantile``) for an isotropic covariance known exactly. ``valid`` is False when the
+    anisotropy lambda_max/lambda_min - 1 exceeds 1e-3 (the proof needs isotropy). With s estimated from nu degrees
+    of freedom the coverage error is O(1/nu) and is not certified.
+    """
+    C = np.asarray(cov_ab, dtype=np.float64)
+    if C.shape != (2, 2):
+        raise ValueError("cov_ab must be the 2 x 2 covariance of (a, b) of an interior line")
+    q = calibrated_phase_quantile(level)
+    ev = np.linalg.eigvalsh(0.5 * (C + C.T))
+    if ev[0] <= 0:
+        raise ValueError("cov_ab must be positive definite")
+    aniso = float(ev[1] / ev[0] - 1.0)
+    snr = math.hypot(a_hat, b_hat) / math.sqrt(float(ev[1]))
+    est = math.atan2(b_hat, a_hat)
+    hw = math.asin(q / snr) if snr > q else math.pi
+    valid = aniso <= 1e-3
+    reason = "" if valid else f"anisotropy {aniso:.3g} > 1e-3: the coverage proof needs an isotropic covariance"
+    return PhaseInterval(est, hw, est - hw, est + hw, level, "calibrated", snr, hw >= math.pi, valid, reason)
+
+
+# ----------------------------------------------------------------------------------------------- local probes
+@dataclass(frozen=True)
+class LocalProbeLaw:
+    """Exact first two moments of the local-probe noise scale g = (1/(2J)) sum_j z_j' G_jj^-1 z_j, where z_j is the
+    WLS estimate of the (a, b) pair of probe frequency j in the joint fit [modelled lines, J probes] of the record
+    itself, and G = B B' is the white-noise covariance structure of that fit (sigma^2 = 1). The procedure reports the
+    line covariance g G_LL (plan M2.6 section 5.5).
+
+    ``mean`` = E[g] and ``variance`` = Var[g] under the given noise autocovariance (no line at the probes);
+    ``satterthwaite_dof`` = 2 mean^2/variance; ``design_dof`` = the same from G alone (what the procedure can compute
+    without knowing the noise; equal to ``satterthwaite_dof`` in white noise); ``nominal_dof`` = 2J;
+    ``covariance_ratio_min``/``max`` = the extreme eigenvalues of (mean G_LL)^-1 Sigma_LL, Sigma = B C B' the true
+    covariance: 1 when the reported covariance is unbiased, above 1 where it is too small;
+    ``line_probe_correlation`` = the largest canonical correlation between the line's coefficients and the probe
+    coefficients under Sigma (0 means g is independent of the line estimate).
+
+    Units: mean in (signal units)^2 (a variance per sample, as sigma^2), variance in (signal units)^4; the rest
+    dimensionless. Convention: stationary Gaussian noise; module conventions. Exactness: exact moments (float64
+    evaluation); the chi^2 law with ``satterthwaite_dof`` is a two-moment approximation.
+    """
+
+    line: int
+    k: int
+    n_probes: int
+    mean: float
+    variance: float
+    satterthwaite_dof: float
+    design_dof: float
+    nominal_dof: int
+    covariance_ratio_min: float
+    covariance_ratio_max: float
+    line_probe_correlation: float
+
+
+def _probe_form(G: np.ndarray, probes: Sequence[Sequence[int]]) -> np.ndarray:
+    """A = blockdiag(G_jj^-1)/(2J) on the probe coordinates (zero elsewhere), so that g = theta' A theta.
+
+    Units: 1/(units of G). Convention: probes are index pairs in layout order. Exactness: float64 2 x 2 inverses.
+    """
+    A = np.zeros_like(G)
+    for idx in probes:
+        A[np.ix_(idx, idx)] = np.linalg.inv(G[np.ix_(idx, idx)]) / (2.0 * len(probes))
+    return A
+
+
+def local_probe_law(n: int, fs: Any, freqs: Sequence[Any], weights: Any, line: int, probe_freqs: Sequence[Any],
+                    autocovariance: Any) -> LocalProbeLaw:
+    """Law of the noise scale estimated from the record itself at probe frequencies near line ``line``, and the
+    calibration of the line covariance g G_LL that the local-probe procedure reports, under a given stationary noise
+    autocovariance (lags 0 .. N-1). It is the tool that says, for a declared worst-case noise colour, whether the
+    procedure may be used or must withhold.
+
+    The model fitted is [freqs, probe_freqs] jointly (the probes are extra regressors, so modelled lines do not leak
+    into them). Probes must be interior frequencies (two coefficients each), distinct from every modelled line.
+    In white noise mean = sigma^2 and both covariance ratios are 1 exactly. Under coloured noise the ratios measure
+    the error of assuming a PSD that is flat across the probe span and across the weighting's main lobe.
+
+    Units: autocovariance in (signal units)^2; frequencies in Hz. Convention: module conventions (C3, midpoint
+    weights); stationary Gaussian noise; no signal at the probe frequencies. Exactness: exact moments; float64
+    evaluation (relative error <= about (N + 8 p kappa(M)) eps, p counting the probe coefficients).
+    """
+    n = _check_n(n)
+    base, probes = list(freqs), list(probe_freqs)
+    if not probes:
+        raise ValueError("at least one probe frequency is required")
+    allf = base + probes
+    L = _line_indices(fs, allf, line)
+    if not 0 <= int(line) < len(base):
+        raise ValueError("line must index a modelled line, not a probe")
+    P = [_line_indices(fs, allf, len(base) + j) for j in range(len(probes))]
+    if any(len(idx) != 2 for idx in P):
+        raise ValueError("probe frequencies must be interior (0 < f < fs/2)")
+    G = wls_covariance(n, fs, allf, weights, 1.0)
+    Sigma = wls_covariance_coloured(n, fs, allf, weights, autocovariance)
+    A = _probe_form(G, P)
+    AS, AG = A @ Sigma, A @ G
+    mean = float(np.trace(AS))
+    var = 2.0 * float(np.sum(AS * AS.T))
+    design = float(np.trace(AG)) ** 2 / float(np.sum(AG * AG.T))
+    GL, SL = G[np.ix_(L, L)], Sigma[np.ix_(L, L)]
+    ev = np.sort(np.linalg.eigvals(np.linalg.solve(mean * GL, SL)).real)
+    flat = [i for idx in P for i in idx]
+    corr = _canonical_correlation(Sigma, L, flat)
+    return LocalProbeLaw(int(line), len(L), len(P), mean, var, 2.0 * mean * mean / var, design, 2 * len(P),
+                         float(ev[0]), float(ev[-1]), corr)

@@ -1975,3 +1975,341 @@ source is claimed for them.
 records script SHA-256 `9e491aeb8f00…` and NumPy 2.5.3, SciPy 1.18.1 and CPython 3.13.18. It is deterministic given
 the seed root and the library versions. Section W reads the committed `round3_windows.json`, whose SHA-256 is recorded
 in the JSON.
+
+## Round 5 (checkpoint 19)
+
+**Authority.** Checkpoint 19 (`docs/governance/reviews/2026-12-02_19_ENGINEERING_DIRECTION_ACCELERATED_PARALLEL_DEVELOPMENT.txt`),
+§8 (M2.6): continue reference development; phase uncertainty, low-SNR validity, coloured-noise reference
+measurements, effective degrees of freedom; preserve the accepted M1 estimator; coordinate shared statistical
+functions with M2.3, M2.4 and M2.5 and avoid duplicate implementations.
+
+**Branch.** `research/m2.6-round5b`, worktree `/home/claude/wt/m2.6-r6`, from commit `bf8bf42`. An earlier attempt at
+this round (worktree `/home/claude/wt/m2.6-r5`) was interrupted by a usage limit with an uncommitted 843-line
+addition to `reference/estimators.py`; see §5.7.
+
+**Status.** Exploratory research, **not pre-registered binding evidence**. Three bounded items: (1) a shared
+statistics catalogue; (2) a phase interval valid at low SNR (LIM-104) with one pre-registered coverage experiment;
+(3) a coloured-noise procedure for a PSD estimated from the record itself. Additions only: every existing signature
+and behaviour of `reference/estimators.py` is unchanged. Nothing under `analysis/` or `runner/` is edited; no
+contract, register or configuration is edited. The M1 estimator is neither modified nor imported.
+
+### 5.1 Files
+
+| File | Kind |
+|---|---|
+| `docs/M2_6_SHARED_STATISTICS_CATALOGUE.md` | new: the map of shared statistical functions (item 1) |
+| `tests/analytic/test_m2_6_shared_statistics.py` | new: 28 agreement tests of duplicate implementations |
+| `src/dsp_lab/reference/estimators.py` | additions (round-5 block at the end of the module; nothing above it changed) |
+| `tests/analytic/test_reference_estimators_round5.py` | new: 36 tests, 5 mutations |
+| `scripts/research/m2_6/round5_phase_coverage.py` → `results/research/m2_6/round5_phase_coverage.json` | experiment E5-P; seed root 3236298130695892696 |
+| `results/research/m2_6/round5_phase_coverage_run1.log` | console output of the single run |
+| `docs/M2_6_IMPLEMENTATION_PLAN.md` | this section, appended |
+
+### 5.2 Reference additions and exactness classes
+
+Conventions are those of the module (C3 cosine phase, C17 time origin, midpoint weights). s is the per-component
+standard deviation of ĉ; ρ = |c|/s; r = |ĉ|/s.
+
+| Public item | Content | Exactness (C10) | Second computation in the tests |
+|---|---|---|---|
+| `calibrated_phase_quantile` | q solving 2Φ(−q) + e^{−q²/2} = 2(1 − level); q = 2.2668 at 0.95 | exact equation; bisection to float64, conservative side | the equation evaluated with `scipy.stats.norm` (10⁻¹⁵) |
+| `calibrated_phase_coverage` | exact coverage of arg ĉ ± arcsin(q/r): 1 − 2Φ(−q) − ∫φ(y)Φ(−√(q² − y²) − ρ)dy, y = q sin t | converged with record (analytic, 10⁻¹³), no truncation | polar double integral of the round-4 definition by `scipy.integrate.quad` (2 × 10⁻⁹); closed form at ρ = 0; the same law with z reproduces the round-4 arcsin value 0.9017 |
+| `calibrated_phase_ci` → `PhaseInterval` (method `calibrated`) | arg ĉ ± arcsin(q s/\|ĉ\|), whole circle for \|ĉ\| ≤ q s; coverage ≥ level at **every** ρ, equality only as ρ → 0 | **certified bound** (worst case attained and proved), isotropic known covariance; `valid` False above anisotropy 10⁻³ | coverage curve on a 0.1 grid (monotone, ≥ level, limit 2Φ(q) − 1 = 0.97660); E5-P |
+| `von_mises_tail` | P(\|φ\| > h) for von Mises(κ): ∫_h^π g/∫_0^π g, g = e^{κ(cos φ − 1)}, 12 + 12 Gauss–Legendre panels, cut where g < e⁻⁷⁵⁰ | converged with record (analytic, 10⁻¹³) plus certified truncation | Bessel Fourier series with `scipy.special.ive` (5 × 10⁻¹³, κ up to 10⁶); `scipy.integrate.quad`; uniform and normal limits |
+| `conditional_phase_ci` → `ConditionalPhaseInterval`; `PHASE_CONDITIONAL_SNR_FRACTION` = 0.1 (provisional design choice) | Rice lower confidence bound ρ_L for the SNR at level 1 − α₁, then the von Mises(r ρ_L) quantile at tail α − α₁; whole circle when ρ_L = 0 | **certified bound** (Bonferroni split plus monotonicity of the von Mises tail in κ), isotropic known covariance | Rice-density quadrature with SciPy's Rice and von Mises laws; defining equations of ρ_L and h against SciPy; E5-P |
+| `local_probe_law` → `LocalProbeLaw` | exact mean, variance and Satterthwaite dof of the record-internal noise scale ĝ (§5.5), the design-only dof, the calibration ratio of the reported line covariance ĝG_LL against the true BCBᵀ, and the line–probe canonical correlation, for a given noise autocovariance | exact moments (float64); ν two-moment | brute-force N × N matrices with `scipy.linalg.toeplitz` (10⁻¹⁰); white case exactly unbiased; orthogonal rectangular case ν = 2J |
+
+**Derivations used.**
+- *Calibrated arcsin.* With true phase 0 and ĉ = (ρ + n₁) + jn₂, the interval arg ĉ ± arcsin(q/r) (whole circle for
+  r ≤ q) covers iff |n₂| ≤ q and not (Re ĉ < −√(q² − n₂²)). The first event does not depend on ρ. The second has
+  probability ∫_{−q}^{q} φ(y)Φ(−√(q² − y²) − ρ)dy, decreasing in ρ; at ρ = 0 it is ½P(|n₂| ≤ q, r > q) =
+  ½(e^{−q²/2} − 2Φ(−q)). So sup_ρ P(miss) = Φ(−q) + ½e^{−q²/2}, reached as ρ → 0; q is chosen to make it 1 − level.
+  With q = z the same formula gives the round-4 arcsin value 0.9017 at ρ = 0 (checked).
+- *Conditional.* The joint density of (r, φ) is ∝ r exp(−(r² + ρ² − 2rρ cos φ)/2), so φ | r is von Mises(rρ)
+  exactly. P(miss) ≤ P(ρ_L > ρ) + P(|φ| > h, ρ_L ≤ ρ) ≤ α₁ + α₂, because P(ρ_L(R) > ρ) = P(F(R; ρ) > 1 − α₁) = α₁ and,
+  on ρ_L ≤ ρ, the von Mises tail at κ = rρ is no larger than at κ_L = rρ_L (monotone likelihood ratio in cos φ;
+  checked numerically on a grid of 61 κ values).
+- *An exact interval is not practical.* A non-randomised interval with coverage exactly 0.95 for every ρ > 0 cannot
+  exist with a useful width: as ρ → 0 the phase error is uniform and coverage is the expected width over 2π. Both new
+  intervals are therefore certified conservative, and stated so.
+
+### 5.3 Pre-registration of the phase-interval coverage experiment E5-P (written and committed before the reference function, its tests and the script)
+
+**Question.** At SNR ρ = |c|/s ∈ {1.5, 2, 3, 4, 5.5, 8}, what is the coverage of (a) the existing delta-method phase
+interval and (b) the new conditional phase interval `conditional_phase_ci` (§5.4), nominal level 0.95?
+
+**Design.**
+- Model: ĉ = ρe^{jψ} + (n₁ + jn₂), n₁, n₂ independent N(0, 1) (s = 1, isotropic, covariance known and passed to the
+  functions as the identity). ψ = 0.7 rad for every trial (both intervals are rotation-equivariant, so ψ does not
+  matter; it is fixed and non-zero to avoid a coincidence with the wrap point).
+- T = 4000 independent trials per SNR; the same draws are used for both intervals. A trial covers when the wrapped
+  error |wrap(arg ĉ − ψ)| is ≤ the half-width (a full-circle interval always covers).
+- (a) `phase_ci(method="delta")`; (b) `conditional_phase_ci` with its default split (the fraction 0.1 of α given to
+  the SNR bound). The `arcsin` and `projected` intervals are evaluated on the same draws **for context only** (no
+  rule).
+- Predictions, computed in the script before any random number is drawn:
+  (a) `phase_interval_coverage(ρ, 0.95, "delta")` (round 4, converged with record);
+  (b) one-dimensional quadrature over r = |ĉ| of the Rice density times the von Mises probability
+  P(|φ| ≤ h(r) | κ = rρ), where h(r) is the half-width returned by the reference function at that r; the Rice density
+  and the von Mises probability are taken from SciPy (`scipy.special.i0e`, `scipy.stats.vonmises`), a computation
+  distinct from the reference function's own quadrature.
+- Seed root: **3236298130695892696** = int(SHA-256(label)[:16 hex], 16) mod 2⁶³, label "DSP-LAB M2.6 research round
+  5b phase-interval coverage at low SNR (checkpoint 19; exploratory, not pre-registered evidence)". Streams:
+  SeedSequence(root, spawn_key = (2, i)) for SNR index i = 0 … 5. The script asserts that the root is not in the
+  spent or reserved lists of `docs/MATHEMATICAL_CONTRACTS.md` (rounds 2–5) and of the two pre-registrations.
+- Size: T = 4000 gives a Monte Carlo standard error of 0.0034 at 0.95. It is chosen for the run-time limit (the
+  reference function is scalar, about 3 ms per interval), not for power: the experiment cannot separate 0.945 from
+  0.95 by Monte Carlo alone, which is why P1 and P4 rest on the deterministic predictions and P2 and P3 check those
+  predictions against the simulated procedure.
+
+**Acceptance rules** (family-wise level 0.05; Clopper–Pearson intervals; all four must hold for PASS):
+- **P1 (validity, deterministic).** The predicted coverage of the conditional interval is ≥ 0.95 at each of the six
+  SNRs.
+- **P2 (validity, simulated).** At each of the six SNRs, the one-sided Clopper–Pearson upper bound at level
+  1 − 0.05/6 of the observed conditional coverage is ≥ 0.95 (the data do not reject "coverage ≥ 0.95").
+- **P3 (prediction agrees with simulation).** For each of the 12 cells (6 SNRs × 2 intervals), the two-sided
+  Clopper–Pearson interval at level 1 − 0.05/12 of the observed coverage contains the predicted coverage.
+- **P4 (the documented defect is reproduced).** The predicted delta-method coverage is < 0.945 at ρ = 1.5, 2, 3 and 4
+  and within 0.95 ± 0.005 at ρ = 5.5 and 8 (the LIM-104 statement: valid from 5.44).
+
+**Reported without a rule** (descriptive): the fraction of full-circle intervals, the mean half-width of each
+interval, and the over-coverage of the conditional interval (it is conservative by construction; how conservative is
+a result, not a criterion). No threshold for "useful" is set, because none can be derived.
+
+**Discipline.** The script is run once on a clean committed tree; the result is committed as it comes out, including
+a failure. Any later analysis is labelled post hoc. The rule above is not changed after the reference function
+exists.
+
+**Amendment 1 to E5-P (committed before the script exists and before any coverage of a new interval was computed).**
+*What was seen.* After `conditional_phase_ci` was written, its half-widths (deterministic; no coverage, no random
+number) were printed next to the existing `projected` interval for |ĉ|/s = 2.5 … 30. The conditional interval is the
+whole circle up to 3.255 and **wider than `projected` for every |ĉ|/s below about 8** (0.986 against 0.659 rad at 4;
+0.457 against 0.420 at 6), narrower above (0.2345 against 0.2473 at 10). It therefore does not serve the LIM-104
+range (SNR 3 to 5.5) better than the interval that already exists. *What is added.* A second new interval,
+`calibrated_phase_ci`: arg ĉ ± arcsin(q s/|ĉ|) (whole circle for |ĉ| ≤ q s) with q the root of
+2Φ(−q) + exp(−q²/2) = 2(1 − level) (q ≈ 2.265 at 0.95), derived so that the worst-case coverage, at ρ → 0, equals the
+level (§5.4). *What is not changed.* Rules P1–P4 above, their levels and the design; the conditional interval is
+evaluated exactly as registered, with its default fraction 0.1, whatever the outcome.
+
+Additional rules for the calibrated interval (its own family, level 0.05; same draws):
+- **C1 (validity, deterministic).** Its predicted coverage is ≥ 0.95 at each of the six SNRs. Prediction: the
+  one-dimensional closed form coverage(ρ) = 2Φ(q) − 1 − ∫_{−q}^{q} φ(y) Φ(−√(q² − y²) − ρ) dy evaluated with
+  `scipy.integrate.quad` and `scipy.stats.norm` (distinct from the module's own quadrature).
+- **C2 (validity, simulated).** At each SNR the one-sided Clopper–Pearson upper bound at level 1 − 0.05/6 of the
+  observed coverage is ≥ 0.95.
+- **C3 (prediction agrees with simulation).** At each SNR the two-sided Clopper–Pearson interval at level 1 − 0.05/6
+  contains the predicted coverage.
+The verdicts for the conditional interval (P1–P4) and for the calibrated interval (C1–C3) are reported separately.
+
+### 5.4 Result of E5-P (single run; `results/research/m2_6/round5_phase_coverage.json`, produced at `74ab2bb`, tree clean)
+
+**Verdicts, as registered.** Conditional interval and delta defect: **P1 PASS, P2 PASS, P3 PASS, P4 PASS**.
+Calibrated interval: **C1 PASS, C2 PASS, C3 PASS**. Nothing failed; nothing was re-run.
+
+T = 4000 per SNR (Monte Carlo SE ≤ 0.005); "pred." is the deterministic prediction; "full" is the fraction of
+whole-circle intervals; "hw" the mean half-width in radians (whole circle counted as π).
+
+| ρ | delta: pred. / observed | arcsin (context): observed / hw | **calibrated**: pred. / observed / full / hw | projected (context): observed / full / hw | **conditional**: pred. / observed / full / hw |
+|---|---|---|---|---|---|
+| 1.5 | **0.8822** / 0.8838 | 0.9467 / 2.11 | 0.9760 / 0.9775 / 0.66 / 2.42 | 0.9860 / 0.73 / 2.58 | 0.9993 / 0.9995 / 0.93 / 3.04 |
+| 2 | **0.9111** / 0.9093 | 0.9460 / 1.72 | 0.9765 / 0.9765 / 0.51 / 2.05 | 0.9838 / 0.58 / 2.23 | 0.9989 / 0.9988 / 0.86 / 2.92 |
+| 3 | **0.9334** / 0.9347 | 0.9507 / 0.93 | 0.9766 / 0.9805 / 0.18 / 1.19 | 0.9855 / 0.23 / 1.35 | 0.9978 / 0.9975 / 0.53 / 2.27 |
+| 4 | **0.9408** / 0.9435 | 0.9505 / 0.56 | 0.9766 / 0.9765 / 0.03 / 0.68 | 0.9838 / 0.04 / 0.76 | 0.9957 / 0.9958 / 0.19 / 1.38 |
+| 5.5 | 0.9451 / 0.9415 | 0.9473 / 0.38 | 0.9766 / 0.9778 / 0.00 / 0.44 | 0.9878 / 0.00 / 0.48 | 0.9914 / 0.9912 / 0.01 / 0.60 |
+| 8 | 0.9477 / 0.9463 | 0.9500 / 0.25 | 0.9766 / 0.9768 / 0.00 / 0.29 | 0.9870 / 0.00 / 0.31 | 0.9841 / 0.9835 / 0.00 / 0.31 |
+
+- **P3/C3.** All 18 Clopper–Pearson intervals contain their prediction (for example delta at ρ = 3: [0.9228, 0.9454]
+  against 0.9334; conditional at ρ = 8: [0.9769, 0.9887] against 0.9841). The conditional quadrature differs between
+  48 and 96 nodes by at most 2 × 10⁻⁸.
+- **P2/C2.** The one-sided upper bounds are 0.988–1.000 (conditional) and 0.982–0.985 (calibrated), all ≥ 0.95.
+- **P4.** The delta interval's predicted coverage is 0.882, 0.911, 0.933, 0.941 at ρ = 1.5–4 and 0.9451, 0.9477 at
+  5.5 and 8: the LIM-104 statement is reproduced.
+
+**What the result means (interpretation; the first three points follow from the table, the last is post hoc).**
+1. Both new intervals are valid at every SNR tested, as proved. Neither is exact: the calibrated interval covers
+   0.976–0.977 for ρ ≥ 1.5 (its 0.95 is attained only as ρ → 0), the conditional interval 0.984–0.9995.
+2. **The calibrated arcsin interval is the better answer to LIM-104.** Among the intervals valid at every SNR it is
+   the narrowest at every SNR tested up to 5.5 (mean half-width 0.68 against 0.76 projected and 1.38 conditional at
+   ρ = 4), and it costs a factor q/z = 1.157 in width against the arcsin interval.
+3. **The conditional interval did not meet its purpose in the LIM-104 range.** It is the whole circle in 53 % of
+   trials at ρ = 3 and 19 % at ρ = 4, and it only matches `projected` at ρ = 8 (0.314 against 0.314). It is narrower
+   than the calibrated interval only for |ĉ|/s above about 12 (deterministic half-widths: 0.1473 against 0.1517 at
+   15). It stays in the module as the high-SNR all-SNR-valid interval; it is **not** recommended for LIM-104.
+4. *Post hoc (not registered):* the round-4 `arcsin` interval is not valid at every SNR (0.9017 at ρ = 0), but at
+   the SNRs tested here it is within Monte Carlo error of 0.95 and is the narrowest. The choice between "arcsin with
+   a validity floor at ρ̂ ≥ 1.1" and "calibrated, no floor" is a policy question (CQ-25), not a mathematical one.
+
+**Limits of the evidence.** Isotropic covariance known exactly; s estimated from ν degrees of freedom is not covered
+(error O(1/ν), not certified); anisotropic blocks are flagged invalid, not handled; six SNRs, one level (0.95).
+
+### 5.5 Coloured-noise procedure when the PSD near the line is estimated from the record itself (item 3)
+
+**Status.** A written procedure with its derivation and a reference function for its law (`local_probe_law`, exact
+moments, tested against brute force). **No Monte Carlo coverage experiment was run and no acceptance rule was
+registered for the procedure**: its end-to-end coverage (t_ν and F(2, ν) intervals with the estimated scale, the
+withholding tests' size and power) is not yet evidence. The deterministic table below is descriptive.
+
+**Setting.** One record of N samples: modelled lines plus stationary Gaussian noise of unknown PSD S(ν); no
+noise-only capture (otherwise use the segment reference, R2 of §4.5). Target: the covariance block of line L,
+Σ_LL = (BCBᵀ)_LL.
+
+**Procedure LP (local probes).**
+1. *Probe frequencies.* J = 2m interior frequencies g_j = f_L ± (g + iΔ)·fs/N, i = 0 … m − 1, in symmetric pairs,
+   with guard g = 4 bins and step Δ = 3 bins for hann weights (the hann spectral window makes estimates 3 or more
+   bins apart uncorrelated on the bin grid; g = 4 is the round-4 distance at which the PSD rule holds to 1.5 %).
+   A pair is dropped (both members) if either member is within 4 bins of 0 or fs/2, or within g bins of any other
+   modelled line. m ≤ 8 in the table below.
+2. *Joint fit.* Refit the record with the model [modelled lines, probes] and the measurement's own weights. The
+   probes are regressors, so modelled lines do not leak into them, and the line estimate reported is the one from
+   this joint fit (its white-structure block G_LL = (BBᵀ)_LL changes by the line–probe correlation, ≤ 2.5 × 10⁻⁵ in
+   the table).
+3. *What is estimated.* The local noise scale ĝ = (1/(2J)) Σ_j z_jᵀ G_jj⁻¹ z_j, with z_j the probe's (a, b) estimate.
+   In white noise E ĝ = σ² exactly. If S is constant over the probe span and across the main lobe,
+   z_j ~ N(0, S·G_jj) and ĝ estimates the level S(f_L) expressed as a variance per sample.
+4. *Reported covariance.* Ĉov(θ̂_L) = ĝ·G_LL.
+5. *Effective degrees of freedom.* ν = (tr AG_PP)²/tr((AG_PP)²), A = blockdiag(G_jj⁻¹)/(2J): the Satterthwaite dof
+   of ĝ computed from the design alone (`LocalProbeLaw.design_dof`). ν = 2J when the probes are mutually
+   uncorrelated (hann, Δ = 3: 32.00 of 32); it falls when they are not (probes 1 bin apart: below 0.8 × 2J, tested).
+   The interval is θ̂ ± t_ν·√(ĝG) and the detection statistic θ̂_LᵀĜov⁻¹θ̂_L/2 ~ F(2, ν). Their exactness needs
+   ĝ independent of θ̂_L (line–probe canonical correlation 0; reported) and the flat-PSD condition.
+6. *Withholding tests on the record* (each a two-sided F test at level α_c; α_c = 0.001 is the gate's existing
+   `COLOUR_ALPHA`, **provisional** here):
+   - *slope:* ĝ(upper probes)/ĝ(lower probes) ~ F(J, J);
+   - *curvature:* ĝ(inner half of the pairs)/ĝ(outer half) ~ F(J, J);
+   - *contamination:* max_j z_jᵀG_jj⁻¹z_j/(2ĝ_{−j}) against F(2, 2J − 2) at α_c/J (a probe that is itself a line).
+   A symmetric layout cancels a linear PSD slope to first order in E ĝ, so the slope test protects the dof and the
+   chi-square law rather than the mean; curvature biases the mean and is what the second test is for.
+
+**The procedure must withhold** (report estimates as observations, no interval, no detection, no non-detection; and
+withheld is never absence) when any of these holds:
+1. fewer than 4 symmetric probe pairs survive step 1 (ν < 16, the K ≥ 8 rule of R2 expressed in dof); with
+   16 ≤ ν < 50 the result is at most *approximate* (the gate's `MIN_NOISE_DOF` = 50);
+2. the line is within 4 + g bins of 0 or fs/2 (no lower or upper probes), or the weights are rectangular (R2: the PSD
+   rule fails by up to 35 % at N = 256);
+3. any of the three tests of step 6 rejects;
+4. the line–probe canonical correlation of the joint design exceeds 0.05, or the joint design fails the existing
+   rank and condition checks, or N − 2p′ < 50 with p′ counting the probe coefficients (R3/R4);
+5. the declared worst-case noise colour for the device class gives, by `local_probe_law`, a calibration ratio
+   outside a stated tolerance. No tolerance is proposed here: it must be derived from the interval's allowed
+   coverage error (CQ-26).
+Stationarity within the record cannot be tested in the frequency domain from one record; it is an assumption, stated
+in the result (C8).
+
+**Derivation.** θ̂ = Bx for the joint model, so the probe vector z = B_P e ~ N(0, Σ_PP), Σ = BCBᵀ, when no signal is
+present at the probes. ĝ = zᵀAz is a Gaussian quadratic form: E ĝ = tr(AΣ_PP), Var ĝ = 2 tr((AΣ_PP)²),
+ν = 2E²/Var (`LocalProbeLaw.satterthwaite_dof`). The reported covariance is unbiased iff E ĝ·G_LL = Σ_LL; the
+eigenvalues of (E ĝ·G_LL)⁻¹Σ_LL (`covariance_ratio_min`, `_max`) measure the error exactly for any declared C. With
+C = σ²I: Σ = σ²G, A Σ_PP has trace σ², so E ĝ = σ² and the ratio is 1 (tested to 10⁻¹⁰).
+
+**What the exact law shows** (`results/research/m2_6/round5_local_probe_table.json`, deterministic, produced at
+`000b2d1`; hann, AR(1), 8 pairs unless stated; ratio = true/reported covariance, 1 is unbiased, below 1 the reported
+interval is too wide):
+
+| N | line (bins) | φ = 0 | 0.5 | 0.9 | 0.99 | −0.5 |
+|---|---|---|---|---|---|---|
+| 256 | 8.37 | withheld (1 pair) | withheld | withheld | withheld | withheld |
+| 256 | 34.23 | 1.0000 (ν 32.0) | 0.875 (26.4) | **0.431 (12.9)** | **0.395 (11.7)** | 0.950 (31.2) |
+| 256 | 104.96 (6 pairs) | 1.0000 (24.0) | 0.975 (23.8) | 0.970 (23.8) | 0.970 (23.8) | 0.960 (21.4) |
+| 4096 | 34.23 | 1.0000 (32.0) | 1.0012 (32.0) | 1.011 (31.1) | **0.457 (13.8)** | 0.9999 (32.0) |
+| 4096 | 104.96 | 1.0000 (32.0) | 1.0009 (32.0) | 0.971 (30.6) | 0.931 (29.2) | 0.9999 (32.0) |
+
+- The line–probe canonical correlation is ≤ 2.5 × 10⁻⁵ in every case: with g = 4 and hann the independence
+  condition is not the limiting one.
+- The flat-PSD assumption is the limiting one. Where the PSD changes by a large factor across the ±25-bin span
+  (N = 256 with φ ≥ 0.9; N = 4096 with φ = 0.99, at 34 bins) the reported covariance is too large by a factor of up
+  to 2.5 and the true dof fall to 12–14 of 32. This is the case the curvature and slope tests must reject; **their
+  power in these cases has not been measured**.
+- The error can be anti-conservative, though small in these cases (ratio 1.011: standard deviation under-stated by
+  0.55 %, N = 4096, φ = 0.9).
+- A longer record helps in proportion: the same line and layout at N = 4096 are within 1.2 % for φ ≤ 0.9.
+
+**Comparison with what exists.** `runner/line_gate.py: colour_test` tests a *separate noise reference* for local
+colour and withholds; LP estimates the local level *from the record*, at the measurement's own resolution, and so
+applies when no reference exists. The segment reference (R2) remains preferable when a noise-only capture exists: it
+needs no flatness assumption.
+
+### 5.6 Seed root
+
+**3236298130695892696** = int(SHA-256(label)[:16 hex], 16) mod 2⁶³, label "DSP-LAB M2.6 research round 5b
+phase-interval coverage at low SNR (checkpoint 19; exploratory, not pre-registered evidence)".
+- **Checked** (asserted in the script) against the 32 spent or fixture roots of `docs/MATHEMATICAL_CONTRACTS.md`
+  (rounds 2–5, including 6720007954351585845, 6578885290113052349, 7532007681253041688, 4369278130279365780,
+  4946591704028248134, 1058174003571135471) and the 18 reserved roots (5 M2.4, 12 M2.5, the M2.4 development root
+  7837581508907984706).
+- **Streams:** SeedSequence(root, spawn_key = (2, i)), i = 0 … 5. The tests of this round use no random numbers.
+- The root is **spent** by this round. The local-probe table is deterministic and uses no root. A second label was
+  derived for a local-probe Monte Carlo that was **not run** (6243691988499733736, label "DSP-LAB M2.6 research
+  round 5b local-probe coloured-noise covariance (checkpoint 19; exploratory, not pre-registered evidence)"); it is
+  **unused** and may be reserved for that experiment.
+
+### 5.7 Failed or repeated work (this round)
+
+1. **Interrupted earlier attempt.** The worktree `/home/claude/wt/m2.6-r5` holds an uncommitted 843-line addition to
+   `reference/estimators.py` (SciPy-free beta, F, t, binomial, Clopper–Pearson, noncentral F, detection limit,
+   criterion power, segment-reference helpers). It has no tests. It was read, **not reused and not committed**: its
+   scope (a second implementation of the SciPy distributions) is the opposite of this round's first item, and is
+   recorded as gap G1 of the catalogue for a decision.
+2. **The conditional interval missed its purpose.** It was designed first, pre-registered as the new interval, and
+   then found (deterministic half-widths, before any coverage) to be wider than the existing `projected` interval
+   below |ĉ|/s ≈ 8. Amendment 1 added the calibrated arcsin interval before the script existed. The conditional
+   interval was evaluated as registered and passed its validity rules; it is recorded as valid and not recommended.
+3. **Run time over the limit.** E5-P took **376 s**, against the "few seconds to two minutes" limit and my estimate
+   of about 75 s (3 ms per conditional interval measured alone; about 25 ms observed with four sessions on two
+   CPUs, and the delta, arcsin and projected intervals were also evaluated per trial). The run was not interrupted
+   or repeated.
+4. **A wrong constant in committed text.** Amendment 1 says q ≈ 2.265; the computed value is 2.2668. The
+   pre-registration text is left as committed; the module, tests and §5.2 use 2.2668. No rule depends on the digit.
+5. **Tests corrected before their first commit.**
+   - Two-sided Clopper–Pearson copies are not bit-identical (round 2 hard-codes 0.025; the others compute
+     (1 − 0.95)/2 = 0.025000000000000022): the check is 10⁻¹² relative.
+   - `_GL_X, _GL_W` in the M2.4 script are a tuple assignment that the AST loader does not pick up; the nodes are
+     passed in.
+   - A boundary test assumed a half-width near π(1 − α₂) at 0.1 % above the exit radius; ρ_L grows like √(r − r₀), so
+     the test uses 10⁻⁷.
+   - **A mutation that coverage does not expose:** replacing ρ_L by the plug-in r leaves the coverage at ρ = 4 above
+     0.95 (the whole circle below 3.255 hides it). The mutation test checks the defining equation of ρ_L instead.
+     Whether the plug-in interval is valid everywhere was not investigated.
+   - A contrived fourth phase mutation (patching the public coverage function) was removed.
+6. **Catalogue reads at the base commit.** `runner/line_gate.py` is being changed by another agent; the catalogue
+   and test D6/D9 describe it at `bf8bf42` and may need a re-run after that work is merged.
+
+**Measured times:** new tests 2.8 s (28) and 6.1 s (36); E5-P 376 s; local-probe table 2 s.
+
+### 5.8 Questions for the integration authority (no contract edited)
+
+| ID | Contract | Question or proposal |
+|---|---|---|
+| CQ-24 | C13, catalogue R-1, R-2, R-6 | Adopt `docs/M2_6_SHARED_STATISTICS_CATALOGUE.md` as the map of shared statistics. Decide (a) one shared Clopper–Pearson/binomial-band helper for new scripts (eleven copies exist, three argument conventions); (b) whether a SciPy-free F / t / noncentral-F / binomial reference is required (gap G1; an unreviewed draft exists in the interrupted worktree) |
+| CQ-25 | C19, LIM-104, CQ-20 | Phase interval for a later `lines.py` revision: **calibrated arcsin** (valid at every SNR, no floor, coverage 0.95–0.977, width × 1.157) or **arcsin with a floor at ρ̂ ≥ 1.1** (near-nominal, not valid below). Recommendation: calibrated for any phase *claim*; the gate continues to claim no phase interval until then |
+| CQ-26 | C6, C20, LIM-101 | Procedure LP (§5.5) for records without a noise reference: authorise a pre-registered coverage and power experiment (seed label in §5.6) before any production use, and fix the tolerance on the calibration ratio from the allowed coverage error. Until then the gate's present behaviour (withhold) stands |
+| CQ-27 | C10 | `calibrated_phase_ci` and `conditional_phase_ci` are "certified bound" by a proof, not by an a-priori numerical bound in a `ConvergenceRecord`; their numerical parts carry records. Confirm that a proved inequality stated in the docstring is an acceptable form of the class (relates to CQ-23) |
+| CQ-28 | LIM-104 | With s estimated from ν dof, none of the phase intervals is certified. Proposed next step: the calibrated quantile for the t-type case (q depends on ν), derived the same way |
+
+**Literature.** Mardia and Jupp (2000), *Directional Statistics* (von Mises law, its Fourier series); Rice (1944);
+Fieller (1954) for the perpendicular-component argument that underlies the arcsin family. Not re-verified online in
+this round. The calibrated quantile equation, the conditional construction and the local-probe moments were derived
+here and verified numerically; no literature source is claimed for them.
+
+### 5.9 Verification record (round 5)
+
+**Base commit.** `bf8bf42`.
+
+**Commits.**
+- `c615930`: catalogue and agreement tests (item 1);
+- `93595d7`: pre-registration of E5-P; `52332c9`: amendment 1 (and the conditional-interval draft);
+- `f683a64`: phase intervals and tests (item 2); `74ab2bb`: E5-P script; `0ecbb78`: E5-P result;
+- `6d0beab`: `local_probe_law` and tests (item 3); `000b2d1`: plan §5.1–5.2 and the table script;
+- the commit adding the table result and §5.4–5.9.
+
+**Commands.**
+- `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q
+  tests/analytic/test_m2_6_shared_statistics.py tests/analytic/test_reference_estimators_round5.py
+  tests/analytic/test_reference_estimators.py tests/analytic/test_reference_estimators_round4.py
+  tests/integration/test_lines_reference_m2_6.py tests/analytic/test_reference_independence.py` (result in the final
+  report of the round; the full suite was not run);
+- `OMP_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_6/round5_phase_coverage.py` (376 s);
+- `… scripts/research/m2_6/round5_local_probe_table.py` (2 s).
+
+**Result provenance.** Both JSON files record `git_head`, `worktree_clean` true, the script SHA-256, NumPy 2.5.3,
+SciPy 1.18.1 and CPython 3.13. `round5_phase_coverage.json` is deterministic given the seed root and the library
+versions. No lab case was added or changed, so `validate-lab` was not run.

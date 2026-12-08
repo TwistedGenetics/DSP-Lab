@@ -1,0 +1,24 @@
+E5-P phase-interval coverage; seed root 3236298130695892696; T = 4000 per SNR
+  predicted rho=1.5: delta 0.88224  conditional 0.99925 (48/96 diff 1.2e-13)  calibrated 0.97599
+  predicted rho=2.0: delta 0.91105  conditional 0.99894 (48/96 diff 3.3e-14)  calibrated 0.97647
+  predicted rho=3.0: delta 0.93336  conditional 0.99775 (48/96 diff 6.6e-15)  calibrated 0.97659
+  predicted rho=4.0: delta 0.94075  conditional 0.99571 (48/96 diff 3.6e-15)  calibrated 0.97660
+  predicted rho=5.5: delta 0.94512  conditional 0.99143 (48/96 diff 6.0e-11)  calibrated 0.97660
+  predicted rho=8.0: delta 0.94770  conditional 0.98406 (48/96 diff 2.0e-08)  calibrated 0.97660
+  predictions in 23.4 s
+  rho=1.5: delta 0.8838  conditional 0.9995  calibrated 0.9775  arcsin 0.9467  projected 0.9860   (30.1 s)
+  rho=2.0: delta 0.9093  conditional 0.9988  calibrated 0.9765  arcsin 0.9460  projected 0.9838   (44.3 s)
+  rho=3.0: delta 0.9347  conditional 0.9975  calibrated 0.9805  arcsin 0.9507  projected 0.9855   (92.7 s)
+  rho=4.0: delta 0.9435  conditional 0.9958  calibrated 0.9765  arcsin 0.9505  projected 0.9838   (171.5 s)
+  rho=5.5: delta 0.9415  conditional 0.9912  calibrated 0.9778  arcsin 0.9473  projected 0.9878   (270.4 s)
+  rho=8.0: delta 0.9463  conditional 0.9835  calibrated 0.9768  arcsin 0.9500  projected 0.9870   (375.8 s)
+  P1: True
+  P2: True
+  P3: True
+  P4: True
+  C1: True
+  C2: True
+  C3: True
+  conditional_interval_P1_to_P4: PASS
+  calibrated_interval_C1_to_C3: PASS
+wrote /home/claude/wt/m2.6-r6/results/research/m2_6/round5_phase_coverage.json in 375.8 s
