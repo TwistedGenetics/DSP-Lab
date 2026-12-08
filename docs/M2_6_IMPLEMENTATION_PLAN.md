@@ -2761,3 +2761,60 @@ Later analysis is labelled post hoc. Nothing above changes after the script exis
 **Limits stated in advance.** The model of the proof only: an independent χ²_ν scale and an isotropic block. A
 Satterthwaite ν, a residual-based scale with hann weights and an anisotropic block are not tested here (the gate
 populations of E-G2, `docs/M2_3_GATE_REVISION_2_VALIDATION.md`, use the production estimator instead).
+
+### 7.2 Result of E6-T2 (single run; `results/research/m2_6/round7_phase_estimated_scale_grid.json`, produced at `0d26c31`, tree clean)
+
+**Verdicts, as registered: U1 PASS, U2 PASS. Overall: PASS.** Nothing failed; nothing was re-run. T = 10 000 was
+kept (pilot of 200 trials per cell on the throwaway root: extrapolated 12.7 s; the run took 18.656 s). k_min = 9432.
+
+Observed coverage of the estimated-scale interval (covering count / 10 000), every cell:
+
+| ν \ ρ | 0 | 0.5 | 1 | 2 | 3 | 4 | 5.5 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| 4 | 0.9525 | 0.9611 | 0.9694 | 0.9718 | 0.9739 | 0.9732 | 0.9718 | 0.9711 |
+| 8 | 0.9475 | 0.9605 | 0.9713 | 0.9738 | 0.9714 | 0.9738 | 0.9735 | 0.9735 |
+| 16 | 0.9516 | 0.9681 | 0.9714 | 0.9735 | 0.9736 | 0.9770 | 0.9761 | 0.9742 |
+| 32 | 0.9498 | 0.9649 | 0.9727 | 0.9754 | 0.9743 | 0.9769 | 0.9751 | 0.9755 |
+| 50 | 0.9501 | 0.9700 | 0.9725 | 0.9771 | 0.9788 | 0.9769 | 0.9749 | 0.9766 |
+| 100 | 0.9494 | 0.9650 | 0.9754 | 0.9730 | 0.9759 | 0.9770 | 0.9755 | 0.9780 |
+
+- **U1.** The smallest covering count is 9475 (ν = 8, ρ = 0), above k_min = 9432. At ρ = 0, where the proved
+  coverage is exactly 0.95, the six cells give 0.9475 to 0.9525.
+- **U2.** The predicted coverage is 0.9500 at ρ = 0 in every row and 0.9627 to 0.9763 for ρ ≥ 0.5; the reference's
+  own coverage function agrees with the script's SciPy prediction to the five digits printed.
+- **Reported, not judged.** All 48 Clopper–Pearson intervals contain the prediction. Comparison intervals on the
+  same draws (no rule; listed as they came):
+
+| ν | known-scale q = 2.2668 with ŝ: ρ = 0 / 0.5 / 2 / 5.5 / 8 | delta with t_ν: ρ = 0 / 2 / 3 / 4 / 5.5 / 8 |
+|---|---|---|
+| 4 | 0.8614 / 0.8909 / 0.9108 / 0.9147 / 0.9119 | 0.6791 / 0.9267 / 0.9445 / 0.9480 / 0.9501 / 0.9484 |
+| 8 | 0.9026 / 0.9261 / 0.9455 / 0.9476 / 0.9475 | 0.6430 / 0.9160 / 0.9316 / 0.9423 / 0.9477 / 0.9486 |
+| 16 | 0.9279 / 0.9484 / 0.9593 / 0.9628 / 0.9601 | 0.6168 / 0.9126 / 0.9359 / 0.9437 / 0.9440 / 0.9457 |
+| 32 | 0.9384 / 0.9565 / 0.9697 / 0.9694 / 0.9705 | 0.6060 / 0.9136 / 0.9310 / 0.9407 / 0.9419 / 0.9479 |
+| 50 | 0.9435 / 0.9645 / 0.9731 / 0.9698 / 0.9729 | 0.6059 / 0.9110 / 0.9376 / 0.9432 / 0.9443 / 0.9476 |
+| 100 | 0.9450 / 0.9626 / 0.9710 / 0.9738 / 0.9760 | 0.6018 / 0.9085 / 0.9352 / 0.9423 / 0.9468 / 0.9496 |
+
+**What the result means.** The first point follows from the registered rules; the others are descriptive or post hoc
+and are labelled so.
+1. The estimated-scale calibrated interval covers at least 0.95, within a resolution of 0.007 per cell, at every
+   cell of the grid, including the worst case ρ = 0 and the gate's range ν ≥ 50. With E6-T's T1 to T3 (12 cells, all
+   met) the coverage rule of this interval has now been met twice; **E6-T as a whole remains a recorded failure
+   (T4)**, and E6-T2 does not replace that verdict.
+2. *Descriptive.* The price is width: it is the whole circle in 20 % of trials at ρ = 3 and 3.6 % at ρ = 4 for
+   ν = 50; mean half-width 0.448 rad at ρ = 5.5 and 0.296 rad at ρ = 8 (ν = 50).
+3. *Post hoc (comparison intervals; not judged, no prediction was made).* The delta interval with the t quantile,
+   which is the form of the gate's phase claim, is observed at 0.944 to 0.947 at ρ = 5.5 for ν ≥ 50 and at 0.942
+   to 0.943 at ρ = 4, on single cells with a standard error of 0.002: consistent with the LIM-104 statement (valid
+   from 5.44) carrying over to an estimated scale with ν ≥ 50, **not** a validation of it (no rule, one level).
+
+**Limits.** The model of the proof exactly (independent χ²_ν scale, isotropic block, known ν); one level (0.95);
+resolution 0.007. A Satterthwaite ν, a residual-based scale and an anisotropic block are not tested.
+
+**Seed roots (round 7).** **4363811741964249049** spent by E6-T2 (streams (8, cell), cells 0 … 47).
+**5095159411090736761** spent as a throwaway (timing only, 200 trials per cell, one run; nothing simulated was
+printed or stored). Both asserted absent from the spent and reserved lists and from the four seed documents. No
+reserved root used.
+
+**Commands.** `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python
+scripts/research/m2_6/round7_phase_estimated_scale_grid.py --pilot`, then the same without the flag.
+**Commits.** `d7ae9f9` pre-registration; `0d26c31` script; then the commit adding the result and this section.
