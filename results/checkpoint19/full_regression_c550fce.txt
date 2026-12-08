@@ -1,0 +1,9 @@
+Full regression on a clean checkout of committed head c550fce (git worktree, scripts/run_m1_checks.sh), 2026-12-08
+CPython 3.13.18, NumPy 2.5.3, SciPy 1.18.1, Linux x64, OMP_NUM_THREADS=1
+================= 2308 passed, 1 xfailed in 541.62s (0:09:01) ==================
+pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0
+validate-lab: Overall: PASS (PASS=167; total=167)
+
+CRLF suite (scripts/review/crlf_suite.sh, core.autocrlf=true checkout of c550fce):
+2308 passed, 1 xfailed in 536.05s (0:08:56)
+exit 0
