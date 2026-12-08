@@ -227,3 +227,39 @@ def coherent_two_tone(n: int, cycles1: int, cycles2: int, amplitude1: float = 1.
                       phase1_rad: float = 0.0, phase2_rad: float = 0.0) -> np.ndarray:
     """Sum of two coherent tones (SPEC['coherent_two_tone'])."""
     return (coherent_tone(n, cycles1, amplitude1, phase1_rad) + coherent_tone(n, cycles2, amplitude2, phase2_rad))
+
+
+# ------------------------------------------------------- F-NL-04 and H-NL-03 characteristic fixtures (increment 2)
+
+SPEC["tanh_saturation"] = {
+    "equation": "y = tanh(drive (x + bias)) - tanh(drive bias)",
+    "arithmetic": "float64 (libm tanh)",
+    "harmonics": "analytic class: geometric decay at rate asinh(pi / (2 drive A)) for bias = 0; converged "
+                 "reference values with a record (no closed form); odd orders only for bias = 0",
+    "class": CHARACTERISTIC,
+}
+SPEC["clipped_quantiser"] = {
+    "equation": "y = Q(min(max(x, -clip), clip)), Q the declared uniform quantiser (mid-tread or mid-rise)",
+    "arithmetic": "float64; exact when step is a power of two",
+    "harmonics": "staircase (jump class) of the quantiser levels reached below the clip level",
+    "class": CHARACTERISTIC,
+}
+
+
+def tanh_saturation(x: Any, drive: float, bias: float = 0.0) -> np.ndarray:
+    """y = tanh(drive (x + bias)) - tanh(drive bias) (SPEC['tanh_saturation'], F-NL-04): an intentional
+    saturation characteristic; ``bias`` (input units) makes it asymmetric."""
+    x = _array(x)
+    d, b = float(drive), float(bias)
+    if not (math.isfinite(d) and d > 0.0 and math.isfinite(b)):
+        raise MeasurementError(errors.BAD_ARGUMENT, f"drive must be finite and > 0 and bias finite, got ({d}, {b})")
+    return np.tanh(d * (x + b)) - math.tanh(d * b)
+
+
+def clipped_quantiser(x: Any, clip: float, step: float, rule: str = "mid-tread") -> np.ndarray:
+    """Uniform quantiser after a symmetric input clip (SPEC['clipped_quantiser'], H-NL-03): a sampler-era
+    converter characteristic."""
+    c = float(clip)
+    if not math.isfinite(c) or c <= 0.0:
+        raise MeasurementError(errors.BAD_ARGUMENT, f"clip must be finite and > 0, got {clip!r}")
+    return quantiser(hard_clip(x, c), step, rule)

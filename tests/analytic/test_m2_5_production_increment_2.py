@@ -754,3 +754,76 @@ THDN_MUTANTS = [
 def test_mutations_of_thd_plus_noise_are_rejected(label, old, new, check):
     assert check(NL), "the unmutated module must pass the check"
     assert not check(_mutant(NL, old, new)), label
+
+
+# --------------------------------------------- (c) F-NL-04 (tanh) and H-NL-03 (quantiser after clipping) fixtures
+
+P3 = (2 ** 14, 1001)
+
+
+def _check_sampled(y, plan, K):
+    """Implementation level (R2-2(n)(2)): every order against the direct-sum DFT of the same samples."""
+    f0 = _f0(plan)
+    m = NL.measure_harmonics(y, FS, f0, K)
+    scale = abs(RF.dft_line(y, RF.zone_fold(f0, FS)[0], FS))
+    bad = []
+    for o in m.orders:
+        fa, direction, _ = RF.zone_fold(o["order"] * f0, FS)
+        d = RF.dft_line(y, fa, FS)
+        d = d.conjugate() if direction < 0 else d
+        if not _ok(complex(*o["complex_amplitude"]), d, scale):
+            bad.append(o["order"])
+    return bad, m
+
+
+def test_c_tanh_fixture_lines_against_the_direct_sum_dft_and_the_converged_reference():
+    K = 31
+    limited = checked = 0
+    for drive, bias in ((0.5, 0.0), (2.0, 0.0), (8.0, 0.0), (2.0, 0.3)):
+        b, rec = RN.tanh_saturation_coefficients(drive, 1.0, K, bias)
+        assert rec.converged and rec.epsilon_ref <= 1e-14
+        for plan in (P1, P3):
+            for phi in (0.0, 1.3):
+                y = S.tanh_saturation(S.coherent_tone(plan[0], plan[1], 1.0, phi), drive, bias)
+                bad, m = _check_sampled(y, plan, K)
+                assert bad == [], (drive, bias, plan, phi, bad)
+                if plan is P3:
+                    continue                                       # model level on P1, where no order folds
+                for o in m.orders:
+                    k = o["order"]
+                    if rec.epsilon_ref > EPS_REL * abs(b[k]):
+                        limited += 1                               # reference_limited (R2-2(n)): reported, never PASS
+                        continue
+                    got = (complex(*o["complex_amplitude"]) * np.exp(-1j * k * phi)).real
+                    assert abs(got - b[k]) <= EPS_REL * abs(b[k]) + EPS_FLOOR * abs(b[1]) + rec.epsilon_ref, (drive, k)
+                    checked += 1
+    assert checked > 0 and limited > 0
+    even = NL.measure_harmonics(S.tanh_saturation(S.coherent_tone(P1[0], P1[1], 1.0, 0.0), 2.0), FS, _f0(P1), 6)
+    assert all(even.orders[k]["status"] == "below_noise_floor" for k in (2, 4, 6))   # odd g: even orders absent
+    for args in ((0.0, 0.0), (-1.0, 0.0), (math.inf, 0.0), (1.0, math.nan)):
+        with pytest.raises(MeasurementError) as e:
+            S.tanh_saturation(np.zeros(4), *args)
+        assert e.value.code == errors.BAD_ARGUMENT
+
+
+def test_c_clipped_quantiser_fixture_sample_level_rule_and_lines():
+    step, clip, K = F(1, 2 ** 11), 0.5, 25                         # 12 bits over [-1, 1); clip at half scale
+    for plan in (P1, P3):
+        for phi in (0.0, 1.3):
+            x = S.coherent_tone(plan[0], plan[1], 1.0, phi)
+            xc = S.hard_clip(x, clip)
+            assert S.threshold_distance(xc, float(step), "mid-tread") >= 1e-9          # R2-2(n)
+            y = S.clipped_quantiser(x, clip, float(step))
+            for u, v in zip(xc[::7], y[::7]):                      # R3-1: the declared rule, in exact rationals
+                assert F(float(v)) == step * math.floor(F(float(u)) / step + F(1, 2))
+                assert F(float(v)) != step * (math.floor(F(float(u)) / step) + F(1, 2))
+            assert np.max(np.abs(y)) == clip and np.all(np.mod(y / float(step), 1.0) == 0.0)
+            bad, m = _check_sampled(y, plan, K)
+            assert bad == [], (plan, phi, bad)
+    # with this clip level a mid-rise quantiser has the clipped samples exactly on a threshold: not a valid fixture
+    assert S.threshold_distance(S.hard_clip(x, clip), float(step), "mid-rise") == 0.0
+    for name in ("tanh_saturation", "clipped_quantiser"):
+        assert S.SPEC[name]["class"] == S.CHARACTERISTIC
+    with pytest.raises(MeasurementError) as e:
+        S.clipped_quantiser(x, 0.0, float(step))
+    assert e.value.code == errors.BAD_ARGUMENT
