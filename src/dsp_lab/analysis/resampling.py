@@ -1,4 +1,4 @@
-"""Resampling and sample-rate-conversion measurement (M2.4 production, increment 1).
+"""Resampling and sample-rate-conversion measurement (M2.4 production, increments 1 and 2).
 
 Normative documents: docs/M2_4_PRODUCTION_INTERFACE.md (sections 1, 2.1 to 2.5, 2.8) and
 docs/M2_4_PRODUCTION_INCREMENT_1.md (scope, decided readings and acceptance checks, committed before this module).
@@ -20,7 +20,9 @@ Conventions (interface section 1):
   and fs/2 are real (C16). Every line record carries ``phase_convention``.
 
 Implemented: ``declare_ratio`` (2.1), ``plan_converter_stimulus`` (2.2, route B), ``recover_prototype`` (2.3, route
-A), ``band_figures`` (2.4), ``component_lines`` (2.5, route B). Deferred: 2.6 and 2.7.
+A), ``band_figures`` (2.4), ``component_lines`` (2.5, route B); increment 2
+(docs/M2_4_PRODUCTION_INCREMENT_2.md, committed before the code): ``fractional_delay_error``, ``latency``,
+``round_trip`` (2.6), and unplanned bins of ``component_lines`` in batches. Deferred: 2.7.
 
 Error codes: the three ``RESAMPLE_*`` codes below are PROPOSED (interface section 2.8). They are string constants of
 this module until the integration authority registers them in ``dsp_lab.errors`` (a protected file).
@@ -34,8 +36,9 @@ from typing import Any, Callable, Sequence
 
 import numpy as np
 
-from dsp_lab import errors
+from dsp_lab import config, errors
 from dsp_lab.analysis import folding, lines
+from dsp_lab.analysis import transfer as transfer_mod
 from dsp_lab.errors import MeasurementError
 
 METHOD_ID = "resampling.converter"
@@ -816,6 +819,32 @@ def _contributors(comps: Sequence[PlannedComponent]) -> tuple[tuple[int, int], .
     return tuple((c.tone, c.image_index) for c in comps)
 
 
+def _max_lines_per_fit() -> int:
+    """Largest number of lines one ``analysis.lines`` fit accepts (method_defaults.lines.max_lines)."""
+    return int(config.active().method("lines", "max_lines"))
+
+
+def _unplanned_batches(bins: Sequence[int], limit: int) -> list[list[int]]:
+    """The unplanned bins in the fewest batches of at most ``limit`` lines, balanced, in ascending order. One
+    batch when they fit (the single fit of increment 1)."""
+    bins = list(bins)
+    if not bins:
+        return []
+    count = -(-len(bins) // max(1, int(limit)))
+    size = -(-len(bins) // count)
+    return [bins[i:i + size] for i in range(0, len(bins), size)]
+
+
+def _union_detected(detection: dict[str, Any], n_all: int) -> bool | None:
+    """Detection decision of one batch line under the union bound over ALL ``n_all`` unplanned bins:
+    p < alpha / n_all, alpha recovered from the batch record (alpha_per_line * union_bound_lines). A withheld
+    decision stays withheld."""
+    if detection["detected"] is None:
+        return None
+    alpha = float(detection["alpha_per_line"]) * int(detection["union_bound_lines"])
+    return bool(float(detection["p_value"]) < alpha / n_all)
+
+
 def _line_value(rec: dict[str, Any]) -> complex:
     if "complex_amplitude" in rec:
         return complex(rec["complex_amplitude"][0], rec["complex_amplitude"][1])
@@ -903,7 +932,8 @@ def component_lines(capture: np.ndarray, plan: ConverterPlan, decl: ConverterDec
                            nu=m1.noise["dof"], bound=bound1)
 
     numerical = {"planned": m1.numerical}
-    if unplanned:
+    batches = _unplanned_batches(unplanned, _max_lines_per_fit())
+    if len(batches) == 1:
         m2 = lines.measure(m1.residual, fs, [lines.LineRequest(freq(b), f"unplanned bin {b}") for b in unplanned],
                            noise=noise_reference, weighting="rectangular")
         bound2 = (bound1 + 2.0 * _gamma(len(m1.theta) + 2) * float(np.sum(np.abs(m1.theta)))
@@ -922,6 +952,506 @@ def component_lines(capture: np.ndarray, plan: ConverterPlan, decl: ConverterDec
             records[b] = build(b, rec, kind=_unplanned_kind(), kinds=(), contributors=(),
                                status_fn=unplanned_status, with_statistics=have_noise,
                                nu=(m2.noise["dof"] if have_noise else None), bound=bound2)
+    elif batches:
+        # Increment 2 (note, section 5): more unplanned bins than one fit may hold. Rectangular weights on a coherent
+        # frame make the bin regressors orthogonal, so batches give the estimates of one fit; the union bound of
+        # the detection is restored to the number of ALL unplanned bins.
+        have_noise = noise_reference is not None
+        numerical["unplanned"] = {"batches": [], "batch_sizes": [len(bt) for bt in batches],
+                                  "union_bound_lines": len(unplanned)}
+
+        def batch_status(detected: bool | None, r: dict[str, Any]) -> str:
+            if not have_noise:
+                return DETECTION_WITHHELD
+            if detected is None:
+                return NOT_IDENTIFIABLE
+            return BLACK_BOX_ANOMALY if detected else BELOW_NOISE_FLOOR
+
+        for batch in batches:
+            mb = lines.measure(m1.residual, fs, [lines.LineRequest(freq(b), f"unplanned bin {b}") for b in batch],
+                               noise=noise_reference, weighting="rectangular")
+            bound_b = (bound1 + 2.0 * _gamma(len(m1.theta) + 2) * float(np.sum(np.abs(m1.theta)))
+                       + float(mb.numerical["a_priori_relative_accuracy"]) * float(np.linalg.norm(mb.theta)))
+            numerical["unplanned"]["batches"].append(mb.numerical)
+            for b, rec in zip(batch, mb.lines):
+                rec = dict(rec)
+                rec["detection"] = dict(rec["detection"], detected=_union_detected(rec["detection"], len(unplanned)))
+                records[b] = build(b, rec, kind=_unplanned_kind(), kinds=(), contributors=(),
+                                   status_fn=batch_status, with_statistics=have_noise,
+                                   nu=(mb.noise["dof"] if have_noise else None), bound=bound_b)
     return ComponentLineSet(lines=tuple(records[b] for b in sorted(records)), fs_out_hz=fs, n_out_samples=n_out,
                             settle_out_samples=settle, weights=weights, status=m1.status, noise=dict(m1.noise),
                             numerical=numerical, model_check=m1.model_check)
+
+
+# ===================================================================================== 2.6 fractional-delay error
+# docs/M2_4_PRODUCTION_INCREMENT_2.md: readings 1 to 5, tolerances T1 and T2.
+
+BOUND_ROUNDING_MODEL = "rounding_model_provisional"
+BOUND_WITHHELD = "numerical_bound_withheld"
+GRID_TOLERANCE_ULPS = 4.0
+
+
+@dataclass(frozen=True)
+class FractionalDelayError:
+    """Errors of a measured single-rate response against a declared pure delay D (no verdict).
+
+    ``magnitude_error`` = |H| - 1; ``phase_delay_error_samples`` = tau_p - D; ``group_delay_error_samples`` =
+    tau_g - D, all on ``nu_cycles_per_sample``. NaN means WITHHELD (masked bin, the phase delay at nu = 0, an
+    unqualified group-delay bin), never zero. ``phase_delay_anchored_at_dc``: False where the residual phase could
+    not be unwrapped from the DC bin (the error is then known modulo 1/nu samples). ``dc_polarity``: sign of H(0),
+    None when the DC bin is not phase-valid. The ``*_numerical_bound*`` fields are rounding bounds of the estimate
+    and of this function under the provisional FFT model (note, T1 and T2): not uncertainties, no noise term;
+    NaN when ``numerical_bound_status`` is ``numerical_bound_withheld``. ``group_delay_wrap_bound_samples`` is the
+    M2.1 qualification statistic of the IR ramp on circular data (not an error bound)."""
+    nu_cycles_per_sample: np.ndarray = field(repr=False)
+    magnitude_error: np.ndarray = field(repr=False)
+    phase_delay_error_samples: np.ndarray = field(repr=False)
+    group_delay_error_samples: np.ndarray = field(repr=False)
+    method: str
+    delay_samples: Fraction = Fraction(0)
+    bins: np.ndarray = field(repr=False, default=None)
+    phase_delay_anchored_at_dc: np.ndarray = field(repr=False, default=None)
+    dc_polarity: int | None = None
+    group_delay_absolute: bool = False
+    group_delay_modulus_samples: float | None = None
+    magnitude_error_numerical_bound: np.ndarray = field(repr=False, default=None)
+    phase_delay_error_numerical_bound_samples: np.ndarray = field(repr=False, default=None)
+    group_delay_error_numerical_bound_samples: np.ndarray = field(repr=False, default=None)
+    numerical_bound_status: str = BOUND_WITHHELD
+    group_delay_wrap_bound_samples: np.ndarray | None = field(repr=False, default=None)
+    n_fft: int = 0
+    estimator: str = ""
+    phase_convention: str = PHASE_CONVENTION
+    content: str = "measurement only: no predicted value and no acceptance verdict"
+
+
+def _declared_delay(delay_samples: Any) -> Fraction:
+    """The declared delay as an exact rational (a float is taken exactly, never rounded to a decimal)."""
+    if isinstance(delay_samples, (bool, np.bool_)):
+        raise MeasurementError(errors.BAD_ARGUMENT, "delay_samples must be a number")
+    if _is_int(delay_samples):
+        return Fraction(int(delay_samples))
+    if isinstance(delay_samples, Fraction):
+        return delay_samples
+    if isinstance(delay_samples, (float, np.floating)) and math.isfinite(float(delay_samples)):
+        return Fraction(float(delay_samples))
+    raise MeasurementError(errors.BAD_ARGUMENT, f"delay_samples must be a finite int, float or Fraction, got "
+                                                f"{delay_samples!r}")
+
+
+def _rotation_turns(k: int, delay: Fraction, n_fft: int) -> Fraction:
+    """frac(k D / N), exactly: the rotation exp(+j 2 pi k D / N) that removes the declared delay at bin k."""
+    t = Fraction(k) * delay / n_fft
+    return t - math.floor(t)
+
+
+def _magnitude_error(magnitude: np.ndarray) -> np.ndarray:
+    return magnitude - 1.0
+
+
+def _withheld(values: np.ndarray, keep: np.ndarray) -> np.ndarray:
+    """Values where ``keep``; NaN (withheld) elsewhere. Never zero."""
+    return np.where(keep, values, np.nan)
+
+
+def _one_sided_norm(z: np.ndarray, n_fft: int) -> float:
+    """2-norm of the full spectrum of a real length-N signal from its one-sided half."""
+    a = np.abs(np.where(np.isfinite(z), z, 0.0)) ** 2
+    total = 2.0 * float(np.sum(a)) - float(a[0])
+    if n_fft % 2 == 0:
+        total -= float(a[-1])
+    return math.sqrt(max(total, 0.0)) * (1.0 + 8.0 * _U)
+
+
+def _one_sided_sum(e: np.ndarray, n_fft: int) -> float:
+    total = 2.0 * float(np.sum(e)) - float(e[0])
+    if n_fft % 2 == 0:
+        total -= float(e[-1])
+    return total
+
+
+def _transfer_rounding(est: transfer_mod.TransferEstimate) -> tuple[np.ndarray | None, float]:
+    """(epsilon_k, e_N): per-bin rounding bound of H (note, T1) and the relative FFT factor, or (None, 0) when the
+    model does not apply (DFT length not a power of two, spectra absent, estimator not periodic or aperiodic)."""
+    N = int(est.n_fft)
+    X, Y = est.stimulus_spectrum, est.response_spectrum
+    if N < 2 or N & (N - 1) or X is None or Y is None or est.estimator not in ("periodic", "aperiodic"):
+        return None, 0.0
+    e = _fft_rounding_factor(N) / math.sqrt(N)
+    dev = est.diagnostics.get("max_period_deviation_db") if est.estimator == "periodic" else None
+    d = 10.0 ** (float(dev) / 20.0) if (dev is not None and math.isfinite(float(dev))) else 0.0
+    if dev is not None and float(dev) == math.inf:
+        return None, 0.0
+    periods = int(est.diagnostics.get("periods_analysed", 1))
+    a = (1.0 + d) * e * _one_sided_norm(Y, N)
+    b = e * _one_sided_norm(X, N)
+    mag = np.abs(est.H)
+    den = np.abs(X) - b
+    with np.errstate(divide="ignore", invalid="ignore"):
+        eps = np.where(den > 0, (a + mag * b) / np.where(den > 0, den, 1.0), np.inf) + _gamma(periods + 4) * mag
+    return np.where(np.isfinite(mag), eps, np.nan), e
+
+
+def _delay_error_bounds(est: transfer_mod.TransferEstimate, eps: np.ndarray, e_fft: float, method: str,
+                        tau_raw: np.ndarray, delay: Fraction) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Propagation T2 of a per-bin bound of H to the magnitude, phase-delay and group-delay errors (all bins)."""
+    N = int(est.n_fft)
+    mag = np.abs(est.H)
+    k = np.arange(mag.size, dtype=np.float64)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rho = eps / mag
+        dphi = np.where(rho < 0.5, 0.5 * math.pi * rho, np.inf)
+        omega = 2.0 * math.pi * k / N
+        pd = np.where(k > 0, (dphi + 32.0 * _U + (k + 4.0) * 8.0 * _U) / np.where(k > 0, omega, 1.0), np.nan)
+        round_d = _U * abs(float(delay))
+        if method == "phase-difference":
+            gd = np.full(mag.size, np.nan)
+            if mag.size >= 3:
+                gd[1:-1] = (dphi[:-2] + 2.0 * dphi[1:-1] + dphi[2:] + 16.0 * _U) * N / (4.0 * math.pi) + round_d
+        else:
+            t = np.abs(est.time_index())
+            finite = np.all(np.isfinite(eps))
+            carried = float(np.sum(t)) / N * _one_sided_sum(eps, N) if finite else math.inf
+            own = 2.0 * e_fft * (1.0 + e_fft) * float(np.max(t)) * _one_sided_norm(est.H, N)
+            den = mag - eps
+            gd = np.where(den > 0, (carried + own + np.abs(tau_raw) * eps) / np.where(den > 0, den, 1.0),
+                          np.inf) + round_d
+    return eps + _U, pd, gd
+
+
+def fractional_delay_error(transfer: transfer_mod.TransferEstimate, delay_samples: float | Fraction, *,
+                           nu_cycles_per_sample: np.ndarray,
+                           group_delay_method: str | None = None) -> FractionalDelayError:
+    """Errors of a measured response against the pure delay ``delay_samples`` (interface 2.6; note, readings 1-5).
+
+    ``transfer``: an M2.1 ``TransferEstimate`` (single rate). ``nu_cycles_per_sample``: frequencies on the bins of
+    the estimate (no interpolation of H). ``group_delay_method`` (an addition to the interface signature):
+    ``phase-difference`` or ``ir-ramp``; None is the configured M2.1 default.
+
+    Errors, in order: BAD_ARGUMENT (not a TransferEstimate; delay not a finite number; nu not a non-empty 1-D array
+    of finite values in [0, 1/2], or off the grid; unknown method), then those of ``TransferEstimate.group_delay``
+    (NOT_APPLICABLE for the IR ramp on an incompletely valid spectrum).
+    """
+    est = transfer
+    if not isinstance(est, transfer_mod.TransferEstimate):
+        raise MeasurementError(errors.BAD_ARGUMENT, "transfer must be a TransferEstimate of dsp_lab.analysis.transfer")
+    delay = _declared_delay(delay_samples)
+    nu = np.asarray(nu_cycles_per_sample, dtype=np.float64)
+    if nu.ndim != 1 or nu.size == 0 or not np.all(np.isfinite(nu)) or np.any(nu < 0) or np.any(nu > 0.5):
+        raise MeasurementError(errors.BAD_ARGUMENT, "nu_cycles_per_sample must be a non-empty 1-D array of finite "
+                                                    "values in [0, 1/2]")
+    N = int(est.n_fft)
+    kf = nu * N
+    k = np.rint(kf)
+    off = np.abs(kf - k) > GRID_TOLERANCE_ULPS * _U * np.maximum(1.0, k)
+    if np.any(off) or np.any(k > est.bins - 1):
+        raise MeasurementError(errors.BAD_ARGUMENT, "nu_cycles_per_sample must lie on the bins of the estimate "
+                                                    f"(k / {N}); H is not interpolated",
+                               first_off_grid=float(nu[np.flatnonzero(off | (k > est.bins - 1))[0]]), n_fft=N)
+    k = k.astype(np.int64)
+    gd = est.group_delay(group_delay_method)
+
+    H = est.H
+    mag_all = np.abs(H)
+    turns = np.array([float(_rotation_turns(j, delay, N)) for j in range(est.bins)])
+    residual = H * np.exp(2j * math.pi * turns)
+    pv = est.phase_valid
+    unwrapped, runs = transfer_mod.unwrap_segments(residual, pv, est.max_phase_step_rad)
+    anchored = np.zeros(est.bins, dtype=bool)
+    phase = np.full(est.bins, np.nan)
+    phase[pv] = np.angle(residual[pv])                       # principal value where not anchored
+    polarity = None
+    for a, b in runs:
+        if a == 0:
+            polarity = 1 if abs(unwrapped[0]) < 0.5 * math.pi else -1
+            offset = 0.0 if polarity == 1 else math.copysign(math.pi, unwrapped[0])
+            phase[a:b] = unwrapped[a:b] - offset
+            anchored[a:b] = True
+    kk = np.arange(est.bins, dtype=np.float64)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        pd_all = np.where(kk > 0, -phase / np.where(kk > 0, 2.0 * math.pi * kk / N, 1.0), np.nan)
+    mag_err = _withheld(_magnitude_error(mag_all), est.magnitude_valid)
+    pd_err = _withheld(pd_all, pv & (kk > 0))
+    gd_err = gd.samples - float(delay)
+
+    eps, e_fft = _transfer_rounding(est)
+    if eps is None:
+        nan = np.full(k.size, np.nan)
+        b_mag, b_pd, b_gd, status = nan, nan.copy(), nan.copy(), BOUND_WITHHELD
+    else:
+        raw = gd.raw_samples if gd.raw_samples is not None else gd.samples
+        m_all, p_all, g_all = _delay_error_bounds(est, eps, e_fft, gd.method, raw, delay)
+        b_mag, b_pd, b_gd, status = m_all[k], p_all[k], g_all[k], BOUND_ROUNDING_MODEL
+    wrap = gd.wrap_bound_samples[k] if gd.wrap_bound_samples is not None else None
+    return FractionalDelayError(
+        nu_cycles_per_sample=nu.copy(), magnitude_error=mag_err[k], phase_delay_error_samples=pd_err[k],
+        group_delay_error_samples=gd_err[k], method=gd.method, delay_samples=delay, bins=k,
+        phase_delay_anchored_at_dc=anchored[k], dc_polarity=polarity, group_delay_absolute=bool(gd.absolute),
+        group_delay_modulus_samples=gd.modulus_samples, magnitude_error_numerical_bound=b_mag,
+        phase_delay_error_numerical_bound_samples=b_pd, group_delay_error_numerical_bound_samples=b_gd,
+        numerical_bound_status=status, group_delay_wrap_bound_samples=wrap, n_fft=N, estimator=est.estimator)
+
+
+# ===================================================================================== 2.6 latency
+# Note, readings 6 and 7.
+
+LATENCY_EXACT, LATENCY_DC_GROUP_DELAY = "latency_exact", "latency_dc_group_delay"
+LATENCY_MODULO_PERIOD = "latency_modulo_period"
+SOURCE_PROTOTYPE, SOURCE_LINE_PHASE = "prototype", "line_phase"
+
+
+@dataclass(frozen=True)
+class LatencyRecord:
+    """One latency in the four C15 coordinates (always present; a latency is never a bare number). Positive when
+    the output lags: y(t) = g x(t - tau). Source ``prototype``: exact rationals. Source ``line_phase``: floats,
+    known modulo ``modulus_in_samples`` (status ``latency_modulo_period``), representative in [0, modulus).
+    ``latency_bound_s``: numerical bound plus the caller's declared phase tolerance; no noise interval."""
+    latency_in_samples: Fraction | float
+    latency_out_samples: Fraction | float
+    latency_high_rate_samples: Fraction | float
+    latency_s: Fraction | float
+    latency_bound_s: Fraction | float
+    source: str
+    status: str
+    definition: str = ""
+    modulus_in_samples: Fraction | None = None
+    lines_used: tuple[int, ...] = ()
+    time_origin: str = TIME_ORIGIN
+    content: str = "measurement only: no acceptance verdict"
+
+
+def _latency_fields(tau_high_rate: Fraction, decl: ConverterDeclaration
+                    ) -> tuple[Fraction, Fraction, Fraction, Fraction]:
+    """(in, out, high-rate, seconds) of a delay given in high-rate samples: fs_high = L fs_in = M fs_out."""
+    return tau_high_rate / decl.L, tau_high_rate / decl.M, tau_high_rate, tau_high_rate / decl.fs_high_rate_hz
+
+
+def _prototype_centre(j0: int, taps_len: int) -> Fraction:
+    """Centre of taps on high-rate indices j0 .. j0 + len - 1."""
+    return Fraction(2 * j0 + taps_len - 1, 2)
+
+
+def _stimulus_phase(phases: Sequence[float], tone: int) -> float:
+    return float(phases[tone])
+
+
+def _wrap(v: float) -> float:
+    """Wrap to (-pi, pi]."""
+    w = math.remainder(v, 2.0 * math.pi)
+    return math.pi if w == -math.pi else w
+
+
+def _consistent_candidates(candidates: Sequence[float], used: Sequence[tuple[int, float, float]], n_in: int
+                           ) -> list[float]:
+    """Candidates tau (input samples) that every used tone (c_t, lag_t, delta_t) accepts:
+    |wrap(2 pi c_t tau / N_in - lag_t)| <= delta_t + delta_1 c_t / c_1, tone 1 the first of ``used``."""
+    c1, _, d1 = used[0]
+    out = []
+    for tau in candidates:
+        if all(abs(_wrap(2.0 * math.pi * c * tau / n_in - lag)) <= d + d1 * c / c1 for c, lag, d in used):
+            out.append(tau)
+    return out
+
+
+def _latency_from_prototype(recovery: PrototypeRecovery, decl: ConverterDeclaration) -> LatencyRecord:
+    if recovery.L != decl.L or recovery.M != decl.M:
+        raise MeasurementError(errors.BAD_ARGUMENT, "the recovery does not belong to this declaration")
+    h = np.asarray(recovery.taps, dtype=np.float64)
+    if h.ndim != 1 or h.size == 0:
+        raise MeasurementError(errors.BAD_ARGUMENT, "the recovery holds no taps")
+    if not np.all(np.isfinite(h)):
+        raise MeasurementError(errors.NOT_APPLICABLE, "the recovery holds withheld (NaN) taps: a withheld tap is "
+                                                      "never read as zero, so no latency is derived",
+                               withheld_taps=int(np.count_nonzero(~np.isfinite(h))))
+    j0 = int(recovery.j0_high_rate_samples)
+    if np.array_equal(h, h[::-1]):
+        tau, definition, status = _prototype_centre(j0, h.size), "linear_phase_centre", LATENCY_EXACT
+    else:
+        exact = [Fraction(float(v)) for v in h]
+        total = sum(exact, Fraction(0))
+        if total == 0:
+            raise MeasurementError(errors.NOT_APPLICABLE, "the taps sum to zero: the group delay at DC is undefined")
+        tau = sum(((j0 + i) * v for i, v in enumerate(exact)), Fraction(0)) / total
+        definition, status = "dc_group_delay", LATENCY_DC_GROUP_DELAY
+    f_in, f_out, f_hi, f_s = _latency_fields(tau, decl)
+    return LatencyRecord(f_in, f_out, f_hi, f_s, Fraction(0), SOURCE_PROTOTYPE, status, definition=definition)
+
+
+def _latency_from_lines(ls: ComponentLineSet, decl: ConverterDeclaration, phases: Sequence[float] | None,
+                        tol: float) -> LatencyRecord:
+    if phases is None:
+        raise MeasurementError(errors.BAD_ARGUMENT, "source line_phase needs stimulus_phases_rad (one cosine phase "
+                                                    "per tone, at input sample 0)")
+    phases = [float(p) for p in phases]
+    if not all(math.isfinite(p) for p in phases):
+        raise MeasurementError(errors.BAD_ARGUMENT, "stimulus_phases_rad must be finite")
+    if not (isinstance(tol, (int, float)) and math.isfinite(float(tol)) and float(tol) >= 0.0):
+        raise MeasurementError(errors.BAD_ARGUMENT, "phase_tolerance_rad must be finite and >= 0")
+    if ls.fs_out_hz != decl.fs_out_hz or ls.n_out_samples % decl.L:
+        raise MeasurementError(errors.BAD_ARGUMENT, "the line set does not belong to this declaration")
+    n_in = ls.n_out_samples // decl.L * decl.M
+    used: list[tuple[int, float, float]] = []
+    bins_used: list[int] = []
+    for ln in ls.lines:
+        if (len(ln.contributors) != 1 or ln.kind != INTENDED or ln.line_kind != folding.INTERIOR
+                or ln.status != LINE_DETECTED or ln.amplitude_abs == 0.0 or ln.phase_rad is None):
+            continue
+        tone = ln.contributors[0][0]
+        if not 0 <= tone < len(phases):
+            raise MeasurementError(errors.BAD_ARGUMENT, f"no stimulus phase for tone {tone}")
+        c = ln.frequency_hz * n_in / decl.fs_in_hz
+        if c.denominator != 1 or c <= 0:
+            continue
+        lag = _wrap(_stimulus_phase(phases, tone) - ln.phase_rad)       # = 2 pi c tau / N_in (mod 2 pi)
+        used.append((int(c), lag, ln.amplitude_numerical_bound / ln.amplitude_abs + float(tol)))
+        bins_used.append(ln.output_bin)
+    if not used:
+        raise MeasurementError(errors.LATENCY_AMBIGUOUS, "no usable intended line: every delay is consistent with "
+                                                         "the line phases")
+    order = sorted(range(len(used)), key=lambda i: used[i][0])
+    used = [used[i] for i in order]
+    g = 0
+    for c, _, _ in used:
+        g = _euclid(g, c)
+    c1, lag1, _ = used[0]
+    modulus = Fraction(n_in, g)
+    candidates = [(lag1 / (2.0 * math.pi) + kk) * n_in / c1 for kk in range(c1 // g)]
+    ok = _consistent_candidates(candidates, used, n_in)
+    if not ok:
+        raise MeasurementError(errors.LATENCY_MODEL_INVALID, "no single delay explains the line phases within "
+                                                             "their bounds (y(t) = g x(t - tau) does not fit)",
+                               candidates=len(candidates), lines=len(used))
+    if len(ok) > 1:
+        raise MeasurementError(errors.LATENCY_AMBIGUOUS, f"{len(ok)} delays within one period are consistent with "
+                                                         "the line phases: the solution is not unique",
+                               consistent_candidates=len(ok), modulus_in_samples=str(modulus))
+    tau0 = ok[0]
+    num = den = bnd = 0.0
+    for c, lag, d in used:
+        full = 2.0 * math.pi * c * tau0 / n_in
+        num += c * (full - _wrap(full - lag))                # unwrapped lag of this tone
+        den += c * c
+        bnd += c * d
+    scale = n_in / (2.0 * math.pi)
+    tau = math.fmod(scale * num / den, float(modulus))
+    if tau < 0:
+        tau += float(modulus)
+    bound_in = scale * bnd / den + 8.0 * _U * float(modulus)
+    f_in, f_out, f_hi, f_s = (float(v) for v in _latency_fields(Fraction(tau) * decl.L, decl))
+    return LatencyRecord(f_in, f_out, f_hi, f_s, float(Fraction(bound_in) / decl.fs_in_hz), SOURCE_LINE_PHASE,
+                         LATENCY_MODULO_PERIOD, definition="line_phase_slope", modulus_in_samples=modulus,
+                         lines_used=tuple(bins_used[i] for i in order))
+
+
+def latency(recovery: PrototypeRecovery | None, lines: ComponentLineSet | None, decl: ConverterDeclaration, *,
+            stimulus_phases_rad: Sequence[float] | None = None, phase_tolerance_rad: float = 0.0) -> LatencyRecord:
+    """Latency of a converter in the four C15 coordinates (interface 2.6; note, readings 6 and 7).
+
+    Exactly one source: ``recovery`` (route A; exact) or ``lines`` (route B; modulo the period). The keywords are
+    additions to the interface signature: a line set does not contain the stimulus phases.
+
+    Errors: BAD_ARGUMENT (both or neither source; wrong types; missing phases), RESAMPLE_RATIO_INVALID,
+    NOT_APPLICABLE (withheld taps; taps summing to zero), LATENCY_AMBIGUOUS (no usable line, or more than one
+    consistent delay), LATENCY_MODEL_INVALID (no consistent delay).
+    """
+    if (recovery is None) == (lines is None):
+        raise MeasurementError(errors.BAD_ARGUMENT, "give exactly one source: recovery (prototype) or lines "
+                                                    "(line_phase)")
+    if recovery is not None and not isinstance(recovery, PrototypeRecovery):
+        raise MeasurementError(errors.BAD_ARGUMENT, "recovery must be a PrototypeRecovery")
+    if lines is not None and not isinstance(lines, ComponentLineSet):
+        raise MeasurementError(errors.BAD_ARGUMENT, "lines must be a ComponentLineSet")
+    decl = _check_decl(decl)
+    if recovery is not None:
+        return _latency_from_prototype(recovery, decl)
+    return _latency_from_lines(lines, decl, stimulus_phases_rad, phase_tolerance_rad)
+
+
+# ===================================================================================== 2.6 round trip
+# Note, reading 8.
+
+@dataclass(frozen=True)
+class RoundTripResult:
+    """Taps of the LTI round trip up L, h, g, down L (no verdict). ``taps[i]`` is the tap at input sample
+    ``first_tap_in_samples`` + i (high-rate index ``j0_high_rate_samples`` + i L). ``linear_phase``: the taps are
+    symmetric within their rounding bounds, or there is one tap. ``delay_in_samples``: the centre of the taps when
+    linear phase, else None (withheld). ``passband_figure``: reported, never judged (pre-registration R3-3)."""
+    taps: np.ndarray = field(repr=False)
+    j0_high_rate_samples: int
+    linear_phase: bool
+    delay_in_samples: Fraction | None
+    single_tap: bool
+    first_tap_in_samples: int = 0
+    taps_bound: np.ndarray = field(repr=False, default=None)
+    nominal_delay_in_samples: Fraction = Fraction(0)
+    symmetry_residual_max_abs: float = 0.0
+    passband_figure: BandFigure | None = None
+    content: str = "measurement only: no acceptance verdict"
+
+
+def _round_trip_positions(s: int, e: int, L: int) -> list[int]:
+    """High-rate indices kept by the decimation: the multiples of L in [s, e]."""
+    return [m * L for m in range(-((-s) // L), e // L + 1)]
+
+
+def _round_trip_delay(m_first: int, m_last: int, s: int, e: int, L: int) -> Fraction:
+    """Delay of symmetric round-trip taps: their centre, in input samples."""
+    return Fraction(m_first + m_last, 2)
+
+
+def round_trip(h: np.ndarray, g: np.ndarray, L: int, *, h_j0_high_rate_samples: int, g_j0_high_rate_samples: int,
+               passband: tuple[Fraction, Fraction] | None = None, grid_cells_per_lobe: int = 128,
+               taylor_order: int = 6, refinement_candidates: int = 32) -> RoundTripResult:
+    """Round trip up L, filter h, filter g, down L (interface 2.6; note, reading 8): p[m] = sum_i h[i] g[mL - s - i]
+    as one dot product per kept tap, i ascending, with the a-priori bound gamma_n sum|h||g| (n terms).
+
+    ``passband`` (addition to the signature): a band (lo, hi) in cycles per input sample, exact; the certified
+    figure of p on it is reported in dB re 1, with the ``band_figures`` settings given.
+
+    Errors, in order: BAD_ARGUMENT (h, g not non-empty 1-D; origins not integers; no tap in the support),
+    NON_FINITE, RESAMPLE_RATIO_INVALID (L), then those of ``band_figures``.
+    """
+    hv, gv = np.asarray(h, dtype=np.float64), np.asarray(g, dtype=np.float64)
+    if hv.ndim != 1 or gv.ndim != 1 or hv.size == 0 or gv.size == 0:
+        raise MeasurementError(errors.BAD_ARGUMENT, "h and g must be non-empty 1-D arrays")
+    if not _is_int(h_j0_high_rate_samples) or not _is_int(g_j0_high_rate_samples):
+        raise MeasurementError(errors.BAD_ARGUMENT, "tap origins must be integers")
+    if not (np.all(np.isfinite(hv)) and np.all(np.isfinite(gv))):
+        raise MeasurementError(errors.NON_FINITE, "taps contain non-finite values")
+    if not _is_int(L) or int(L) < 1:
+        raise MeasurementError(RESAMPLE_RATIO_INVALID, f"L must be an integer >= 1, got {L!r}")
+    L = int(L)
+    s = int(h_j0_high_rate_samples) + int(g_j0_high_rate_samples)
+    e = s + hv.size + gv.size - 2
+    positions = _round_trip_positions(s, e, L)
+    if not positions:
+        raise MeasurementError(errors.BAD_ARGUMENT, "no multiple of L lies in the support of h * g: the round trip "
+                                                    "is identically zero", first=s, last=e, L=L)
+    p = np.zeros(len(positions))
+    bound = np.zeros(len(positions))
+    for idx, pos in enumerate(positions):
+        q = pos - s
+        acc = mag = 0.0
+        lo, hi = max(0, q - (gv.size - 1)), min(hv.size - 1, q)
+        for i in range(lo, hi + 1):
+            term = hv[i] * gv[q - i]
+            acc += term
+            mag += abs(term)
+        p[idx] = acc
+        bound[idx] = _gamma(max(hi - lo + 1, 1)) * mag * (1.0 + 4.0 * _U)
+    m_first, m_last = positions[0] // L, positions[-1] // L
+    single = len(positions) == 1
+    asym = np.abs(p - p[::-1])
+    linear = bool(single or np.all(asym <= bound + bound[::-1]))
+    figure = None
+    if passband is not None:
+        lo_b, hi_b = passband
+        figure = band_figures(p, [BandSpec("round_trip_passband", "passband", lo_b, hi_b)], L=1,
+                              grid_cells_per_lobe=grid_cells_per_lobe, taylor_order=taylor_order,
+                              refinement_candidates=refinement_candidates)[0]
+    return RoundTripResult(taps=p, j0_high_rate_samples=positions[0], linear_phase=linear,
+                           delay_in_samples=(_round_trip_delay(m_first, m_last, s, e, L) if linear else None),
+                           single_tap=single, first_tap_in_samples=m_first, taps_bound=bound,
+                           nominal_delay_in_samples=Fraction(s + e, 2 * L),
+                           symmetry_residual_max_abs=float(np.max(asym)), passband_figure=figure)

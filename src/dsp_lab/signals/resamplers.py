@@ -283,3 +283,247 @@ HERITAGE: dict[str, Callable] = {
     "H02": heritage_drop_sample_playback,
     "H03": heritage_linear_playback,
 }
+
+
+# ===================================================================================== increment 2: single-rate fixtures
+# docs/M2_4_PRODUCTION_INCREMENT_2.md. Templates: mock_thiran (stable D), mock_farrow, mock_round_trip.
+# Defects: N02, N07, N08, N10. Heritage: H01, H04, H05. Device bounds: section 4 (T3) of that note.
+
+def thiran_coefficients_fixture(N: int, D) -> tuple[F, ...]:
+    """Denominator a_0..a_N of the order-N Thiran all-pass in exact rationals (written here, independently of
+    reference/kernels): a_k = (-1)^k C(N, k) prod_{n=0}^{N} (D - N + n) / (D - N + k + n). A float D is taken
+    exactly. No stability check: a device does not know whether its delay is admissible."""
+    N, D = int(N), F(D)
+    out = [F(1)]
+    for k in range(1, N + 1):
+        p = F(1)
+        for n in range(N + 1):
+            p *= (D - N + n) / (D - N + k + n)
+        out.append((-1) ** k * math.comb(N, k) * p)
+    return tuple(out)
+
+
+def mock_thiran(x: np.ndarray, N: int, D) -> np.ndarray:
+    """Thiran all-pass fractional delay, direct form, zero initial state (NOT periodic steady state: the caller
+    tiles warm-up periods): y[n] = sum_{k=0}^{N} a_{N-k} x[n-k] - sum_{k=1}^{N} a_k y[n-k], coefficients the
+    correctly rounded exact rationals, k ascending, the feed-forward sum first."""
+    a = [float(c) for c in thiran_coefficients_fixture(N, D)]
+    N = int(N)
+    x = np.asarray(x, dtype=np.float64)
+    y = np.zeros(x.size)
+    with np.errstate(over="ignore", invalid="ignore"):
+        for n in range(x.size):
+            acc = 0.0
+            for k in range(min(N, n) + 1):
+                acc += a[N - k] * x[n - k]
+            for k in range(1, min(N, n) + 1):
+                acc -= a[k] * y[n - k]
+            y[n] = acc
+    return y
+
+
+def thiran_inverse_denominator_response(N: int, D, n: int) -> np.ndarray:
+    """First n samples of the impulse response g of 1/A(z) (the recursion alone), binary64."""
+    a = [float(c) for c in thiran_coefficients_fixture(N, D)]
+    g = np.zeros(int(n))
+    for i in range(int(n)):
+        acc = 1.0 if i == 0 else 0.0
+        for k in range(1, min(int(N), i) + 1):
+            acc -= a[k] * g[i - k]
+        g[i] = acc
+    return g
+
+
+def thiran_device_bound(N: int, D, tones_count: int, peak: float, start: int, n_max: int = 1 << 16) -> dict:
+    """Declared-arithmetic bound of ``mock_thiran`` (note, T3): rounding e = S_A gamma (sum|b| + sum|a|) peak /
+    (1 - S_A gamma sum|a|), gamma = gamma_{2N+T+18}, and the start-up transient after ``start`` samples,
+    peak sum|b| sum_{n >= start} |g[n]|. S_A = sum|g| is a CONVERGED SUM (64 consecutive terms below 2^-60 of the
+    running sum), not a certificate: the bound is first-order and provisional. ``peak`` >= max(|x|, |y|)."""
+    a = [abs(float(c)) for c in thiran_coefficients_fixture(N, D)]
+    g = np.abs(thiran_inverse_denominator_response(N, D, n_max))
+    run, quiet, stop = 0.0, 0, None
+    for i, v in enumerate(g):
+        run += v
+        quiet = quiet + 1 if v <= run * 2.0 ** -60 else 0
+        if quiet >= 64:
+            stop = i
+            break
+    if stop is None or not math.isfinite(run):
+        return {"converged": False, "rounding": math.inf, "transient": math.inf, "s_a": math.inf}
+    gam = _gamma(2 * int(N) + int(tones_count) + 18)
+    sa, sb = math.fsum(a[1:]), math.fsum(a)
+    den = 1.0 - run * gam * sa
+    tail = float(np.sum(g[min(int(start), g.size):stop + 1])) if start <= stop else 0.0
+    return {"converged": True, "s_a": run, "terms": stop + 1,
+            "rounding": run * gam * (sb + sa) * float(peak) / den, "transient": float(peak) * sb * tail}
+
+
+def farrow_matrix_fixture(N: int) -> list[list[F]]:
+    """C[k][p], exact: the Lagrange coefficient h_k(D) = prod_{m != k} (D - m)/(k - m) = sum_p C[k][p] d^p in the
+    centred variable d = D - N/2 (written here, independently of reference/kernels)."""
+    N = int(N)
+    C = []
+    for k in range(N + 1):
+        poly = [F(1)]
+        for m in range(N + 1):
+            if m == k:
+                continue
+            c0, sc = F(N, 2) - m, F(1, k - m)                    # (d + N/2 - m) / (k - m)
+            nxt = [F(0)] * (len(poly) + 1)
+            for p, v in enumerate(poly):
+                nxt[p] += v * c0 * sc
+                nxt[p + 1] += v * sc
+            poly = nxt
+        C.append(poly)
+    return C
+
+
+def mock_farrow(x: np.ndarray, delays, N: int, coefficient_error: tuple[int, int, float] | None = None
+                ) -> np.ndarray:
+    """Farrow-structure Lagrange fractional delay, periodic steady state: y[i] = sum_p d_i^p v_p[i],
+    v_p[i] = sum_k C[k][p] x[(i - k) mod n], d_i = D_i - N/2, Horner in d_i from p = N down; k ascending.
+    ``delays``: a scalar (constant delay) or one value per output sample, in samples from tap 0.
+    ``coefficient_error`` = (k, p, delta) multiplies C[k][p] by (1 + delta) (LAB-RS-N08); None is the template."""
+    N = int(N)
+    C = [[float(v) for v in row] for row in farrow_matrix_fixture(N)]
+    if coefficient_error is not None:
+        k, p, delta = coefficient_error
+        C[int(k)][int(p)] = C[int(k)][int(p)] * (1.0 + float(delta))
+    x = np.asarray(x, dtype=np.float64)
+    n_x = x.size
+    D = np.broadcast_to(np.asarray(delays, dtype=np.float64), (n_x,))
+    y = np.zeros(n_x)
+    for i in range(n_x):
+        d = D[i] - N / 2.0
+        acc = 0.0
+        for p in range(N, -1, -1):
+            v = 0.0
+            for k in range(N + 1):
+                v += C[k][p] * x[(i - k) % n_x]
+            acc = acc * d + v
+        y[i] = acc
+    return y
+
+
+def farrow_device_bound(N: int, D: float, tones) -> float:
+    """Declared-arithmetic bound of ``mock_farrow`` at a constant delay (note, T3):
+    gamma_{3N+T+20} sum_p |d|^p sum_k |C[k][p]| S_x."""
+    N = int(N)
+    C = farrow_matrix_fixture(N)
+    d = abs(F(float(D)) - F(N, 2))
+    amp = sum((d ** p * sum(abs(C[k][p]) for k in range(N + 1)) for p in range(N + 1)), F(0))
+    s_x = sum(abs(a) for _, a, _ in tones)
+    return _gamma(3 * N + len(tones) + 20) * float(amp) * (1.0 + 4.0 * U) * s_x
+
+
+def mock_farrow_n08(x: np.ndarray, delays, N: int, k: int, p: int, delta: float) -> np.ndarray:
+    """LAB-RS-N08: Farrow structure with one wrong coefficient, C[k][p] (1 + delta)."""
+    return mock_farrow(x, delays, N, (k, p, delta))
+
+
+def mock_thiran_n07(x: np.ndarray, N: int, D) -> np.ndarray:
+    """LAB-RS-N07: Thiran all-pass with a delay below the admissible range (D < N - 1, exact): unstable."""
+    if not F(D) < int(N) - 1:
+        raise ValueError("N07 is the Thiran all-pass with D < N - 1")
+    return mock_thiran(x, N, D)
+
+
+def mock_round_trip(x: np.ndarray, h: np.ndarray, g: np.ndarray, L: int, h_j0: int = 0, g_j0: int = 0
+                    ) -> np.ndarray:
+    """Round trip up L, h, g, down L in periodic steady state, as two ``mock_polyphase`` stages:
+    v = polyphase(x, h, h_j0, L, 1), y = polyphase(v, g, g_j0, 1, L). Output at the input rate, not compensated."""
+    x = np.asarray(x, dtype=np.float64)
+    L = int(L)
+    v = mock_polyphase(x, np.asarray(h, dtype=np.float64), int(h_j0), L, 1, x.size * L)
+    return mock_polyphase(v, np.asarray(g, dtype=np.float64), int(g_j0), 1, L, x.size)
+
+
+def round_trip_device_bound(h: np.ndarray, g: np.ndarray, L: int, h_j0: int, tones) -> float:
+    """Declared-arithmetic bound of ``mock_round_trip``: stage 2 rounding on a signal bounded by G_h S_x, plus the
+    stage 1 error amplified by sum|g|: (gamma_{len g + T + 16} + gamma_{len h + T + 16}(1 + ...)) sum|g| G_h S_x."""
+    ha, ga = np.abs(np.asarray(h, dtype=np.float64)), np.abs(np.asarray(g, dtype=np.float64))
+    s_x = sum(abs(a) for _, a, _ in tones)
+    branch = max(math.fsum(ha[(np.arange(ha.size) + h_j0) % L == r]) for r in range(L))
+    sg = math.fsum(ga)
+    g1, g2 = _gamma(ha.size + len(tones) + 16), _gamma(ga.size + len(tones) + 16)
+    return (g1 + g2 * (1.0 + g1)) * sg * branch * s_x
+
+
+def round_trip_integer_compensation_samples(len_h: int, len_g: int, L: int, h_j0: int = 0, g_j0: int = 0) -> int:
+    """The whole-sample compensation of the N02 device: floor(tau + 1/2), tau = (m_first + m_last)/2 the centre of
+    the round-trip taps (input samples)."""
+    s = int(h_j0) + int(g_j0)
+    e = s + int(len_h) + int(len_g) - 2
+    m_first, m_last = -((-s) // int(L)), e // int(L)
+    return (m_first + m_last + 1) // 2
+
+
+def mock_round_trip_integer_compensation(x: np.ndarray, h: np.ndarray, g: np.ndarray, L: int, h_j0: int = 0,
+                                         g_j0: int = 0) -> np.ndarray:
+    """LAB-RS-N02: the round trip with its latency compensated by a WHOLE number of samples
+    (z[n] = wet[n + floor(tau + 1/2)], periodic). Correct when tau is an integer; when the round trip has a
+    half-sample latency the output is misaligned by half a sample against the dry signal."""
+    wet = mock_round_trip(x, h, g, L, h_j0, g_j0)
+    d = round_trip_integer_compensation_samples(len(h), len(g), L, h_j0, g_j0)
+    return np.roll(wet, -d)
+
+
+def mock_playback_jitter(x: np.ndarray, kernel: Callable[[F], F], support: int, P: int, Q: int, n_out: int,
+                         weyl_step: F, amplitude: F) -> np.ndarray:
+    """LAB-RS-N10: table playback whose read position carries a deterministic jitter (a Weyl sequence, no seed):
+    t_n = n P / Q + amplitude (frac(n weyl_step) - 1/2), exact rationals; otherwise ``mock_playback``."""
+    n_x = x.size
+    y = np.zeros(n_out)
+    step, amp = F(weyl_step), F(amplitude)
+    for n in range(n_out):
+        w = n * step
+        t = F(n * P, Q) + amp * (w - math.floor(w) - F(1, 2))
+        acc = 0.0
+        for m in range(math.floor(t) - support, math.floor(t) + support + 2):
+            kv = kernel(t - m)
+            if kv:
+                acc += x[m % n_x] * float(kv)
+        y[n] = acc
+    return y
+
+
+def heritage_hold_reconstruction(x: np.ndarray, L: int) -> np.ndarray:
+    """LAB-RS-H01: hold reconstruction (no anti-imaging filter) by L: every input sample repeated L times.
+    Declared kernel: ``hold_prototype(L)`` (L/1). The images are the characteristic of the model."""
+    x = np.asarray(x, dtype=np.float64)
+    h, j0 = hold_prototype(L)
+    return mock_polyphase(x, h, j0, int(L), 1, x.size * int(L))
+
+
+def heritage_hold_reconstruction_capture(x: np.ndarray, L: int) -> np.ndarray:
+    """LAB-RS-H04: the H01 capture, to be characterised once and evaluated under two profiles (the evaluation is
+    not part of ``analysis``). Identical to H01 by construction."""
+    return heritage_hold_reconstruction(x, L)
+
+
+def heritage_playback_bit_depth(x: np.ndarray, P: int, Q: int, n_out: int, bits: int) -> np.ndarray:
+    """LAB-RS-H05: linear-interpolation table playback at rho = P / Q with a DECLARED output word length: every
+    output sample rounded to the grid 2^-(bits-1) (round half to even). Declared model: the triangle kernel
+    (``linear_prototype(Q)``) followed by that quantiser; |error| <= 2^-bits per sample."""
+    q = 2.0 ** (int(bits) - 1)
+    return np.rint(mock_playback(x, linear_exact, 1, P, Q, n_out) * q) / q
+
+
+SPEC["mock_thiran"] = {
+    "equation": "y[n] = sum_{k=0}^{N} a_{N-k} x[n-k] - sum_{k=1}^{N} a_k y[n-k], zero initial state",
+    "order": "feed-forward k ascending, then feedback k ascending",
+    "arithmetic": "float64; coefficients the correctly rounded exact rationals",
+    "bound": "thiran_device_bound (first-order, S_A a converged sum: provisional)"}
+SPEC["mock_farrow"] = {
+    "equation": "y[i] = sum_p d_i^p sum_k C[k][p] x[(i-k) mod n], d_i = D_i - N/2",
+    "order": "Horner from p = N; k ascending", "arithmetic": "float64; C the correctly rounded exact rationals",
+    "bound": "gamma_{3N+T+20} sum_p |d|^p sum_k |C[k][p]| S_x (constant delay)"}
+SPEC["mock_round_trip"] = {
+    "equation": "y = polyphase(polyphase(x, h, L/1), g, 1/L)", "order": "as mock_polyphase, twice",
+    "arithmetic": "float64", "bound": "round_trip_device_bound"}
+
+TEMPLATES.update({"mock_thiran": mock_thiran, "mock_farrow": mock_farrow, "mock_round_trip": mock_round_trip})
+DEFECTS.update({"N02": mock_round_trip_integer_compensation, "N07": mock_thiran_n07, "N08": mock_farrow_n08,
+                "N10": mock_playback_jitter})
+HERITAGE.update({"H01": heritage_hold_reconstruction, "H04": heritage_hold_reconstruction_capture,
+                 "H05": heritage_playback_bit_depth})
