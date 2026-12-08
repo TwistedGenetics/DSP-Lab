@@ -2547,7 +2547,7 @@ rejects (descriptive).
 3. **The rule's cost:** at N = 256 every coloured model is withheld; at N = 4096 only the line next to the
    resonance is.
 4. *Post hoc.* **The three record tests do not replace the design-level rule.** For moderate miscalibration
-   (κ 0.86–0.89, six cells) they reject in only 3–10 % of trials. In the anti-conservative cell they reject 83.5 %
+   they rarely reject: 2.8–4.7 % of trials in the four cells with κ 0.86–0.89, and 9.7 % at κ = 0.77. In the anti-conservative cell they reject 83.5 %
    and the remaining 16.5 % of trials cover 0.54.
 5. *Post hoc.* **The record tests can harm an allowed cell.** At AR(2), N = 1024, f_B (line on the resonance,
    locally symmetric) the unconditional coverage is 0.9495, but the slope test rejects 48 % of trials and the trials
