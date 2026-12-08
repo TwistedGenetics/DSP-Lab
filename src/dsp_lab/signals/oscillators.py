@@ -71,3 +71,107 @@ def static_line(f: Any, fs: Any, n: int, amplitude: complex) -> np.ndarray:
     a = complex(amplitude)
     th = 2.0 * np.pi * _phase_turns(_q(f, "f"), _q(fs, "fs"), int(n))
     return a.real * np.cos(th) - a.imag * np.sin(th)
+
+
+# ----------------------------------------------------------------------------- Stage D fixture devices (C20 design)
+# Devices only: written from the waveform definitions in the time domain, never from a Fourier series.
+
+def _phase_index(f: Fraction, fs: Fraction, n: int, offset: Fraction = Fraction(0)) -> tuple[list[int], int]:
+    """Exact integers k_n with phase_n = k_n / den = (f n / fs + offset) mod 1."""
+    r = f / fs
+    den = math.lcm(r.denominator, offset.denominator)
+    p = r.numerator * (den // r.denominator)
+    u = offset.numerator * (den // offset.denominator)
+    return [(p * i + u) % den for i in range(n)], den
+
+
+def naive_wave(kind: str, f0: Any, fs: Any, n: int, *, duty: Any = Fraction(1, 2), phase: Any = 0,
+               convention: str = "half_jump") -> np.ndarray:
+    """Trivial (non-band-limited) oscillator sampled at exact rational phase.
+
+    kind: 'saw' 2 phi - 1; 'square' +1 on (0, 1/2), -1 on (1/2, 1); 'pulse' +1 on (0, duty), -1 on (duty, 1);
+    'triangle' 2 |2 phi - 1| - 1. A sample exactly on a jump takes the C14 value of ``convention`` (half_jump: the
+    mean of the one-sided limits; right: the value after the jump; left: the value before it)."""
+    if kind == "saw":
+        return naive_saw(f0, fs, n, phase=phase, convention=convention)
+    if convention not in ("half_jump", "right", "left"):
+        raise ValueError("convention must be half_jump, right or left")
+    ks, den = _phase_index(_q(f0, "f0"), _q(fs, "fs"), int(n), _q(phase, "phase") % 1)
+    out = np.empty(int(n))
+    if kind == "triangle":
+        for i, k in enumerate(ks):
+            out[i] = float(2 * abs(2 * Fraction(k, den) - 1) - 1)
+        return out
+    if kind not in ("square", "pulse"):
+        raise ValueError(f"unknown waveform {kind!r}")
+    d = Fraction(1, 2) if kind == "square" else _q(duty, "duty")
+    if not 0 < d < 1:
+        raise ValueError("duty must lie strictly between 0 and 1")
+    edge = {"half_jump": (0.0, 0.0), "right": (1.0, -1.0), "left": (-1.0, 1.0)}[convention]   # at phi = 0, at phi = d
+    for i, k in enumerate(ks):
+        ph = Fraction(k, den)
+        out[i] = edge[0] if ph == 0 else (edge[1] if ph == d else (1.0 if ph < d else -1.0))
+    return out
+
+
+def synced_saw(f0: Any, fs: Any, n: int, ratio: Any, *, convention: str = "half_jump") -> np.ndarray:
+    """Hard-synced rising saw: the slave phase is frac(ratio * phi) and resets at every master cycle start."""
+    if convention != "half_jump":
+        raise ValueError("only the half_jump convention is implemented for the synced saw")
+    r = _q(ratio, "ratio")
+    if r <= 0:
+        raise ValueError("ratio must be positive")
+    ks, den = _phase_index(_q(f0, "f0"), _q(fs, "fs"), int(n))
+    out = np.empty(int(n))
+    for i, k in enumerate(ks):
+        ph = Fraction(k, den)
+        s = (r * ph) % 1
+        if ph == 0:                                   # master reset: from slave(frac(r)) (or +1 if r is an integer) to -1
+            before = 2 * (r % 1) - 1 if r % 1 != 0 else Fraction(1)
+            out[i] = float((before - 1) / 2)
+        elif s == 0:                                  # slave wrap inside the master cycle: from +1 to -1
+            out[i] = 0.0
+        else:
+            out[i] = float(2 * s - 1)
+    return out
+
+
+def pm_oscillator(fc: Any, fm: Any, beta: float, fs: Any, n: int, *, amplitude: float = 1.0) -> np.ndarray:
+    """x[n] = A cos(2 pi fc n / fs + beta sin(2 pi fm n / fs)), both phases reduced exactly."""
+    fs_q = _q(fs, "fs")
+    tc = 2.0 * np.pi * _phase_turns(_q(fc, "fc"), fs_q, int(n))
+    tm = 2.0 * np.pi * _phase_turns(_q(fm, "fm"), fs_q, int(n))
+    return amplitude * np.cos(tc + float(beta) * np.sin(tm))
+
+
+def fm_oscillator(fc: Any, fm: Any, deviation: Any, fs: Any, n: int, *, amplitude: float = 1.0,
+                  modulator_phase_turns: Any = 0) -> np.ndarray:
+    """Frequency modulation f(t) = fc + df cos(2 pi fm t + phi_m), phase integrated from t = 0 in closed form:
+    x[n] = A cos(2 pi fc n/fs + (df/fm) [sin(2 pi fm n/fs + phi_m) - sin(phi_m)])."""
+    fs_q, fm_q = _q(fs, "fs"), _q(fm, "fm")
+    pm = _q(modulator_phase_turns, "modulator phase") % 1
+    tc = 2.0 * np.pi * _phase_turns(_q(fc, "fc"), fs_q, int(n))
+    tm = 2.0 * np.pi * _phase_turns(fm_q, fs_q, int(n), pm)
+    beta = float(_q(deviation, "deviation") / fm_q)
+    return amplitude * np.cos(tc + beta * (np.sin(tm) - math.sin(2.0 * math.pi * float(pm))))
+
+
+def wavetable_oscillator(table: Sequence[float], f0: Any, fs: Any, n: int, *, interpolation: str = "linear"
+                         ) -> np.ndarray:
+    """Wavetable read-out at exact rational phase: position u = L phi; 'hold' returns table[floor(u)], 'linear'
+    interpolates between table[floor(u)] and the next entry (wrapping)."""
+    t = np.asarray(table, dtype=np.float64)
+    L = t.size
+    if interpolation not in ("hold", "linear"):
+        raise ValueError("interpolation must be 'hold' or 'linear'")
+    ks, den = _phase_index(_q(f0, "f0"), _q(fs, "fs"), int(n))
+    out = np.empty(int(n))
+    for i, k in enumerate(ks):
+        u = Fraction(k * L, den)
+        j = u.numerator // u.denominator
+        if interpolation == "hold":
+            out[i] = t[j % L]
+        else:
+            a = float(u - j)
+            out[i] = (1.0 - a) * t[j % L] + a * t[(j + 1) % L]
+    return out

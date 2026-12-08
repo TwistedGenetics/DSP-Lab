@@ -2,7 +2,7 @@
 
 Checkpoint 19 §3 authorises a controlled Stage D, "oscillator reference models". This design is committed **before**
 the implementation. (The checkpoint-18 note `M2_3_STAGE_D_PREPARATION.md` used "Stage D" for nonlinear and quantiser
-aliasing; under checkpoint 19 that work is prepared as **Stage E**, see `M2_3_STAGE_E_PREPARATION.md`.)
+aliasing; under checkpoint 19 that work is prepared as **Stage E**; see amendment 1.)
 
 Stage D adds no new estimator. It supplies **declared device models** for oscillators, built only from the
 independent reference library, plus oscillator fixture devices, and validates them through the unchanged Stage A
@@ -75,3 +75,16 @@ them under their origin label and makes no aliasing claim for them. The role tax
   convention `right` declared as `half_jump`.
 - **D-9** Separation: `oscillator_models.py` imports no estimator (`analysis.lines`, `analysis.aliasing`) and no
   device (`signals`); devices import no reference.
+
+## Amendment 1 (2026-12-08, during implementation; no statistics exist for Stage D)
+
+1. **Mutation 2.** The triangle used here, 2|2φ − 1| − 1, has coefficients 8/(πk)² for odd k, all positive: there is
+   no sign alternation to drop. Mutation 2 is replaced by a wrong decay order (1/k instead of 1/k²).
+2. **D-7 rate.** The folded partial sums converge as 1/M in the number M of complete fold pairs for jump-class and
+   kink-class waveforms alike (my first test expected 1/M² for the triangle; the expectation was wrong, the
+   implementation was not changed). LAB-OSC-007 uses the derived bound 2/(πq(M − ½)) for the saw.
+3. **D-3 model.** The declared PM model in LAB-OSC-003 keeps the sidebands with |c| > 10⁻²; weaker ones are below the
+   fixture's detection limit. The case makes no non-detection claim.
+4. **Naming.** "Stage E" preparation (nonlinear and quantiser aliasing, and the image role for resampling artefacts)
+   is `docs/M2_3_STAGE_D_PREPARATION.md` from checkpoint 18, kept under its original file name.
+
