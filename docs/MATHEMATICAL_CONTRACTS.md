@@ -526,6 +526,50 @@ Three workstreams, all completed and merged (`docs/PARALLEL_PROGRAMME.md`). Subj
 **Seeds (round 7).** Spent: 6243691988499733736 (E6-LP), 5390672648421093896 (E6-T), 2439252599816443446 (throwaway
 pilot, not evidence). M2.4 and M2.5 increments used none. No reserved binding seed was used.
 
+## Round-8 decisions of the integration authority (2026-12-08, after OWNER-026)
+
+Three workstreams, all completed and merged (`docs/PARALLEL_PROGRAMME.md`). Subject to independent review.
+
+**M2.3 Stage E** (`runner/nonlinear_models.py`, `signals/nonlinear_devices_stage_e.py`, LAB-NLA-001…008, N01)
+- Design committed before code (`8b3c22e`). Declared models: polynomial, hard clip (certified tail), quantiser (both
+  rules; series `reference_limited`), exactly sampled static model, ADAA1 polynomial, oversampled device,
+  conversion-kernel images.
+- **The image role is adopted as an additive change to `analysis/aliasing.py`** (`IMAGE`, `ImageComponent`, one path
+  in `plan`). Plain components never reach it; Stage C and D results are unchanged (re-implemented Stage C algorithm
+  gives byte-identical gated identification; five function hashes match). Image power is never counted as alias
+  power; a folded image keeps the role `image`. A separate role for folded images is **[open]**.
+- The entry point still lists image lines under `excluded_lines` with the mixed/edge wording. An image aggregate of
+  its own is **[open]** and belongs with the gate-revision-2 wiring, in one reviewed change to `aliasing_entry`.
+- Withheld, as designed: clip and quantiser identification at non-coherent fundamentals; non-polynomial ADAA; soft
+  clips; defect fixtures; all statistics (a pre-registered study later).
+- Fixture roots (not evidence): 7750783221241440966 (lab), 7840993215975546327 (tests).
+
+**M2.4 production increment 2** (fractional delay, latency, round trips; N02, N07, N08, N10; H01, H04, H05)
+- Interface section 2.6 is complete. The round-trip passband magnitude is reported, not judged (R3-3 stays a
+  proposal).
+- N10 fails only the existing unplanned-line check; AC-RS-6 is **not** claimed for it until interface 2.7 exists.
+- A batch of unplanned bins at the rounding level beside a lone line raises `ILL_CONDITIONED` in `analysis.lines`;
+  the batch limit is 5, not the 20 the note first fixed. Recorded as a limitation with its own test. A floor in the
+  `lines` refinement test or a larger `max_lines` is **[open]** (configuration work).
+- **[open]** for review: DC group delay as the latency of non-symmetric prototypes; `phase_tolerance_rad`; whether
+  M2.1 should refuse captures above about 10¹⁵⁴ (an unstable device now shows a `RuntimeWarning` before
+  `NON_STATIONARY`); the four origin pairs of the 3409-case grid; ν = 10⁻⁶ and 10⁻³ lying off any practical grid.
+- Heritage capture H05 with a noise reference would be reported `black_box_anomaly`. That wording describes an
+  unexplained component, not a defect; it stays, and the report layer must not present it as a fault (Heritage
+  policy). **[open]** for the report schema.
+
+**M2.5 production increment 2** (`analysis/imd.py`; `thd_plus_noise`; tanh and clipped-quantiser fixtures)
+- **Spec conflict recorded:** 19 + 20 kHz at 48 kHz has 11 colliding lines at Q = 5 as pre-registered, and two of
+  them hold a tone, so spec §2 refuses the plan at Q = 4 and 5. The refusal is implemented; the planned colliding
+  check ran at Q = 3 instead and **was not executed as written**. The spec and the pre-registered fixture disagree;
+  resolving it needs a reviewed revision. **[open]**.
+- No SMPTE or CCIF aggregate exists because the spec defines none; `named_aggregates` is returned as `withheld`.
+- The THD+N interval uses a normal approximation, not the spec's χ² wording (declared before code). Interval and
+  validity are unvalidated; A3 is deferred. **[open]**.
+- `SPEC_INCREMENT_2` stays separate from `SPEC` (the increment-1 test pins the `SPEC` keys).
+
+**Seeds (round 8).** None spent. No reserved binding seed used.
+
 ## Open items
 
 - **[open]** The window for non-coherent line estimation in M2.3 (Hann versus Blackman-Harris, or a declared choice per plan).

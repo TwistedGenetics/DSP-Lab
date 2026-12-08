@@ -376,3 +376,16 @@ Integration authority, in the main tree: product test 02 (Beta 3 drum correction
 Not advanced: M2.3 (gate revision 2 wiring waits for review; Stage E not started), guard revision 3, schema-3
 activation, M2.7–M2.10.
 
+**Round 8 (2026-12-08, OWNER-026): completed.** Three agents from `315c746`.
+
+| Workstream | Delivered | Merge |
+|---|---|---|
+| B, M2.3 Stage E | design before code; nonlinear, quantiser, ADAA1, oversampled and image models; additive image role; LAB-NLA-001…008, N01 (lab 176/176); 48 tests, 10 mutations | merged |
+| C, M2.4 production increment 2 | fractional delay, latency, round trips; four more defects, three more heritage fixtures; 60 tests, 12 mutations | merged |
+| D, M2.5 production increment 2 | `analysis/imd.py`, `thd_plus_noise`; 49 tests, 20 mutations; A5(b) not started; one planned check not executed as written (spec conflict) | merged |
+
+Integration authority, in the main tree: product test 03 (per-drum fade proposal; listening pack) and the
+cross-platform request for the next scheduled product build.
+Not advanced: M2.6 (its next steps are adoption decisions that wait for review), gate revision 2 wiring, guard
+revision 3, schema-3 activation, M2.7–M2.10.
+

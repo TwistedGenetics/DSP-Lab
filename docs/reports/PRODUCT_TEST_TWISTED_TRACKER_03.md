@@ -129,7 +129,7 @@ times: **original, then 3 ms, then per-drum**, with 0.7 s of silence between. Mo
 | File | What to listen for |
 |---|---|
 | `1_909_pattern.wav`, `2_808_pattern.wav` | Overall: clicks in the first pass; whether passes 2 and 3 differ at all in the fill |
-| `3_909_kick_64ths.wav` | The proposal's best case: pass 2 is louder (+4.3 dB) than pass 3 |
+| `3_909_kick_64ths.wav` | The proposal's best case: pass 2 peaks 4.3 dB over a single hit, pass 3 0.7 dB |
 | `4_909_high_tom_32nds.wav` | A common fill speed: pass 2 +3.6 dB over a single hit, pass 3 +0.2 dB |
 | `5_808_low_tom_fast_long.wav` | Whether the proposal's brighter edge (pass 3) is audible on a low tom |
 | `6_909_kick_tuned_down_no_attack.wav` | The proposal's worst case by measurement: listen for a tick on each hit in pass 3 |
