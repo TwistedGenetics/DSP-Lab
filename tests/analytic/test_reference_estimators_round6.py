@@ -418,7 +418,17 @@ def test_mutation_chi_square_term_with_the_wrong_exponent_is_caught(monkeypatch)
     assert quantile_solves_its_equation()
     monkeypatch.setattr(E, "_calibration_defect_t", lambda q, nu, alpha: 2.0 * D.t_sf(q, nu)
                         + (1.0 + q * q / nu) ** (-nu) - 2.0 * alpha)
+    monkeypatch.setattr(E, "_QUANTILE_T_CACHE", {})      # the quantile is memoised: a mutant must not see old values
     assert caught(quantile_solves_its_equation) and caught(coverage_is_calibrated)
+
+
+def test_estimated_scale_quantile_memo_returns_the_solved_value_and_stays_bounded(monkeypatch):
+    monkeypatch.setattr(E, "_QUANTILE_T_CACHE", {})
+    for i in range(300):
+        nu = 5.0 + 0.01 * i
+        assert E.calibrated_phase_quantile_estimated_scale(nu) == E._solve_calibrated_quantile_t(nu, 0.95)
+        assert E.calibrated_phase_quantile_estimated_scale(nu) == E._solve_calibrated_quantile_t(nu, 0.95)
+    assert len(E._QUANTILE_T_CACHE) <= 256
 
 
 def test_estimated_scale_items_are_exported_and_documented():

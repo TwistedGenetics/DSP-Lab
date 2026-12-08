@@ -2556,6 +2556,22 @@ def calibrated_phase_quantile_estimated_scale(nu: float, level: float = 0.95) ->
         raise ValueError("nu must be finite and >= 1")
     if not 0.0 < level < 1.0:
         raise ValueError("level must be in (0, 1)")
+    key = (nu, float(level))
+    if key not in _QUANTILE_T_CACHE:
+        if len(_QUANTILE_T_CACHE) >= 256:
+            _QUANTILE_T_CACHE.clear()
+        _QUANTILE_T_CACHE[key] = _solve_calibrated_quantile_t(nu, float(level))
+    return _QUANTILE_T_CACHE[key]
+
+
+_QUANTILE_T_CACHE: dict[tuple[float, float], float] = {}     # a pure function of (nu, level): memoised, at most 256
+
+
+def _solve_calibrated_quantile_t(nu: float, level: float) -> float:
+    """The bisection of ``calibrated_phase_quantile_estimated_scale`` (which validates the arguments and memoises).
+
+    Units: dimensionless. Convention: as the public function. Exactness: bisection to float64, conservative side.
+    """
     alpha = 1.0 - level
     lo, hi = 0.0, 4.0
     while _calibration_defect_t(hi, nu, alpha) > 0.0:
