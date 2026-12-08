@@ -102,8 +102,11 @@ def _truth(name, lay, Q):
             ang = m1 * PHI[0] + m2 * PHI[1]
             out[(m1, m2)] = (abs(m1) + abs(m2), fr, coef, float(coef) * complex(math.cos(ang), math.sin(ang)))
     ref = {(p.m1, p.m2): p for p in RN.two_tone_products(POLY[name], f1, f2, a1, a2, PHI[0], PHI[1], Q, True)}
-    assert set(ref) == set(out)
+    assert set(ref) <= set(out)
     for k, (order, fr, coef, c) in out.items():
+        if k not in ref:           # the reference lists only labels that some term of the polynomial can reach
+            assert coef == 0, k
+            continue
         assert (ref[k].order, ref[k].frequency, ref[k].coefficient) == (order, fr, coef), k
         assert abs(ref[k].amplitude - c) <= 4e-16 * abs(c)
     return out
@@ -296,7 +299,9 @@ def test_a4_collision_free_products_against_the_exact_expansion(name, lay):
     assert bad == []
     assert len(m.products) == 31 and "collision_unresolved" not in m.statuses
     zero = [r for r in m.products if r["status"] == "below_noise_floor"]
-    assert len(zero) == {"P-c3": 21, "P-q5": 9, "P-a5": 0}[name]     # products whose exact coefficient is 0
+    truth = _truth(name, lay, 5)
+    assert len(zero) == sum(v[2] == 0 for v in truth.values())      # products whose exact coefficient is 0
+    assert (len(zero) > 0) == (name != "P-a5")
     assert all(r["complex_amplitude"] is not None and r["phase_status"] == "phase_not_meaningful" for r in zero)
 
 
@@ -612,8 +617,11 @@ def test_thd_plus_noise_withheld_fields_stay_present_and_error_paths():
         NL.thd_plus_noise(y, 48000.0, f0, AUDIO, 3)
     assert e.value.code == errors.BAD_ARGUMENT
     with pytest.raises(MeasurementError) as e:
-        NL.thd_plus_noise(_multisine(n, [5 * c + 1], 0.1), FS, f0, AUDIO, 3)
+        NL.thd_plus_noise(RF.sampled([(2 * f0, 0.1)], FS, n), FS, f0, AUDIO, 3)      # a harmonic, no fundamental
     assert e.value.code == errors.NO_FUNDAMENTAL
+    with pytest.raises(MeasurementError) as e:       # no content at any requested line: lines.py's own code, not
+        NL.thd_plus_noise(_multisine(n, [5 * c + 1], 0.1), FS, f0, AUDIO, 3)        # translated (round-7 decision)
+    assert e.value.code == errors.ILL_CONDITIONED
     bad = y.copy()
     bad[3] = np.inf
     with pytest.raises(MeasurementError) as e:
