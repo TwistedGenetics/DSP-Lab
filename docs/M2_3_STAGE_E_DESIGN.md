@@ -283,7 +283,7 @@ Everything below is deterministic and analytic. No statistical property is claim
 
 Observed values (fixtures of section 6; one run on the committed tree):
 - E-1: every device equals its model within 6·10⁻¹⁶ (bound 10⁻¹²); ADAA1 3·10⁻¹⁶ against the derived bound
-  3.3·10⁻¹⁰; oversampled clip (K = 2000) 3.2·10⁻⁷ against the certified bound 1.05·10⁻³.
+  2.9·10⁻¹⁰; oversampled clip (K = 2000) 3.2·10⁻⁷ against the certified bound 1.05·10⁻³.
 - E-2: 8 lines `model_consistent`; largest line error 0.26 of its C-2 bound; identified alias power 2.3249·10⁻⁴
   (model −4.7·10⁻⁸ from it, propagated bound 4.0·10⁻⁷).
 - E-3: alias error to intended −30.3 dB (symmetric clip) and −30.8 dB (asymmetric), equal to the reference within
