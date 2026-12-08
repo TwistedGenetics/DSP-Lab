@@ -148,3 +148,10 @@ point is academic; the peak figures at TUNE +12 would still stand.
 - A defect in my own driver was found and corrected during this work: the uniform 2, 1.5 and 1 ms runs were first
   made in ramp mode by mistake. The numbers disagreed with the product's own 2 ms figure, which exposed it; they were
   rerun. Only the corrected results are recorded.
+
+## 8. Owner decision (OWNER-027, 2026-12-08)
+
+The 3 ms correction is retained as the recommended Beta 3 candidate, subject to the owner's listening tests. The
+fixed per-drum fades are not recommended. Adaptive fades are deferred until after Beta 3, and the release is not
+delayed for further algorithm development. No further drum work is planned in DSP-Lab until then.
+
