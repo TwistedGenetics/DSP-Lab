@@ -2163,3 +2163,1025 @@ def local_probe_law(n: int, fs: Any, freqs: Sequence[Any], weights: Any, line: i
     corr = _canonical_correlation(Sigma, L, flat)
     return LocalProbeLaw(int(line), len(L), len(P), mean, var, 2.0 * mean * mean / var, design, 2 * len(P),
                          float(ev[0]), float(ev[-1]), corr)
+
+
+# =============================================================================================== round 6
+# Procedure LP (plan M2.6 sections 5.5 and 6.1) as a reference function, its withhold rule, the AR(2) noise model of
+# its validation experiment, and the calibrated arcsin phase interval with an estimated noise scale (CQ-28).
+# --- SciPy-free distribution functions (gap G1 of docs/M2_6_SHARED_STATISTICS_CATALOGUE.md). Their public home is
+# ``dsp_lab.reference.distributions`` (which re-exports them and states conventions and exactness classes); the
+# code lives here because tests/analytic/test_reference_estimators.py restricts the imports of this module to NumPy,
+# the standard library and ``reference.convergence``, and procedure LP below needs t and F quantiles.
+__all__ += [
+    "beta_inc",
+    "beta_inc_record",
+    "f_cdf",
+    "f_sf",
+    "f_quantile",
+    "f_isf",
+    "t_cdf",
+    "t_sf",
+    "t_quantile",
+    "t_isf",
+    "binomial_cdf",
+    "binomial_sf",
+    "clopper_pearson",
+    "noncentral_f_cdf",
+    "noncentral_f_sf",
+    "noncentral_f_sf_bound",
+    "noncentral_f_quantile"
+]
+
+_CF_RTOL = 4.0 * _EPS          # the last four convergents must agree to this relative spread
+_CF_MAX_TERMS = 200_000
+_CF_ACCEPT = 1e-12             # relative spread above which a fraction that ran out of terms is refused
+_POISSON_FLOOR = 1e-18         # mixture weights below this fraction of the modal weight are not summed
+
+
+# ------------------------------------------------------------------------------------------- incomplete beta
+def _cf_coefficient(a: Any, b: Any, x: Any, n: int) -> Any:
+    """d_n of the continued fraction 1/(1 + d_1/(1 + d_2/(1 + ...))) (DLMF 8.17.23), n >= 1:
+    d_{2m+1} = -(a + m)(a + b + m) x/((a + 2m)(a + 2m + 1)), d_{2m} = m (b - m) x/((a + 2m - 1)(a + 2m)).
+
+    Units: dimensionless. Convention: works for float and Fraction arguments. Exactness: exact formula.
+    """
+    m = n // 2
+    if n % 2:
+        return -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1))
+    return m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m))
+
+
+def _cf_convergents(a: Any, b: Any, x: Any, count: int) -> list[Any]:
+    """The first ``count`` convergents C_1, C_2, ... of 1/(1 + d_1/(1 + d_2/(1 + ...))) by the forward recurrence
+    (C_1 = 1, C_2 = 1/(1 + d_1), ...). With Fraction arguments the result is exact (used by the tests to check the
+    sign pattern); no rescaling is done here, so ``count`` should stay small for floats.
+
+    Units: dimensionless. Convention: C_n uses d_1 .. d_{n-1}. Exactness: exact recurrence.
+    """
+    a_prev, a_cur, b_prev, b_cur = 0 * x, 0 * x + 1, 0 * x + 1, 0 * x + 1
+    out = [a_cur / b_cur]
+    for n in range(1, count):
+        d = _cf_coefficient(a, b, x, n)
+        a_prev, a_cur = a_cur, a_cur + d * a_prev
+        b_prev, b_cur = b_cur, b_cur + d * b_prev
+        out.append(a_cur / b_cur)
+    return out
+
+
+def _cf_value(a: float, b: float, x: float, rtol: float = _CF_RTOL) -> tuple[float, float, int]:
+    """Limit of the continued fraction: (value, relative spread of the last four convergents, convergents used).
+    Raises ReferenceNotConverged if ``_CF_MAX_TERMS`` convergents do not agree to ``_CF_ACCEPT``.
+
+    Units: dimensionless. Convention: called with x <= (a + 1)/(a + b + 2), where the fraction converges fast.
+    Exactness: converged with record (four-convergent agreement; not an enclosure in general, module docstring).
+    """
+    a_prev, a_cur, b_prev, b_cur = 0.0, 1.0, 1.0, 1.0
+    last = [1.0]
+    spread = math.inf
+    n = 0
+    for n in range(1, _CF_MAX_TERMS):
+        d = _cf_coefficient(a, b, x, n)
+        a_prev, a_cur = a_cur, a_cur + d * a_prev
+        b_prev, b_cur = b_cur, b_cur + d * b_prev
+        big = abs(b_cur)
+        if big > 1e200 or big < 1e-200:
+            a_prev, a_cur, b_prev, b_cur = a_prev / big, a_cur / big, b_prev / big, b_cur / big
+        last.append(a_cur / b_cur)
+        if len(last) > 4:
+            last.pop(0)
+            spread = (max(last) - min(last)) / abs(last[-1])
+            if spread <= rtol:
+                break
+    if not spread <= _CF_ACCEPT:
+        raise ReferenceNotConverged(f"REFERENCE_NOT_CONVERGED: incomplete beta continued fraction, relative spread "
+                                    f"{spread:.3g} after {n + 1} convergents (a={a}, b={b}, x={x})")
+    return last[-1], spread, n + 1
+
+
+def _log_prefactor(a: float, b: float, x: float, xc: float) -> float:
+    """ln[x^a (1 - x)^b/(a B(a, b))], with xc = 1 - x supplied by the caller (so that it is exact near x = 1).
+
+    Units: natural log. Convention: 0 < x < 1. Exactness: float64; lgamma cancellation about eps |lgamma(a + b)|.
+    """
+    return a * math.log(x) + b * math.log(xc) + math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) - math.log(a)
+
+
+def _beta_pair(a: float, b: float, x: float, xc: float) -> tuple[float, float]:
+    """(I_x(a, b), 1 - I_x(a, b)), each computed without cancellation where it is the small one: the continued
+    fraction is applied to I_x(a, b) for x <= (a + 1)/(a + b + 2) and to I_{1-x}(b, a) otherwise.
+
+    Units: probability. Convention: xc = 1 - x supplied by the caller; a, b > 0. Exactness: as ``beta_inc``.
+    """
+    if not (a > 0 and b > 0 and math.isfinite(a) and math.isfinite(b)):
+        raise ValueError("a and b must be finite and > 0")
+    if not (0.0 <= x <= 1.0 and 0.0 <= xc <= 1.0):
+        raise ValueError("x and 1 - x must be in [0, 1]")
+    if x <= 0.0:
+        return 0.0, 1.0
+    if xc <= 0.0:
+        return 1.0, 0.0
+    if x <= (a + 1.0) / (a + b + 2.0):
+        v = math.exp(_log_prefactor(a, b, x, xc)) * _cf_value(a, b, x)[0]
+        v = min(1.0, max(0.0, v))
+        return v, 1.0 - v
+    v = math.exp(_log_prefactor(b, a, xc, x)) * _cf_value(b, a, xc)[0]
+    v = min(1.0, max(0.0, v))
+    return 1.0 - v, v
+
+
+def beta_inc(a: float, b: float, x: float) -> float:
+    """Regularised incomplete beta function I_x(a, b) = B(x; a, b)/B(a, b), 0 <= x <= 1, a, b > 0.
+
+    Units: probability (the CDF of a Beta(a, b) variable at x). Convention: DLMF 8.17.2. Exactness: converged with
+    record (continued fraction, four-convergent agreement to 9e-16; see the module docstring for what is not
+    certified). Agreement with ``scipy.special.betainc`` on the test grid is stated in the tests.
+    """
+    return _beta_pair(float(a), float(b), float(x), 1.0 - float(x))[0]
+
+
+def beta_inc_record(a: float, b: float, x: float) -> tuple[float, Any]:
+    """``beta_inc`` with its ConvergenceRecord: the value from K and from 2K convergents of the continued fraction
+    (K the count at which the four-convergent test stopped), declared accuracy 1e-13 relative to 1 (absolute on the
+    probability scale).
+
+    Units: probability. Convention: as ``beta_inc``. Exactness: converged with record (analytic).
+    """
+    a, b, x = float(a), float(b), float(x)
+    value = beta_inc(a, b, x)
+    if x <= 0.0 or x >= 1.0:
+        rec = _convergence_record("beta_inc", "analytic", "terms", [1, 2], [value, value], 1e-13)
+        return value, rec
+    direct = x <= (a + 1.0) / (a + b + 2.0)
+    aa, bb, xx, xxc = (a, b, x, 1.0 - x) if direct else (b, a, 1.0 - x, x)
+    k = max(4, _cf_value(aa, bb, xx)[2])
+    pre = math.exp(_log_prefactor(aa, bb, xx, xxc))
+    vals = []
+    for count in (k, 2 * k):
+        a_prev, a_cur, b_prev, b_cur = 0.0, 1.0, 1.0, 1.0
+        for n in range(1, count):
+            d = _cf_coefficient(aa, bb, xx, n)
+            a_prev, a_cur = a_cur, a_cur + d * a_prev
+            b_prev, b_cur = b_cur, b_cur + d * b_prev
+            big = abs(b_cur)
+            if big > 1e200 or big < 1e-200:
+                a_prev, a_cur, b_prev, b_cur = a_prev / big, a_cur / big, b_prev / big, b_cur / big
+        v = pre * a_cur / b_cur
+        vals.append(v if direct else 1.0 - v)
+    rec = _convergence_record("beta_inc", "analytic", "terms", [k, 2 * k], vals, 1e-13)
+    if not rec.accepted:
+        raise ReferenceNotConverged("REFERENCE_NOT_CONVERGED: " + "; ".join(rec.reasons), rec)
+    return value, rec
+
+
+def _beta_quantile(a: float, b: float, p: float, pc: float) -> tuple[float, float]:
+    """(u, 1 - u) with I_u(a, b) = p, where pc = 1 - p is supplied by the caller. The bisection runs on u when the
+    root is below 1/2 and on 1 - u (against the target pc of I_{1-u}(b, a)) otherwise, so that both members of the
+    pair keep full relative precision.
+
+    Units: dimensionless. Convention: 0 <= p <= 1. Exactness: bisection to float64 resolution of a monotone
+    function evaluated by ``beta_inc``.
+    """
+    if not (0.0 <= p <= 1.0 and 0.0 <= pc <= 1.0):
+        raise ValueError("probabilities must be in [0, 1]")
+    if p <= 0.0:
+        return 0.0, 1.0
+    if pc <= 0.0:
+        return 1.0, 0.0
+    half, half_c = _beta_pair(a, b, 0.5, 0.5)
+    if half >= p:
+        aa, bb, target, swap = a, b, p, False
+    else:
+        aa, bb, target, swap = b, a, pc, True
+        if half_c < pc:      # rounding at the centre: the root is 1/2 to float64
+            return 0.5, 0.5
+    lo, hi = 0.0, 0.5
+    for _ in range(1200):
+        mid = 0.5 * (lo + hi)
+        if mid <= lo or mid >= hi:
+            break
+        if _beta_pair(aa, bb, mid, 1.0 - mid)[0] < target:
+            lo = mid
+        else:
+            hi = mid
+    u = 0.5 * (lo + hi)
+    return (1.0 - u, u) if swap else (u, 1.0 - u)
+
+
+# ------------------------------------------------------------------------------------------- central F
+def _check_dof(*dofs: float) -> None:
+    if any(not (d > 0 and math.isfinite(d)) for d in dofs):
+        raise ValueError("degrees of freedom must be finite and > 0")
+
+
+def _f_pair(x: float, d1: float, d2: float) -> tuple[float, float]:
+    """(cdf, sf) of F(d1, d2) at x through I_u(d1/2, d2/2), u = d1 x/(d1 x + d2), 1 - u = d2/(d1 x + d2).
+
+    Units: probability. Convention: x <= 0 gives (0, 1); x = inf gives (1, 0). Exactness: as ``beta_inc``.
+    """
+    _check_dof(d1, d2)
+    if math.isnan(x):
+        raise ValueError("x must not be NaN")
+    if x <= 0.0:
+        return 0.0, 1.0
+    if math.isinf(x):
+        return 1.0, 0.0
+    den = d1 * x + d2
+    return _beta_pair(0.5 * d1, 0.5 * d2, d1 * x / den, d2 / den)
+
+
+def f_cdf(x: float, d1: float, d2: float) -> float:
+    """P(F <= x) for the central F law with (d1, d2) degrees of freedom.
+
+    Units: probability; x dimensionless (a ratio of mean squares). Convention: d1 numerator, d2 denominator dof.
+    Exactness: converged with record (one ``beta_inc``).
+    """
+    return _f_pair(float(x), float(d1), float(d2))[0]
+
+
+def f_sf(x: float, d1: float, d2: float) -> float:
+    """P(F > x) for the central F law, computed as an incomplete beta of the complementary argument (no 1 - cdf
+    cancellation in the upper tail).
+
+    Units: probability. Convention: as ``f_cdf``. Exactness: converged with record.
+    """
+    return _f_pair(float(x), float(d1), float(d2))[1]
+
+
+def _f_from_u(u: float, uc: float, d1: float, d2: float) -> float:
+    return math.inf if uc <= 0.0 else d2 * u / (d1 * uc)
+
+
+def f_quantile(p: float, d1: float, d2: float) -> float:
+    """x with P(F(d1, d2) <= x) = p. For upper-tail levels use ``f_isf`` (it takes the tail probability exactly).
+
+    Units: dimensionless. Convention: p in [0, 1]; p = 1 gives inf. Exactness: bisection of ``f_cdf``.
+    """
+    _check_dof(d1, d2)
+    u, uc = _beta_quantile(0.5 * d1, 0.5 * d2, float(p), 1.0 - float(p))
+    return _f_from_u(u, uc, d1, d2)
+
+
+def f_isf(q: float, d1: float, d2: float) -> float:
+    """x with P(F(d1, d2) > x) = q (the critical value at level q).
+
+    Units: dimensionless. Convention: q in [0, 1]; q = 0 gives inf. Exactness: bisection of ``f_sf``.
+    """
+    _check_dof(d1, d2)
+    u, uc = _beta_quantile(0.5 * d1, 0.5 * d2, 1.0 - float(q), float(q))
+    return _f_from_u(u, uc, d1, d2)
+
+
+# ------------------------------------------------------------------------------------------- Student t
+def t_sf(t: float, nu: float) -> float:
+    """P(T > t) for Student's t with nu degrees of freedom: I_{nu/(nu + t^2)}(nu/2, 1/2)/2 for t >= 0 and one minus
+    that for t < 0.
+
+    Units: probability. Convention: nu real > 0. Exactness: converged with record (one ``beta_inc``).
+    """
+    t, nu = float(t), float(nu)
+    _check_dof(nu)
+    if math.isnan(t):
+        raise ValueError("t must not be NaN")
+    if math.isinf(t):
+        return 0.0 if t > 0 else 1.0
+    den = nu + t * t
+    tail = 0.5 * _beta_pair(0.5 * nu, 0.5, nu / den, t * t / den)[0]
+    return tail if t >= 0 else 1.0 - tail
+
+
+def t_cdf(t: float, nu: float) -> float:
+    """P(T <= t) for Student's t with nu degrees of freedom (= ``t_sf(-t, nu)`` by symmetry).
+
+    Units: probability. Convention: as ``t_sf``. Exactness: converged with record.
+    """
+    return t_sf(-float(t), nu)
+
+
+def t_isf(q: float, nu: float) -> float:
+    """t with P(T > t) = q.
+
+    Units: dimensionless. Convention: q in [0, 1]; q = 0 gives inf, q = 1 gives -inf. Exactness: bisection of the
+    incomplete beta function (``t_sf``).
+    """
+    q, nu = float(q), float(nu)
+    _check_dof(nu)
+    if not 0.0 <= q <= 1.0:
+        raise ValueError("q must be in [0, 1]")
+    if q > 0.5:
+        return -t_isf(1.0 - q, nu)
+    if q <= 0.0:
+        return math.inf
+    u, uc = _beta_quantile(0.5 * nu, 0.5, 2.0 * q, 1.0 - 2.0 * q)     # u = nu/(nu + t^2)
+    return math.sqrt(nu * uc / u)
+
+
+def t_quantile(p: float, nu: float) -> float:
+    """t with P(T <= t) = p (= -``t_isf(p, nu)``). For p near 1 prefer ``t_isf(1 - p)`` with the tail given exactly.
+
+    Units: dimensionless. Convention: p in [0, 1]. Exactness: bisection of ``t_cdf``.
+    """
+    return -t_isf(float(p), nu) if p != 0.5 else 0.0
+
+
+# ------------------------------------------------------------------------------------------- binomial
+def _check_binomial(n: int, p: float) -> tuple[int, float]:
+    if int(n) != n or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    if not 0.0 <= p <= 1.0:
+        raise ValueError("p must be in [0, 1]")
+    return int(n), float(p)
+
+
+def _binomial_pair(k: float, n: int, p: float) -> tuple[float, float]:
+    """(P(X <= k), P(X > k)) for X ~ Binomial(n, p): I_{1-p}(n - k, k + 1) and its complement.
+
+    Units: probability. Convention: k is floored (the CDF is a step function). Exactness: as ``beta_inc``.
+    """
+    n, p = _check_binomial(n, p)
+    if math.isnan(k):
+        raise ValueError("k must not be NaN")
+    if k < 0:
+        return 0.0, 1.0
+    if k >= n:
+        return 1.0, 0.0
+    kk = int(math.floor(k))
+    return _beta_pair(float(n - kk), float(kk + 1), 1.0 - p, p)
+
+
+def binomial_cdf(k: float, n: int, p: float) -> float:
+    """P(X <= k), X ~ Binomial(n, p).
+
+    Units: probability. Convention: k floored; k < 0 gives 0, k >= n gives 1. Exactness: converged with record
+    (one ``beta_inc``; the finite sum it equals is checked in the tests with exact rationals).
+    """
+    return _binomial_pair(k, n, p)[0]
+
+
+def binomial_sf(k: float, n: int, p: float) -> float:
+    """P(X > k), X ~ Binomial(n, p), without 1 - cdf cancellation.
+
+    Units: probability. Convention: as ``binomial_cdf``. Exactness: converged with record.
+    """
+    return _binomial_pair(k, n, p)[1]
+
+
+def clopper_pearson(x: int, n: int, level: float = 0.95, side: str = "two-sided") -> tuple[float, float]:
+    """Clopper-Pearson confidence interval (lower, upper) for a binomial proportion from x successes in n trials.
+
+    ``level`` is the CONFIDENCE LEVEL (0.95), never alpha. ``side``:
+      "two-sided"  alpha/2 in each tail: lower = Beta^-1(alpha/2; x, n - x + 1), upper = Beta^-1(1 - alpha/2;
+                   x + 1, n - x);
+      "upper"      one-sided upper bound at ``level``: (0, Beta^-1(level; x + 1, n - x));
+      "lower"      one-sided lower bound at ``level``: (Beta^-1(1 - level; x, n - x + 1), 1).
+    x = 0 gives lower = 0 and x = n gives upper = 1. This is the single convention recommended by the catalogue
+    (R-1): signature (x, n, level, side). The research-script copies use (x, n, conf), (k, n, alpha) and a
+    hard-coded 95 %; the tests prove agreement with each.
+
+    Units: probability. Convention: defining equations P(X >= x | lower) = alpha', P(X <= x | upper) = alpha'.
+    Exactness: exact definition; quantile by bisection of ``beta_inc`` (converged with record).
+    """
+    if int(x) != x or int(n) != n or n < 1 or not 0 <= x <= n:
+        raise ValueError("x and n must be integers with 0 <= x <= n and n >= 1")
+    if not 0.0 < level < 1.0:
+        raise ValueError("level must be in (0, 1)")
+    if side not in ("two-sided", "upper", "lower"):
+        raise ValueError("side must be 'two-sided', 'upper' or 'lower'")
+    x, n = int(x), int(n)
+    tail = (1.0 - level) / 2.0 if side == "two-sided" else 1.0 - level
+    lower, upper = 0.0, 1.0
+    if side != "upper" and x > 0:
+        lower = _beta_quantile(float(x), float(n - x + 1), tail, 1.0 - tail)[0]
+    if side != "lower" and x < n:
+        upper = _beta_quantile(float(x + 1), float(n - x), 1.0 - tail, tail)[0]
+    return lower, upper
+
+
+# ------------------------------------------------------------------------------------------- noncentral F
+def _poisson_window(mu: float) -> tuple[list[int], list[float]]:
+    """Indices j and Poisson(mu) weights around the mode, down to ``_POISSON_FLOOR`` times the modal weight.
+
+    Units: probability weights. Convention: mu >= 0. Exactness: float64 (lgamma); the omitted mass is accounted for
+    by the caller as 1 - sum(weights).
+    """
+    if mu <= 0.0:
+        return [0], [1.0]
+    mode = int(math.floor(mu))
+
+    def w(j: int) -> float:
+        return math.exp(j * math.log(mu) - mu - math.lgamma(j + 1.0))
+
+    top = w(mode)
+    js, ws = [mode], [top]
+    j = mode - 1
+    while j >= 0:
+        v = w(j)
+        if v < _POISSON_FLOOR * top:
+            break
+        js.append(j)
+        ws.append(v)
+        j -= 1
+    j = mode + 1
+    while True:
+        v = w(j)
+        if v < _POISSON_FLOOR * top:
+            break
+        js.append(j)
+        ws.append(v)
+        j += 1
+    return js, ws
+
+
+def _noncentral_f_pair(x: float, d1: float, d2: float, lam: float) -> tuple[float, float, float]:
+    """(cdf part, sf part, omitted Poisson weight) of F'(d1, d2; lam) at x:
+    cdf = sum_j w_j I_u(d1/2 + j, d2/2), sf = sum_j w_j (1 - I_u(d1/2 + j, d2/2)), w_j = Poisson(lam/2) weights,
+    u = d1 x/(d1 x + d2). Both sums run over the same window; cdf part + sf part + omitted weight = 1.
+
+    Units: probability. Convention: lam >= 0 is the numerator noncentrality. Exactness: each term as ``beta_inc``;
+    truncation certified: the true cdf lies in [cdf part, cdf part + omitted], the true sf likewise.
+    """
+    _check_dof(d1, d2)
+    if not (lam >= 0 and math.isfinite(lam)):
+        raise ValueError("the noncentrality must be finite and >= 0")
+    if math.isnan(x):
+        raise ValueError("x must not be NaN")
+    if x <= 0.0:
+        return 0.0, 1.0, 0.0
+    if math.isinf(x):
+        return 1.0, 0.0, 0.0
+    den = d1 * x + d2
+    u, uc = d1 * x / den, d2 / den
+    js, ws = _poisson_window(0.5 * lam)
+    lows, highs = [], []
+    for j, wj in zip(js, ws):
+        lo, hi = _beta_pair(0.5 * d1 + j, 0.5 * d2, u, uc)
+        lows.append(wj * lo)
+        highs.append(wj * hi)
+    omitted = max(0.0, 1.0 - math.fsum(ws))
+    return math.fsum(lows), math.fsum(highs), omitted
+
+
+def noncentral_f_cdf(x: float, d1: float, d2: float, lam: float) -> float:
+    """P(F' <= x) for the noncentral F law F'(d1, d2; lam) (numerator chi-square noncentral with parameter lam).
+
+    Units: probability. Convention: as SciPy's ``ncf(dfn, dfd, nc)``. Exactness: converged terms with a certified
+    truncation bound (``noncentral_f_sf_bound``); the value returned is the lower end of the enclosure.
+    """
+    return _noncentral_f_pair(float(x), float(d1), float(d2), float(lam))[0]
+
+
+def noncentral_f_sf(x: float, d1: float, d2: float, lam: float) -> float:
+    """P(F' > x) for F'(d1, d2; lam): the detection probability of an F test with threshold x when the line's
+    noncentrality is lam. Summed directly (no 1 - cdf cancellation).
+
+    Units: probability. Convention: as ``noncentral_f_cdf``. Exactness: as ``noncentral_f_cdf``; lower end of the
+    enclosure.
+    """
+    return _noncentral_f_pair(float(x), float(d1), float(d2), float(lam))[1]
+
+
+def noncentral_f_sf_bound(x: float, d1: float, d2: float, lam: float) -> tuple[float, float]:
+    """(sf, bound): ``noncentral_f_sf`` and the certified truncation bound of its Poisson mixture: the true value
+    lies in [sf, sf + bound] apart from the float64 evaluation of the terms (each as ``beta_inc``). The same bound
+    applies to the cdf.
+
+    Units: probability. Convention: as ``noncentral_f_cdf``. Exactness: certified truncation; terms converged.
+    """
+    _, sf, omitted = _noncentral_f_pair(float(x), float(d1), float(d2), float(lam))
+    return sf, omitted
+
+
+def noncentral_f_quantile(p: float, d1: float, d2: float, lam: float) -> float:
+    """x with P(F'(d1, d2; lam) <= x) = p, by bisection on u = d1 x/(d1 x + d2) in [0, 1].
+
+    Units: dimensionless. Convention: p in [0, 1); p = 1 gives inf. Exactness: bisection (float64 resolution in u)
+    of ``noncentral_f_cdf``.
+    """
+    d1, d2, lam, p = float(d1), float(d2), float(lam), float(p)
+    _check_dof(d1, d2)
+    if not 0.0 <= p <= 1.0:
+        raise ValueError("p must be in [0, 1]")
+    if p <= 0.0:
+        return 0.0
+    if p >= 1.0:
+        return math.inf
+    lo, hi = 0.0, 1.0
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if mid <= lo or mid >= hi:
+            break
+        if noncentral_f_cdf(d2 * mid / (d1 * (1.0 - mid)), d1, d2, lam) < p:
+            lo = mid
+        else:
+            hi = mid
+    u = 0.5 * (lo + hi)
+    return d2 * u / (d1 * (1.0 - u))
+
+
+# --- procedure LP
+
+__all__ += [
+    "LP_GUARD_BINS", "LP_STEP_BINS", "LP_MAX_PAIRS", "LP_MIN_PAIRS", "LP_EDGE_BINS", "LP_COLOUR_ALPHA",
+    "LP_MAX_LINE_PROBE_CORRELATION", "LP_COVERAGE_TOLERANCE", "LP_APPROXIMATE_BELOW_DOF",
+    "ar2_autocovariance", "ar2_psd", "local_probe_frequencies", "LocalProbeDesign", "local_probe_design",
+    "LocalProbeResult", "local_probe_estimate", "local_probe_predicted_coverage", "LocalProbeDeclaredCheck",
+    "local_probe_declared_check",
+]
+
+LP_GUARD_BINS = 4            # nearest probe; the round-4 distance at which the hann PSD rule holds to 1.5 %
+LP_STEP_BINS = 3             # hann: estimates 3 or more bins apart are uncorrelated in white noise
+LP_MAX_PAIRS = 8
+LP_MIN_PAIRS = 4             # nu >= 16: the K >= 8 rule of R2 in degrees of freedom
+LP_EDGE_BINS = 4             # probes stay this far from 0 and fs/2
+LP_COLOUR_ALPHA = 0.001      # PROVISIONAL: the gate's COLOUR_ALPHA, per record test
+LP_MAX_LINE_PROBE_CORRELATION = 0.05
+LP_COVERAGE_TOLERANCE = 0.005    # "valid" = within level +- 0.005 (LIM-104, PHASE_DELTA_MIN_SNR, E5-P rule P4)
+LP_APPROXIMATE_BELOW_DOF = 50.0  # the gate's MIN_NOISE_DOF: below it a result is at most "approximate"
+
+
+def _check_ar2(a1: float, a2: float, innovation_variance: float) -> tuple[float, float, float]:
+    a1, a2, s2 = float(a1), float(a2), float(innovation_variance)
+    if not (abs(a2) < 1.0 and a1 + a2 < 1.0 and a2 - a1 < 1.0):
+        raise ValueError("AR(2) needs a stationary pair: |a2| < 1, a1 + a2 < 1, a2 - a1 < 1")
+    if not s2 > 0:
+        raise ValueError("innovation_variance must be > 0")
+    return a1, a2, s2
+
+
+def ar2_autocovariance(n_lags: int, a1: float, a2: float, innovation_variance: float = 1.0) -> np.ndarray:
+    """Autocovariance r[k], k = 0 .. n_lags - 1, of the stationary AR(2) process
+    e[n] = a1 e[n-1] + a2 e[n-2] + u[n], u white with variance ``innovation_variance``:
+    r[0] = s_u^2 (1 - a2)/((1 + a2)((1 - a2)^2 - a1^2)), r[1] = a1 r[0]/(1 - a2), r[k] = a1 r[k-1] + a2 r[k-2]
+    (Yule-Walker). Complex poles rho e^{+-j w0} correspond to a1 = 2 rho cos w0, a2 = -rho^2 (a resonance at w0).
+
+    Units: (signal units)^2; lags in samples. Convention: stationary start. Exactness: exact closed form for r[0],
+    r[1]; the recursion is the stable (decaying) direction, float64 relative error of a few ulp per lag relative to
+    r[0].
+    """
+    n_lags = _check_n(n_lags)
+    a1, a2, s2 = _check_ar2(a1, a2, innovation_variance)
+    r = np.empty(max(n_lags, 2), dtype=np.float64)
+    r[0] = s2 * (1.0 - a2) / ((1.0 + a2) * ((1.0 - a2) ** 2 - a1 * a1))
+    r[1] = a1 * r[0] / (1.0 - a2)
+    for k in range(2, n_lags):
+        r[k] = a1 * r[k - 1] + a2 * r[k - 2]
+    return r[:n_lags]
+
+
+def ar2_psd(nu: Any, a1: float, a2: float, innovation_variance: float = 1.0) -> np.ndarray:
+    """Two-sided PSD of the AR(2) process per unit normalised frequency,
+    S(nu) = s_u^2/|1 - a1 e^{-j 2 pi nu} - a2 e^{-j 4 pi nu}|^2, so that int_{-1/2}^{1/2} S d nu = r[0].
+
+    Units: (signal units)^2 per cycle/sample; nu in cycles per sample. Convention: as ``ar2_autocovariance``.
+    Exactness: exact closed form; float64 evaluation.
+    """
+    a1, a2, s2 = _check_ar2(a1, a2, innovation_variance)
+    w = 2.0 * math.pi * np.asarray(nu, dtype=np.float64)
+    return s2 / np.abs(1.0 - a1 * np.exp(-1j * w) - a2 * np.exp(-2j * w)) ** 2
+
+
+def local_probe_frequencies(n: int, fs: Any, freqs: Sequence[Any], line: int, *, guard_bins: int = LP_GUARD_BINS,
+                            step_bins: int = LP_STEP_BINS, max_pairs: int = LP_MAX_PAIRS,
+                            edge_bins: int = LP_EDGE_BINS) -> list[tuple[Fraction, Fraction]]:
+    """Step 1 of procedure LP: the symmetric probe pairs (upper, lower) = f_L +- (guard + i step) fs/N, i = 0 ..
+    max_pairs - 1, innermost first. A pair is dropped (both members) when either member is within ``edge_bins`` bins
+    of 0 or fs/2, or within ``guard_bins`` bins of another modelled line.
+
+    Units: Hz (exact Fractions). Convention: C2 (frequencies in [0, fs/2]); bins are fs/N. Exactness: exact.
+    """
+    n = _check_n(n)
+    nus = _normalised(fs, freqs)
+    if not 0 <= int(line) < len(nus):
+        raise ValueError("line must index a modelled line")
+    if min(guard_bins, step_bins, max_pairs) < 1 or edge_bins < 0:
+        raise ValueError("guard, step and max_pairs must be >= 1 and edge >= 0")
+    fsq, b0 = _as_fraction(fs, "fs"), nus[int(line)] * n
+    others = [nu * n for i, nu in enumerate(nus) if i != int(line)]
+    pairs = []
+    for i in range(int(max_pairs)):
+        off = guard_bins + i * step_bins
+        up, lo = b0 + off, b0 - off
+        if lo < edge_bins or up > Fraction(n, 2) - edge_bins:
+            continue
+        if any(abs(p - o) < guard_bins for p in (up, lo) for o in others):
+            continue
+        pairs.append((up * fsq / n, lo * fsq / n))
+    return pairs
+
+
+@dataclass(frozen=True, eq=False)
+class LocalProbeDesign:
+    """Everything procedure LP derives from the design alone (no data): the probe layout, the joint estimator, the
+    white-structure blocks, the design-only degrees of freedom, the critical values of the interval and of the three
+    record tests, and the structural withhold verdict.
+
+    ``status`` is "computable" or "withheld"; ``reasons`` lists the structural rules that withhold (fewer than
+    ``LP_MIN_PAIRS`` pairs; rectangular weights; white-noise line-probe canonical correlation above
+    ``LP_MAX_LINE_PROBE_CORRELATION``; N - 2p' < 50). When withheld for lack of pairs the numerical fields are empty.
+    ``slope_bounds`` and ``curvature_bounds`` are the two-sided critical values (lower, upper) of the F ratios at
+    ``colour_alpha``; ``contamination_bound`` is the F(2, 2J - 2) critical value at colour_alpha/J.
+
+    Units: frequencies in Hz; ``estimator`` in 1/sample (theta = estimator @ x); G blocks dimensionless (variance of
+    theta per unit sigma^2). Convention: module conventions; probes ordered pair by pair (upper, lower), innermost
+    first. Exactness: exact layout; float64 linear algebra; critical values as ``reference.distributions``.
+    """
+
+    n: int
+    line: int
+    level: float
+    colour_alpha: float
+    pairs: tuple[tuple[Fraction, Fraction], ...]
+    status: str
+    reasons: tuple[str, ...]
+    estimator: np.ndarray | None = None
+    line_rows: tuple[int, ...] = ()
+    probe_rows: tuple[tuple[int, int], ...] = ()
+    g_line: np.ndarray | None = None
+    probe_inverses: tuple[np.ndarray, ...] = ()
+    nominal_dof: int = 0
+    design_dof: float = 0.0
+    line_probe_correlation: float = 0.0
+    t_critical: float = math.nan
+    slope_bounds: tuple[float, float] = (math.nan, math.nan)
+    curvature_bounds: tuple[float, float] = (math.nan, math.nan)
+    curvature_inner_pairs: int = 0
+    contamination_bound: float = math.nan
+    joint_freqs: tuple[Any, ...] = ()
+    fs: Any = 1
+    weights: Any = "hann"
+
+
+def local_probe_design(n: int, fs: Any, freqs: Sequence[Any], weights: Any, line: int, *, level: float = 0.95,
+                       colour_alpha: float = LP_COLOUR_ALPHA, guard_bins: int = LP_GUARD_BINS,
+                       step_bins: int = LP_STEP_BINS, max_pairs: int = LP_MAX_PAIRS,
+                       edge_bins: int = LP_EDGE_BINS) -> LocalProbeDesign:
+    """Steps 1, 2 and 5 of procedure LP for an interior line: probe layout, joint fit [modelled lines, probes] with
+    the measurement's own weights, design-only dof nu = (tr A G_PP)^2/tr((A G_PP)^2), and the critical values
+    t_{nu,(1+level)/2}; F(J, J) two-sided at ``colour_alpha`` (slope: upper against lower probes);
+    F(4 m_i, 4 (m - m_i)) two-sided (curvature: inner m_i = m // 2 pairs against the outer ones);
+    F(2, 2J - 2) at colour_alpha/J (contamination: one probe against the rest).
+
+    Units: Hz; level and colour_alpha are probabilities. Convention: module conventions; the line must be interior
+    (two coefficients). Exactness: exact layout; float64 estimator (as ``wls_covariance``); quantiles by bisection.
+    """
+    n = _check_n(n)
+    if not 0.0 < level < 1.0 or not 0.0 < colour_alpha < 1.0:
+        raise ValueError("level and colour_alpha must be in (0, 1)")
+    base = list(freqs)
+    if len(_line_indices(fs, base, line)) != 2:
+        raise ValueError("procedure LP needs an interior line (0 < f < fs/2)")
+    pairs = tuple(local_probe_frequencies(n, fs, base, line, guard_bins=guard_bins, step_bins=step_bins,
+                                          max_pairs=max_pairs, edge_bins=edge_bins))
+    reasons = []
+    if len(pairs) < LP_MIN_PAIRS:
+        reasons.append(f"{len(pairs)} symmetric probe pairs survive, fewer than {LP_MIN_PAIRS}")
+        return LocalProbeDesign(n, int(line), level, colour_alpha, pairs, "withheld", tuple(reasons))
+    if _resolve_weights(weights, n).label == "rectangular":
+        reasons.append("rectangular weights: the local PSD rule fails (R2)")
+    probes = [f for pair in pairs for f in pair]
+    allf = base + probes
+    _, _, B = _estimator_matrix(n, fs, allf, weights)
+    G = B @ B.T
+    L = _line_indices(fs, allf, line)
+    P = [tuple(_line_indices(fs, allf, len(base) + j)) for j in range(len(probes))]
+    A = _probe_form(G, P)
+    AG = A @ G
+    design = float(np.trace(AG)) ** 2 / float(np.sum(AG * AG.T))
+    corr = _canonical_correlation(G, L, [i for idx in P for i in idx])
+    if corr > LP_MAX_LINE_PROBE_CORRELATION:
+        reasons.append(f"line-probe canonical correlation {corr:.3g} > {LP_MAX_LINE_PROBE_CORRELATION}")
+    if n - B.shape[0] < 50:
+        reasons.append(f"N - 2p' = {n - B.shape[0]} < 50")
+    m, J = len(pairs), 2 * len(pairs)
+    mi = m // 2
+    half = 0.5 * colour_alpha
+    return LocalProbeDesign(
+        n, int(line), level, colour_alpha, pairs, "withheld" if reasons else "computable", tuple(reasons),
+        estimator=B, line_rows=tuple(L), probe_rows=tuple(P), g_line=G[np.ix_(L, L)].copy(),
+        probe_inverses=tuple(np.linalg.inv(G[np.ix_(idx, idx)]) for idx in P), nominal_dof=2 * J,
+        design_dof=design, line_probe_correlation=corr, t_critical=t_isf(0.5 * (1.0 - level), design),
+        slope_bounds=(f_quantile(half, J, J), f_isf(half, J, J)),
+        curvature_bounds=(f_quantile(half, 4 * mi, 4 * (m - mi)), f_isf(half, 4 * mi, 4 * (m - mi))),
+        curvature_inner_pairs=mi, contamination_bound=f_isf(colour_alpha / J, 2, 2 * J - 2),
+        joint_freqs=tuple(allf), fs=fs, weights=weights)
+
+
+@dataclass(frozen=True, eq=False)
+class LocalProbeResult:
+    """Output of procedure LP for one record. ``status``: "withheld" (the numbers are observations only: no interval,
+    no detection, no non-detection; withheld is never absence), "approximate" (dof below
+    ``LP_APPROXIMATE_BELOW_DOF``) or "permitted". ``reasons`` names every rule that withheld.
+
+    ``noise_scale`` = g_hat (a variance per sample); ``covariance`` = g_hat G_LL of (a, b);
+    ``amplitude_half_width`` = t_nu sqrt(g_hat d'G_LL d), d = (a, b)/|c_hat|; ``detection_f`` =
+    theta_L' cov^-1 theta_L/2 ~ F(2, nu) without a line. ``slope_ratio``, ``curvature_ratio``,
+    ``contamination_ratio`` are the three record-test statistics and ``*_rejects`` their verdicts.
+
+    Units: a, b, amplitude in signal units; covariance and noise_scale in (signal units)^2; ratios dimensionless.
+    Convention: C3 (c = a + jb, cosine phase), C17. Exactness: float64 evaluation of the stated formulas; the t and F
+    laws hold under the flat-PSD and independence conditions of plan section 5.5 (two-moment dof otherwise).
+    """
+
+    status: str
+    reasons: tuple[str, ...]
+    a: float
+    b: float
+    amplitude: float
+    noise_scale: float
+    covariance: np.ndarray
+    dof: float
+    amplitude_half_width: float
+    amplitude_low: float
+    amplitude_high: float
+    detection_f: float
+    slope_ratio: float
+    curvature_ratio: float
+    contamination_ratio: float
+    slope_rejects: bool
+    curvature_rejects: bool
+    contamination_rejects: bool
+
+
+def _probe_quadratics(theta: np.ndarray, design: LocalProbeDesign) -> np.ndarray:
+    """q_j = z_j' G_jj^-1 z_j for each probe (chi^2_2 times the local noise level when no line is at the probe).
+
+    Units: (signal units)^2. Convention: probe order of the design. Exactness: float64.
+    """
+    return np.array([float(theta[list(idx)] @ inv @ theta[list(idx)])
+                     for idx, inv in zip(design.probe_rows, design.probe_inverses)])
+
+
+def local_probe_estimate(x: Any, design: LocalProbeDesign) -> LocalProbeResult:
+    """Steps 2 to 6 of procedure LP for one record x of N samples and a design from ``local_probe_design``: the
+    joint WLS fit, the local noise scale g_hat = (1/(2J)) sum_j q_j, the reported covariance g_hat G_LL, the
+    delta-method amplitude interval with the t quantile of the design dof, and the three withholding tests.
+
+    The numbers are returned whatever the status; a caller must not form a claim from a "withheld" result.
+
+    Units: x in signal units. Convention: sample 0 is time zero (C3, C17). Exactness: see ``LocalProbeResult``.
+    """
+    if design.estimator is None:
+        raise ValueError("the design has no probes (withheld for lack of pairs): nothing can be estimated")
+    xv = np.asarray(x, dtype=np.float64)
+    if xv.shape != (design.n,) or not np.all(np.isfinite(xv)):
+        raise ValueError(f"x must be a finite 1-D record of {design.n} samples")
+    theta = design.estimator @ xv
+    q = _probe_quadratics(theta, design)
+    J = q.size
+    m = J // 2
+    g = float(np.sum(q)) / (2.0 * J)
+    ab = theta[list(design.line_rows)]
+    amp = float(math.hypot(ab[0], ab[1]))
+    cov = g * design.g_line
+    d = ab / amp if amp > 0 else np.array([1.0, 0.0])
+    hw = design.t_critical * math.sqrt(max(0.0, float(d @ cov @ d)))
+    det = float(ab @ np.linalg.solve(cov, ab)) / 2.0 if g > 0 else math.inf
+    up, lo = float(np.sum(q[0::2])), float(np.sum(q[1::2]))
+    mi = design.curvature_inner_pairs
+    inner, outer = float(np.sum(q[:2 * mi])) / (4.0 * mi), float(np.sum(q[2 * mi:])) / (4.0 * (m - mi))
+    slope = up / lo if lo > 0 else math.inf
+    curv = inner / outer if outer > 0 else math.inf
+    rest = (float(np.sum(q)) - q) / (2.0 * J - 2.0)
+    contam = float(np.max(np.where(rest > 0, 0.5 * q / np.where(rest > 0, rest, 1.0), np.inf)))
+    s_rej = not design.slope_bounds[0] <= slope <= design.slope_bounds[1]
+    c_rej = not design.curvature_bounds[0] <= curv <= design.curvature_bounds[1]
+    k_rej = contam > design.contamination_bound
+    reasons = list(design.reasons)
+    if s_rej:
+        reasons.append("slope test rejects: the PSD differs between the upper and lower probes")
+    if c_rej:
+        reasons.append("curvature test rejects: the PSD differs between the inner and outer probes")
+    if k_rej:
+        reasons.append("contamination test rejects: a probe holds a line or a narrow feature")
+    if reasons:
+        status = "withheld"
+    else:
+        status = "approximate" if design.design_dof < LP_APPROXIMATE_BELOW_DOF else "permitted"
+    return LocalProbeResult(status, tuple(reasons), float(ab[0]), float(ab[1]), amp, g, cov, design.design_dof, hw,
+                            amp - hw, amp + hw, det, slope, curv, contam, s_rej, c_rej, k_rej)
+
+
+def local_probe_predicted_coverage(kappa: float, satterthwaite_dof: float, design_dof: float,
+                                   level: float = 0.95) -> float:
+    """Coverage of the LP interval theta_hat +- t_{nu_d,(1+level)/2} sqrt(g_hat G) in a coefficient direction whose
+    true variance is kappa times the reported one in expectation, when g_hat ~ E[g_hat] chi^2_{nu_s}/nu_s
+    independently of the line estimate: the pivot is sqrt(kappa) T_{nu_s}, so
+
+        c = 1 - 2 P(T_{nu_s} > t_{nu_d,(1+level)/2}/sqrt(kappa)).
+
+    kappa = 1 and nu_s = nu_d give ``level`` exactly. This is the formula of the pre-registered withhold rule W2
+    (plan section 6.1).
+
+    Units: probability. Convention: kappa = true/reported variance (``LocalProbeLaw.covariance_ratio_*``).
+    Exactness: exact under the stated law; the chi^2 law of g_hat is a two-moment approximation in coloured noise.
+    """
+    if not (kappa > 0 and satterthwaite_dof > 0 and design_dof > 0 and 0.0 < level < 1.0):
+        raise ValueError("kappa and the dof must be > 0 and level in (0, 1)")
+    tcrit = t_isf(0.5 * (1.0 - level), design_dof)
+    return 1.0 - 2.0 * t_sf(tcrit / math.sqrt(kappa), satterthwaite_dof)
+
+
+@dataclass(frozen=True)
+class LocalProbeDeclaredCheck:
+    """Verdict of the design-level withhold rule of procedure LP for a declared noise autocovariance (rule 5 of plan
+    section 5.5 with the tolerance fixed in section 6.1): ``withhold`` is True when the structural design is
+    withheld, or the line-probe canonical correlation under the declared noise exceeds
+    ``LP_MAX_LINE_PROBE_CORRELATION``, or the predicted coverage at either extreme calibration ratio is outside
+    level +- ``LP_COVERAGE_TOLERANCE``. ``law`` is None when the design has no probes.
+
+    Units: probabilities. Convention: ratios are true/reported. Exactness: exact moments; two-moment coverage.
+    """
+
+    withhold: bool
+    reasons: tuple[str, ...]
+    law: LocalProbeLaw | None
+    coverage_at_ratio_min: float
+    coverage_at_ratio_max: float
+
+
+def local_probe_declared_check(design: LocalProbeDesign, autocovariance: Any) -> LocalProbeDeclaredCheck:
+    """Apply the design-level withhold rule to a declared stationary noise autocovariance (lags 0 .. N - 1), using
+    the exact ``local_probe_law`` of the design's joint fit and ``local_probe_predicted_coverage``.
+
+    Units: autocovariance in (signal units)^2. Convention: the declared noise is the worst case the device class
+    allows; the rule is two-sided (an interval that is much too wide is also withheld). Exactness: as the law.
+    """
+    reasons = list(design.reasons)
+    if design.estimator is None:
+        return LocalProbeDeclaredCheck(True, tuple(reasons), None, math.nan, math.nan)
+    nbase = len(design.joint_freqs) - 2 * len(design.pairs)
+    law = local_probe_law(design.n, design.fs, design.joint_freqs[:nbase], design.weights, design.line,
+                          design.joint_freqs[nbase:], autocovariance)
+    if law.line_probe_correlation > LP_MAX_LINE_PROBE_CORRELATION:
+        reasons.append(f"line-probe canonical correlation {law.line_probe_correlation:.3g} under the declared noise")
+    cmin = local_probe_predicted_coverage(law.covariance_ratio_min, law.satterthwaite_dof, law.design_dof, design.level)
+    cmax = local_probe_predicted_coverage(law.covariance_ratio_max, law.satterthwaite_dof, law.design_dof, design.level)
+    for c, which in ((cmin, "min"), (cmax, "max")):
+        if abs(c - design.level) > LP_COVERAGE_TOLERANCE:
+            reasons.append(f"predicted coverage {c:.4f} at covariance_ratio_{which} is outside "
+                           f"{design.level} +- {LP_COVERAGE_TOLERANCE}")
+    return LocalProbeDeclaredCheck(bool(reasons), tuple(reasons), law, cmin, cmax)
+
+
+# ----------------------------------------------------------------------- calibrated arcsin, estimated noise scale
+__all__ += ["calibrated_phase_quantile_estimated_scale", "calibrated_phase_coverage_estimated_scale",
+            "calibrated_phase_ci_estimated_scale"]
+
+
+def _calibration_defect_t(q: float, nu: float, alpha: float) -> float:
+    """2 P(T_nu > q) + (1 + q^2/nu)^(-nu/2) - 2 alpha: twice the worst-case miss probability of the arcsin interval
+    with multiplier q and a noise scale estimated with nu degrees of freedom, minus twice alpha. Decreasing in q.
+    Tends to ``_calibration_defect`` as nu -> infinity.
+
+    Units: probability. Convention: q >= 0, nu > 0. Exactness: closed form; the t tail as ``distributions.t_sf``.
+    """
+    return 2.0 * t_sf(q, nu) + math.exp(-0.5 * nu * math.log1p(q * q / nu)) - 2.0 * alpha
+
+
+def calibrated_phase_quantile_estimated_scale(nu: float, level: float = 0.95) -> float:
+    """The multiplier q_nu of the calibrated arcsin phase interval arg c_hat +- arcsin(q_nu s_hat/|c_hat|) when the
+    noise scale s_hat is ESTIMATED with nu degrees of freedom: the root of
+
+        2 P(T_nu > q) + (1 + q^2/nu)^(-nu/2) = 2 (1 - level).
+
+    Derivation (CQ-28). Model: c_hat = c + s (n_1 + j n_2), n_i independent N(0, 1); nu s_hat^2/s^2 ~ chi^2_nu,
+    independent of c_hat. Given U = s_hat/s = u the interval is the known-scale arcsin interval with multiplier q u,
+    whose miss probability at true SNR rho is 2 Phi(-qu) + int_{-qu}^{qu} phi(y) Phi(-sqrt(q^2u^2 - y^2) - rho) dy
+    (``calibrated_phase_quantile``): decreasing in rho for every u, with limit Phi(-qu) + exp(-q^2u^2/2)/2 as
+    rho -> 0. The unconditional miss probability is the mixture over U, hence also decreasing in rho, and
+
+        sup_rho P(miss) = E[Phi(-qU)] + E[exp(-q^2 U^2/2)]/2 = P(T_nu > q) + (1 + q^2/nu)^(-nu/2)/2,
+
+    because Phi(-qU) = P(Z < -qU | U) with Z/U ~ T_nu, and E exp(-t chi^2_nu) = (1 + 2t)^(-nu/2) at t = q^2/(2 nu).
+    The supremum is approached as rho -> 0 and is set to 1 - level. q_nu decreases to the known-scale value 2.2668
+    as nu -> infinity (level 0.95: 2.3661 at nu = 32, 2.4732 at nu = 16, 3.3231 at nu = 4, 16.34 at nu = 1).
+
+    Units: dimensionless (multiples of s_hat). Convention: isotropic covariance s^2 I; nu real >= 1 (Satterthwaite
+    values allowed; the chi^2 law is then a two-moment approximation and the bound is not certified). Exactness:
+    certified bound by the proof above (worst case attained in the limit) when the model holds exactly; exact
+    equation, bisection to float64 on the conservative (larger) side; t tail converged with record.
+    """
+    nu = float(nu)
+    if not (nu >= 1.0 and math.isfinite(nu)):
+        raise ValueError("nu must be finite and >= 1")
+    if not 0.0 < level < 1.0:
+        raise ValueError("level must be in (0, 1)")
+    key = (nu, float(level))
+    if key not in _QUANTILE_T_CACHE:
+        if len(_QUANTILE_T_CACHE) >= 256:
+            _QUANTILE_T_CACHE.clear()
+        _QUANTILE_T_CACHE[key] = _solve_calibrated_quantile_t(nu, float(level))
+    return _QUANTILE_T_CACHE[key]
+
+
+_QUANTILE_T_CACHE: dict[tuple[float, float], float] = {}     # a pure function of (nu, level): memoised, at most 256
+
+
+def _solve_calibrated_quantile_t(nu: float, level: float) -> float:
+    """The bisection of ``calibrated_phase_quantile_estimated_scale`` (which validates the arguments and memoises).
+
+    Units: dimensionless. Convention: as the public function. Exactness: bisection to float64, conservative side.
+    """
+    alpha = 1.0 - level
+    lo, hi = 0.0, 4.0
+    while _calibration_defect_t(hi, nu, alpha) > 0.0:
+        lo, hi = hi, 2.0 * hi
+        if hi > 1e12:
+            raise ValueError("level too close to 1 for this nu")
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if mid <= lo or mid >= hi:
+            break
+        if _calibration_defect_t(mid, nu, alpha) > 0.0:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
+def _arcsin_miss(q: np.ndarray, rho: float) -> np.ndarray:
+    """Miss probability of the known-scale arcsin interval with multiplier q (array) at true SNR rho:
+    2 Phi(-q) + int_{-q}^{q} phi(y) Phi(-sqrt(q^2 - y^2) - rho) dy, by y = q sin t, 8 panels x 32 Gauss-Legendre
+    nodes (the integrand is analytic in t; the round-5 record of ``calibrated_phase_coverage`` shows 1e-13 at 16).
+
+    Units: probability. Convention: s = 1. Exactness: converged (fixed rule; see ``calibrated_phase_coverage``).
+    """
+    edges = np.linspace(-0.5 * math.pi, 0.5 * math.pi, 9)
+    half = 0.5 * (edges[1:] - edges[:-1])
+    t, w = np.polynomial.legendre.leggauss(32)
+    tt = (half[:, None] * t[None, :] + 0.5 * (edges[1:] + edges[:-1])[:, None]).ravel()
+    ww = (half[:, None] * w[None, :]).ravel()
+    sin_t, cos_t = np.sin(tt), np.cos(tt)
+    out = np.empty(q.size)
+    root2, norm = math.sqrt(2.0), 1.0 / math.sqrt(2.0 * math.pi)
+    for i, qi in enumerate(q.tolist()):
+        tail = np.array([0.5 * math.erfc((qi * c + rho) / root2) for c in cos_t.tolist()])
+        dens = np.exp(-0.5 * (qi * sin_t) ** 2) * norm
+        out[i] = math.erfc(qi / root2) + float(np.sum(ww * dens * tail * qi * cos_t))
+    return out
+
+
+def calibrated_phase_coverage_estimated_scale(snr: float, nu: float, level: float = 0.95) -> tuple[float, Any]:
+    """Coverage of the estimated-scale calibrated arcsin interval at true SNR rho = |c|/s:
+    1 - int_0^inf f_U(u) miss(q_nu u, rho) du, f_U the density of U = sqrt(chi^2_nu/nu),
+    f_U(u) = 2 (nu/2)^(nu/2)/Gamma(nu/2) u^(nu-1) exp(-nu u^2/2). Equals ``level`` in the limit rho -> 0 (the value
+    returned at snr = 0), increases with rho and tends to 1 - 2 P(T_nu > q_nu).
+
+    The u integral runs over [0, 1 + 9 sqrt(2/nu)] (the density beyond is below 1e-17 of its mass for nu >= 1) in 32
+    uniform panels of v = u^(1/4) (the integrand is then proportional to v^(4 nu - 1), at least three times
+    differentiable at 0 for any nu >= 1, and the nodes cluster where, for small nu, it varies on the scale 1/q_nu),
+    8, 16, 32 Gauss-Legendre nodes each. Returns (coverage, ConvergenceRecord).
+
+    Units: snr dimensionless. Convention: as ``calibrated_phase_quantile_estimated_scale``; nu >= 1. Exactness:
+    converged with record (declared 1e-9; smoothness class C^3 or better in the integration variable). For nu above
+    about 2000 the density of U is narrower than the panels and the function raises ReferenceNotConverged instead
+    of returning an unconverged value (use ``calibrated_phase_coverage`` there: q_nu is within 2e-4 of q).
+    """
+    if snr < 0:
+        raise ValueError("snr must be >= 0")
+    nu = float(nu)
+    q = calibrated_phase_quantile_estimated_scale(nu, level)
+    logc = math.log(2.0) + 0.5 * nu * math.log(0.5 * nu) - math.lgamma(0.5 * nu)
+    edges = np.linspace(0.0, (1.0 + 9.0 * math.sqrt(2.0 / nu)) ** 0.25, 33)        # in v, u = v^4
+    half = 0.5 * (edges[1:] - edges[:-1])
+    vals = []
+    for npts in (8, 16, 32):
+        t, w = np.polynomial.legendre.leggauss(npts)
+        v = (half[:, None] * t[None, :] + 0.5 * (edges[1:] + edges[:-1])[:, None]).ravel()
+        u, wu = v ** 4, (half[:, None] * w[None, :]).ravel() * 4.0 * v ** 3
+        dens = np.exp(logc + (nu - 1.0) * np.log(u) - 0.5 * nu * u * u)
+        vals.append(1.0 - math.fsum((wu * dens * _arcsin_miss(q * u, float(snr))).tolist()))
+    rec = _convergence_record("calibrated_phase_coverage_estimated_scale", "C^3", "points", [8, 16, 32], vals, 1e-9)
+    if not rec.accepted:
+        raise ReferenceNotConverged("REFERENCE_NOT_CONVERGED: " + "; ".join(rec.reasons), rec)
+    return min(1.0, max(0.0, vals[-1])), rec
+
+
+def calibrated_phase_ci_estimated_scale(a_hat: float, b_hat: float, cov_ab: Any, nu: float, *,
+                                        level: float = 0.95) -> PhaseInterval:
+    """Calibrated arcsin confidence interval for arg c, c = a + jb, when ``cov_ab`` is an ESTIMATED covariance
+    s_hat^2 I with nu degrees of freedom (for example g_hat G_LL of procedure LP, or a residual-based covariance):
+    arg c_hat +- arcsin(q_nu s_hat/|c_hat|), the whole circle when |c_hat| <= q_nu s_hat, with
+    q_nu = ``calibrated_phase_quantile_estimated_scale(nu, level)``. Coverage >= level at EVERY true SNR; exact
+    coverage ``calibrated_phase_coverage_estimated_scale``. The method label is "calibrated_t".
+
+    Units: radians; a, b in amplitude units; cov_ab in amplitude units squared. Convention: C3, C17; s_hat^2 is the
+    largest eigenvalue of cov_ab; ``snr_hat`` = |c_hat|/s_hat. Exactness: certified bound (proof in
+    ``calibrated_phase_quantile_estimated_scale``) under its model: isotropic covariance known up to the scale,
+    nu s_hat^2/s^2 ~ chi^2_nu exactly and independent of c_hat. ``valid`` is False when the anisotropy
+    lambda_max/lambda_min - 1 exceeds 1e-3. With a Satterthwaite nu, or a scale that is not independent of the
+    estimate (hann residual mode, LIM-101), the bound is NOT certified; that is the caller's condition to state.
+    """
+    C = np.asarray(cov_ab, dtype=np.float64)
+    if C.shape != (2, 2):
+        raise ValueError("cov_ab must be the 2 x 2 covariance of (a, b) of an interior line")
+    q = calibrated_phase_quantile_estimated_scale(nu, level)
+    ev = np.linalg.eigvalsh(0.5 * (C + C.T))
+    if ev[0] <= 0:
+        raise ValueError("cov_ab must be positive definite")
+    aniso = float(ev[1] / ev[0] - 1.0)
+    snr = math.hypot(a_hat, b_hat) / math.sqrt(float(ev[1]))
+    est = math.atan2(b_hat, a_hat)
+    hw = math.asin(q / snr) if snr > q else math.pi
+    valid = aniso <= 1e-3
+    reason = "" if valid else f"anisotropy {aniso:.3g} > 1e-3: the coverage proof needs an isotropic covariance"
+    return PhaseInterval(est, hw, est - hw, est + hw, level, "calibrated_t", snr, hw >= math.pi, valid, reason)
