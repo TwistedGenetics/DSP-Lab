@@ -195,3 +195,120 @@ high-rate sample (R1); rotation with the wrong sign (F1); D offset by one sample
 
 `tests/analytic/test_m2_4_production_increment_2.py`, target below 90 s on the shared machine. Before the final
 report: both M2.4 production test files, `test_reference_independence.py`, the reference kernel and multirate tests.
+
+## Status (added after the tests ran; sections 1 to 7 above are unchanged since commit `9c8d096`)
+
+**Commits (branch `work/m2.4-production-2`).** `9c8d096` this note before code; `bc38ecd` fixtures; `6163807`
+production functions; `ccb710e` the test file as first written, before its first run; `7a0c2a0` three test-side
+corrections and one limitation test; then this section. Environment: CPython 3.13, NumPy 2.5.3, SciPy 1.18.1
+(through `analysis.lines` only), Linux, one thread. No seed root was used.
+
+**Run.** `PYTHONPATH=src /tmp/venvt/bin/python -m pytest tests/analytic/test_m2_4_production_increment_2.py`:
+60 passed, 9 s. With `test_m2_4_production_increment_1.py` (unchanged: 87 passed, 1 skipped as before),
+`test_reference_independence.py`, the five reference kernel and multirate files, the fixture test, the round-5
+deterministic file, `test_lines.py` and `test_folding.py`: 861 passed, 1 skipped, 28 s. The full suite and
+`validate-lab` were not run (no lab case was added or changed).
+
+### What passed
+
+| Check | Outcome |
+|---|---|
+| F1 | 4 symmetric FIR filters (delays 2, 5/2, 1/2, 4) × 2 group-delay methods, every bin of a 64-sample period. Largest \|error\|/tolerance: 8.0 × 10⁻⁴ (magnitude), 7.8 × 10⁻⁴ (phase delay), 1.0 × 10⁻⁴ (group delay). Measured errors about 10⁻¹⁵ samples against production bound fields of 3 × 10⁻¹² (phase delay), 9 × 10⁻¹² (phase difference) and 4 × 10⁻¹⁰ samples (IR ramp): the provisional FFT model is conservative by 10³ to 10⁵ here |
+| F2 | Thiran N = 1, 2, 3 at D = 0.75, 1.5, 1.75, 2.5, 2.625, 3.5 × 2 methods, 129 bins: 0 `ReferenceNotConverged`; largest ratios 2.3 × 10⁻⁴, 3.8 × 10⁻⁴, 1.2 × 10⁻⁴; IR ramp against `thiran_group_delay`, phase difference against the central difference of the reference phase. Largest tolerance used: 9.4 × 10⁻⁹ samples (IR ramp) |
+| F3 | Lagrange through the Farrow fixture, N = 1, 3, 5, D including 0 and N: magnitude and phase delay inside the tolerance (ratios ≤ 6.7 × 10⁻⁴); group delay reported and not judged (R3-2) |
+| F4 | every boundary of the list; a masked bin is NaN in all three fields; bins above it are not anchored; negative polarity reported; bounds withheld (NaN, stated) for a 60-sample period |
+| L1, L2, L5 | exact rational equality in all four units on 10 symmetric cases (including 160/147, centred and causal), through route A for three prototypes, for the exact centroid of non-symmetric taps, and for the 3/2 then 2/3 round trip (the delays add exactly in seconds and at both rates) |
+| L3 | line-phase latency for four prototype origins (latencies 16, 1/3, 0 and 61/3 input samples): circular distance to the exact value below 10⁻¹⁵ against a tolerance of 4.1 × 10⁻¹² input samples; modulus 64 exactly |
+| L4 | unique at 0.99·π/4, `LATENCY_AMBIGUOUS` at 1.01·π/4; `LATENCY_MODEL_INVALID` for a wrong stimulus phase; `LATENCY_AMBIGUOUS` for a DC-only stimulus |
+| R1, R2 | 3456 grid points (L ≤ 6, lengths ≤ 12, origin pairs (0,0), (1,0), (0,2), (−3,1)): 3389 with taps, 67 empty (refused by both sides); **0 tap failures, 0 rule disagreements**; 1677 linear-phase cases, 380 of them single-tap. The pre-registration quotes 3409 cases for the round-3 grid; its four origin pairs are not recorded in the documents read, so the count differs and is reported as it is |
+| R3, R4 | 7 shapes at 2× and 4×; non-symmetric g: `linear_phase` False, delay None. Passband field: −0.000572 to +0.000948 dB re 1 on [0, 0.2], certified ripple ≤ 1.52 × 10⁻³ dB, dense reference values inside the certificate; not judged |
+| U1 | N_out = 1056 (529 bins, 520 unplanned in two batches of 260): 0 `fail`, every intended line `pass`, 2 s |
+| U2 | batches of 5 against the single fit on 29 captures: identical status, decision and kind on every bin, amplitudes inside both numerical bounds, both detection outcomes seen |
+| N02 | half-sample error measured (phase-delay ratio 5 × 10¹¹ against declared 0; passes against −1/2; null residual equals the reference); the integer-delay round trip passes |
+| N07 | four unstable cases: reference says unstable; the estimate raises `NON_STATIONARY` (three) or `NON_FINITE` (one); see deviation 1 |
+| N08 | one coefficient × (1 + 10⁻⁶): ratios 5 × 10⁵ (magnitude) and 1.2 × 10⁵ (phase delay); the correct Farrow passes |
+| N10 | C4 fails on an unplanned line; all unplanned lines have kind `unplanned`, detection withheld. **AC-RS-6 not claimed** (reading 10) |
+| Heritage | H01, H04 pass C1 against the hold kernel; H04 capture and record identical to H01; H05 passes with the declared step and fails without it (the quantiser is present); statuses are measurement statuses only; registries disjoint |
+| Mutations | 12 of 12 production mutants rejected by their named check |
+
+### Failed or repeated work
+
+The test file was committed (`ccb710e`) and then run for the first time: 52 passed, 6 failed. No production code,
+tolerance or criterion was changed afterwards; the corrections are in the test file (`7a0c2a0`), and the file was
+run again (60 passed).
+
+1. **N07, two of three cases.** The unstable captures stayed finite (peaks 4 × 10²⁸³ and 1.5 × 10²¹⁹). M2.1
+   `estimate_periodic` squares the capture before its stationarity decision, which overflows and emits a
+   `RuntimeWarning`; the project turns warnings into errors, so the test saw the warning instead of the code. With
+   the warning not escalated the code is `NON_STATIONARY`, as reading 9 says. The test now pins both facts, and a
+   mildly unstable case (D = 0.99, peak 2 × 10⁴) was added, which raises `NON_STATIONARY` with no warning.
+2. **R3, one fixture.** The "single tap late" shape had no tap in its support (a test error: origins 3 and 2
+   with L = 4). Origins changed to 3 and 3.
+3. **U2 and its two mutants.** The first stimulus was a noise-free capture plus one small line. With batches, the
+   batches that held only rounding-level content failed the relative refinement test of `analysis.lines`
+   (`ILL_CONDITIONED`): a real limitation of the lift, now stated below and pinned by its own test. The U2
+   stimulus now carries a declared Weyl sequence in the capture, so that every batch has content. The U2 criterion
+   is unchanged. The note fixed "batch limit 20"; the test uses 5 and an added line of 29 amplitudes, because with
+   20 and a bare capture no decision lies between the two thresholds and the union-bound mutant could not be
+   rejected.
+
+After the second run one script printed the margins quoted in the table (largest ratios, bounds, the L3 values).
+It changed nothing.
+
+### Deviations from the interface and from sections 1 to 6, with reasons
+
+1. **N07 exposure depends on the warning filter** (item 1 above). Production has no function that receives the
+   capture before M2.1 does, so nothing in `resampling.py` can turn the overflow into a code.
+2. `fractional_delay_error`: the type is `TransferEstimate`; added keyword `group_delay_method`; added fields
+   (`bins`, `delay_samples`, `phase_delay_anchored_at_dc`, `dc_polarity`, `group_delay_absolute`,
+   `group_delay_modulus_samples`, three `*_numerical_bound*` arrays, `numerical_bound_status`,
+   `group_delay_wrap_bound_samples`, `n_fft`, `estimator`).
+3. `latency`: added keywords `stimulus_phases_rad` and `phase_tolerance_rad`. Reading 7 also named a `plan`
+   keyword; it was not needed (the tone bins follow from the line frequencies) and was not added. Added fields
+   `definition`, `modulus_in_samples`, `lines_used`. `LATENCY_MODEL_INVALID` is used where no delay fits.
+4. `round_trip`: added keywords `passband`, `grid_cells_per_lobe`, `taylor_order`, `refinement_candidates`; added
+   fields `first_tap_in_samples`, `taps_bound`, `nominal_delay_in_samples`, `symmetry_residual_max_abs`,
+   `passband_figure`. `j0_high_rate_samples` is the high-rate index of the first kept tap (m_first·L).
+5. The pre-registered mutant "round-trip rule without the single-tap exception" has no counterpart: symmetry is read
+   from the taps, and one tap is symmetric. It is replaced by "nominal delay reported for a single tap".
+6. `signals/resamplers.py`: `mock_thiran` is not in periodic steady state (zero initial state; the caller supplies
+   warm-up periods). Its device bound uses a converged sum and is labelled provisional. `mock_farrow` takes the
+   coefficient error as one optional argument; N08 is the wrapper `mock_farrow_n08`.
+7. The production bound fields are 10³ to 10⁵ times the measured errors. They are a-priori and loose, not tight.
+
+### Limitations
+
+- **Batched unplanned bins in a noise-free capture.** If one batch holds only rounding-level content while another
+  holds a real unexplained line, `component_lines` raises `ILL_CONDITIONED` (from `analysis.lines`). Nothing is
+  misreported. It does not occur when every batch has content above about 10⁹ times the rounding leak (any capture
+  with noise), nor for N_out ≤ 1022 (single fit). Removing it needs a change in `analysis.lines` (an absolute floor
+  in its refinement test) or a larger `max_lines`.
+- N_out < 64 and more than `max_lines` planned bins: not lifted (section 5).
+- The line-phase latency has no noise interval; the phase-delay error away from a DC-anchored run is a principal
+  value; ν must lie on the estimate's grid.
+
+### Deferred
+
+2.7 (`ratio_estimate`, `time_varying_tracks`), N10's named status, N08 and LAB-RS-012 with a delay changing every
+sample (the fixture supports it and agrees with `farrow_lagrange_filter`; no production function measures it), the
+latency interval in noise (AC-RS-8), H04 under two profiles, H05 against the quantiser references,
+`band_figure_tone_sampled`, `NON_STATIONARY` in `component_lines`, lab cases, gate conditions, configuration keys,
+registration of the `RESAMPLE_*` codes.
+
+### Questions for the integration authority
+
+1. `estimate_periodic` on a finite capture above about 10¹⁵⁴ overflows before it decides (deviation 1). Should
+   M2.1 refuse such a capture with a code, and which one?
+2. The refinement test of `analysis.lines` is relative to ‖θ‖ and fails for a fit whose lines are all at the
+   rounding level beside larger content outside the fit. Is an absolute floor acceptable there, or should
+   `max_lines` be raised so that batches are never needed?
+3. Reading 6: for a non-symmetric prototype the latency is the group delay at DC. Is that the wanted single number,
+   or should the record be refused?
+4. Reading 7: is a caller-declared `phase_tolerance_rad` the right deterministic stand-in until the noise interval
+   of AC-RS-8 exists? `LATENCY_MODEL_INVALID` for "no delay fits": acceptable use of that code?
+5. H05 with a noise reference would label its quantisation lines `black_box_anomaly`. The status means "not
+   explained by the linear plan". Should a declared quantiser change the status wording for heritage captures, or
+   is that the lab case's job?
+6. The round-3 exhaustive grid is quoted as 3409 cases; which four origin pairs define it?
+7. The off-grid points ν = 10⁻⁶ and 10⁻³ of R2-C5 need a period that contains them (10⁶ samples). Is interpolation
+   of H wanted, or a different grid?
