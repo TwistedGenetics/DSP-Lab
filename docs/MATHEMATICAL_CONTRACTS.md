@@ -127,6 +127,8 @@ The rules are enforced by `tests/analytic/test_reference_independence.py`:
 |---|---|---|---|
 | `analysis/spectrum.py` (existing) | FFT, windows (C1, C5) | existing (M1) | all |
 | `analysis/folding.py` (production) | fold, fold direction, rational component plans, coherent collision summation | M2.3 production (integration authority) | M2.3–M2.6 analysers |
+| `runner/oscillator_models.py` (Stage D revision 1) | declared oscillator device models built from `reference/series.py` and `reference/kernels.py` | M2.3 production | M2.3 lab cases |
+| `analysis/discontinuity.py` (revision 1) | discontinuity, dropout, retrigger and render-comparison measurements (product testing aid) | integration authority | `scripts/product/audio_check.py` |
 | `analysis/lines.py` (production, Stage B revision 1, candidate configuration 8.0.0; C19) | line estimator with covariance | M2.3 production | M2.3–M2.6 analysers |
 | `reference/folding.py` | independent folding by zone reflection, and brute-force sampled-DFT line prediction | shared infrastructure (integration authority) | tests of every milestone |
 | `reference/phase.py` | phase conventions (C3, C17): wrapping, sine/cosine conversion, relative harmonic phase, alignment | shared infrastructure | all |
@@ -402,6 +404,39 @@ by check S and optional.
 - **Evidence:** `results/research/m2_5/round4_v1b_r1.json`. The pre-registration is `5e490bb`, committed before the
   script. 98 new points were measured, with measured/P_mid between 0.970 and 1.040.
 - **What it does not change:** the original V1b check (round 3) remains a failed, recorded check.
+
+## Round-5 decisions of the integration authority (checkpoint 19; 2026-12-08)
+
+Round 5 was cut short by a usage limit on 2026-12-02 and resumed with a narrowed scope on 2026-12-08. Only M2.4 and
+M2.5 completed; see `docs/PARALLEL_PROGRAMME.md`. Decisions are subject to independent review.
+
+**M2.4**
+- **Detection fixtures (R5.6 item 3): decided.** Every AC-RS-8 detection fixture uses a noise-reference variance with
+  ν = N_ref − 1 ≥ 1000, so that Pd(ν) is fixed by design. It enters the pre-registration by a dated addendum before
+  any evaluation.
+- **Group delay (item 1): [open].** Until a certified FIR group-delay reference exists, the AC-RS-5 τ_g clause is
+  read as applying to Thiran and linear-phase fixtures only.
+- **Round-trip accuracy and rejection figures (item 2), the 0.01 dB certificate gap on deep stopbands (item 4):
+  [open]**, for the independent mathematical review.
+- **2.9 % chance that a correct system fails a held-out statement (item 5): [owner].** It follows from the family-wise
+  level α = 0.05. Engineering recommendation: accept it; it is the stated risk of the design, and lowering it means
+  more trials.
+
+**M2.5**
+- **Sample-level quantiser check: decided.** The closed-form cross-check does not distinguish mid-rise from mid-tread
+  (16 of 16 cases), so quantiser fixtures also get a sample-level check of the quantiser rule.
+- **Fixture and mutant definitions O1–O4, and the additive threshold B + 4.60 s in place of "floor + 6 dB":**
+  recommended; they enter only through a pre-registration revision, reviewed before any binding run. **[open]** until
+  then. No threshold is changed retrospectively: nothing has been evaluated against N5.3.
+- **C21.** The adopted statement (end time (ns − ½)/fs) stands. The proposed extension to the start time (−½/fs) is
+  **[open]**: the round-5 check R5-C21-a was REFUTED by its own criterion (7.9 × 10⁻⁹ against 10⁻⁹) and stays
+  recorded so; R5-C21-b was not run.
+- **A8 target 10⁻³ per capture:** follows from 12 families at 0.95 pass-all (bound 1.04 × 10⁻³) once the owner fixes
+  α = 0.05. **[owner]** only through α.
+
+**Seeds.** Spent: M2.5 round 5 exploratory root 4369278130279365780. M2.4 round 5 used none. Fixture roots (not
+evidence): Stage D lab cases, label "DSP-LAB M2.3 Stage D lab cases (deterministic fixtures, not statistical
+evidence)".
 
 ## Open items
 

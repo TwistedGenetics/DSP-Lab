@@ -328,3 +328,24 @@ M2.7–M2.10, at low priority. The integration authority worked on the following
   - reserved: M2.4 development root 7837581508907984706;
   - Stage C fixture roots (not evidence): 4946591704028248134 and 1058174003571135471.
 
+**Round 5 (checkpoint 19): interrupted, partly completed.** Seven workstreams started on 2026-12-02 from `b4af6d9`.
+All seven were stopped by a usage limit within minutes, before most had committed anything. The session resumed on
+2026-12-08 under the owner's instruction to prioritise the existing M2 milestones and minimise consumption, so only
+two were resumed, with a narrowed scope.
+
+| Workstream | State | Merge |
+|---|---|---|
+| C, M2.4 (review of power, finite-dof detection, familywise control; coverage table; deterministic tests) | completed (`8ed9c2f`); claims pre-declared before the script; 9/9 verified; no seed | merged |
+| D, M2.5 (A6/A8 mutation exposure; engineering recommendations; C21 and CQ-R4-2 review) | completed (`8fc1085`) without the extra deterministic tests; check R5-C21-a REFUTED and kept | merged |
+| E, M2.6 (shared statistics catalogue, coloured-noise procedure, phase interval) | **not resumed**; nothing committed | — |
+| F, M2.7–M2.10 round 2 | **not resumed**; nothing committed | — |
+| G, production guard revision 3 | **not resumed**; nothing committed. Guard revision 2 stays; it is not deployed on any owner machine | — |
+| B2, line-claim gate revision 2 | **not resumed**; nothing committed. Gate revision 1 stays in force | — |
+| S, schema-3 activation patch | **not resumed**; one partial commit on its own branch, not merged. Schema 3 stays inactive | — |
+
+Integration authority, in the main tree: M2.2 owner acceptance package and visibility report; **M2.3 Stage D**
+(implemented and validated); product audio testing aids (discontinuity, retrigger, comparison).
+
+**Lesson recorded:** seven concurrent agents exhausted the weekly allowance in one burst and lost most of their
+uncommitted work. Later rounds use at most two or three agents, each told to commit early.
+
