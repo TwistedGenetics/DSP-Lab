@@ -1140,3 +1140,83 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m
 ```
 
 No root was spent and no random number was drawn in round 4.
+
+## Round 5 (checkpoint 19)
+
+### R5.0 Pre-declared claims of the round-5 statistics review script (committed before the script was written)
+
+Script: `scripts/research/m2_4/round5_statistics_review.py` → `results/research/m2_4/round5_statistics_review.json`. Design calculation only: no random number, no seed, no calibration or held-out population, no production code. It recomputes every statistical number of AC-RS-7 and AC-RS-8 (Revision 2, R2-4) by two routes and judges the claims below. The tolerances are declared here and are not changed after the run; a claim that is not verified stays recorded as not verified.
+
+Routes. (A) SciPy closed forms (`binom`, `beta`, `f`, `ncf`, `ncx2`), as round 4. (B) independent: exact binomial sums in integer arithmetic (the float probability taken as its exact rational value); the Clopper–Pearson threshold from the exact tail inequality; the noncentral-F detection probability from the Poisson-mixture series Pd(ν) = Σ_k e^{−λ/2}(λ/2)^k/k! · Σ_{j≤k} b_j with b_0 = P_FA, b_j = b_{j−1}·q·(ν/2 + j − 1)/j, q = 1 − P_FA^{2/ν} (standard library only); (C) for Pd(ν) a third route by direct numerical integration, Pd = ∫ Q₁(√λ, √(2c s/ν)) f_{χ²_ν}(s) ds with composite Gauss–Legendre nodes (NumPy only, Q₁ by its own Poisson series).
+
+| Claim | Statement | Tolerance |
+|---|---|---|
+| R5-BIN | largest \|route A − route B\| over every binomial probability used (sizes, powers, band contents) | ≤ 10⁻¹² |
+| R5-CP | the passing count of AC-RS-7 (9) and every band limit of AC-RS-8 from route B differ from route A in | 0 cases |
+| R5-NCF | largest \|Pd_A − Pd_B\| over SNR ∈ {6, 9, 12, 15} dB and ν ∈ {50, 100, 1000, 10000} | ≤ 10⁻⁹ |
+| R5-QUAD | largest \|Pd_C − Pd_B\| on the same grid | ≤ 10⁻⁹ |
+| R5-THR | largest relative difference between the closed-form threshold c_ν = (ν/2)(P_FA^{−2/ν} − 1) and SciPy `f.isf` | ≤ 10⁻¹² |
+| R5-LIM | at ν = 10⁵, for each SNR: \|ν·(Pd(∞) − Pd(ν)) − C(λ)\|/C(λ), with C(λ) = t²·e^{−(t+λ/2)}·√(λ/(2t))·I₁(√(2λt)), t = −ln P_FA (first-order term of the ν → ∞ expansion; I₁ by its power series) | ≤ 0.05 |
+| R5-FWER | AC-RS-7 family-wise size at the boundary p = 0.01: the Bonferroni bound 6 × (exact size) | ≤ 0.05 |
+| R5-REPRO | largest \|route B − committed round-4 value\| over the S1 numbers of `round4_preregistration_package.json` (power, sizes, Pd, band contents; band limits and the passing count equal) | ≤ 10⁻⁹ |
+| R5-PROV | earlier result files under `results/research/m2_4/` that differ from their committed blobs, before and after the run | 0 |
+
+R5-LIM is an asymptotic statement checked at one ν; its tolerance (5 %) is **provisional** (the second-order term is not bounded analytically). Every other tolerance is a rounding-level agreement between two computations of the same exact quantity.
+
+### R5.1 Record
+
+| | |
+|---|---|
+| Authority | Checkpoint 19 §6: controlled production preparation and deterministic development testing; complete the mathematical justification of statistical power, finite-degree-of-freedom detection probabilities and family-wise error control; preserve the failed research checks; do not consume reserved binding seeds. No production code was written |
+| Branch | `research/m2.4-round5`, worktree `/home/claude/wt/m2.4-r5`, from `b4af6d9` |
+| Commits | `0212322` (R5.0, claims declared before the script), `9e098f4` (script), `9c928fa` (result, single run on the clean tree `9e098f4`), and the commit that adds this record, the review document and the test file |
+| Files added | `docs/M2_4_MATHEMATICAL_REVIEW.md`, `scripts/research/m2_4/round5_statistics_review.py`, `results/research/m2_4/round5_statistics_review.json`, `tests/analytic/test_m2_4_round5_deterministic.py` |
+| Unchanged | `reference/kernels.py`, `reference/multirate.py`, `docs/M2_4_PREREGISTRATION.md` (no threshold, α, n, SNR, family or root changed; no addendum was needed), every earlier script, result (R5-PROV: 10 files equal to their committed blobs, including the failed checks ZL-3, FD-4a, FD-5) and test file |
+| Scope | Narrowed by the coordinator on resumption (2026-12-08): statistics review, coverage table, deterministic tests only for items without a device-level deterministic check, this record. Not done: additions to the reference modules, an update of `docs/M2_4_PREREGISTRATION_PACKAGE.md` |
+
+### R5.2 Statistics review (`docs/M2_4_MATHEMATICAL_REVIEW.md` §1–4)
+
+9 of 9 pre-declared claims verified (16.4 s): R5-BIN 3.9 × 10⁻¹⁵, R5-CP 0, R5-NCF 2.0 × 10⁻¹⁴, R5-QUAD 4.6 × 10⁻¹², R5-THR 2.6 × 10⁻¹⁶, R5-LIM 6.1 × 10⁻⁴, R5-FWER 0.0290, R5-REPRO 2.1 × 10⁻¹⁴ (110 numbers, 22 discrete items), R5-PROV 0.
+
+- The AC-RS-7 rule is exactly "count ≤ 9" (exact tail inequality, equivalent to the Clopper–Pearson form); size 0.004837 per family; family-wise ≤ 0.02902 under any dependence.
+- Closed forms: F(2, ν) threshold c_ν = (ν/2)(P_FA^(−2/ν) − 1); Pd(ν) as a Poisson mixture of finite negative-binomial sums; Marcum Q as its ν → ∞ limit; Pd(∞) − Pd(ν) = C(λ)/ν + O(ν⁻²) with C in closed form (2.88, 4.98, 0.99, 9.4 × 10⁻⁴ at 6, 9, 12, 15 dB).
+- A correct system fails at least one of the 13 held-out statements with probability about 0.029 (three 99 % coverage bands dominate).
+- The 15 dB detection band reaches n: no power against over-detection.
+
+### R5.3 Coverage of the §6 list (`docs/M2_4_MATHEMATICAL_REVIEW.md` §5)
+
+All thirteen items map onto AC-RS-1, 2, 3, 4, 5, 8 and 9. Three gaps, each with a proposed (not adopted) criterion: FIR (Lagrange) group delay has no certified reference; round-trip magnitude accuracy is not judged by AC-RS-5; image and alias rejection are not reported as figures.
+
+### R5.4 Deterministic tests (`tests/analytic/test_m2_4_round5_deterministic.py`, 13 items, 0.5 s)
+
+Through `m2_4_mock_converters` only, no seed: images and aliases against `certified_power_bound`; device passband gains inside the certified enclosure; enclosures against an independent dense sum; phase, group delay and latency in the four C15 units (tone phase slope and impulse peak, bitwise centre tap); a round trip through two converters against `round_trip_taps` and the Nyquist residual bound; the device rounding bound against exact rational sums. Mutants rejected: unfiltered decimator, latency in the wrong unit, down-conversion one high-rate sample late, non-Nyquist prototype, binary32 taps.
+
+M2.4 reference files with the new one: 625 passed (612 + 13).
+
+### R5.5 Failed and repeated work (this round)
+
+- The statistics script was run once; nothing was re-run. It was only byte-compiled before its commit.
+- The session was interrupted by a usage limit after that run and resumed on 2026-12-08; the result file written by that single run was committed unchanged on resumption (its provenance block names `9e098f4`, clean).
+- **One test-side failure in the first run of the new test file:** I asserted `lower ≤ grid_min`. `grid_min` is a computed point value and was −4.9 × 10⁻¹⁵ at a stopband zero, while `lower` is clamped at 0. The assertion was wrong, not the reference; it now states the enclosure and `grid_min ≥ lower − E₀`.
+- Post hoc observation, not a criterion evaluation: certificate-to-grid distance 0.0122 dB and 0.0150 dB on the two stopband fixtures, against the AC-RS-4 figure 0.01 dB (review §6, item 4).
+
+### R5.6 Questions for the integration authority
+
+1. Add `kernels.fir_group_delay` (review §5, gap 1), or restrict the AC-RS-5 τ_g clause to Thiran and linear-phase fixtures?
+2. Adopt the round-trip accuracy clause and the rejection-figure fields (review §5, gaps 2 and 3)? Both would be additions by a dated addendum, with no threshold change.
+3. Require a noise-reference σ̂² (ν = N_ref − 1, ν ≥ 1000 suggested) for every AC-RS-8 detection fixture, so that Pd(ν) is exact (review §6, item 2)?
+4. Is the 0.01 dB `certificate_max_gap_db` meant for stopbands as deep as −104 dB, or for passbands and moderate stopbands only (review §6, item 4)?
+5. Is a 2.9 % chance failure of a correct system at the held-out step acceptable to the owner (review §6, item 1)?
+
+### R5.7 Verification record
+
+```
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python scripts/research/m2_4/round5_statistics_review.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python -m pytest -q tests/analytic/test_reference_kernels.py \
+    tests/analytic/test_reference_kernels_conditioning.py tests/analytic/test_reference_kernels_validation.py \
+    tests/analytic/test_reference_multirate.py tests/analytic/test_reference_multirate_round4.py \
+    tests/analytic/test_m2_4_mock_converter_fixtures.py tests/analytic/test_reference_independence.py \
+    tests/analytic/test_m2_4_round5_deterministic.py
+```
+
+Python 3.13, NumPy 2.5.3, SciPy 1.18.1 (script and tests only). No root was spent and no random number was drawn in round 5.
