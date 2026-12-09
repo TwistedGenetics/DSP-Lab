@@ -1132,3 +1132,6 @@ from dsp_lab.runner import cases_m2_3_stage_d as _cases_m2_3_stage_d  # noqa: E4
 
 # M2.3 Stage E nonlinear and quantiser aliasing, image role (LAB-NLA-*), pinned to candidate configuration 8.0.0
 from dsp_lab.runner import cases_m2_3_stage_e as _cases_m2_3_stage_e  # noqa: E402,F401
+
+# M2.4 resampling measurement (LAB-RS-*), deterministic criteria, pinned to candidate configuration 8.0.0
+from dsp_lab.runner import cases_m2_4 as _cases_m2_4  # noqa: E402,F401
