@@ -570,6 +570,68 @@ Three workstreams, all completed and merged (`docs/PARALLEL_PROGRAMME.md`). Subj
 
 **Seeds (round 8).** None spent. No reserved binding seed used.
 
+## Round-9 decisions of the integration authority (2026-12-09, after OWNER-027)
+
+Three workstreams, all completed and merged (`docs/PARALLEL_PROGRAMME.md`). Subject to independent review.
+
+**M2.3 gate revision 2**
+- **E-G2 (pre-registered, one run): FAIL as registered, on rule G1 in 1 of 38 judged pairs; G2 and G3 PASS.** The
+  failing cell is rectangular weighting with an unmodelled neighbour as strong as the target at 2.5 bins: revision 2
+  missed 46 of 465 stated intervals against a tolerance of 40 (revision 1: 52 of 500). The failure stands. Under
+  strong unmodelled neighbours revision 1 missed 2439 of 3956 intervals; revision 2 withheld all 4000.
+- **Decision: revision 2 does not become the default on this result.** It remains opt-in
+  (`aliasing_entry.identify(..., gate_revision=2)`; default 1, outputs unchanged). Before a switch-over: rectangular-
+  weight intervals become `conditional` (the agent's recommendation, adopted as the intended change, **[open]** until
+  implemented with a new pre-registered check); conditional amplitude claims at N < 512 leave the aggregates
+  (**[open]**); four lab cases whose verdict would change (LAB-ALIAS-003, LAB-ALIAS-004, LAB-OSC-003, LAB-NLA-007) and
+  one Stage C test are re-specified in that same reviewed change.
+- Measured comparisons, reported and not judged: hann at 2 against 3 bins shows no excess miss (105 of 1997), so
+  2 bins stands; anisotropy 10⁻² sits at the tolerance in one cell, so 10⁻³ stands.
+- In the opt-in path a `not_assessed` or `conditional` non-detection is withheld, and image lines have an aggregate of
+  their own; they are never counted as alias.
+
+**M2.6**
+- **E6-T2 (pre-registered, one run): PASS** (48 cells, T = 10 000; smallest covering count 9475 against 9432). The
+  estimated-scale calibrated phase interval is now validated as a reference for isotropic noise. E6-T stays recorded
+  as failed. Adoption by the gate belongs to the switch-over change above.
+
+**M2.4 (pre-registration Revision 4; integration; harness)**
+- Lab cases LAB-RS (16) under candidate 8.0.0. Harness `scripts/m2_4/binding_evaluation.py` with a full-size
+  rehearsal on throwaway roots (all ten counts inside their bands; never evidence).
+- **Runnable statistical statements: the five of AC-RS-8 (line coverage; detection at 6, 9, 12, 15 dB).** Their
+  outcome can be FAIL or "UNEVALUATED (partial)", never PASS, because latency and ripple coverage are not runnable.
+- **AC-RS-7 is not runnable and, as written, would fail by design:** 1.01 % of rehearsal captures carry an unplanned
+  `black_box_anomaly`, which is the per-fit false-alarm level 0.01 of configuration 8.0.0, against a rule of at most
+  9 in 2000. The criterion presupposes an M2.4 gate and a definition of "trusted" that do not exist. **[open]**: a
+  reviewed revision of the criterion or the gate. AC-RS-10 is not runnable (no profiles).
+- Calibration inside `--binding` after the freeze, and regenerated (not archived) stimuli with per-array hashes:
+  accepted for this run, **[open]** for review under AC-RS-13.
+- **The M2.4 binding run is made by the integration authority after the round-9 regression and binding CI**; its
+  record is `results/m2.4/binding/`.
+
+**M2.5 (IMD fixture; pre-registration Revision 4; integration; harness)**
+- **The 19 + 20 kHz conflict is resolved (OWNER-027):** the specification's refusal rule stands (a tone that shares
+  its observed bin with another product cannot be separated from it). At 48 kHz the pair is measured at Q = 3 (two
+  colliding lines, no tone); at Q ≥ 4 both tones collide, and those refusals are tested. 192 kHz is unchanged.
+  Nothing had been evaluated against the fixture, so this is not a retrospective change
+  (`docs/M2_5_IMD_FIXTURE_RESOLUTION.md`).
+- The additive capture threshold is now the default of `claim_threshold`; the earlier rule stays available by name.
+- Lab cases LAB-NL (6). Harness `scripts/m2_5/binding_evaluation.py`; rehearsals: A4(b, c) at full size PASS (1140 s);
+  A3 only at n = 100 (PASS), because full size is about 2.5 hours per phase.
+- **Decision: the M2.5 binding experiment is NOT run in this round.** Reasons: (1) the pre-registered gate A8 is not
+  runnable, so A3 and A4 would be evaluated without their gate; (2) Revision 4 (R4-5) fixes parameters the earlier
+  text left open (A4(b) layouts, the designated product, SNRs, A4(c) σ and M, the A3 band and K), which need the
+  reviewer's confirmation before reserved roots are spent on them; (3) the reduced A3 rehearsal shows t = −2.17 and
+  −2.77 for tanh at SNR 0.1: if that is a real bias, A3(b) fails at n = 2000, and it should be understood on
+  exploratory roots first; (4) about five hours of computation. No reserved M2.5 root has been used.
+
+**Seeds (round 9).** Spent: E6-T2 4363811741964249049 (pilot 5095159411090736761); E-G2 8617061222415404649 (pilot
+2977320995366384904); M2.4 rehearsal 923852291546843184, 852371388743903204, 8746668928324912774,
+1536611007344007054; M2.5 rehearsals 5349649809043244092, 5808521719385462726. Fixture or test roots, not evidence:
+1085546435360236453, 3126500631285872118, 8221971974121053505, 4075218614699075053, and the M2.4 harness's own test
+roots (named in `tests/analytic/test_m2_4_binding_harness.py`; they must stay usable by those tests). M2.4 reserved calibration roots 5275324496601373807 and 4867512506078119994 and its held-out
+roots are spent by the binding run recorded in `results/m2.4/binding/`. No reserved M2.5 root is spent.
+
 ## Open items
 
 - **[open]** The window for non-coherent line estimation in M2.3 (Hann versus Blackman-Harris, or a declared choice per plan).

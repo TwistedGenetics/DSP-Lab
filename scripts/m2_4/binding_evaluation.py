@@ -97,6 +97,10 @@ SPENT_ROOTS = frozenset({
     3126500631285872118,                                            # round 9: M2.4 lab-case fixture label
     # round 9: spent by the rehearsal of this harness (results/m2.4/rehearsal/, never evidence); added after it ran
     923852291546843184, 852371388743903204, 8746668928324912774, 1536611007344007054,
+    # round 9, other workstreams (re-checked by the integration authority after the merge, before the freeze):
+    # E6-T2 and its pilot, E-G2 and its pilot, gate test fixtures, the two M2.5 rehearsals, the M2.5 lab label
+    4363811741964249049, 5095159411090736761, 8617061222415404649, 2977320995366384904, 1085546435360236453,
+    5349649809043244092, 5808521719385462726, 8221971974121053505, 4075218614699075053,
 })
 
 SOURCES = (

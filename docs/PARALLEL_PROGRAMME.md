@@ -389,3 +389,14 @@ cross-platform request for the next scheduled product build.
 Not advanced: M2.6 (its next steps are adoption decisions that wait for review), gate revision 2 wiring, guard
 revision 3, schema-3 activation, M2.7–M2.10.
 
+**Round 9 (2026-12-08/09, OWNER-027): completed.** Three agents from `df9acef`.
+
+| Workstream | Delivered | Merge |
+|---|---|---|
+| B2 + E, gate revision 2 validation and M2.6 | E6-T2 PASS; E-G2 **FAIL on G1** (1 of 38), recorded; opt-in `gate_revision` in the entry point (default unchanged); review package; 36 tests, 9 mutations | merged |
+| C, M2.4 integration | pre-registration Revision 4; LAB-RS (16 cases); binding harness; full-size rehearsal (542 s, never evidence); run instructions | merged |
+| D, M2.5 integration | IMD fixture resolution; pre-registration Revision 4; additive threshold default; LAB-NL (6 cases); binding harness; rehearsals (A4 full, A3 reduced) | merged (one registration-line conflict resolved by keeping both lines) |
+
+Integration authority: response to the product session's drum submission; root re-check before the M2.4 freeze; the
+M2.4 binding run; completion evidence for milestone acceptance.
+
