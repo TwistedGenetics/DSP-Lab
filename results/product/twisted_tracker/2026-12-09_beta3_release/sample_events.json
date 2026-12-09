@@ -1,0 +1,5321 @@
+{
+ "purpose": "sample-event measurements; measurement only, no verdict",
+ "meta": {
+  "product_repository": "TwistedGenetics/Paula-s-Revenge",
+  "product_branch": "release/private-beta-3",
+  "product_commit": "dc5f2e662c635fc7094bba3e9aae82e55873fc0a",
+  "access": "read-only; built out of tree; nothing in the product repository changed",
+  "compiler": "g++ 13.3.0, Release (-O3), Linux x64",
+  "date": "2026-12-09"
+ },
+ "renders": [
+  {
+   "file": "A500_SMOOTH_pattern",
+   "setup": "A500",
+   "sample": "SMOOTH",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.40074798464775085,
+   "first_nonzero": 23526,
+   "last_nonzero": 105471,
+   "onset_step_db": -37.28940795286604,
+   "end_step_db": -316.71659338827396,
+   "dc": 6.303665920226132e-11,
+   "dc_db": -204.00813623031584,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500_SMOOTH_loop",
+   "setup": "A500",
+   "sample": "SMOOTH",
+   "event": "loop",
+   "fs_hz": 48000,
+   "peak": 0.40074798464775085,
+   "first_nonzero": 23526,
+   "last_nonzero": 105471,
+   "onset_step_db": -37.28940795286604,
+   "end_step_db": -0.23474402405303987,
+   "dc": -1.0967327851036446e-05,
+   "dc_db": -99.19798347569618,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500_SMOOTH_retrigger",
+   "setup": "A500",
+   "sample": "SMOOTH",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.4007127285003662,
+   "first_nonzero": 23526,
+   "last_nonzero": 105471,
+   "onset_step_db": -37.28864377066617,
+   "end_step_db": -146.44167305495546,
+   "dc": -6.815035718154366e-10,
+   "dc_db": -183.33063727301553,
+   "mark_steps_db": [
+    null,
+    -19.054703765747373,
+    -19.05467986619201,
+    -19.054679141964087,
+    -19.054679141964087,
+    -19.054679141964087
+   ],
+   "isolated_events": [
+    {
+     "sample": 28802,
+     "score": 5.2
+    },
+    {
+     "sample": 34562,
+     "score": 5.1
+    },
+    {
+     "sample": 40322,
+     "score": 5.2
+    },
+    {
+     "sample": 46081,
+     "score": 4.4
+    },
+    {
+     "sample": 51842,
+     "score": 5.2
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500_SMOOTH_key",
+   "setup": "A500",
+   "sample": "SMOOTH",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.2794531285762787,
+   "first_nonzero": 4703,
+   "last_nonzero": 105471,
+   "onset_step_db": -49.743461190001355,
+   "end_step_db": -573.8613260752041,
+   "dc": 2.7239510622212093e-11,
+   "dc_db": -211.29601398216155,
+   "mark_steps_db": [
+    null,
+    -15.363614644206752
+   ],
+   "isolated_events": [
+    {
+     "sample": 14083,
+     "score": 7.8
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500_SMOOTH_steal",
+   "setup": "A500",
+   "sample": "SMOOTH",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.9000000357627869,
+   "first_nonzero": 4703,
+   "last_nonzero": 105471,
+   "onset_step_db": -59.902132202755105,
+   "end_step_db": -400.27497477525935,
+   "dc": -2.0182230029455524e-06,
+   "dc_db": -113.90061696418378,
+   "mark_steps_db": [
+    null,
+    -43.78270750788144,
+    -37.40801353471325,
+    -38.2112815791241,
+    -18.955075352355188,
+    -26.520443000995716
+   ],
+   "isolated_events": [
+    {
+     "sample": 15874,
+     "score": 4.9
+    },
+    {
+     "sample": 18690,
+     "score": 4.4
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500_SMOOTH_alloff",
+   "setup": "A500",
+   "sample": "SMOOTH",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.2794531285762787,
+   "first_nonzero": 4703,
+   "last_nonzero": 105471,
+   "onset_step_db": -49.743461190001355,
+   "end_step_db": -573.8613260752041,
+   "dc": 2.7239510622212093e-11,
+   "dc_db": -211.29601398216155,
+   "mark_steps_db": [
+    null,
+    -15.363614644206752
+   ],
+   "isolated_events": [
+    {
+     "sample": 14083,
+     "score": 7.8
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500_ABRUPT_pattern",
+   "setup": "A500",
+   "sample": "ABRUPT",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.4023619592189789,
+   "first_nonzero": 23040,
+   "last_nonzero": 105471,
+   "onset_step_db": -10.037795990613883,
+   "end_step_db": -313.83868153303905,
+   "dc": -3.785805249826724e-10,
+   "dc_db": -188.43683461727554,
+   "mark_steps_db": [
+    -10.037795990613883
+   ],
+   "isolated_events": [
+    {
+     "sample": 60111,
+     "score": 8.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500_ABRUPT_retrigger",
+   "setup": "A500",
+   "sample": "ABRUPT",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.4037986993789673,
+   "first_nonzero": 23040,
+   "last_nonzero": 105471,
+   "onset_step_db": -10.06875602208565,
+   "end_step_db": -143.59544371035562,
+   "dc": -7.914379478082668e-10,
+   "dc_db": -182.03166260102023,
+   "mark_steps_db": [
+    -10.06875602208565,
+    -27.34500176611295,
+    -27.345012965935233,
+    -27.345012965935233,
+    -27.345013899254408,
+    -27.345013899254408
+   ],
+   "isolated_events": [
+    {
+     "sample": 88911,
+     "score": 8.1
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500_ABRUPT_key",
+   "setup": "A500",
+   "sample": "ABRUPT",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.28081265091896057,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -10.064866990381137,
+   "end_step_db": -583.4378282162511,
+   "dc": 1.0363175379465513e-10,
+   "dc_db": -199.69014304146634,
+   "mark_steps_db": [
+    -10.064866990381137,
+    -11.564831375785058
+   ],
+   "isolated_events": [
+    {
+     "sample": 14082,
+     "score": 5.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500_ABRUPT_steal",
+   "setup": "A500",
+   "sample": "ABRUPT",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.8999999761581421,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -20.181383562212982,
+   "end_step_db": -399.5788495141778,
+   "dc": -1.1892718660287268e-05,
+   "dc_db": -98.49437709736968,
+   "mark_steps_db": [
+    -20.181383562212982,
+    -20.92063367888704,
+    -21.499699797111536,
+    -20.90594414385933,
+    -23.40890513863465,
+    -18.787583031850097
+   ],
+   "isolated_events": [
+    {
+     "sample": 7427,
+     "score": 7.0
+    },
+    {
+     "sample": 10243,
+     "score": 6.7
+    },
+    {
+     "sample": 13059,
+     "score": 5.8
+    },
+    {
+     "sample": 15875,
+     "score": 6.8
+    },
+    {
+     "sample": 18691,
+     "score": 14.2
+    },
+    {
+     "sample": 43268,
+     "score": 10.4
+    },
+    {
+     "sample": 44230,
+     "score": 14.2
+    },
+    {
+     "sample": 45297,
+     "score": 41.9
+    },
+    {
+     "sample": 46461,
+     "score": 33.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500_ABRUPT_alloff",
+   "setup": "A500",
+   "sample": "ABRUPT",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.28081265091896057,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -10.064866990381137,
+   "end_step_db": -583.4378282162511,
+   "dc": 1.0363175379465513e-10,
+   "dc_db": -199.69014304146634,
+   "mark_steps_db": [
+    -10.064866990381137,
+    -11.564831375785058
+   ],
+   "isolated_events": [
+    {
+     "sample": 14082,
+     "score": 5.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500_TAIL_pattern",
+   "setup": "A500",
+   "sample": "TAIL",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.40009626746177673,
+   "first_nonzero": 23044,
+   "last_nonzero": 105471,
+   "onset_step_db": -27.472276920480706,
+   "end_step_db": -421.7484524953587,
+   "dc": 1.7253808550108955e-12,
+   "dc_db": -235.26230050488073,
+   "mark_steps_db": [
+    -27.540284181471883
+   ],
+   "isolated_events": [
+    {
+     "sample": 43016,
+     "score": 4.6
+    },
+    {
+     "sample": 43198,
+     "score": 6.3
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500_TAIL_retrigger",
+   "setup": "A500",
+   "sample": "TAIL",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.40009626746177673,
+   "first_nonzero": 23044,
+   "last_nonzero": 105471,
+   "onset_step_db": -27.472276920480706,
+   "end_step_db": -251.47420035825206,
+   "dc": -4.831440353716059e-10,
+   "dc_db": -186.31846755300845,
+   "mark_steps_db": [
+    -27.540284181471883,
+    -28.04671909714459,
+    -28.04674360626594,
+    -28.04674360626594,
+    -28.04674360626594,
+    -28.04674360626594
+   ],
+   "isolated_events": [
+    {
+     "sample": 71816,
+     "score": 4.6
+    },
+    {
+     "sample": 71998,
+     "score": 6.3
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500_TAIL_key",
+   "setup": "A500",
+   "sample": "TAIL",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.2774747312068939,
+   "first_nonzero": 4610,
+   "last_nonzero": 105471,
+   "onset_step_db": -27.846130517332792,
+   "end_step_db": -583.6080844133163,
+   "dc": 5.146420519550285e-11,
+   "dc_db": -205.76989460014033,
+   "mark_steps_db": [
+    -28.33229654689824,
+    -34.718387322225304
+   ],
+   "isolated_events": [
+    {
+     "sample": 14083,
+     "score": 6.0
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500_TAIL_steal",
+   "setup": "A500",
+   "sample": "TAIL",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.4825441837310791,
+   "first_nonzero": 4610,
+   "last_nonzero": 105471,
+   "onset_step_db": -32.65240343591731,
+   "end_step_db": -152.59175182809224,
+   "dc": 1.291013670706473e-10,
+   "dc_db": -197.7813831782045,
+   "mark_steps_db": [
+    -33.13856946548275,
+    -30.613091527494674,
+    -30.059967366586513,
+    -29.555430806767227,
+    -27.45252067522516,
+    -27.50770258732056
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500_TAIL_alloff",
+   "setup": "A500",
+   "sample": "TAIL",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.2774747312068939,
+   "first_nonzero": 4610,
+   "last_nonzero": 105471,
+   "onset_step_db": -27.846130517332792,
+   "end_step_db": -583.6080844133163,
+   "dc": 5.146420519550285e-11,
+   "dc_db": -205.76989460014033,
+   "mark_steps_db": [
+    -28.33229654689824,
+    -34.718387322225304
+   ],
+   "isolated_events": [
+    {
+     "sample": 14083,
+     "score": 6.0
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500_QUIET_pattern",
+   "setup": "A500",
+   "sample": "QUIET",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.011448794044554234,
+   "first_nonzero": 27071,
+   "last_nonzero": 105471,
+   "onset_step_db": -10.21696474800727,
+   "end_step_db": -317.30397051122486,
+   "dc": 1.939324865342772e-11,
+   "dc_db": -214.24698868270667,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [
+    {
+     "sample": 55809,
+     "score": 7.3
+    },
+    {
+     "sample": 55982,
+     "score": 6.0
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_SMOOTH_pattern",
+   "setup": "A1200",
+   "sample": "SMOOTH",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.40664437413215637,
+   "first_nonzero": 23526,
+   "last_nonzero": 105471,
+   "onset_step_db": -30.5136896171264,
+   "end_step_db": -316.8520517580092,
+   "dc": 4.3140822161173376e-10,
+   "dc_db": -187.30223165075273,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_SMOOTH_loop",
+   "setup": "A1200",
+   "sample": "SMOOTH",
+   "event": "loop",
+   "fs_hz": 48000,
+   "peak": 0.40664437413215637,
+   "first_nonzero": 23526,
+   "last_nonzero": 105471,
+   "onset_step_db": -30.5136896171264,
+   "end_step_db": -0.3048793580874255,
+   "dc": -1.7892625626091278e-05,
+   "dc_db": -94.94651849748041,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_SMOOTH_retrigger",
+   "setup": "A1200",
+   "sample": "SMOOTH",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.4066091775894165,
+   "first_nonzero": 23526,
+   "last_nonzero": 105471,
+   "onset_step_db": -30.51293778939586,
+   "end_step_db": -146.5771378154642,
+   "dc": -4.3070176609194027e-11,
+   "dc_db": -207.31646694819767,
+   "mark_steps_db": [
+    null,
+    -13.359885621174888,
+    -13.359873579841178,
+    -13.359873394590018,
+    -13.359873765092338,
+    -13.359873394590018
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_SMOOTH_key",
+   "setup": "A1200",
+   "sample": "SMOOTH",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.2808125913143158,
+   "first_nonzero": 4703,
+   "last_nonzero": 105471,
+   "onset_step_db": -46.36709924918219,
+   "end_step_db": -573.912075026101,
+   "dc": -2.9954400554883143e-10,
+   "dc_db": -190.47078734107598,
+   "mark_steps_db": [
+    null,
+    -9.942338113805102
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_SMOOTH_steal",
+   "setup": "A1200",
+   "sample": "SMOOTH",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.8999999761581421,
+   "first_nonzero": 4703,
+   "last_nonzero": 105471,
+   "onset_step_db": -56.483617664661104,
+   "end_step_db": -400.28351359192067,
+   "dc": -1.5686206326580101e-06,
+   "dc_db": -116.08964153698919,
+   "mark_steps_db": [
+    null,
+    -39.35079615668697,
+    -32.803329762512874,
+    -31.59603765125308,
+    -15.39882802409307,
+    -22.868892098026798
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_SMOOTH_alloff",
+   "setup": "A1200",
+   "sample": "SMOOTH",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.2808125913143158,
+   "first_nonzero": 4703,
+   "last_nonzero": 105471,
+   "onset_step_db": -46.36709924918219,
+   "end_step_db": -573.912075026101,
+   "dc": -2.9954400554883143e-10,
+   "dc_db": -190.47078734107598,
+   "mark_steps_db": [
+    null,
+    -9.942338113805102
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_ABRUPT_pattern",
+   "setup": "A1200",
+   "sample": "ABRUPT",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.4475075602531433,
+   "first_nonzero": 23040,
+   "last_nonzero": 105471,
+   "onset_step_db": -6.574831131675854,
+   "end_step_db": -314.77088677362275,
+   "dc": 6.708205979844149e-10,
+   "dc_db": -183.46787221131223,
+   "mark_steps_db": [
+    -6.574831131675854
+   ],
+   "isolated_events": [
+    {
+     "sample": 23044,
+     "score": 5.3
+    },
+    {
+     "sample": 60113,
+     "score": 5.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_ABRUPT_retrigger",
+   "setup": "A1200",
+   "sample": "ABRUPT",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.4475075602531433,
+   "first_nonzero": 23040,
+   "last_nonzero": 105471,
+   "onset_step_db": -6.574831131675854,
+   "end_step_db": -144.49671201742572,
+   "dc": -3.6137528433790435e-10,
+   "dc_db": -188.84083107217685,
+   "mark_steps_db": [
+    -6.574831131675854,
+    -24.225482262686402,
+    -24.225489319352874,
+    -24.225489319352874,
+    -24.225491671576307,
+    -24.225491671576307
+   ],
+   "isolated_events": [
+    {
+     "sample": 23044,
+     "score": 5.3
+    },
+    {
+     "sample": 88913,
+     "score": 5.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_ABRUPT_key",
+   "setup": "A1200",
+   "sample": "ABRUPT",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.31199926137924194,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -6.411656301525398,
+   "end_step_db": -584.3611565233296,
+   "dc": 1.1047177251110651e-10,
+   "dc_db": -199.13497355428004,
+   "mark_steps_db": [
+    -6.411656301525398,
+    -8.258195237530872
+   ],
+   "isolated_events": [
+    {
+     "sample": 4612,
+     "score": 4.9
+    },
+    {
+     "sample": 14085,
+     "score": 5.4
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_ABRUPT_steal",
+   "setup": "A1200",
+   "sample": "ABRUPT",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.8999999761581421,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -15.613434942621128,
+   "end_step_db": -399.58742750199525,
+   "dc": -1.1821822767062149e-05,
+   "dc_db": -98.54631111774955,
+   "mark_steps_db": [
+    -15.613434942621128,
+    -16.130363067262287,
+    -16.17449191587973,
+    -16.170655328143525,
+    -17.879540396735468,
+    -13.425847018933766
+   ],
+   "isolated_events": [
+    {
+     "sample": 4612,
+     "score": 4.9
+    },
+    {
+     "sample": 7429,
+     "score": 4.4
+    },
+    {
+     "sample": 18692,
+     "score": 4.6
+    },
+    {
+     "sample": 43270,
+     "score": 5.7
+    },
+    {
+     "sample": 44230,
+     "score": 5.9
+    },
+    {
+     "sample": 45296,
+     "score": 17.6
+    },
+    {
+     "sample": 46461,
+     "score": 43.8
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_ABRUPT_alloff",
+   "setup": "A1200",
+   "sample": "ABRUPT",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.31199926137924194,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -6.411656301525398,
+   "end_step_db": -584.3611565233296,
+   "dc": 1.1047177251110651e-10,
+   "dc_db": -199.13497355428004,
+   "mark_steps_db": [
+    -6.411656301525398,
+    -8.258195237530872
+   ],
+   "isolated_events": [
+    {
+     "sample": 4612,
+     "score": 4.9
+    },
+    {
+     "sample": 14085,
+     "score": 5.4
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_TAIL_pattern",
+   "setup": "A1200",
+   "sample": "TAIL",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.4009261727333069,
+   "first_nonzero": 23044,
+   "last_nonzero": 105471,
+   "onset_step_db": -20.829145430516192,
+   "end_step_db": -421.7750479152554,
+   "dc": 2.4614911212179307e-10,
+   "dc_db": -192.1760345284198,
+   "mark_steps_db": [
+    -20.829145430516192
+   ],
+   "isolated_events": [
+    {
+     "sample": 43014,
+     "score": 5.6
+    },
+    {
+     "sample": 43196,
+     "score": 5.6
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_TAIL_retrigger",
+   "setup": "A1200",
+   "sample": "TAIL",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.4009261727333069,
+   "first_nonzero": 23044,
+   "last_nonzero": 105471,
+   "onset_step_db": -20.829145430516192,
+   "end_step_db": -251.50082107708113,
+   "dc": 1.2269281452900326e-09,
+   "dc_db": -178.2236174173068,
+   "mark_steps_db": [
+    -20.829145430516192,
+    -20.8271673998221,
+    -20.827181603104687,
+    -20.827178052281866,
+    -20.827178052281866,
+    -20.827181603104687
+   ],
+   "isolated_events": [
+    {
+     "sample": 71814,
+     "score": 5.6
+    },
+    {
+     "sample": 71996,
+     "score": 5.6
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_TAIL_key",
+   "setup": "A1200",
+   "sample": "TAIL",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.27841493487358093,
+   "first_nonzero": 4610,
+   "last_nonzero": 105471,
+   "onset_step_db": -22.926517287865256,
+   "end_step_db": -583.6460526791411,
+   "dc": 7.403225725210847e-11,
+   "dc_db": -202.6115801745362,
+   "mark_steps_db": [
+    -22.926517287865256,
+    -29.231644062254766
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_TAIL_steal",
+   "setup": "A1200",
+   "sample": "TAIL",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.483992338180542,
+   "first_nonzero": 4610,
+   "last_nonzero": 105471,
+   "onset_step_db": -27.72943645613094,
+   "end_step_db": -152.62638332896762,
+   "dc": 3.609242422269442e-10,
+   "dc_db": -188.85167893338416,
+   "mark_steps_db": [
+    -27.72943645613094,
+    -26.24468630040304,
+    -26.3601371852911,
+    -26.824827020098137,
+    -26.640144032050248,
+    -26.650131147857472
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_TAIL_alloff",
+   "setup": "A1200",
+   "sample": "TAIL",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.27841493487358093,
+   "first_nonzero": 4610,
+   "last_nonzero": 105471,
+   "onset_step_db": -22.926517287865256,
+   "end_step_db": -583.6460526791411,
+   "dc": 7.403225725210847e-11,
+   "dc_db": -202.6115801745362,
+   "mark_steps_db": [
+    -22.926517287865256,
+    -29.231644062254766
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A1200_QUIET_pattern",
+   "setup": "A1200",
+   "sample": "QUIET",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.015117375180125237,
+   "first_nonzero": 27071,
+   "last_nonzero": 105471,
+   "onset_step_db": -1.9189220805668925,
+   "end_step_db": -319.7268978254331,
+   "dc": -1.7403787777718996e-12,
+   "dc_db": -235.18712442292485,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [
+    {
+     "sample": 55808,
+     "score": 4.1
+    },
+    {
+     "sample": 55985,
+     "score": 4.1
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_SMOOTH_pattern",
+   "setup": "A4000",
+   "sample": "SMOOTH",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.4017926752567291,
+   "first_nonzero": 23526,
+   "last_nonzero": 105471,
+   "onset_step_db": -38.02993829593966,
+   "end_step_db": -316.74090912119107,
+   "dc": -7.840976555115946e-10,
+   "dc_db": -182.11259689404983,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_SMOOTH_loop",
+   "setup": "A4000",
+   "sample": "SMOOTH",
+   "event": "loop",
+   "fs_hz": 48000,
+   "peak": 0.4017926752567291,
+   "first_nonzero": 23526,
+   "last_nonzero": 105471,
+   "onset_step_db": -38.02993829593966,
+   "end_step_db": -0.24511197687376904,
+   "dc": -1.231951146835822e-05,
+   "dc_db": -98.18813027655354,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_SMOOTH_retrigger",
+   "setup": "A4000",
+   "sample": "SMOOTH",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.40175744891166687,
+   "first_nonzero": 23526,
+   "last_nonzero": 105471,
+   "onset_step_db": -38.02917674507542,
+   "end_step_db": -146.4659721820386,
+   "dc": -1.5059710429536676e-09,
+   "dc_db": -176.44366757474273,
+   "mark_steps_db": [
+    null,
+    -18.034892845004652,
+    -18.034872290614427,
+    -18.034872290614427,
+    -18.03487100596665,
+    -18.03487100596665
+   ],
+   "isolated_events": [
+    {
+     "sample": 46081,
+     "score": 5.0
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_SMOOTH_key",
+   "setup": "A4000",
+   "sample": "SMOOTH",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.27956828474998474,
+   "first_nonzero": 4703,
+   "last_nonzero": 105471,
+   "onset_step_db": -49.25462654615012,
+   "end_step_db": -573.8666025325429,
+   "dc": -6.279938629738578e-11,
+   "dc_db": -204.04089200709083,
+   "mark_steps_db": [
+    null,
+    -15.409911117870628
+   ],
+   "isolated_events": [
+    {
+     "sample": 14083,
+     "score": 6.9
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_SMOOTH_steal",
+   "setup": "A4000",
+   "sample": "SMOOTH",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.8999999761581421,
+   "first_nonzero": 4703,
+   "last_nonzero": 105471,
+   "onset_step_db": -59.409718466607806,
+   "end_step_db": -400.2766110647001,
+   "dc": -1.9440337135672365e-06,
+   "dc_db": -114.22592415558935,
+   "mark_steps_db": [
+    null,
+    -43.30933169461264,
+    -36.927158980741524,
+    -36.6677253693844,
+    -18.954414298271804,
+    -26.492556099565768
+   ],
+   "isolated_events": [
+    {
+     "sample": 15874,
+     "score": 4.0
+    },
+    {
+     "sample": 18693,
+     "score": 5.1
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_SMOOTH_alloff",
+   "setup": "A4000",
+   "sample": "SMOOTH",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.27956828474998474,
+   "first_nonzero": 4703,
+   "last_nonzero": 105471,
+   "onset_step_db": -49.25462654615012,
+   "end_step_db": -573.8666025325429,
+   "dc": -6.279938629738578e-11,
+   "dc_db": -204.04089200709083,
+   "mark_steps_db": [
+    null,
+    -15.409911117870628
+   ],
+   "isolated_events": [
+    {
+     "sample": 14083,
+     "score": 6.9
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_ABRUPT_pattern",
+   "setup": "A4000",
+   "sample": "ABRUPT",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.4034063220024109,
+   "first_nonzero": 23040,
+   "last_nonzero": 105471,
+   "onset_step_db": -10.09268714320603,
+   "end_step_db": -313.8628222375771,
+   "dc": 1.2300039040952853e-09,
+   "dc_db": -178.20187020171045,
+   "mark_steps_db": [
+    -10.09268714320603
+   ],
+   "isolated_events": [
+    {
+     "sample": 60111,
+     "score": 7.9
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_ABRUPT_retrigger",
+   "setup": "A4000",
+   "sample": "ABRUPT",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.4048427641391754,
+   "first_nonzero": 23040,
+   "last_nonzero": 105471,
+   "onset_step_db": -10.123560771698719,
+   "end_step_db": -143.61951767993048,
+   "dc": 5.071745183075051e-10,
+   "dc_db": -185.89685149197604,
+   "mark_steps_db": [
+    -10.123560771698719,
+    -26.537723156203022,
+    -26.53773503226736,
+    -26.537734183976514,
+    -26.53773503226736,
+    -26.53773503226736
+   ],
+   "isolated_events": [
+    {
+     "sample": 88911,
+     "score": 7.5
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_ABRUPT_key",
+   "setup": "A4000",
+   "sample": "ABRUPT",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.28088152408599854,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -9.890558912889196,
+   "end_step_db": -583.4415806011109,
+   "dc": -3.462419555194701e-11,
+   "dc_db": -209.21240616152977,
+   "mark_steps_db": [
+    -9.890558912889196,
+    -11.299300966489373
+   ],
+   "isolated_events": [
+    {
+     "sample": 14082,
+     "score": 5.5
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_ABRUPT_steal",
+   "setup": "A4000",
+   "sample": "ABRUPT",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.9000000357627869,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -20.00494598720442,
+   "end_step_db": -399.5805740721648,
+   "dc": -1.207327176265979e-05,
+   "dc_db": -98.36350047058941,
+   "mark_steps_db": [
+    -20.00494598720442,
+    -21.029892431272348,
+    -21.081366784415977,
+    -21.007927342019844,
+    -22.542392625547315,
+    -18.73733644294361
+   ],
+   "isolated_events": [
+    {
+     "sample": 7427,
+     "score": 6.0
+    },
+    {
+     "sample": 10243,
+     "score": 5.1
+    },
+    {
+     "sample": 13059,
+     "score": 4.8
+    },
+    {
+     "sample": 15875,
+     "score": 5.4
+    },
+    {
+     "sample": 18690,
+     "score": 6.7
+    },
+    {
+     "sample": 43268,
+     "score": 8.4
+    },
+    {
+     "sample": 44230,
+     "score": 11.9
+    },
+    {
+     "sample": 45296,
+     "score": 24.6
+    },
+    {
+     "sample": 46461,
+     "score": 39.6
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_ABRUPT_alloff",
+   "setup": "A4000",
+   "sample": "ABRUPT",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.28088152408599854,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -9.890558912889196,
+   "end_step_db": -583.4415806011109,
+   "dc": -3.462419555194701e-11,
+   "dc_db": -209.21240616152977,
+   "mark_steps_db": [
+    -9.890558912889196,
+    -11.299300966489373
+   ],
+   "isolated_events": [
+    {
+     "sample": 14082,
+     "score": 5.5
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_TAIL_pattern",
+   "setup": "A4000",
+   "sample": "TAIL",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.40016376972198486,
+   "first_nonzero": 23044,
+   "last_nonzero": 105471,
+   "onset_step_db": -26.582270707828304,
+   "end_step_db": -421.7515560047724,
+   "dc": -6.817370437571426e-11,
+   "dc_db": -203.32766213932905,
+   "mark_steps_db": [
+    -26.582270707828304
+   ],
+   "isolated_events": [
+    {
+     "sample": 43014,
+     "score": 4.1
+    },
+    {
+     "sample": 43196,
+     "score": 4.1
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_TAIL_retrigger",
+   "setup": "A4000",
+   "sample": "TAIL",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.40016376972198486,
+   "first_nonzero": 23044,
+   "last_nonzero": 105471,
+   "onset_step_db": -26.582270707828304,
+   "end_step_db": -251.4773885080169,
+   "dc": -4.721661935605053e-10,
+   "dc_db": -186.5181022204409,
+   "mark_steps_db": [
+    -26.582270707828304,
+    -26.470595590709625,
+    -26.470616029171033,
+    -26.47061943558594,
+    -26.47061943558594,
+    -26.47061943558594
+   ],
+   "isolated_events": [
+    {
+     "sample": 71814,
+     "score": 4.1
+    },
+    {
+     "sample": 71996,
+     "score": 4.1
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_TAIL_key",
+   "setup": "A4000",
+   "sample": "TAIL",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.2776638865470886,
+   "first_nonzero": 4610,
+   "last_nonzero": 105471,
+   "onset_step_db": -27.2304966703432,
+   "end_step_db": -583.6157359126146,
+   "dc": -1.305997466121258e-10,
+   "dc_db": -197.68115331344893,
+   "mark_steps_db": [
+    -27.2304966703432,
+    -34.84120185004153
+   ],
+   "isolated_events": [
+    {
+     "sample": 14083,
+     "score": 5.9
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_TAIL_steal",
+   "setup": "A4000",
+   "sample": "TAIL",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.4828021824359894,
+   "first_nonzero": 4610,
+   "last_nonzero": 105471,
+   "onset_step_db": -32.03549319582223,
+   "end_step_db": -152.5980626990388,
+   "dc": 8.414043716665189e-10,
+   "dc_db": -181.49990471717405,
+   "mark_steps_db": [
+    -32.03549319582223,
+    -29.68262967860361,
+    -29.982504395960177,
+    -29.391968949943195,
+    -27.459515438690985,
+    -27.47223220302333
+   ],
+   "isolated_events": [
+    {
+     "sample": 18693,
+     "score": 4.1
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_TAIL_alloff",
+   "setup": "A4000",
+   "sample": "TAIL",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.2776638865470886,
+   "first_nonzero": 4610,
+   "last_nonzero": 105471,
+   "onset_step_db": -27.2304966703432,
+   "end_step_db": -583.6157359126146,
+   "dc": -1.305997466121258e-10,
+   "dc_db": -197.68115331344893,
+   "mark_steps_db": [
+    -27.2304966703432,
+    -34.84120185004153
+   ],
+   "isolated_events": [
+    {
+     "sample": 14083,
+     "score": 5.9
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A4000_QUIET_pattern",
+   "setup": "A4000",
+   "sample": "QUIET",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.012089244090020657,
+   "first_nonzero": 27071,
+   "last_nonzero": 105471,
+   "onset_step_db": -7.597880918773006,
+   "end_step_db": -317.77838059105125,
+   "dc": -7.16266207898271e-11,
+   "dc_db": -202.89851075120964,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [
+    {
+     "sample": 55984,
+     "score": 5.8
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_SMOOTH_pattern",
+   "setup": "A500-16bit",
+   "sample": "SMOOTH",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.3991566002368927,
+   "first_nonzero": 23059,
+   "last_nonzero": 105471,
+   "onset_step_db": -86.84237802152175,
+   "end_step_db": -378.7739561770827,
+   "dc": -1.0187592565473565e-09,
+   "dc_db": -179.83856864382855,
+   "mark_steps_db": [
+    -97.53086997484515
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_SMOOTH_loop",
+   "setup": "A500-16bit",
+   "sample": "SMOOTH",
+   "event": "loop",
+   "fs_hz": 48000,
+   "peak": 0.3991566002368927,
+   "first_nonzero": 23059,
+   "last_nonzero": 105471,
+   "onset_step_db": -86.84237802152175,
+   "end_step_db": -0.15913704836788958,
+   "dc": 2.509182945287866e-05,
+   "dc_db": -92.00935345977794,
+   "mark_steps_db": [
+    -97.53086997484515
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_SMOOTH_retrigger",
+   "setup": "A500-16bit",
+   "sample": "SMOOTH",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.39925625920295715,
+   "first_nonzero": 23059,
+   "last_nonzero": 105471,
+   "onset_step_db": -86.84454639036737,
+   "end_step_db": -208.50193916261065,
+   "dc": 8.184038660261721e-11,
+   "dc_db": -201.74064655488502,
+   "mark_steps_db": [
+    -97.53303834369078,
+    -18.881342724613287,
+    -18.881324199421364,
+    -18.88132348691477,
+    -18.881322774408236,
+    -18.88132348691477
+   ],
+   "isolated_events": [
+    {
+     "sample": 28802,
+     "score": 6.4
+    },
+    {
+     "sample": 34562,
+     "score": 6.1
+    },
+    {
+     "sample": 40322,
+     "score": 6.2
+    },
+    {
+     "sample": 46081,
+     "score": 19.1
+    },
+    {
+     "sample": 51842,
+     "score": 6.4
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_SMOOTH_key",
+   "setup": "A500-16bit",
+   "sample": "SMOOTH",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.27940958738327026,
+   "first_nonzero": 4628,
+   "last_nonzero": 105471,
+   "onset_step_db": -86.84236805177994,
+   "end_step_db": -576.0646933291938,
+   "dc": 5.591317343594069e-11,
+   "dc_db": -205.04971716015444,
+   "mark_steps_db": [
+    -97.53086895574756,
+    -15.23642491334055
+   ],
+   "isolated_events": [
+    {
+     "sample": 14083,
+     "score": 8.1
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_SMOOTH_steal",
+   "setup": "A500-16bit",
+   "sample": "SMOOTH",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.8999999761581421,
+   "first_nonzero": 4628,
+   "last_nonzero": 105471,
+   "onset_step_db": -97.00239193079588,
+   "end_step_db": -466.51145384448705,
+   "dc": -1.5528848385406883e-06,
+   "dc_db": -116.17721500443426,
+   "mark_steps_db": [
+    -107.69089283476349,
+    -43.99718906841707,
+    -37.66415196628062,
+    -37.979775384458904,
+    -18.95495491814795,
+    -26.343041632044194
+   ],
+   "isolated_events": [
+    {
+     "sample": 15874,
+     "score": 4.6
+    },
+    {
+     "sample": 18690,
+     "score": 4.4
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_SMOOTH_alloff",
+   "setup": "A500-16bit",
+   "sample": "SMOOTH",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.27940958738327026,
+   "first_nonzero": 4628,
+   "last_nonzero": 105471,
+   "onset_step_db": -86.84236805177994,
+   "end_step_db": -576.0646933291938,
+   "dc": 5.591317343594069e-11,
+   "dc_db": -205.04971716015444,
+   "mark_steps_db": [
+    -97.53086895574756,
+    -15.23642491334055
+   ],
+   "isolated_events": [
+    {
+     "sample": 14083,
+     "score": 8.1
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_ABRUPT_pattern",
+   "setup": "A500-16bit",
+   "sample": "ABRUPT",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.3993734121322632,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -9.989144737929983,
+   "end_step_db": -332.8518364728663,
+   "dc": 2.1344659987975208e-10,
+   "dc_db": -193.41421517889876,
+   "mark_steps_db": [
+    -9.989144737929983
+   ],
+   "isolated_events": [
+    {
+     "sample": 60111,
+     "score": 10.4
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_ABRUPT_retrigger",
+   "setup": "A500-16bit",
+   "sample": "ABRUPT",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.4027433395385742,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -10.062129100116026,
+   "end_step_db": -162.6506504611644,
+   "dc": -3.952848177409534e-10,
+   "dc_db": -188.06179731789393,
+   "mark_steps_db": [
+    -10.062129100116026,
+    -27.628429770712813,
+    -27.62845394079723,
+    -27.62845394079723,
+    -27.62845490760201,
+    -27.62845394079723
+   ],
+   "isolated_events": [
+    {
+     "sample": 88911,
+     "score": 10.4
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_ABRUPT_key",
+   "setup": "A500-16bit",
+   "sample": "ABRUPT",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.2795614004135132,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -9.989143938529082,
+   "end_step_db": -578.9119850833778,
+   "dc": -6.29578500163816e-11,
+   "dc_db": -204.01900222732692,
+   "mark_steps_db": [
+    -9.989143938529082,
+    -11.510761899256124
+   ],
+   "isolated_events": [
+    {
+     "sample": 14082,
+     "score": 5.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_ABRUPT_steal",
+   "setup": "A500-16bit",
+   "sample": "ABRUPT",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.9000000357627869,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -20.144450325885384,
+   "end_step_db": -419.6151839532399,
+   "dc": -1.2408053178979787e-05,
+   "dc_db": -98.1259270774416,
+   "mark_steps_db": [
+    -20.144450325885384,
+    -20.867476847429124,
+    -21.442110911435837,
+    -20.824553581717105,
+    -23.356529816178497,
+    -18.750717254305272
+   ],
+   "isolated_events": [
+    {
+     "sample": 7427,
+     "score": 7.1
+    },
+    {
+     "sample": 10243,
+     "score": 6.9
+    },
+    {
+     "sample": 13059,
+     "score": 5.9
+    },
+    {
+     "sample": 15875,
+     "score": 7.2
+    },
+    {
+     "sample": 18691,
+     "score": 14.5
+    },
+    {
+     "sample": 43268,
+     "score": 11.5
+    },
+    {
+     "sample": 44230,
+     "score": 16.5
+    },
+    {
+     "sample": 45297,
+     "score": 69.8
+    },
+    {
+     "sample": 46461,
+     "score": 59.0
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_ABRUPT_alloff",
+   "setup": "A500-16bit",
+   "sample": "ABRUPT",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.2795614004135132,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -9.989143938529082,
+   "end_step_db": -578.9119850833778,
+   "dc": -6.29578500163816e-11,
+   "dc_db": -204.01900222732692,
+   "mark_steps_db": [
+    -9.989143938529082,
+    -11.510761899256124
+   ],
+   "isolated_events": [
+    {
+     "sample": 14082,
+     "score": 5.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_TAIL_pattern",
+   "setup": "A500-16bit",
+   "sample": "TAIL",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.39387938380241394,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -27.945201905593507,
+   "end_step_db": -66.95213688318803,
+   "dc": -8.62797490161086e-08,
+   "dc_db": -141.2818225382136,
+   "mark_steps_db": [
+    -28.32971783908073
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_TAIL_retrigger",
+   "setup": "A500-16bit",
+   "sample": "TAIL",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.39387938380241394,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -27.945201905593507,
+   "end_step_db": -65.08761533301607,
+   "dc": 1.163907415450572e-07,
+   "dc_db": -138.6816312967831,
+   "mark_steps_db": [
+    -28.32971783908073,
+    -28.45264421608973,
+    -28.452657259614455,
+    -28.452652911770706,
+    -28.452652911770706,
+    -28.452652911770706
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_TAIL_key",
+   "setup": "A500-16bit",
+   "sample": "TAIL",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.27571555972099304,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -27.945201038061384,
+   "end_step_db": -594.9315934988911,
+   "dc": -4.357538557740227e-11,
+   "dc_db": -207.2151752268047,
+   "mark_steps_db": [
+    -28.329718169812583,
+    -34.02278046321067
+   ],
+   "isolated_events": [
+    {
+     "sample": 14083,
+     "score": 7.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_TAIL_steal",
+   "setup": "A500-16bit",
+   "sample": "TAIL",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.4814217984676361,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -32.786490542110684,
+   "end_step_db": -210.00542779655316,
+   "dc": -2.1965262902789533e-11,
+   "dc_db": -213.16527188571737,
+   "mark_steps_db": [
+    -33.17100767386189,
+    -31.001749239787507,
+    -30.192812168282348,
+    -29.560149571494186,
+    -27.62816898161235,
+    -27.61079207485104
+   ],
+   "isolated_events": [
+    {
+     "sample": 18693,
+     "score": 5.4
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_TAIL_alloff",
+   "setup": "A500-16bit",
+   "sample": "TAIL",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.27571555972099304,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -27.945201038061384,
+   "end_step_db": -594.9315934988911,
+   "dc": -4.357538557740227e-11,
+   "dc_db": -207.2151752268047,
+   "mark_steps_db": [
+    -28.329718169812583,
+    -34.02278046321067
+   ],
+   "isolated_events": [
+    {
+     "sample": 14083,
+     "score": 7.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-16bit_QUIET_pattern",
+   "setup": "A500-16bit",
+   "sample": "QUIET",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.004992678761482239,
+   "first_nonzero": 23186,
+   "last_nonzero": 105471,
+   "onset_step_db": -60.12157871541467,
+   "end_step_db": -359.5445556782829,
+   "dc": 4.983641061156444e-12,
+   "dc_db": -226.04906489187601,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_SMOOTH_pattern",
+   "setup": "A500-linear",
+   "sample": "SMOOTH",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.40088483691215515,
+   "first_nonzero": 23706,
+   "last_nonzero": 105471,
+   "onset_step_db": -37.276062715458295,
+   "end_step_db": -317.224748090482,
+   "dc": -8.218897761044119e-10,
+   "dc_db": -181.70372843847855,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_SMOOTH_loop",
+   "setup": "A500-linear",
+   "sample": "SMOOTH",
+   "event": "loop",
+   "fs_hz": 48000,
+   "peak": 0.40089720487594604,
+   "first_nonzero": 23706,
+   "last_nonzero": 105471,
+   "onset_step_db": -37.27633068546247,
+   "end_step_db": -0.1928767441627699,
+   "dc": -2.2016115464724666e-05,
+   "dc_db": -93.14518611514777,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_SMOOTH_retrigger",
+   "setup": "A500-linear",
+   "sample": "SMOOTH",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.40088483691215515,
+   "first_nonzero": 23706,
+   "last_nonzero": 105471,
+   "onset_step_db": -37.276062715458295,
+   "end_step_db": -146.95056868698413,
+   "dc": 9.141690840357994e-10,
+   "dc_db": -180.77946940102754,
+   "mark_steps_db": [
+    null,
+    -17.32330775235495,
+    -17.323289959690186,
+    -17.323289959690186,
+    -17.323289959690186,
+    -17.323291145866705
+   ],
+   "isolated_events": [
+    {
+     "sample": 28799,
+     "score": 12.4
+    },
+    {
+     "sample": 34559,
+     "score": 11.8
+    },
+    {
+     "sample": 40319,
+     "score": 11.6
+    },
+    {
+     "sample": 46079,
+     "score": 11.6
+    },
+    {
+     "sample": 51839,
+     "score": 12.4
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_SMOOTH_key",
+   "setup": "A500-linear",
+   "sample": "SMOOTH",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.2790810465812683,
+   "first_nonzero": 4701,
+   "last_nonzero": 105471,
+   "onset_step_db": -52.49796595981567,
+   "end_step_db": -574.0237280935017,
+   "dc": 1.4718339506177058e-11,
+   "dc_db": -216.64282366951113,
+   "mark_steps_db": [
+    null,
+    -14.52157614518455
+   ],
+   "isolated_events": [
+    {
+     "sample": 14080,
+     "score": 68.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_SMOOTH_steal",
+   "setup": "A500-linear",
+   "sample": "SMOOTH",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.8999999761581421,
+   "first_nonzero": 4701,
+   "last_nonzero": 105471,
+   "onset_step_db": -62.66820905936431,
+   "end_step_db": -400.2923347139909,
+   "dc": -2.098988592265745e-06,
+   "dc_db": -113.55979843492179,
+   "mark_steps_db": [
+    null,
+    -45.60097514612025,
+    -38.802208494784054,
+    -39.854575845266396,
+    -18.258228326733967,
+    -25.148702043609866
+   ],
+   "isolated_events": [
+    {
+     "sample": 15872,
+     "score": 49.2
+    },
+    {
+     "sample": 18688,
+     "score": 30.8
+    },
+    {
+     "sample": 21273,
+     "score": 6.1
+    },
+    {
+     "sample": 21347,
+     "score": 7.8
+    },
+    {
+     "sample": 23993,
+     "score": 6.6
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_SMOOTH_alloff",
+   "setup": "A500-linear",
+   "sample": "SMOOTH",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.2790810465812683,
+   "first_nonzero": 4701,
+   "last_nonzero": 105471,
+   "onset_step_db": -52.49796595981567,
+   "end_step_db": -574.0237280935017,
+   "dc": 1.4718339506177058e-11,
+   "dc_db": -216.64282366951113,
+   "mark_steps_db": [
+    null,
+    -14.52157614518455
+   ],
+   "isolated_events": [
+    {
+     "sample": 14080,
+     "score": 68.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_ABRUPT_pattern",
+   "setup": "A500-linear",
+   "sample": "ABRUPT",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.40146446228027344,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -9.3461235952047,
+   "end_step_db": -316.19778896477806,
+   "dc": 5.0804609232664903e-11,
+   "dc_db": -205.8819376938867,
+   "mark_steps_db": [
+    -9.3461235952047
+   ],
+   "isolated_events": [
+    {
+     "sample": 60109,
+     "score": 25.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_ABRUPT_retrigger",
+   "setup": "A500-linear",
+   "sample": "ABRUPT",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.40218210220336914,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -9.361636242440944,
+   "end_step_db": -145.93914747081504,
+   "dc": 8.917238737462191e-10,
+   "dc_db": -180.99539212039923,
+   "mark_steps_db": [
+    -9.361636242440944,
+    -28.24324793595521,
+    -28.243262484263283,
+    -28.243262484263283,
+    -28.243262484263283,
+    -28.243262484263283
+   ],
+   "isolated_events": [
+    {
+     "sample": 88909,
+     "score": 25.0
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_ABRUPT_key",
+   "setup": "A500-linear",
+   "sample": "ABRUPT",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.280206561088562,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -9.23589384211496,
+   "end_step_db": -582.8141333534902,
+   "dc": -1.5596118014548334e-10,
+   "dc_db": -196.1396697440165,
+   "mark_steps_db": [
+    -9.23589384211496,
+    -10.746203254923095
+   ],
+   "isolated_events": [
+    {
+     "sample": 14080,
+     "score": 87.3
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_ABRUPT_steal",
+   "setup": "A500-linear",
+   "sample": "ABRUPT",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.9000000357627869,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -19.371178372955693,
+   "end_step_db": -400.9267092027276,
+   "dc": -1.2442845172000034e-05,
+   "dc_db": -98.1016060565401,
+   "mark_steps_db": [
+    -19.371178372955693,
+    -20.224389917137607,
+    -20.529677733679982,
+    -20.18385443261549,
+    -22.562141185008322,
+    -17.801506130779487
+   ],
+   "isolated_events": [
+    {
+     "sample": 7424,
+     "score": 66.5
+    },
+    {
+     "sample": 10240,
+     "score": 48.9
+    },
+    {
+     "sample": 13056,
+     "score": 41.6
+    },
+    {
+     "sample": 13526,
+     "score": 5.6
+    },
+    {
+     "sample": 13612,
+     "score": 4.1
+    },
+    {
+     "sample": 15872,
+     "score": 40.3
+    },
+    {
+     "sample": 15932,
+     "score": 4.9
+    },
+    {
+     "sample": 16006,
+     "score": 10.0
+    },
+    {
+     "sample": 16090,
+     "score": 6.8
+    },
+    {
+     "sample": 18688,
+     "score": 59.4
+    },
+    {
+     "sample": 43266,
+     "score": 44.7
+    },
+    {
+     "sample": 44228,
+     "score": 50.5
+    },
+    {
+     "sample": 45295,
+     "score": 69.1
+    },
+    {
+     "sample": 46459,
+     "score": 76.9
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_ABRUPT_alloff",
+   "setup": "A500-linear",
+   "sample": "ABRUPT",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.280206561088562,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -9.23589384211496,
+   "end_step_db": -582.8141333534902,
+   "dc": -1.5596118014548334e-10,
+   "dc_db": -196.1396697440165,
+   "mark_steps_db": [
+    -9.23589384211496,
+    -10.746203254923095
+   ],
+   "isolated_events": [
+    {
+     "sample": 14080,
+     "score": 87.3
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_TAIL_pattern",
+   "setup": "A500-linear",
+   "sample": "TAIL",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.3998746871948242,
+   "first_nonzero": 23040,
+   "last_nonzero": 105471,
+   "onset_step_db": -28.413294840118837,
+   "end_step_db": -429.9930983723919,
+   "dc": 1.1929344708787007e-10,
+   "dc_db": -198.46766823836867,
+   "mark_steps_db": [
+    -28.458509439795023
+   ],
+   "isolated_events": [
+    {
+     "sample": 40036,
+     "score": 32.8
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_TAIL_retrigger",
+   "setup": "A500-linear",
+   "sample": "TAIL",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.3998746871948242,
+   "first_nonzero": 23040,
+   "last_nonzero": 105471,
+   "onset_step_db": -28.413294840118837,
+   "end_step_db": -259.71885695686916,
+   "dc": 3.315033806952432e-10,
+   "dc_db": -189.5902407654072,
+   "mark_steps_db": [
+    -28.458509439795023,
+    -28.46361073516343,
+    -28.46363646357302,
+    -28.463627887428025,
+    -28.463627887428025,
+    -28.463627887428025
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_TAIL_key",
+   "setup": "A500-linear",
+   "sample": "TAIL",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.277232825756073,
+   "first_nonzero": 4609,
+   "last_nonzero": 105471,
+   "onset_step_db": -29.39628549738961,
+   "end_step_db": -583.6715695240578,
+   "dc": -2.2370054627909693e-11,
+   "dc_db": -213.00665910700727,
+   "mark_steps_db": [
+    -29.47356332839447,
+    -33.878474535764035
+   ],
+   "isolated_events": [
+    {
+     "sample": 14080,
+     "score": 14.8
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_TAIL_steal",
+   "setup": "A500-linear",
+   "sample": "TAIL",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.4822247624397278,
+   "first_nonzero": 4609,
+   "last_nonzero": 105471,
+   "onset_step_db": -34.204382621118555,
+   "end_step_db": -152.60756150621032,
+   "dc": -4.507409830780223e-10,
+   "dc_db": -186.92145904867814,
+   "mark_steps_db": [
+    -34.28166045212342,
+    -31.866330525778174,
+    -30.97414548946727,
+    -29.16615674524829,
+    -27.639630341310998,
+    -27.519949503514155
+   ],
+   "isolated_events": [
+    {
+     "sample": 7426,
+     "score": 4.7
+    },
+    {
+     "sample": 15872,
+     "score": 5.4
+    },
+    {
+     "sample": 18690,
+     "score": 5.1
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_TAIL_alloff",
+   "setup": "A500-linear",
+   "sample": "TAIL",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.277232825756073,
+   "first_nonzero": 4609,
+   "last_nonzero": 105471,
+   "onset_step_db": -29.39628549738961,
+   "end_step_db": -583.6715695240578,
+   "dc": -2.2370054627909693e-11,
+   "dc_db": -213.00665910700727,
+   "mark_steps_db": [
+    -29.47356332839447,
+    -33.878474535764035
+   ],
+   "isolated_events": [
+    {
+     "sample": 14080,
+     "score": 14.8
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear_QUIET_pattern",
+   "setup": "A500-linear",
+   "sample": "QUIET",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.0
+  },
+  {
+   "file": "A500-linear-16bit_SMOOTH_pattern",
+   "setup": "A500-linear-16bit",
+   "sample": "SMOOTH",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.39882922172546387,
+   "first_nonzero": 23057,
+   "last_nonzero": 105471,
+   "onset_step_db": -88.28838550680054,
+   "end_step_db": -378.5376263681374,
+   "dc": -2.3958402356132364e-10,
+   "dc_db": -192.41084291684783,
+   "mark_steps_db": [
+    -99.86649479636316
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear-16bit_SMOOTH_loop",
+   "setup": "A500-linear-16bit",
+   "sample": "SMOOTH",
+   "event": "loop",
+   "fs_hz": 48000,
+   "peak": 0.3988294005393982,
+   "first_nonzero": 23057,
+   "last_nonzero": 105471,
+   "onset_step_db": -88.2883894010933,
+   "end_step_db": -0.031353646753537995,
+   "dc": 9.283351138144981e-06,
+   "dc_db": -100.64590444525962,
+   "mark_steps_db": [
+    -99.8664986906559
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear-16bit_SMOOTH_retrigger",
+   "setup": "A500-linear-16bit",
+   "sample": "SMOOTH",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.39893707633018494,
+   "first_nonzero": 23057,
+   "last_nonzero": 105471,
+   "onset_step_db": -88.29073409736284,
+   "end_step_db": -208.26582515640087,
+   "dc": -7.347826981537129e-10,
+   "dc_db": -182.67682157059173,
+   "mark_steps_db": [
+    -99.86884338692548,
+    -17.210697779698336,
+    -17.210683660312522,
+    -17.210683660312522,
+    -17.210682483698076,
+    -17.210682483698076
+   ],
+   "isolated_events": [
+    {
+     "sample": 28799,
+     "score": 84.5
+    },
+    {
+     "sample": 34559,
+     "score": 81.3
+    },
+    {
+     "sample": 40319,
+     "score": 82.0
+    },
+    {
+     "sample": 46079,
+     "score": 82.4
+    },
+    {
+     "sample": 51839,
+     "score": 84.5
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear-16bit_SMOOTH_key",
+   "setup": "A500-linear-16bit",
+   "sample": "SMOOTH",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.2791799306869507,
+   "first_nonzero": 4626,
+   "last_nonzero": 105471,
+   "onset_step_db": -88.28836683659122,
+   "end_step_db": -576.2798248551801,
+   "dc": -1.7887700976802296e-10,
+   "dc_db": -194.94890947400643,
+   "mark_steps_db": [
+    -99.86648739410832,
+    -14.404129907869272
+   ],
+   "isolated_events": [
+    {
+     "sample": 14080,
+     "score": 105.0
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear-16bit_SMOOTH_steal",
+   "setup": "A500-linear-16bit",
+   "sample": "SMOOTH",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.8999999761581421,
+   "first_nonzero": 4626,
+   "last_nonzero": 105471,
+   "onset_step_db": -98.45553289342016,
+   "end_step_db": -466.4676364472257,
+   "dc": -1.6390245853169695e-06,
+   "dc_db": -115.70829063954285,
+   "mark_steps_db": [
+    -110.03365345093725,
+    -45.69739137241619,
+    -39.127744794638815,
+    -40.757204686621776,
+    -18.267737381596262,
+    -24.996276734898558
+   ],
+   "isolated_events": [
+    {
+     "sample": 15872,
+     "score": 63.2
+    },
+    {
+     "sample": 18688,
+     "score": 40.5
+    },
+    {
+     "sample": 21273,
+     "score": 5.4
+    },
+    {
+     "sample": 21347,
+     "score": 9.7
+    },
+    {
+     "sample": 21426,
+     "score": 4.7
+    },
+    {
+     "sample": 23993,
+     "score": 7.6
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear-16bit_SMOOTH_alloff",
+   "setup": "A500-linear-16bit",
+   "sample": "SMOOTH",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.2791799306869507,
+   "first_nonzero": 4626,
+   "last_nonzero": 105471,
+   "onset_step_db": -88.28836683659122,
+   "end_step_db": -576.2798248551801,
+   "dc": -1.7887700976802296e-10,
+   "dc_db": -194.94890947400643,
+   "mark_steps_db": [
+    -99.86648739410832,
+    -14.404129907869272
+   ],
+   "isolated_events": [
+    {
+     "sample": 14080,
+     "score": 105.0
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear-16bit_ABRUPT_pattern",
+   "setup": "A500-linear-16bit",
+   "sample": "ABRUPT",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.3988337218761444,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -9.160653631262674,
+   "end_step_db": -336.06820013799313,
+   "dc": 4.273829388534071e-10,
+   "dc_db": -187.3836563776324,
+   "mark_steps_db": [
+    -9.160653631262674
+   ],
+   "isolated_events": [
+    {
+     "sample": 60109,
+     "score": 169.9
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear-16bit_ABRUPT_retrigger",
+   "setup": "A500-linear-16bit",
+   "sample": "ABRUPT",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.4023183286190033,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -9.236212572784918,
+   "end_step_db": -165.8696118524083,
+   "dc": 1.1007194295534621e-10,
+   "dc_db": -199.1664673485403,
+   "mark_steps_db": [
+    -9.236212572784918,
+    -29.478357672645416,
+    -29.478389407693836,
+    -29.478390006469446,
+    -29.478390006469446,
+    -29.478390006469446
+   ],
+   "isolated_events": [
+    {
+     "sample": 28799,
+     "score": 18.6
+    },
+    {
+     "sample": 34559,
+     "score": 18.5
+    },
+    {
+     "sample": 40319,
+     "score": 18.5
+    },
+    {
+     "sample": 46079,
+     "score": 18.5
+    },
+    {
+     "sample": 51839,
+     "score": 18.6
+    },
+    {
+     "sample": 88909,
+     "score": 168.6
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear-16bit_ABRUPT_key",
+   "setup": "A500-linear-16bit",
+   "sample": "ABRUPT",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.27918359637260437,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -9.160653952050804,
+   "end_step_db": -578.5412351723979,
+   "dc": 2.8411641567955953e-10,
+   "dc_db": -190.9300734576716,
+   "mark_steps_db": [
+    -9.160653952050804,
+    -10.695292019496975
+   ],
+   "isolated_events": [
+    {
+     "sample": 14080,
+     "score": 133.6
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear-16bit_ABRUPT_steal",
+   "setup": "A500-linear-16bit",
+   "sample": "ABRUPT",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.8999999761581421,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -19.327705962243474,
+   "end_step_db": -426.79504530847674,
+   "dc": -1.2958913350095518e-05,
+   "dc_db": -97.74862828079469,
+   "mark_steps_db": [
+    -19.327705962243474,
+    -20.153170454333523,
+    -20.462450055059694,
+    -20.097118025405138,
+    -22.52283826706787,
+    -17.78242730166399
+   ],
+   "isolated_events": [
+    {
+     "sample": 7424,
+     "score": 90.6
+    },
+    {
+     "sample": 10240,
+     "score": 60.4
+    },
+    {
+     "sample": 13056,
+     "score": 57.4
+    },
+    {
+     "sample": 13526,
+     "score": 7.7
+    },
+    {
+     "sample": 13612,
+     "score": 5.2
+    },
+    {
+     "sample": 15872,
+     "score": 53.4
+    },
+    {
+     "sample": 15932,
+     "score": 7.9
+    },
+    {
+     "sample": 16006,
+     "score": 15.7
+    },
+    {
+     "sample": 16090,
+     "score": 8.5
+    },
+    {
+     "sample": 18688,
+     "score": 67.7
+    },
+    {
+     "sample": 43266,
+     "score": 63.3
+    },
+    {
+     "sample": 44228,
+     "score": 65.9
+    },
+    {
+     "sample": 45295,
+     "score": 107.2
+    },
+    {
+     "sample": 46459,
+     "score": 108.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear-16bit_ABRUPT_alloff",
+   "setup": "A500-linear-16bit",
+   "sample": "ABRUPT",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.27918359637260437,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -9.160653952050804,
+   "end_step_db": -578.5412351723979,
+   "dc": 2.8411641567955953e-10,
+   "dc_db": -190.9300734576716,
+   "mark_steps_db": [
+    -9.160653952050804,
+    -10.695292019496975
+   ],
+   "isolated_events": [
+    {
+     "sample": 14080,
+     "score": 133.6
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear-16bit_TAIL_pattern",
+   "setup": "A500-linear-16bit",
+   "sample": "TAIL",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.39360716938972473,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -29.45842806120873,
+   "end_step_db": -67.91067256558333,
+   "dc": -9.344319511272806e-08,
+   "dc_db": -140.58904640204298,
+   "mark_steps_db": [
+    -29.574241696200573
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear-16bit_TAIL_retrigger",
+   "setup": "A500-linear-16bit",
+   "sample": "TAIL",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.39360716938972473,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -29.45842806120873,
+   "end_step_db": -70.01810328540158,
+   "dc": 1.1979019227156657e-07,
+   "dc_db": -138.43157476025354,
+   "mark_steps_db": [
+    -29.574241696200573,
+    -29.658636466096986,
+    -29.658651462768425,
+    -29.658651462768425,
+    -29.658651462768425,
+    -29.658651462768425
+   ],
+   "isolated_events": [
+    {
+     "sample": 28799,
+     "score": 23.3
+    },
+    {
+     "sample": 34559,
+     "score": 22.5
+    },
+    {
+     "sample": 40319,
+     "score": 23.2
+    },
+    {
+     "sample": 46079,
+     "score": 56.2
+    },
+    {
+     "sample": 51839,
+     "score": 23.3
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear-16bit_TAIL_key",
+   "setup": "A500-linear-16bit",
+   "sample": "TAIL",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.2755250036716461,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -29.458427765915182,
+   "end_step_db": -595.1495656056634,
+   "dc": 6.3032535908939066e-12,
+   "dc_db": -224.0087044019572,
+   "mark_steps_db": [
+    -29.574241226443434,
+    -33.19481671290724
+   ],
+   "isolated_events": [
+    {
+     "sample": 14080,
+     "score": 59.0
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear-16bit_TAIL_steal",
+   "setup": "A500-linear-16bit",
+   "sample": "TAIL",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.48103296756744385,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -34.298704263754196,
+   "end_step_db": -209.2936621738073,
+   "dc": -4.028709451831289e-12,
+   "dc_db": -227.89668105092406,
+   "mark_steps_db": [
+    -34.41451772428245,
+    -31.76497986362804,
+    -30.754238816019583,
+    -29.359190128328066,
+    -27.867014968739245,
+    -27.645694525725574
+   ],
+   "isolated_events": [
+    {
+     "sample": 7425,
+     "score": 4.1
+    },
+    {
+     "sample": 10242,
+     "score": 6.2
+    },
+    {
+     "sample": 13058,
+     "score": 5.5
+    },
+    {
+     "sample": 15872,
+     "score": 8.4
+    },
+    {
+     "sample": 18690,
+     "score": 7.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear-16bit_TAIL_alloff",
+   "setup": "A500-linear-16bit",
+   "sample": "TAIL",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.2755250036716461,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -29.458427765915182,
+   "end_step_db": -595.1495656056634,
+   "dc": 6.3032535908939066e-12,
+   "dc_db": -224.0087044019572,
+   "mark_steps_db": [
+    -29.574241226443434,
+    -33.19481671290724
+   ],
+   "isolated_events": [
+    {
+     "sample": 14080,
+     "score": 59.0
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "A500-linear-16bit_QUIET_pattern",
+   "setup": "A500-linear-16bit",
+   "sample": "QUIET",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.00498803099617362,
+   "first_nonzero": 23184,
+   "last_nonzero": 105471,
+   "onset_step_db": -62.38461809978507,
+   "end_step_db": -359.54794150588555,
+   "dc": 3.6253587497698143e-12,
+   "dc_db": -228.81298022138327,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_SMOOTH_pattern",
+   "setup": "CLEAN",
+   "sample": "SMOOTH",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.4041336476802826,
+   "first_nonzero": 23134,
+   "last_nonzero": 60146,
+   "onset_step_db": -45.04245797081008,
+   "end_step_db": -44.7744003011191,
+   "dc": -0.0018944858866112302,
+   "dc_db": -54.4501725149816,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_SMOOTH_loop",
+   "setup": "CLEAN",
+   "sample": "SMOOTH",
+   "event": "loop",
+   "fs_hz": 48000,
+   "peak": 0.4041336476802826,
+   "first_nonzero": 23134,
+   "last_nonzero": 105471,
+   "onset_step_db": -45.04245797081008,
+   "end_step_db": -0.20555861825015867,
+   "dc": -0.0018707005631539166,
+   "dc_db": -54.55991446033882,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_SMOOTH_retrigger",
+   "setup": "CLEAN",
+   "sample": "SMOOTH",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.4041336476802826,
+   "first_nonzero": 23134,
+   "last_nonzero": 88946,
+   "onset_step_db": -45.04245797081008,
+   "end_step_db": -44.7744003011191,
+   "dc": -0.0026824113484684017,
+   "dc_db": -51.42949244414378,
+   "mark_steps_db": [
+    null,
+    -13.046136765025363,
+    -13.046136765025363,
+    -13.046136765025363,
+    -13.046136765025363,
+    -13.046136765025363
+   ],
+   "isolated_events": [
+    {
+     "sample": 46081,
+     "score": 10.5
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_SMOOTH_key",
+   "setup": "CLEAN",
+   "sample": "SMOOTH",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.28289175033569336,
+   "first_nonzero": 4703,
+   "last_nonzero": 14138,
+   "onset_step_db": -45.042402802171885,
+   "end_step_db": -8.686414953394479,
+   "dc": -0.002025194474964458,
+   "dc_db": -53.87066532208672,
+   "mark_steps_db": [
+    null,
+    -8.686414953394479
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_SMOOTH_steal",
+   "setup": "CLEAN",
+   "sample": "SMOOTH",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.8999999761581421,
+   "first_nonzero": 4703,
+   "last_nonzero": 46501,
+   "onset_step_db": -55.094847105176406,
+   "end_step_db": -56.00995798880536,
+   "dc": -0.004180080078391128,
+   "dc_db": -47.57630796607698,
+   "mark_steps_db": [
+    null,
+    -37.38420728663208,
+    -31.06170374298977,
+    -28.879972701199385,
+    -14.642036019477743,
+    -20.911676417003928
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_SMOOTH_alloff",
+   "setup": "CLEAN",
+   "sample": "SMOOTH",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.28289175033569336,
+   "first_nonzero": 4703,
+   "last_nonzero": 14138,
+   "onset_step_db": -45.042402802171885,
+   "end_step_db": -8.686414953394479,
+   "dc": -0.002025194474964458,
+   "dc_db": -53.87066532208672,
+   "mark_steps_db": [
+    null,
+    -8.686414953394479
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_ABRUPT_pattern",
+   "setup": "CLEAN",
+   "sample": "ABRUPT",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.4681329131126404,
+   "first_nonzero": 23039,
+   "last_nonzero": 60166,
+   "onset_step_db": -5.834187882059537,
+   "end_step_db": -6.736780044658522,
+   "dc": -0.0018892088784372477,
+   "dc_db": -54.474400442012154,
+   "mark_steps_db": [
+    -5.834187882059537
+   ],
+   "isolated_events": [
+    {
+     "sample": 60113,
+     "score": 6.6
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_ABRUPT_retrigger",
+   "setup": "CLEAN",
+   "sample": "ABRUPT",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.4681329131126404,
+   "first_nonzero": 23039,
+   "last_nonzero": 88966,
+   "onset_step_db": -5.834187882059537,
+   "end_step_db": -6.736780044658522,
+   "dc": -0.0014716978169904886,
+   "dc_db": -56.643627086464804,
+   "mark_steps_db": [
+    -5.834187882059537,
+    -22.69663107905304,
+    -22.69663107905304,
+    -22.69663107905304,
+    -22.69663107905304,
+    -22.69663107905304
+   ],
+   "isolated_events": [
+    {
+     "sample": 88913,
+     "score": 6.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_ABRUPT_key",
+   "setup": "CLEAN",
+   "sample": "ABRUPT",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.32769304513931274,
+   "first_nonzero": 4608,
+   "last_nonzero": 14138,
+   "onset_step_db": -5.834188503952386,
+   "end_step_db": -7.831622975151083,
+   "dc": -0.0007820628956096817,
+   "dc_db": -62.13516636801507,
+   "mark_steps_db": [
+    -5.834188503952386,
+    -7.831622975151083
+   ],
+   "isolated_events": [
+    {
+     "sample": 4612,
+     "score": 5.0
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_ABRUPT_steal",
+   "setup": "CLEAN",
+   "sample": "ABRUPT",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.9000000357627869,
+   "first_nonzero": 4608,
+   "last_nonzero": 46516,
+   "onset_step_db": -14.60969455504513,
+   "end_step_db": -15.510890188728334,
+   "dc": -0.004201308769958137,
+   "dc_db": -47.53230798713482,
+   "mark_steps_db": [
+    -14.60969455504513,
+    -14.924156961920367,
+    -15.126225672684024,
+    -14.999010540466767,
+    -16.910371482758013,
+    -12.277563630668508
+   ],
+   "isolated_events": [
+    {
+     "sample": 4612,
+     "score": 5.0
+    },
+    {
+     "sample": 18692,
+     "score": 4.5
+    },
+    {
+     "sample": 43270,
+     "score": 4.4
+    },
+    {
+     "sample": 44232,
+     "score": 9.8
+    },
+    {
+     "sample": 45296,
+     "score": 15.0
+    },
+    {
+     "sample": 46461,
+     "score": 40.6
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_ABRUPT_alloff",
+   "setup": "CLEAN",
+   "sample": "ABRUPT",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.32769304513931274,
+   "first_nonzero": 4608,
+   "last_nonzero": 14138,
+   "onset_step_db": -5.834188503952386,
+   "end_step_db": -7.831622975151083,
+   "dc": -0.0007820628956096817,
+   "dc_db": -62.13516636801507,
+   "mark_steps_db": [
+    -5.834188503952386,
+    -7.831622975151083
+   ],
+   "isolated_events": [
+    {
+     "sample": 4612,
+     "score": 5.0
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_TAIL_pattern",
+   "setup": "CLEAN",
+   "sample": "TAIL",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.3959748148918152,
+   "first_nonzero": 23041,
+   "last_nonzero": 105471,
+   "onset_step_db": -21.057780429050844,
+   "end_step_db": -40.31360519277426,
+   "dc": -0.0017745067281058637,
+   "dc_db": -55.018446993403444,
+   "mark_steps_db": [
+    -21.057780429050844
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_TAIL_retrigger",
+   "setup": "CLEAN",
+   "sample": "TAIL",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.3959748148918152,
+   "first_nonzero": 23041,
+   "last_nonzero": 105471,
+   "onset_step_db": -21.057780429050844,
+   "end_step_db": -42.85767027079795,
+   "dc": -0.0012496193032196547,
+   "dc_db": -58.06444549492723,
+   "mark_steps_db": [
+    -21.057780429050844,
+    -21.183432231755226,
+    -21.183432231755226,
+    -21.183432231755226,
+    -21.183432231755226,
+    -21.183432231755226
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_TAIL_key",
+   "setup": "CLEAN",
+   "sample": "TAIL",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.27718237042427063,
+   "first_nonzero": 4610,
+   "last_nonzero": 14138,
+   "onset_step_db": -21.057781483893923,
+   "end_step_db": -27.842200990009406,
+   "dc": -0.000586749347949844,
+   "dc_db": -64.63094768714613,
+   "mark_steps_db": [
+    -21.057781483893923,
+    -27.842200990009406
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_TAIL_steal",
+   "setup": "CLEAN",
+   "sample": "TAIL",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.48539820313453674,
+   "first_nonzero": 4610,
+   "last_nonzero": 87692,
+   "onset_step_db": -25.92443268068152,
+   "end_step_db": -47.27430092265913,
+   "dc": -0.004447623631207839,
+   "dc_db": -47.03743941865207,
+   "mark_steps_db": [
+    -25.92443268068152,
+    -24.989051088622787,
+    -24.181414782090712,
+    -25.083762025382633,
+    -25.688208983371528,
+    -24.99103796316824
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_TAIL_alloff",
+   "setup": "CLEAN",
+   "sample": "TAIL",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.27718237042427063,
+   "first_nonzero": 4610,
+   "last_nonzero": 14138,
+   "onset_step_db": -21.057781483893923,
+   "end_step_db": -27.842200990009406,
+   "dc": -0.000586749347949844,
+   "dc_db": -64.63094768714613,
+   "mark_steps_db": [
+    -21.057781483893923,
+    -27.842200990009406
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN_QUIET_pattern",
+   "setup": "CLEAN",
+   "sample": "QUIET",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.008658643811941147,
+   "first_nonzero": 23186,
+   "last_nonzero": 59966,
+   "onset_step_db": -12.188004122559274,
+   "end_step_db": -12.52810792756248,
+   "dc": -0.0018841710921044938,
+   "dc_db": -54.497593273079666,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_SMOOTH_pattern",
+   "setup": "CLEAN-16bit",
+   "sample": "SMOOTH",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.4014732539653778,
+   "first_nonzero": 23059,
+   "last_nonzero": 60146,
+   "onset_step_db": -80.78036143726301,
+   "end_step_db": -91.39507278926855,
+   "dc": -1.0451730321210994e-07,
+   "dc_db": -139.6162360920227,
+   "mark_steps_db": [
+    -91.58376025738356
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_SMOOTH_loop",
+   "setup": "CLEAN-16bit",
+   "sample": "SMOOTH",
+   "event": "loop",
+   "fs_hz": 48000,
+   "peak": 0.4014739692211151,
+   "first_nonzero": 23059,
+   "last_nonzero": 105471,
+   "onset_step_db": -80.78037691183523,
+   "end_step_db": -0.1904787120359366,
+   "dc": 1.9680958754638965e-05,
+   "dc_db": -94.11907497611483,
+   "mark_steps_db": [
+    -91.58377573195578
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_SMOOTH_retrigger",
+   "setup": "CLEAN-16bit",
+   "sample": "SMOOTH",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.4014732539653778,
+   "first_nonzero": 23059,
+   "last_nonzero": 88946,
+   "onset_step_db": -80.78036143726301,
+   "end_step_db": -91.39507278926855,
+   "dc": -0.0008127930024604347,
+   "dc_db": -61.80040087989164,
+   "mark_steps_db": [
+    -91.58376025738356,
+    -12.970815944179773,
+    -12.970815944179773,
+    -12.970815944179773,
+    -12.970815944179773,
+    -12.970815944179773
+   ],
+   "isolated_events": [
+    {
+     "sample": 46081,
+     "score": 10.2
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_SMOOTH_key",
+   "setup": "CLEAN-16bit",
+   "sample": "SMOOTH",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.2810279428958893,
+   "first_nonzero": 4628,
+   "last_nonzero": 14138,
+   "onset_step_db": -80.78025590467007,
+   "end_step_db": -8.481075560385534,
+   "dc": -0.0007141050713319878,
+   "dc_db": -62.92475765404369,
+   "mark_steps_db": [
+    -91.58366059846016,
+    -8.481075560385534
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_SMOOTH_steal",
+   "setup": "CLEAN-16bit",
+   "sample": "SMOOTH",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.8999999761581421,
+   "first_nonzero": 4628,
+   "last_nonzero": 46501,
+   "onset_step_db": -90.8901157754245,
+   "end_step_db": -102.21351677947283,
+   "dc": 0.00011073638036802749,
+   "dc_db": -79.1141935268815,
+   "mark_steps_db": [
+    -101.69352046921458,
+    -37.29510545620343,
+    -31.394030728414787,
+    -29.039268568580127,
+    -14.638493264980404,
+    -20.80155315036105
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_SMOOTH_alloff",
+   "setup": "CLEAN-16bit",
+   "sample": "SMOOTH",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.2810279428958893,
+   "first_nonzero": 4628,
+   "last_nonzero": 14138,
+   "onset_step_db": -80.78025590467007,
+   "end_step_db": -8.481075560385534,
+   "dc": -0.0007141050713319878,
+   "dc_db": -62.92475765404369,
+   "mark_steps_db": [
+    -91.58366059846016,
+    -8.481075560385534
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_ABRUPT_pattern",
+   "setup": "CLEAN-16bit",
+   "sample": "ABRUPT",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.4701550602912903,
+   "first_nonzero": 23039,
+   "last_nonzero": 60166,
+   "onset_step_db": -5.837383536750959,
+   "end_step_db": -6.700050659798757,
+   "dc": -1.0319202349291789e-07,
+   "dc_db": -139.72707742760497,
+   "mark_steps_db": [
+    -5.837383536750959
+   ],
+   "isolated_events": [
+    {
+     "sample": 60113,
+     "score": 6.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_ABRUPT_retrigger",
+   "setup": "CLEAN-16bit",
+   "sample": "ABRUPT",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.4701550602912903,
+   "first_nonzero": 23039,
+   "last_nonzero": 88966,
+   "onset_step_db": -5.837383536750959,
+   "end_step_db": -6.700050659798757,
+   "dc": 0.00041945773938019144,
+   "dc_db": -67.54623576123575,
+   "mark_steps_db": [
+    -5.837383536750959,
+    -23.05992439958885,
+    -23.05992439958885,
+    -23.05992439958885,
+    -23.05992439958885,
+    -23.05992439958885
+   ],
+   "isolated_events": [
+    {
+     "sample": 88913,
+     "score": 6.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_ABRUPT_key",
+   "setup": "CLEAN-16bit",
+   "sample": "ABRUPT",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.3291085362434387,
+   "first_nonzero": 4608,
+   "last_nonzero": 14138,
+   "onset_step_db": -5.8373834564544165,
+   "end_step_db": -7.8757263591505495,
+   "dc": 0.0005345913735628982,
+   "dc_db": -65.43956107037222,
+   "mark_steps_db": [
+    -5.8373834564544165,
+    -7.8757263591505495
+   ],
+   "isolated_events": [
+    {
+     "sample": 4612,
+     "score": 5.1
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_ABRUPT_steal",
+   "setup": "CLEAN-16bit",
+   "sample": "ABRUPT",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.9000000357627869,
+   "first_nonzero": 4608,
+   "last_nonzero": 46516,
+   "onset_step_db": -14.575451051558757,
+   "end_step_db": -15.495751440757694,
+   "dc": -6.838009084336439e-05,
+   "dc_db": -83.3014065315239,
+   "mark_steps_db": [
+    -14.575451051558757,
+    -14.90061156599171,
+    -15.105344908619356,
+    -14.949189305453242,
+    -16.748995037281887,
+    -12.234854533120465
+   ],
+   "isolated_events": [
+    {
+     "sample": 4612,
+     "score": 5.1
+    },
+    {
+     "sample": 18692,
+     "score": 4.6
+    },
+    {
+     "sample": 43270,
+     "score": 4.5
+    },
+    {
+     "sample": 44232,
+     "score": 9.5
+    },
+    {
+     "sample": 45296,
+     "score": 20.4
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_ABRUPT_alloff",
+   "setup": "CLEAN-16bit",
+   "sample": "ABRUPT",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.3291085362434387,
+   "first_nonzero": 4608,
+   "last_nonzero": 14138,
+   "onset_step_db": -5.8373834564544165,
+   "end_step_db": -7.8757263591505495,
+   "dc": 0.0005345913735628982,
+   "dc_db": -65.43956107037222,
+   "mark_steps_db": [
+    -5.8373834564544165,
+    -7.8757263591505495
+   ],
+   "isolated_events": [
+    {
+     "sample": 4612,
+     "score": 5.1
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_TAIL_pattern",
+   "setup": "CLEAN-16bit",
+   "sample": "TAIL",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.39710864424705505,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -21.300567508557297,
+   "end_step_db": -59.97933318504211,
+   "dc": 0.0001438113586744471,
+   "dc_db": -76.84413621302424,
+   "mark_steps_db": [
+    -21.302370665469713
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_TAIL_retrigger",
+   "setup": "CLEAN-16bit",
+   "sample": "TAIL",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.39711856842041016,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -21.300784575595898,
+   "end_step_db": -61.56961501295918,
+   "dc": 0.0006848922464610372,
+   "dc_db": -63.287555006602076,
+   "mark_steps_db": [
+    -21.302587732508314,
+    -21.439707522441687,
+    -21.439707522441687,
+    -21.439707522441687,
+    -21.439707522441687,
+    -21.439707522441687
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_TAIL_key",
+   "setup": "CLEAN-16bit",
+   "sample": "TAIL",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.27797603607177734,
+   "first_nonzero": 4608,
+   "last_nonzero": 14138,
+   "onset_step_db": -21.300567042942205,
+   "end_step_db": -27.287949890668372,
+   "dc": 0.0007835157854837771,
+   "dc_db": -62.11904498762348,
+   "mark_steps_db": [
+    -21.302370199854614,
+    -27.287949890668372
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_TAIL_steal",
+   "setup": "CLEAN-16bit",
+   "sample": "TAIL",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.4802020788192749,
+   "first_nonzero": 4608,
+   "last_nonzero": 87700,
+   "onset_step_db": -26.048900606955783,
+   "end_step_db": -67.52781069839145,
+   "dc": 0.0005239601986561021,
+   "dc_db": -65.61403403744515,
+   "mark_steps_db": [
+    -26.0507037638682,
+    -24.913675577783057,
+    -24.385320164166963,
+    -24.577486994590608,
+    -25.318344659880125,
+    -24.64106719768874
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_TAIL_alloff",
+   "setup": "CLEAN-16bit",
+   "sample": "TAIL",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.27797603607177734,
+   "first_nonzero": 4608,
+   "last_nonzero": 14138,
+   "onset_step_db": -21.300567042942205,
+   "end_step_db": -27.287949890668372,
+   "dc": 0.0007835157854837771,
+   "dc_db": -62.11904498762348,
+   "mark_steps_db": [
+    -21.302370199854614,
+    -27.287949890668372
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-16bit_QUIET_pattern",
+   "setup": "CLEAN-16bit",
+   "sample": "QUIET",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.005024099722504616,
+   "first_nonzero": 23186,
+   "last_nonzero": 59966,
+   "onset_step_db": -55.611396881803714,
+   "end_step_db": -55.96507476349157,
+   "dc": -2.789172017950954e-08,
+   "dc_db": -151.09049400909896,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_SMOOTH_pattern",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "SMOOTH",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.39999300241470337,
+   "first_nonzero": 23057,
+   "last_nonzero": 60088,
+   "onset_step_db": -88.06435282505134,
+   "end_step_db": -88.06435282505134,
+   "dc": 1.078568280970843e-08,
+   "dc_db": -159.34304711581507,
+   "mark_steps_db": [
+    -97.60676992295252
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_SMOOTH_loop",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "SMOOTH",
+   "event": "loop",
+   "fs_hz": 48000,
+   "peak": 0.3999936580657959,
+   "first_nonzero": 23057,
+   "last_nonzero": 105471,
+   "onset_step_db": -88.06436706257132,
+   "end_step_db": -0.018693240109636917,
+   "dc": 3.7963739951681724e-06,
+   "dc_db": -108.41262020288737,
+   "mark_steps_db": [
+    -97.6067841604725
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_SMOOTH_retrigger",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "SMOOTH",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.39999300241470337,
+   "first_nonzero": 23057,
+   "last_nonzero": 88888,
+   "onset_step_db": -88.06435282505134,
+   "end_step_db": -88.06435282505134,
+   "dc": -0.0008003229060311294,
+   "dc_db": -61.93469505983268,
+   "mark_steps_db": [
+    -97.60676992295252,
+    -7.269884802830285,
+    -7.269884802830285,
+    -7.269884802830285,
+    -7.269884802830285,
+    -7.269884802830285
+   ],
+   "isolated_events": [
+    {
+     "sample": 28799,
+     "score": 255.8
+    },
+    {
+     "sample": 34559,
+     "score": 183.6
+    },
+    {
+     "sample": 40319,
+     "score": 175.2
+    },
+    {
+     "sample": 46079,
+     "score": 177.5
+    },
+    {
+     "sample": 51839,
+     "score": 255.8
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_SMOOTH_key",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "SMOOTH",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.279992938041687,
+   "first_nonzero": 4626,
+   "last_nonzero": 14079,
+   "onset_step_db": -88.0642845626435,
+   "end_step_db": -4.729458721149713,
+   "dc": -0.000702072949123426,
+   "dc_db": -63.07235520025935,
+   "mark_steps_db": [
+    -97.60670108936809,
+    -4.729458721149713
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_SMOOTH_steal",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "SMOOTH",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.9000000357627869,
+   "first_nonzero": 4626,
+   "last_nonzero": 46443,
+   "onset_step_db": -98.2061935417464,
+   "end_step_db": -95.79363770774115,
+   "dc": 0.00010716303017242988,
+   "dc_db": -79.3991002931094,
+   "mark_steps_db": [
+    -107.74861006847101,
+    -45.67002854591874,
+    -39.00510930674568,
+    -40.31631923740214,
+    -9.811873732649262,
+    -14.35137310779825
+   ],
+   "isolated_events": [
+    {
+     "sample": 15872,
+     "score": 187.7
+    },
+    {
+     "sample": 18688,
+     "score": 121.9
+    },
+    {
+     "sample": 21271,
+     "score": 6.2
+    },
+    {
+     "sample": 21346,
+     "score": 5.0
+    },
+    {
+     "sample": 23992,
+     "score": 5.0
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_SMOOTH_alloff",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "SMOOTH",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.279992938041687,
+   "first_nonzero": 4626,
+   "last_nonzero": 14079,
+   "onset_step_db": -88.0642845626435,
+   "end_step_db": -4.729458721149713,
+   "dc": -0.000702072949123426,
+   "dc_db": -63.07235520025935,
+   "mark_steps_db": [
+    -97.60670108936809,
+    -4.729458721149713
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_ABRUPT_pattern",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "ABRUPT",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.399993896484375,
+   "first_nonzero": 23039,
+   "last_nonzero": 60108,
+   "onset_step_db": 0.0,
+   "end_step_db": -0.04218313807256035,
+   "dc": 5.392893753975866e-06,
+   "dc_db": -105.36356271426838,
+   "mark_steps_db": [
+    0.0
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_ABRUPT_retrigger",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "ABRUPT",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.399993896484375,
+   "first_nonzero": 23039,
+   "last_nonzero": 88908,
+   "onset_step_db": 0.0,
+   "end_step_db": -0.04218313807256035,
+   "dc": 0.0004198401582771428,
+   "dc_db": -67.53832045828177,
+   "mark_steps_db": [
+    0.0,
+    -20.002768987874695,
+    -20.002768987874695,
+    -20.002768987874695,
+    -20.002768987874695,
+    -20.002768987874695
+   ],
+   "isolated_events": [
+    {
+     "sample": 28799,
+     "score": 41.8
+    },
+    {
+     "sample": 34559,
+     "score": 41.4
+    },
+    {
+     "sample": 40319,
+     "score": 41.9
+    },
+    {
+     "sample": 46079,
+     "score": 41.5
+    },
+    {
+     "sample": 51839,
+     "score": 41.8
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_ABRUPT_key",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "ABRUPT",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.27999570965766907,
+   "first_nonzero": 4608,
+   "last_nonzero": 14079,
+   "onset_step_db": 0.0,
+   "end_step_db": -1.7957153855258678,
+   "dc": 0.0005327545668267463,
+   "dc_db": -65.46945637561993,
+   "mark_steps_db": [
+    0.0,
+    -1.7957153855258678
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_ABRUPT_steal",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "ABRUPT",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.8999999761581421,
+   "first_nonzero": 4608,
+   "last_nonzero": 46458,
+   "onset_step_db": -10.141822423721404,
+   "end_step_db": -10.28631624369407,
+   "dc": -6.823127779799505e-05,
+   "dc_db": -83.32032990829549,
+   "mark_steps_db": [
+    -10.141822423721404,
+    -10.423564760117369,
+    -10.520148896573254,
+    -10.419691933581735,
+    -12.28108798274215,
+    -7.458673378322026
+   ],
+   "isolated_events": [
+    {
+     "sample": 7424,
+     "score": 262.8
+    },
+    {
+     "sample": 10240,
+     "score": 178.4
+    },
+    {
+     "sample": 13056,
+     "score": 168.7
+    },
+    {
+     "sample": 15872,
+     "score": 154.1
+    },
+    {
+     "sample": 15930,
+     "score": 5.3
+    },
+    {
+     "sample": 16005,
+     "score": 7.4
+    },
+    {
+     "sample": 16088,
+     "score": 6.6
+    },
+    {
+     "sample": 18688,
+     "score": 219.3
+    },
+    {
+     "sample": 43266,
+     "score": 176.4
+    },
+    {
+     "sample": 44228,
+     "score": 176.0
+    },
+    {
+     "sample": 45295,
+     "score": 275.1
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_ABRUPT_alloff",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "ABRUPT",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.27999570965766907,
+   "first_nonzero": 4608,
+   "last_nonzero": 14079,
+   "onset_step_db": 0.0,
+   "end_step_db": -1.7957153855258678,
+   "dc": 0.0005327545668267463,
+   "dc_db": -65.46945637561993,
+   "mark_steps_db": [
+    0.0,
+    -1.7957153855258678
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_TAIL_pattern",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "TAIL",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.3956993818283081,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -29.344848321994178,
+   "end_step_db": -65.69174780079139,
+   "dc": 0.00014379260272403776,
+   "dc_db": -76.84526910503833,
+   "mark_steps_db": [
+    -29.344848321994178
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_TAIL_retrigger",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "TAIL",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.3956993818283081,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -29.344848321994178,
+   "end_step_db": -63.82105358529459,
+   "dc": 0.0006876072006830689,
+   "dc_db": -63.25319167982337,
+   "mark_steps_db": [
+    -29.344848321994178,
+    -18.66674867167771,
+    -18.66674867167771,
+    -18.66674867167771,
+    -18.66674867167771,
+    -18.66674867167771
+   ],
+   "isolated_events": [
+    {
+     "sample": 28799,
+     "score": 47.9
+    },
+    {
+     "sample": 34559,
+     "score": 50.0
+    },
+    {
+     "sample": 40319,
+     "score": 61.9
+    },
+    {
+     "sample": 46079,
+     "score": 120.1
+    },
+    {
+     "sample": 51839,
+     "score": 47.9
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_TAIL_key",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "TAIL",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.27698954939842224,
+   "first_nonzero": 4608,
+   "last_nonzero": 14079,
+   "onset_step_db": -29.34484776126615,
+   "end_step_db": -23.541349170694808,
+   "dc": 0.0007901689282895453,
+   "dc_db": -62.04560104048976,
+   "mark_steps_db": [
+    -29.34484776126615,
+    -23.541349170694808
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_TAIL_steal",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "TAIL",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.4783392548561096,
+   "first_nonzero": 4608,
+   "last_nonzero": 87642,
+   "onset_step_db": -34.09030053892318,
+   "end_step_db": -70.62547903027195,
+   "dc": 0.0005241013737729747,
+   "dc_db": -65.61169403849,
+   "mark_steps_db": [
+    -34.09030053892318,
+    -31.49669185435038,
+    -30.657911924157524,
+    -29.205471446265232,
+    -24.759006798945297,
+    -27.488546031530063
+   ],
+   "isolated_events": [
+    {
+     "sample": 7425,
+     "score": 11.1
+    },
+    {
+     "sample": 10241,
+     "score": 10.8
+    },
+    {
+     "sample": 13057,
+     "score": 10.9
+    },
+    {
+     "sample": 15872,
+     "score": 23.5
+    },
+    {
+     "sample": 18689,
+     "score": 21.3
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_TAIL_alloff",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "TAIL",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.27698954939842224,
+   "first_nonzero": 4608,
+   "last_nonzero": 14079,
+   "onset_step_db": -29.34484776126615,
+   "end_step_db": -23.541349170694808,
+   "dc": 0.0007901689282895453,
+   "dc_db": -62.04560104048976,
+   "mark_steps_db": [
+    -29.34484776126615,
+    -23.541349170694808
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "CLEAN-linear-16bit_QUIET_pattern",
+   "setup": "CLEAN-linear-16bit",
+   "sample": "QUIET",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.005004868842661381,
+   "first_nonzero": 23184,
+   "last_nonzero": 59908,
+   "onset_step_db": -59.553585998806696,
+   "end_step_db": -59.5535850617172,
+   "dc": -2.6485932559023082e-08,
+   "dc_db": -151.539694622506,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_SMOOTH_pattern",
+   "setup": "S950",
+   "sample": "SMOOTH",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.4009782671928406,
+   "first_nonzero": 23134,
+   "last_nonzero": 105471,
+   "onset_step_db": -69.60682585462676,
+   "end_step_db": -689.8561487385588,
+   "dc": 7.218201465685893e-10,
+   "dc_db": -182.83142001212866,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_SMOOTH_loop",
+   "setup": "S950",
+   "sample": "SMOOTH",
+   "event": "loop",
+   "fs_hz": 48000,
+   "peak": 0.4009784460067749,
+   "first_nonzero": 23134,
+   "last_nonzero": 105471,
+   "onset_step_db": -69.60682972804804,
+   "end_step_db": -0.0961729662961846,
+   "dc": 6.342213916799035e-06,
+   "dc_db": -103.95518227450208,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_SMOOTH_retrigger",
+   "setup": "S950",
+   "sample": "SMOOTH",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.4009782671928406,
+   "first_nonzero": 23134,
+   "last_nonzero": 105471,
+   "onset_step_db": -69.60682585462676,
+   "end_step_db": -296.9157249674011,
+   "dc": 1.792597068800057e-09,
+   "dc_db": -174.9303463611494,
+   "mark_steps_db": [
+    null,
+    -12.905467131105187,
+    -12.905467131105187,
+    -12.905467131105187,
+    -12.905467131105187,
+    -12.905467131105187
+   ],
+   "isolated_events": [
+    {
+     "sample": 28800,
+     "score": 4.7
+    },
+    {
+     "sample": 34562,
+     "score": 5.1
+    },
+    {
+     "sample": 40320,
+     "score": 4.0
+    },
+    {
+     "sample": 46080,
+     "score": 45.0
+    },
+    {
+     "sample": 51840,
+     "score": 4.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_SMOOTH_key",
+   "setup": "S950",
+   "sample": "SMOOTH",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.280681312084198,
+   "first_nonzero": 4703,
+   "last_nonzero": 105471,
+   "onset_step_db": -69.60671723158765,
+   "end_step_db": -835.9851146396163,
+   "dc": 2.7050521681139933e-11,
+   "dc_db": -211.35648709835291,
+   "mark_steps_db": [
+    null,
+    -9.380240553891005
+   ],
+   "isolated_events": [
+    {
+     "sample": 14081,
+     "score": 4.3
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_SMOOTH_steal",
+   "setup": "S950",
+   "sample": "SMOOTH",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.8999999761581421,
+   "first_nonzero": 4703,
+   "last_nonzero": 105471,
+   "onset_step_db": -79.72729722963565,
+   "end_step_db": -846.1056946376642,
+   "dc": -2.8026686139846676e-06,
+   "dc_db": -111.0485649989574,
+   "mark_steps_db": [
+    null,
+    -40.46888962960235,
+    -34.28031458194659,
+    -35.42935630059171,
+    -14.75370523225684,
+    -20.287938096719763
+   ],
+   "isolated_events": [
+    {
+     "sample": 15873,
+     "score": 10.0
+    },
+    {
+     "sample": 18689,
+     "score": 8.8
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_SMOOTH_alloff",
+   "setup": "S950",
+   "sample": "SMOOTH",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.280681312084198,
+   "first_nonzero": 4703,
+   "last_nonzero": 105471,
+   "onset_step_db": -69.60671723158765,
+   "end_step_db": -835.9851146396163,
+   "dc": 2.7050521681139933e-11,
+   "dc_db": -211.35648709835291,
+   "mark_steps_db": [
+    null,
+    -9.380240553891005
+   ],
+   "isolated_events": [
+    {
+     "sample": 14081,
+     "score": 4.3
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_ABRUPT_pattern",
+   "setup": "S950",
+   "sample": "ABRUPT",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.4550688862800598,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -6.2364663307874055,
+   "end_step_db": -688.3316253619021,
+   "dc": 3.594070647783924e-10,
+   "dc_db": -188.88826780641534,
+   "mark_steps_db": [
+    -6.2364663307874055
+   ],
+   "isolated_events": [
+    {
+     "sample": 60110,
+     "score": 7.3
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_ABRUPT_retrigger",
+   "setup": "S950",
+   "sample": "ABRUPT",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.4550688862800598,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -6.2364663307874055,
+   "end_step_db": -295.39123673127665,
+   "dc": 1.1692655593970717e-09,
+   "dc_db": -178.64173684463324,
+   "mark_steps_db": [
+    -6.2364663307874055,
+    -25.99041762885781,
+    -25.990423297490274,
+    -25.990423297490274,
+    -25.990423297490274,
+    -25.990423297490274
+   ],
+   "isolated_events": [
+    {
+     "sample": 88910,
+     "score": 7.5
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_ABRUPT_key",
+   "setup": "S950",
+   "sample": "ABRUPT",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.3185482323169708,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -6.236466572529489,
+   "end_step_db": -837.084348667863,
+   "dc": 1.29996661422871e-10,
+   "dc_db": -197.7213560222083,
+   "mark_steps_db": [
+    -6.236466572529489,
+    -8.13811378162839
+   ],
+   "isolated_events": [
+    {
+     "sample": 14081,
+     "score": 5.8
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_ABRUPT_steal",
+   "setup": "S950",
+   "sample": "ABRUPT",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.8999999761581421,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -15.257812542330857,
+   "end_step_db": -846.1056946376642,
+   "dc": -1.3495476382668167e-05,
+   "dc_db": -97.39623560975588,
+   "mark_steps_db": [
+    -15.257812542330857,
+    -15.760637537903131,
+    -15.613093869345281,
+    -15.58520940234423,
+    -17.8156947324428,
+    -12.988758281294185
+   ],
+   "isolated_events": [
+    {
+     "sample": 7425,
+     "score": 5.9
+    },
+    {
+     "sample": 10241,
+     "score": 6.7
+    },
+    {
+     "sample": 13057,
+     "score": 5.9
+    },
+    {
+     "sample": 15873,
+     "score": 9.8
+    },
+    {
+     "sample": 18689,
+     "score": 22.1
+    },
+    {
+     "sample": 43267,
+     "score": 25.4
+    },
+    {
+     "sample": 44229,
+     "score": 35.0
+    },
+    {
+     "sample": 45296,
+     "score": 50.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_ABRUPT_alloff",
+   "setup": "S950",
+   "sample": "ABRUPT",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.3185482323169708,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -6.236466572529489,
+   "end_step_db": -837.084348667863,
+   "dc": 1.29996661422871e-10,
+   "dc_db": -197.7213560222083,
+   "mark_steps_db": [
+    -6.236466572529489,
+    -8.13811378162839
+   ],
+   "isolated_events": [
+    {
+     "sample": 14081,
+     "score": 5.8
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_TAIL_pattern",
+   "setup": "S950",
+   "sample": "TAIL",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.4029085040092468,
+   "first_nonzero": 23041,
+   "last_nonzero": 105471,
+   "onset_step_db": -24.542548907982287,
+   "end_step_db": -59.09658008026335,
+   "dc": -8.898431327976155e-07,
+   "dc_db": -121.01373093597647,
+   "mark_steps_db": [
+    -25.048763845267
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_TAIL_retrigger",
+   "setup": "S950",
+   "sample": "TAIL",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.4029085040092468,
+   "first_nonzero": 23041,
+   "last_nonzero": 105471,
+   "onset_step_db": -24.542548907982287,
+   "end_step_db": -62.53182754216431,
+   "dc": -8.258144494647098e-07,
+   "dc_db": -121.66235044889478,
+   "mark_steps_db": [
+    -25.048763845267,
+    -22.885482075623308,
+    -22.88548235550991,
+    -22.88548235550991,
+    -22.88548235550991,
+    -22.88548235550991
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_TAIL_key",
+   "setup": "S950",
+   "sample": "TAIL",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.2820359468460083,
+   "first_nonzero": 4610,
+   "last_nonzero": 105471,
+   "onset_step_db": -24.542547950209762,
+   "end_step_db": -836.0269339745781,
+   "dc": -8.890097935024297e-11,
+   "dc_db": -201.02186909464217,
+   "mark_steps_db": [
+    -25.04876222553098,
+    -28.326625089715208
+   ],
+   "isolated_events": [
+    {
+     "sample": 14081,
+     "score": 4.2
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_TAIL_steal",
+   "setup": "S950",
+   "sample": "TAIL",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.48550963401794434,
+   "first_nonzero": 4610,
+   "last_nonzero": 105471,
+   "onset_step_db": -29.260415696205058,
+   "end_step_db": -318.6143364905255,
+   "dc": -3.226352127451194e-10,
+   "dc_db": -189.82576470011057,
+   "mark_steps_db": [
+    -29.76662997152628,
+    -29.053706075667236,
+    -29.889811847990213,
+    -27.718149180772645,
+    -27.06357898121528,
+    -25.84085326870399
+   ],
+   "isolated_events": [
+    {
+     "sample": 18691,
+     "score": 10.9
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_TAIL_alloff",
+   "setup": "S950",
+   "sample": "TAIL",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.2820359468460083,
+   "first_nonzero": 4610,
+   "last_nonzero": 105471,
+   "onset_step_db": -24.542547950209762,
+   "end_step_db": -836.0269339745781,
+   "dc": -8.890097935024297e-11,
+   "dc_db": -201.02186909464217,
+   "mark_steps_db": [
+    -25.04876222553098,
+    -28.326625089715208
+   ],
+   "isolated_events": [
+    {
+     "sample": 14081,
+     "score": 4.2
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S950_QUIET_pattern",
+   "setup": "S950",
+   "sample": "QUIET",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.005128465127199888,
+   "first_nonzero": 23186,
+   "last_nonzero": 105471,
+   "onset_step_db": -31.389233618063457,
+   "end_step_db": -654.6304840970641,
+   "dc": 3.866413577882998e-12,
+   "dc_db": -228.25383385464556,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_SMOOTH_pattern",
+   "setup": "S1000",
+   "sample": "SMOOTH",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.3996257483959198,
+   "first_nonzero": 23057,
+   "last_nonzero": 105471,
+   "onset_step_db": -87.66305569440766,
+   "end_step_db": -318.8991583738085,
+   "dc": 3.121364755781201e-11,
+   "dc_db": -210.11310955353184,
+   "mark_steps_db": [
+    -96.18958409011123
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_SMOOTH_loop",
+   "setup": "S1000",
+   "sample": "SMOOTH",
+   "event": "loop",
+   "fs_hz": 48000,
+   "peak": 0.3996261954307556,
+   "first_nonzero": 23057,
+   "last_nonzero": 105471,
+   "onset_step_db": -87.66306541073122,
+   "end_step_db": -0.01304001387373567,
+   "dc": 5.366476401724895e-06,
+   "dc_db": -105.40621552088336,
+   "mark_steps_db": [
+    -96.1895938064348
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_SMOOTH_retrigger",
+   "setup": "S1000",
+   "sample": "SMOOTH",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.3998572528362274,
+   "first_nonzero": 23057,
+   "last_nonzero": 105471,
+   "onset_step_db": -87.66808600042376,
+   "end_step_db": -187.92403437012786,
+   "dc": -3.6811185365798227e-11,
+   "dc_db": -208.6804039501503,
+   "mark_steps_db": [
+    -96.19461439612733,
+    -11.17642372244048,
+    -11.17641244134996,
+    -11.176413027380274,
+    -11.176413027380274,
+    -11.176413027380274
+   ],
+   "isolated_events": [
+    {
+     "sample": 28800,
+     "score": 85.4
+    },
+    {
+     "sample": 34560,
+     "score": 87.7
+    },
+    {
+     "sample": 40320,
+     "score": 87.4
+    },
+    {
+     "sample": 46080,
+     "score": 85.4
+    },
+    {
+     "sample": 51840,
+     "score": 85.4
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_SMOOTH_key",
+   "setup": "S1000",
+   "sample": "SMOOTH",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.27973657846450806,
+   "first_nonzero": 4626,
+   "last_nonzero": 105471,
+   "onset_step_db": -87.66299771273682,
+   "end_step_db": -453.8580674659763,
+   "dc": 8.232342610996522e-11,
+   "dc_db": -201.6895312708188,
+   "mark_steps_db": [
+    -96.18953920980894,
+    -8.575608846821927
+   ],
+   "isolated_events": [
+    {
+     "sample": 14081,
+     "score": 112.4
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_SMOOTH_steal",
+   "setup": "S1000",
+   "sample": "SMOOTH",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.8999999761581421,
+   "first_nonzero": 4626,
+   "last_nonzero": 105471,
+   "onset_step_db": -97.8128624994026,
+   "end_step_db": -386.9586485605043,
+   "dc": -8.026328105848529e-07,
+   "dc_db": -121.90966181692035,
+   "mark_steps_db": [
+    -106.33940399647472,
+    -45.64812461937844,
+    -39.04410911619827,
+    -40.60424960430303,
+    -13.404343942027337,
+    -18.52859971375752
+   ],
+   "isolated_events": [
+    {
+     "sample": 15873,
+     "score": 86.7
+    },
+    {
+     "sample": 18689,
+     "score": 62.3
+    },
+    {
+     "sample": 21272,
+     "score": 4.4
+    },
+    {
+     "sample": 21346,
+     "score": 7.5
+    },
+    {
+     "sample": 21425,
+     "score": 5.4
+    },
+    {
+     "sample": 23992,
+     "score": 5.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_SMOOTH_alloff",
+   "setup": "S1000",
+   "sample": "SMOOTH",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.27973657846450806,
+   "first_nonzero": 4626,
+   "last_nonzero": 105471,
+   "onset_step_db": -87.66299771273682,
+   "end_step_db": -453.8580674659763,
+   "dc": 8.232342610996522e-11,
+   "dc_db": -201.6895312708188,
+   "mark_steps_db": [
+    -96.18953920980894,
+    -8.575608846821927
+   ],
+   "isolated_events": [
+    {
+     "sample": 14081,
+     "score": 112.4
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_ABRUPT_pattern",
+   "setup": "S1000",
+   "sample": "ABRUPT",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.49026429653167725,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -5.5579266463859796,
+   "end_step_db": -280.5329014877307,
+   "dc": -9.856960424805935e-11,
+   "dc_db": -200.12513974224527,
+   "mark_steps_db": [
+    -5.5579266463859796
+   ],
+   "isolated_events": [
+    {
+     "sample": 60110,
+     "score": 178.0
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_ABRUPT_retrigger",
+   "setup": "S1000",
+   "sample": "ABRUPT",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.49026429653167725,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -5.5579266463859796,
+   "end_step_db": -149.55274854404922,
+   "dc": -1.8173735866285658e-10,
+   "dc_db": -194.8111157638655,
+   "mark_steps_db": [
+    -5.5579266463859796,
+    -25.94847963887476,
+    -25.948458693525694,
+    -25.948458693525694,
+    -25.948458693525694,
+    -25.948458693525694
+   ],
+   "isolated_events": [
+    {
+     "sample": 28800,
+     "score": 21.7
+    },
+    {
+     "sample": 34560,
+     "score": 21.5
+    },
+    {
+     "sample": 40320,
+     "score": 21.9
+    },
+    {
+     "sample": 46080,
+     "score": 21.4
+    },
+    {
+     "sample": 51840,
+     "score": 21.7
+    },
+    {
+     "sample": 88910,
+     "score": 173.6
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_ABRUPT_key",
+   "setup": "S1000",
+   "sample": "ABRUPT",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.3431849777698517,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -5.557926142405398,
+   "end_step_db": -457.97803404224254,
+   "dc": -7.326109049131584e-11,
+   "dc_db": -202.70253242300188,
+   "mark_steps_db": [
+    -5.557926142405398,
+    -7.282635864903683
+   ],
+   "isolated_events": [
+    {
+     "sample": 14081,
+     "score": 139.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_ABRUPT_steal",
+   "setup": "S1000",
+   "sample": "ABRUPT",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.9000000357627869,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -13.932211291781833,
+   "end_step_db": -348.77654062250656,
+   "dc": -1.285963300244991e-05,
+   "dc_db": -97.81542850892828,
+   "mark_steps_db": [
+    -13.932211291781833,
+    -14.372352859819886,
+    -14.506348283348164,
+    -14.350452272221524,
+    -16.46822784158665,
+    -11.543894024805002
+   ],
+   "isolated_events": [
+    {
+     "sample": 7425,
+     "score": 100.9
+    },
+    {
+     "sample": 10241,
+     "score": 78.3
+    },
+    {
+     "sample": 13057,
+     "score": 70.0
+    },
+    {
+     "sample": 13525,
+     "score": 5.6
+    },
+    {
+     "sample": 15873,
+     "score": 69.0
+    },
+    {
+     "sample": 16005,
+     "score": 9.0
+    },
+    {
+     "sample": 16089,
+     "score": 6.6
+    },
+    {
+     "sample": 18689,
+     "score": 128.4
+    },
+    {
+     "sample": 43267,
+     "score": 104.3
+    },
+    {
+     "sample": 44229,
+     "score": 117.7
+    },
+    {
+     "sample": 45296,
+     "score": 199.1
+    },
+    {
+     "sample": 46460,
+     "score": 201.0
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_ABRUPT_alloff",
+   "setup": "S1000",
+   "sample": "ABRUPT",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.3431849777698517,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -5.557926142405398,
+   "end_step_db": -457.97803404224254,
+   "dc": -7.326109049131584e-11,
+   "dc_db": -202.70253242300188,
+   "mark_steps_db": [
+    -5.557926142405398,
+    -7.282635864903683
+   ],
+   "isolated_events": [
+    {
+     "sample": 14081,
+     "score": 139.7
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_TAIL_pattern",
+   "setup": "S1000",
+   "sample": "TAIL",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.39271464943885803,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -27.512987462137744,
+   "end_step_db": -64.65196134794678,
+   "dc": -1.0054280192055618e-07,
+   "dc_db": -139.9529803209533,
+   "mark_steps_db": [
+    -27.512987462137744
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_TAIL_retrigger",
+   "setup": "S1000",
+   "sample": "TAIL",
+   "event": "retrigger",
+   "fs_hz": 48000,
+   "peak": 0.39271464943885803,
+   "first_nonzero": 23039,
+   "last_nonzero": 105471,
+   "onset_step_db": -27.512987462137744,
+   "end_step_db": -65.69664779949518,
+   "dc": 1.6244301250411228e-07,
+   "dc_db": -135.78597930240616,
+   "mark_steps_db": [
+    -27.512987462137744,
+    -22.09992442654411,
+    -22.099932951990553,
+    -22.09993242734745,
+    -22.099932951990553,
+    -22.09993282082977
+   ],
+   "isolated_events": [
+    {
+     "sample": 28800,
+     "score": 22.5
+    },
+    {
+     "sample": 34560,
+     "score": 21.7
+    },
+    {
+     "sample": 40320,
+     "score": 20.9
+    },
+    {
+     "sample": 46080,
+     "score": 23.2
+    },
+    {
+     "sample": 51840,
+     "score": 22.5
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_TAIL_key",
+   "setup": "S1000",
+   "sample": "TAIL",
+   "event": "key",
+   "fs_hz": 48000,
+   "peak": 0.27490025758743286,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -27.51298692733091,
+   "end_step_db": -473.2282082082085,
+   "dc": 1.758913883301885e-10,
+   "dc_db": -195.0951084629523,
+   "mark_steps_db": [
+    -27.51298692733091,
+    -27.328626776296005
+   ],
+   "isolated_events": [
+    {
+     "sample": 14081,
+     "score": 58.1
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_TAIL_steal",
+   "setup": "S1000",
+   "sample": "TAIL",
+   "event": "steal",
+   "fs_hz": 48000,
+   "peak": 0.4815189242362976,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -32.38175119276227,
+   "end_step_db": -184.00887000337067,
+   "dc": 4.65123321355649e-10,
+   "dc_db": -186.64863768699408,
+   "mark_steps_db": [
+    -32.38175119276227,
+    -30.88109290260251,
+    -30.236424266399112,
+    -28.524264863839978,
+    -25.94329226705991,
+    -26.085684007053075
+   ],
+   "isolated_events": [
+    {
+     "sample": 7426,
+     "score": 7.4
+    },
+    {
+     "sample": 10242,
+     "score": 7.8
+    },
+    {
+     "sample": 13058,
+     "score": 7.9
+    },
+    {
+     "sample": 15873,
+     "score": 18.3
+    },
+    {
+     "sample": 18690,
+     "score": 12.8
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_TAIL_alloff",
+   "setup": "S1000",
+   "sample": "TAIL",
+   "event": "alloff",
+   "fs_hz": 48000,
+   "peak": 0.27490025758743286,
+   "first_nonzero": 4608,
+   "last_nonzero": 105471,
+   "onset_step_db": -27.51298692733091,
+   "end_step_db": -473.2282082082085,
+   "dc": 1.758913883301885e-10,
+   "dc_db": -195.0951084629523,
+   "mark_steps_db": [
+    -27.51298692733091,
+    -27.328626776296005
+   ],
+   "isolated_events": [
+    {
+     "sample": 14081,
+     "score": 58.1
+    }
+   ],
+   "recurring_events": 0
+  },
+  {
+   "file": "S1000_QUIET_pattern",
+   "setup": "S1000",
+   "sample": "QUIET",
+   "event": "pattern",
+   "fs_hz": 48000,
+   "peak": 0.004999871831387281,
+   "first_nonzero": 23184,
+   "last_nonzero": 105471,
+   "onset_step_db": -58.59355349675772,
+   "end_step_db": -300.0755300122004,
+   "dc": -4.4531822069704174e-12,
+   "dc_db": -227.02659069713786,
+   "mark_steps_db": [
+    null
+   ],
+   "isolated_events": [],
+   "recurring_events": 0
+  }
+ ]
+}

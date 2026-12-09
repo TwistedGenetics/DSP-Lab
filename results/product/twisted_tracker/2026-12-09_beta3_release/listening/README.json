@@ -1,0 +1,20 @@
+{
+ "note": "mono, 16-bit, 48 kHz; 0.7 s of silence between passages; levels as rendered unless stated",
+ "files": [
+  {
+   "file": "1_sample_cut_clicks.wav",
+   "seconds": 7.0,
+   "what": "a smooth test tone (it fades in and out, so it has no click of its own), four passages: (1) S1000, played once: no click; (2) S1000, the same note six times in a row on one track: each new note cuts the one before; (3) S1000, a key pressed and released after 0.2 s: the release cuts it; (4) as passage 2 on the A500 model"
+  },
+  {
+   "file": "2_amiga_quiet_tail.wav",
+   "seconds": 5.4,
+   "what": "A500, a decaying tone with a quiet noisy tail, three passages: (1) as shipped (8-bit, 8CH GRIT on); (2) 8CH GRIT off; (3) 8-bit off. Listen to how the tail ends"
+  },
+  {
+   "file": "3_amiga_low_volume.wav",
+   "seconds": 4.5,
+   "what": "A500, a full-level tone played at volume 16 (command C10), three passages: (1) as shipped; (2) 8CH GRIT off; (3) 8-bit off. Raised by 12 dB here so that the difference is easy to hear"
+  }
+ ]
+}

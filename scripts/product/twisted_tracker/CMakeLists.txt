@@ -43,3 +43,5 @@ option(TAILFIT_STUDY "the product source has DrumSynth::Rehit::TailFit (Beta 3 c
 if(TAILFIT_STUDY)
   target_compile_definitions(drum_rolls PRIVATE HAVE_REHIT=1 HAVE_TAILFIT=1)
 endif()
+add_executable(sample_trigger ${CMAKE_CURRENT_LIST_DIR}/sample_trigger.cpp)
+target_link_libraries(sample_trigger PRIVATE prv_engine Threads::Threads)
