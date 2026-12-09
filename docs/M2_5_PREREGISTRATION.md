@@ -878,3 +878,77 @@ same code on a throwaway label root and is never evidence. Commands: `docs/M2_5_
 | Revision | Checkpoint | Commit | Change |
 |---|---|---|---|
 | 4 | round 9 (OWNER-027), 2026-12-09 | this commit | Freeze candidate. R4-1 F-NL-05 revised (48 kHz pair at Q = 3 on P-a3; refusal kept and tested); R4-2 additive capture threshold adopted; R4-3 O1–O4 adopted; R4-4 no tolerance T exists, no criterion depends on it; R4-5 open fixture parameters of A3 and A4 fixed; R4-6 runnable table (A5(b), A6, A7, A8, A9, A10(b, c) UNEVALUATED); R4-7 order and gating note; R4-8 roots. Data seen before the change: none |
+
+## Revision 5 (A3(b) statistic, freeze candidate, 2026-12-09)
+
+**Status: freeze candidate for independent review. Reserved data seen before the change: none.** No A3 calibration or
+held-out population has been generated and no reserved root has been used to draw a number, so no threshold below
+was chosen after seeing reserved data. Exploratory data seen: the reduced rehearsal of Revision 4 (throwaway root,
+n = 100) and the exploratory experiment E-A3B (`docs/M2_5_A3_BIAS_INVESTIGATION.md`); neither is evidence for a
+criterion. Authority: OWNER-029 ("The identified bias in the standardised error must be addressed through a
+justified, pre-registered revision. Distinguish estimator bias from bias introduced by estimating the standard
+error from the same capture. Validate the revised method before spending reserved binding roots."). Insertions
+only: everything above this heading is unchanged. Design note with the derivations and the rejected alternatives:
+`docs/M2_5_A3_REVISION_5.md`. Written by the M2.5 workstream, round 11 (branch `work/m2.5-revision5`).
+
+### R5-1 Finding (before any binding data)
+
+The estimator P̂_h is unbiased: E[P̂_h] − P_h = −q·w_T/D exactly for zero-mean white noise, q being the power that
+the noise-free capture leaves in the noise bins (0 for P-a3 and tanh; at most 7.3·10⁻⁵ standard errors for the
+clip). The standardised error of R4-5, e = (`p_harmonic` − P_h)/`standard_error`, divides by a standard error
+computed from the same capture, which is correlated with the error; this alone gives E[e] ≈ −1/sqrt(SNR·W_C)
+(−0.027 … −0.0014 in the 18 families). The statement of R2-2(d) and R2-3, "|t| ≤ 3.2: per-family type-I 0.0014,
+family-wise ≤ 0.025", is therefore false for the R4-5 statistic: a conforming implementation passes A3(b) with
+probability 0.900 per phase, not 0.975. A3(a) and A3(c) are not affected (A3(a): 0.956 against the stated 0.957).
+
+### R5-2 A3(b): cross-capture standardised error (replaces the statistic of R4-5; nothing else changes)
+
+For one A3(a, b) family let i = 0 … m − 1 index, in draw order, the captures for which the analyser returned an
+interval (m = n = 2000 when no capture raises; R4-5 "Common" is unchanged: a capture for which the analyser raises is
+counted as not covered and is left out of the A3(b) mean). With d_i = `p_harmonic`_i − P_h and
+SE_i = `p_harmonic_interval.standard_error`_i, both exactly as returned by `thd_plus_noise`:
+
+> e×_i = d_i / SE_((i + 1) mod m),  t× = mean(e×) / (sd(e×)/√m), sd with m − 1 in the denominator.
+>
+> **A3(b) passes iff |t×| ≤ 3.2 in each of the 18 families.** A family with m < 2, with sd(e×) = 0, or with a
+> non-finite or non-positive SE_i or a non-finite t× fails.
+
+- **What it tests.** E[e×_i] = E[d_i]·E[1/SE_j] (captures i and j ≠ i are independent), so E[e×] = 0 if and only if
+  E[P̂_h] = P_h, for any noise law, SNR and W_C: the estimator bias alone. The bias introduced by estimating the
+  standard error from the same capture does not enter.
+- **Null distribution.** The e×_i are identically distributed, pairwise uncorrelated and 1-dependent; t× is
+  asymptotically N(0, 1) and is referred to Student t with 1999 degrees of freedom as in R2-2(d). Per-family type-I
+  error 0.0014, family-wise ≤ 0.025; a conforming implementation passes all 18 with probability 0.975 per phase.
+- **Power.** Against a real bias of 0.05 / 0.075 / 0.1 true standard errors: 0.17 / 0.56 / 0.90 per family (the
+  values of R2-3). **Against a misstated standard error: none.** A constant factor on the standard error cancels
+  exactly in t× (and cancelled exactly in the t of R4-5). The size of the standard error is tested by A3(a) only:
+  a standard error wrong by ×0.90 / ×0.95 / ×1.05 / ×1.10 is rejected by A3(a) with probability 0.98 / 0.30–0.35 /
+  0.16–0.19 / 0.85–0.89 in one family and 1.000 / 0.999 / 0.974 / 1.000 in at least one of 18.
+- **Unchanged.** The threshold 3.2; n = 2000; the 18 + 6 families, their order and their streams (R4-5); every
+  fixture parameter; A3(a) (region 1870–1928) and A3(c) (≤ 124); the mutations M-A3a, b, c; the evaluation order
+  and the gating note of R4-7; the reserved roots, **A3 calibration 1237220207295204858 and A3 held-out
+  1371141928125753100, unused**.
+- **Reported, not judged.** The R4-5 statistic t = mean(e)/(sd(e)/√m) and mean(e) (expected t −1.21 … −0.06, see
+  R5-1); sd(e) of the same-capture standardised errors (expected 1.000 to 1.002; the most sensitive single-family
+  indicator of a misstated standard error; no rule is attached to it in this revision).
+
+### R5-3 Harness, validation and freeze
+
+`scripts/m2_5/binding_evaluation.py` computes t× (`t_cross`) and judges A3(b) on it; tests in
+`tests/analytic/test_m2_5_revision5.py`. Production analysis code and its defaults are not changed by this
+revision. Before any reserved root is used, the revised statistic is validated on new exploratory roots by an
+experiment whose rule is committed before its script (`docs/M2_5_A3_REVISION_5.md`, section 5). A reserved root is
+used only after this revision has been independently reviewed and the freeze record of R4-9 has been written from
+the reviewed tree.
+
+### R5-4 Open for the reviewer
+
+Adopt R5-2, or one of the alternatives of the design note (generator-side standard error; tabulated centring; no
+change with pass probability 0.900); whether to add a dispersion rule on sd(e) (per-family power 0.45–0.51 against
+a 5 % misstatement of the standard error, at a family-wise type-I cost of 0.025 per phase); the pairing rule.
+
+| Revision | Checkpoint | Commit | Change |
+|---|---|---|---|
+| 5 | round 11 (OWNER-029), 2026-12-09 | this commit | Freeze candidate. R5-1 finding (same-capture standard error gives E[e] ≈ −1/sqrt(SNR·W_C); P̂_h unbiased); R5-2 A3(b) judged on the cross-capture standardised t×, threshold 3.2, n, families, seeds, A3(a), A3(c) unchanged; R4-5 statistic and sd(e) reported, not judged. Reserved data seen before the change: none |
+
+<!-- end of Revision 5 -->

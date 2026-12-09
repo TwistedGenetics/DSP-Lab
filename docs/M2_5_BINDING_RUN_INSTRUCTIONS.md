@@ -67,6 +67,14 @@ measurement at full size: the full-size A3 rehearsal was not run, because its pr
 exists; the population is a deterministic function of the root, so a restart reproduces it exactly. Record the
 interruption in the round report.
 
+**Round 11 (OWNER-029), before any binding run.** (1) Revision 5 of the pre-registration changes the A3(b)
+statistic (R5-2: `t_cross`, the cross-capture standardised t; the `t` of R4-5 and `sd_standardised_error` are
+reported and not judged). It must be independently reviewed before `--freeze`; the design note, the exploratory
+validation (E-A3R5: VALIDATED, never evidence) and the open questions are in `docs/M2_5_A3_REVISION_5.md`.
+(2) Measured cost of one A3 phase unit on the shared machine (load average about 3 on 2 CPUs): 10.4 s, i.e.
+**5.8 h per A3 phase with one worker** (11.6 h for both phases); the 2.5 h of the table below is the less loaded
+rehearsal figure. Run A3 on an otherwise idle machine with `--jobs 2`.
+
 ## 5. Outputs
 
 `results/m2.5/binding/freeze_record.json`, `A3_calibration.json`, `A3_held-out.json`, `A4_calibration.json`,
