@@ -30,7 +30,7 @@ LABEL = "DSP-LAB M2.5 A3(b) bias investigation exploratory experiment E-A3B (rou
 PILOT_LABEL = "DSP-LAB M2.5 A3(b) bias investigation E-A3B pilot (throwaway, timing only)"
 ANALYTIC = REPO / "results" / "m2.5" / "a3_bias" / "analytic.json"
 #: (device, N, SNR, n, captures also measured by production)
-CELLS = (("P-a3", 2 ** 14, 0.1, 40000, 40000), ("tanh dA=2", 2 ** 14, 0.1, 40000, 1500),
+CELLS = (("P-a3", 2 ** 14, 0.1, 40000, 20000), ("tanh dA=2", 2 ** 14, 0.1, 40000, 1000),
          ("P-a3", 2 ** 16, 0.1, 40000, 1000), ("tanh dA=2", 2 ** 16, 0.1, 40000, 100),
          ("tanh dA=2", 2 ** 14, 1.0, 40000, 200), ("tanh dA=2", 2 ** 14, 10.0, 40000, 200),
          ("P-a3", 2 ** 14, 1.0, 40000, 5000), ("P-a3", 2 ** 14, 10.0, 40000, 5000))

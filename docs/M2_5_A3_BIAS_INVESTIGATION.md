@@ -189,3 +189,13 @@ Exploratory, not binding, never evidence for a criterion. It changes no threshol
 - **Run.** Once, on a clean committed tree, after the pilot. Expected run time about 12 minutes (from the
   rehearsal timings); if the pilot predicts more than 15 minutes, the n of this table is reduced by an amendment
   committed before the run.
+
+**Amendment to section 3, committed before the run (no data seen: the pilot printed run times and the equality
+check only).** Pilot on root 3563512051651773585 at 1/40 size: 24.1 s, i.e. about 16.0 min at full size, above
+the 15-minute limit (the machine is shared: 6.7 ms per P-a3 capture and 0.146 s per tanh capture through
+production, against 4.4 ms and 0.105 s in the rehearsal). Replica and production were equal on all 1324 pilot
+captures that both measured; no analyser error. Change: the number of captures also measured by production becomes
+**20 000 (cell 0)** and **1000 (cell 1)**; every n, the statistics, z_c and the decision rule are unchanged, so the
+power is unchanged. Predicted run time about 12.5 min. The reduction of the production counts instead of n is a
+deviation from the wording "the n of this table is reduced"; it keeps the power and only weakens the fall-back
+evaluation, which applies if the equality check fails.
