@@ -10,6 +10,13 @@ Modes
                                                    the integration authority, on a clean committed tree.
   --criterion A3|A4 --rehearsal [--label TEXT] [--reduced-n N] [--time-budget-s S] [--out-dir DIR]
                                                    the same code on a throwaway label root. NEVER evidence.
+  ... --block-size B [--jobs J] [--checkpoint-dir DIR]
+                                                   opt-in unit mode (docs/M2_5_PARALLEL_EXECUTION.md): the unit of
+                                                   work is (family, block of B captures), a contiguous slice of the
+                                                   family's own stream. Same draws, same statistics, same record
+                                                   as the serial default for any B, J and completion order, plus a
+                                                   "parallel" block (the unit log). Without --block-size the
+                                                   harness behaves exactly as before.
 
 Safety (round-9 rules). A reserved root is refused without --binding. Binding mode refuses: a dirty tree; a
 missing or mismatching freeze record; a root recorded as spent; --reduced-n, --time-budget-s, --label, --root and
@@ -31,6 +38,7 @@ import hashlib
 import json
 import math
 import multiprocessing
+import os
 import platform
 import subprocess
 import sys
@@ -430,27 +438,17 @@ def trial(fam: dict[str, Any], prep: dict[str, Any], rng: np.random.Generator) -
         return {"error": exc.code}
 
 
-def run_family(args: tuple[str, int, int, int, float | None]) -> dict[str, Any]:
-    """All captures of one family, from its own child of SeedSequence(root) (top level: usable by a process pool)."""
-    criterion, index, root, n_trials, deadline = args
-    fams = families(criterion)
-    fam = fams[index]
-    t0 = time.time()
-    with config.use(config.load(CFG)):
-        prep = prepare(fam)
-        rng = np.random.default_rng(np.random.SeedSequence(root).spawn(len(fams))[index])
-        rows = []
-        for _ in range(n_trials):
-            if deadline is not None and time.time() > deadline:
-                break
-            rows.append(trial(fam, prep, rng))
+def summarise_family(fam: dict[str, Any], n_trials: int, rows: list[dict[str, Any]], truth: float,
+                      sigma: float) -> dict[str, Any]:
+    """The record of one family from its per-capture rows in draw order (serial path and unit mode alike)."""
+    index = fam["index"]
     errors: dict[str, int] = {}
     for r in rows:
         if "error" in r:
             errors[r["error"]] = errors.get(r["error"], 0) + 1
     out: dict[str, Any] = {"index": index, "name": fam["name"], "part": fam["part"], "n": n_trials,
                            "trials_done": len(rows), "complete": len(rows) == n_trials, "errors": errors,
-                           "truth": prep["truth"], "sigma": prep["sigma"], "seconds": time.time() - t0}
+                           "truth": truth, "sigma": sigma}
     part = fam["part"]
     if part in ("A3ab", "A4b"):
         out["covered"] = sum(1 for r in rows if r.get("covered"))
@@ -465,6 +463,171 @@ def run_family(args: tuple[str, int, int, int, float | None]) -> dict[str, Any]:
         out["claimed"] = sum(1 for r in rows if r.get("claimed"))
         out["theoretical_pd"] = fam["pd"]
     return out
+
+
+
+def run_family(args: tuple[str, int, int, int, float | None]) -> dict[str, Any]:
+    """All captures of one family, from its own child of SeedSequence(root) (top level: usable by a process pool)."""
+    criterion, index, root, n_trials, deadline = args
+    fams = families(criterion)
+    fam = fams[index]
+    t0 = time.time()
+    with config.use(config.load(CFG)):
+        prep = prepare(fam)
+        rng = np.random.default_rng(np.random.SeedSequence(root).spawn(len(fams))[index])
+        rows = []
+        for _ in range(n_trials):
+            if deadline is not None and time.time() > deadline:
+                break
+            rows.append(trial(fam, prep, rng))
+    out = summarise_family(fam, n_trials, rows, prep["truth"], prep["sigma"])
+    out["seconds"] = time.time() - t0
+    return out
+
+
+# ------------------------------------------------------------- unit mode (opt-in; M2_5_PARALLEL_EXECUTION.md)
+THREAD_VARIABLES = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS")
+STREAM_RULE = ("unit (family f, block b) = captures b*B .. of family f, drawn from default_rng(SeedSequence(root)"
+               ".spawn(F)[f]) after discarding the standard_normal(N) vectors of the captures before it: a contiguous "
+               "slice of the serial stream of R4-5")
+
+
+def unit_plan(criterion: str, n: int, block_size: int) -> list[tuple[int, int, int, int]]:
+    """The units (family index, block index, first capture, captures) of a run, in the canonical order in which
+    they are assembled: family ascending, block ascending. A function of (criterion, n, block_size) only."""
+    if block_size < 1 or n < 1:
+        raise Refusal("--block-size and the number of captures must be at least 1")
+    return [(f["index"], b, b * block_size, min(block_size, n - b * block_size))
+            for f in families(criterion) for b in range(math.ceil(n / block_size))]
+
+
+def stream_fingerprint(rng: np.random.Generator) -> str:
+    """SHA-256 of the complete bit-generator state: equal iff the next draws are equal."""
+    return hashlib.sha256(json.dumps(rng.bit_generator.state, sort_keys=True).encode()).hexdigest()
+
+
+def unit_stream(criterion: str, root: int, index: int, start: int, size: int) -> np.random.Generator:
+    """The generator of family ``index`` positioned at its capture ``start``: the family's own child of
+    SeedSequence(root), advanced by drawing and discarding the ``start`` noise vectors that the serial run draws
+    first. It depends on (criterion, root, index, start, size) and on nothing else."""
+    rng = np.random.default_rng(np.random.SeedSequence(root).spawn(len(families(criterion)))[index])
+    for _ in range(start):
+        rng.standard_normal(size)
+    return rng
+
+
+def run_unit(args: tuple[str, int, int, int, int, int]) -> dict[str, Any]:
+    """One unit of work: ``count`` captures of one family from capture ``start`` (top level: usable by a pool).
+    Returns the per-capture rows, never a statistic."""
+    criterion, index, block, start, count, root = args
+    fam = families(criterion)[index]
+    t0 = time.time()
+    with config.use(config.load(CFG)):
+        prep = prepare(fam)
+        rng = unit_stream(criterion, root, index, start, prep["y"].size)
+        first = stream_fingerprint(rng)
+        rows = [trial(fam, prep, rng) for _ in range(count)]
+    return {"family": index, "block": block, "start": start, "count": count, "stream_start": first,
+            "stream_end": stream_fingerprint(rng), "rows": _jsonable(rows), "truth": prep["truth"],
+            "sigma": prep["sigma"], "seconds": time.time() - t0}
+
+
+def assemble_units(criterion: str, n: int, block_size: int,
+                   units: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Family records and the unit log from the unit results, given in ANY order. Refuses unless every planned
+    unit is present exactly once with its planned extent and the stream fingerprints chain (the end of a block is
+    the start of the next block of its family; no two units start at the same state). The rows are concatenated
+    in plan order, so every statistic is computed from the same vector as in the serial run."""
+    plan = unit_plan(criterion, n, block_size)
+    by_key: dict[tuple[int, int], dict[str, Any]] = {}
+    for u in units:
+        key = (u["family"], u["block"])
+        if key in by_key:
+            raise Refusal(f"unit {key} was delivered twice")
+        by_key[key] = u
+    planned = {(f, b) for f, b, _, _ in plan}
+    if set(by_key) != planned:
+        raise Refusal(f"units missing: {sorted(planned - set(by_key))[:5]}; not planned: "
+                      f"{sorted(set(by_key) - planned)[:5]}")
+    fams = families(criterion)
+    rows: dict[int, list[dict[str, Any]]] = {f["index"]: [] for f in fams}
+    log: list[dict[str, Any]] = []
+    previous: dict[str, Any] | None = None
+    for f, b, start, count in plan:                              # canonical order, never completion order
+        u = by_key[(f, b)]
+        if (u["start"], u["count"]) != (start, count) or len(u["rows"]) != count:
+            raise Refusal(f"unit {(f, b)} does not have its planned extent ({start}, {count})")
+        if previous is not None and previous["family"] == f and previous["stream_end"] != u["stream_start"]:
+            raise Refusal(f"unit {(f, b)} does not continue the stream of the block before it")
+        rows[f].extend(u["rows"])
+        log.append({"family": f, "block": b, "start": start, "count": count, "captures_done": len(u["rows"]),
+                    "stream_start": u["stream_start"], "stream_end": u["stream_end"]})
+        previous = u
+    if len({e["stream_start"] for e in log}) != len(log):
+        raise Refusal("two units start from the same generator state")
+    first = {f: by_key[(f, 0)] for f in rows}
+    return [summarise_family(fam, n, rows[fam["index"]], first[fam["index"]]["truth"],
+                             first[fam["index"]]["sigma"]) for fam in fams], log
+
+
+def _checkpoint_path(directory: Path, header: dict[str, Any], f: int, b: int) -> Path:
+    return directory / f"{header['criterion']}_{header['root']}_f{f:02d}_b{b:05d}.json"
+
+
+def execute_units(criterion: str, root: int, n: int, block_size: int, jobs: int = 1, mapper: Any = None,
+                  checkpoint_dir: Path | None = None, header: dict[str, Any] | None = None,
+                  progress: Any = None) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    """Run every unit of the plan (or read it from the checkpoint directory) and assemble. ``mapper(fn, tasks)``
+    may return the unit results in any order; by default the parent runs them (jobs = 1) or a process pool
+    does, in completion order. Returns (family records, unit log, timing)."""
+    plan = unit_plan(criterion, n, block_size)
+    header = dict(header or {}, criterion=criterion, root=root, n_per_family=n, block_size=block_size)
+    units: list[dict[str, Any]] = []
+    resumed: list[list[int]] = []
+    todo = []
+    for f, b, start, count in plan:
+        path = None if checkpoint_dir is None else _checkpoint_path(checkpoint_dir, header, f, b)
+        if path is not None and path.exists():
+            try:
+                stored = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                raise Refusal(f"checkpoint {path} is unreadable: remove the checkpoint directory and restart") \
+                    from None
+            if stored.get("header") != header or (stored["unit"]["family"], stored["unit"]["block"]) != (f, b):
+                raise Refusal(f"checkpoint {path} belongs to another run (root, size, block size, commit or "
+                              "harness differ)")
+            units.append(stored["unit"])
+            resumed.append([f, b])
+        else:
+            todo.append((criterion, f, b, start, count, root))
+
+    def collect(results: Any) -> None:
+        for u in results:
+            if checkpoint_dir is not None:
+                path = _checkpoint_path(checkpoint_dir, header, u["family"], u["block"])
+                if path.exists():
+                    raise Refusal(f"checkpoint {path} exists: a unit is stored once")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                tmp = path.with_suffix(".tmp")
+                tmp.write_text(json.dumps({"header": header, "unit": u}) + "\n", encoding="utf-8", newline="\n")
+                os.replace(tmp, path)
+            units.append(u)
+            if progress is not None:                            # a key, a count and seconds: never a statistic
+                progress(f"  unit family {u['family']} block {u['block']}: {u['count']} captures in "
+                         f"{u['seconds']:.0f} s ({len(units)}/{len(plan)})")
+
+    t0 = time.time()
+    if mapper is not None:
+        collect(mapper(run_unit, todo))
+    elif jobs > 1 and todo:
+        with multiprocessing.Pool(jobs) as pool:
+            collect(pool.imap_unordered(run_unit, todo, chunksize=1))
+    else:
+        collect(map(run_unit, todo))
+    seconds = {f"{u['family']}/{u['block']}": u.pop("seconds", None) for u in units}
+    results, log = assemble_units(criterion, n, block_size, units)
+    return results, log, {"unit_wall_seconds": time.time() - t0, "units_resumed": sorted(resumed),
+                          "unit_seconds": dict(sorted(seconds.items(), key=lambda kv: tuple(map(int, kv[0].split("/")))))}
 
 
 def evaluate(criterion: str, fams: list[dict[str, Any]], n: int) -> dict[str, Any]:
@@ -527,6 +690,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--time-budget-s", type=float, help="rehearsal only: stop cleanly after this many seconds")
     ap.add_argument("--out-dir", type=Path, help="rehearsal only")
     ap.add_argument("--jobs", type=int, default=1, help="worker processes (families are independent streams)")
+    ap.add_argument("--block-size", type=int, help="opt-in unit mode: captures per unit of work (same result for "
+                                                   "any value, any --jobs and any completion order)")
+    ap.add_argument("--checkpoint-dir", type=Path, help="unit mode only: store each finished unit once and resume")
     a = ap.parse_args(argv)
     try:
         return _run(a)
@@ -548,6 +714,20 @@ def _run(a: argparse.Namespace) -> int:
         raise Refusal(f"criterion {a.criterion!r} is not runnable (Revision 4, R4-6: UNEVALUATED); runnable: "
                       f"{RUNNABLE}")
     check_preregistered_regions()
+    if a.block_size is None:
+        if a.checkpoint_dir is not None:
+            raise Refusal("--checkpoint-dir belongs to unit mode (--block-size)")
+    else:
+        if a.block_size < 1 or a.jobs < 1:
+            raise Refusal("unit mode needs --block-size >= 1 and --jobs >= 1")
+        if a.time_budget_s is not None:
+            raise Refusal("unit mode refuses --time-budget-s: a clock-dependent cut is not reproducible")
+        threads = {v: os.environ.get(v) for v in THREAD_VARIABLES}
+        if a.jobs > 1 and any(v != "1" for v in threads.values()):
+            raise Refusal(f"unit mode with --jobs > 1 needs {' and '.join(THREAD_VARIABLES)} set to 1 (one thread "
+                          f"per worker); found {threads}")
+        if a.binding and a.checkpoint_dir is not None and a.checkpoint_dir.resolve().is_relative_to(REPO):
+            raise Refusal("binding mode needs a --checkpoint-dir outside the repository (the tree must stay clean)")
     head, dirty = tree_state()
     spent = recorded_spent(RESULTS_DIR)
     if a.binding:
@@ -609,7 +789,15 @@ def _run(a: argparse.Namespace) -> int:
     deadline = None if a.time_budget_s is None else t0 + a.time_budget_s
     jobs = [(a.criterion, f["index"], root, n, deadline) for f in fams]
     record["root_used"] = True
-    if a.jobs > 1:
+    parallel = unit_timing = None
+    if a.block_size is not None:
+        header = {"git_head": head, "harness_sha256_lf": file_hashes()["scripts/m2_5/binding_evaluation.py"]}
+        results, unit_log, unit_timing = execute_units(
+            a.criterion, root, n, a.block_size, a.jobs, checkpoint_dir=a.checkpoint_dir, header=header,
+            progress=lambda line: print(line, flush=True))
+        parallel = {"block_size": a.block_size, "units": len(unit_log), "stream_rule": STREAM_RULE,
+                    "threads": {v: os.environ.get(v) for v in THREAD_VARIABLES}, "unit_log": unit_log}
+    elif a.jobs > 1:
         with multiprocessing.Pool(a.jobs) as pool:
             results = pool.map(run_family, jobs, chunksize=1)
     else:
@@ -619,9 +807,15 @@ def _run(a: argparse.Namespace) -> int:
             print(f"  {results[-1]['name']}: {results[-1]['trials_done']}/{n} in {results[-1]['seconds']:.0f} s",
                   flush=True)
     timing = {"deterministic_gate_seconds": gate_seconds, "total_seconds": time.time() - t0, "jobs": a.jobs,
-              "time_budget_s": a.time_budget_s, "family_seconds": {r["name"]: r.pop("seconds") for r in results}}
+              "time_budget_s": a.time_budget_s,
+              "family_seconds": {r["name"]: r.pop("seconds", None) for r in results}}
+    if unit_timing is not None:
+        timing.pop("family_seconds")
+        timing.update(unit_timing)
     record.update(evaluate(a.criterion, results, n))
     record["families"] = _jsonable(results)
+    if parallel is not None:
+        record["parallel"] = parallel
     record["timing"] = timing
     write_once(path, record)
     print(f"{a.criterion} {mode}: {record['outcome']} {record['parts']} ({timing['total_seconds']:.0f} s); "
