@@ -196,3 +196,14 @@ exploratory captures of E-A3B are not reused in the validation of section 5 (new
 
 The Revision 5 section is appended to `docs/M2_5_PREREGISTRATION.md` in the commit that follows this note (Revision 4
 and everything above it byte-identical). Its SHA-256 is recorded in section 6 of this note.
+
+## 6. Record
+
+- **Frozen Revision 5 section** of `docs/M2_5_PREREGISTRATION.md` (from the line `## Revision 5 (A3(b) statistic, …`
+  through the line `<!-- end of Revision 5 -->`, CRLF replaced by LF): SHA-256
+  `ec030888ab20630070e6b1da8aef63c46831c1e6f207c981b1e577d7bc095542`, committed at 448cafc. What precedes it is the
+  Revision 4 file of commit d7b8737 (SHA-256 `97281ce355fbf36228fb52e0953aebc16ea311c3d2f2c9b788d8d163e8c37afc`)
+  plus one empty line. Both hashes are checked by `tests/analytic/test_m2_5_revision5.py`.
+- **Harness.** `scripts/m2_5/binding_evaluation.py`: `cross_standardised`, `a3_bias_statistics`; A3(b) judged on
+  `t_cross`; `t`, `mean_standardised_error`, `sd_standardised_error` reported. The draws are unchanged (same
+  streams, same order). Nothing under `src/` changed. No freeze record exists; the harness is frozen after review.

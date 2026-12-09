@@ -1,5 +1,7 @@
 """M2.5 statistical evaluation harness: criteria A3 (a, b, c) and A4 (b, c) of docs/M2_5_PREREGISTRATION.md,
-exactly as fixed by Revision 2 (regions) and Revision 4 (R4-2 claim rule, R4-5 fixture parameters, R4-7 order).
+exactly as fixed by Revision 2 (regions), Revision 4 (R4-2 claim rule, R4-5 fixture parameters, R4-7 order) and
+Revision 5 (R5-2: A3(b) is judged on the cross-capture standardised t; the same-capture t of R4-5 and the
+dispersion sd(e) are reported and not judged).
 
 Modes
   --freeze                                         write the freeze record once (clean tree)
@@ -80,6 +82,10 @@ SPENT_ROOTS = frozenset({
     8456843351981038264, 4867512506078119994,
     8221971974121053505,                       # M2.5 lab-case fixture label (round 9)
     4075218614699075053,                       # M2.5 harness tests label (round 9); the tests pass it explicitly
+    # round 10 (E-A3B, its pilot, a timing root; E-G3 and its pilot)
+    1661315417380615961, 3563512051651773585, 772290750459366247, 2539821435512410541, 9075624579332800218,
+    # round 11 (Revision 5 validation E-A3R5, its pilot, the A3 phase-unit timing): exploratory, never evidence
+    3256987080092290939, 1187236936843757767, 3220195012613365584,
 })
 TEST_ROOT = 4075218614699075053
 REHEARSAL_LABEL = "DSP-LAB M2.5 Revision 4 rehearsal 1 full size (throwaway, never evidence)"
@@ -98,6 +104,7 @@ N_FULL = 2000
 ALPHA_FAMILYWISE = 0.05
 A3_FAMILIES, A3_NULL_FAMILIES, A4B_FAMILIES, A4C_LEVELS = 18, 6, 12, (0.2, 0.5, 0.8, 0.95)
 A3_BIAS_T = 3.2
+A3_BIAS_RULE = "Revision 5, R5-2: |t_cross| <= 3.2 (cross-capture standardised error); t of R4-5 reported only"
 A3_NULL_RATE = 0.05
 PREREGISTERED_REGIONS = {"A3a": (1870, 1928), "A3c_max_valid": 124, "A4b": (1871, 1927),
                          "A4c": {0.2: (356, 445), 0.5: (944, 1056), 0.8: (1555, 1644), 0.95: (1875, 1924)}}
@@ -170,6 +177,50 @@ def check_preregistered_regions() -> None:
                       f"{got} against {PREREGISTERED_REGIONS}")
 
 
+def cross_standardised(error: Any, se: Any) -> np.ndarray:
+    """Revision 5, R5-2: e_x[i] = error[i] / se[(i + 1) mod m]. The error of each capture is divided by the standard
+    error that the analyser reported for the NEXT capture of the same family (the last by the first), so numerator
+    and denominator are independent and E[e_x] = 0 iff the estimator is unbiased."""
+    d, s = np.asarray(error, dtype=np.float64), np.asarray(se, dtype=np.float64)
+    if d.ndim != 1 or d.shape != s.shape:
+        raise ValueError("error and se must be one-dimensional and of equal length")
+    if d.size < 2:
+        return np.empty(0)
+    return d / np.roll(s, -1)
+
+
+def one_sample_t(e: np.ndarray) -> float | None:
+    """mean / (sd / sqrt m) with m - 1 in the variance; None when it is undefined or not finite."""
+    if e.size < 2 or not np.all(np.isfinite(e)):
+        return None
+    sd = float(np.std(e, ddof=1))
+    t = float(np.mean(e)) / (sd / math.sqrt(e.size)) if sd > 0.0 else math.nan
+    return t if math.isfinite(t) else None
+
+
+def a3_bias_statistics(error: Any, se: Any) -> dict[str, Any]:
+    """The A3(b) numbers of one family from the per-capture errors p_harmonic - P_h and standard errors, in draw
+    order: the judged t_cross (R5-2) and, not judged, the same-capture t of R4-5 and the dispersion sd(e).
+    A non-finite or non-positive standard error leaves t_cross undefined (None): the family then fails."""
+    d, s = np.asarray(error, dtype=np.float64), np.asarray(se, dtype=np.float64)
+    out: dict[str, Any] = {"t_n": int(d.size), "t_cross": None, "mean_cross_standardised_error": None,
+                           "t": None, "mean_standardised_error": None, "sd_standardised_error": None}
+    if d.size == 0:
+        return out
+    with np.errstate(divide="ignore", invalid="ignore"):
+        e = d / s
+        ex = cross_standardised(d, s)
+    out["t"] = one_sample_t(e)
+    out["mean_standardised_error"] = float(np.mean(e))
+    if d.size > 1 and np.all(np.isfinite(e)):
+        out["sd_standardised_error"] = float(np.std(e, ddof=1))
+    if np.all(np.isfinite(s)) and np.all(s > 0.0) and ex.size:
+        out["t_cross"] = one_sample_t(ex)
+        if np.all(np.isfinite(ex)):
+            out["mean_cross_standardised_error"] = float(np.mean(ex))
+    return out
+
+
 def marcum_level(sigma_factor: float, pd: float) -> float:
     """a / s at which P(chi-square(2, (a/s)^2) > sigma_factor^2) = pd (Marcum Q_1; independent of the production
     helper)."""
@@ -240,7 +291,7 @@ def freeze(binding_dir: Path) -> Path:
     check_roots()
     check_preregistered_regions()
     cfg = config.load(CFG)
-    rec = {"content": "M2.5 freeze record (pre-registration Revision 4): hashes of the criteria text, the harness, "
+    rec = {"content": "M2.5 freeze record (pre-registration Revisions 4 and 5): hashes of the criteria text, the harness, "
                       "the analysis, fixture and reference modules, the lab cases and the candidate configuration",
            "git_head_at_freeze": head, "files_sha256_lf": file_hashes(),
            "configuration": {"version": cfg.version, "sha256": cfg.sha256}, "environment": environment(),
@@ -362,7 +413,7 @@ def trial(fam: dict[str, Any], prep: dict[str, Any], rng: np.random.Generator) -
                 return {"error": f"status {r['status']}"}
             iv = r["p_harmonic_interval"]
             return {"covered": bool(iv["low"] <= prep["truth"] <= iv["high"]), "valid": bool(r["valid"]),
-                    "e": (r["p_harmonic"] - prep["truth"]) / iv["standard_error"]}
+                    "p_error": r["p_harmonic"] - prep["truth"], "se": iv["standard_error"]}
         m = IMD.measure_products(y, prep["fs"], prep["f1"], prep["f2"], IMD_ORDER)
         r = m.product(*DESIGNATED)
         if part == "A4b":
@@ -406,11 +457,8 @@ def run_family(args: tuple[str, int, int, int, float | None]) -> dict[str, Any]:
     if part in ("A3ab", "A3c"):
         out["valid"] = sum(1 for r in rows if r.get("valid"))
     if part == "A3ab":
-        e = np.array([r["e"] for r in rows if "e" in r], dtype=np.float64)
-        out["t_n"] = int(e.size)
-        out["t"] = (float(np.mean(e) / (np.std(e, ddof=1) / math.sqrt(e.size)))
-                    if e.size > 1 and np.std(e, ddof=1) > 0 else None)
-        out["mean_standardised_error"] = float(np.mean(e)) if e.size else None
+        kept = [r for r in rows if "se" in r]                    # captures that returned an interval, in draw order
+        out.update(a3_bias_statistics([r["p_error"] for r in kept], [r["se"] for r in kept]))
     if part == "A4c":
         out["claimed"] = sum(1 for r in rows if r.get("claimed"))
         out["theoretical_pd"] = fam["pd"]
@@ -428,7 +476,8 @@ def evaluate(criterion: str, fams: list[dict[str, Any]], n: int) -> dict[str, An
             lo, hi = reg["A3a"] or (1, 0)
             f["coverage_region"] = reg["A3a"]
             f["pass_coverage"] = bool(lo <= f["covered"] <= hi)
-            f["pass_bias"] = bool(f["t"] is not None and abs(f["t"]) <= A3_BIAS_T)
+            f["bias_rule"] = A3_BIAS_RULE
+            f["pass_bias"] = bool(f.get("t_cross") is not None and abs(f["t_cross"]) <= A3_BIAS_T)
             f["pass"] = None
             parts.setdefault("A3(a) coverage", []).append(f["pass_coverage"])
             parts.setdefault("A3(b) bias", []).append(f["pass_bias"])
@@ -536,7 +585,7 @@ def _run(a: argparse.Namespace) -> int:
         raise Refusal(f"{path} exists: a result is written once and never overwritten")
 
     record: dict[str, Any] = {
-        "content": "M2.5 statistical evaluation (pre-registration Revisions 2 and 4); measurement-layer criteria",
+        "content": "M2.5 statistical evaluation (pre-registration Revisions 2, 4 and 5); measurement-layer criteria",
         "criterion": a.criterion, "mode": mode,
         "evidence": {"binding held-out": "binding", "binding calibration": "calibration: feasibility, archived, "
                      "tunes nothing"}.get(mode, "none: a rehearsal on a throwaway root is never evidence"),

@@ -206,10 +206,13 @@ def test_a3_rehearsal_runs_every_family_and_a_failed_gate_stops_before_any_popul
 def test_evaluation_rules_on_both_sides_of_each_boundary():
     def fam(part, **kw):
         return {"part": part, "complete": True, **kw}
-    fams = [fam("A3ab", covered=1870, t=3.2), fam("A3ab", covered=1928, t=-3.2), fam("A3c", valid=124)]
+    # Revision 5 (R5-2): A3(b) is judged on t_cross; the same-capture t of R4-5 is reported and not judged
+    fams = [fam("A3ab", covered=1870, t_cross=3.2, t=-9.0), fam("A3ab", covered=1928, t_cross=-3.2),
+            fam("A3c", valid=124)]
     assert H.evaluate("A3", fams, 2000)["outcome"] == "PASS"
-    for bad in (fam("A3ab", covered=1869, t=0.0), fam("A3ab", covered=1929, t=0.0), fam("A3ab", covered=1900, t=3.21),
-                fam("A3ab", covered=1900, t=None), fam("A3c", valid=125)):
+    for bad in (fam("A3ab", covered=1869, t_cross=0.0), fam("A3ab", covered=1929, t_cross=0.0),
+                fam("A3ab", covered=1900, t_cross=3.21), fam("A3ab", covered=1900, t_cross=None),
+                fam("A3ab", covered=1900, t=0.0), fam("A3c", valid=125)):
         assert H.evaluate("A3", [bad], 2000)["outcome"] == "FAIL"
     ok = [fam("A4b", covered=1871), fam("A4b", covered=1927), fam("A4c", claimed=356, theoretical_pd=0.2),
           fam("A4c", claimed=1924, theoretical_pd=0.95)]
