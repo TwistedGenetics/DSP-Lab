@@ -646,3 +646,216 @@ Reference-independence rules that apply to every criterion:
 |---|---|---|---|---|
 | 3 (round 5) | 2026-12-08 | this commit | R3-1 decided; R3-2 decided reading; R3-3, R3-4 proposed; R3-5 for the owner; R3-6 stated gap | none (the R3-4 numbers are design computations, not evaluation data) |
 
+
+## Revision 4 (freeze candidate, round 9, 2026-12-09)
+
+| | |
+|---|---|
+| Status | **Freeze candidate for the authorised statistical validation (OWNER-027).** Insertions only: Revisions 1 to 3 stand as written. Committed before the harness `scripts/m2_4/binding_evaluation.py`, the lab cases `runner/cases_m2_4.py` and any rehearsal existed |
+| Data seen before the change | **none.** No calibration or held-out population exists, no reserved root has been used, and no rehearsal has been run. The only computation made for this revision is a timing of `component_lines` on the two fixtures of R4-4 with a deterministic Weyl sequence in place of noise (no random number, no statistic read) |
+| Not changed | No threshold, α, n, SNR, family, band rule or seed root of Revisions 1 to 3 |
+| Decided by | what is already decided: OWNER-025 (family-wise α = 0.05; power 0.80 at n = 2000; the 2.9 % chance failure accepted), OWNER-027 (statistical validation authorised; the binding run is made once by the integration authority), and the round-5, round-7 and round-8 decisions in `docs/MATHEMATICAL_CONTRACTS.md` |
+| Production code judged | `analysis/resampling.py` (interface 2.1 to 2.6) and `analysis/lines.py` (C19) under candidate configuration 8.0.0; mocks in `signals/resamplers.py` |
+
+### R4-1 Remaining proposals and open items: decision or explicit exclusion
+
+| Item | Outcome in this revision | Basis |
+|---|---|---|
+| R3-1 detection fixtures, ν = N_ref − 1 ≥ 1000 | **decided** (unchanged); the fixtures of R4-4 use N_ref = 1001, ν = 1000 | round-5 decision |
+| R3-2 group delay | **decided reading** (unchanged): the τ_g clause is judged for Thiran and linear-phase fixtures only; elsewhere τ_g is reported | round-5 decision |
+| R3-3 (a) round-trip passband magnitude, (b) image and alias rejection figures | **decided: REPORTED fields, not judged.** No tolerance is attached, and AC-RS-9 and AC-RS-2 are judged exactly as in Revision 2 | round-8 decision; increment 2 |
+| R3-4 certificate gap on deep stopbands | **decided: the 0.01 dB limit stands unchanged for every band.** The production certificate meets it (largest gap 0.0069 dB, increment 1, check B4). The proposed reading (no limit below −100 dB) is **not adopted**. The 0.0122 and 0.0150 dB figures were the reference's grid-to-certificate distances; they are not judged by AC-RS-4 | round-7 decision |
+| R3-5 chance failure of a correct system | **accepted by the owner** (OWNER-025): family-wise α = 0.05, the 2.9 % chance failure of the AC-RS-7 design accepted | OWNER-025 |
+| R3-6 over-detection at 15 dB | **stated gap** (unchanged); no criterion claims it | Revision 3 |
+| §2 AC-RS-7 "pass iff count ≤ 9", n = 2000 "proposed" | **decided** as written (power 0.80 at n = 2000 is the owner's choice where n is offered) | OWNER-025 |
+| §2 AC-RS-8 n = 2000 per family and per SNR "proposed"; bands | **decided** as written; the detection band is the central 99.9 % binomial band at Pd(ν) of R2-4 | OWNER-025; Revision 2 |
+| §2 AC-RS-8 **[open]** detector, SNR definition, covariance | **decided:** `analysis/lines.py` revision 1 (C19) under configuration 8.0.0, as called by `component_lines`. Per-line SNR := λ/2 with λ = θᵀΣ⁻¹θ, Σ the true covariance of the estimator (R2-4: λ = 2·SNR) | C19; Revision 2 |
+| §6 libm accuracy assumption for "certified" | **excluded from this evaluation** (not decided here). It stays a stated assumption in every bound record; AC-RS-1 on three platforms is its check | round-2 decision, [open] |
+| §6 double-double reference | **excluded**: no criterion needs it (R2-1) | round-3 decision |
+| §6 profile entries P1 to P4 for resampling | **excluded**: not defined; AC-RS-10 is not runnable (R4-2) | [open], owner |
+| §6 configuration version and keys | **decided for this evaluation:** candidate configuration 8.0.0, unchanged, as the Stage D lab cases use it. It has no M2.4 keys. Every parameter that plan R8 would place in a configuration is passed as an explicit argument and recorded with the result (`grid_cells_per_lobe` = 128, `taylor_order` = 6, `refinement_candidates` = 32, `max_ratio_denominator` = 1000). The default configuration 4.0.0 is untouched | round-7 rule (no configuration change) |
+| §6 IIR prototypes; `RESAMPLE_RATIO_UNDETERMINED` | **excluded** (outside AC-RS-4; interface 2.7 does not exist) | Revision 1 |
+| §6 device-side a-priori bounds | **decided:** the mocks are float64 direct sums; their bounds are those of `signals/resamplers.py` (`device_rounding_bound`, `farrow_device_bound`, `round_trip_device_bound`; `thiran_device_bound` is labelled provisional by its author) | increments 1 and 2 |
+| Error-code registration (`RESAMPLE_*`) | **excluded**: the codes stay module constants | round-7 and round-8 decisions |
+
+### R4-2 Runnable now / not runnable
+
+A criterion is **runnable** when every part of it, as pre-registered, can be evaluated with the production code that
+exists. **Partly runnable**: some pre-registered parts can be evaluated and others cannot. **Not runnable**: the
+estimator the criterion names does not exist.
+
+Outcome rule (new, restrictive only):
+- A not-runnable criterion is **UNEVALUATED**. It is never PASS and never FAIL.
+- A partly runnable criterion is never PASS. Each evaluated part is recorded with its own outcome. If an evaluated
+  part fails its pre-registered rule, that failure is recorded and stands; otherwise the criterion is
+  **UNEVALUATED (partial)**, with the list of parts not evaluated.
+- "Missing data never pass" (§1) is kept. Its second half ("FAIL, not SKIP") applied to evidence that should exist;
+  for code that does not exist yet the outcome is UNEVALUATED, so that a FAIL always means a measured failure.
+
+| Criterion | Class | Evaluated by | Reason for every part that is not runnable |
+|---|---|---|---|
+| AC-RS-1 reference library on three platforms | runnable | the binding CI run (three platforms), not the harness | — |
+| AC-RS-2 exact component map | **partly** | `validate-lab` (LAB-RS cases) and `test_m2_4_production_increment_1.py` (C1 to C4) | fixtures of LAB-RS-013 (irrational ratio) and LAB-RS-014 (time-varying ratio) need interface 2.7; LAB-RS-005 at full size (160/147, 2561 taps) exceeds `method_defaults.lines.max_lines` = 512 planned bins (increment 1, deviation 8); "consistency with the route-A taps" (R5.2) has no production function |
+| AC-RS-3 prototype recovery | runnable (LAB-RS-013 excepted: interface 2.7) | `validate-lab`, increment-1 tests A1, A2 | LAB-RS-013 is not a rational-ratio converter: no route-A fixture exists for it |
+| AC-RS-4 certified band figures | runnable | `validate-lab`, increment-1 tests B1 to B6 | — |
+| AC-RS-5 fractional delay, latency, round trips | **partly** | `validate-lab`, increment-2 tests F, L, R | LAB-RS-012 with D changing every sample (interface 2.7); the grid points ν = 10⁻⁶ and 10⁻³ lie off every practical bin grid (increment 2, question 7); "measured latency in noise" belongs to AC-RS-8 and has no production interval |
+| AC-RS-6 defective converters | **partly** (10 of 11) | `validate-lab`, increment tests | N10: its named status `time_variance_exceeds_frame` needs interface 2.7 (round-8 decision: AC-RS-6 not claimed for N10). "11 of 11" cannot be stated |
+| AC-RS-7 false reports on negative controls | **not runnable** | — | the estimator is "production route B **and gate**", counting *trusted* reports. The M2.4 gate conditions (plan R5.9, extension of `runner/measurement_gate.py`) do not exist, so "trusted" is undefined. See R4-3 |
+| AC-RS-8 interval coverage and detection | **partly** (5 of 7 statements) | the harness: line coverage; detection at 6, 9, 12, 15 dB | latency coverage: `latency` has no noise interval (increment 2, deferred); ripple coverage: the R5.2 ripple interval has no production function |
+| AC-RS-9 collisions | runnable | `validate-lab`, increment-1 test C2 | — (R3-3 (a) is a reported field) |
+| AC-RS-10 profile separation | **not runnable** | — | no resampling entries of profiles P1 to P4 and no evaluation layer for M2.4 (H04 under two profiles is deferred) |
+| AC-RS-11 mutation suite | **partly** | the test files; the two harness mutants of R4-4 | mutants of code that does not exist (interface 2.7, the gate, the latency and ripple intervals, profiles) cannot be exposed or shown equivalent |
+| AC-RS-12 no regression | runnable | the full suite and the evidence hashes on the committed head (integration authority, CI) | — |
+| AC-RS-13 records | runnable | the harness (`--freeze`, the refusals) and `tests/analytic/test_m2_4_binding_harness.py` | stimuli are **not archived**: every capture is regenerated exactly from its root and stream index, and the manifest holds one SHA-256 per generated array (stated limitation: about 170 MB of arrays per run are not stored) |
+| AC-RS-14 performance | runnable | timings of the M2.4 test files | — |
+
+### R4-3 AC-RS-7: why it is not evaluated, and a design observation (no data)
+
+- The pre-registered quantity is the number of captures with at least one **trusted** false report, through "production
+  route B and gate". No M2.4 gate exists. Counting every statistical detection of `component_lines` instead would
+  judge a different quantity.
+- **Design observation, from the definition of the detector (C19) and configuration 8.0.0, not from data.**
+  `measurement_validity.lines.false_alarm_probability` is 0.01 **per fit**, shared by a union bound over the lines of
+  the fit. On a noise-only capture with a noise reference, the probability that at least one of the n unplanned bins
+  is reported `black_box_anomaly` is therefore close to 0.01 (1 − (1 − 0.01/n)ⁿ ≥ 0.00995 for independent bins),
+  and planned image lines add to it. AC-RS-7 tests H₀: p ≥ 0.01 and needs a true rate well below 0.3 % to pass
+  (R2-4). An ungated count would thus fail by design (P(count ≤ 9 | p = 0.01) = 0.0048), which says nothing about
+  the criterion as written.
+- **Consequence.** AC-RS-7 stays UNEVALUATED. The calibration root 837007940343446286 (negative controls) is **not
+  used** by the harness and stays reserved. No held-out negative-control root is derived.
+- **Reported, not judged (by-product, no extra root).** In every capture of R4-4 the unplanned bins hold no line.
+  The harness reports the number of captures with at least one unplanned bin of status `black_box_anomaly`. It is
+  not AC-RS-7, has no threshold and enters no outcome.
+- **For the integration authority and the owner:** AC-RS-7 needs the gate (R5.9) with a definition of "trusted" under
+  which the per-capture rate is far below the detector's own 1 % level, or a reviewed revision of the criterion.
+
+### R4-4 AC-RS-8: the five runnable statements, their fixtures and decisions
+
+Common to both fixtures (declared here, before any capture is generated):
+- Converter: `signals.resamplers.mock_polyphase` (float64 direct sum) with a declared Kaiser-windowed-sinc prototype
+  h[j] = L·2c·sinc(2cj)·kaiser(n, β), j = −(n − 1)/2 … (n − 1)/2 (the construction of the round-3 templates).
+- Capture: one coherent period (settle 0) plus white Gaussian noise of standard deviation σ = 0.05; noise reference:
+  N_ref = 1001 further independent samples of the same noise, so ν = 1000 (R3-1). A record whose `nu` is not 1000
+  makes the statement ERROR.
+- Streams (R2-4): `SeedSequence(root).spawn(F)[f].spawn(n)[i]`, one `Generator(PCG64)` per capture; it draws the
+  N_out capture-noise samples first and then the N_ref reference samples (`standard_normal`, scaled by σ).
+  Line coverage: its own root, F = 1. Detection: its own root, F = 4, families in the order 6, 9, 12, 15 dB.
+- Truth: `reference.kernels.lm_image_components`, folded by the C16 zone reflection of `reference.folding`.
+- Production: `plan_converter_stimulus` and `component_lines` with the noise reference; nothing else.
+- One trial per capture; n = 2000 per statement.
+
+| | Line coverage (1 statement) | Detection (4 statements) |
+|---|---|---|
+| Ratio, u | 48 kHz → 72 kHz (L = 3, M = 2), u = 32, N_out = 96 | 48 kHz → 240 kHz (L = 5, M = 1), u = 16, N_out = 80 |
+| Prototype | n = 97, β = 10, c = 0.45/3 (the `poly_3_2_sinc` template) | n = 161, β = 10, c = 0.45/5 |
+| Tones (input bin, amplitude, phase) | (3, 0.5, 0.3), (5, 0.25, −1.1), (6, 0.125, 2.0) | designated (3, a_SNR, 0.3) and (5, 0.5, −1.1) |
+| Planned output bins | 9 | **10**: per-line α = 0.01/10 = 10⁻³, the pre-registered P_FA per line, with configuration 8.0.0 unchanged |
+| Weights | `hann` (`method_defaults.lines.weighting`) | `rectangular` (the regressors are orthogonal on the coherent frame, so the C19 statistic is exactly noncentral F(2, ν; λ)) |
+| Designated line | the intended line of tone 0 (output bin 3) | the intended line of the designated tone (output bin 3) |
+| Trial | covered iff (θ̂ − θ)ᵀĈ⁻¹(θ̂ − θ)/2 ≤ F₀.₉₅(2, ν), with θ̂, Ĉ and ν from the production record (joint region, R2-4) | detected iff the production record says `detected` (status `line_detected`) |
+| Rule | count in the central 99 % binomial band at 0.95: **[1874, 1924]** | count in the central 99.9 % binomial band at Pd(ν = 1000), Pd = P(F(2, ν; λ) > F₁₋₁₀₋₃(2, ν)), λ = 2·SNR |
+
+- **Designated amplitude.** a_SNR is chosen so that the true output line c satisfies |c|²·N_out/(4σ²) = SNR
+  (= 10^(dB/10)); this is λ/2 for rectangular weights (Σ = (2σ²/N_out)·I). The realised SNR is recomputed from the
+  reference value and recorded.
+- **Band rule** (as `round3_preregistration_power.py`): [binom.ppf((1 − level)/2, n, p), binom.isf((1 − level)/2, n,
+  p)], both ends included. The freeze tool computes Pd(1000) with SciPy `ncf`, cross-checks it by an independent
+  quadrature (NumPy only; agreement within 10⁻⁹ required, otherwise the freeze is refused), and records Pd and the
+  four bands. Pd(1000) of R2-4: 0.2271, 0.6505, 0.9774, 0.99999.
+- **Cross-check of the decision (recorded, not a criterion).** The harness also decides detection itself from the
+  record's statistic T and ν (p = sf_F(T/2; 2, ν) < 10⁻³) and records the number of disagreements with the
+  production decision. A disagreement is a harness or production defect: the statement is then ERROR.
+- **Phases.** *Calibration*: the reserved roots 5275324496601373807 (line coverage) and 4867512506078119994
+  (detection). *Held-out*: roots derived at the freeze from `DSP-LAB M2.4 held-out line-coverage <freeze commit>`
+  and `DSP-LAB M2.4 held-out detection <freeze commit>`. Every threshold above is fixed here, so calibration cannot
+  tune anything: it is run with the same code and rule, and its counts are recorded. **Only the held-out counts
+  decide the statements.** An exception in the calibration phase stops the run before a held-out number is drawn.
+- **Required mutations (AC-RS-8), evaluated on the calibration captures only**, by re-deciding the same captures
+  (no further random number): (m1) the Cramér–Rao covariance (2σ̂²/N_out)·I in place of the production covariance in
+  the coverage decision: the calibration count must leave [1874, 1924]; (m2) the known-phase threshold,
+  detected iff T > F₁₋₁₀₋₃(1, ν), in the detection decision: the calibration count must leave the band at 6 dB and
+  at 9 dB. Each is recorded as exposed or not exposed (AC-RS-11 part). They never touch held-out data.
+- **Criterion-level outcome of AC-RS-8.** FAIL if any held-out statement is outside its band; ERROR if a statement
+  is ERROR; otherwise **UNEVALUATED (partial)**: 5 of 7 statements evaluated and inside their bands, latency and
+  ripple coverage not runnable. It cannot be PASS in this evaluation.
+- **Chance failure of a correct system on these five statements** (replaces nothing; R3-5 concerned the 13
+  statements including AC-RS-7): at most 0.0088 + 4 × 0.001 = 0.0128 (union bound of the band levels). The freeze
+  record holds the exact value.
+- **Stated gaps.** The residual-based σ̂ (Satterthwaite ν, no noise reference) is not covered by either fixture;
+  image lines are not designated; one ratio per statement.
+
+### R4-5 Evaluation order for what is runnable (§3 restricted)
+
+0. **Freeze check** (harness): the freeze record exists; LF-normalised source hashes, configuration hash and the hash
+   of this document equal the record; the tree is clean; no root to be used is spent; no earlier held-out run exists.
+1. **AC-RS-12, then AC-RS-1** (integration authority: full suite and evidence hashes on the committed head; binding
+   CI on three platforms). A failure stops the evaluation.
+2. **AC-RS-13** (harness records and refusals; `test_m2_4_binding_harness.py`). A failure stops the evaluation.
+3. Deterministic characterisation, by `validate-lab` (LAB-RS cases) and the two increment test files:
+   **AC-RS-3 → AC-RS-4 → AC-RS-2 (parts) → AC-RS-5 (parts) → AC-RS-9**.
+4. **AC-RS-6 (10 of 11), then AC-RS-11 (parts)**.
+5. **Held-out statistics, once: AC-RS-8** — line coverage, then detection at 6, 9, 12 and 15 dB. The calibration
+   phase of the same statements runs immediately before, in the same command. AC-RS-7: UNEVALUATED.
+6. AC-RS-10: UNEVALUATED.
+7. **AC-RS-14** (reported).
+
+Apart from steps 0 to 2, a failed criterion does not stop later, independent ones. No statement is re-run on
+held-out data after a failure.
+
+### R4-6 Freeze record (AC-RS-13) and safety behaviour of the harness
+
+- `--freeze` (clean tree required) writes the record once: the freeze commit; the LF-normalised SHA-256 of
+  `analysis/resampling.py`, `analysis/lines.py`, `analysis/folding.py`, `analysis/transfer.py`,
+  `signals/resamplers.py`, `reference/kernels.py`, `reference/multirate.py`, `reference/folding.py`,
+  `reference/convergence.py`, the harness, this document and the configuration file 8.0.0 (with its index hash and
+  the default version); Python, NumPy and SciPy versions; the labels and roots of both phases; the refused roots;
+  the fixtures of R4-4 with ν, Pd, the quadrature check and the bands; the table of R4-2.
+- The run refuses: a missing freeze record; any hash that differs from it; a dirty tree in binding mode; a reserved
+  root without `--binding`; any root recorded as spent (R4-7, and every root recorded by an earlier held-out run);
+  an existing held-out marker or result (second run); a trial count other than 2000 in binding mode.
+- The held-out marker is written (exclusive creation) before the first held-out number is drawn, so an interrupted
+  run cannot be repeated. The result file is written once, by exclusive creation. Calibration results are written
+  to a new numbered file on every run and never overwritten (§1: "every run is kept").
+- `--rehearsal` runs the identical code path with throwaway roots (R4-7) into `results/m2.4/rehearsal/`. It is
+  never evidence for any criterion.
+
+### R4-7 Seed roots: complete list, re-checked (no collision)
+
+Derivation unchanged: root = int(sha256(label).hexdigest()[:16], 16) mod 2⁶³.
+
+**Used by the binding run (reserved until then):** 5275324496601373807 (calibration, line coverage);
+4867512506078119994 (calibration, detection); the two held-out roots, unknown until the freeze.
+
+**Reserved and not used by this evaluation:** 837007940343446286 (negative controls, AC-RS-7); 4394108686856909906
+(latency coverage); 8456843351981038264 (ripple coverage); 7837581508907984706 (M2.4 development unit tests, never
+evidence); the twelve M2.5 roots 1237220207295204858, 1371141928125753100, 3639307289535041094,
+3908729496994581303, 705931587789708071, 491674386282860425, 6946862995386537270, 3292170249665418337,
+752266532224825752, 2183645625617922479, 7232007805453073452, 6276149275515170723.
+
+**Spent or fixture roots that the harness refuses** (`docs/MATHEMATICAL_CONTRACTS.md`, rounds 2 to 8, and R2-5):
+2026120101, 2026120199, 2026120201, 2026120260, 2026120301, 2026120310, 2026120330, 2026120390, 2026120408,
+424242, 515151, 616161, 8621589100574668733, 202612039001, 6811335227627918038, 20261201, 1716288729057577909,
+20261202, 2026120401, 2026120402, 2026120403, 0x4D325F35 (1295146805), 8688658170942165211, 1309319215251134699,
+569177142998195345, 3476959494557341653 (R2-5); 6720007954351585845, 6578885290113052349, 7532007681253041688,
+4946591704028248134, 1058174003571135471 (round 4); 4369278130279365780, 5357519435059469170,
+3264176829999000212 (round 5; the last is the Stage D lab fixture root, derived from its label);
+3236298130695892696, 6243691988499733736 (round 6); 5390672648421093896, 2439252599816443446 (round 7);
+7750783221241440966, 7840993215975546327 (round 8).
+
+**New in round 9, throwaway, never evidence** (each checked against every root above: no collision; all distinct):
+
+| Use | Label | Root |
+|---|---|---|
+| rehearsal, calibration analogue, line coverage | `DSP-LAB M2.4 round 9 harness rehearsal (throwaway, never evidence) calibration-analogue line-coverage` | 923852291546843184 |
+| rehearsal, calibration analogue, detection | `DSP-LAB M2.4 round 9 harness rehearsal (throwaway, never evidence) calibration-analogue detection` | 852371388743903204 |
+| rehearsal, held-out analogue | `DSP-LAB M2.4 round 9 harness rehearsal (throwaway, never evidence) held-out-analogue <family> <freeze commit>` | derived at the rehearsal freeze |
+| harness unit tests | `DSP-LAB M2.4 round 9 harness tests (throwaway, never evidence)` | 8808193930090881426 |
+| lab-case fixture label (deterministic fixtures; no random number is drawn from it at present) | `DSP-LAB M2.4 lab cases (deterministic fixtures, not statistical evidence)` | 3126500631285872118 |
+
+A test (`test_m2_4_binding_harness.py`) re-reads `docs/MATHEMATICAL_CONTRACTS.md` and both pre-registrations and
+fails if an integer of 15 or more digits found there is missing from the harness lists. Roots that other round-9
+workstreams derive in parallel are not visible from this branch; the integration authority re-checks at the merge.
+
+| Revision | Date | Commit | Change | Data seen before the change |
+|---|---|---|---|---|
+| 4 (round 9, freeze candidate) | 2026-12-09 | this commit | R4-1 proposals decided or excluded; R4-2 runnable table and the UNEVALUATED rule; R4-3 AC-RS-7 not runnable; R4-4 fixtures and decisions of the five runnable AC-RS-8 statements; R4-5 order; R4-6 freeze record; R4-7 roots. No threshold, α, n, SNR or family changed | none (one timing with a deterministic sequence; no random number drawn) |
