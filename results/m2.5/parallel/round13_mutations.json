@@ -1,0 +1,198 @@
+{
+ "content": "M2.5 unit mode: hand-mutation check of the parallel and recovery tests (round 13)",
+ "git_head": "430c117085d9901982b03b1c442cbbec4f1cb22b",
+ "tree_dirty": false,
+ "tests": [
+  "tests/analytic/test_m2_5_parallel.py",
+  "tests/analytic/test_m2_5_parallel_recovery.py"
+ ],
+ "pytest_options": "-x (stops at the first failing test, so only the first is named)",
+ "rows": [
+  {
+   "id": "M00",
+   "mutation": "none (the unmodified harness)",
+   "caught": false,
+   "first_failing_test": [],
+   "timed_out": false,
+   "pytest_summary": "19 passed in 46.21s",
+   "seconds": 46.6
+  },
+  {
+   "id": "M01",
+   "mutation": "assembly in delivery order instead of plan order",
+   "caught": true,
+   "first_failing_test": [
+    "tests/analytic/test_m2_5_parallel.py::test_any_completion_order_gives_the_same_families_and_the_same_unit_log"
+   ],
+   "timed_out": false,
+   "pytest_summary": "1 failed, 4 passed in 15.43s",
+   "seconds": 15.8
+  },
+  {
+   "id": "M02",
+   "mutation": "a unit positioned one capture too early",
+   "caught": true,
+   "first_failing_test": [
+    "tests/analytic/test_m2_5_parallel.py::test_unit_mode_equals_the_serial_default_bit_for_bit_for_every_block_size[A3-blocks0]"
+   ],
+   "timed_out": false,
+   "pytest_summary": "1 failed, 2 passed in 5.33s",
+   "seconds": 5.7
+  },
+  {
+   "id": "M03",
+   "mutation": "a new spawned stream per block instead of a slice of the family's stream",
+   "caught": true,
+   "first_failing_test": [
+    "tests/analytic/test_m2_5_parallel.py::test_unit_mode_equals_the_serial_default_bit_for_bit_for_every_block_size[A3-blocks0]"
+   ],
+   "timed_out": false,
+   "pytest_summary": "1 failed, 2 passed in 5.14s",
+   "seconds": 5.5
+  },
+  {
+   "id": "M04",
+   "mutation": "a duplicated unit is accepted",
+   "caught": true,
+   "first_failing_test": [
+    "tests/analytic/test_m2_5_parallel.py::test_duplicated_missing_unplanned_and_misplaced_units_are_refused"
+   ],
+   "timed_out": false,
+   "pytest_summary": "1 failed, 5 passed in 20.20s",
+   "seconds": 20.5
+  },
+  {
+   "id": "M05",
+   "mutation": "a missing unit is accepted",
+   "caught": true,
+   "first_failing_test": [
+    "tests/analytic/test_m2_5_parallel.py::test_duplicated_missing_unplanned_and_misplaced_units_are_refused"
+   ],
+   "timed_out": false,
+   "pytest_summary": "1 failed, 5 passed in 20.36s",
+   "seconds": 20.8
+  },
+  {
+   "id": "M06",
+   "mutation": "the stream chain is not checked",
+   "caught": true,
+   "first_failing_test": [
+    "tests/analytic/test_m2_5_parallel.py::test_duplicated_missing_unplanned_and_misplaced_units_are_refused"
+   ],
+   "timed_out": false,
+   "pytest_summary": "1 failed, 5 passed in 20.83s",
+   "seconds": 21.2
+  },
+  {
+   "id": "M07",
+   "mutation": "the planned extent of a unit is not checked",
+   "caught": true,
+   "first_failing_test": [
+    "tests/analytic/test_m2_5_parallel.py::test_duplicated_missing_unplanned_and_misplaced_units_are_refused"
+   ],
+   "timed_out": false,
+   "pytest_summary": "1 failed, 5 passed in 20.90s",
+   "seconds": 21.3
+  },
+  {
+   "id": "M08",
+   "mutation": "two units starting at one state are accepted",
+   "caught": true,
+   "first_failing_test": [
+    "tests/analytic/test_m2_5_parallel.py::test_duplicated_missing_unplanned_and_misplaced_units_are_refused"
+   ],
+   "timed_out": false,
+   "pytest_summary": "1 failed, 5 passed in 20.81s",
+   "seconds": 21.2
+  },
+  {
+   "id": "M09",
+   "mutation": "the checkpoint header (another run) is not checked",
+   "caught": true,
+   "first_failing_test": [
+    "tests/analytic/test_m2_5_parallel.py::test_execute_units_with_an_injected_mapper_and_resumption_from_a_checkpoint"
+   ],
+   "timed_out": false,
+   "pytest_summary": "1 failed, 8 passed in 22.60s",
+   "seconds": 23.0
+  },
+  {
+   "id": "M10",
+   "mutation": "the checkpoint checksum is not checked",
+   "caught": true,
+   "first_failing_test": [
+    "tests/analytic/test_m2_5_parallel.py::test_execute_units_with_an_injected_mapper_and_resumption_from_a_checkpoint"
+   ],
+   "timed_out": false,
+   "pytest_summary": "1 failed, 8 passed in 23.47s",
+   "seconds": 24.0
+  },
+  {
+   "id": "M11",
+   "mutation": "the round-12 pool (a dead worker makes the parent wait forever)",
+   "caught": true,
+   "first_failing_test": [
+    "tests/analytic/test_m2_5_parallel.py::test_real_worker_processes_one_two_and_three_give_the_serial_result"
+   ],
+   "timed_out": false,
+   "pytest_summary": "1 failed, 9 passed in 27.83s",
+   "seconds": 28.2
+  },
+  {
+   "id": "M12",
+   "mutation": "a unit that raises in a worker is not turned into an abort",
+   "caught": true,
+   "first_failing_test": [
+    "tests/analytic/test_m2_5_parallel_recovery.py::test_m25_par_r13_01_a_dead_or_failing_worker_aborts_and_a_restart_resumes_to_the_serial_result[raise:9/1]"
+   ],
+   "timed_out": false,
+   "pytest_summary": "1 failed, 14 passed in 39.16s",
+   "seconds": 39.6
+  },
+  {
+   "id": "M13",
+   "mutation": "a unit that raises in the parent is skipped",
+   "caught": true,
+   "first_failing_test": [
+    "tests/analytic/test_m2_5_parallel_recovery.py::test_m25_par_r13_05_the_command_line_aborts_with_exit_code_3_and_writes_no_record"
+   ],
+   "timed_out": false,
+   "pytest_summary": "1 failed, 18 passed in 45.14s",
+   "seconds": 45.5
+  },
+  {
+   "id": "M14",
+   "mutation": "checkpoints are stored without their checksum",
+   "caught": true,
+   "first_failing_test": [
+    "tests/analytic/test_m2_5_parallel.py::test_execute_units_with_an_injected_mapper_and_resumption_from_a_checkpoint"
+   ],
+   "timed_out": false,
+   "pytest_summary": "1 failed, 8 passed in 21.00s",
+   "seconds": 21.4
+  },
+  {
+   "id": "M15",
+   "mutation": "unit mode with several workers accepts multi-threaded BLAS",
+   "caught": true,
+   "first_failing_test": [
+    "tests/analytic/test_m2_5_parallel.py::test_every_guard_still_applies_in_unit_mode"
+   ],
+   "timed_out": false,
+   "pytest_summary": "1 failed, 11 passed in 29.18s",
+   "seconds": 29.6
+  },
+  {
+   "id": "M16",
+   "mutation": "unit mode accepts --time-budget-s",
+   "caught": true,
+   "first_failing_test": [
+    "tests/analytic/test_m2_5_parallel.py::test_every_guard_still_applies_in_unit_mode"
+   ],
+   "timed_out": false,
+   "pytest_summary": "1 failed, 11 passed in 29.25s",
+   "seconds": 29.6
+  }
+ ],
+ "outcome": "PASS: the unmodified harness passes and every mutation is caught"
+}
