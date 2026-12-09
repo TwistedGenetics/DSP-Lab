@@ -355,3 +355,21 @@ def test_post_hoc_projection_from_the_committed_records_uses_only_recorded_count
     assert lo == pytest.approx(0.00783, abs=1e-5) and hi == pytest.approx(0.01051, abs=1e-5)
     assert 31 / (10 * 39) == pytest.approx(0.079, abs=1e-3) and 40 / (10 * 46) == pytest.approx(0.087, abs=1e-3)
     assert 14 < 182 * 31 / 390 < 182 * 40 / 460 < 16
+
+
+# ===================================================================================== D. the frozen Revision 5 text
+
+R5_HEADING = b"## Revision 5 (draft for independent review"
+R5_SECTION_SHA256 = "8d7dc1e05275c555778d5f42c62979f196df4cfaa01f7f834cd6a1fce3a067fb"
+
+
+def test_revision_5_section_is_frozen_and_revision_4_is_unchanged_above_it():
+    text = (REPO / "docs/M2_4_PREREGISTRATION.md").read_bytes().replace(b"\r\n", b"\n")
+    assert text.count(R5_HEADING) == 1
+    i = text.index(R5_HEADING)
+    assert hashlib.sha256(text[i:]).hexdigest() == R5_SECTION_SHA256
+    fr = json.loads((REPO / "results/m2.4/binding/freeze_record.json").read_text(encoding="utf-8"))
+    above = text[:i].rstrip(b"\n") + b"\n"
+    assert hashlib.sha256(above).hexdigest() == fr["source_sha256_lf"]["docs/M2_4_PREREGISTRATION.md"]
+    note = (REPO / "docs/M2_4_TRUSTED_DETECTION_GATE.md").read_text(encoding="utf-8")
+    assert R5_SECTION_SHA256 in note and fr["source_sha256_lf"]["docs/M2_4_PREREGISTRATION.md"] in note

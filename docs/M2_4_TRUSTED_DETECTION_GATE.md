@@ -208,3 +208,16 @@ One exploratory experiment on new roots (never evidence, never a reserved root),
    its approximate law?
 5. Rectangular weights in all six negative-control fixtures (exact null law); the production default `hann` is
    covered by the Bonferroni bound only. Acceptable, or a hann family as well?
+
+## 10. Frozen Revision 5 section (added with the draft, before any exploratory capture)
+
+- Text: `docs/M2_4_PREREGISTRATION.md`, from the line `## Revision 5 (draft for independent review` to the end of
+  the file.
+- **SHA-256 after CRLF → LF: `8d7dc1e05275c555778d5f42c62979f196df4cfaa01f7f834cd6a1fce3a067fb`** (13 343 bytes).
+- The text above that heading is Revision 4 unchanged: its LF-normalised SHA-256 (trailing blank lines removed, one
+  final line feed) is `5502ad2d31c8e9bca500015747dab59b99ec658b7de42a87fe37152776525551`, the value the binding
+  freeze record holds for the whole file.
+- `tests/analytic/test_m2_4_trusted_gate.py` checks both hashes. A change to the frozen section after this commit
+  fails that test; a reviewed change is a new revision with a new hash, recorded here.
+- The file hash of the pre-registration therefore differs from the Revision 4 binding freeze record. That record
+  is complete and is not re-used; a binding run of Revision 5 writes its own freeze record.
