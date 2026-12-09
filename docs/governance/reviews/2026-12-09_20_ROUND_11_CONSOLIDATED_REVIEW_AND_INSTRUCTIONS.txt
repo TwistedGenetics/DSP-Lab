@@ -1,0 +1,335 @@
+# DSP-Lab — Round 11 Consolidated Engineering Review and Development Instructions
+
+Continue the existing DSP-Lab development programme.
+
+## 1. PB-008 — Comprehensive sample anti-click investigation
+
+The owner has listened to the supplied audio examples and reported:
+
+- The one-shot samples repeat too quickly, making comparisons difficult.
+- An audible click is present at the end of each sample.
+- Enabling the envelope removes the clicking during keyboard audition in Twisted Tracker.
+- Overlapping or retriggering samples on the same sequencer track still produces clicking, even with the envelope enabled.
+- The same samples do not produce the unwanted clicking in Ableton.
+
+Investigate four distinct playback scenarios independently:
+
+1. Natural sample termination.
+2. Keyboard audition and note release.
+3. Sample browser stopping, pausing and switching.
+4. Sequencer retriggering, voice replacement and overlapping samples.
+
+Keep all findings under the existing PB-008 issue.
+
+Do not assume that the clicks in the listening examples necessarily originate from the same mechanism as the product defect.
+
+## 2. Natural sample termination
+
+Investigate whether termination clicks are caused by:
+
+- Non-zero final sample values.
+- Premature voice termination.
+- Resampler state being discarded.
+- Output filter state being discarded.
+- Envelope termination.
+- Sample interpolation at the final frame.
+- Artificial boundaries in the listening test files.
+
+Compare samples that naturally decay to zero against samples that end at a non-zero amplitude.
+
+Determine whether short release envelopes or smoothing immediately before natural termination are appropriate.
+
+Avoid altering samples that already terminate cleanly.
+
+## 3. Anti-click algorithm evaluation
+
+Progress raised-cosine outgoing release envelopes as the preferred candidate, subject to further validation.
+
+Compare the following release durations:
+
+- Original hard-cut behaviour.
+- 0.1 ms.
+- 0.25 ms.
+- 0.5 ms.
+- 1 ms.
+- 2 ms.
+- 3 ms.
+- 5 ms.
+
+Compare linear and raised-cosine shapes where scientifically useful.
+
+Investigate 5 ms as a candidate for audition termination where no incoming voice follows.
+
+For sequencer retriggering, determine the shortest effective release duration rather than automatically selecting 2 ms.
+
+The following requirements are mandatory:
+
+- Preserve the incoming sample's original attack.
+- Preserve exact note timing.
+- No blanket incoming fade-in.
+- No automatic normalisation.
+- No limiting to conceal overlap peaks.
+- No unnecessary latency.
+- No memory allocation on the audio thread.
+- No blocking locks on the audio thread.
+- Bounded and predictable processing costs.
+
+Investigate repeated interruptions of outgoing release tails.
+
+A single tail slot that discards an existing sounding tail is not acceptable if it reintroduces clicking.
+
+## 4. Improved listening test material
+
+Replace the rapidly repeating one-shot comparisons with practical musical examples that make the unwanted clicks clearly identifiable.
+
+Include:
+
+### A. Isolated sample termination
+- Sustained sub bass.
+- Samples with natural decays.
+- Samples ending away from zero.
+- Isolated one-shot samples with sufficient silence after playback.
+
+### B. Bass retriggering
+- Sustained sub bass interrupted by another note.
+- Different note pitches.
+- Different waveform phases.
+- Slowly spaced retriggers.
+- Overlapping bass notes.
+
+### C. Drum transients
+- Long-decay 808 and 909 kicks.
+- Acoustic kicks and snares.
+- Percussion with sharp transients.
+- Repeated drum hits.
+- Rapid drum rolls.
+
+### D. Jungle and Drum & Bass
+- Amen-style chopped breakbeats at 170 BPM.
+- Overlapping breakbeat chops.
+- Retriggered break slices.
+- Breaks containing sustained cymbal tails.
+- Realistic Jungle and Drum & Bass sequencing.
+
+### E. Audition
+- Slow keyboard audition.
+- Keyboard note release.
+- Rapid keyboard retriggering.
+- Sample browser stopping.
+- Sample browser switching.
+
+Use appropriately licensed real samples where available. Clearly identify any synthetic substitutes.
+
+## 5. Listening comparison delivery
+
+Produce separate, clearly labelled WAV files for the following listening candidates:
+
+- Original hard-cut behaviour.
+- 0.5 ms raised-cosine release.
+- 1 ms raised-cosine release.
+- 2 ms raised-cosine release.
+- 3 ms raised-cosine release.
+- 5 ms raised-cosine release.
+
+Each comparison should last approximately 10–15 seconds where appropriate.
+
+Allow sufficient silence between isolated playback events.
+
+Include a blind A/B comparison with a separate answer key.
+
+Use identical source material, gain settings and note timing across every comparison.
+
+Do not normalise each rendered file independently.
+
+Provide:
+
+- Clear filenames.
+- Playback instructions.
+- Fade duration labels.
+- Timestamps for combined recordings.
+- A short explanation of what the owner should listen for.
+
+The previous GitHub listening links returned 404 errors.
+
+Verify that the replacement audio files actually exist at the supplied download locations and are accessible to the owner.
+
+Reuse existing audio renders where appropriate rather than repeating expensive experiments unnecessarily.
+
+## 6. Measurement and acceptance criteria
+
+Measure:
+
+- Termination discontinuities.
+- High-frequency energy above 2 kHz and 5 kHz.
+- Peak overlap increase.
+- RMS level changes.
+- Incoming transient preservation.
+- Sample-accurate note timing.
+- Release-tail interruptions.
+- Rapid retrigger behaviour.
+- Audio processing costs.
+- Clipping risk.
+- Live versus offline render consistency.
+
+The previous absolute -40 dB waveform-step criterion is not accepted as a universal threshold.
+
+Evaluate the proposed relative waveform-step and high-frequency energy criteria against representative musical material.
+
+Do not establish binding acceptance thresholds until the relationship between measurements and audible clicking has been validated.
+
+Compare actual Twisted Tracker test-only implementations against DSP-Lab's reconstructed release envelopes.
+
+Where available, compare with equivalent Ableton Simpler playback using identical samples and relevant settings.
+
+## 7. Playback model protection
+
+The desired outcome is clean modern sample playback while retaining the authentic character of heritage playback engines.
+
+Recommended candidates for review:
+
+| Playback mode | Proposed anti-click behaviour |
+|---|---|
+| CLEAN | Modern anti-click protection |
+| Keyboard audition | Anti-click protection across all models |
+| Sample browser | Anti-click protection across all models |
+| A500 | Optional sequencer protection |
+| A1200 | Optional sequencer protection |
+| A4000 | Optional sequencer protection |
+| S950 | Optional sequencer protection |
+| S1000 | Optional sequencer protection |
+
+Heritage sequencer protection must remain off by default unless explicitly approved.
+
+Existing heritage renders must remain bit-identical when protection is disabled.
+
+Do not remove intentional Amiga or Akai playback characteristics.
+
+Final defaults remain subject to independent review and owner approval.
+
+## 8. Amiga and OctaMED investigation
+
+Continue researching the original OctaMED eight-channel mixing architecture.
+
+Investigate:
+
+- Volume adjustment before or after software mixing.
+- Quantisation relative to volume.
+- Quantisation relative to stereo separation and panning.
+- Four-channel versus eight-channel operation.
+- Original software mixing sample rates.
+- Low-volume sample degradation.
+- The interaction between 8-BIT and 8CH GRIT.
+- Differences between Twisted Tracker and authentic Amiga behaviour.
+
+Obtain primary documentation or hardware measurement evidence wherever possible.
+
+Distinguish confirmed historical behaviour from secondary descriptions and engineering assumptions.
+
+Do not modify existing heritage algorithms or reference renders without approval.
+
+## 9. 808 and 909 drum engines
+
+Retain the existing 3 ms correction.
+
+Evaluate a 2 ms raised-cosine outgoing tail as a separate experiment against the existing correction.
+
+Investigate retriggering, rapid rolls and overlap peaks.
+
+Preserve intentional attack characteristics, tuning and drum synthesis behaviour.
+
+No production drum-engine changes at this stage.
+
+## 10. PF-007 per-step fade-out
+
+Coordinate with Twisted Tracker engineering regarding the proposed EFx and E3x commands.
+
+Review:
+
+- Millisecond-relative fades.
+- Tempo-relative fades.
+- Command mapping conflicts.
+- Existing tracker command compatibility.
+- Fade behaviour during retriggering.
+- Interaction with instrument envelopes.
+- Heritage playback compatibility.
+
+Keep creative per-step fade-out effects separate from automatic anti-click protection.
+
+Review the proposed specification before implementation.
+
+## 11. DSP-Lab M2 development
+
+Continue the existing M2 development programme.
+
+### M2.2
+Prepare baseline Revision 2 for formal owner acceptance.
+
+### M2.3
+Continue independent review preparation for resolution-cell labels and conditional spectral aggregates.
+
+Retain Revision 1 as the default until approval.
+
+### M2.4
+Retain the existing AC-RS-7 acceptance criterion.
+
+Investigate the limited statistical power of the candidate trusted-detection gate.
+
+Resolve outstanding scientific review questions before the binding experiment.
+
+### M2.5
+Retain the revised standardised-error method as a candidate pending independent review.
+
+Do not launch the estimated 11.6-hour binding experiment yet.
+
+Prepare the final review package and investigate safe parallel execution without compromising statistical validity or reproducibility.
+
+### M2.6
+Continue the existing reference-library validation and acceptance work.
+
+Preserve failed experiments, historical evidence, reserved binding roots and existing acceptance criteria.
+
+## 12. Computing and integration
+
+Coordinate native product measurements with the next scheduled Twisted Tracker build.
+
+Include the existing DSP-Lab product test drivers and the outgoing release test-only implementation where authorised.
+
+Do not trigger redundant product builds.
+
+Avoid unnecessary GitHub Actions runs.
+
+Reuse existing build infrastructure.
+
+Do not introduce new infrastructure, repositories, dependencies or workflows unless necessary and approved.
+
+Do not interfere with the owner's music production environment.
+
+## 13. Engineering governance
+
+Claude remains the software implementation engineer.
+
+ChatGPT remains the independent engineering authority and technical reviewer.
+
+The owner retains final approval.
+
+No production DSP changes are authorised by this instruction.
+
+No heritage baseline changes are authorised.
+
+No unapproved experimental algorithm may become a production default.
+
+Report at the next meaningful checkpoint, including:
+
+- Engineering findings.
+- Confirmed and unconfirmed defects.
+- Listening comparison files and verified links.
+- Numerical measurements.
+- Proposed release durations.
+- Actual implementation verification.
+- Regression results.
+- Outstanding scientific questions.
+- Remaining limitations.
+- Computing expenditure.
+- Decisions requiring owner approval.
+
+The primary objective is to eliminate unwanted sample clicking without sacrificing drum punch, bass definition, tracker timing or authentic heritage playback characteristics.
