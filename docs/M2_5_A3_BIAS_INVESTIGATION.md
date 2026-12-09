@@ -287,10 +287,10 @@ made it, because it would implement a decision that has not been taken.
   22 400 s = **6.2 h per phase**. Realistic figure: 2.5 h per phase on a free core, 1.3 h with `--jobs 2` on two
   free cores, and up to 6 h per phase if the machine is shared as it was today. Two phases: 5 h to 12 h with one
   worker. The integration authority should run it on an otherwise idle machine with `--jobs 2`.
-- **Speed-up: none delivered.** 99 % of a tanh or clip capture is spent in `analysis/lines.measure` (called by
+- **Speed-up: none delivered.** 95 % of a tanh capture (profile) is spent in `analysis/lines.measure` (called by
   `measure_harmonics` for the fundamental and the line record), and about 80 % of that is work that depends only
   on (N, the line frequencies, the weighting): the design matrix, its QR factorisation, the covariance structure
-  and the 465 to 820 pairwise canonical correlations. Caching those per plan would make the path about five times
+  and the 496 (K = 31) or 861 (K = 41) pairwise canonical correlations. Caching those per plan would make the path about five times
   faster and can be bit-identical, but it is a change inside `analysis/lines.py`, which this task may not edit;
   reproducing that arithmetic in another module, or patching the module at run time, would bypass a protected
   file, so I did not do it. Nothing under `src/` and nothing in the harness was changed, so no bit-identity proof
