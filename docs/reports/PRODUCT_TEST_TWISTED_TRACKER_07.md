@@ -228,7 +228,46 @@ at a note:
 
 ## 5. Processing cost (TASK.md section 4)
 
-COST_SECTION
+`pb008_r13_tail_cost.py`, part 4. Each configuration renders 10 s of audio through the whole engine (CLEAN, a looped
+sub on every playing track). Configurations are interleaved and repeated 5 times. The table gives the median
+CPU time (user + system of the render process) against the same render with the study off.
+
+The machine is a shared 2-CPU cloud container. Another workstream was computing throughout: load average 2.2 to 2.5,
+`nproc` 2. **Treat these as indicative figures, not definitive.** The candidate with the study off differs from today
+with it off by -4 to +2 %, which is the noise of the measurement; the two are bit-identical.
+
+| Case | Study off, CPU s per 10 s | Today, study on | Candidate, study on | Candidate, study off |
+|---|---|---|---|---|
+| Study on, no tail sounding (8 tracks, no retrigger) | 0.338 | +6.3 % | -3.8 % | +1.8 % |
+| The same, 16-sample blocks | 0.364 | +7.0 % | -3.3 % | -2.5 % |
+| One track retriggering every line, 2 ms (anti-click use) | 0.118 | +19.1 % | +1.6 % | +1.0 % |
+| 16 tracks retriggering every line, 2 ms | 0.564 | +6.1 % | +0.7 % | -0.8 % |
+| 16 tracks, a note every 9.8 ms, 5 ms | 0.619 | +52.0 % | +55.0 % | -2.5 % |
+| One tail sounding most of the time (100 ms) | 0.122 | +43.7 % | +28.9 % | +0.1 % |
+| About eight tails sounding (100 ms, 8 tracks) | 0.332 | +83.0 % | +79.9 % | -0.8 % |
+| About sixteen tails sounding (100 ms, 16 tracks) | 0.574 | +90.5 % | +94.0 % | -0.0 % |
+| Eight tails, 96 kHz | 0.521 | +91.3 % | +85.2 % | +0.3 % |
+| Eight tails, 192 kHz | 0.891 | +97.4 % | +88.6 % | -1.0 % |
+| Eight tails, 16-sample blocks | 0.394 | +71.1 % | +68.5 % | -3.7 % |
+
+- **Idle overhead: removed.**
+  - Today, with the study on and nothing sounding, the engine takes 6 to 9 % longer (here; 14 to 15 % on round 12's
+    jungle set), from the loop over all 40 tail slots.
+  - The candidate is within the noise of the study being off (-4 to 0 %).
+- **Anti-click use** (2 ms tails at each line):
+  - today +6 to +19 %;
+  - candidate +1 to +5 %.
+- **Many tails sounding:**
+  - The cost is the tails themselves. Each sounding tail renders like a playing voice, so eight to sixteen sounding tails
+    add 70 to 95 % either way.
+  - The candidate is 3 to 10 % cheaper at 96 and 192 kHz and with 16-sample blocks, and no worse elsewhere beyond the
+    noise.
+- **Worst case is bounded:**
+  - at most 40 tails and 24 take-over fades, so 64 extra voices;
+  - each take-over fade lasts 1 ms;
+  - there is no allocation, no lock, and no work when the study is off.
+- **Not measured here:** native macOS ARM64 and Windows x64 builds, and the product's own real-time thread under a host.
+  These are for the product's next scheduled build.
 
 ## 6. 808 and 909: 2 ms raised cosine against the 3 ms correction (TASK.md section 8)
 
@@ -261,7 +300,17 @@ Paired per roll, candidate minus production (median, range):
 
 - The bass-energy measure moves by up to +11 dB only on rim shots, which have almost no energy below 150 Hz.
 
-TUNING_SECTION
+**Tuning and tone extremes** (the same 100 rolls with every drum's Tune at -12 and +12, and Tone at 100; candidate
+minus production, paired):
+
+| Setting | Peak, worst (production / candidate) | Paired median | HF burst, worst (production / candidate) | Paired median |
+|---|---|---|---|---|
+| Tune -12 | 4.56 / 4.26 dB | -0.01 dB | 3.97 / 1.62 dB | -0.29 dB |
+| Tune +12 | 4.80 / 5.10 dB | 0.00 dB | 3.18 / 3.04 dB | -0.05 dB |
+| Tone 100 | 4.76 / 4.51 dB | -0.11 dB | 2.75 / 2.52 dB | -0.02 dB |
+
+- Step over onset and attack correlation agree within 0.3 and 0.05 at every setting.
+- Long decay is in every set above. Single hits are unchanged by construction: the tail acts only on a re-hit.
 
 **Conclusion:** the 2 ms raised-cosine tail is not measurably better or worse than the 3 ms linear correction. Keep the
 3 ms correction, as the instruction says. No drum change. CPU: one cosine per fading tail sample at the synth's internal
