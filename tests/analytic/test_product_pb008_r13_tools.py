@@ -70,3 +70,42 @@ def test_r13_06_onsets_find_a_click_train():
     on = R.onsets(x)
     assert len(on) == len(starts)
     assert all(abs(a - b) <= 48 for a, b in zip(on, starts))
+
+
+# ---- end-of-sample guard study (pb008_r13_termination.py) ----
+import pb008_r13_termination as T  # noqa: E402
+
+
+def test_r13_07_guard_frames_follow_output_time():
+    """LAB-PB008-R13-07: an output-time guard of G ms covers G*48*2^(semitones/12) frames; a source guard G*48 at
+    every pitch (exact integers)."""
+    for note, inc in ((13, 0.25), (25, 0.5), (37, 1.0), (49, 2.0), (61, 4.0)):
+        assert T.guard_frames("output", 2.0, note) == int(round(96 * inc))
+        assert T.guard_frames("source", 2.0, note) == 96
+
+
+def test_r13_08_guard_copy_is_non_destructive_and_touches_only_the_end():
+    """LAB-PB008-R13-08: the guarded copy differs from the data only in the last n played frames (the first n when
+    reversed), falls with the raised cosine, and the original array is unchanged."""
+    x = np.linspace(-0.5, 0.5, 1000); keep = x.copy()
+    y = T.apply_guard(x, (100, 900), False, 50)
+    assert np.array_equal(x, keep)
+    assert np.array_equal(y[:850], x[:850]) and np.array_equal(y[900:], x[900:])
+    assert np.allclose(y[850:900], x[850:900] * T.rc_fade(50), atol=0)
+    z = T.apply_guard(x, (100, 900), True, 50)
+    assert np.array_equal(z[150:], x[150:]) and np.allclose(z[100:150], x[100:150] * T.rc_fade(50)[::-1], atol=0)
+
+
+def test_r13_09_edge_condition_leaves_decayed_and_gentle_endings_alone():
+    """LAB-PB008-R13-09: 'edge' fires on a crest ending and on a zero ending with a steep slope (1 kHz at 0.5), not on
+    a 55 Hz sine ending at zero nor on a sound that has died away; 'last' misses the steep zero ending."""
+    k = np.arange(4800) - 4799
+    crest = 0.5 * np.cos(2 * np.pi * 55 * k / 48000)
+    steep = 0.5 * np.cos(2 * np.pi * 1000 * k / 48000 - np.pi / 2)
+    gentle = 0.5 * np.cos(2 * np.pi * 55 * k / 48000 - np.pi / 2)
+    decayed = 0.5 * np.exp(-np.arange(4800) / 300.0) * np.sin(np.arange(4800) * 0.3)
+    c = {n: T.conditions(v, (0, v.size), False, 96) for n, v in
+         (("crest", crest), ("steep", steep), ("gentle", gentle), ("decayed", decayed))}
+    assert c["crest"]["edge"] and c["steep"]["edge"]
+    assert not c["gentle"]["edge"] and not c["decayed"]["edge"]
+    assert not c["steep"]["last"]

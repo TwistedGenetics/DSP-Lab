@@ -1,16 +1,18 @@
 // DSP-Lab driver (outside the product repository; the product is read only): renders scenarios through the
 // production Player. A scenario file gives instruments (raw 16-bit mono files) and renders, each a list of events:
-//   inst <k> <file.s16> <rate>
+//   inst <k> <file.s16> <rate> [start=<n>] [end=<n>] [loop=<start>:<length>] [ping=1]   (round 13: START/END, loop, ping-pong)
 //   render <name> <model> <eight> <grit> <env> <tempo> <speed> <tracks> <seconds> <event>...
 //     model: A500 A1200 A4000 CLEAN S950 S1000;  eight / grit: -1 default, 0 off, 1 on;  env: 0/1 (volume envelope of
 //     every instrument: attack 0.001 s is NOT set - the product's defaults are used: 5 ms attack, 0.2 s release)
 //     events:  p:<line>:<track>:<instr>:<vol>   pattern note C-3 (vol 0..64 by command C; -1 none)
 //              P:<line>:<track>:<instr>:<pan>   pattern note; the instrument's own pan is used (0..255, Amiga layout off)
 //              p:...:<vol>:<note>               the same with a note number (37 = C-3, as recorded)
+//              q:<line>:<track>:<instr>:<cmd>:<param hex>:<note>  pattern note with one command (cmd: 0-9, A-Z; round 13)
 //              x:<line>:<track>                 note off
 //              j:<sample>:<note>:<instr>[:<velocity 1..127>]  key down      o:<sample>:<note>   key up
 //              a:<sample>                       all keys off  s:<sample>          stop
 // Key and stop events are applied at their exact sample (the render is chunked there). Output: 32-bit float stereo WAV, and an index line.
+// Round 13: TT_ZOH=0 turns STEPPED off (linear interpolation) for the Paula models.
 #include "engine/Player.h"
 #include "engine/BuiltinSynths.h"
 #include "engine/Song.h"
@@ -45,6 +47,8 @@ int main (int argc, char** argv)
     const int sr = argc > 3 ? std::atoi (argv[3]) : 48000;
     std::ifstream in (argv[1]); std::string line;
     std::map<int, std::pair<std::vector<int16_t>, double>> insts;
+    struct InstOpt { int start = 0, end = 0, loopStart = 0, loopLength = 0; bool ping = false; };
+    std::map<int, InstOpt> instOpts;
     FILE* idx = std::fopen ((dir + "/index.tsv").c_str(), "w");
     const std::map<std::string, PaulaOptions::Model> models = { { "A500", PaulaOptions::Model::A500 }, { "A1200", PaulaOptions::Model::A1200 },
         { "A4000", PaulaOptions::Model::A4000 }, { "CLEAN", PaulaOptions::Model::Clean }, { "S950", PaulaOptions::Model::S950 }, { "S1000", PaulaOptions::Model::S1000 } };
@@ -57,16 +61,36 @@ int main (int argc, char** argv)
             std::ifstream f (path, std::ios::binary); std::vector<char> raw ((std::istreambuf_iterator<char> (f)), std::istreambuf_iterator<char>());
             std::vector<int16_t> d (raw.size() / 2); std::memcpy (d.data(), raw.data(), d.size() * 2);
             insts[k] = { d, rate };
+            InstOpt o; std::string kv;
+            while (ss >> kv)
+            {
+                if (kv.rfind ("start=", 0) == 0) o.start = std::atoi (kv.c_str() + 6);
+                else if (kv.rfind ("end=", 0) == 0) o.end = std::atoi (kv.c_str() + 4);
+                else if (kv.rfind ("loop=", 0) == 0) std::sscanf (kv.c_str() + 5, "%d:%d", &o.loopStart, &o.loopLength);
+                else if (kv == "ping=1") o.ping = true;
+            }
+            instOpts[k] = o;
         }
         if (w != "render") continue;
         std::string name, model; int eight, grit, env, tempo, speed, tracks; double seconds;
         ss >> name >> model >> eight >> grit >> env >> tempo >> speed >> tracks >> seconds;
         std::vector<Ev> evs; std::string e;
-        while (ss >> e) { Ev v { e[0], 0, 0, 0, -1, 37 }; std::sscanf (e.c_str() + 2, "%ld:%ld:%ld:%ld:%ld", &v.a, &v.b, &v.c, &v.d, &v.e); evs.push_back (v); }
+        struct Q { long line, track, instr; char cmd; unsigned long param; long note; };
+        std::vector<Q> qs;
+        while (ss >> e)
+        {
+            if (e[0] == 'q') { Q q { 0, 0, 0, '0', 0, 37 }; std::sscanf (e.c_str() + 2, "%ld:%ld:%ld:%c:%lx:%ld", &q.line, &q.track, &q.instr, &q.cmd, &q.param, &q.note); qs.push_back (q); continue; }
+            Ev v { e[0], 0, 0, 0, -1, 37 }; std::sscanf (e.c_str() + 2, "%ld:%ld:%ld:%ld:%ld", &v.a, &v.b, &v.c, &v.d, &v.e); evs.push_back (v);
+        }
         Song s; s.tempo = tempo; s.speed = speed; s.sequence = { 0 }; s.numTracks = tracks; s.blocks[0].lines = std::getenv ("TT_LINES") ? std::atoi (std::getenv ("TT_LINES")) : 64;   // (the block loops after its lines)
         for (auto& [k, d] : insts)
         {
             auto& I = s.instruments[(size_t) (k - 1)]; I.data = d.first; I.volume = 64; I.rate = d.second; I.volEnv.on = env != 0;
+            if (auto it = instOpts.find (k); it != instOpts.end())
+            {
+                I.playStart = it->second.start; I.playEnd = it->second.end;
+                I.loopStart = it->second.loopStart; I.loopLength = it->second.loopLength; I.pingPong = it->second.ping;
+            }
         }
         bool plays = false;
         for (auto& v : evs) if (v.k == 'x') { Cell c {}; c.note = kNoteOff; s.blocks[0].at ((int) v.a, (int) v.b) = c; }
@@ -78,10 +102,17 @@ int main (int argc, char** argv)
                 s.blocks[0].at ((int) v.a, (int) v.b) = c; plays = true;
                 if (v.k == 'P') { auto& I = s.instruments[(size_t) (v.c - 1)]; I.amigaPan = false; I.pan = (int) v.d; }
             }
+        for (auto& q : qs)
+        {
+            Cell c {}; c.note = (uint8_t) q.note; c.instr = (uint8_t) q.instr;
+            c.cmd = (uint8_t) (q.cmd >= 'A' ? cmdLetter (q.cmd) : q.cmd - '0'); c.param = (uint8_t) q.param;
+            s.blocks[0].at ((int) q.line, (int) q.track) = c; plays = true;
+        }
         auto held = std::make_unique<Player>(); Player& p = *held;
         p.options = PaulaOptions {}; p.options.model = models.at (model); p.options.stereoSep = std::getenv ("TT_SEP") ? (float) std::atof (std::getenv ("TT_SEP")) : 0.0f;   // (0: both sides the same)
         if (eight >= 0) p.options.eightBit = eight != 0;
         if (grit >= 0) p.options.crunch8ch = grit != 0;
+        if (const char* z = std::getenv ("TT_ZOH")) p.options.zeroOrderHold = std::atoi (z) != 0;
         p.setSampleRate (sr);
 #ifdef HAVE_TAILSTUDY
         // (the product's own test-only release tail, b3.1/checkpoint-3 onward: TT_TAIL="<ms>,<0 linear | 1 raised cosine>")
