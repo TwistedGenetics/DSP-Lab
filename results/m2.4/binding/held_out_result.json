@@ -1,0 +1,219 @@
+{
+ "calibration_file": "calibration_run_001.json",
+ "command": "scripts/m2_4/binding_evaluation.py --binding",
+ "configuration": {
+  "sha256": "de1e0b0666fd5c41da50f8313ae20f0129832d14c1280aab749026dbfd0a9961",
+  "version": "8.0.0"
+ },
+ "environment": {
+  "implementation": "CPython",
+  "numpy": "2.5.3",
+  "platform": "Linux-6.18.44-fc-v1401-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "scipy": "1.18.1"
+ },
+ "evidence": true,
+ "freeze_commit": "1c47cc7f5c08d22097d14b9c32768c0f196178ad",
+ "labels": {
+  "detection": "DSP-LAB M2.4 held-out detection 1c47cc7f5c08d22097d14b9c32768c0f196178ad",
+  "line-coverage": "DSP-LAB M2.4 held-out line-coverage 1c47cc7f5c08d22097d14b9c32768c0f196178ad"
+ },
+ "manifest_file": "held_out_manifest.txt",
+ "manifest_sha256": "7eef807ad60b7a97db35ee1df10d1519a5980ae455deeac944cd46a34f06fc2e",
+ "mode": "binding",
+ "n_trials": 2000,
+ "outcomes": {
+  "AC-RS-10": "UNEVALUATED",
+  "AC-RS-7": "UNEVALUATED",
+  "AC-RS-8": "UNEVALUATED (partial)",
+  "AC-RS-8 statements evaluated": {
+   "detection-12dB": "PASS",
+   "detection-15dB": "PASS",
+   "detection-6dB": "PASS",
+   "detection-9dB": "PASS",
+   "line-coverage": "PASS"
+  },
+  "AC-RS-8 statements not evaluated": [
+   "latency coverage",
+   "ripple coverage"
+  ],
+  "rule": "a partly runnable criterion is never PASS; a failed evaluated statement stands as FAIL"
+ },
+ "phase": "held_out",
+ "pre_registered_size": true,
+ "roots": {
+  "detection": 3958204183917590571,
+  "line-coverage": 2268640866455463336
+ },
+ "run_commit": "6d68b1a4d9417ea187672523538b9d0f5c172e36",
+ "runnable_table": {
+  "AC-RS-1": {
+   "class": "runnable",
+   "reason": "binding CI on three platforms (not this harness)"
+  },
+  "AC-RS-10": {
+   "class": "not runnable",
+   "reason": "no resampling entries of profiles P1 to P4, no evaluation layer for M2.4"
+  },
+  "AC-RS-11": {
+   "class": "partly",
+   "reason": "mutants of code that does not exist cannot be exposed"
+  },
+  "AC-RS-12": {
+   "class": "runnable",
+   "reason": "full suite and evidence hashes (integration authority, CI)"
+  },
+  "AC-RS-13": {
+   "class": "runnable",
+   "reason": "stimuli are regenerated from the roots, not archived; one SHA-256 per array"
+  },
+  "AC-RS-14": {
+   "class": "runnable",
+   "reason": "timings of the M2.4 test files"
+  },
+  "AC-RS-2": {
+   "class": "partly",
+   "reason": "LAB-RS-013, 014 need interface 2.7; LAB-RS-005 at full size exceeds max_lines; no route-A consistency function"
+  },
+  "AC-RS-3": {
+   "class": "runnable",
+   "reason": "LAB-RS-013 excepted (interface 2.7)"
+  },
+  "AC-RS-4": {
+   "class": "runnable",
+   "reason": ""
+  },
+  "AC-RS-5": {
+   "class": "partly",
+   "reason": "LAB-RS-012 with D changing every sample (interface 2.7); nu = 1e-6 and 1e-3 off any practical grid; latency in noise has no production interval"
+  },
+  "AC-RS-6": {
+   "class": "partly",
+   "reason": "N10: its named status needs interface 2.7 (10 of 11)"
+  },
+  "AC-RS-7": {
+   "class": "not runnable",
+   "reason": "the M2.4 gate (plan R5.9) does not exist: 'trusted' report is undefined"
+  },
+  "AC-RS-8": {
+   "class": "partly",
+   "reason": "5 of 7 statements; latency coverage and ripple coverage have no production interval"
+  },
+  "AC-RS-9": {
+   "class": "runnable",
+   "reason": ""
+  }
+ },
+ "seconds": 215.7837811669997,
+ "statements": [
+  {
+   "arrays_sha256_chain": "6052941b3f8033850191536bc14874329306c77ca0871094969f38409d729f41",
+   "band": [
+    1874,
+    1924
+   ],
+   "by_product_captures_with_unplanned_anomaly_report": 23,
+   "by_product_note": "reported, not judged; not AC-RS-7 (R4-3)",
+   "captures_with_model_check_flag": 2,
+   "count": 1896,
+   "measurement_errors": {},
+   "n_trials": 2000,
+   "records_without_nu_1000": 0,
+   "root": 2268640866455463336,
+   "seconds": 58.13323328200022,
+   "statement": "line-coverage",
+   "verdict": "PASS"
+  },
+  {
+   "arrays_sha256_chain": "4af7148d70bc8753622259edd61848bda0549d23b33ceabc7df66486cd9bc984",
+   "band": [
+    394,
+    517
+   ],
+   "by_product_captures_with_unplanned_anomaly_report": 15,
+   "by_product_note": "reported, not judged; not AC-RS-7 (R4-3)",
+   "captures_with_model_check_flag": 4,
+   "count": 442,
+   "decision_cross_check_disagreements": 0,
+   "measurement_errors": {},
+   "n_trials": 2000,
+   "records_without_nu_1000": 0,
+   "root": 3958204183917590571,
+   "seconds": 39.694850714000495,
+   "snr_db": 6,
+   "snr_realised": 3.9810717055349714,
+   "statement": "detection-6dB",
+   "verdict": "PASS"
+  },
+  {
+   "arrays_sha256_chain": "7d8fcc601e7e5b45a03daf1868f0c71e3116fa3a73cfb4b3578f75793afea9dd",
+   "band": [
+    1230,
+    1371
+   ],
+   "by_product_captures_with_unplanned_anomaly_report": 17,
+   "by_product_note": "reported, not judged; not AC-RS-7 (R4-3)",
+   "captures_with_model_check_flag": 3,
+   "count": 1300,
+   "decision_cross_check_disagreements": 0,
+   "measurement_errors": {},
+   "n_trials": 2000,
+   "records_without_nu_1000": 0,
+   "root": 3958204183917590571,
+   "seconds": 39.109931758999664,
+   "snr_db": 9,
+   "snr_realised": 7.9432823472428105,
+   "statement": "detection-9dB",
+   "verdict": "PASS"
+  },
+  {
+   "arrays_sha256_chain": "3e142086cbdc7501131d8f62e34d924aa6498ac4153b5016d044a55bd44d06df",
+   "band": [
+    1932,
+    1975
+   ],
+   "by_product_captures_with_unplanned_anomaly_report": 16,
+   "by_product_note": "reported, not judged; not AC-RS-7 (R4-3)",
+   "captures_with_model_check_flag": 3,
+   "count": 1953,
+   "decision_cross_check_disagreements": 0,
+   "measurement_errors": {},
+   "n_trials": 2000,
+   "records_without_nu_1000": 0,
+   "root": 3958204183917590571,
+   "seconds": 39.49937468799908,
+   "snr_db": 12,
+   "snr_realised": 15.848931924611131,
+   "statement": "detection-12dB",
+   "verdict": "PASS"
+  },
+  {
+   "arrays_sha256_chain": "06bdefaf99fb2ff27d3ea73912d346d80725ae80a498677e60f8ca9f96af2da1",
+   "band": [
+    1999,
+    2000
+   ],
+   "by_product_captures_with_unplanned_anomaly_report": 19,
+   "by_product_note": "reported, not judged; not AC-RS-7 (R4-3)",
+   "captures_with_model_check_flag": 6,
+   "count": 2000,
+   "decision_cross_check_disagreements": 0,
+   "measurement_errors": {},
+   "n_trials": 2000,
+   "records_without_nu_1000": 0,
+   "root": 3958204183917590571,
+   "seconds": 39.265220190000036,
+   "snr_db": 15,
+   "snr_realised": 31.622776601683782,
+   "statement": "detection-15dB",
+   "verdict": "PASS"
+  }
+ ],
+ "total_seconds": 442.9233100450001,
+ "unevaluated_statements": {
+  "AC-RS-7 (six negative-control families)": "not runnable: gate missing (R4-3); root 837007940343446286 unused",
+  "AC-RS-8 latency coverage": "not runnable: latency has no noise interval; root 4394108686856909906 unused",
+  "AC-RS-8 ripple coverage": "not runnable: no ripple interval in production; root 8456843351981038264 unused"
+ },
+ "written_utc": "2026-12-09T02:16:25Z"
+}
