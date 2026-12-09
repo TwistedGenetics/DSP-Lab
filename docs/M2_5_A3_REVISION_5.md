@@ -278,3 +278,77 @@ section, SHA-256 in section 6, committed at 448cafc; harness at 9a9ab86) before 
 - **Harness.** `scripts/m2_5/binding_evaluation.py`: `cross_standardised`, `a3_bias_statistics`; A3(b) judged on
   `t_cross`; `t`, `mean_standardised_error`, `sd_standardised_error` reported. The draws are unchanged (same
   streams, same order). Nothing under `src/` changed. No freeze record exists; the harness is frozen after review.
+
+## 7. Result of E-A3R5 (run once; recorded as it came)
+
+`results/m2.5/a3_revision5/E-A3R5_3256987080092290939.json`, clean tree 527071c, 867 s (14.5 min; the pilot on root
+1187236936843757767 predicted 15.1 min, below the 16-minute amendment limit, so the sizes of section 5 were used
+unchanged). Replica equal to production, as floats, in all four numbers on all 2800 captures measured by both; no
+analyser error; 660 000 captures, 330 blocks of 2000.
+
+**Outcome by the pre-registered rule: VALIDATED: 70 of 70 checks hold.**
+
+| Cell | pooled z₀ (R4-5 e) | pooled z× | blocks with \|t×\| > 3.2 / > 1.96 | mean of block t× (sd) | blocks with \|t\| of R4-5 > 3.2 (mean t; expected) |
+|---|---|---|---|---|---|
+| P-a3, 2¹⁴, SNR 0.1 (150) | **−16.3** | −1.47 | 0 / 6 | −0.117 (1.018) | 4 (−1.33; −1.21) |
+| tanh, 2¹⁴, SNR 0.1 (75) | **−10.0** | +0.37 | 0 / 4 | +0.042 (1.016) | 1 (−1.15; −1.20) |
+| clip, 2¹⁴, SNR 10 (75) | (−0.97) | +0.07 | 0 / 2 | +0.006 (0.980) | 0 (−0.11; −0.12) |
+| P-a3, 2¹⁶, SNR 0.1 (30) | (−3.4) | −0.10 | 0 / 1 | −0.016 (0.940) | 0 (−0.62; −0.61) |
+
+Planted misstatement of the standard error (interval P̂_h ± z·c·SE), observed against stated:
+
+| Cell | coverage ×0.90 | ×0.95 | ×1 | ×1.05 | ×1.10 | A3(a) rejects ×0.90 | ×0.95 | ×1 | ×1.05 | ×1.10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.9214 / 0.9217 | 0.9364 / 0.9368 | 0.9493 / 0.9494 | 0.9597 / 0.9599 | 0.9682 / 0.9684 | 148/150 (0.987) | 56 (0.373 / 0.346) | 0 (0.003) | 27 (0.180 / 0.158) | 123 (0.820 / 0.854) |
+| 1 | 0.9215 / 0.9217 | 0.9361 / 0.9368 | 0.9490 / 0.9495 | 0.9592 / 0.9599 | 0.9680 / 0.9684 | 75/75 (0.987) | 28 (0.373 / 0.345) | 0 | 9 (0.120 / 0.159) | 61 (0.813 / 0.854) |
+| 2 | 0.9228 / 0.9223 | 0.9377 / 0.9375 | 0.9502 / 0.9501 | 0.9606 / 0.9604 | 0.9688 / 0.9689 | 75/75 (0.983) | 19 (0.253 / 0.305) | 0 | 16 (0.213 / 0.193) | 66 (0.880 / 0.885) |
+| 3 | 0.9204 / 0.9221 | 0.9356 / 0.9373 | 0.9493 / 0.9499 | 0.9597 / 0.9603 | 0.9688 / 0.9688 | 30/30 (0.984) | 13 (0.433 / 0.318) | 0 | 2 (0.067 / 0.182) | 28 (0.933 / 0.877) |
+
+Planted estimator bias b·SE₀, blocks with |t×| > 3.2 (stated 0.168 / 0.561 / 0.898): cell 0: 25, 80, 129 of 150
+(0.167, 0.533, 0.860); cell 1: 11, 45, 66 of 75; cell 2: 12, 43, 68 of 75; cell 3: 5, 17, 27 of 30.
+
+What this shows, and its limits (as registered in section 5):
+
+1. Effect (ii) is in these captures (z₀ = −16.3 and −10.0; mean e −0.0298 and −0.0259 against the exact −0.0271 and
+   −0.0268) and is absent from t× (|z×| ≤ 1.47 in 660 000 captures; block means of t× within 1.4 standard errors of
+   0, block sd 0.94 to 1.02). On the same blocks the R4-5 statistic exceeded 3.2 in 5 of 225 SNR 0.1, N = 2¹⁴ blocks
+   (expected 5.2 from the exact model, 0.3 if it were centred); t× in 0 of 330 (expected 0.46).
+2. The stated coverage under a misstated SE holds to the third decimal in the two large cells, so the stated A3(a)
+   powers (a binomial consequence) are validated at that resolution; the observed block rejection rates agree
+   within their (wide) intervals. **A 5 % misstatement was detected in one family in 116 of 330 blocks (too small)
+   and 54 of 330 (too large); a 10 % one in 328 and 278 of 330.** That is the modest single-family power stated in
+   section 3, not a stronger one.
+3. t× changed by at most 1.4·10⁻¹⁵ under any c: A3(b) does not test the size of the SE, as stated.
+4. Descriptive, no rule: sd(e) per block 0.956 to 1.054; outside 0.951–1.052 in 2 of 330 conforming blocks, in
+   175 / 149 of 330 at c = 0.95 / 1.05 and in 330 / 328 at c = 0.90 / 1.10 (the dispersion rule of [open] 2 would
+   roughly double the single-family power at 5 %; the two conforming exceedances, 0.6 %, are above its nominal
+   0.14 %, which the reviewer should weigh: the fixed limits were rounded and sd(e) is 1.002, not 1, at SNR 0.1).
+5. Not shown: non-Gaussian or coloured noise; the A3(c) families; the block-level rate 0.0014 itself (330 blocks
+   cannot resolve it). Most captures went through the in-script replica, equal to production on the 2800
+   cross-checked ones.
+
+Honest notes. One run of the experiment; one pilot (timing and equality only). Before the pilot, the analysis
+function of the script was exercised once on 300 000 synthetic draws from the chi-square model of section 1.1 (no
+capture, generator seeded with the harness test root 4075218614699075053, cell-0 parameters) to check that it runs
+and yields 18 checks; its numbers are not used anywhere.
+
+## 8. Measured cost of one A3 phase unit (frozen code unchanged)
+
+`scripts/m2_5/a3_phase_timing.py` → `results/m2.5/a3_revision5/A3_phase_timing_3220195012613365584.json` (timing
+only, no statistic; label "DSP-LAB M2.5 A3 phase unit timing (throwaway, timing only, round 11)"). One phase unit =
+one capture of each of the 24 A3 families through the harness's `trial` (12 captures timed per N = 2¹⁴ family, 6
+per N = 2¹⁶ family). One worker; the 2 CPUs were shared (load average 2.7 before, 3.5 after).
+
+| | per unit | one phase (2000 units + gate + preparation) |
+|---|---|---|
+| mean of the timed captures | **10.4 s** | **5.8 h** |
+| median | 10.5 s | 5.9 h |
+| fastest capture of each family | 8.8 s | 4.9 h |
+| rehearsal 2 of round 9 (n = 100, less loaded machine) | 4.5 s | 2.5 h |
+
+The deterministic gate took 47 s. Of the 10.4 s, the six clip families take 5.7 s and the six tanh families 4.3 s;
+the two clip and tanh families at N = 2¹⁶ and SNR 0.1 alone take 3.2 s. Restated run time of the A3 binding
+experiment (two phases): **about 11.6 h with one worker on a machine loaded as today; 5 h is the figure for a free
+core (rehearsal), not reproduced today**; `--jobs 2` on two free cores halves the wall time. Revision 5 adds no
+measurable cost (one division per capture). The line-fit cache in `analysis/lines.py` (round-10 [open]) is the only
+way to shorten it and is not part of this revision.

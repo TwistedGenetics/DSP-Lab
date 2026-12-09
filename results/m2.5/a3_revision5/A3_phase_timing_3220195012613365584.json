@@ -1,0 +1,286 @@
+{
+ "content": "A3 phase unit timing (timing only; no statistic; not binding; never evidence)",
+ "label": "DSP-LAB M2.5 A3 phase unit timing (throwaway, timing only, round 11)",
+ "root": 3220195012613365584,
+ "root_used": true,
+ "git_head": "4aa5b542d334c4f842960fdc58526fa8d0274a11",
+ "tree_dirty": false,
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39"
+ },
+ "cpu_count": 2,
+ "load_average_before": [
+  2.65380859375,
+  3.53271484375,
+  2.87158203125
+ ],
+ "load_average_after": [
+  3.53662109375,
+  3.51611328125,
+  2.951171875
+ ],
+ "deterministic_gate_seconds": 46.908360184999765,
+ "deterministic_gate_all_pass": true,
+ "prepare_seconds_all_families": 0.7956188149992158,
+ "phase_unit_seconds": {
+  "mean": 10.415710520333278,
+  "median": 10.514943584500088,
+  "min": 8.812448298000163
+ },
+ "phase_seconds_one_worker_n2000": {
+  "mean": 20879.125019666553,
+  "median": 21077.591148000174,
+  "min": 17672.600575000324
+ },
+ "phase_hours_one_worker_n2000": {
+  "mean": 5.799756949907376,
+  "median": 5.8548864300000485,
+  "min": 4.9090557152778675
+ },
+ "note": "one worker, as loaded as the machine was (see the load averages); 'min' is the sum of the fastest capture of each family, the closest figure to an idle core; --jobs 2 on two free cores roughly halves the wall time",
+ "families": [
+  {
+   "name": "part=A3ab | device=P-a3 | snr=10.0 | n_samples=16384",
+   "captures_timed": 12,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.0013113009999869973,
+   "seconds_per_capture_mean": 0.008164225583338217,
+   "seconds_per_capture_median": 0.0060300589998405485,
+   "seconds_per_capture_min": 0.005791182999928424,
+   "seconds_per_capture_max": 0.019003754000095796
+  },
+  {
+   "name": "part=A3ab | device=P-a3 | snr=10.0 | n_samples=65536",
+   "captures_timed": 6,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.0044295590000729135,
+   "seconds_per_capture_mean": 0.03126265266663116,
+   "seconds_per_capture_median": 0.026098164999893925,
+   "seconds_per_capture_min": 0.025590760999875783,
+   "seconds_per_capture_max": 0.05286239999986719
+  },
+  {
+   "name": "part=A3ab | device=P-a3 | snr=1.0 | n_samples=16384",
+   "captures_timed": 12,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.0011749709997275204,
+   "seconds_per_capture_mean": 0.012832026416769319,
+   "seconds_per_capture_median": 0.013526020500194136,
+   "seconds_per_capture_min": 0.006079992000195489,
+   "seconds_per_capture_max": 0.018957056000090233
+  },
+  {
+   "name": "part=A3ab | device=P-a3 | snr=1.0 | n_samples=65536",
+   "captures_timed": 6,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.00841008299994428,
+   "seconds_per_capture_mean": 0.04322423466669534,
+   "seconds_per_capture_median": 0.04397720750012013,
+   "seconds_per_capture_min": 0.026359284999671218,
+   "seconds_per_capture_max": 0.06601111300005869
+  },
+  {
+   "name": "part=A3ab | device=P-a3 | snr=0.1 | n_samples=16384",
+   "captures_timed": 12,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.0014886809999552497,
+   "seconds_per_capture_mean": 0.011622053750026376,
+   "seconds_per_capture_median": 0.010518313499915166,
+   "seconds_per_capture_min": 0.006619623999995383,
+   "seconds_per_capture_max": 0.018962678000207234
+  },
+  {
+   "name": "part=A3ab | device=P-a3 | snr=0.1 | n_samples=65536",
+   "captures_timed": 6,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.00730861800002458,
+   "seconds_per_capture_mean": 0.05030025083336417,
+   "seconds_per_capture_median": 0.052939035000008516,
+   "seconds_per_capture_min": 0.03292765200012582,
+   "seconds_per_capture_max": 0.0652410380002948
+  },
+  {
+   "name": "part=A3ab | device=clip c=0.5 | snr=10.0 | n_samples=16384",
+   "captures_timed": 12,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.027520188999915263,
+   "seconds_per_capture_mean": 0.32141400133336145,
+   "seconds_per_capture_median": 0.3022399824999411,
+   "seconds_per_capture_min": 0.24997349499972188,
+   "seconds_per_capture_max": 0.4405333380000229
+  },
+  {
+   "name": "part=A3ab | device=clip c=0.5 | snr=10.0 | n_samples=65536",
+   "captures_timed": 6,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.08980636600017533,
+   "seconds_per_capture_mean": 1.4161272585000308,
+   "seconds_per_capture_median": 1.4127692200002002,
+   "seconds_per_capture_min": 1.20085526999992,
+   "seconds_per_capture_max": 1.60326824699996
+  },
+  {
+   "name": "part=A3ab | device=clip c=0.5 | snr=1.0 | n_samples=16384",
+   "captures_timed": 12,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.03493353100020613,
+   "seconds_per_capture_mean": 0.2949147712500538,
+   "seconds_per_capture_median": 0.2901443425000707,
+   "seconds_per_capture_min": 0.26198032900038015,
+   "seconds_per_capture_max": 0.3311798490003639
+  },
+  {
+   "name": "part=A3ab | device=clip c=0.5 | snr=1.0 | n_samples=65536",
+   "captures_timed": 6,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.10431734199983111,
+   "seconds_per_capture_mean": 1.2825306013333677,
+   "seconds_per_capture_median": 1.2685792865001986,
+   "seconds_per_capture_min": 1.2178197230000478,
+   "seconds_per_capture_max": 1.3791063650000979
+  },
+  {
+   "name": "part=A3ab | device=clip c=0.5 | snr=0.1 | n_samples=16384",
+   "captures_timed": 12,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.018041284999981144,
+   "seconds_per_capture_mean": 0.3744812041666137,
+   "seconds_per_capture_median": 0.41053770000007717,
+   "seconds_per_capture_min": 0.23710757299977558,
+   "seconds_per_capture_max": 0.4971361599996271
+  },
+  {
+   "name": "part=A3ab | device=clip c=0.5 | snr=0.1 | n_samples=65536",
+   "captures_timed": 6,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.14389098400033618,
+   "seconds_per_capture_mean": 1.983933044500039,
+   "seconds_per_capture_median": 2.072705093999957,
+   "seconds_per_capture_min": 1.5183308740001848,
+   "seconds_per_capture_max": 2.1211985009999808
+  },
+  {
+   "name": "part=A3ab | device=tanh dA=2 | snr=10.0 | n_samples=16384",
+   "captures_timed": 12,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.022510256999794365,
+   "seconds_per_capture_mean": 0.1871636425833382,
+   "seconds_per_capture_median": 0.18791845600003398,
+   "seconds_per_capture_min": 0.14152917600040382,
+   "seconds_per_capture_max": 0.25540736199991443
+  },
+  {
+   "name": "part=A3ab | device=tanh dA=2 | snr=10.0 | n_samples=65536",
+   "captures_timed": 6,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.04666749699981665,
+   "seconds_per_capture_mean": 1.1033378258333262,
+   "seconds_per_capture_median": 1.1293324485000085,
+   "seconds_per_capture_min": 0.803422196000156,
+   "seconds_per_capture_max": 1.3164636579999751
+  },
+  {
+   "name": "part=A3ab | device=tanh dA=2 | snr=1.0 | n_samples=16384",
+   "captures_timed": 12,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.0192817769998328,
+   "seconds_per_capture_mean": 0.2867381384166947,
+   "seconds_per_capture_median": 0.2842333389999112,
+   "seconds_per_capture_min": 0.27177519999986544,
+   "seconds_per_capture_max": 0.3119264760002807
+  },
+  {
+   "name": "part=A3ab | device=tanh dA=2 | snr=1.0 | n_samples=65536",
+   "captures_timed": 6,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.10936685000024227,
+   "seconds_per_capture_mean": 1.2465376893333844,
+   "seconds_per_capture_median": 1.2378308735001156,
+   "seconds_per_capture_min": 1.1596343549999801,
+   "seconds_per_capture_max": 1.3219495260000258
+  },
+  {
+   "name": "part=A3ab | device=tanh dA=2 | snr=0.1 | n_samples=16384",
+   "captures_timed": 12,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.023865260000093258,
+   "seconds_per_capture_mean": 0.27441148650003316,
+   "seconds_per_capture_median": 0.27273240600015924,
+   "seconds_per_capture_min": 0.2571469080003226,
+   "seconds_per_capture_max": 0.3018248799999128
+  },
+  {
+   "name": "part=A3ab | device=tanh dA=2 | snr=0.1 | n_samples=65536",
+   "captures_timed": 6,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.09700512499966862,
+   "seconds_per_capture_mean": 1.2484421624998656,
+   "seconds_per_capture_median": 1.254267361499842,
+   "seconds_per_capture_min": 1.176371320999806,
+   "seconds_per_capture_max": 1.2934940559998722
+  },
+  {
+   "name": "part=A3c | device=linear gain 1 | snr=10.0 | n_samples=16384",
+   "captures_timed": 12,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.0015407030000460509,
+   "seconds_per_capture_mean": 0.01634978975001407,
+   "seconds_per_capture_median": 0.01601743950004675,
+   "seconds_per_capture_min": 0.012738923000142677,
+   "seconds_per_capture_max": 0.022417012000005343
+  },
+  {
+   "name": "part=A3c | device=linear gain 1 | snr=10.0 | n_samples=65536",
+   "captures_timed": 6,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.010155692999887833,
+   "seconds_per_capture_mean": 0.0693812634999631,
+   "seconds_per_capture_median": 0.06842953399996077,
+   "seconds_per_capture_min": 0.06254317200000514,
+   "seconds_per_capture_max": 0.08012648800013267
+  },
+  {
+   "name": "part=A3c | device=linear gain 1 | snr=1.0 | n_samples=16384",
+   "captures_timed": 12,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.001963118999810831,
+   "seconds_per_capture_mean": 0.016826821999946635,
+   "seconds_per_capture_median": 0.016104583499782166,
+   "seconds_per_capture_min": 0.01520005200018204,
+   "seconds_per_capture_max": 0.023151387999860162
+  },
+  {
+   "name": "part=A3c | device=linear gain 1 | snr=1.0 | n_samples=65536",
+   "captures_timed": 6,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.009542572000100336,
+   "seconds_per_capture_mean": 0.061912726833270426,
+   "seconds_per_capture_median": 0.0628422810000302,
+   "seconds_per_capture_min": 0.05703081299998303,
+   "seconds_per_capture_max": 0.06747122699971442
+  },
+  {
+   "name": "part=A3c | device=linear gain 1 | snr=0.1 | n_samples=16384",
+   "captures_timed": 12,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.0017077989996323595,
+   "seconds_per_capture_mean": 0.014275075583251843,
+   "seconds_per_capture_median": 0.014921913999842218,
+   "seconds_per_capture_min": 0.010635669999828679,
+   "seconds_per_capture_max": 0.017180321000068943
+  },
+  {
+   "name": "part=A3c | device=linear gain 1 | snr=0.1 | n_samples=65536",
+   "captures_timed": 6,
+   "analyser_errors": 0,
+   "prepare_seconds": 0.009379253000133758,
+   "seconds_per_capture_mean": 0.059527572499897964,
+   "seconds_per_capture_median": 0.06024852199993802,
+   "seconds_per_capture_min": 0.054984750999665266,
+   "seconds_per_capture_max": 0.06295966000016051
+  }
+ ]
+}
