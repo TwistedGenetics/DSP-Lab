@@ -6,7 +6,7 @@ document: none. No criterion of A4 has been evaluated against the 48 kHz layout 
 increment-2 tests ran it at Q = 3 only and recorded the conflict (`docs/M2_5_PRODUCTION_INCREMENT_2.md` 6.3 item 1;
 contract round-8 decisions).**
 
-Numbers: `scripts/m2_5/imd_fixture_collisions.py` (commit `25c0e4f`, run once on a clean tree) →
+Numbers: `scripts/m2_5/imd_fixture_collisions.py` (commit `1161605`, run once on a clean tree) →
 `results/m2.5/imd_fixture_collisions.json`. Rational arithmetic only; no random number; the grouping written in
 the script equals `imd.product_plan` wherever the plan is accepted, and the plan is refused exactly where the
 script finds a tone in a group.
@@ -23,7 +23,7 @@ script finds a tone in a group.
 ## 2. The exact computation
 
 f₁ = 19 000 Hz, f₂ = 20 000 Hz. One representative per conjugate pair, plus (0, 0). "Lines" = distinct observed
-frequencies. N is the shortest power-of-two-free record with both tones on integer bins that the increment-2
+frequencies. N is the record length with both tones on integer bins that the increment-2
 tests used (3840 at 192 kHz, 960 at 48 kHz; bins 380 and 400 in both).
 
 | fs | Q | products | lines | colliding lines | products in collisions | colliding lines that hold a tone | plan |
