@@ -859,3 +859,149 @@ workstreams derive in parallel are not visible from this branch; the integration
 | Revision | Date | Commit | Change | Data seen before the change |
 |---|---|---|---|---|
 | 4 (round 9, freeze candidate) | 2026-12-09 | this commit | R4-1 proposals decided or excluded; R4-2 runnable table and the UNEVALUATED rule; R4-3 AC-RS-7 not runnable; R4-4 fixtures and decisions of the five runnable AC-RS-8 statements; R4-5 order; R4-6 freeze record; R4-7 roots. No threshold, α, n, SNR or family changed | none (one timing with a deterministic sequence; no random number drawn) |
+
+
+## Revision 5 (draft for independent review: AC-RS-7 with the trusted-detection gate; round 11, 2026-12-09)
+
+| | |
+|---|---|
+| Status | **Draft, frozen as written, NOT reviewed and NOT in force.** Authority: OWNER-029 ("Progress the proposed trusted-detection gate using alpha_T = 0.001 as a candidate, subject to validation. Retain the existing AC-RS-7 count criterion. Review family-wise error control across planned absent lines and unplanned anomalies. Use unused test roots and freeze the revised specification before binding validation."). Insertions only: Revisions 1 to 4 stand byte-identical above this heading. AC-RS-7 stays **UNEVALUATED** until an independent review accepts this revision and the integration authority makes the binding run |
+| Derivation | `docs/M2_4_TRUSTED_DETECTION_GATE.md` (committed before the gate code); it also records the SHA-256 of this section |
+| Data seen before the change | the by-product counts of captures with an unplanned anomaly report **at the configured level**: rehearsal 202 of 20 000, binding run 182 of 20 000 (per set of 2000: 15 to 24), `results/m2.4/`. They come from the AC-RS-8 fixtures and other roots. **No capture of the six AC-RS-7 families had been generated when this section was committed**, on any root. No p-value or statistic of an unplanned bin had been recorded anywhere. α_T is taken from R2-4 (pre-data); m from the multiplicity argument of the note (section 3.2); λ_neg from its section 3.4; none from a count |
+| Not changed | the AC-RS-7 quantity, the six families, n = 2000 per family, **"pass iff count ≤ 9"**, α = 0.05, α_f = 0.05/6; every AC-RS-8 statement and result; configuration 8.0.0; the detector (C19) and its configured level 0.01 per fit |
+| Production code judged | `analysis/resampling.py` (unchanged) and `analysis/resampling_trust.py` revision 1 (the gate; opt-in) |
+
+### R5-1 AC-RS-7: definition of "trusted" (the criterion is unchanged)
+
+- **Test.** A line of one capture that the declared model of the family says holds no component: every unplanned
+  bin (m_U tests) and every planned bin declared absent (m_P tests; R5-3 lists them per family).
+- **Trusted report.** A test whose production decision is `detected` **and** whose p-value is strictly below
+  **α_T/m**, with **m = m_P + m_U** and **α_T = 0.001** per capture. p = P(F(k, ν) > T/k), T and ν from the line
+  record, k = 2 (interior) or 1 (DC, Nyquist). One Bonferroni family per capture over both kinds of test and all
+  bins: the per-capture false-report probability is at most α_T for every weighting and dependence.
+- **Candidate (not trusted).** A detection that does not meet this. Reported, never counted.
+- **Not evaluable.** A capture without noise reference or with a withheld decision on a test. In this criterion it is
+  an ERROR of the family, never "no report".
+- **Quantity (as Revision 1).** Per family, the number of captures with at least one trusted report.
+- **Estimator.** `component_lines` (route B) and `resampling_trust.trusted_detections` (the gate). The gate of plan
+  R5.9 in `runner/measurement_gate.py` is not required by this statement and is not built.
+- **Rule (as Revisions 2 to 4).** Per family, n = 2000: **PASS iff count ≤ 9**. ERROR if any capture raised a
+  `MeasurementError`, was not evaluable, carried ν ≠ 1000, or if the harness's own decision (R5-4) disagrees with the
+  gate on any capture. AC-RS-7: ERROR if any family is ERROR; otherwise FAIL if any family is FAIL; otherwise PASS.
+- **Risks (exact binomial, note section 3.3).** A correct system (rate ≤ α_T) fails a family with probability
+  ≤ 4.58 × 10⁻⁵ and any of the six with probability ≤ 2.75 × 10⁻⁴. A system with a trusted false-report rate of 1 %
+  or more passes a family with probability ≤ 0.004837 (size; family-wise ≤ 0.0290), as in R2-4.
+- **Stated cost.** A real unplanned line is trusted with probability 0.80 at an SNR 0.6 to 1.0 dB higher than the
+  SNR at which it is detected with probability 0.80 (note section 5). Detection itself is unchanged.
+
+### R5-2 Parameters fixed
+
+| Parameter | Value | Source |
+|---|---|---|
+| α_T | 0.001 per capture (candidate) | R2-4; OWNER-029 |
+| correction | Bonferroni over m = m_P + m_U tests of the capture | note 3.1 |
+| λ_neg ("declared absent") | predicted λ = \|c_pred\|²·N_out/(2σ²) ≤ 10⁻⁴, c_pred from `reference.kernels.lm_image_components` with the C16 zone reflection | note 3.4 (provisional) |
+| n, limit | 2000 per family; count ≤ 9 | Revisions 1 to 4 |
+| noise | white Gaussian, σ = 0.05; noise reference N_ref = 1001 independent samples, ν = 1000 | R3-1, R4-4 |
+| weights, settle | `rectangular`; 0 | exact null law (note 2); the default `hann` is covered by the Bonferroni bound only (stated gap) |
+| configuration | candidate 8.0.0, unchanged | R4-1 |
+| streams | `SeedSequence(root).spawn(6)[f].spawn(2000)[i]`, f in the order of R5-3; one `Generator(PCG64)` per capture drawing the N_out capture-noise samples first, then the N_ref reference samples | R2-4, R4-4 |
+
+### R5-3 The six negative-control fixtures
+
+Input rate 48 kHz. Tones are (input bin, amplitude, phase in rad) of the coherent input period N_in = M·u.
+`kaiser_sinc(L, n, β, c)` is the prototype construction of R4-4.
+
+| f | Family | Ratio, u, N_out | Converter (clean capture) | Tones | Planned bins | Declared absent (m_P) | m_U | m |
+|---|---|---|---|---|---|---|---|---|
+| 0 | identity | 1/1, 64, 64 | y = x | (5, 0.5, 0.3), (11, 0.25, −1.1) | 5, 11 | none (0) | 31 | 31 |
+| 1 | integer delay | 1/1, 64, 64 | y[n] = x[(n − 7) mod 64] | as 0 | 5, 11 | none (0) | 31 | 31 |
+| 2 | single-rate linear filter declared 1/1 | 1/1, 64, 64 | `mock_fd(x, h)`, h = `kaiser_sinc(1, 9, 5.0, 0.25)` (9 taps) | as 0 | 5, 11 | none (0) | 31 | 31 |
+| 3 | noise only | 3/2, 32, 96 | y = 0 | bins 3, 5, 6 declared, amplitude 0 | 3, 5, 6, 26, 27, 29, 35, 37, 38 | all nine (9) | 40 | 49 |
+| 4 | exactly band-limited periodic resampler | 3/2, 32, 96 | y[n] = Σ A cos(2π c n/96 + φ): the trigonometric interpolant, every image exactly zero | (3, 0.5, 0.3), (5, 0.25, −1.1), (6, 0.125, 2.0) | as 3 | the six image bins 26, 27, 29, 35, 37, 38 (6) | 40 | 46 |
+| 5 | intended tone in the transition band | 3/2, 32, 96 | `mock_polyphase`, prototype `kaiser_sinc(3, 97, 10.0, 0.45/3)` | (29, 0.5, 0.3), (5, 0.25, −1.1) | 3, 5, 27, 29, 35, 37 | the four image bins 3, 27, 35, 37 (4) | 43 | 47 |
+
+- In family 5 the intended line of the transition-band tone is predicted at 0.2305 (−6.7 dB re its input) and is
+  not a test. Its images are predicted at λ ≤ 1.5 × 10⁻⁵ ≤ λ_neg. The harness recomputes every predicted λ from the
+  reference and refuses to run (ERROR, before any random number) if the declared-absent list differs from this
+  table.
+- Every m includes the DC and Nyquist bins (k = 1).
+- **Deterministic clause (Revision 1).** The noise-free capture of each family, with a noise reference of level σ,
+  gives 0 trusted reports and 0 candidates (a unit test, not a statistical statement).
+
+### R5-4 Decisions, cross-check and mutations
+
+- **Trial.** One per capture: trusted iff the gate record says `capture_trusted`.
+- **Cross-check (recorded; a disagreement is ERROR).** The harness decides every test itself from the line record
+  (`detected`, T, ν; for k = 2 the closed form p = (1 + T/ν)^(−ν/2), without SciPy) and compares its per-capture
+  decision with the gate's.
+- **Phases.** As R4-4: the calibration phase on the reserved root, then the held-out phase once; **only the held-out
+  counts decide.** Every threshold is fixed here, so calibration tunes nothing.
+- **Required mutations (Revision 1), on the calibration captures only, by re-deciding the same captures:**
+  (m3) α_T × 10 (the level 0.01 per capture): each family is recorded as exposed iff its count exceeds 9
+  (a correct system at the mutated level exceeds 9 with probability 0.995 per family, 0.971 for all six);
+  (m4) the gate removed (every detection at the configured level counted): exposed iff the count exceeds 9.
+  A family not exposed is a finding for AC-RS-11; it changes no verdict.
+- **Reported, not judged.** Per family: the number of captures with at least one detection at the configured level
+  among the tests (candidate or trusted), and the number of candidate-only captures. No band is attached.
+
+### R5-5 Seed roots this revision would use (none is used by this draft)
+
+| Use | Label | Root | State |
+|---|---|---|---|
+| calibration, negative controls | `DSP-LAB M2.4 pre-registration v1 calibration negative-controls` | 837007940343446286 | **reserved, unused, unspent** (R2-5, R4-3, R4-7); to be used once, by the integration authority, in the binding run |
+| held-out, negative controls | `DSP-LAB M2.4 held-out negative-controls <freeze commit, 40 hex digits>` | unknown until the freeze of the reviewed revision | does not exist yet |
+
+- The latency and ripple roots 4394108686856909906 and 8456843351981038264 stay reserved and are not used.
+- The calibration roots 5275324496601373807 and 4867512506078119994 and the held-out roots of the Revision 4 binding
+  run are spent by that run and are never reused.
+- A binding run of this revision needs its own freeze record and its own output directory: the Revision 4 binding
+  directory is complete and is never written again.
+
+### R5-6 Exploratory validation E-T1 (registered here, before its script exists; never evidence)
+
+Purpose: check the gate's false-alarm rate in the tail that no committed record covers, and its power at the design
+point, through the code path a binding run would use. It decides nothing about AC-RS-7.
+
+- **Roots (new, exploratory; checked against every root in `docs/MATHEMATICAL_CONTRACTS.md`, both pre-registrations
+  and both harnesses: no collision).**
+
+  | Part | Label | Root |
+  |---|---|---|
+  | null | `DSP-LAB M2.4 round 11 trusted-gate exploratory E-T1 null negative-controls (never evidence)` | 4003493905734016557 |
+  | planted anomaly | `DSP-LAB M2.4 round 11 trusted-gate exploratory E-T1 planted anomaly (never evidence)` | 2372105274857577282 |
+
+  Both are listed as spent in the harness from this commit on.
+- **Null part.** The six fixtures of R5-3 with the streams of R5-2 on the null root, 2000 captures per family
+  (12 000). **T1:** the pooled number K of trusted captures lies in **[4, 22]**. This is the central 99 % interval
+  of the sum of six Bin(2000, π_f) with the exact π_f of the note (0.00099941 for m = 31; 0.00099939 for m = 49, 46,
+  47; mean 11.99; probability inside 0.9947). Power: K falls outside with probability 0.61 if the rate is doubled,
+  0.992 if tripled, 0.966 if it is a tenth, and 1 if the gate is missing (rate 0.01).
+- **Planted part.** Fixture 0 (identity) plus one line on the unplanned bin 20, phase 0.7 rad, amplitude
+  a = σ·√(2·λ₈₀/64) with λ₈₀ = 28.2427 (m = 31, ν = 1000: P(F(2, ν; λ₈₀) > F⁻¹_{α_T/31}(2, ν)) = 0.8000); streams
+  `SeedSequence(root).spawn(1)[0].spawn(2000)[i]`. **T2:** the number of captures in which bin 20 is trusted lies in
+  **[1540, 1658]**, the central 99.9 % binomial band at 0.80 (probability inside 0.99913). Power: outside with
+  probability 0.98 at a true probability 0.75, 0.995 at 0.85, and 1 at 0.918 (the configured level used by mistake).
+- **T3 (integrity).** No `MeasurementError`, no capture that is not evaluable, every ν = 1000, no disagreement of
+  the cross-check of R5-4, and every trusted capture is also a detection capture.
+- **Outcome.** PASS iff T1, T2 and T3; otherwise FAIL, recorded as failed. A correct gate fails by chance with
+  probability at most 0.0053 + 0.0009 = 0.0062.
+- **Reported, not judged.** The six per-family counts against "≤ 9" (a rehearsal of R5-1, never evidence); the
+  configured-level counts; the mutation exposures m3 and m4 on the null captures; run time.
+- **Size and run time.** 14 000 captures. `component_lines` was timed on these fixtures with a deterministic Weyl
+  sequence in place of noise (no random number, no statistic read): 29 ms per capture for the 1/1 fixtures and 38
+  to 41 ms for the 3/2 fixtures, so about 8 to 9 minutes on an idle CPU and at most about 17 minutes at twice that
+  under the shared load. n = 2000 per family is the size of the criterion itself; a smaller null part would lose
+  the power stated above.
+- **Conduct.** One run on a clean committed tree; a start marker is written before the first random number and a
+  second run is refused; the result is written once to `results/m2.4/trusted_gate_exploratory/` and committed
+  whatever it is.
+
+### R5-7 Open for the reviewer (this draft decides none of them)
+
+α_T = 0.001; one Bonferroni family per capture against one level per fit; λ_neg; "not evaluable" without a noise
+reference; rectangular weights in all six fixtures. See the note, section 9.
+
+| Revision | Date | Commit | Change | Data seen before the change |
+|---|---|---|---|---|
+| 5 (round 11, draft, not in force) | 2026-12-09 | this commit | R5-1 definition of "trusted" (count rule unchanged); R5-2 parameters; R5-3 six fixtures; R5-4 decisions and mutations; R5-5 roots (none used); R5-6 exploratory experiment E-T1 registered | by-product counts at the configured level on the AC-RS-8 fixtures (202 and 182 of 20 000); no capture of the six families; no tail statistic |

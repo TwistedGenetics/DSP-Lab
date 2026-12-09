@@ -86,6 +86,8 @@ SPENT_ROOTS = frozenset({
     1661315417380615961, 3563512051651773585, 772290750459366247, 2539821435512410541, 9075624579332800218,
     # round 11 (Revision 5 validation E-A3R5, its pilot, the A3 phase-unit timing): exploratory, never evidence
     3256987080092290939, 1187236936843757767, 3220195012613365584,
+    # round 11, other workstreams: E-T1 and its pilot (M2.4 trusted gate); E-G4 and its pilot (gate scope)
+    4003493905734016557, 2372105274857577282, 5476898373276628824, 6035531749766371957,
 })
 TEST_ROOT = 4075218614699075053
 REHEARSAL_LABEL = "DSP-LAB M2.5 Revision 4 rehearsal 1 full size (throwaway, never evidence)"

@@ -1,0 +1,41 @@
+{
+ "alpha_trusted": 0.001,
+ "command": "scripts/m2_4/trusted_gate_exploratory.py",
+ "commit": "b43c4fac812a4f6b40c4dd39a964c78e1aa32033",
+ "environment": {
+  "implementation": "CPython",
+  "numpy": "2.5.3",
+  "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "scipy": "1.18.1"
+ },
+ "experiment": "E-T1 (exploratory; never evidence for any criterion)",
+ "labels": {
+  "null": "DSP-LAB M2.4 round 11 trusted-gate exploratory E-T1 null negative-controls (never evidence)",
+  "planted": "DSP-LAB M2.4 round 11 trusted-gate exploratory E-T1 planted anomaly (never evidence)"
+ },
+ "n_trials": 2000,
+ "note": "written before the first random number was drawn; a second run is refused",
+ "registered": true,
+ "revision_5_section_sha256_lf": "8d7dc1e05275c555778d5f42c62979f196df4cfaa01f7f834cd6a1fce3a067fb",
+ "roots": {
+  "null": 4003493905734016557,
+  "planted": 2372105274857577282
+ },
+ "source_sha256_lf": {
+  "docs/M2_4_PREREGISTRATION.md": "7fd307d5b43a435b2a78e4dad23211f6ea4629405fb0ee87703ed7f828737d4a",
+  "scripts/m2_4/binding_evaluation.py": "f40f6e5f163e3349ceda88b981f526792396026c6fa8d892c68b10b236351b6c",
+  "scripts/m2_4/trusted_gate_exploratory.py": "f98426b6b63d7728254c7e5313d5bc79b17eeb0f4cabb98da41ad1be056c5834",
+  "src/dsp_lab/analysis/folding.py": "16a1b976469aec06f84841207a578204f0755c98cb871466e0780e81a018c680",
+  "src/dsp_lab/analysis/lines.py": "a5c44ae8a69b8dca4d2d15fb3f8ff47e86f5d02f51185a7d2eb517907bf0baa6",
+  "src/dsp_lab/analysis/resampling.py": "023f7c6ec8271847eb50abc25c5607b23b6c668d805a56deac6f944913134ea0",
+  "src/dsp_lab/analysis/resampling_trust.py": "159db3f00a84e6b166272d638d647ab5b06aa4974a28866ac54b7cc05556544b",
+  "src/dsp_lab/analysis/transfer.py": "42dae2c970a77aab9ad9a3f7768bb6b7cbbcae017bf2ce47c0a4dfcbc8c64c2f",
+  "src/dsp_lab/configs/measurement-config-8.0.0.json": "ae91bdcadba8c027ef7d57f1d62ed79e5cdcb69beeb083fab0a309c949ef03ff",
+  "src/dsp_lab/reference/convergence.py": "66f5db97bc357be253f1bd01838a336f306f287b7307acbdb7a0cf89f57bea32",
+  "src/dsp_lab/reference/folding.py": "ae377a650141189f09f4f52f32036c03b5218d8c6b0a02fc36ffaa262db06443",
+  "src/dsp_lab/reference/kernels.py": "f21a790a5bf5afefe35230bec2c211c5ce3f9d384d3c9c8f70779adfa993cb19",
+  "src/dsp_lab/reference/multirate.py": "70439f9f9f7fc42b1e4098ead44ea8ad36699dae5807730b07c0da46b9f70f0f",
+  "src/dsp_lab/signals/resamplers.py": "287f108de0cbfde4f402670839627ffe9a1de23cc03d77cb7bdcc4f1bbecf825"
+ }
+}
