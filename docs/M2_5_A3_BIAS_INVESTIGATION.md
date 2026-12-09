@@ -44,3 +44,148 @@ that predicts a negative sign. Its predicted size is small compared with the reh
 SNR 0.1 and N = 2¹⁴, against −0.18 and −0.25 observed), so before computing anything the expectation is
 "H1 for most of the rehearsal value, plus a small real H2′ shift that matters at n = 2000". Sections 2 to 4 test
 that.
+
+## 2. Analysis (deterministic; post hoc with respect to the rehearsal)
+
+Script `scripts/m2_5/a3_bias_analysis.py`, result `results/m2.5/a3_bias/analytic.json` (no random number; one
+development dry run to a scratch file gave the identical file).
+
+### 2.1 Law of the estimator
+
+White Gaussian noise of variance σ² on a coherent capture: the DFT bins are independent; with u = σ²/N,
+P_b/u ~ χ²(2, 2|c_b|²/(2u)·…) for an interior bin, so
+
+- X = Σ_T P_b/u ~ non-central χ²(w_T, λ), λ = P_h/u = SNR·W_C (exact: the truth of R4-5 is the power of the
+  noise-free samples in exactly those bins);
+- Y = Σ_noise P_b/u ~ χ²(D) (non-central with parameter q/u if the noise-free capture leaves a power q in the
+  noise bins: harmonics above K, aliases), independent of X; s = Y/D = û/u;
+- P̂_h/u = X − w_T s, SE/u = s·sqrt(2 w_T + 4 max(X/s − w_T, 0) + 2 w_T²/D), e = (P̂_h − P_h)/SE.
+
+**H2 (bias of P̂_h): excluded analytically.** E[X] = w_T + λ and E[s] = 1 (q = 0), so E[P̂_h] = P_h exactly, at
+every SNR, K and N. P̂_h is linear in bin *powers*; no amplitude is estimated, so no Rician term appears. (The
+record's other field `p_harmonic_lines` = Σ|ĉ_k|²/2 is biased by +u·w_T; it is not the A3 quantity.) The only
+correction the production code applies is the subtraction û·w_T, and it is the exact one.
+
+### 2.2 Expected standardised error (H2′)
+
+Approximation, noise level known (s = 1), d = (P̂_h − P_h)/u, V = Var d = 2 w_T + 4λ, V_c = V + 2 w_T²/D:
+e = d/sqrt(V_c + 4d) = d V_c^(−1/2) (1 − 2d/V_c + 6d²/V_c² − 20d³/V_c³ + …). With E d = 0, E d² = V,
+E d³ = κ₃ = 8(w_T + 3λ), E d⁴ = 3V² + O(V):
+
+- first order (terms to d²): **E[e] ≈ −2V/V_c^(3/2) ≈ −2/sqrt(2 w_T + 4λ) → −1/√λ = −1/sqrt(SNR·W_C)**;
+- second order (terms to d⁴): E[e] ≈ −2V/V_c^(3/2) + (6κ₃/V_c² − 60V²/V_c³)/√V_c, a relative correction O(1/λ);
+- neglected: the randomness of s (relative O(w_T/D), positive: it is why the exact value for K = 31 and 41 is
+  about 6·10⁻⁵ less negative than the second-order value) and the clamp at P̂_h < 0 (probability < 10⁻⁷⁰ here);
+- sd(e) = 1 + O(1/λ); skewness of e ≈ −3/√λ.
+
+The bias does not depend on n. For the statistic, t ≈ N(√n·E[e]/sd(e), 1) (non-central t, ν = n − 1; the skewness
+of e moves the mean of t by a further −skew/(2√n) < 10⁻³ at n = 2000): **the expected t is ≈ −sqrt(n/(SNR·W_C))
+and grows with √n**. K enters only through w_T = 2(K − 1), negligible against 4λ in every A3 family.
+
+Exact values (method A: SciPy non-central χ² density, 3000 × 96 Gauss–Legendre nodes; method B, independent of that
+density: X = (√λ + Z)² + χ²(w_T − 1) integrated over Z and the central part, 400 × 400 × 96 nodes; A and B agree to
+all six printed decimals in every family where both were computed):
+
+| SNR | N | λ | E[e] exact: P-a3 / clip / tanh | first order | second order (P-a3) | E[t] at n = 2000 | P(\|t\| > 3.2) at n = 2000 |
+|---|---|---|---|---|---|---|---|
+| 0.1 | 2¹⁴ | 1363.8 | −0.02712 / −0.02667 / −0.02678 | −0.02706 | −0.02712 | −1.21 / −1.19 / −1.20 | 0.0235 / 0.0224 / 0.0227 |
+| 0.1 | 2¹⁶ | 5455.6 | −0.01354 / −0.01349 / −0.01350 | −0.01354 | −0.01354 | −0.60 | 0.0049 / 0.0048 / 0.0048 |
+| 1 | 2¹⁴ | 13638 | −0.00856 / −0.00855 / −0.00854 | −0.00856 | −0.00856 | −0.38 | 0.0026 |
+| 1 | 2¹⁶ | 54556 | −0.00428 / −0.00429 / −0.00428 | −0.00428 | −0.00428 | −0.19 | 0.0017 |
+| 10 | 2¹⁴ | 136380 | −0.00271 / −0.00277 / −0.00270 | −0.00271 | −0.00271 | −0.12 | 0.0015 |
+| 10 | 2¹⁶ | 545560 | −0.00135 / −0.00139 / −0.00135 | −0.00135 | −0.00135 | −0.06 | 0.0014 |
+
+(The first-order column is for P-a3, w_T = 4. If E[e] were 0, P(|t| > 3.2) = 0.0014 per family.)
+
+The interval's coverage is hardly affected: exact coverage 0.9494 to 0.9501 in the 18 families (closed-form
+x-interval and the non-central χ² distribution function), so A3(a) passes all 18 with probability 0.956, the
+pre-registered 0.957.
+
+### 2.3 H3 (truth), H4 (harness), H5 (threshold): deterministic checks
+
+- **H3.** Noise-free captures: Σ_T P_b − P_h is at most 5·10⁻¹⁶ relative in all 18 families (the truth is the power
+  in the tested bins). Power left in the noise bins, relative to P_h: P-a3 10⁻²⁸ (rounding), tanh 1.5·10⁻¹⁹
+  (harmonics above K = 31 decay geometrically), clip 6.7·10⁻⁵ (harmonics 43, 45, … and their aliases). That
+  content inflates û and shifts P̂_h by −q·w_T/D: for the clip −7.3·10⁻⁵ SE at SNR 10 (the largest case, included
+  in the exact values above), for tanh −1.2·10⁻¹⁹ SE. **H3 is excluded for tanh** and is negligible for the clip.
+  A truth error would also grow with SNR, the opposite of the pattern.
+- **H4.** W_C of the harness equals `counted_weight` of the analyser and D equals `noise_dof` in all 18 families
+  (13638 / 54556; D = W_C − 2(K − 1)); the SNR recomputed from σ is 10, 1, 0.1 to 2·10⁻¹⁶; e and t are those of
+  R4-5. **H4 is excluded.**
+- **H5.** Excluded by the code path (section 1.2); the experiment records the number of captures in each mean.
+
+### 2.4 H1: how unusual is the rehearsal?
+
+Eighteen independent families at n = 100 (post hoc: the pattern was chosen after seeing it).
+
+| Event | P if E[e] = 0 | P under the exact model of 2.2 |
+|---|---|---|
+| max \|t\| ≥ 2.77 among 18 | 0.114 | 0.121 |
+| two or more \|t\| ≥ 2.17 among 18 | 0.115 | 0.124 |
+| min t ≤ −2.77 among 18 | 0.059 | 0.079 |
+| Σ t² = 24.5 over 18 (χ²₁₈ after the factor 97/99) | 0.156 | 0.298 (residuals t − E[t]) |
+| 10 of 18 t values negative (sign test) | 0.81 | |
+
+The rehearsal is unremarkable under either. The model predicts E[t] = −0.27 and −0.14 for the two tanh cells at
+n = 100; the observed −2.17 and −2.77 are 1.9 and 2.6 standard deviations below that. A bias equal to the
+rehearsal means (−0.178, −0.249) would fail A3(b) at n = 2000 with probability > 0.99999; the exact model says the
+true means are −0.027 and −0.014.
+
+### 2.5 Consequence for A3(b) as pre-registered (computed)
+
+P(all 18 families satisfy |t| ≤ 3.2 at n = 2000) = **0.900** under the exact model, against 0.975 for a
+statistic with mean 0 (the pre-registered family-wise type-I bound 0.025 becomes 0.100 for a conforming
+implementation). Of the 0.100, 0.069 comes from the three SNR 0.1, N = 2¹⁴ families (0.023 each). For both phases
+(calibration and held-out): 0.81.
+
+## 3. Pre-registration of the exploratory experiment E-A3B (committed before its script)
+
+Exploratory, not binding, never evidence for a criterion. It changes no threshold.
+
+- **Label and root.** "DSP-LAB M2.5 A3(b) bias investigation exploratory experiment E-A3B (round 10)" →
+  int(sha256(label)[:16], 16) mod 2⁶³ = **1661315417380615961**. A pilot for timing only uses
+  "DSP-LAB M2.5 A3(b) bias investigation E-A3B pilot (throwaway, timing only)" → **3563512051651773585**; the pilot
+  prints run times and the equality check only, never a mean. Neither number occurs anywhere in the repository
+  (`git grep`), so neither is among the spent or reserved roots of `docs/MATHEMATICAL_CONTRACTS.md` (rounds 2 to
+  9), the two pre-registrations or the two binding harnesses; the script re-checks against the harness lists.
+- **Question.** Is the mean standardised error of A3(b) in the SNR 0.1 families (a) zero (H1 alone), (b) the
+  value of section 2.2 (H2′), or (c) more negative than that (an unexplained bias, for example of the rehearsal
+  size)? And is it the same for the control whose truth is exact (P-a3) as for tanh?
+- **Cells** (families of the binding harness, built by its `prepare`; stream = child i of
+  `SeedSequence(root).spawn(8)` in this order; captures drawn in order):
+
+  | i | Device | N | SNR | n | captures also measured by production `thd_plus_noise` |
+  |---|---|---|---|---|---|
+  | 0 | P-a3 | 2¹⁴ | 0.1 | 40 000 | all |
+  | 1 | tanh | 2¹⁴ | 0.1 | 40 000 | first 1500 |
+  | 2 | P-a3 | 2¹⁶ | 0.1 | 40 000 | first 1000 |
+  | 3 | tanh | 2¹⁶ | 0.1 | 40 000 | first 100 |
+  | 4 | tanh | 2¹⁴ | 1 | 40 000 | first 200 |
+  | 5 | tanh | 2¹⁴ | 10 | 40 000 | first 200 |
+  | 6 | P-a3 | 2¹⁴ | 1 | 40 000 | first 5000 |
+  | 7 | P-a3 | 2¹⁴ | 10 | 40 000 | first 5000 |
+
+- **Why two computations.** `thd_plus_noise` costs 0.1 s (N = 2¹⁴) to 0.5 s (N = 2¹⁶) per tanh capture, almost all
+  of it in the line fit, which does not enter `p_harmonic` or its `standard_error`. Those two numbers are functions
+  of the rfft bin powers only. The script recomputes them with the same arithmetic (a "replica", in the script,
+  not in `src/`) for every capture and requires **exact floating-point equality** of `p_harmonic` and
+  `standard_error` with production on every capture that production also measures (6 + 13 thousand captures).
+  **Validity:** if any inequality or any analyser error occurs, the replica-only captures are not used: every
+  cell is then evaluated on its production captures only and the experiment is reported as reduced.
+- **Statistics per cell.** m = mean(e), s = sd(e)/√n; z₀ = m/s; z₁ = (m − μ)/s with μ the exact E[e] of that
+  family in `results/m2.5/a3_bias/analytic.json` (committed at e9d9798).
+- **Size.** Cells 0 and 1: μ = −0.0271, −0.0268, s ≈ 0.0050, so μ/s ≈ −5.4. Ten tests (z₀ in cells 0 and 1, z₁
+  in the 8 cells), family-wise two-sided α = 0.01, Bonferroni: critical value z_c = 3.2905. Power of |z₀| > z_c
+  in each of cells 0 and 1 if H2′ holds: 0.98. A bias of the rehearsal size (−0.18) gives z₁ ≈ −30.
+- **Decision rule** (fixed here):
+  - **S, "H2′ confirmed":** z₀ < −z_c in cells 0 and 1, and |z₁| ≤ z_c in all 8 cells.
+  - **C, "no bias; the analysis is wrong":** |z₀| ≤ z_c in cells 0 and 1 and z₁ > z_c in at least one of them.
+  - **L, "bias beyond the analysis":** z₁ < −z_c in any cell.
+  - anything else: **inconclusive**, reported as it comes.
+- **Recorded, descriptive (no rule):** the mean of (P̂_h − P_h)/SE₀ with SE₀ the true standard error
+  u·sqrt(2 w_T + 4λ + 2 w_T²/D) (expected 0: H2); coverage counts against the exact coverage; t of each block of
+  2000 consecutive captures (20 blocks per cell) against the pre-registered limit 3.2; the number of captures in
+  each mean (H5); run times.
+- **Run.** Once, on a clean committed tree, after the pilot. Expected run time about 12 minutes (from the
+  rehearsal timings); if the pilot predicts more than 15 minutes, the n of this table is reduced by an amendment
+  committed before the run.
