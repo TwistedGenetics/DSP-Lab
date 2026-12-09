@@ -1,6 +1,6 @@
 # M2.5: the 19 + 20 kHz intermodulation fixture against the tone-collision rule (resolution on paper)
 
-**Status: proposal of the M2.5 workstream for independent review (2026-12-08). Authority: OWNER-027 ("resolve the
+**Status: proposal of the M2.5 workstream for independent review (2026-12-09). Authority: OWNER-027 ("resolve the
 19 + 20 kHz intermodulation specification conflict before its binding experiment"). Data seen before this
 document: none. No criterion of A4 has been evaluated against the 48 kHz layout at any order above 3; the
 increment-2 tests ran it at Q = 3 only and recorded the conflict (`docs/M2_5_PRODUCTION_INCREMENT_2.md` 6.3 item 1;

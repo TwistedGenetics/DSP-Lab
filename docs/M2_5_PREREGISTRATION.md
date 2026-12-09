@@ -90,7 +90,7 @@ Every truth value is exact (a closed form or rational arithmetic) or converged w
 | F-NL-02 | T₃ and T₅ at A = 1 and ½ | the same (exact) |
 | F-NL-03 | hard clip, A = 1: symmetric c ∈ {0.9, 0.5, 0.1}; asymmetric (c₊, c₋) = (0.6, 0.9); one-sided c₊ = 0.3 | `clip_cosine_coefficients` (exact); α_k certified |
 | F-NL-04 | tanh(d x) at dA ∈ {0.5, 2, 8}; biased tanh(2(x + 0.3)) − tanh(0.6) | `tanh_saturation_coefficients` (converged; ε_ref ≤ 1e-14 recorded) |
-| F-NL-05 | two-tone: bins (263, 331) at N = 4096 (collision-free to order 5, V3) with P-c3, P-q5 and P-a5; the SMPTE-frequency layout (60 Hz + 7 kHz, high tone −12 dB, nearest coherent bins at 48 kHz); the close pair 19 + 20 kHz at 192 kHz (collision-free) **[Rev. 2: not collision-free at order 5 — (3, 2) folds onto (5, 0) at 95 kHz; amplitudes and phases fixed; R2-2(c), R2-2(k)]**; the colliding pair 19 + 20 kHz at 48 kHz | `two_tone_products` (exact) + `reference/folding.py` (exact) |
+| F-NL-05 | two-tone: bins (263, 331) at N = 4096 (collision-free to order 5, V3) with P-c3, P-q5 and P-a5; the SMPTE-frequency layout (60 Hz + 7 kHz, high tone −12 dB, nearest coherent bins at 48 kHz); the close pair 19 + 20 kHz at 192 kHz (collision-free) **[Rev. 2: not collision-free at order 5 — (3, 2) folds onto (5, 0) at 95 kHz; amplitudes and phases fixed; R2-2(c), R2-2(k)]**; the colliding pair 19 + 20 kHz at 48 kHz **[Rev. 4: measured at Q = 3 on P-a3 only; a tone is in a collision at Q ≥ 4 and that plan is refused; R4-1]** | `two_tone_products` (exact) + `reference/folding.py` (exact) |
 | F-NL-08 | ADAA1 of the identity, of a hard clip in its linear region, and of P-c3 | ADAA1 references (exact) |
 | F-NL-09 | 2×, 4× and 8× oversampled tanh and clip with a declared FIR (shared with M2.3) | unfolded lines × declared response (exact taps by direct summation) |
 | H-NL-01…03 | 8-bit mid-tread quantiser (coherent and not, with and without TPDF dither); biased tanh and one-pole tanh (tape-like Hammerstein); a 12-bit quantiser after input clipping | `uniform_quantiser_staircase` + `staircase_cosine_coefficients` (exact); clip (exact) |
@@ -713,3 +713,168 @@ criterion is changed after seeing data. Sources: `docs/M2_5_ENGINEERING_RECOMMEN
 |---|---|---|---|
 | 3 | 19 (round 5) addendum, 2026-12-08 | this commit | R3-1 decided; R3-2, R3-3 proposed; R3-4 records the refuted check; R3-5 owner items. No evaluation data exist |
 
+## Revision 4 (freeze candidate, 2026-12-09)
+
+**Status: freeze candidate for independent review. Data seen before the change: none.** No calibration or held-out
+population has been generated; no reserved root has been used to draw a number; no criterion below was ever
+evaluated in its earlier wording. Authority: OWNER-025 (family-wise α = 0.05; power 0.80 at n = 2000), OWNER-027
+(statistical validation authorised; resolve the 19 + 20 kHz conflict before its binding experiment). Insertions
+only: the text above is unchanged except for one inline marker in §4 (F-NL-05). α, n, every acceptance region and
+every family count are unchanged. Written by the M2.5 workstream, round 9 (branch `work/m2.5-validation`).
+
+### R4-1 F-NL-05, the 19 + 20 kHz pair (decided here; `docs/M2_5_IMD_FIXTURE_RESOLUTION.md`)
+
+- Exact computation (`results/m2.5/imd_fixture_collisions.json`): at 48 kHz the tone (1, 0) shares 19 kHz with
+  (3, 1) and the tone (0, 1) shares 20 kHz with (4, 0) for every Q ≥ 4. At 192 kHz no tone collides for Q ≤ 7.
+- **The refusal rule of the interface specification §2 is kept** (`NONLINEAR_PLAN_INFEASIBLE`). A tone that shares
+  its observed bin with another product cannot be separated from it.
+- **Layout rule.** Each two-tone layout is measured at the largest Q ≤ 5 for which no tone is in a collision group
+  at any order ≤ Q, on a device polynomial of degree ≤ Q.
+- **Revised fixture.** 48 kHz layout: fs = 48 kHz, N = 960, bins 380 and 400, A₁ = A₂ = 0.4, φ = (0.4, 1.1) rad,
+  device P-a3, Q = 3. Two colliding lines (9 kHz: (1, 1) with (3, 0); 10 kHz: (2, 0) with (2, 1)) must be
+  `collision_unresolved`, contributors listed, 0 attributions. 192 kHz layout: fs = 192 kHz, N = 3840, bins 380
+  and 400, Q = 5, polynomials P-c3, P-q5, P-a5 as before; one colliding line ((3, 2) with (5, 0)); (4, 1) at
+  Nyquist.
+- **Added to A4(a).** `product_plan` on the 48 kHz layout with Q = 4 and with Q = 5 raises
+  `NONLINEAR_PLAN_INFEASIBLE`.
+- **Superseded counts.** R2-3 "M-A4c: 4 … at 192 kHz and 11 at 48 kHz; M-A4d: 1 … at 192 kHz, 11 at 48 kHz" become:
+  M-A4c 3 products at 192 kHz and 1 at 48 kHz (folded, conjugated, not collided); M-A4d and M-A4e 1 line at
+  192 kHz and 2 at 48 kHz. R2-2(c) "11 colliding lines" stays a true statement about the plan at Q = 5.
+- Not retrospective: the Q ≥ 4 plan at 48 kHz has been refused since the first plan computation of increment 2;
+  nothing was ever measured or evaluated on it.
+
+### R4-2 Capture threshold (R3-2 adopted)
+
+- A line is **claimed** iff |ĉ| > B + s·√(2 ln(M/α_capture)), α_capture = 10⁻³ (R2-2(i)). B is the sum of the
+  certified deterministic bias bounds at that line (0 for a coherent plan: plan N5.3, "leakage: zero for coherent
+  plans"); s is the standard deviation of one component of the line estimate, taken from the `lines.py`
+  covariance (`u_amplitude`); M is the number of lines tested for a claim in the capture. For M = 40 the factor is
+  4.60. Every non-claim reports A₉₀ = B + s·√λ₉₀, λ₉₀ the non-centrality at which a χ²₂ variable exceeds the
+  squared factor with probability 0.9 (5.79 s for M = 40).
+- The "floor + 6 dB" wording of plan N5.3 is superseded. Nothing was ever evaluated against it.
+- Production: `nonlinear_lines.claim_threshold` takes `rule="additive_union"` as its default; the earlier rule
+  stays available as `rule="floor_plus_margin"`. The function stays a pure formula. `measure_harmonics` and
+  `measure_products` keep reporting the `lines.py` detection field unchanged (per-capture level 0.01, the 8.0.0
+  configuration value); that field is statistical evidence and is **not** the claim of this pre-registration.
+
+### R4-3 Mutant and fixture definitions (R3-3 adopted as written)
+
+O1 (the A6 SNR reference is the output mean square), O2 (M-A6b is "σ̂² omitted from the covariance"; a mis-scaling
+below about 10 % is listed as not exposable), O3 (leakage control: rectangular weights, tone at bin 37.5,
+N = 4096, SNR 40 dB, fundamental not jointly fitted), O4 (M-A8d moves to the deterministic, noise-free step) are
+adopted. They concern A6 and A8, which are not runnable (R4-6); they bind the future evaluation of those criteria.
+
+### R4-4 Profile tolerances
+
+`docs/M2_5_ENGINEERING_RECOMMENDATIONS.md` §2(b) and §4 give the measurement requirement U₉₅ ≤ T/4 and the
+structural separations of P1–P4, but **no value of the agreement tolerances T**: those are owner decisions and
+have not been made. Consequence: no criterion of A1–A9 uses T (they evaluate the measurement layer only, §1
+"Layers"), and A10(c) checks invariance of the measurement record, not a tolerance. No criterion is made
+not-runnable by the missing T. Profile verdicts on nonlinear quantities stay outside this pre-registration.
+
+### R4-5 Fixture parameters that the earlier text left open (fixed here, before any data)
+
+These complete the families of A3 and A4; they change no family count, n, α or region. Each is a fixture
+parameter, not a threshold. They need the reviewer's confirmation at freeze.
+
+- **Common.** White Gaussian noise σ·`standard_normal(N)` added to the device output; σ is never given to the
+  analyser; no noise-only capture is passed (the residual or the inter-harmonic bins give the noise level).
+  Phases: calibration and held-out use the same families and the same n (so the regions of R2-3 apply to both).
+  Seeds: `SeedSequence(root).spawn(F)` in the family order below, one `default_rng` per family, captures drawn in
+  order. A capture for which the analyser raises is counted as not covered (as not valid in A3(c), as not claimed
+  in A4(c)), is left out of the A3(b) mean, and is reported by error code.
+- **A3(a), A3(b).** Plans P1 = (2¹⁴, 37) and P2 = (2¹⁶, 101), fs = 48 kHz, drive phase 1.3 rad. Devices: P-a3 at
+  A = 0.5 (K = 3); hard clip c = 0.5 at A = 1 (K = 41); tanh(2x) at A = 1 (K = 31). Band [20 Hz, 20 kHz] (the band
+  of the R2-3 exposure model). `thd_plus_noise(y, fs, f₀, band, K)`. Truth P_h = Σ_{k=2..K}|c_k|²/2 with c_k the
+  direct-sum DFT lines of the noise-free samples (`reference/folding.dft_line`, R2-2(n)). "In-band SNR of the
+  harmonics" = P_h/(σ²·W_C/N), W_C the weight of the counted band bins (2 per interior bin); values 10, 1, 0.1.
+  Covered iff `p_harmonic_interval.low` ≤ P_h ≤ `.high`. Standardised error e = (`p_harmonic` − P_h)/
+  `standard_error`; t = mean(e)/(sd(e)/√n). Family order: device {P-a3, clip, tanh} × SNR {10, 1, 0.1} ×
+  N {2¹⁴, 2¹⁶} (18).
+- **A3(c).** Device y = x at A = 0.5, K = 3, same plans and band; σ equal to that of the P-a3 family with the same
+  SNR and N. Event: `valid` is true. Family order: SNR {10, 1, 0.1} × N {2¹⁴, 2¹⁶} (6), spawned after the 18.
+- **A4(b).** Layouts: L1 = bins (263, 331), N = 4096, 48 kHz; L2 = the 192 kHz pair of R4-1. (The 48 kHz pair
+  cannot carry a degree-5 device under R4-1; the SMPTE-frequency layout stays in A4(a) only.) Q = 5,
+  A₁ = A₂ = 0.4, φ = (0.4, 1.1) rad. One designated product per capture: (2, −1) = 2f₁ − f₂ (third order, non-zero
+  for both polynomials, interior and not collided in both layouts). SNR = a/s with a the exact |c(2, −1)| and
+  s = σ√(2/N); values 20, 10, 5 (inside the a/σ range 3…20 of plan N6, above the low-SNR ratio 3 of
+  configuration 8.0.0). Covered iff the reported `amplitude_interval` contains a (the `low_snr` flag is counted
+  and reported, not used). Family order: {P-q5, P-a5} × SNR {20, 10, 5} × {L1, L2} (12).
+- **A4(c).** Layout L1, device y = x, plus one injected line a·cos(2π·195n/4096 + 0.7) at the bin of (2, −1);
+  σ = 10⁻³; Q = 5; M = 29 (the 31 products without the two tones). Claim per R4-2 with B = 0 and s = the reported
+  `u_amplitude`. Levels: a/s (s = σ√(2/N)) at which the Marcum-Q probability of exceeding √(2 ln(M/α_capture)) is
+  exactly 0.2, 0.5, 0.8, 0.95. Family order: by level, spawned after the 12.
+
+### R4-6 Runnable now / not runnable (against the production code at this revision)
+
+A not-runnable criterion stays **UNEVALUATED**. It is not failed, not passed, and its roots stay reserved and
+unused.
+
+| Criterion | Runnable now | With | Reason if not |
+|---|---|---|---|
+| A1, A1(D) | yes (deterministic) | `measure_harmonics`; lab cases LAB-NL-001, 002 | — |
+| A2 (a), (b) | yes (deterministic) | `thd`; M1 `distortion.harmonic-ls`; LAB-NL-003 | — |
+| A3 (a), (b), (c) | **yes (statistical)** | `thd_plus_noise`; binding harness | — |
+| A4 (a) | yes (deterministic) | `product_plan`, `measure_products`; LAB-NL-004, 005 | — |
+| A4 (b), (c) | **yes (statistical)** | `measure_products`, `claim_threshold`; binding harness | — |
+| A5 (a) | yes (deterministic) | `level_sweep`, `memory_tests`, `static_curve`, `compression`; LAB-NL-006 | — |
+| A5 (b) | **no** | — | the interval of the 1 dB point is `withheld` in `compression` (no estimator of it exists) |
+| A6 (a), (b) | **no** | — | `analysis/nonlinear_character.py` does not exist (no `fit_clip`, `fit_tanh`) |
+| A7 | **no** | — | `analysis/antialias_props.py` does not exist; no ADAA or oversampled fixture generator |
+| A8 | **no** | — | at least four of the twelve families need code that does not exist: the certified leakage floor B (leakage control, O3), a time-variance test (LFO tremolo), a stimulus-impurity floor (impure stimulus), BLA level dependence; the biquad, FIR, noise and delay families have no pre-registered parameters. A partial A8 is not run: all twelve families must pass, and a partial run would spend the A8 roots |
+| A9 | **no** (as a criterion) | — | needs every criterion evaluated on the frozen code first; deterministic mutants of A1, A2, A4(a), A5(a) are exposed in the increment tests (37 mutants) and are not re-claimed here |
+| A10 (a) | yes (deterministic) | the repository test suites and `validate-lab` | — |
+| A10 (b), (c) | **no** | — | (b) needs the held-out archive and three platforms (after the binding run); (c) needs a profile layer for nonlinear records, which does not exist |
+
+### R4-7 Evaluation order (replaces R2-6 for this evaluation; §7 otherwise unchanged)
+
+1. Freeze record verified (hashes of this file, the harness, the analysis and fixture modules, the lab cases and
+   configuration 8.0.0). A mismatch stops the run.
+2. A10(a): the regression suites and `validate-lab`, run by the integration authority. A failure stops.
+3. Deterministic: A1 → A1(D) → A2 → A4(a) → A5(a) (lab cases LAB-NL-001…006, re-run by the harness). Any failure
+   stops before any population is generated. A7: UNEVALUATED.
+4. Statistics, each population generated once: [A8: UNEVALUATED] → A3 calibration → A3 held-out → A4
+   calibration → A4 held-out. [A5(b), A6: UNEVALUATED.]
+5. A9, A10(b), A10(c): UNEVALUATED.
+
+**Gating note.** §7 makes A8 the gate of the statistical step. A8 is unevaluated, so the gate is not established.
+An A3 or A4 outcome obtained under this revision is recorded as PASS or FAIL of that criterion **with the
+qualifier "A8 gate unevaluated"**; it cannot by itself support acceptance of M2.5. Whether to run A3 and A4 now
+or to wait for A8 is the integration authority's decision; this revision makes both possible and hides neither.
+A calibration outcome is archived and tunes nothing; the binding outcome is the held-out one.
+
+### R4-8 Seed roots (re-checked against `docs/MATHEMATICAL_CONTRACTS.md`, all rounds, and both pre-registrations)
+
+- **Reserved by §5, unchanged, unused:** A3 1237220207295204858 / 1371141928125753100; A4 3639307289535041094 /
+  3908729496994581303; A5 705931587789708071 / 491674386282860425; A6 6946862995386537270 / 3292170249665418337;
+  A8 752266532224825752 / 2183645625617922479; A9 7232007805453073452 / 6276149275515170723. To be used under
+  this revision: the four A3 and A4 roots only.
+- **Spent or reserved elsewhere (refused by the harness):** 2026120101, 2026120199, 2026120201, 2026120260,
+  2026120301, 2026120310, 2026120330, 2026120390, 2026120408, 424242, 515151, 616161, 8621589100574668733,
+  202612039001, 6811335227627918038, 20261201, 1716288729057577909, 20261202, 2026120401, 2026120402, 2026120403,
+  0x4D325F35 (1295146805), 8688658170942165211, 1309319215251134699, 569177142998195345, 3476959494557341653
+  (the checkpoint-18 list); round 4: 6720007954351585845, 6578885290113052349, 7532007681253041688,
+  7837581508907984706, 4946591704028248134, 1058174003571135471; round 5 and 6: 4369278130279365780,
+  5357519435059469170, 3236298130695892696, 3264176829999000212 (Stage D lab label); round 7: 6243691988499733736,
+  5390672648421093896, 2439252599816443446; round 8: 7750783221241440966, 7840993215975546327; the five M2.4
+  calibration roots 837007940343446286, 5275324496601373807, 4394108686856909906, 8456843351981038264,
+  4867512506078119994. The M2.4 held-out roots are derived from that workstream's freeze commit and are not known
+  here; the integration authority re-checks at freeze.
+- **New in round 9 (label roots; never evidence):** 8221971974121053505 = "DSP-LAB M2.5 lab cases (deterministic
+  fixtures, not statistical evidence)"; 4075218614699075053 = "DSP-LAB M2.5 binding harness tests (throwaway,
+  never evidence)"; 5349649809043244092 = "DSP-LAB M2.5 Revision 4 rehearsal 1 full size (throwaway, never
+  evidence)"; 5808521719385462726 = "DSP-LAB M2.5 Revision 4 rehearsal 2 reduced (throwaway, never evidence)".
+- **Collisions: none** (all twelve reserved roots distinct; none equal to any root above; the four new roots
+  distinct from all of them). The check is repeated by the harness at start and by its tests.
+
+### R4-9 Harness and freeze
+
+`scripts/m2_5/binding_evaluation.py` implements R4-5 and the regions of R2-3 (recomputed from the Clopper–Pearson
+rule and compared with the quoted numbers at full n). It refuses a reserved root without `--binding`; in binding
+mode it refuses a dirty tree, a missing or mismatching freeze record, a root already recorded as spent, a
+reduced sample size, and an existing result file. `--freeze` writes the freeze record once. `--rehearsal` runs the
+same code on a throwaway label root and is never evidence. Commands: `docs/M2_5_BINDING_RUN_INSTRUCTIONS.md`.
+
+| Revision | Checkpoint | Commit | Change |
+|---|---|---|---|
+| 4 | round 9 (OWNER-027), 2026-12-09 | this commit | Freeze candidate. R4-1 F-NL-05 revised (48 kHz pair at Q = 3 on P-a3; refusal kept and tested); R4-2 additive capture threshold adopted; R4-3 O1–O4 adopted; R4-4 no tolerance T exists, no criterion depends on it; R4-5 open fixture parameters of A3 and A4 fixed; R4-6 runnable table (A5(b), A6, A7, A8, A9, A10(b, c) UNEVALUATED); R4-7 order and gating note; R4-8 roots. Data seen before the change: none |
