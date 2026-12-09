@@ -1,0 +1,1897 @@
+{
+ "purpose": "M2.3 line-claim gate, scope experiment E-G4: hann claims of gate revision 2.1 by scope label, with a second component at 1 to 4 bins, left out of the model (fit A) and included in it (fit B), on the same records.",
+ "status": "exploratory research; pre-registered in docs/M2_3_GATE_SCOPE_EXPERIMENT_E_G4.md (commit 5c60464); single run; not binding evidence; E-G2 and E-G3 not re-run",
+ "design": {
+  "configuration": "8.0.0",
+  "trials_per_cell": 400,
+  "registered_trials": 400,
+  "n": 1024,
+  "weighting": "hann",
+  "rho": 8.0,
+  "noise_reference_samples": 2048,
+  "target_frequency": "13713/102400",
+  "nominal_miss_rate": 0.05,
+  "judged_tests": 32,
+  "per_test_alpha": 0.0015625,
+  "k_max_examples": {
+   "50": 8,
+   "100": 12,
+   "200": 20,
+   "400": 34
+  },
+  "fits": {
+   "A": "model [f_A]: second component unmodelled",
+   "B": "model [f_A, f_A + d/N]: second component modelled"
+  }
+ },
+ "seed": {
+  "label": "DSP-LAB M2.3 gate scope experiment E-G4 (exploratory, OWNER-029; not binding evidence)",
+  "root": 5476898373276628824,
+  "pilot_label": "DSP-LAB M2.3 gate scope experiment E-G4 pilot timing (throwaway; not evidence)",
+  "pilot_root": 6035531749766371957,
+  "streams": "SeedSequence(root, spawn_key=(25, cell index))",
+  "checked_against_integers_in": [
+   "docs/MATHEMATICAL_CONTRACTS.md",
+   "docs/M2_4_PREREGISTRATION.md",
+   "docs/M2_5_PREREGISTRATION.md",
+   "docs/PARALLEL_PROGRAMME.md",
+   "scripts/m2_4/binding_evaluation.py",
+   "scripts/m2_5/binding_evaluation.py",
+   "scripts/m2_3/gate_revision_2_validation.py",
+   "scripts/m2_3/gate_revision_2_1_validation.py",
+   "results/m2.4/**"
+  ],
+  "integers_scanned": 107311
+ },
+ "verdict": {
+  "K1": true,
+  "K2": true,
+  "K3": true,
+  "PASS": true
+ },
+ "judged_rows": [
+  {
+   "cell": 0,
+   "d_bins": "1",
+   "neighbour_db": 0.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "amplitude",
+   "stated": 179,
+   "missed": 115,
+   "labels": {
+    "resolved": 179,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 221
+   },
+   "judged": false,
+   "cp_lower": 0.5302668014138429,
+   "k_max": 19,
+   "within_tolerance": false
+  },
+  {
+   "cell": 0,
+   "d_bins": "1",
+   "neighbour_db": 0.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "phase",
+   "stated": 147,
+   "missed": 113,
+   "labels": {
+    "resolved": 147,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 253
+   },
+   "judged": false,
+   "cp_lower": 0.6525044428462062,
+   "k_max": 16,
+   "within_tolerance": false
+  },
+  {
+   "cell": 0,
+   "d_bins": "1",
+   "neighbour_db": 0.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "labels": {
+    "resolved": 0,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 400
+   },
+   "judged": false
+  },
+  {
+   "cell": 0,
+   "d_bins": "1",
+   "neighbour_db": 0.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "labels": {
+    "resolved": 0,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 400
+   },
+   "judged": false
+  },
+  {
+   "cell": 1,
+   "d_bins": "1",
+   "neighbour_db": 3.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "amplitude",
+   "stated": 2,
+   "missed": 1,
+   "labels": {
+    "resolved": 2,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 398
+   },
+   "judged": false,
+   "cp_lower": 0.0007815554144329254,
+   "k_max": 2,
+   "within_tolerance": true
+  },
+  {
+   "cell": 1,
+   "d_bins": "1",
+   "neighbour_db": 3.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "phase",
+   "stated": 1,
+   "missed": 1,
+   "labels": {
+    "resolved": 1,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 399
+   },
+   "judged": false,
+   "cp_lower": 0.0015625000000000218,
+   "k_max": 1,
+   "within_tolerance": true
+  },
+  {
+   "cell": 1,
+   "d_bins": "1",
+   "neighbour_db": 3.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "labels": {
+    "resolved": 0,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 400
+   },
+   "judged": false
+  },
+  {
+   "cell": 1,
+   "d_bins": "1",
+   "neighbour_db": 3.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "labels": {
+    "resolved": 0,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 400
+   },
+   "judged": false
+  },
+  {
+   "cell": 2,
+   "d_bins": "3/2",
+   "neighbour_db": 0.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "amplitude",
+   "stated": 237,
+   "missed": 37,
+   "labels": {
+    "resolved": 237,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 163
+   },
+   "judged": false,
+   "cp_lower": 0.09395942923933137,
+   "k_max": 23,
+   "within_tolerance": false
+  },
+  {
+   "cell": 2,
+   "d_bins": "3/2",
+   "neighbour_db": 0.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "phase",
+   "stated": 230,
+   "missed": 31,
+   "labels": {
+    "resolved": 230,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 170
+   },
+   "judged": false,
+   "cp_lower": 0.07649326561132563,
+   "k_max": 22,
+   "within_tolerance": false
+  },
+  {
+   "cell": 2,
+   "d_bins": "3/2",
+   "neighbour_db": 0.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "labels": {
+    "resolved": 0,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 400
+   },
+   "judged": false
+  },
+  {
+   "cell": 2,
+   "d_bins": "3/2",
+   "neighbour_db": 0.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "labels": {
+    "resolved": 0,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 400
+   },
+   "judged": false
+  },
+  {
+   "cell": 3,
+   "d_bins": "3/2",
+   "neighbour_db": 3.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "amplitude",
+   "stated": 10,
+   "missed": 3,
+   "labels": {
+    "resolved": 10,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 390
+   },
+   "judged": false,
+   "cp_lower": 0.02456508909851713,
+   "k_max": 3,
+   "within_tolerance": true
+  },
+  {
+   "cell": 3,
+   "d_bins": "3/2",
+   "neighbour_db": 3.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "phase",
+   "stated": 10,
+   "missed": 1,
+   "labels": {
+    "resolved": 10,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 390
+   },
+   "judged": false,
+   "cp_lower": 0.0001563599721234326,
+   "k_max": 3,
+   "within_tolerance": true
+  },
+  {
+   "cell": 3,
+   "d_bins": "3/2",
+   "neighbour_db": 3.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "labels": {
+    "resolved": 0,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 400
+   },
+   "judged": false
+  },
+  {
+   "cell": 3,
+   "d_bins": "3/2",
+   "neighbour_db": 3.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "labels": {
+    "resolved": 0,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 400
+   },
+   "judged": false
+  },
+  {
+   "cell": 4,
+   "d_bins": "7/4",
+   "neighbour_db": 0.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "amplitude",
+   "stated": 264,
+   "missed": 11,
+   "labels": {
+    "resolved": 264,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 136
+   },
+   "judged": false,
+   "cp_lower": 0.014174254085475728,
+   "k_max": 25,
+   "within_tolerance": true
+  },
+  {
+   "cell": 4,
+   "d_bins": "7/4",
+   "neighbour_db": 0.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "phase",
+   "stated": 263,
+   "missed": 16,
+   "labels": {
+    "resolved": 263,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 137
+   },
+   "judged": false,
+   "cp_lower": 0.025876751090318797,
+   "k_max": 25,
+   "within_tolerance": true
+  },
+  {
+   "cell": 4,
+   "d_bins": "7/4",
+   "neighbour_db": 0.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "labels": {
+    "resolved": 0,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 400
+   },
+   "judged": false
+  },
+  {
+   "cell": 4,
+   "d_bins": "7/4",
+   "neighbour_db": 0.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "labels": {
+    "resolved": 0,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 400
+   },
+   "judged": false
+  },
+  {
+   "cell": 5,
+   "d_bins": "7/4",
+   "neighbour_db": 3.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "amplitude",
+   "stated": 14,
+   "missed": 0,
+   "labels": {
+    "resolved": 14,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 386
+   },
+   "judged": false,
+   "cp_lower": 0.0,
+   "k_max": 4,
+   "within_tolerance": true
+  },
+  {
+   "cell": 5,
+   "d_bins": "7/4",
+   "neighbour_db": 3.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "phase",
+   "stated": 14,
+   "missed": 1,
+   "labels": {
+    "resolved": 14,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 386
+   },
+   "judged": false,
+   "cp_lower": 0.00011168818927993675,
+   "k_max": 4,
+   "within_tolerance": true
+  },
+  {
+   "cell": 5,
+   "d_bins": "7/4",
+   "neighbour_db": 3.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "labels": {
+    "resolved": 0,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 400
+   },
+   "judged": false
+  },
+  {
+   "cell": 5,
+   "d_bins": "7/4",
+   "neighbour_db": 3.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "labels": {
+    "resolved": 0,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 400
+   },
+   "judged": false
+  },
+  {
+   "cell": 6,
+   "d_bins": "2",
+   "neighbour_db": 0.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "amplitude",
+   "stated": 255,
+   "missed": 9,
+   "labels": {
+    "resolved": 255,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 145
+   },
+   "judged": true,
+   "cp_lower": 0.010381691810384092,
+   "k_max": 24,
+   "within_tolerance": true
+  },
+  {
+   "cell": 6,
+   "d_bins": "2",
+   "neighbour_db": 0.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "phase",
+   "stated": 253,
+   "missed": 11,
+   "labels": {
+    "resolved": 253,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 147
+   },
+   "judged": true,
+   "cp_lower": 0.014798406298644495,
+   "k_max": 24,
+   "within_tolerance": true
+  },
+  {
+   "cell": 6,
+   "d_bins": "2",
+   "neighbour_db": 0.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "amplitude",
+   "stated": 400,
+   "missed": 15,
+   "labels": {
+    "resolved": 0,
+    "cell": 400,
+    "conditional": 0,
+    "not_stated": 0
+   },
+   "judged": true,
+   "cp_lower": 0.015326579635876178,
+   "k_max": 34,
+   "within_tolerance": true
+  },
+  {
+   "cell": 6,
+   "d_bins": "2",
+   "neighbour_db": 0.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "phase",
+   "stated": 398,
+   "missed": 18,
+   "labels": {
+    "resolved": 0,
+    "cell": 398,
+    "conditional": 0,
+    "not_stated": 2
+   },
+   "judged": true,
+   "cp_lower": 0.02029425552064512,
+   "k_max": 34,
+   "within_tolerance": true
+  },
+  {
+   "cell": 7,
+   "d_bins": "2",
+   "neighbour_db": 3.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "amplitude",
+   "stated": 18,
+   "missed": 1,
+   "labels": {
+    "resolved": 18,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 382
+   },
+   "judged": true,
+   "cp_lower": 8.686966973297445e-05,
+   "k_max": 4,
+   "within_tolerance": true
+  },
+  {
+   "cell": 7,
+   "d_bins": "2",
+   "neighbour_db": 3.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "phase",
+   "stated": 18,
+   "missed": 0,
+   "labels": {
+    "resolved": 18,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 382
+   },
+   "judged": true,
+   "cp_lower": 0.0,
+   "k_max": 4,
+   "within_tolerance": true
+  },
+  {
+   "cell": 7,
+   "d_bins": "2",
+   "neighbour_db": 3.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "amplitude",
+   "stated": 400,
+   "missed": 13,
+   "labels": {
+    "resolved": 0,
+    "cell": 400,
+    "conditional": 0,
+    "not_stated": 0
+   },
+   "judged": true,
+   "cp_lower": 0.012241696429301108,
+   "k_max": 34,
+   "within_tolerance": true
+  },
+  {
+   "cell": 7,
+   "d_bins": "2",
+   "neighbour_db": 3.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "phase",
+   "stated": 398,
+   "missed": 19,
+   "labels": {
+    "resolved": 0,
+    "cell": 398,
+    "conditional": 0,
+    "not_stated": 2
+   },
+   "judged": true,
+   "cp_lower": 0.021977726888978262,
+   "k_max": 34,
+   "within_tolerance": true
+  },
+  {
+   "cell": 8,
+   "d_bins": "59/25",
+   "neighbour_db": 0.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "amplitude",
+   "stated": 263,
+   "missed": 13,
+   "labels": {
+    "resolved": 263,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 137
+   },
+   "judged": true,
+   "cp_lower": 0.018707592774138457,
+   "k_max": 25,
+   "within_tolerance": true
+  },
+  {
+   "cell": 8,
+   "d_bins": "59/25",
+   "neighbour_db": 0.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "phase",
+   "stated": 262,
+   "missed": 12,
+   "labels": {
+    "resolved": 262,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 138
+   },
+   "judged": true,
+   "cp_lower": 0.01649729844176355,
+   "k_max": 25,
+   "within_tolerance": true
+  },
+  {
+   "cell": 8,
+   "d_bins": "59/25",
+   "neighbour_db": 0.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "amplitude",
+   "stated": 400,
+   "missed": 15,
+   "labels": {
+    "resolved": 0,
+    "cell": 400,
+    "conditional": 0,
+    "not_stated": 0
+   },
+   "judged": true,
+   "cp_lower": 0.015326579635876178,
+   "k_max": 34,
+   "within_tolerance": true
+  },
+  {
+   "cell": 8,
+   "d_bins": "59/25",
+   "neighbour_db": 0.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "phase",
+   "stated": 398,
+   "missed": 21,
+   "labels": {
+    "resolved": 0,
+    "cell": 398,
+    "conditional": 0,
+    "not_stated": 2
+   },
+   "judged": true,
+   "cp_lower": 0.02541342865156815,
+   "k_max": 34,
+   "within_tolerance": true
+  },
+  {
+   "cell": 9,
+   "d_bins": "59/25",
+   "neighbour_db": 3.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "amplitude",
+   "stated": 18,
+   "missed": 1,
+   "labels": {
+    "resolved": 18,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 382
+   },
+   "judged": true,
+   "cp_lower": 8.686966973297445e-05,
+   "k_max": 4,
+   "within_tolerance": true
+  },
+  {
+   "cell": 9,
+   "d_bins": "59/25",
+   "neighbour_db": 3.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "phase",
+   "stated": 17,
+   "missed": 0,
+   "labels": {
+    "resolved": 17,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 383
+   },
+   "judged": true,
+   "cp_lower": 0.0,
+   "k_max": 4,
+   "within_tolerance": true
+  },
+  {
+   "cell": 9,
+   "d_bins": "59/25",
+   "neighbour_db": 3.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "amplitude",
+   "stated": 400,
+   "missed": 14,
+   "labels": {
+    "resolved": 0,
+    "cell": 400,
+    "conditional": 0,
+    "not_stated": 0
+   },
+   "judged": true,
+   "cp_lower": 0.013766251776300985,
+   "k_max": 34,
+   "within_tolerance": true
+  },
+  {
+   "cell": 9,
+   "d_bins": "59/25",
+   "neighbour_db": 3.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "phase",
+   "stated": 397,
+   "missed": 30,
+   "labels": {
+    "resolved": 0,
+    "cell": 397,
+    "conditional": 0,
+    "not_stated": 3
+   },
+   "judged": true,
+   "cp_lower": 0.041868121320172716,
+   "k_max": 34,
+   "within_tolerance": true
+  },
+  {
+   "cell": 10,
+   "d_bins": "3",
+   "neighbour_db": 0.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "amplitude",
+   "stated": 269,
+   "missed": 18,
+   "labels": {
+    "resolved": 269,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 131
+   },
+   "judged": true,
+   "cp_lower": 0.030195634125991258,
+   "k_max": 25,
+   "within_tolerance": true
+  },
+  {
+   "cell": 10,
+   "d_bins": "3",
+   "neighbour_db": 0.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "phase",
+   "stated": 268,
+   "missed": 12,
+   "labels": {
+    "resolved": 268,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 132
+   },
+   "judged": true,
+   "cp_lower": 0.016123186925037787,
+   "k_max": 25,
+   "within_tolerance": true
+  },
+  {
+   "cell": 10,
+   "d_bins": "3",
+   "neighbour_db": 0.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "amplitude",
+   "stated": 400,
+   "missed": 22,
+   "labels": {
+    "resolved": 0,
+    "cell": 400,
+    "conditional": 0,
+    "not_stated": 0
+   },
+   "judged": true,
+   "cp_lower": 0.027024978301752232,
+   "k_max": 34,
+   "within_tolerance": true
+  },
+  {
+   "cell": 10,
+   "d_bins": "3",
+   "neighbour_db": 0.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "phase",
+   "stated": 399,
+   "missed": 18,
+   "labels": {
+    "resolved": 0,
+    "cell": 399,
+    "conditional": 0,
+    "not_stated": 1
+   },
+   "judged": true,
+   "cp_lower": 0.02024280227767681,
+   "k_max": 34,
+   "within_tolerance": true
+  },
+  {
+   "cell": 11,
+   "d_bins": "3",
+   "neighbour_db": 3.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "amplitude",
+   "stated": 9,
+   "missed": 0,
+   "labels": {
+    "resolved": 9,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 391
+   },
+   "judged": true,
+   "cp_lower": 0.0,
+   "k_max": 3,
+   "within_tolerance": true
+  },
+  {
+   "cell": 11,
+   "d_bins": "3",
+   "neighbour_db": 3.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "phase",
+   "stated": 9,
+   "missed": 0,
+   "labels": {
+    "resolved": 9,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 391
+   },
+   "judged": true,
+   "cp_lower": 0.0,
+   "k_max": 3,
+   "within_tolerance": true
+  },
+  {
+   "cell": 11,
+   "d_bins": "3",
+   "neighbour_db": 3.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "amplitude",
+   "stated": 399,
+   "missed": 23,
+   "labels": {
+    "resolved": 0,
+    "cell": 399,
+    "conditional": 0,
+    "not_stated": 1
+   },
+   "judged": true,
+   "cp_lower": 0.02885739703849751,
+   "k_max": 34,
+   "within_tolerance": true
+  },
+  {
+   "cell": 11,
+   "d_bins": "3",
+   "neighbour_db": 3.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "phase",
+   "stated": 396,
+   "missed": 17,
+   "labels": {
+    "resolved": 0,
+    "cell": 396,
+    "conditional": 0,
+    "not_stated": 4
+   },
+   "judged": true,
+   "cp_lower": 0.01873126239605232,
+   "k_max": 34,
+   "within_tolerance": true
+  },
+  {
+   "cell": 12,
+   "d_bins": "4",
+   "neighbour_db": 0.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "amplitude",
+   "stated": 260,
+   "missed": 8,
+   "labels": {
+    "resolved": 260,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 140
+   },
+   "judged": true,
+   "cp_lower": 0.008220348297309867,
+   "k_max": 24,
+   "within_tolerance": true
+  },
+  {
+   "cell": 12,
+   "d_bins": "4",
+   "neighbour_db": 0.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "phase",
+   "stated": 259,
+   "missed": 19,
+   "labels": {
+    "resolved": 259,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 141
+   },
+   "judged": true,
+   "cp_lower": 0.03399446351931934,
+   "k_max": 24,
+   "within_tolerance": true
+  },
+  {
+   "cell": 12,
+   "d_bins": "4",
+   "neighbour_db": 0.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "amplitude",
+   "stated": 400,
+   "missed": 16,
+   "labels": {
+    "resolved": 400,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 0
+   },
+   "judged": true,
+   "cp_lower": 0.016919387130664813,
+   "k_max": 34,
+   "within_tolerance": true
+  },
+  {
+   "cell": 12,
+   "d_bins": "4",
+   "neighbour_db": 0.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "phase",
+   "stated": 399,
+   "missed": 27,
+   "labels": {
+    "resolved": 399,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 1
+   },
+   "judged": true,
+   "cp_lower": 0.036082070760106125,
+   "k_max": 34,
+   "within_tolerance": true
+  },
+  {
+   "cell": 13,
+   "d_bins": "4",
+   "neighbour_db": 3.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "amplitude",
+   "stated": 14,
+   "missed": 0,
+   "labels": {
+    "resolved": 14,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 386
+   },
+   "judged": true,
+   "cp_lower": 0.0,
+   "k_max": 4,
+   "within_tolerance": true
+  },
+  {
+   "cell": 13,
+   "d_bins": "4",
+   "neighbour_db": 3.0,
+   "fit": "A",
+   "rule": "K1",
+   "claim": "phase",
+   "stated": 14,
+   "missed": 0,
+   "labels": {
+    "resolved": 14,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 386
+   },
+   "judged": true,
+   "cp_lower": 0.0,
+   "k_max": 4,
+   "within_tolerance": true
+  },
+  {
+   "cell": 13,
+   "d_bins": "4",
+   "neighbour_db": 3.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "amplitude",
+   "stated": 400,
+   "missed": 19,
+   "labels": {
+    "resolved": 400,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 0
+   },
+   "judged": true,
+   "cp_lower": 0.0218665156863838,
+   "k_max": 34,
+   "within_tolerance": true
+  },
+  {
+   "cell": 13,
+   "d_bins": "4",
+   "neighbour_db": 3.0,
+   "fit": "B",
+   "rule": "K2",
+   "claim": "phase",
+   "stated": 398,
+   "missed": 25,
+   "labels": {
+    "resolved": 398,
+    "cell": 0,
+    "conditional": 0,
+    "not_stated": 2
+   },
+   "judged": true,
+   "cp_lower": 0.03252042930329102,
+   "k_max": 34,
+   "within_tolerance": true
+  }
+ ],
+ "K3_violations": {},
+ "cells": [
+  {
+   "index": 0,
+   "d_bins": "1",
+   "neighbour_db": 0.0,
+   "in_cell": true,
+   "judged": false,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "neighbour_kappa_sd": 8.0,
+   "bias_sd_worst_phase_fit_A": 4.000000139117307,
+   "predicted_miss_if_stated_on_every_record_fit_A": 0.6537149411860246,
+   "counts": {
+    "A.all_records.amplitude.miss": 267,
+    "A.amplitude.label.not_stated": 221,
+    "A.amplitude.label.resolved": 179,
+    "A.amplitude.resolved.miss": 115,
+    "A.amplitude.stated": 179,
+    "A.amplitude.stated.miss": 115,
+    "A.amplitude.withheld": 221,
+    "A.detected": 394,
+    "A.phase.label.not_stated": 253,
+    "A.phase.label.resolved": 147,
+    "A.phase.resolved.miss": 113,
+    "A.phase.stated": 147,
+    "A.phase.stated.miss": 113,
+    "A.phase.withheld": 253,
+    "A.residual_check.excess": 219,
+    "A.residual_check.passed": 181,
+    "B.all_records.amplitude.miss": 27,
+    "B.amplitude.label.not_stated": 400,
+    "B.amplitude.withheld": 400,
+    "B.detected": 400,
+    "B.phase.label.not_stated": 400,
+    "B.phase.withheld": 400,
+    "B.residual_check.passed": 400,
+    "records": 400
+   },
+   "conditions": {
+    "A": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 5,
+     "PHASE_LOW_SNR": 78,
+     "UNMODELLED_CONTENT": 54,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 219
+    },
+    "B": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "OVERLAPPING_COMPONENTS": 400,
+     "PHASE_LOW_SNR": 5,
+     "UNMODELLED_CONTENT": 1
+    }
+   }
+  },
+  {
+   "index": 1,
+   "d_bins": "1",
+   "neighbour_db": 3.0,
+   "in_cell": true,
+   "judged": false,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "neighbour_kappa_sd": 11.300300356982035,
+   "bias_sd_worst_phase_fit_A": 5.650150374999437,
+   "predicted_miss_if_stated_on_every_record_fit_A": 0.7697286033822185,
+   "counts": {
+    "A.all_records.amplitude.miss": 313,
+    "A.amplitude.label.not_stated": 398,
+    "A.amplitude.label.resolved": 2,
+    "A.amplitude.resolved.miss": 1,
+    "A.amplitude.stated": 2,
+    "A.amplitude.stated.miss": 1,
+    "A.amplitude.withheld": 398,
+    "A.detected": 372,
+    "A.phase.label.not_stated": 399,
+    "A.phase.label.resolved": 1,
+    "A.phase.resolved.miss": 1,
+    "A.phase.stated": 1,
+    "A.phase.stated.miss": 1,
+    "A.phase.withheld": 399,
+    "A.residual_check.excess": 398,
+    "A.residual_check.passed": 2,
+    "B.all_records.amplitude.miss": 17,
+    "B.amplitude.label.not_stated": 400,
+    "B.amplitude.withheld": 400,
+    "B.detected": 400,
+    "B.phase.label.not_stated": 400,
+    "B.phase.withheld": 400,
+    "B.residual_check.passed": 400,
+    "records": 400
+   },
+   "conditions": {
+    "A": {
+     "LOW_SNR": 25,
+     "PHASE_LOW_SNR": 97,
+     "UNMODELLED_CONTENT": 304,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 398
+    },
+    "B": {
+     "OVERLAPPING_COMPONENTS": 400,
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 1
+    }
+   }
+  },
+  {
+   "index": 2,
+   "d_bins": "3/2",
+   "neighbour_db": 0.0,
+   "in_cell": true,
+   "judged": false,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "neighbour_kappa_sd": 8.0,
+   "bias_sd_worst_phase_fit_A": 1.3581222832722997,
+   "predicted_miss_if_stated_on_every_record_fit_A": 0.16125120120841172,
+   "counts": {
+    "A.all_records.amplitude.miss": 66,
+    "A.amplitude.label.not_stated": 163,
+    "A.amplitude.label.resolved": 237,
+    "A.amplitude.resolved.miss": 37,
+    "A.amplitude.stated": 237,
+    "A.amplitude.stated.miss": 37,
+    "A.amplitude.withheld": 163,
+    "A.detected": 400,
+    "A.phase.label.not_stated": 170,
+    "A.phase.label.resolved": 230,
+    "A.phase.resolved.miss": 31,
+    "A.phase.stated": 230,
+    "A.phase.stated.miss": 31,
+    "A.phase.withheld": 170,
+    "A.residual_check.excess": 161,
+    "A.residual_check.passed": 239,
+    "B.all_records.amplitude.miss": 23,
+    "B.amplitude.label.not_stated": 400,
+    "B.amplitude.withheld": 400,
+    "B.detected": 400,
+    "B.phase.label.not_stated": 400,
+    "B.phase.withheld": 400,
+    "B.residual_check.passed": 400,
+    "records": 400
+   },
+   "conditions": {
+    "A": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "PHASE_LOW_SNR": 15,
+     "UNMODELLED_CONTENT": 42,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 161
+    },
+    "B": {
+     "OVERLAPPING_COMPONENTS": 400
+    }
+   }
+  },
+  {
+   "index": 3,
+   "d_bins": "3/2",
+   "neighbour_db": 3.0,
+   "in_cell": true,
+   "judged": false,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "neighbour_kappa_sd": 11.300300356982035,
+   "bias_sd_worst_phase_fit_A": 1.918398715310903,
+   "predicted_miss_if_stated_on_every_record_fit_A": 0.26991275186513997,
+   "counts": {
+    "A.all_records.amplitude.miss": 113,
+    "A.amplitude.label.not_stated": 390,
+    "A.amplitude.label.resolved": 10,
+    "A.amplitude.resolved.miss": 3,
+    "A.amplitude.stated": 10,
+    "A.amplitude.stated.miss": 3,
+    "A.amplitude.withheld": 390,
+    "A.detected": 400,
+    "A.phase.label.not_stated": 390,
+    "A.phase.label.resolved": 10,
+    "A.phase.resolved.miss": 1,
+    "A.phase.stated": 10,
+    "A.phase.stated.miss": 1,
+    "A.phase.withheld": 390,
+    "A.residual_check.excess": 390,
+    "A.residual_check.passed": 10,
+    "B.all_records.amplitude.miss": 23,
+    "B.amplitude.label.not_stated": 400,
+    "B.amplitude.withheld": 400,
+    "B.detected": 400,
+    "B.phase.label.not_stated": 400,
+    "B.phase.withheld": 400,
+    "B.residual_check.passed": 400,
+    "records": 400
+   },
+   "conditions": {
+    "A": {
+     "PHASE_LOW_SNR": 20,
+     "UNMODELLED_CONTENT": 268,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 390
+    },
+    "B": {
+     "OVERLAPPING_COMPONENTS": 400,
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 1
+    }
+   }
+  },
+  {
+   "index": 4,
+   "d_bins": "7/4",
+   "neighbour_db": 0.0,
+   "in_cell": true,
+   "judged": false,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "neighbour_kappa_sd": 8.0,
+   "bias_sd_worst_phase_fit_A": 0.49887657534271607,
+   "predicted_miss_if_stated_on_every_record_fit_A": 0.06442807693047231,
+   "counts": {
+    "A.all_records.amplitude.miss": 21,
+    "A.amplitude.label.not_stated": 136,
+    "A.amplitude.label.resolved": 264,
+    "A.amplitude.resolved.miss": 11,
+    "A.amplitude.stated": 264,
+    "A.amplitude.stated.miss": 11,
+    "A.amplitude.withheld": 136,
+    "A.detected": 400,
+    "A.phase.label.not_stated": 137,
+    "A.phase.label.resolved": 263,
+    "A.phase.resolved.miss": 16,
+    "A.phase.stated": 263,
+    "A.phase.stated.miss": 16,
+    "A.phase.withheld": 137,
+    "A.residual_check.excess": 136,
+    "A.residual_check.passed": 264,
+    "B.all_records.amplitude.miss": 22,
+    "B.amplitude.label.not_stated": 400,
+    "B.amplitude.withheld": 400,
+    "B.detected": 400,
+    "B.phase.label.not_stated": 400,
+    "B.phase.withheld": 400,
+    "B.residual_check.passed": 400,
+    "records": 400
+   },
+   "conditions": {
+    "A": {
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 34,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 136
+    },
+    "B": {
+     "OVERLAPPING_COMPONENTS": 400,
+     "PHASE_LOW_SNR": 1
+    }
+   }
+  },
+  {
+   "index": 5,
+   "d_bins": "7/4",
+   "neighbour_db": 3.0,
+   "in_cell": true,
+   "judged": false,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "neighbour_kappa_sd": 11.300300356982035,
+   "bias_sd_worst_phase_fit_A": 0.7046818928044086,
+   "predicted_miss_if_stated_on_every_record_fit_A": 0.07908302669973806,
+   "counts": {
+    "A.all_records.amplitude.miss": 18,
+    "A.amplitude.label.not_stated": 386,
+    "A.amplitude.label.resolved": 14,
+    "A.amplitude.resolved.miss": 0,
+    "A.amplitude.stated": 14,
+    "A.amplitude.stated.miss": 0,
+    "A.amplitude.withheld": 386,
+    "A.detected": 400,
+    "A.phase.label.not_stated": 386,
+    "A.phase.label.resolved": 14,
+    "A.phase.resolved.miss": 1,
+    "A.phase.stated": 14,
+    "A.phase.stated.miss": 1,
+    "A.phase.withheld": 386,
+    "A.residual_check.excess": 386,
+    "A.residual_check.passed": 14,
+    "B.all_records.amplitude.miss": 15,
+    "B.amplitude.label.not_stated": 400,
+    "B.amplitude.withheld": 400,
+    "B.detected": 400,
+    "B.phase.label.not_stated": 400,
+    "B.phase.withheld": 400,
+    "B.residual_check.passed": 400,
+    "records": 400
+   },
+   "conditions": {
+    "A": {
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 212,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 386
+    },
+    "B": {
+     "OVERLAPPING_COMPONENTS": 400,
+     "PHASE_LOW_SNR": 1
+    }
+   }
+  },
+  {
+   "index": 6,
+   "d_bins": "2",
+   "neighbour_db": 0.0,
+   "in_cell": false,
+   "judged": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "neighbour_kappa_sd": 8.0,
+   "bias_sd_worst_phase_fit_A": 9.148147085217198e-08,
+   "predicted_miss_if_stated_on_every_record_fit_A": 0.050000000000000426,
+   "counts": {
+    "A.all_records.amplitude.miss": 15,
+    "A.amplitude.label.not_stated": 145,
+    "A.amplitude.label.resolved": 255,
+    "A.amplitude.resolved.miss": 9,
+    "A.amplitude.stated": 255,
+    "A.amplitude.stated.miss": 9,
+    "A.amplitude.withheld": 145,
+    "A.detected": 400,
+    "A.phase.label.not_stated": 147,
+    "A.phase.label.resolved": 253,
+    "A.phase.resolved.miss": 11,
+    "A.phase.stated": 253,
+    "A.phase.stated.miss": 11,
+    "A.phase.withheld": 147,
+    "A.residual_check.excess": 145,
+    "A.residual_check.passed": 255,
+    "B.all_records.amplitude.miss": 15,
+    "B.amplitude.cell.miss": 15,
+    "B.amplitude.label.cell": 400,
+    "B.amplitude.stated": 400,
+    "B.amplitude.stated.miss": 15,
+    "B.detected": 400,
+    "B.phase.cell.miss": 18,
+    "B.phase.label.cell": 398,
+    "B.phase.label.not_stated": 2,
+    "B.phase.stated": 398,
+    "B.phase.stated.miss": 18,
+    "B.phase.withheld": 2,
+    "B.residual_check.passed": 400,
+    "records": 400
+   },
+   "conditions": {
+    "A": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 22,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 145
+    },
+    "B": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 1
+    }
+   }
+  },
+  {
+   "index": 7,
+   "d_bins": "2",
+   "neighbour_db": 3.0,
+   "in_cell": false,
+   "judged": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "neighbour_kappa_sd": 11.300300356982035,
+   "bias_sd_worst_phase_fit_A": 1.2922101221600505e-07,
+   "predicted_miss_if_stated_on_every_record_fit_A": 0.05000000000000092,
+   "counts": {
+    "A.all_records.amplitude.miss": 13,
+    "A.amplitude.label.not_stated": 382,
+    "A.amplitude.label.resolved": 18,
+    "A.amplitude.resolved.miss": 1,
+    "A.amplitude.stated": 18,
+    "A.amplitude.stated.miss": 1,
+    "A.amplitude.withheld": 382,
+    "A.detected": 400,
+    "A.phase.label.not_stated": 382,
+    "A.phase.label.resolved": 18,
+    "A.phase.resolved.miss": 0,
+    "A.phase.stated": 18,
+    "A.phase.stated.miss": 0,
+    "A.phase.withheld": 382,
+    "A.residual_check.excess": 382,
+    "A.residual_check.passed": 18,
+    "B.all_records.amplitude.miss": 13,
+    "B.amplitude.cell.miss": 13,
+    "B.amplitude.label.cell": 400,
+    "B.amplitude.stated": 400,
+    "B.amplitude.stated.miss": 13,
+    "B.detected": 400,
+    "B.phase.cell.miss": 19,
+    "B.phase.label.cell": 398,
+    "B.phase.label.not_stated": 2,
+    "B.phase.stated": 398,
+    "B.phase.stated.miss": 19,
+    "B.phase.withheld": 2,
+    "B.residual_check.passed": 400,
+    "records": 400
+   },
+   "conditions": {
+    "A": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 214,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 382
+    },
+    "B": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 1
+    }
+   }
+  },
+  {
+   "index": 8,
+   "d_bins": "59/25",
+   "neighbour_db": 0.0,
+   "in_cell": false,
+   "judged": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "neighbour_kappa_sd": 8.0,
+   "bias_sd_worst_phase_fit_A": 0.21365631987862155,
+   "predicted_miss_if_stated_on_every_record_fit_A": 0.05262074834933556,
+   "counts": {
+    "A.all_records.amplitude.miss": 16,
+    "A.amplitude.label.not_stated": 137,
+    "A.amplitude.label.resolved": 263,
+    "A.amplitude.resolved.miss": 13,
+    "A.amplitude.stated": 263,
+    "A.amplitude.stated.miss": 13,
+    "A.amplitude.withheld": 137,
+    "A.detected": 400,
+    "A.phase.label.not_stated": 138,
+    "A.phase.label.resolved": 262,
+    "A.phase.resolved.miss": 12,
+    "A.phase.stated": 262,
+    "A.phase.stated.miss": 12,
+    "A.phase.withheld": 138,
+    "A.residual_check.excess": 137,
+    "A.residual_check.passed": 263,
+    "B.all_records.amplitude.miss": 15,
+    "B.amplitude.cell.miss": 15,
+    "B.amplitude.label.cell": 400,
+    "B.amplitude.stated": 400,
+    "B.amplitude.stated.miss": 15,
+    "B.detected": 400,
+    "B.phase.cell.miss": 21,
+    "B.phase.label.cell": 398,
+    "B.phase.label.not_stated": 2,
+    "B.phase.stated": 398,
+    "B.phase.stated.miss": 21,
+    "B.phase.withheld": 2,
+    "B.residual_check.passed": 400,
+    "records": 400
+   },
+   "conditions": {
+    "A": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 30,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 137
+    },
+    "B": {
+     "PHASE_LOW_SNR": 2
+    }
+   }
+  },
+  {
+   "index": 9,
+   "d_bins": "59/25",
+   "neighbour_db": 3.0,
+   "in_cell": false,
+   "judged": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "neighbour_kappa_sd": 11.300300356982035,
+   "bias_sd_worst_phase_fit_A": 0.3017975734744819,
+   "predicted_miss_if_stated_on_every_record_fit_A": 0.05524106215675196,
+   "counts": {
+    "A.all_records.amplitude.miss": 17,
+    "A.amplitude.label.not_stated": 382,
+    "A.amplitude.label.resolved": 18,
+    "A.amplitude.resolved.miss": 1,
+    "A.amplitude.stated": 18,
+    "A.amplitude.stated.miss": 1,
+    "A.amplitude.withheld": 382,
+    "A.detected": 400,
+    "A.phase.label.not_stated": 383,
+    "A.phase.label.resolved": 17,
+    "A.phase.resolved.miss": 0,
+    "A.phase.stated": 17,
+    "A.phase.stated.miss": 0,
+    "A.phase.withheld": 383,
+    "A.residual_check.excess": 382,
+    "A.residual_check.passed": 18,
+    "B.all_records.amplitude.miss": 14,
+    "B.amplitude.cell.miss": 14,
+    "B.amplitude.label.cell": 400,
+    "B.amplitude.stated": 400,
+    "B.amplitude.stated.miss": 14,
+    "B.detected": 400,
+    "B.phase.cell.miss": 30,
+    "B.phase.label.cell": 397,
+    "B.phase.label.not_stated": 3,
+    "B.phase.stated": 397,
+    "B.phase.stated.miss": 30,
+    "B.phase.withheld": 3,
+    "B.residual_check.passed": 400,
+    "records": 400
+   },
+   "conditions": {
+    "A": {
+     "PHASE_LOW_SNR": 3,
+     "UNMODELLED_CONTENT": 211,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 382
+    },
+    "B": {
+     "PHASE_LOW_SNR": 3
+    }
+   }
+  },
+  {
+   "index": 10,
+   "d_bins": "3",
+   "neighbour_db": 0.0,
+   "in_cell": false,
+   "judged": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "neighbour_kappa_sd": 8.0,
+   "bias_sd_worst_phase_fit_A": 9.055139431709179e-08,
+   "predicted_miss_if_stated_on_every_record_fit_A": 0.05000000000000041,
+   "counts": {
+    "A.all_records.amplitude.miss": 22,
+    "A.amplitude.label.not_stated": 131,
+    "A.amplitude.label.resolved": 269,
+    "A.amplitude.resolved.miss": 18,
+    "A.amplitude.stated": 269,
+    "A.amplitude.stated.miss": 18,
+    "A.amplitude.withheld": 131,
+    "A.detected": 400,
+    "A.phase.label.not_stated": 132,
+    "A.phase.label.resolved": 268,
+    "A.phase.resolved.miss": 12,
+    "A.phase.stated": 268,
+    "A.phase.stated.miss": 12,
+    "A.phase.withheld": 132,
+    "A.residual_check.excess": 131,
+    "A.residual_check.passed": 269,
+    "B.all_records.amplitude.miss": 22,
+    "B.amplitude.cell.miss": 22,
+    "B.amplitude.label.cell": 400,
+    "B.amplitude.stated": 400,
+    "B.amplitude.stated.miss": 22,
+    "B.detected": 400,
+    "B.phase.cell.miss": 18,
+    "B.phase.label.cell": 399,
+    "B.phase.label.not_stated": 1,
+    "B.phase.stated": 399,
+    "B.phase.stated.miss": 18,
+    "B.phase.withheld": 1,
+    "B.residual_check.passed": 400,
+    "records": 400
+   },
+   "conditions": {
+    "A": {
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 34,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 131
+    },
+    "B": {
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 1
+    }
+   }
+  },
+  {
+   "index": 11,
+   "d_bins": "3",
+   "neighbour_db": 3.0,
+   "in_cell": false,
+   "judged": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "neighbour_kappa_sd": 11.300300356982035,
+   "bias_sd_worst_phase_fit_A": 1.2790724419083167e-07,
+   "predicted_miss_if_stated_on_every_record_fit_A": 0.05000000000000089,
+   "counts": {
+    "A.all_records.amplitude.miss": 23,
+    "A.amplitude.label.not_stated": 391,
+    "A.amplitude.label.resolved": 9,
+    "A.amplitude.resolved.miss": 0,
+    "A.amplitude.stated": 9,
+    "A.amplitude.stated.miss": 0,
+    "A.amplitude.withheld": 391,
+    "A.detected": 400,
+    "A.phase.label.not_stated": 391,
+    "A.phase.label.resolved": 9,
+    "A.phase.resolved.miss": 0,
+    "A.phase.stated": 9,
+    "A.phase.stated.miss": 0,
+    "A.phase.withheld": 391,
+    "A.residual_check.excess": 391,
+    "A.residual_check.passed": 9,
+    "B.all_records.amplitude.miss": 23,
+    "B.amplitude.cell.miss": 23,
+    "B.amplitude.label.cell": 399,
+    "B.amplitude.label.not_stated": 1,
+    "B.amplitude.stated": 399,
+    "B.amplitude.stated.miss": 23,
+    "B.amplitude.withheld": 1,
+    "B.detected": 400,
+    "B.phase.cell.miss": 17,
+    "B.phase.label.cell": 396,
+    "B.phase.label.not_stated": 4,
+    "B.phase.stated": 396,
+    "B.phase.stated.miss": 17,
+    "B.phase.withheld": 4,
+    "B.residual_check.excess": 1,
+    "B.residual_check.passed": 399,
+    "records": 400
+   },
+   "conditions": {
+    "A": {
+     "PHASE_LOW_SNR": 3,
+     "UNMODELLED_CONTENT": 192,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 391
+    },
+    "B": {
+     "PHASE_LOW_SNR": 3,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 1
+    }
+   }
+  },
+  {
+   "index": 12,
+   "d_bins": "4",
+   "neighbour_db": 0.0,
+   "in_cell": false,
+   "judged": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "neighbour_kappa_sd": 8.0,
+   "bias_sd_worst_phase_fit_A": 8.963500958169162e-08,
+   "predicted_miss_if_stated_on_every_record_fit_A": 0.050000000000000405,
+   "counts": {
+    "A.all_records.amplitude.miss": 16,
+    "A.amplitude.label.not_stated": 140,
+    "A.amplitude.label.resolved": 260,
+    "A.amplitude.resolved.miss": 8,
+    "A.amplitude.stated": 260,
+    "A.amplitude.stated.miss": 8,
+    "A.amplitude.withheld": 140,
+    "A.detected": 400,
+    "A.phase.label.not_stated": 141,
+    "A.phase.label.resolved": 259,
+    "A.phase.resolved.miss": 19,
+    "A.phase.stated": 259,
+    "A.phase.stated.miss": 19,
+    "A.phase.withheld": 141,
+    "A.residual_check.excess": 140,
+    "A.residual_check.passed": 260,
+    "B.all_records.amplitude.miss": 16,
+    "B.amplitude.label.resolved": 400,
+    "B.amplitude.resolved.miss": 16,
+    "B.amplitude.stated": 400,
+    "B.amplitude.stated.miss": 16,
+    "B.detected": 400,
+    "B.phase.label.not_stated": 1,
+    "B.phase.label.resolved": 399,
+    "B.phase.resolved.miss": 27,
+    "B.phase.stated": 399,
+    "B.phase.stated.miss": 27,
+    "B.phase.withheld": 1,
+    "B.residual_check.passed": 400,
+    "records": 400
+   },
+   "conditions": {
+    "A": {
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 26,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 140
+    },
+    "B": {
+     "PHASE_LOW_SNR": 1
+    }
+   }
+  },
+  {
+   "index": 13,
+   "d_bins": "4",
+   "neighbour_db": 3.0,
+   "in_cell": false,
+   "judged": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "neighbour_kappa_sd": 11.300300356982035,
+   "bias_sd_worst_phase_fit_A": 1.2661281634675974e-07,
+   "predicted_miss_if_stated_on_every_record_fit_A": 0.05000000000000086,
+   "counts": {
+    "A.all_records.amplitude.miss": 19,
+    "A.amplitude.label.not_stated": 386,
+    "A.amplitude.label.resolved": 14,
+    "A.amplitude.resolved.miss": 0,
+    "A.amplitude.stated": 14,
+    "A.amplitude.stated.miss": 0,
+    "A.amplitude.withheld": 386,
+    "A.detected": 400,
+    "A.phase.label.not_stated": 386,
+    "A.phase.label.resolved": 14,
+    "A.phase.resolved.miss": 0,
+    "A.phase.stated": 14,
+    "A.phase.stated.miss": 0,
+    "A.phase.withheld": 386,
+    "A.residual_check.excess": 386,
+    "A.residual_check.passed": 14,
+    "B.all_records.amplitude.miss": 19,
+    "B.amplitude.label.resolved": 400,
+    "B.amplitude.resolved.miss": 19,
+    "B.amplitude.stated": 400,
+    "B.amplitude.stated.miss": 19,
+    "B.detected": 400,
+    "B.phase.label.not_stated": 2,
+    "B.phase.label.resolved": 398,
+    "B.phase.resolved.miss": 25,
+    "B.phase.stated": 398,
+    "B.phase.stated.miss": 25,
+    "B.phase.withheld": 2,
+    "B.residual_check.passed": 400,
+    "records": 400
+   },
+   "conditions": {
+    "A": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 218,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 386
+    },
+    "B": {
+     "PHASE_LOW_SNR": 2
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "script": "scripts/m2_3/gate_scope_experiment.py",
+  "script_sha256_lf": "32f63f37b26ba38463813c37571a8288bf051ca09c3ed687a909a63b1caaeecd",
+  "gate_sha256_lf": "0a821b2941bbaff619597589a409958afef8b2540209349ea0f21f309ad3f131",
+  "scope_sha256_lf": "aa2df1674f4babb53ca5108c31778a0b9224d190f9bc0c621811dd2d7449feac",
+  "command": "python scripts/m2_3/gate_scope_experiment.py",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Linux-x86_64",
+  "git_head": "4147f5565b2f8b0b3dccfcdefc59f31640bb2020",
+  "git_branch": "work/gate-scope",
+  "worktree_clean": true,
+  "utc_finished": "2026-12-09T18:08:16+00:00",
+  "wall_time_s": 26.535
+ }
+}

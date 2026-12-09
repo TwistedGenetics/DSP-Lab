@@ -1,0 +1,20 @@
+E-G4 gate scope experiment; seed root 5476898373276628824; T = 400 per cell; 14 cells; per-test level 1 - 0.05/32; k_max(n) for n = 50, 100, 200, 400: {50: 8, 100: 12, 200: 20, 400: 34}
+  cell  0 d=    1 L=0dB bias=4.00sd pred=0.654 all A 267 B 27 | flagged A 219 B 0 | A amp 115/179 (0.642) [resolved=179,not_stated=221] | A pha 113/147 (0.769) [resolved=147,not_stated=253] | B amp 0/0 [not_stated=400] | B pha 0/0 [not_stated=400]
+  cell  1 d=    1 L=3dB bias=5.65sd pred=0.770 all A 313 B 17 | flagged A 398 B 0 | A amp 1/2 (0.500) [resolved=2,not_stated=398] | A pha 1/1 (1.000) [resolved=1,not_stated=399] | B amp 0/0 [not_stated=400] | B pha 0/0 [not_stated=400]
+  cell  2 d=  3/2 L=0dB bias=1.36sd pred=0.161 all A 66 B 23 | flagged A 161 B 0 | A amp 37/237 (0.156) [resolved=237,not_stated=163] | A pha 31/230 (0.135) [resolved=230,not_stated=170] | B amp 0/0 [not_stated=400] | B pha 0/0 [not_stated=400]
+  cell  3 d=  3/2 L=3dB bias=1.92sd pred=0.270 all A 113 B 23 | flagged A 390 B 0 | A amp 3/10 (0.300) [resolved=10,not_stated=390] | A pha 1/10 (0.100) [resolved=10,not_stated=390] | B amp 0/0 [not_stated=400] | B pha 0/0 [not_stated=400]
+  cell  4 d=  7/4 L=0dB bias=0.50sd pred=0.064 all A 21 B 22 | flagged A 136 B 0 | A amp 11/264 (0.042) [resolved=264,not_stated=136] | A pha 16/263 (0.061) [resolved=263,not_stated=137] | B amp 0/0 [not_stated=400] | B pha 0/0 [not_stated=400]
+  cell  5 d=  7/4 L=3dB bias=0.70sd pred=0.079 all A 18 B 15 | flagged A 386 B 0 | A amp 0/14 (0.000) [resolved=14,not_stated=386] | A pha 1/14 (0.071) [resolved=14,not_stated=386] | B amp 0/0 [not_stated=400] | B pha 0/0 [not_stated=400]
+  cell  6 d=    2 L=0dB bias=0.00sd pred=0.050 all A 15 B 15 | flagged A 145 B 0 | A amp 9/255 (0.035) ok [resolved=255,not_stated=145] | A pha 11/253 (0.043) ok [resolved=253,not_stated=147] | B amp 15/400 (0.037) ok [cell=400] | B pha 18/398 (0.045) ok [cell=398,not_stated=2]
+  cell  7 d=    2 L=3dB bias=0.00sd pred=0.050 all A 13 B 13 | flagged A 382 B 0 | A amp 1/18 (0.056) ok [resolved=18,not_stated=382] | A pha 0/18 (0.000) ok [resolved=18,not_stated=382] | B amp 13/400 (0.033) ok [cell=400] | B pha 19/398 (0.048) ok [cell=398,not_stated=2]
+  cell  8 d=59/25 L=0dB bias=0.21sd pred=0.053 all A 16 B 15 | flagged A 137 B 0 | A amp 13/263 (0.049) ok [resolved=263,not_stated=137] | A pha 12/262 (0.046) ok [resolved=262,not_stated=138] | B amp 15/400 (0.037) ok [cell=400] | B pha 21/398 (0.053) ok [cell=398,not_stated=2]
+  cell  9 d=59/25 L=3dB bias=0.30sd pred=0.055 all A 17 B 14 | flagged A 382 B 0 | A amp 1/18 (0.056) ok [resolved=18,not_stated=382] | A pha 0/17 (0.000) ok [resolved=17,not_stated=383] | B amp 14/400 (0.035) ok [cell=400] | B pha 30/397 (0.076) ok [cell=397,not_stated=3]
+  cell 10 d=    3 L=0dB bias=0.00sd pred=0.050 all A 22 B 22 | flagged A 131 B 0 | A amp 18/269 (0.067) ok [resolved=269,not_stated=131] | A pha 12/268 (0.045) ok [resolved=268,not_stated=132] | B amp 22/400 (0.055) ok [cell=400] | B pha 18/399 (0.045) ok [cell=399,not_stated=1]
+  cell 11 d=    3 L=3dB bias=0.00sd pred=0.050 all A 23 B 23 | flagged A 391 B 1 | A amp 0/9 (0.000) ok [resolved=9,not_stated=391] | A pha 0/9 (0.000) ok [resolved=9,not_stated=391] | B amp 23/399 (0.058) ok [cell=399,not_stated=1] | B pha 17/396 (0.043) ok [cell=396,not_stated=4]
+  cell 12 d=    4 L=0dB bias=0.00sd pred=0.050 all A 16 B 16 | flagged A 140 B 0 | A amp 8/260 (0.031) ok [resolved=260,not_stated=140] | A pha 19/259 (0.073) ok [resolved=259,not_stated=141] | B amp 16/400 (0.040) ok [resolved=400] | B pha 27/399 (0.068) ok [resolved=399,not_stated=1]
+  cell 13 d=    4 L=3dB bias=0.00sd pred=0.050 all A 19 B 19 | flagged A 386 B 0 | A amp 0/14 (0.000) ok [resolved=14,not_stated=386] | A pha 0/14 (0.000) ok [resolved=14,not_stated=386] | B amp 19/400 (0.048) ok [resolved=400] | B pha 25/398 (0.063) ok [resolved=398,not_stated=2]
+K1: 16 judged (cell, claim) pairs, 0 outside the tolerance: []
+K2: 16 judged (cell, claim) pairs, 0 outside the tolerance: []
+K3 violations {} (total 0)
+verdicts {'K1': True, 'K2': True, 'K3': True, 'PASS': True}
+wrote results/research/m2_3/gate_scope_experiment_e_g4.json
