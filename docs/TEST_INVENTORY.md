@@ -217,8 +217,8 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | LAB-RS-N06 | negative | - | Defect: one perturbed prototype tap is exposed by route A at exactly that index, and the stopband of the recovered taps exceeds the certified bound of the declared taps |
 | LAB-RS-N09 | negative | - | Defect: fixed-point rounding inside the converter gives unplanned lines reported black_box_anomaly, never an image or alias class; the correct converter gives none |
 | LAB-RS-N11 | negative | - | Defect: output length inconsistent with the declared ratio (dropped samples) is rejected with LENGTH_MISMATCH |
-| LAB-RS-H02 | analytic | - | Heritage: drop-sample playback at rho = 7/5 is measured against its declared hold kernel (every line within the per-line rule); its images are reported and never classed as a defect |
-| LAB-RS-H03 | analytic | - | Heritage: linear-interpolation playback at rho = 3/8 is measured against its declared linear kernel (every line within the per-line rule); its images are reported and never classed as a defect |
+| LAB-RSH-002 | analytic | - | Heritage (pre-registered fixture LAB-RS-H02): drop-sample playback at rho = 7/5 is measured against its declared hold kernel (every line within the per-line rule); its images are reported and never classed as a defect |
+| LAB-RSH-003 | analytic | - | Heritage (pre-registered fixture LAB-RS-H03): linear-interpolation playback at rho = 3/8 is measured against its declared linear kernel (every line within the per-line rule); its images are reported and never classed as a defect |
 | LAB-NL-001 | analytic | - | A1: harmonic lines and relative phases of the complete noise-free grid (polynomial waveshapers, Chebyshev shapers with and without a fundamental, hard clips, tanh saturation, 8-bit and clipped 12-bit quantisers; plans P1, P2 and the folding plan P3; two drive phases) equal their declared models |
 | LAB-NL-002 | analytic | - | A1(D): a declared linear gain with an undeclared cubic term at -100 dBc (D-NL-05) is measured correctly, and its third-order line deviates from the declaration by far more than the tolerance |
 | LAB-NL-003 | analytic | - | A2: limited-order THD of the grid equals the THD of the reference lines, the full-order value is labelled an estimate, and on the polynomial fixtures it equals M1 distortion.harmonic-ls revision 1 |
@@ -241,7 +241,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 84 (1185 test functions)
+## pytest modules: 85 (1187 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -253,6 +253,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/analytic/test_discontinuity.py` | 20 | Discontinuity, dropout, retrigger and render-comparison measurements (dsp_lab.analysis.discontinuity): LAB-CLK |
 | `tests/analytic/test_folding.py` | 15 | M2.3 Stage A: exact folding primitives (review document 16 section 19 step 7; contracts C2, C3, C16, C17, C10). |
 | `tests/analytic/test_fundamental_inference.py` | 10 | LAB-M1-001: dominant frequency vs inferred musical fundamental. |
+| `tests/analytic/test_lab_case_identifiers.py` | 2 | Every registered lab case identifier matches the report schema's pattern (fast guard). |
 | `tests/analytic/test_lab_registry_analytic.py` | 2 | Every analytic lab case (LAB-*-NNN) must PASS against its independent reference. |
 | `tests/analytic/test_line_gate_revision_2.py` | 30 | M2.3 line-claim gate, revision 2 (docs/M2_3_GATE_REVISION_2_DESIGN.md). |
 | `tests/analytic/test_lines.py` | 20 | M2.3 Stage B: spectral line measurement (dsp_lab.analysis.lines) against independent computations. |

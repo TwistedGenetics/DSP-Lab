@@ -14,7 +14,8 @@ Not covered by a lab case (docs/M2_4_PREREGISTRATION.md R4-2): LAB-RS-005 at ful
 LAB-RS-013, LAB-RS-014, N02, N07, N08, N10, H01, H04, H05. A criterion with a part that is not runnable is
 UNEVALUATED, never PASS.
 
-Heritage (LAB-RS-H02, H03): characteristic behaviour is measured against its own declared kernel and is never
+Heritage (fixtures LAB-RS-H02, H03; registered as LAB-RSH-002, LAB-RSH-003 because the report schema's case
+identifier pattern is LAB-<LETTERS>-<digits>): characteristic behaviour is measured against its own declared kernel and is never
 classed as a defect; the defect cases (LAB-RS-N*) are separate.
 
 No random number is drawn. SEED_LABEL names the fixture label of this module (not statistical evidence); the
@@ -620,7 +621,7 @@ def _heritage(tag: str, L: int, M: int, u: int, tones, proto, render) -> CaseBod
                                               "strongest_image_amplitude": max(ln.amplitude_abs for ln in images)})
 
 
-@rs("LAB-RS-H02", "Heritage: drop-sample playback at rho = 7/5 is measured against its declared hold kernel "
+@rs("LAB-RSH-002", "Heritage (pre-registered fixture LAB-RS-H02): drop-sample playback at rho = 7/5 is measured against its declared hold kernel "
     "(every line within the per-line rule); its images are reported and never classed as a defect",
     "reference hold kernel; Heritage DSP Protection Policy")
 def rs_h02() -> CaseBody:
@@ -629,7 +630,7 @@ def rs_h02() -> CaseBody:
                      lambda x: R.heritage_drop_sample_playback(x, 7, 5, 80))
 
 
-@rs("LAB-RS-H03", "Heritage: linear-interpolation playback at rho = 3/8 is measured against its declared linear "
+@rs("LAB-RSH-003", "Heritage (pre-registered fixture LAB-RS-H03): linear-interpolation playback at rho = 3/8 is measured against its declared linear "
     "kernel (every line within the per-line rule); its images are reported and never classed as a defect",
     "reference linear kernel; Heritage DSP Protection Policy")
 def rs_h03() -> CaseBody:
