@@ -6,7 +6,9 @@
 //     every instrument: attack 0.001 s is NOT set - the product's defaults are used: 5 ms attack, 0.2 s release)
 //     events:  p:<line>:<track>:<instr>:<vol>   pattern note C-3 (vol 0..64 by command C; -1 none)
 //              P:<line>:<track>:<instr>:<pan>   pattern note; the instrument's own pan is used (0..255, Amiga layout off)
-//              j:<sample>:<note>:<instr>        key down      o:<sample>:<note>   key up
+//              p:...:<vol>:<note>               the same with a note number (37 = C-3, as recorded)
+//              x:<line>:<track>                 note off
+//              j:<sample>:<note>:<instr>[:<velocity 1..127>]  key down      o:<sample>:<note>   key up
 //              a:<sample>                       all keys off  s:<sample>          stop
 // Key and stop events are applied at their exact sample (the render is chunked there). Output: 32-bit float stereo WAV, and an index line.
 #include "engine/Player.h"
@@ -35,7 +37,7 @@ static void wav (const std::string& path, const std::vector<float>& l, const std
     for (uint32_t i = 0; i < n; ++i) { std::fwrite (&l[i], 4, 1, f); std::fwrite (&r[i], 4, 1, f); }
     std::fclose (f);
 }
-struct Ev { char k; long a, b, c, d; };
+struct Ev { char k; long a, b, c, d, e; };
 int main (int argc, char** argv)
 {
     if (argc < 3) { std::fprintf (stderr, "usage: scenario_render <scenario file> <out dir> [sample rate]\n"); return 2; }
@@ -60,17 +62,18 @@ int main (int argc, char** argv)
         std::string name, model; int eight, grit, env, tempo, speed, tracks; double seconds;
         ss >> name >> model >> eight >> grit >> env >> tempo >> speed >> tracks >> seconds;
         std::vector<Ev> evs; std::string e;
-        while (ss >> e) { Ev v { e[0], 0, 0, 0, -1 }; std::sscanf (e.c_str() + 2, "%ld:%ld:%ld:%ld", &v.a, &v.b, &v.c, &v.d); evs.push_back (v); }
-        Song s; s.tempo = tempo; s.speed = speed; s.sequence = { 0 }; s.numTracks = tracks; s.blocks[0].lines = 64;
+        while (ss >> e) { Ev v { e[0], 0, 0, 0, -1, 37 }; std::sscanf (e.c_str() + 2, "%ld:%ld:%ld:%ld:%ld", &v.a, &v.b, &v.c, &v.d, &v.e); evs.push_back (v); }
+        Song s; s.tempo = tempo; s.speed = speed; s.sequence = { 0 }; s.numTracks = tracks; s.blocks[0].lines = std::getenv ("TT_LINES") ? std::atoi (std::getenv ("TT_LINES")) : 64;   // (the block loops after its lines)
         for (auto& [k, d] : insts)
         {
             auto& I = s.instruments[(size_t) (k - 1)]; I.data = d.first; I.volume = 64; I.rate = d.second; I.volEnv.on = env != 0;
         }
         bool plays = false;
+        for (auto& v : evs) if (v.k == 'x') { Cell c {}; c.note = kNoteOff; s.blocks[0].at ((int) v.a, (int) v.b) = c; }
         for (auto& v : evs)
             if (v.k == 'p' || v.k == 'P')
             {
-                Cell c {}; c.note = 37; c.instr = (uint8_t) v.c;
+                Cell c {}; c.note = (uint8_t) v.e; c.instr = (uint8_t) v.c;
                 if (v.k == 'p' && v.d >= 0) { c.cmd = 0x0C; c.param = (uint8_t) v.d; }
                 s.blocks[0].at ((int) v.a, (int) v.b) = c; plays = true;
                 if (v.k == 'P') { auto& I = s.instruments[(size_t) (v.c - 1)]; I.amigaPan = false; I.pan = (int) v.d; }
@@ -80,6 +83,10 @@ int main (int argc, char** argv)
         if (eight >= 0) p.options.eightBit = eight != 0;
         if (grit >= 0) p.options.crunch8ch = grit != 0;
         p.setSampleRate (sr);
+#ifdef HAVE_TAILSTUDY
+        // (the product's own test-only release tail, b3.1/checkpoint-3 onward: TT_TAIL="<ms>,<0 linear | 1 raised cosine>")
+        if (const char* tt = std::getenv ("TT_TAIL")) { double ms = 0; int c = 0; std::sscanf (tt, "%lf,%d", &ms, &c); p.setTailStudy (ms, c != 0); }
+#endif
         p.synths().factory = [] (int, const Instrument& i2, double r) { return createBuiltinSynth (i2, r); };
         p.synths().syncNow (s, sr); p.synths().prepare (sr, MixerEngine::kMaxBlock);
         p.setSong (&s); p.mixer().syncEffectsNow (s.mixer);
@@ -87,13 +94,14 @@ int main (int argc, char** argv)
         if (plays) p.playSong();
         for (int pos = 0; pos < n;)
         {
-            int next = std::min (n, pos + 256);   // (chunks end exactly at the next key / stop event, so events are sample-exact)
+            static const int maxBlock = std::getenv ("TT_BLOCK") ? std::atoi (std::getenv ("TT_BLOCK")) : 256;   // (largest block: live-like sizes)
+            int next = std::min (n, pos + maxBlock);   // (chunks end exactly at the next key / stop event, so events are sample-exact)
             for (auto& v : evs)
             {
                 if (v.k == 'p' || v.k == 'P') continue;
                 if (v.a == pos)
                 {
-                    if (v.k == 'j') p.jamNoteOn ((int) v.b, (int) v.c - 1);
+                    if (v.k == 'j') p.jamNoteOn ((int) v.b, (int) v.c - 1, v.d >= 0 ? (int) v.d : 127);
                     if (v.k == 'o') p.jamNoteOff ((int) v.b);
                     if (v.k == 'a') p.jamAllOff();
                     if (v.k == 's') p.stop();
@@ -106,7 +114,11 @@ int main (int argc, char** argv)
         if (std::getenv ("TT_RAW"))   // (many short renders: one raw float file of the left channel, no WAV header)
         {
             FILE* f = std::fopen ((dir + "/" + name + ".f32").c_str(), "wb"); std::fwrite (L.data(), 4, L.size(), f); std::fclose (f);
-            std::fprintf (idx, "%s\t%d\n", name.c_str(), sr); continue;
+            std::fprintf (idx, "%s\t%d\n", name.c_str(), sr);
+#ifdef HAVE_TAILSTUDY
+            if (FILE* tf = std::fopen ((dir + "/" + name + ".tails").c_str(), "w")) { std::fprintf (tf, "%d\n", p.tailsStolen); std::fclose (tf); }
+#endif
+            continue;
         }
         wav (dir + "/" + name + ".wav", L, R, sr);
         std::fprintf (idx, "%s\t%d\t%s\n", name.c_str(), sr, line.c_str());

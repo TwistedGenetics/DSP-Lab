@@ -1,0 +1,371 @@
+{
+ "files": {
+  "A_termination/A_termination_1_hard_cut_today.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 1_hard_cut_today",
+   "seconds": 14.0,
+   "peak": 0.44
+  },
+  "A_termination/A_termination_2_cosine_0.5ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 2_cosine_0.5ms",
+   "seconds": 14.0,
+   "peak": 0.44
+  },
+  "A_termination/A_termination_3_cosine_1ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 3_cosine_1ms",
+   "seconds": 14.0,
+   "peak": 0.44
+  },
+  "A_termination/A_termination_4_cosine_2ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 4_cosine_2ms",
+   "seconds": 14.0,
+   "peak": 0.44
+  },
+  "A_termination/A_termination_5_cosine_3ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 5_cosine_3ms",
+   "seconds": 14.0,
+   "peak": 0.44
+  },
+  "A_termination/A_termination_6_cosine_5ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 6_cosine_5ms",
+   "seconds": 14.0,
+   "peak": 0.44
+  },
+  "B_bass_retrigger/B_bass_retrigger_1_hard_cut_today.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 1_hard_cut_today",
+   "seconds": 16.0,
+   "peak": 0.4
+  },
+  "B_bass_retrigger/B_bass_retrigger_2_cosine_0.5ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 2_cosine_0.5ms",
+   "seconds": 16.0,
+   "peak": 0.4
+  },
+  "B_bass_retrigger/B_bass_retrigger_3_cosine_1ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 3_cosine_1ms",
+   "seconds": 16.0,
+   "peak": 0.4
+  },
+  "B_bass_retrigger/B_bass_retrigger_4_cosine_2ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 4_cosine_2ms",
+   "seconds": 16.0,
+   "peak": 0.4
+  },
+  "B_bass_retrigger/B_bass_retrigger_5_cosine_3ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 5_cosine_3ms",
+   "seconds": 16.0,
+   "peak": 0.4
+  },
+  "B_bass_retrigger/B_bass_retrigger_6_cosine_5ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 6_cosine_5ms",
+   "seconds": 16.0,
+   "peak": 0.402
+  },
+  "C_drums/C_drums_1_hard_cut_today.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 1_hard_cut_today",
+   "seconds": 12.0,
+   "peak": 0.44
+  },
+  "C_drums/C_drums_2_cosine_0.5ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 2_cosine_0.5ms",
+   "seconds": 12.0,
+   "peak": 0.44
+  },
+  "C_drums/C_drums_3_cosine_1ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 3_cosine_1ms",
+   "seconds": 12.0,
+   "peak": 0.44
+  },
+  "C_drums/C_drums_4_cosine_2ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 4_cosine_2ms",
+   "seconds": 12.0,
+   "peak": 0.44
+  },
+  "C_drums/C_drums_5_cosine_3ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 5_cosine_3ms",
+   "seconds": 12.0,
+   "peak": 0.44
+  },
+  "C_drums/C_drums_6_cosine_5ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 6_cosine_5ms",
+   "seconds": 12.0,
+   "peak": 0.44
+  },
+  "D_jungle_170bpm/D_jungle_170bpm_1_hard_cut_today.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 1_hard_cut_today",
+   "seconds": 9.6,
+   "peak": 0.812
+  },
+  "D_jungle_170bpm/D_jungle_170bpm_2_cosine_0.5ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 2_cosine_0.5ms",
+   "seconds": 9.6,
+   "peak": 0.812
+  },
+  "D_jungle_170bpm/D_jungle_170bpm_3_cosine_1ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 3_cosine_1ms",
+   "seconds": 9.6,
+   "peak": 0.812
+  },
+  "D_jungle_170bpm/D_jungle_170bpm_4_cosine_2ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 4_cosine_2ms",
+   "seconds": 9.6,
+   "peak": 0.812
+  },
+  "D_jungle_170bpm/D_jungle_170bpm_5_cosine_3ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 5_cosine_3ms",
+   "seconds": 9.6,
+   "peak": 0.812
+  },
+  "D_jungle_170bpm/D_jungle_170bpm_6_cosine_5ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 6_cosine_5ms",
+   "seconds": 9.6,
+   "peak": 0.822
+  },
+  "E1_keyboard_audition/E1_keyboard_audition_1_hard_cut_today.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 1_hard_cut_today",
+   "seconds": 13.2,
+   "peak": 0.308
+  },
+  "E1_keyboard_audition/E1_keyboard_audition_2_cosine_0.5ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 2_cosine_0.5ms",
+   "seconds": 13.2,
+   "peak": 0.308
+  },
+  "E1_keyboard_audition/E1_keyboard_audition_3_cosine_1ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 3_cosine_1ms",
+   "seconds": 13.2,
+   "peak": 0.308
+  },
+  "E1_keyboard_audition/E1_keyboard_audition_4_cosine_2ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 4_cosine_2ms",
+   "seconds": 13.2,
+   "peak": 0.308
+  },
+  "E1_keyboard_audition/E1_keyboard_audition_5_cosine_3ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 5_cosine_3ms",
+   "seconds": 13.2,
+   "peak": 0.308
+  },
+  "E1_keyboard_audition/E1_keyboard_audition_6_cosine_5ms.wav": {
+   "what": "engine render, CLEAN 16-bit, envelope off, product release tail: 6_cosine_5ms",
+   "seconds": 13.2,
+   "peak": 0.308
+  },
+  "E2_browser_audition_REPLICA/E2_browser_audition_REPLICA_1_hard_cut_today.wav": {
+   "what": "NOT an engine render: browser player replicated from source reading; release reconstructed: 1_hard_cut_today",
+   "seconds": 11.0,
+   "peak": 0.64
+  },
+  "E2_browser_audition_REPLICA/E2_browser_audition_REPLICA_2_cosine_0.5ms.wav": {
+   "what": "NOT an engine render: browser player replicated from source reading; release reconstructed: 2_cosine_0.5ms",
+   "seconds": 11.0,
+   "peak": 0.64
+  },
+  "E2_browser_audition_REPLICA/E2_browser_audition_REPLICA_3_cosine_1ms.wav": {
+   "what": "NOT an engine render: browser player replicated from source reading; release reconstructed: 3_cosine_1ms",
+   "seconds": 11.0,
+   "peak": 0.64
+  },
+  "E2_browser_audition_REPLICA/E2_browser_audition_REPLICA_4_cosine_2ms.wav": {
+   "what": "NOT an engine render: browser player replicated from source reading; release reconstructed: 4_cosine_2ms",
+   "seconds": 11.0,
+   "peak": 0.654
+  },
+  "E2_browser_audition_REPLICA/E2_browser_audition_REPLICA_5_cosine_3ms.wav": {
+   "what": "NOT an engine render: browser player replicated from source reading; release reconstructed: 5_cosine_3ms",
+   "seconds": 11.0,
+   "peak": 0.752
+  },
+  "E2_browser_audition_REPLICA/E2_browser_audition_REPLICA_6_cosine_5ms.wav": {
+   "what": "NOT an engine render: browser player replicated from source reading; release reconstructed: 6_cosine_5ms",
+   "seconds": 11.0,
+   "peak": 0.847
+  },
+  "extra_envelope_ON/B_bass_retrigger_envelopeON_1_hard_cut_today.wav": {
+   "what": "CLEAN 16-bit, instrument envelope ON: 1_hard_cut_today",
+   "seconds": 16.0,
+   "peak": 0.4
+  },
+  "extra_envelope_ON/B_bass_retrigger_envelopeON_3_cosine_1ms.wav": {
+   "what": "CLEAN 16-bit, instrument envelope ON: 3_cosine_1ms",
+   "seconds": 16.0,
+   "peak": 0.4
+  },
+  "extra_envelope_ON/B_bass_retrigger_envelopeON_4_cosine_2ms.wav": {
+   "what": "CLEAN 16-bit, instrument envelope ON: 4_cosine_2ms",
+   "seconds": 16.0,
+   "peak": 0.4
+  },
+  "extra_envelope_ON/C_drums_envelopeON_1_hard_cut_today.wav": {
+   "what": "CLEAN 16-bit, instrument envelope ON: 1_hard_cut_today",
+   "seconds": 12.0,
+   "peak": 0.44
+  },
+  "extra_envelope_ON/C_drums_envelopeON_3_cosine_1ms.wav": {
+   "what": "CLEAN 16-bit, instrument envelope ON: 3_cosine_1ms",
+   "seconds": 12.0,
+   "peak": 0.44
+  },
+  "extra_envelope_ON/C_drums_envelopeON_4_cosine_2ms.wav": {
+   "what": "CLEAN 16-bit, instrument envelope ON: 4_cosine_2ms",
+   "seconds": 12.0,
+   "peak": 0.44
+  },
+  "extra_A500/A500_B_bass_retrigger_1_hard_cut_today.wav": {
+   "what": "A500 model, product defaults (8-bit, 8CH GRIT): 1_hard_cut_today",
+   "seconds": 16.0,
+   "peak": 0.444
+  },
+  "extra_A500/A500_B_bass_retrigger_3_cosine_1ms.wav": {
+   "what": "A500 model, product defaults (8-bit, 8CH GRIT): 3_cosine_1ms",
+   "seconds": 16.0,
+   "peak": 0.446
+  },
+  "extra_A500/A500_B_bass_retrigger_4_cosine_2ms.wav": {
+   "what": "A500 model, product defaults (8-bit, 8CH GRIT): 4_cosine_2ms",
+   "seconds": 16.0,
+   "peak": 0.448
+  },
+  "extra_A500/A500_B_bass_retrigger_6_cosine_5ms.wav": {
+   "what": "A500 model, product defaults (8-bit, 8CH GRIT): 6_cosine_5ms",
+   "seconds": 16.0,
+   "peak": 0.448
+  },
+  "extra_A500/A500_D_jungle_170bpm_1_hard_cut_today.wav": {
+   "what": "A500 model, product defaults (8-bit, 8CH GRIT): 1_hard_cut_today",
+   "seconds": 9.6,
+   "peak": 0.688
+  },
+  "extra_A500/A500_D_jungle_170bpm_3_cosine_1ms.wav": {
+   "what": "A500 model, product defaults (8-bit, 8CH GRIT): 3_cosine_1ms",
+   "seconds": 9.6,
+   "peak": 0.688
+  },
+  "extra_A500/A500_D_jungle_170bpm_4_cosine_2ms.wav": {
+   "what": "A500 model, product defaults (8-bit, 8CH GRIT): 4_cosine_2ms",
+   "seconds": 9.6,
+   "peak": 0.688
+  },
+  "extra_A500/A500_D_jungle_170bpm_6_cosine_5ms.wav": {
+   "what": "A500 model, product defaults (8-bit, 8CH GRIT): 6_cosine_5ms",
+   "seconds": 9.6,
+   "peak": 0.688
+  },
+  "extra_natural_end/A_termination_end_guard_2ms_RECONSTRUCTION.wav": {
+   "what": "A_termination, hard cut, with the sub that ends away from zero given a 2 ms fade before its own end (DSP-Lab reconstruction)",
+   "seconds": 14.0,
+   "peak": 0.44
+  },
+  "blind_AB/blind_01.wav": {
+   "what": "blind pair: A (0 to 6.2 s), silence, B (7.7 to 13.9 s), 0.3 s silence",
+   "seconds": 14.2,
+   "peak": 0.402
+  },
+  "blind_AB/blind_02.wav": {
+   "what": "blind pair: A (0 to 6.2 s), silence, B (7.7 to 13.9 s), 0.3 s silence",
+   "seconds": 14.2,
+   "peak": 0.822
+  },
+  "blind_AB/blind_03.wav": {
+   "what": "blind pair: A (0 to 6.2 s), silence, B (7.7 to 13.9 s), 0.3 s silence",
+   "seconds": 14.2,
+   "peak": 0.822
+  },
+  "blind_AB/blind_04.wav": {
+   "what": "blind pair: A (0 to 6.2 s), silence, B (7.7 to 13.9 s), 0.3 s silence",
+   "seconds": 14.2,
+   "peak": 0.402
+  },
+  "blind_AB/blind_05.wav": {
+   "what": "blind pair: A (0 to 6.2 s), silence, B (7.7 to 13.9 s), 0.3 s silence",
+   "seconds": 14.2,
+   "peak": 0.822
+  },
+  "blind_AB/blind_06.wav": {
+   "what": "blind pair: A (0 to 6.2 s), silence, B (7.7 to 13.9 s), 0.3 s silence",
+   "seconds": 14.2,
+   "peak": 0.822
+  },
+  "blind_AB/blind_07.wav": {
+   "what": "blind pair: A (0 to 6.2 s), silence, B (7.7 to 13.9 s), 0.3 s silence",
+   "seconds": 14.2,
+   "peak": 0.402
+  },
+  "blind_AB/blind_08.wav": {
+   "what": "blind pair: A (0 to 6.2 s), silence, B (7.7 to 13.9 s), 0.3 s silence",
+   "seconds": 14.2,
+   "peak": 0.402
+  },
+  "blind_AB/blind_09.wav": {
+   "what": "blind pair: A (0 to 6.2 s), silence, B (7.7 to 13.9 s), 0.3 s silence",
+   "seconds": 14.2,
+   "peak": 0.822
+  },
+  "blind_AB/blind_10.wav": {
+   "what": "blind pair: A (0 to 6.2 s), silence, B (7.7 to 13.9 s), 0.3 s silence",
+   "seconds": 14.2,
+   "peak": 0.402
+  }
+ },
+ "blind_key": [
+  {
+   "file": "blind_01.wav",
+   "material": "B_bass_retrigger",
+   "A": "cosine_1ms",
+   "B": "cosine_5ms"
+  },
+  {
+   "file": "blind_02.wav",
+   "material": "D_jungle_170bpm",
+   "A": "cosine_1ms",
+   "B": "cosine_5ms"
+  },
+  {
+   "file": "blind_03.wav",
+   "material": "D_jungle_170bpm",
+   "A": "cosine_5ms",
+   "B": "cosine_0p5ms"
+  },
+  {
+   "file": "blind_04.wav",
+   "material": "B_bass_retrigger",
+   "A": "cosine_3ms",
+   "B": "cosine_5ms"
+  },
+  {
+   "file": "blind_05.wav",
+   "material": "D_jungle_170bpm",
+   "A": "cosine_5ms",
+   "B": "cosine_3ms"
+  },
+  {
+   "file": "blind_06.wav",
+   "material": "D_jungle_170bpm",
+   "A": "cosine_5ms",
+   "B": "cosine_2ms"
+  },
+  {
+   "file": "blind_07.wav",
+   "material": "B_bass_retrigger",
+   "A": "cosine_5ms",
+   "B": "cosine_2ms"
+  },
+  {
+   "file": "blind_08.wav",
+   "material": "B_bass_retrigger",
+   "A": "cosine_5ms",
+   "B": "cosine_0p5ms"
+  },
+  {
+   "file": "blind_09.wav",
+   "material": "D_jungle_170bpm",
+   "A": "hard_cut",
+   "B": "cosine_5ms"
+  },
+  {
+   "file": "blind_10.wav",
+   "material": "B_bass_retrigger",
+   "A": "hard_cut",
+   "B": "cosine_5ms"
+  }
+ ]
+}

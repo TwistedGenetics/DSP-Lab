@@ -1,0 +1,19 @@
+{
+ "audio_seconds": 115.19999999999999,
+ "wall_seconds_best_of_3": {
+  "off": 1.568,
+  "1,1": 1.802,
+  "5,1": 1.792
+ },
+ "percent_of_real_time": {
+  "off": 1.361,
+  "1,1": 1.564,
+  "5,1": 1.556
+ },
+ "increase_vs_off_percent": {
+  "off": 0.0,
+  "1,1": 14.9,
+  "5,1": 14.3
+ },
+ "note": "whole engine, 8 tracks, D_jungle_170 rendered 12 times per run, one process, Linux x64 GCC Release, best of 3; includes file output; shared 2-CPU machine"
+}
