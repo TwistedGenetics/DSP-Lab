@@ -1,0 +1,6352 @@
+{
+ "purpose": "M2.3 line-claim gate revision 2.1 (code revision 3), validation experiment E-G3: revisions 1, 2 and 2.1 side by side on synthetic populations with known truth. A NEW experiment; E-G2 is not re-run and its verdict stands.",
+ "status": "exploratory research; pre-registered in docs/M2_3_GATE_REVISION_2_1_VALIDATION.md (commit ba9c98e); single run; not binding evidence; E-G2 not re-run",
+ "design": {
+  "configuration": "8.0.0",
+  "trials_per_cell": 300,
+  "registered_trials": 500,
+  "noise_reference_samples": 2048,
+  "target_frequency": "13713/102400",
+  "nominal_miss_rate": 0.05,
+  "judged_tests": 62,
+  "per_test_alpha": 0.0008064516129032258,
+  "k_max_examples": {
+   "50": 8,
+   "100": 13,
+   "200": 21,
+   "500": 42
+  }
+ },
+ "seed": {
+  "label": "DSP-LAB M2.3 gate revision 2.1 validation experiment E-G3 (exploratory, OWNER-028; not binding evidence)",
+  "root": 2539821435512410541,
+  "pilot_label": "DSP-LAB M2.3 gate revision 2.1 validation E-G3 pilot timing (throwaway; not evidence)",
+  "pilot_root": 9075624579332800218,
+  "streams": "SeedSequence(root, spawn_key=(24, cell index))",
+  "checked_against_integers_in": [
+   "docs/MATHEMATICAL_CONTRACTS.md",
+   "docs/M2_4_PREREGISTRATION.md",
+   "docs/M2_5_PREREGISTRATION.md",
+   "docs/PARALLEL_PROGRAMME.md",
+   "scripts/m2_4/binding_evaluation.py",
+   "scripts/m2_5/binding_evaluation.py",
+   "scripts/m2_3/gate_revision_2_validation.py",
+   "results/m2.4/**"
+  ],
+  "integers_scanned": 107306
+ },
+ "verdict": {
+  "G1": true,
+  "G2": true,
+  "G3": true,
+  "G4": true,
+  "PASS": true
+ },
+ "G1": [
+  {
+   "cell": 0,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 0,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 1,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 1,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 2,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 2,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 3,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 3,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 4,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 4,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 5,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 5,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 6,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 6,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 7,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 7,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 8,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 8,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 9,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 173,
+   "missed": 8,
+   "judged": true,
+   "cp_lower": 0.011176469123762967,
+   "k_max": 19,
+   "within_tolerance": true
+  },
+  {
+   "cell": 9,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 1,
+   "missed": 0,
+   "judged": true,
+   "cp_lower": 0.0,
+   "k_max": 1,
+   "within_tolerance": true
+  },
+  {
+   "cell": 10,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 300,
+   "missed": 12,
+   "judged": true,
+   "cp_lower": 0.013292232231104605,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 10,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 230,
+   "missed": 19,
+   "judged": true,
+   "cp_lower": 0.03622352266956887,
+   "k_max": 23,
+   "within_tolerance": true
+  },
+  {
+   "cell": 11,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 300,
+   "missed": 16,
+   "judged": true,
+   "cp_lower": 0.021217173014152622,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 11,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 300,
+   "missed": 17,
+   "judged": true,
+   "cp_lower": 0.023315473572854864,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 12,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 12,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 13,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 13,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 14,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 14,
+   "population": "S",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 15,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 162,
+   "missed": 9,
+   "judged": true,
+   "cp_lower": 0.014933961723315205,
+   "k_max": 18,
+   "within_tolerance": true
+  },
+  {
+   "cell": 15,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 4,
+   "missed": 1,
+   "judged": true,
+   "cp_lower": 0.00020167390356874774,
+   "k_max": 2,
+   "within_tolerance": true
+  },
+  {
+   "cell": 16,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 298,
+   "missed": 17,
+   "judged": true,
+   "cp_lower": 0.02347443026472535,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 16,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 211,
+   "missed": 10,
+   "judged": true,
+   "cp_lower": 0.013832057730525128,
+   "k_max": 22,
+   "within_tolerance": true
+  },
+  {
+   "cell": 17,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 298,
+   "missed": 16,
+   "judged": true,
+   "cp_lower": 0.02136172477806244,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 17,
+   "population": "S",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 298,
+   "missed": 20,
+   "judged": true,
+   "cp_lower": 0.030037834247162595,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 18,
+   "population": "M",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 18,
+   "population": "M",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 19,
+   "population": "M",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 19,
+   "population": "M",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 20,
+   "population": "M",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 20,
+   "population": "M",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 21,
+   "population": "M",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 21,
+   "population": "M",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 22,
+   "population": "M",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 22,
+   "population": "M",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 23,
+   "population": "M",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 23,
+   "population": "M",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 24,
+   "population": "M",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 300,
+   "missed": 15,
+   "judged": true,
+   "cp_lower": 0.019161425384691233,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 24,
+   "population": "M",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 299,
+   "missed": 23,
+   "judged": true,
+   "cp_lower": 0.036761680539642,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 25,
+   "population": "M",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 299,
+   "missed": 14,
+   "judged": true,
+   "cp_lower": 0.017210298628151988,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 25,
+   "population": "M",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 298,
+   "missed": 14,
+   "judged": true,
+   "cp_lower": 0.017268841329882698,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 26,
+   "population": "M",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 300,
+   "missed": 14,
+   "judged": true,
+   "cp_lower": 0.01715215155432956,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 26,
+   "population": "M",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 300,
+   "missed": 17,
+   "judged": true,
+   "cp_lower": 0.023315473572854864,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 27,
+   "population": "M",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 300,
+   "missed": 14,
+   "judged": true,
+   "cp_lower": 0.01715215155432956,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 27,
+   "population": "M",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 298,
+   "missed": 22,
+   "judged": true,
+   "cp_lower": 0.03457585656810294,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 28,
+   "population": "U",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 28,
+   "population": "U",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 29,
+   "population": "U",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 29,
+   "population": "U",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 30,
+   "population": "U",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 30,
+   "population": "U",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 31,
+   "population": "U",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 31,
+   "population": "U",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 32,
+   "population": "U",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 32,
+   "population": "U",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 33,
+   "population": "U",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 33,
+   "population": "U",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 34,
+   "population": "U",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 190,
+   "missed": 11,
+   "judged": true,
+   "cp_lower": 0.018203493282169976,
+   "k_max": 20,
+   "within_tolerance": true
+  },
+  {
+   "cell": 34,
+   "population": "U",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 189,
+   "missed": 8,
+   "judged": true,
+   "cp_lower": 0.010217217679502386,
+   "k_max": 20,
+   "within_tolerance": true
+  },
+  {
+   "cell": 35,
+   "population": "U",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 35,
+   "population": "U",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 36,
+   "population": "U",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 36,
+   "population": "U",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 37,
+   "population": "U",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 186,
+   "missed": 7,
+   "judged": true,
+   "cp_lower": 0.007970100863334273,
+   "k_max": 20,
+   "within_tolerance": true
+  },
+  {
+   "cell": 37,
+   "population": "U",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 185,
+   "missed": 7,
+   "judged": true,
+   "cp_lower": 0.00801372290484973,
+   "k_max": 20,
+   "within_tolerance": true
+  },
+  {
+   "cell": 38,
+   "population": "U",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 38,
+   "population": "U",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 39,
+   "population": "U",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 39,
+   "population": "U",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 40,
+   "population": "U",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 40,
+   "population": "U",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 41,
+   "population": "U",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 41,
+   "population": "U",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 42,
+   "population": "U",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 42,
+   "population": "U",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 43,
+   "population": "U",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 43,
+   "population": "U",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 44,
+   "population": "Z",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 44,
+   "population": "Z",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 45,
+   "population": "Z",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 45,
+   "population": "Z",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 46,
+   "population": "Z",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 46,
+   "population": "Z",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 47,
+   "population": "Z",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 3,
+   "missed": 3,
+   "judged": false,
+   "cp_lower": 0.0930806566210623,
+   "k_max": 2,
+   "within_tolerance": false
+  },
+  {
+   "cell": 47,
+   "population": "Z",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 48,
+   "population": "Z",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 48,
+   "population": "Z",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 49,
+   "population": "Z",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 5,
+   "missed": 5,
+   "judged": false,
+   "cp_lower": 0.24061110243560557,
+   "k_max": 3,
+   "within_tolerance": false
+  },
+  {
+   "cell": 49,
+   "population": "Z",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 50,
+   "population": "E",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 50,
+   "population": "E",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 51,
+   "population": "E",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 51,
+   "population": "E",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 52,
+   "population": "E",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 52,
+   "population": "E",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 53,
+   "population": "E",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 53,
+   "population": "E",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 54,
+   "population": "R",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 54,
+   "population": "R",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 55,
+   "population": "R",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 55,
+   "population": "R",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 56,
+   "population": "R",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 56,
+   "population": "R",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 57,
+   "population": "R",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 57,
+   "population": "R",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 58,
+   "population": "R",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 58,
+   "population": "R",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 59,
+   "population": "R",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 59,
+   "population": "R",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 60,
+   "population": "R",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 60,
+   "population": "R",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 61,
+   "population": "R",
+   "weighting": "rectangular",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 61,
+   "population": "R",
+   "weighting": "rectangular",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 62,
+   "population": "H",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 62,
+   "population": "H",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 63,
+   "population": "H",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 63,
+   "population": "H",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 64,
+   "population": "H",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 200,
+   "missed": 13,
+   "judged": true,
+   "cp_lower": 0.022938628978889958,
+   "k_max": 21,
+   "within_tolerance": true
+  },
+  {
+   "cell": 64,
+   "population": "H",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 196,
+   "missed": 10,
+   "judged": true,
+   "cp_lower": 0.014907688089398928,
+   "k_max": 21,
+   "within_tolerance": true
+  },
+  {
+   "cell": 65,
+   "population": "H",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 65,
+   "population": "H",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 66,
+   "population": "H",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 213,
+   "missed": 10,
+   "judged": true,
+   "cp_lower": 0.013700257498358931,
+   "k_max": 22,
+   "within_tolerance": true
+  },
+  {
+   "cell": 66,
+   "population": "H",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 211,
+   "missed": 12,
+   "judged": true,
+   "cp_lower": 0.018995772551615706,
+   "k_max": 22,
+   "within_tolerance": true
+  },
+  {
+   "cell": 67,
+   "population": "H",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 67,
+   "population": "H",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 68,
+   "population": "H",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 300,
+   "missed": 15,
+   "judged": true,
+   "cp_lower": 0.019161425384691233,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 68,
+   "population": "H",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 298,
+   "missed": 12,
+   "judged": true,
+   "cp_lower": 0.013382524752349998,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 69,
+   "population": "H",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 300,
+   "missed": 10,
+   "judged": true,
+   "cp_lower": 0.009685711445857954,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 69,
+   "population": "H",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 298,
+   "missed": 18,
+   "judged": true,
+   "cp_lower": 0.025626593480337252,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 70,
+   "population": "X",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 294,
+   "missed": 80,
+   "judged": false,
+   "cp_lower": 0.19474365491718038,
+   "k_max": 28,
+   "within_tolerance": false
+  },
+  {
+   "cell": 70,
+   "population": "X",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 277,
+   "missed": 77,
+   "judged": false,
+   "cp_lower": 0.1977383871322303,
+   "k_max": 27,
+   "within_tolerance": false
+  },
+  {
+   "cell": 71,
+   "population": "X",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 126,
+   "missed": 85,
+   "judged": false,
+   "cp_lower": 0.5320599999039443,
+   "k_max": 15,
+   "within_tolerance": false
+  },
+  {
+   "cell": 71,
+   "population": "X",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 102,
+   "missed": 65,
+   "judged": false,
+   "cp_lower": 0.47686531583963454,
+   "k_max": 13,
+   "within_tolerance": false
+  },
+  {
+   "cell": 72,
+   "population": "X",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 179,
+   "missed": 24,
+   "judged": false,
+   "cp_lower": 0.06620689433574503,
+   "k_max": 19,
+   "within_tolerance": false
+  },
+  {
+   "cell": 72,
+   "population": "X",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 174,
+   "missed": 22,
+   "judged": false,
+   "cp_lower": 0.0600418867091721,
+   "k_max": 19,
+   "within_tolerance": false
+  },
+  {
+   "cell": 73,
+   "population": "X",
+   "weighting": "hann",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 73,
+   "population": "X",
+   "weighting": "hann",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  }
+ ],
+ "G2_violations": 0,
+ "G3_violations": {
+  "vs_revision_1": 0,
+  "vs_revision_2": 0
+ },
+ "G4_violations": {
+  "a_rectangular_stated": 0,
+  "b_hann_differs_from_revision_2": 0
+ },
+ "cells": [
+  {
+   "population": "S",
+   "n": 256,
+   "weighting": "rectangular",
+   "rho": 3.0,
+   "index": 0,
+   "judged_G1": true,
+   "amplitude": 0.26584785782417025,
+   "target_sd": 0.08861595260805676,
+   "design_anisotropy": 0.0103134864981409,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 9,
+    "detected": 193,
+    "non_detected_lines_all": 107,
+    "r1.amplitude.stated": 200,
+    "r1.amplitude.stated.miss": 8,
+    "r1.amplitude.withheld": 100,
+    "r1.presence.permitted": 299,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.conditional": 200,
+    "r2.amplitude.conditional.miss": 8,
+    "r2.amplitude.withheld": 100,
+    "r2.phase.withheld": 300,
+    "r2.presence.conditional": 299,
+    "r2.presence.withheld": 1,
+    "r3.amplitude.conditional": 200,
+    "r3.amplitude.conditional.miss": 8,
+    "r3.amplitude.withheld": 100,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 299,
+    "r3.presence.withheld": 1,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 100,
+     "UNMODELLED_CONTENT": 1
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 100,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 297,
+     "UNMODELLED_CONTENT": 1
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "LOW_SNR": 100,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 297,
+     "UNMODELLED_CONTENT": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 193,
+     "permitted": 106,
+     "withheld": 1
+    },
+    "r2": {
+     "conditional": 106,
+     "not_applicable": 193,
+     "withheld": 1
+    },
+    "r3": {
+     "conditional": 106,
+     "not_applicable": 193,
+     "withheld": 1
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 256,
+   "weighting": "rectangular",
+   "rho": 6.0,
+   "index": 1,
+   "judged_G1": true,
+   "amplitude": 0.5316957156483405,
+   "target_sd": 0.08861595260805676,
+   "design_anisotropy": 0.0103134864981409,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 16,
+    "detected": 299,
+    "non_detected_lines_all": 1,
+    "r1.amplitude.stated": 299,
+    "r1.amplitude.stated.miss": 15,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.conditional": 299,
+    "r2.amplitude.conditional.miss": 15,
+    "r2.amplitude.withheld": 1,
+    "r2.phase.withheld": 300,
+    "r2.presence.conditional": 300,
+    "r3.amplitude.conditional": 299,
+    "r3.amplitude.conditional.miss": 15,
+    "r3.amplitude.withheld": 1,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 1
+    },
+    "r2": {
+     "LOW_SNR": 1,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 76
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "LOW_SNR": 1,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 76
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 299,
+     "permitted": 1
+    },
+    "r2": {
+     "conditional": 1,
+     "not_applicable": 299
+    },
+    "r3": {
+     "conditional": 1,
+     "not_applicable": 299
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 256,
+   "weighting": "rectangular",
+   "rho": 20.0,
+   "index": 2,
+   "judged_G1": true,
+   "amplitude": 1.7723190521611352,
+   "target_sd": 0.08861595260805676,
+   "design_anisotropy": 0.0103134864981409,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 12,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 12,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.conditional": 300,
+    "r2.amplitude.conditional.miss": 12,
+    "r2.phase.withheld": 300,
+    "r2.presence.conditional": 300,
+    "r3.amplitude.conditional": 300,
+    "r3.amplitude.conditional.miss": 12,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 256,
+   "weighting": "hann",
+   "rho": 3.0,
+   "index": 3,
+   "judged_G1": true,
+   "amplitude": 0.3247598525254032,
+   "target_sd": 0.10825328417513438,
+   "design_anisotropy": 4.016591229172306e-06,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 11,
+    "detected": 167,
+    "non_detected_lines_all": 133,
+    "r1.amplitude.stated": 170,
+    "r1.amplitude.stated.miss": 7,
+    "r1.amplitude.withheld": 130,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.conditional": 170,
+    "r2.amplitude.conditional.miss": 7,
+    "r2.amplitude.withheld": 130,
+    "r2.phase.withheld": 300,
+    "r2.presence.conditional": 300,
+    "r3.amplitude.conditional": 170,
+    "r3.amplitude.conditional.miss": 7,
+    "r3.amplitude.withheld": 130,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 130
+    },
+    "r2": {
+     "LOW_SNR": 130,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_LOW_SNR": 300
+    },
+    "r3": {
+     "LOW_SNR": 130,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_LOW_SNR": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 167,
+     "permitted": 133
+    },
+    "r2": {
+     "conditional": 133,
+     "not_applicable": 167
+    },
+    "r3": {
+     "conditional": 133,
+     "not_applicable": 167
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 256,
+   "weighting": "hann",
+   "rho": 6.0,
+   "index": 4,
+   "judged_G1": true,
+   "amplitude": 0.6495197050508064,
+   "target_sd": 0.10825328417513438,
+   "design_anisotropy": 4.016591229172306e-06,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 16,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 16,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.conditional": 300,
+    "r2.amplitude.conditional.miss": 16,
+    "r2.phase.conditional": 215,
+    "r2.phase.conditional.miss": 7,
+    "r2.phase.withheld": 85,
+    "r2.presence.conditional": 300,
+    "r3.amplitude.conditional": 300,
+    "r3.amplitude.conditional.miss": 16,
+    "r3.phase.conditional": 215,
+    "r3.phase.conditional.miss": 7,
+    "r3.phase.withheld": 85,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_LOW_SNR": 85
+    },
+    "r3": {
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_LOW_SNR": 85
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 256,
+   "weighting": "hann",
+   "rho": 20.0,
+   "index": 5,
+   "judged_G1": true,
+   "amplitude": 2.1650656835026876,
+   "target_sd": 0.10825328417513438,
+   "design_anisotropy": 4.016591229172306e-06,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 18,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 18,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.conditional": 300,
+    "r2.amplitude.conditional.miss": 18,
+    "r2.phase.conditional": 300,
+    "r2.phase.conditional.miss": 20,
+    "r2.presence.conditional": 300,
+    "r3.amplitude.conditional": 300,
+    "r3.amplitude.conditional.miss": 18,
+    "r3.phase.conditional": 300,
+    "r3.phase.conditional.miss": 20,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300
+    },
+    "r3": {
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 3.0,
+   "index": 6,
+   "judged_G1": true,
+   "amplitude": 0.13264586123836494,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 7,
+    "detected": 172,
+    "non_detected_lines_all": 128,
+    "r1.amplitude.stated": 174,
+    "r1.amplitude.stated.miss": 6,
+    "r1.amplitude.withheld": 126,
+    "r1.presence.permitted": 299,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.stated": 174,
+    "r2.amplitude.stated.miss": 6,
+    "r2.amplitude.withheld": 126,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 299,
+    "r2.presence.withheld": 1,
+    "r3.amplitude.conditional": 174,
+    "r3.amplitude.conditional.miss": 6,
+    "r3.amplitude.withheld": 126,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 299,
+    "r3.presence.withheld": 1,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 125
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 125,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 300
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "LOW_SNR": 125,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 172,
+     "permitted": 128
+    },
+    "r2": {
+     "not_applicable": 172,
+     "permitted": 128
+    },
+    "r3": {
+     "conditional": 128,
+     "not_applicable": 172
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 6.0,
+   "index": 7,
+   "judged_G1": true,
+   "amplitude": 0.2652917224767299,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 9,
+    "detected": 299,
+    "non_detected_lines_all": 1,
+    "r1.amplitude.stated": 299,
+    "r1.amplitude.stated.miss": 8,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 299,
+    "r2.amplitude.stated.miss": 8,
+    "r2.amplitude.withheld": 1,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.conditional": 299,
+    "r3.amplitude.conditional.miss": 8,
+    "r3.amplitude.withheld": 1,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 1
+    },
+    "r2": {
+     "LOW_SNR": 1,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 65
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "LOW_SNR": 1,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 65
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 299,
+     "permitted": 1
+    },
+    "r2": {
+     "not_applicable": 299,
+     "permitted": 1
+    },
+    "r3": {
+     "conditional": 1,
+     "not_applicable": 299
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 20.0,
+   "index": 8,
+   "judged_G1": true,
+   "amplitude": 0.8843057415890997,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 10,
+    "detected": 300,
+    "r1.amplitude.stated": 298,
+    "r1.amplitude.stated.miss": 10,
+    "r1.amplitude.withheld": 2,
+    "r1.presence.permitted": 298,
+    "r1.presence.withheld": 2,
+    "r2.amplitude.stated": 298,
+    "r2.amplitude.stated.miss": 10,
+    "r2.amplitude.withheld": 2,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 298,
+    "r2.presence.withheld": 2,
+    "r3.amplitude.conditional": 298,
+    "r3.amplitude.conditional.miss": 10,
+    "r3.amplitude.withheld": 2,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 298,
+    "r3.presence.withheld": 2,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 2
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "PHASE_COVERAGE_NOT_SHOWN": 300
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 3.0,
+   "index": 9,
+   "judged_G1": true,
+   "amplitude": 0.1623797651050831,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 9,
+    "detected": 167,
+    "non_detected_lines_all": 133,
+    "r1.amplitude.stated": 173,
+    "r1.amplitude.stated.miss": 8,
+    "r1.amplitude.withheld": 127,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 173,
+    "r2.amplitude.stated.miss": 8,
+    "r2.amplitude.withheld": 127,
+    "r2.phase.stated": 1,
+    "r2.phase.stated.miss": 0,
+    "r2.phase.withheld": 299,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.stated": 173,
+    "r3.amplitude.stated.miss": 8,
+    "r3.amplitude.withheld": 127,
+    "r3.phase.stated": 1,
+    "r3.phase.stated.miss": 0,
+    "r3.phase.withheld": 299,
+    "r3.presence.permitted": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 127
+    },
+    "r2": {
+     "LOW_SNR": 127,
+     "PHASE_LOW_SNR": 299
+    },
+    "r3": {
+     "LOW_SNR": 127,
+     "PHASE_LOW_SNR": 299
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 167,
+     "permitted": 133
+    },
+    "r2": {
+     "not_applicable": 167,
+     "permitted": 133
+    },
+    "r3": {
+     "not_applicable": 167,
+     "permitted": 133
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 6.0,
+   "index": 10,
+   "judged_G1": true,
+   "amplitude": 0.3247595302101662,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 12,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 12,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 300,
+    "r2.amplitude.stated.miss": 12,
+    "r2.phase.stated": 230,
+    "r2.phase.stated.miss": 19,
+    "r2.phase.withheld": 70,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.stated": 300,
+    "r3.amplitude.stated.miss": 12,
+    "r3.phase.stated": 230,
+    "r3.phase.stated.miss": 19,
+    "r3.phase.withheld": 70,
+    "r3.presence.permitted": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "PHASE_LOW_SNR": 70
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 70
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 20.0,
+   "index": 11,
+   "judged_G1": true,
+   "amplitude": 1.0825317673672206,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 16,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 16,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 300,
+    "r2.amplitude.stated.miss": 16,
+    "r2.phase.stated": 300,
+    "r2.phase.stated.miss": 17,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.stated": 300,
+    "r3.amplitude.stated.miss": 16,
+    "r3.phase.stated": 300,
+    "r3.phase.stated.miss": 17,
+    "r3.presence.permitted": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {},
+    "r3": {}
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 4096,
+   "weighting": "rectangular",
+   "rho": 3.0,
+   "index": 12,
+   "judged_G1": true,
+   "amplitude": 0.06629262107198086,
+   "target_sd": 0.02209754035732695,
+   "design_anisotropy": 8.208319976787948e-05,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 8,
+    "detected": 165,
+    "non_detected_lines_all": 135,
+    "r1.amplitude.stated": 168,
+    "r1.amplitude.stated.miss": 5,
+    "r1.amplitude.withheld": 132,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 168,
+    "r2.amplitude.stated.miss": 5,
+    "r2.amplitude.withheld": 132,
+    "r2.phase.stated": 2,
+    "r2.phase.stated.miss": 1,
+    "r2.phase.withheld": 298,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.conditional": 168,
+    "r3.amplitude.conditional.miss": 5,
+    "r3.amplitude.withheld": 132,
+    "r3.phase.conditional": 2,
+    "r3.phase.conditional.miss": 1,
+    "r3.phase.withheld": 298,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 132
+    },
+    "r2": {
+     "LOW_SNR": 132,
+     "PHASE_LOW_SNR": 298
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "LOW_SNR": 132,
+     "PHASE_LOW_SNR": 298
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 165,
+     "permitted": 135
+    },
+    "r2": {
+     "not_applicable": 165,
+     "permitted": 135
+    },
+    "r3": {
+     "conditional": 135,
+     "not_applicable": 165
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 4096,
+   "weighting": "rectangular",
+   "rho": 6.0,
+   "index": 13,
+   "judged_G1": true,
+   "amplitude": 0.13258524214396172,
+   "target_sd": 0.02209754035732695,
+   "design_anisotropy": 8.208319976787948e-05,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 8,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 8,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 300,
+    "r2.amplitude.stated.miss": 8,
+    "r2.phase.stated": 207,
+    "r2.phase.stated.miss": 13,
+    "r2.phase.withheld": 93,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.conditional": 300,
+    "r3.amplitude.conditional.miss": 8,
+    "r3.phase.conditional": 207,
+    "r3.phase.conditional.miss": 13,
+    "r3.phase.withheld": 93,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "PHASE_LOW_SNR": 93
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_LOW_SNR": 93
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 4096,
+   "weighting": "rectangular",
+   "rho": 20.0,
+   "index": 14,
+   "judged_G1": true,
+   "amplitude": 0.441950807146539,
+   "target_sd": 0.02209754035732695,
+   "design_anisotropy": 8.208319976787948e-05,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 19,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 19,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 300,
+    "r2.amplitude.stated.miss": 19,
+    "r2.phase.stated": 300,
+    "r2.phase.stated.miss": 16,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.conditional": 300,
+    "r3.amplitude.conditional.miss": 19,
+    "r3.phase.conditional": 300,
+    "r3.phase.conditional.miss": 16,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {},
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 4096,
+   "weighting": "hann",
+   "rho": 3.0,
+   "index": 15,
+   "judged_G1": true,
+   "amplitude": 0.08118988160733738,
+   "target_sd": 0.02706329386911246,
+   "design_anisotropy": 1.2544076888332256e-10,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 11,
+    "detected": 159,
+    "non_detected_lines_all": 141,
+    "r1.amplitude.stated": 163,
+    "r1.amplitude.stated.miss": 9,
+    "r1.amplitude.withheld": 137,
+    "r1.presence.permitted": 298,
+    "r1.presence.withheld": 2,
+    "r2.amplitude.stated": 162,
+    "r2.amplitude.stated.miss": 9,
+    "r2.amplitude.withheld": 138,
+    "r2.phase.stated": 4,
+    "r2.phase.stated.miss": 1,
+    "r2.phase.withheld": 296,
+    "r2.presence.permitted": 297,
+    "r2.presence.withheld": 3,
+    "r3.amplitude.stated": 162,
+    "r3.amplitude.stated.miss": 9,
+    "r3.amplitude.withheld": 138,
+    "r3.phase.stated": 4,
+    "r3.phase.stated.miss": 1,
+    "r3.phase.withheld": 296,
+    "r3.presence.permitted": 297,
+    "r3.presence.withheld": 3,
+    "records": 300,
+    "residual_check_flagged_target": 1
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "LOW_SNR": 137
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "LOW_SNR": 137,
+     "PHASE_LOW_SNR": 296,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 1
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "LOW_SNR": 137,
+     "PHASE_LOW_SNR": 296,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 159,
+     "permitted": 139,
+     "withheld": 2
+    },
+    "r2": {
+     "not_applicable": 159,
+     "permitted": 139,
+     "withheld": 2
+    },
+    "r3": {
+     "not_applicable": 159,
+     "permitted": 139,
+     "withheld": 2
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 4096,
+   "weighting": "hann",
+   "rho": 6.0,
+   "index": 16,
+   "judged_G1": true,
+   "amplitude": 0.16237976321467476,
+   "target_sd": 0.02706329386911246,
+   "design_anisotropy": 1.2544076888332256e-10,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 17,
+    "detected": 299,
+    "non_detected_lines_all": 1,
+    "r1.amplitude.stated": 298,
+    "r1.amplitude.stated.miss": 17,
+    "r1.amplitude.withheld": 2,
+    "r1.presence.permitted": 298,
+    "r1.presence.withheld": 2,
+    "r2.amplitude.stated": 298,
+    "r2.amplitude.stated.miss": 17,
+    "r2.amplitude.withheld": 2,
+    "r2.phase.stated": 211,
+    "r2.phase.stated.miss": 10,
+    "r2.phase.withheld": 89,
+    "r2.presence.permitted": 298,
+    "r2.presence.withheld": 2,
+    "r3.amplitude.stated": 298,
+    "r3.amplitude.stated.miss": 17,
+    "r3.amplitude.withheld": 2,
+    "r3.phase.stated": 211,
+    "r3.phase.stated.miss": 10,
+    "r3.phase.withheld": 89,
+    "r3.presence.permitted": 298,
+    "r3.presence.withheld": 2,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 2
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "PHASE_LOW_SNR": 87
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "PHASE_LOW_SNR": 87
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 299,
+     "permitted": 1
+    },
+    "r2": {
+     "not_applicable": 299,
+     "permitted": 1
+    },
+    "r3": {
+     "not_applicable": 299,
+     "permitted": 1
+    }
+   }
+  },
+  {
+   "population": "S",
+   "n": 4096,
+   "weighting": "hann",
+   "rho": 20.0,
+   "index": 17,
+   "judged_G1": true,
+   "amplitude": 0.5412658773822492,
+   "target_sd": 0.02706329386911246,
+   "design_anisotropy": 1.2544076888332256e-10,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 16,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 16,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 298,
+    "r2.amplitude.stated.miss": 16,
+    "r2.amplitude.withheld": 2,
+    "r2.phase.stated": 298,
+    "r2.phase.stated.miss": 20,
+    "r2.phase.withheld": 2,
+    "r2.presence.permitted": 298,
+    "r2.presence.withheld": 2,
+    "r3.amplitude.stated": 298,
+    "r3.amplitude.stated.miss": 16,
+    "r3.amplitude.withheld": 2,
+    "r3.phase.stated": 298,
+    "r3.phase.stated.miss": 20,
+    "r3.phase.withheld": 2,
+    "r3.presence.permitted": 298,
+    "r3.presence.withheld": 2,
+    "records": 300,
+    "residual_check_flagged_target": 2
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 2
+    },
+    "r3": {
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 2
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "1/2",
+   "neighbour_ratio": 10.0,
+   "index": 18,
+   "judged_G1": true,
+   "amplitude": 0.45868025812629665,
+   "target_sd": 0.05733503226578708,
+   "design_anisotropy": 0.00192262021651457,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 19,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 19,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "OVERLAPPING_COMPONENTS": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 2
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "OVERLAPPING_COMPONENTS": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 2
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "1",
+   "neighbour_ratio": 10.0,
+   "index": 19,
+   "judged_G1": true,
+   "amplitude": 0.35372245729418794,
+   "target_sd": 0.04421530716177349,
+   "design_anisotropy": 0.0019114136549467364,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 13,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 13,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 300,
+    "r2.amplitude.stated.miss": 13,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.conditional": 300,
+    "r3.amplitude.conditional.miss": 13,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "PHASE_COVERAGE_NOT_SHOWN": 300
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "3/2",
+   "neighbour_ratio": 10.0,
+   "index": 20,
+   "judged_G1": true,
+   "amplitude": 0.3618946205811903,
+   "target_sd": 0.04523682757264879,
+   "design_anisotropy": 0.0011172377965555924,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 14,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 14,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 300,
+    "r2.amplitude.stated.miss": 14,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.conditional": 300,
+    "r3.amplitude.conditional.miss": 14,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 2
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 2
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_ratio": 10.0,
+   "index": 21,
+   "judged_G1": true,
+   "amplitude": 0.3565839449559346,
+   "target_sd": 0.044572993119491824,
+   "design_anisotropy": 0.0014500350032449205,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 15,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 15,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 300,
+    "r2.amplitude.stated.miss": 15,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.conditional": 300,
+    "r3.amplitude.conditional.miss": 15,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 2
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 2
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "1",
+   "neighbour_ratio": 10.0,
+   "index": 22,
+   "judged_G1": true,
+   "amplitude": 0.44095856500519254,
+   "target_sd": 0.05511982062564907,
+   "design_anisotropy": 1.1938622912488484e-07,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 17,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 17,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "OVERLAPPING_COMPONENTS": 300,
+     "PHASE_LOW_SNR": 2
+    },
+    "r3": {
+     "OVERLAPPING_COMPONENTS": 300,
+     "PHASE_LOW_SNR": 2
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "3/2",
+   "neighbour_ratio": 10.0,
+   "index": 23,
+   "judged_G1": true,
+   "amplitude": 0.42229342594872443,
+   "target_sd": 0.052786678243590554,
+   "design_anisotropy": 5.3194838534054156e-08,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 12,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 12,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "OVERLAPPING_COMPONENTS": 300,
+     "PHASE_LOW_SNR": 1
+    },
+    "r3": {
+     "OVERLAPPING_COMPONENTS": 300,
+     "PHASE_LOW_SNR": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "2",
+   "neighbour_ratio": 10.0,
+   "index": 24,
+   "judged_G1": true,
+   "amplitude": 0.43301270777215173,
+   "target_sd": 0.054126588471518966,
+   "design_anisotropy": 5.4316490638584014e-08,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 15,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 15,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 300,
+    "r2.amplitude.stated.miss": 15,
+    "r2.phase.stated": 299,
+    "r2.phase.stated.miss": 23,
+    "r2.phase.withheld": 1,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.stated": 300,
+    "r3.amplitude.stated.miss": 15,
+    "r3.phase.stated": 299,
+    "r3.phase.stated.miss": 23,
+    "r3.phase.withheld": 1,
+    "r3.presence.permitted": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "PHASE_LOW_SNR": 1
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_ratio": 10.0,
+   "index": 25,
+   "judged_G1": true,
+   "amplitude": 0.4338476091907219,
+   "target_sd": 0.05423095114884024,
+   "design_anisotropy": 5.1567370595861917e-08,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 15,
+    "detected": 300,
+    "r1.amplitude.stated": 299,
+    "r1.amplitude.stated.miss": 14,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 299,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.stated": 299,
+    "r2.amplitude.stated.miss": 14,
+    "r2.amplitude.withheld": 1,
+    "r2.phase.stated": 298,
+    "r2.phase.stated.miss": 14,
+    "r2.phase.withheld": 2,
+    "r2.presence.permitted": 299,
+    "r2.presence.withheld": 1,
+    "r3.amplitude.stated": 299,
+    "r3.amplitude.stated.miss": 14,
+    "r3.amplitude.withheld": 1,
+    "r3.phase.stated": 298,
+    "r3.phase.stated.miss": 14,
+    "r3.phase.withheld": 2,
+    "r3.presence.permitted": 299,
+    "r3.presence.withheld": 1,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_LOW_SNR": 1
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_LOW_SNR": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "3",
+   "neighbour_ratio": 10.0,
+   "index": 26,
+   "judged_G1": true,
+   "amplitude": 0.4330127069468885,
+   "target_sd": 0.05412658836836106,
+   "design_anisotropy": 4.6693034994049754e-08,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 14,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 14,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 300,
+    "r2.amplitude.stated.miss": 14,
+    "r2.phase.stated": 300,
+    "r2.phase.stated.miss": 17,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.stated": 300,
+    "r3.amplitude.stated.miss": 14,
+    "r3.phase.stated": 300,
+    "r3.phase.stated.miss": 17,
+    "r3.presence.permitted": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {},
+    "r3": {}
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "4",
+   "neighbour_ratio": 10.0,
+   "index": 27,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688854,
+   "target_sd": 0.05412658836836107,
+   "design_anisotropy": 4.669303477200515e-08,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 14,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 14,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 300,
+    "r2.amplitude.stated.miss": 14,
+    "r2.phase.stated": 298,
+    "r2.phase.stated.miss": 22,
+    "r2.phase.withheld": 2,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.stated": 300,
+    "r3.amplitude.stated.miss": 14,
+    "r3.phase.stated": 298,
+    "r3.phase.stated.miss": 22,
+    "r3.phase.withheld": 2,
+    "r3.presence.permitted": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "PHASE_LOW_SNR": 2
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 2
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 28,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 1.0247474517775415,
+   "predicted_miss_if_stated_on_every_record": 0.11255209265914211,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 37,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 37,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 274,
+    "r2.amplitude.stated.miss": 32,
+    "r2.amplitude.withheld": 26,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 274,
+    "r2.presence.withheld": 26,
+    "r3.amplitude.conditional": 274,
+    "r3.amplitude.conditional.miss": 32,
+    "r3.amplitude.withheld": 26,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 274,
+    "r3.presence.withheld": 26,
+    "records": 300,
+    "residual_check_flagged_target": 26
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 4
+    },
+    "r2": {
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 6,
+     "UNMODELLED_CONTENT": 4,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 26
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 6,
+     "UNMODELLED_CONTENT": 4,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 26
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 29,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 10.247474517775414,
+   "predicted_miss_if_stated_on_every_record": 0.87685494076148,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 252,
+    "detected": 282,
+    "non_detected_lines_all": 18,
+    "r1.amplitude.stated": 282,
+    "r1.amplitude.stated.miss": 234,
+    "r1.amplitude.withheld": 18,
+    "r1.presence.permitted": 299,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 17,
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 17,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 42,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "LOW_SNR": 17,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 42,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 282,
+     "withheld": 18
+    },
+    "r2": {
+     "not_applicable": 282,
+     "withheld": 18
+    },
+    "r3": {
+     "not_applicable": 282,
+     "withheld": 18
+    }
+   }
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 40.0,
+   "neighbour_ratio": 100.0,
+   "index": 30,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 102.47474517775414,
+   "predicted_miss_if_stated_on_every_record": 0.9878224886857985,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 300,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 300,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "13/2",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 31,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 0.39846018890412316,
+   "predicted_miss_if_stated_on_every_record": 0.059166129767614165,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 18,
+    "detected": 300,
+    "r1.amplitude.stated": 299,
+    "r1.amplitude.stated.miss": 18,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 299,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.stated": 272,
+    "r2.amplitude.stated.miss": 15,
+    "r2.amplitude.withheld": 28,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 272,
+    "r2.presence.withheld": 28,
+    "r3.amplitude.conditional": 272,
+    "r3.amplitude.conditional.miss": 15,
+    "r3.amplitude.withheld": 28,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 272,
+    "r3.presence.withheld": 28,
+    "records": 300,
+    "residual_check_flagged_target": 27
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 6
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 6,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 27
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 6,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 27
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "13/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 32,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 3.984601889041232,
+   "predicted_miss_if_stated_on_every_record": 0.6520175515121889,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 200,
+    "detected": 294,
+    "non_detected_lines_all": 6,
+    "r1.amplitude.stated": 293,
+    "r1.amplitude.stated.miss": 193,
+    "r1.amplitude.withheld": 7,
+    "r1.presence.permitted": 299,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 6,
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 6,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 61,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "LOW_SNR": 6,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 61,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 294,
+     "withheld": 6
+    },
+    "r2": {
+     "not_applicable": 294,
+     "withheld": 6
+    },
+    "r3": {
+     "not_applicable": 294,
+     "withheld": 6
+    }
+   }
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "13/2",
+   "neighbour_db": 40.0,
+   "neighbour_ratio": 100.0,
+   "index": 33,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 39.84601889041232,
+   "predicted_miss_if_stated_on_every_record": 0.9686631060743135,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 300,
+    "detected": 300,
+    "r1.amplitude.stated": 298,
+    "r1.amplitude.stated.miss": 298,
+    "r1.amplitude.withheld": 2,
+    "r1.presence.permitted": 298,
+    "r1.presence.withheld": 2,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 34,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 0.194017542201978,
+   "predicted_miss_if_stated_on_every_record": 0.05216021851980557,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 17,
+    "detected": 300,
+    "r1.amplitude.stated": 299,
+    "r1.amplitude.stated.miss": 17,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 299,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.stated": 190,
+    "r2.amplitude.stated.miss": 11,
+    "r2.amplitude.withheld": 110,
+    "r2.phase.stated": 189,
+    "r2.phase.stated.miss": 8,
+    "r2.phase.withheld": 111,
+    "r2.presence.permitted": 190,
+    "r2.presence.withheld": 110,
+    "r3.amplitude.stated": 190,
+    "r3.amplitude.stated.miss": 11,
+    "r3.amplitude.withheld": 110,
+    "r3.phase.stated": 189,
+    "r3.phase.stated.miss": 8,
+    "r3.phase.withheld": 111,
+    "r3.presence.permitted": 190,
+    "r3.presence.withheld": 110,
+    "records": 300,
+    "residual_check_flagged_target": 109
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 25
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 25,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 109
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 25,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 109
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 35,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 1.94017542201978,
+   "predicted_miss_if_stated_on_every_record": 0.2746231667010919,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 82,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 82,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 20,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 20,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 40.0,
+   "neighbour_ratio": 100.0,
+   "index": 36,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 19.401754220197798,
+   "predicted_miss_if_stated_on_every_record": 0.9354915356932012,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 298,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 298,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "13/2",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 37,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 0.009497440182105254,
+   "predicted_miss_if_stated_on_every_record": 0.05000516631843312,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 15,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 15,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 186,
+    "r2.amplitude.stated.miss": 7,
+    "r2.amplitude.withheld": 114,
+    "r2.phase.stated": 185,
+    "r2.phase.stated.miss": 7,
+    "r2.phase.withheld": 115,
+    "r2.presence.permitted": 186,
+    "r2.presence.withheld": 114,
+    "r3.amplitude.stated": 186,
+    "r3.amplitude.stated.miss": 7,
+    "r3.amplitude.withheld": 114,
+    "r3.phase.stated": 185,
+    "r3.phase.stated.miss": 7,
+    "r3.phase.withheld": 115,
+    "r3.presence.permitted": 186,
+    "r3.presence.withheld": 114,
+    "records": 300,
+    "residual_check_flagged_target": 114
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 25
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 25,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 114
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 25,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 114
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "13/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 38,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 0.09497440182105253,
+   "predicted_miss_if_stated_on_every_record": 0.050516873839697655,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 22,
+    "detected": 300,
+    "r1.amplitude.stated": 299,
+    "r1.amplitude.stated.miss": 22,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 299,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "13/2",
+   "neighbour_db": 40.0,
+   "neighbour_ratio": 100.0,
+   "index": 39,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 0.9497440182105253,
+   "predicted_miss_if_stated_on_every_record": 0.10352698874483769,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 31,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 31,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 8,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 8,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "U",
+   "n": 256,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 40,
+   "judged_G1": true,
+   "amplitude": 0.708927620864454,
+   "target_sd": 0.08861595260805676,
+   "design_anisotropy": 0.0103134864981409,
+   "bias_sd_worst_phase": 1.0323239936242448,
+   "predicted_miss_if_stated_on_every_record": 0.11350398535797186,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 32,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 32,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.conditional": 300,
+    "r2.amplitude.conditional.miss": 32,
+    "r2.phase.withheld": 300,
+    "r2.presence.conditional": 300,
+    "r3.amplitude.conditional": 300,
+    "r3.amplitude.conditional.miss": 32,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 81
+    },
+    "r2": {
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 3,
+     "UNMODELLED_CONTENT": 81
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 3,
+     "UNMODELLED_CONTENT": 81
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "U",
+   "n": 256,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 41,
+   "judged_G1": true,
+   "amplitude": 0.708927620864454,
+   "target_sd": 0.08861595260805676,
+   "design_anisotropy": 0.0103134864981409,
+   "bias_sd_worst_phase": 10.323239936242448,
+   "predicted_miss_if_stated_on_every_record": 0.8777797656090235,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 252,
+    "detected": 279,
+    "non_detected_lines_all": 21,
+    "r1.amplitude.stated": 279,
+    "r1.amplitude.stated.miss": 231,
+    "r1.amplitude.withheld": 21,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.conditional": 279,
+    "r2.amplitude.conditional.miss": 231,
+    "r2.amplitude.withheld": 21,
+    "r2.phase.withheld": 300,
+    "r2.presence.conditional": 300,
+    "r3.amplitude.conditional": 279,
+    "r3.amplitude.conditional.miss": 231,
+    "r3.amplitude.withheld": 21,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 21,
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "LOW_SNR": 21,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 60,
+     "UNMODELLED_CONTENT": 300
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "LOW_SNR": 21,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 60,
+     "UNMODELLED_CONTENT": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 279,
+     "withheld": 21
+    },
+    "r2": {
+     "not_applicable": 279,
+     "withheld": 21
+    },
+    "r3": {
+     "not_applicable": 279,
+     "withheld": 21
+    }
+   }
+  },
+  {
+   "population": "U",
+   "n": 256,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 42,
+   "judged_G1": true,
+   "amplitude": 0.8660262734010751,
+   "target_sd": 0.10825328417513438,
+   "design_anisotropy": 4.016591229172306e-06,
+   "bias_sd_worst_phase": 0.1940187712193979,
+   "predicted_miss_if_stated_on_every_record": 0.05216024594091363,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 18,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 18,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.conditional": 300,
+    "r2.amplitude.conditional.miss": 18,
+    "r2.phase.conditional": 298,
+    "r2.phase.conditional.miss": 14,
+    "r2.phase.withheld": 2,
+    "r2.presence.conditional": 300,
+    "r3.amplitude.conditional": 300,
+    "r3.amplitude.conditional.miss": 18,
+    "r3.phase.conditional": 298,
+    "r3.phase.conditional.miss": 14,
+    "r3.phase.withheld": 2,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 204
+    },
+    "r2": {
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 204
+    },
+    "r3": {
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 204
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "U",
+   "n": 256,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 43,
+   "judged_G1": true,
+   "amplitude": 0.8660262734010751,
+   "target_sd": 0.10825328417513438,
+   "design_anisotropy": 4.016591229172306e-06,
+   "bias_sd_worst_phase": 1.940187712193979,
+   "predicted_miss_if_stated_on_every_record": 0.27462583199819796,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 97,
+    "detected": 300,
+    "r1.amplitude.stated": 298,
+    "r1.amplitude.stated.miss": 96,
+    "r1.amplitude.withheld": 2,
+    "r1.presence.permitted": 298,
+    "r1.presence.withheld": 2,
+    "r2.amplitude.conditional": 298,
+    "r2.amplitude.conditional.miss": 96,
+    "r2.amplitude.withheld": 2,
+    "r2.phase.conditional": 279,
+    "r2.phase.conditional.miss": 87,
+    "r2.phase.withheld": 21,
+    "r2.presence.conditional": 298,
+    "r2.presence.withheld": 2,
+    "r3.amplitude.conditional": 298,
+    "r3.amplitude.conditional.miss": 96,
+    "r3.amplitude.withheld": 2,
+    "r3.phase.conditional": 279,
+    "r3.phase.conditional.miss": 87,
+    "r3.phase.withheld": 21,
+    "r3.presence.conditional": 298,
+    "r3.presence.withheld": 2,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_LOW_SNR": 20,
+     "UNMODELLED_CONTENT": 300
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_LOW_SNR": 20,
+     "UNMODELLED_CONTENT": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "Z",
+   "n": 256,
+   "weighting": "rectangular",
+   "rho": 0.0,
+   "index": 44,
+   "judged_G1": false,
+   "amplitude": 0.0,
+   "target_sd": 0.08861595260805676,
+   "design_anisotropy": 0.0103134864981409,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 42,
+    "detected": 4,
+    "non_detected_lines_all": 296,
+    "r1.amplitude.stated": 5,
+    "r1.amplitude.stated.miss": 5,
+    "r1.amplitude.withheld": 295,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.conditional": 5,
+    "r2.amplitude.conditional.miss": 5,
+    "r2.amplitude.withheld": 295,
+    "r2.phase.withheld": 300,
+    "r2.presence.conditional": 300,
+    "r3.amplitude.conditional": 5,
+    "r3.amplitude.conditional.miss": 5,
+    "r3.amplitude.withheld": 295,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 295
+    },
+    "r2": {
+     "LOW_SNR": 295,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 300
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "LOW_SNR": 295,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 4,
+     "permitted": 296
+    },
+    "r2": {
+     "conditional": 296,
+     "not_applicable": 4
+    },
+    "r3": {
+     "conditional": 296,
+     "not_applicable": 4
+    }
+   }
+  },
+  {
+   "population": "Z",
+   "n": 256,
+   "weighting": "hann",
+   "rho": 0.0,
+   "index": 45,
+   "judged_G1": false,
+   "amplitude": 0.0,
+   "target_sd": 0.10825328417513438,
+   "design_anisotropy": 4.016591229172306e-06,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 42,
+    "detected": 2,
+    "non_detected_lines_all": 298,
+    "r1.amplitude.stated": 2,
+    "r1.amplitude.stated.miss": 2,
+    "r1.amplitude.withheld": 298,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.conditional": 2,
+    "r2.amplitude.conditional.miss": 2,
+    "r2.amplitude.withheld": 298,
+    "r2.phase.withheld": 300,
+    "r2.presence.conditional": 300,
+    "r3.amplitude.conditional": 2,
+    "r3.amplitude.conditional.miss": 2,
+    "r3.amplitude.withheld": 298,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 298
+    },
+    "r2": {
+     "LOW_SNR": 298,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_LOW_SNR": 300
+    },
+    "r3": {
+     "LOW_SNR": 298,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 300,
+     "PHASE_LOW_SNR": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 2,
+     "permitted": 298
+    },
+    "r2": {
+     "conditional": 298,
+     "not_applicable": 2
+    },
+    "r3": {
+     "conditional": 298,
+     "not_applicable": 2
+    }
+   }
+  },
+  {
+   "population": "Z",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 0.0,
+   "index": 46,
+   "judged_G1": false,
+   "amplitude": 0.0,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 46,
+    "detected": 1,
+    "non_detected_lines_all": 299,
+    "r1.amplitude.stated": 1,
+    "r1.amplitude.stated.miss": 1,
+    "r1.amplitude.withheld": 299,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 1,
+    "r2.amplitude.stated.miss": 1,
+    "r2.amplitude.withheld": 299,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.conditional": 1,
+    "r3.amplitude.conditional.miss": 1,
+    "r3.amplitude.withheld": 299,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 299,
+     "UNMODELLED_CONTENT": 1
+    },
+    "r2": {
+     "LOW_SNR": 299,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 300,
+     "UNMODELLED_CONTENT": 1
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "LOW_SNR": 299,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 300,
+     "UNMODELLED_CONTENT": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 1,
+     "permitted": 298,
+     "withheld": 1
+    },
+    "r2": {
+     "not_applicable": 1,
+     "permitted": 298,
+     "withheld": 1
+    },
+    "r3": {
+     "conditional": 298,
+     "not_applicable": 1,
+     "withheld": 1
+    }
+   }
+  },
+  {
+   "population": "Z",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 0.0,
+   "index": 47,
+   "judged_G1": false,
+   "amplitude": 0.0,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 37,
+    "detected": 3,
+    "non_detected_lines_all": 297,
+    "r1.amplitude.stated": 3,
+    "r1.amplitude.stated.miss": 3,
+    "r1.amplitude.withheld": 297,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 3,
+    "r2.amplitude.stated.miss": 3,
+    "r2.amplitude.withheld": 297,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.stated": 3,
+    "r3.amplitude.stated.miss": 3,
+    "r3.amplitude.withheld": 297,
+    "r3.phase.withheld": 300,
+    "r3.presence.permitted": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 297,
+     "UNMODELLED_CONTENT": 1
+    },
+    "r2": {
+     "LOW_SNR": 297,
+     "PHASE_LOW_SNR": 300,
+     "UNMODELLED_CONTENT": 1
+    },
+    "r3": {
+     "LOW_SNR": 297,
+     "PHASE_LOW_SNR": 300,
+     "UNMODELLED_CONTENT": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 3,
+     "permitted": 296,
+     "withheld": 1
+    },
+    "r2": {
+     "not_applicable": 3,
+     "permitted": 296,
+     "withheld": 1
+    },
+    "r3": {
+     "not_applicable": 3,
+     "permitted": 296,
+     "withheld": 1
+    }
+   }
+  },
+  {
+   "population": "Z",
+   "n": 4096,
+   "weighting": "rectangular",
+   "rho": 0.0,
+   "index": 48,
+   "judged_G1": false,
+   "amplitude": 0.0,
+   "target_sd": 0.02209754035732695,
+   "design_anisotropy": 8.208319976787948e-05,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 45,
+    "detected": 3,
+    "non_detected_lines_all": 297,
+    "r1.amplitude.stated": 3,
+    "r1.amplitude.stated.miss": 3,
+    "r1.amplitude.withheld": 297,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 3,
+    "r2.amplitude.stated.miss": 3,
+    "r2.amplitude.withheld": 297,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.conditional": 3,
+    "r3.amplitude.conditional.miss": 3,
+    "r3.amplitude.withheld": 297,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 297
+    },
+    "r2": {
+     "LOW_SNR": 297,
+     "PHASE_LOW_SNR": 300
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "LOW_SNR": 297,
+     "PHASE_LOW_SNR": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 3,
+     "permitted": 297
+    },
+    "r2": {
+     "not_applicable": 3,
+     "permitted": 297
+    },
+    "r3": {
+     "conditional": 297,
+     "not_applicable": 3
+    }
+   }
+  },
+  {
+   "population": "Z",
+   "n": 4096,
+   "weighting": "hann",
+   "rho": 0.0,
+   "index": 49,
+   "judged_G1": false,
+   "amplitude": 0.0,
+   "target_sd": 0.02706329386911246,
+   "design_anisotropy": 1.2544076888332256e-10,
+   "bias_sd_worst_phase": null,
+   "predicted_miss_if_stated_on_every_record": null,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 49,
+    "detected": 5,
+    "non_detected_lines_all": 295,
+    "r1.amplitude.stated": 5,
+    "r1.amplitude.stated.miss": 5,
+    "r1.amplitude.withheld": 295,
+    "r1.presence.permitted": 299,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.stated": 5,
+    "r2.amplitude.stated.miss": 5,
+    "r2.amplitude.withheld": 295,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 299,
+    "r2.presence.withheld": 1,
+    "r3.amplitude.stated": 5,
+    "r3.amplitude.stated.miss": 5,
+    "r3.amplitude.withheld": 295,
+    "r3.phase.withheld": 300,
+    "r3.presence.permitted": 299,
+    "r3.presence.withheld": 1,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 295,
+     "UNMODELLED_CONTENT": 1
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 295,
+     "PHASE_LOW_SNR": 300,
+     "UNMODELLED_CONTENT": 1
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 295,
+     "PHASE_LOW_SNR": 300,
+     "UNMODELLED_CONTENT": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 5,
+     "permitted": 293,
+     "withheld": 2
+    },
+    "r2": {
+     "not_applicable": 5,
+     "permitted": 293,
+     "withheld": 2
+    },
+    "r3": {
+     "not_applicable": 5,
+     "permitted": 293,
+     "withheld": 2
+    }
+   }
+  },
+  {
+   "population": "E",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "2",
+   "neighbour_ratio": 100.0,
+   "model_frequency_error_bins": "1/100",
+   "index": 50,
+   "judged_G1": false,
+   "amplitude": 0.43313007077161925,
+   "target_sd": 0.054141258846452406,
+   "design_anisotropy": 5.46142262525251e-08,
+   "bias_sd_worst_phase": 1.3089042125622472,
+   "predicted_miss_if_stated_on_every_record": 0.15320742981309105,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 43,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 43,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 296
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 5,
+     "UNMODELLED_CONTENT": 296,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 5,
+     "UNMODELLED_CONTENT": 296,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "E",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_ratio": 100.0,
+   "model_frequency_error_bins": "1/100",
+   "index": 51,
+   "judged_G1": false,
+   "amplitude": 0.43381499741054863,
+   "target_sd": 0.05422687467631858,
+   "design_anisotropy": 5.12924061002451e-08,
+   "bias_sd_worst_phase": 0.27079944053100724,
+   "predicted_miss_if_stated_on_every_record": 0.05421597894778451,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 28,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 28,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 292
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 292,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 292,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "E",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "3",
+   "neighbour_ratio": 100.0,
+   "model_frequency_error_bins": "1/100",
+   "index": 52,
+   "judged_G1": false,
+   "amplitude": 0.43301287540589317,
+   "target_sd": 0.054126609425736646,
+   "design_anisotropy": 4.67658356484435e-08,
+   "bias_sd_worst_phase": 0.32967349646025107,
+   "predicted_miss_if_stated_on_every_record": 0.05625940914557528,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 10,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 10,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 292
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 292,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 292,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "E",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "4",
+   "neighbour_ratio": 100.0,
+   "model_frequency_error_bins": "1/100",
+   "index": 53,
+   "judged_G1": false,
+   "amplitude": 0.4330127286255871,
+   "target_sd": 0.05412659107819839,
+   "design_anisotropy": 4.671843623071936e-08,
+   "bias_sd_worst_phase": 0.13226435210551885,
+   "predicted_miss_if_stated_on_every_record": 0.05100288001927275,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 16,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 16,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 291
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 291,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 291,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "R",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "3/2",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 54,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 1.703176110734436,
+   "predicted_miss_if_stated_on_every_record": 0.22495260518211543,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 65,
+    "detected": 300,
+    "r1.amplitude.stated": 299,
+    "r1.amplitude.stated.miss": 65,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 299,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.stated": 274,
+    "r2.amplitude.stated.miss": 58,
+    "r2.amplitude.withheld": 26,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 274,
+    "r2.presence.withheld": 26,
+    "r3.amplitude.conditional": 274,
+    "r3.amplitude.conditional.miss": 58,
+    "r3.amplitude.withheld": 26,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 274,
+    "r3.presence.withheld": 26,
+    "records": 300,
+    "residual_check_flagged_target": 25
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 10
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 12,
+     "UNMODELLED_CONTENT": 10,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 25
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 12,
+     "UNMODELLED_CONTENT": 10,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 25
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "R",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "3/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 55,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 17.031761107344362,
+   "predicted_miss_if_stated_on_every_record": 0.9264471630852686,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 270,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 270,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "R",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "3",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 56,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 0.00758357732392155,
+   "predicted_miss_if_stated_on_every_record": 0.05000329393882454,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 17,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 17,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 273,
+    "r2.amplitude.stated.miss": 17,
+    "r2.amplitude.withheld": 27,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 273,
+    "r2.presence.withheld": 27,
+    "r3.amplitude.conditional": 273,
+    "r3.amplitude.conditional.miss": 17,
+    "r3.amplitude.withheld": 27,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 273,
+    "r3.presence.withheld": 27,
+    "records": 300,
+    "residual_check_flagged_target": 27
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 12
+    },
+    "r2": {
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 12,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 27
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 12,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 27
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "R",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "3",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 57,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 0.07583577323921552,
+   "predicted_miss_if_stated_on_every_record": 0.05032949234913799,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 13,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 13,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "R",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "33/2",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 58,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 0.16111510431589823,
+   "predicted_miss_if_stated_on_every_record": 0.051488766497265526,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 15,
+    "detected": 300,
+    "r1.amplitude.stated": 299,
+    "r1.amplitude.stated.miss": 15,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 299,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.stated": 270,
+    "r2.amplitude.stated.miss": 14,
+    "r2.amplitude.withheld": 30,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 270,
+    "r2.presence.withheld": 30,
+    "r3.amplitude.conditional": 270,
+    "r3.amplitude.conditional.miss": 14,
+    "r3.amplitude.withheld": 30,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 270,
+    "r3.presence.withheld": 30,
+    "records": 300,
+    "residual_check_flagged_target": 29
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 6
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 6,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 29
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 6,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 29
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "R",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "33/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 59,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 1.6111510431589824,
+   "predicted_miss_if_stated_on_every_record": 0.2068183459090728,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 64,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 64,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 14,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 14,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "R",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "201/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 60,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 0.3157373486744204,
+   "predicted_miss_if_stated_on_every_record": 0.05573884973726462,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 14,
+    "detected": 300,
+    "r1.amplitude.stated": 297,
+    "r1.amplitude.stated.miss": 14,
+    "r1.amplitude.withheld": 3,
+    "r1.presence.permitted": 297,
+    "r1.presence.withheld": 3,
+    "r2.amplitude.stated": 297,
+    "r2.amplitude.stated.miss": 14,
+    "r2.amplitude.withheld": 3,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 297,
+    "r2.presence.withheld": 3,
+    "r3.amplitude.conditional": 297,
+    "r3.amplitude.conditional.miss": 14,
+    "r3.amplitude.withheld": 3,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 297,
+    "r3.presence.withheld": 3,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 3,
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 3,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 300
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 3,
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "R",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "201/2",
+   "neighbour_db": 40.0,
+   "neighbour_ratio": 100.0,
+   "index": 61,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 3.157373486744203,
+   "predicted_miss_if_stated_on_every_record": 0.5330713440988731,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4a_rectangular_stated": 0,
+    "all_records.amplitude.miss": 115,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 115,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 300,
+    "r2.amplitude.stated.miss": 115,
+    "r2.phase.withheld": 300,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.conditional": 300,
+    "r3.amplitude.conditional.miss": 115,
+    "r3.phase.withheld": 300,
+    "r3.presence.conditional": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 24,
+     "UNMODELLED_CONTENT": 300
+    },
+    "r3": {
+     "LEAKAGE_NOT_BOUNDED": 300,
+     "PHASE_COVERAGE_NOT_SHOWN": 300,
+     "PHASE_LOW_SNR": 24,
+     "UNMODELLED_CONTENT": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "H",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 6.0,
+   "neighbour_ratio": 1.9952623149688795,
+   "index": 62,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 0.38711589039849087,
+   "predicted_miss_if_stated_on_every_record": 0.058647959147966215,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 13,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 13,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 299
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 299,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 299,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "H",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 12.0,
+   "neighbour_ratio": 3.9810717055349722,
+   "index": 63,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 0.7723977476377321,
+   "predicted_miss_if_stated_on_every_record": 0.0850682628849058,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 19,
+    "detected": 300,
+    "r1.amplitude.stated": 299,
+    "r1.amplitude.stated.miss": 19,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 299,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_LOW_SNR": 4,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_LOW_SNR": 4,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "H",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "3",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 64,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 9.055139431709179e-08,
+   "predicted_miss_if_stated_on_every_record": 0.05000000000000041,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 16,
+    "detected": 300,
+    "r1.amplitude.stated": 299,
+    "r1.amplitude.stated.miss": 16,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 299,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.stated": 200,
+    "r2.amplitude.stated.miss": 13,
+    "r2.amplitude.withheld": 100,
+    "r2.phase.stated": 196,
+    "r2.phase.stated.miss": 10,
+    "r2.phase.withheld": 104,
+    "r2.presence.permitted": 200,
+    "r2.presence.withheld": 100,
+    "r3.amplitude.stated": 200,
+    "r3.amplitude.stated.miss": 13,
+    "r3.amplitude.withheld": 100,
+    "r3.phase.stated": 196,
+    "r3.phase.stated.miss": 10,
+    "r3.phase.withheld": 104,
+    "r3.presence.permitted": 200,
+    "r3.presence.withheld": 100,
+    "records": 300,
+    "residual_check_flagged_target": 99
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 28
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_LOW_SNR": 4,
+     "UNMODELLED_CONTENT": 28,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 99
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_LOW_SNR": 4,
+     "UNMODELLED_CONTENT": 28,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 99
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "H",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "3",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 65,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 9.055139431709178e-07,
+   "predicted_miss_if_stated_on_every_record": 0.05000000000004692,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 17,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 17,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 3,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 3,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "H",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "33/2",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 66,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 0.0005690407792013628,
+   "predicted_miss_if_stated_on_every_record": 0.050000018546107125,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 13,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 13,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 213,
+    "r2.amplitude.stated.miss": 10,
+    "r2.amplitude.withheld": 87,
+    "r2.phase.stated": 211,
+    "r2.phase.stated.miss": 12,
+    "r2.phase.withheld": 89,
+    "r2.presence.permitted": 213,
+    "r2.presence.withheld": 87,
+    "r3.amplitude.stated": 213,
+    "r3.amplitude.stated.miss": 10,
+    "r3.amplitude.withheld": 87,
+    "r3.phase.stated": 211,
+    "r3.phase.stated.miss": 12,
+    "r3.phase.withheld": 89,
+    "r3.presence.permitted": 213,
+    "r3.presence.withheld": 87,
+    "records": 300,
+    "residual_check_flagged_target": 87
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 25
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 25,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 87
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 25,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 87
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "H",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "33/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 67,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 0.005690407792013626,
+   "predicted_miss_if_stated_on_every_record": 0.05000185461384421,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 7,
+    "detected": 300,
+    "r1.amplitude.stated": 299,
+    "r1.amplitude.stated.miss": 7,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 299,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "H",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "201/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 68,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 2.54891584847183e-05,
+   "predicted_miss_if_stated_on_every_record": 0.05000000003721143,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 15,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 15,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 300,
+    "r2.amplitude.stated.miss": 15,
+    "r2.phase.stated": 298,
+    "r2.phase.stated.miss": 12,
+    "r2.phase.withheld": 2,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.stated": 300,
+    "r3.amplitude.stated.miss": 15,
+    "r3.phase.stated": 298,
+    "r3.phase.stated.miss": 12,
+    "r3.phase.withheld": 2,
+    "r3.presence.permitted": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 300
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "H",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "201/2",
+   "neighbour_db": 40.0,
+   "neighbour_ratio": 100.0,
+   "index": 69,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 0.000254891584847183,
+   "predicted_miss_if_stated_on_every_record": 0.05000000372114822,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 10,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 10,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 300,
+    "r2.amplitude.stated.miss": 10,
+    "r2.phase.stated": 298,
+    "r2.phase.stated.miss": 18,
+    "r2.phase.withheld": 2,
+    "r2.presence.permitted": 300,
+    "r3.amplitude.stated": 300,
+    "r3.amplitude.stated.miss": 10,
+    "r3.phase.stated": 298,
+    "r3.phase.stated.miss": 18,
+    "r3.phase.withheld": 2,
+    "r3.presence.permitted": 300,
+    "records": 300,
+    "residual_check_flagged_target": 0
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 300
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "X",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "1",
+   "neighbour_db": -6.0,
+   "neighbour_ratio": 0.5011872336272722,
+   "index": 70,
+   "judged_G1": false,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 2.0047490042329073,
+   "predicted_miss_if_stated_on_every_record": 0.28872493319811393,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 80,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 80,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 294,
+    "r2.amplitude.stated.miss": 80,
+    "r2.amplitude.withheld": 6,
+    "r2.phase.stated": 277,
+    "r2.phase.stated.miss": 77,
+    "r2.phase.withheld": 23,
+    "r2.presence.permitted": 294,
+    "r2.presence.withheld": 6,
+    "r3.amplitude.stated": 294,
+    "r3.amplitude.stated.miss": 80,
+    "r3.amplitude.withheld": 6,
+    "r3.phase.stated": 277,
+    "r3.phase.stated.miss": 77,
+    "r3.phase.withheld": 23,
+    "r3.presence.permitted": 294,
+    "r3.presence.withheld": 6,
+    "records": 300,
+    "residual_check_flagged_target": 6
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 6
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 17,
+     "UNMODELLED_CONTENT": 6,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 6
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 17,
+     "UNMODELLED_CONTENT": 6,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 6
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "X",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "1",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 71,
+   "judged_G1": false,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 4.000000139117307,
+   "predicted_miss_if_stated_on_every_record": 0.6537149411860246,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 193,
+    "detected": 295,
+    "non_detected_lines_all": 5,
+    "r1.amplitude.stated": 295,
+    "r1.amplitude.stated.miss": 188,
+    "r1.amplitude.withheld": 5,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.stated": 126,
+    "r2.amplitude.stated.miss": 85,
+    "r2.amplitude.withheld": 174,
+    "r2.phase.stated": 102,
+    "r2.phase.stated.miss": 65,
+    "r2.phase.withheld": 198,
+    "r2.presence.permitted": 128,
+    "r2.presence.withheld": 172,
+    "r3.amplitude.stated": 126,
+    "r3.amplitude.stated.miss": 85,
+    "r3.amplitude.withheld": 174,
+    "r3.phase.stated": 102,
+    "r3.phase.stated.miss": 65,
+    "r3.phase.withheld": 198,
+    "r3.presence.permitted": 128,
+    "r3.presence.withheld": 172,
+    "records": 300,
+    "residual_check_flagged_target": 172
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 5,
+     "UNMODELLED_CONTENT": 39
+    },
+    "r2": {
+     "LOW_SNR": 5,
+     "PHASE_LOW_SNR": 61,
+     "UNMODELLED_CONTENT": 39,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 172
+    },
+    "r3": {
+     "LOW_SNR": 5,
+     "PHASE_LOW_SNR": 61,
+     "UNMODELLED_CONTENT": 39,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 172
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 295,
+     "permitted": 5
+    },
+    "r2": {
+     "not_applicable": 295,
+     "permitted": 2,
+     "withheld": 3
+    },
+    "r3": {
+     "not_applicable": 295,
+     "permitted": 2,
+     "withheld": 3
+    }
+   }
+  },
+  {
+   "population": "X",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "3/2",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 72,
+   "judged_G1": false,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 1.3581222832722997,
+   "predicted_miss_if_stated_on_every_record": 0.16125120120841172,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 46,
+    "detected": 300,
+    "r1.amplitude.stated": 299,
+    "r1.amplitude.stated.miss": 46,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 299,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.stated": 179,
+    "r2.amplitude.stated.miss": 24,
+    "r2.amplitude.withheld": 121,
+    "r2.phase.stated": 174,
+    "r2.phase.stated.miss": 22,
+    "r2.phase.withheld": 126,
+    "r2.presence.permitted": 179,
+    "r2.presence.withheld": 121,
+    "r3.amplitude.stated": 179,
+    "r3.amplitude.stated.miss": 24,
+    "r3.amplitude.withheld": 121,
+    "r3.phase.stated": 174,
+    "r3.phase.stated.miss": 22,
+    "r3.phase.withheld": 126,
+    "r3.presence.permitted": 179,
+    "r3.presence.withheld": 121,
+    "records": 300,
+    "residual_check_flagged_target": 120
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 38
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_LOW_SNR": 8,
+     "UNMODELLED_CONTENT": 38,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 120
+    },
+    "r3": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_LOW_SNR": 8,
+     "UNMODELLED_CONTENT": 38,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 120
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  },
+  {
+   "population": "X",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "3/2",
+   "neighbour_db": 6.0,
+   "neighbour_ratio": 1.9952623149688795,
+   "index": 73,
+   "judged_G1": false,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 2.709810210932709,
+   "predicted_miss_if_stated_on_every_record": 0.44506188507218514,
+   "counts": {
+    "G3_violations_vs_r1": 0,
+    "G3_violations_vs_r2": 0,
+    "G4b_hann_differs_from_r2": 0,
+    "all_records.amplitude.miss": 133,
+    "detected": 300,
+    "r1.amplitude.stated": 300,
+    "r1.amplitude.stated.miss": 133,
+    "r1.presence.permitted": 300,
+    "r2.amplitude.withheld": 300,
+    "r2.phase.withheld": 300,
+    "r2.presence.withheld": 300,
+    "r3.amplitude.withheld": 300,
+    "r3.phase.withheld": 300,
+    "r3.presence.withheld": 300,
+    "records": 300,
+    "residual_check_flagged_target": 300
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 300
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 40,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    },
+    "r3": {
+     "PHASE_LOW_SNR": 40,
+     "UNMODELLED_CONTENT": 300,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 300
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 300
+    },
+    "r2": {
+     "not_applicable": 300
+    },
+    "r3": {
+     "not_applicable": 300
+    }
+   }
+  }
+ ],
+ "provenance": {
+  "script": "scripts/m2_3/gate_revision_2_1_validation.py",
+  "script_sha256_lf": "9b41036fdb7de79690289483f41b0173f7037fdf75f2afc6b0886cb141fca5f5",
+  "command": "python scripts/m2_3/gate_revision_2_1_validation.py --trials 300",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Linux-x86_64",
+  "git_head": "a57ae1add4f9deab1dbd12a2ee34aaa5edc42e91",
+  "git_branch": "work/gate-r2-correction",
+  "worktree_clean": true,
+  "utc_finished": "2026-12-09T14:45:54+00:00",
+  "wall_time_s": 100.336
+ }
+}
