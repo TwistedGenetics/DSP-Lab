@@ -400,3 +400,13 @@ revision 3, schema-3 activation, M2.7–M2.10.
 Integration authority: response to the product session's drum submission; root re-check before the M2.4 freeze; the
 M2.4 binding run; completion evidence for milestone acceptance.
 
+**Round 10 (2026-12-09, OWNER-028): completed.** Two agents from `a27cad3`; the integration authority on the product
+investigation (the stated priority).
+
+| Workstream | Delivered | Merge |
+|---|---|---|
+| D, M2.5 A3 bias | cause found analytically and confirmed by E-A3B; Revision 5 proposed, not applied; no code or threshold changed | merged |
+| B2, gate revision 2.1 and AC-RS-7 | correction note before code; revision 2.1 opt-in; E-G3 PASS as registered (with stated limits); AC-RS-7 review brief; full suite run by the workstream (2935 passed) | merged |
+
+Integration authority: product test 04 (three owner-reported Beta 3 problems); Windows CI timeout 40 → 60 minutes.
+

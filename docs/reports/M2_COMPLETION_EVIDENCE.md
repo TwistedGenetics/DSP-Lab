@@ -127,6 +127,17 @@ the report schema rejects); it was fixed with a guard test before the CI run.
 - **Historical evidence:** all earlier result files, CI evidence, both M2.2 baseline revisions and the 310 Twisted
   Tracker reference renders are retained unchanged.
 
+## 7a. Round 10 addendum (2026-12-09, OWNER-028)
+
+Sections 1 to 7 are kept as written at round 9. Round 10 changes no acceptance state; it adds this evidence.
+
+| Milestone | Added in round 10 | Effect on what could be accepted |
+|---|---|---|
+| M2.3 | Gate revision 2.1 (opt-in; rectangular claims at best conditional, excluded from aggregates); E-G3 pre-registered, one run, **PASS as registered**, with limits (T = 300; little new for hann; out-of-scope hann population misses 0.13 to 0.68). Revision 1 remains the default | None yet. A switch-over is a reviewed change; two scope questions are open |
+| M2.4 | AC-RS-7 decision brief for the reviewer (182 unplanned anomalies in 20 000 binding captures; every set of 2000 exceeds 9) | None. AC-RS-7 undecided |
+| M2.5 | A3 bias explained analytically and confirmed by E-A3B (pre-registered, one run): standardised error has expectation about -1/sqrt(SNR W_C); A3(b) pass probability 0.900 per phase, not 0.975. Revision 5 proposed, not applied; binding experiment not run | None. The five-hour binding run waits for the reviewer's choice |
+| Cross-cutting | Windows CI job limit 40 to 60 minutes; product test 04 | See LIM-112 |
+
 ## 8. What independent review is asked to decide
 
 1. M2.2: confirm the recommendation to accept baseline revision 2 (the owner's action follows).
@@ -135,3 +146,6 @@ the report schema rejects); it was fixed with a guard test before the CI run.
 4. M2.5: Revision 4, including the parameters it fixes and the IMD fixture resolution; whether A3 and A4 may be
    evaluated before A8 exists.
 5. M2.6: the exactness class "converged with record" for the distribution functions; the declared-colour rule for LP.
+6. Round 10: gate revision 2.1 and its two scope questions; AC-RS-7 (brief); the M2.5 Revision 5 choice (R5-1,
+   R5-1', or accept the 10 % risk) before the A3 binding run; whether a design cache may be added to frozen
+   `analysis/lines.py`.

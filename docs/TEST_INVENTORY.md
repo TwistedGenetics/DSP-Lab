@@ -241,7 +241,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 85 (1187 test functions)
+## pytest modules: 86 (1214 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -256,6 +256,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/analytic/test_lab_case_identifiers.py` | 2 | Every registered lab case identifier matches the report schema's pattern (fast guard). |
 | `tests/analytic/test_lab_registry_analytic.py` | 2 | Every analytic lab case (LAB-*-NNN) must PASS against its independent reference. |
 | `tests/analytic/test_line_gate_revision_2.py` | 30 | M2.3 line-claim gate, revision 2 (docs/M2_3_GATE_REVISION_2_DESIGN.md). |
+| `tests/analytic/test_line_gate_revision_2_1.py` | 27 | M2.3 line-claim gate, revision 2.1 (code revision 3; docs/M2_3_GATE_REVISION_2_CORRECTION.md). |
 | `tests/analytic/test_lines.py` | 20 | M2.3 Stage B: spectral line measurement (dsp_lab.analysis.lines) against independent computations. |
 | `tests/analytic/test_m2_4_binding_harness.py` | 14 | M2.4 binding harness (scripts/m2_4/binding_evaluation.py): refusals, records and determinism. |
 | `tests/analytic/test_m2_4_mock_converter_fixtures.py` | 5 | M2.4 round 4: the specified mock-converter fixtures (``tests/analytic/m2_4_mock_converters.py``) are the round-3 |

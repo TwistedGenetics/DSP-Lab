@@ -632,6 +632,58 @@ Three workstreams, all completed and merged (`docs/PARALLEL_PROGRAMME.md`). Subj
 roots (named in `tests/analytic/test_m2_4_binding_harness.py`; they must stay usable by those tests). M2.4 reserved calibration roots 5275324496601373807 and 4867512506078119994 and its held-out
 roots are spent by the binding run recorded in `results/m2.4/binding/`. No reserved M2.5 root is spent.
 
+## Round-10 decisions of the integration authority (2026-12-09, after OWNER-028)
+
+Two workstreams, both completed and merged. Subject to independent review. All earlier failed experiments stay as
+recorded (R5-C21-a, E6-T, E-G2 rule G1).
+
+**M2.3 gate**
+- **Revision 1 stays the default** (OWNER-028).
+- **Revision 2.1** (integer 3 in code; `line_gate.evaluate(revision=3)`, entry point `gate_revision=3`) corrects
+  revision 2: with rectangular weights every claim is at best `conditional` (the leakage of an unmodelled neighbour
+  is not bounded: 1.36 standard deviations of bias pass the residual check at 2.5 bins, against 0.21 for hann);
+  conditional claims are listed and never counted in the opt-in aggregates. Revisions 1 and 2 are unchanged.
+- **E-G3 (pre-registered, one run): PASS as registered** (G1–G4; 32 judged pairs within tolerance). Its limits are
+  part of the record: T = 300 by the registered run-time clause, not 500; for hann the corrected revision equals
+  revision 2 and the two new hann probe cells were fully flagged, so the pass says little new about hann; a
+  population declared out of scope before the run (hann, an unmodelled component inside the main lobe) misses 0.13
+  to 0.68 of its claims and would have failed G1 had it been judged.
+- **Decision: no switch-over.** Revision 2.1 is the candidate for review. Whether "a hann claim concerns the line's
+  resolution cell (±2 bins)" is an acceptable scope, and whether claims conditional on white noise also leave the
+  aggregates, are **[open]** for the reviewer. The four lab cases a switch-over would change are the same as for
+  revision 2.
+
+**M2.4 AC-RS-7**
+- A decision brief for the independent reviewer is written (`docs/M2_4_AC_RS_7_REVIEW_BRIEF.md`), as OWNER-028
+  directs ("resolve through independent review"). It is **not decided here**. From the committed binding and
+  rehearsal records: 182 unplanned anomalies in 20 000 binding captures; every one of the twenty sets of 2000
+  exceeds 9.
+- Engineering recommendation recorded for the reviewer: keep "count ≤ 9" and define "trusted" in an M2.4 gate at a
+  stricter per-capture level (α_T = 0.001), with the configured-level band [9, 33] reported and not judged.
+
+**M2.5 A3**
+- **The possible bias is real, small and understood.** P̂_h is unbiased, but the standard error is computed from the
+  same P̂_h, which gives the standardised error a negative expectation of about −1/√(SNR·W_C) (−0.027 at SNR 0.1,
+  N = 2¹⁴), independent of device and K. Experiment E-A3B (pre-registered, amended before the run, one run)
+  confirmed it by its registered rule.
+- Consequence: A3(b) as pre-registered would pass at n = 2000 with probability 0.900 per phase instead of the
+  assumed 0.975 (both phases: 0.81). A3(a) is unaffected. The rehearsal's t values were mostly chance (family-wise
+  probability about 0.12).
+- **Decision: the A3 binding experiment is not run as pre-registered, and no threshold is changed here.** A Revision 5
+  text is proposed in `docs/M2_5_A3_BIAS_INVESTIGATION.md` (R5-1: centre the statistic on the 18 tabulated
+  constants; R5-1′: standardise by the generator-side standard error). Choosing between them, or accepting the
+  10 % risk, is **[open]** for the reviewer; nothing has been evaluated on reserved roots, so a revision is not
+  retrospective.
+- Honest notes kept: E-A3B took 18.7 minutes against a 15-minute target; the amendment reduced production
+  cross-check counts rather than n; most captures used an in-script replica of the production arithmetic, equal to
+  production on all 28 500 cross-checked captures.
+- A design cache in `analysis/lines.py` (estimated five times faster A3, unmeasured) is **[open]**: `lines.py` is
+  frozen Stage B code and changing it is a reviewed change.
+
+**Seeds (round 10).** Spent: E-A3B 1661315417380615961 (pilot 3563512051651773585; timing 772290750459366247);
+E-G3 2539821435512410541 (pilot 9075624579332800218, used twice, once for a dry run whose output was discarded
+unread). No reserved root used.
+
 ## Open items
 
 - **[open]** The window for non-coherent line estimation in M2.3 (Hann versus Blackman-Harris, or a declared choice per plan).
