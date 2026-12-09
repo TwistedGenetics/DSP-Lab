@@ -143,3 +143,149 @@ made before the run.
 Limits: white Gaussian noise with a long reference only (no coloured noise, no residual-noise mode, ν = 2047); one
 target frequency; one or two lines; T = 500 resolves a miss rate of about 0.08 against 0.05, not less; the detection
 limit A₉₀ is not validated (no rule on detection power); populations and levels are a choice, not a survey.
+
+## 8. Result (single run; `results/research/m2_3/gate_revision_2_validation.json` and `…_run1.log`, produced at `58ccabb`, tree clean, 44.8 s)
+
+**Verdicts, as registered: G1 FAIL, G2 PASS, G3 PASS. Overall: FAIL (G1, one cell).** Nothing was re-run and no rule
+was changed. T = 500 was kept (pilot of 20 records per cell on the throwaway root: extrapolated 46.5 s). All 54
+variant derivations agreed with the gate run with the constant changed. No measurement was refused.
+
+- **G1.** 38 (cell, claim) pairs had at least one stated claim and were judged; 37 are within the binomial
+  tolerance. **One is outside: cell U28** (rectangular weights, N = 1024, an unmodelled neighbour of the target's
+  own amplitude 2.5 bins away; deterministic bias up to 1.02 standard deviations): revision 2 stated the amplitude
+  interval in 465 records and it missed the truth in **46 (0.099)**; the tolerance at n = 465 is 40 misses
+  (Clopper–Pearson lower bound 0.059 > 0.05). Revision 1 on the same records: 52 of 500 (0.104). The residual check
+  flagged 35 of the 500 records.
+- **G2.** 0 violations in 4380 non-detected line records. Every "not detected" carried a positive finite limit;
+  nothing was reported as absent. No `not_assessed` case arose in these populations (the limit was always
+  computable), so branch (b) of the rule was not exercised here; it is exercised by the deterministic tests.
+- **G3.** 0 claims less restrictive than revision 1.
+
+**Every cell.** k/n = misses / claims. "stated" = status permitted or approximate. Bias = deterministic worst-phase
+bias of the target from the neighbour, in standard deviations. Withheld counts are of 500 records. Revision 1 makes
+no phase claim. "cond." = revision-2 claims with status conditional (N < 512).
+
+| Cell | N | w | parameters | bias | r1 amp. stated | **r2 amp. stated** | **r2 phase stated** | r2 amp. cond. | r2 phase cond. | amp. withheld r1 / r2 | phase withheld r2 | detected |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S00 | 256 | rect | ρ = 3 |  | 13/282 | – | – | 13/282 | – | 218 / 218 | 500 | 272 |
+| S01 | 256 | rect | ρ = 6 |  | 20/498 | – | – | 20/498 | – | 2 / 2 | 500 | 500 |
+| S02 | 256 | rect | ρ = 20 |  | 16/499 | – | – | 16/499 | – | 1 / 1 | 500 | 500 |
+| S03 | 256 | hann | ρ = 3 |  | 16/295 | – | – | 16/295 | 1/6 | 205 / 205 | 494 | 285 |
+| S04 | 256 | hann | ρ = 6 |  | 31/499 | – | – | 31/499 | 18/347 | 1 / 1 | 153 | 500 |
+| S05 | 256 | hann | ρ = 20 |  | 21/500 | – | – | 21/500 | 29/500 | 0 / 0 | 0 | 500 |
+| S06 | 1024 | rect | ρ = 3 |  | 16/279 | 16/279 | – | – | – | 221 / 221 | 500 | 275 |
+| S07 | 1024 | rect | ρ = 6 |  | 34/499 | 34/499 | – | – | – | 1 / 1 | 500 | 499 |
+| S08 | 1024 | rect | ρ = 20 |  | 19/500 | 19/500 | – | – | – | 0 / 0 | 500 | 500 |
+| S09 | 1024 | hann | ρ = 3 |  | 14/279 | 14/279 | 1/2 | – | – | 221 / 221 | 498 | 267 |
+| S10 | 1024 | hann | ρ = 6 |  | 26/500 | 26/500 | 25/354 | – | – | 0 / 0 | 146 | 500 |
+| S11 | 1024 | hann | ρ = 20 |  | 28/499 | 28/499 | 23/499 | – | – | 1 / 1 | 1 | 500 |
+| S12 | 4096 | rect | ρ = 3 |  | 16/283 | 16/283 | 1/2 | – | – | 217 / 217 | 498 | 277 |
+| S13 | 4096 | rect | ρ = 6 |  | 23/498 | 23/498 | 20/352 | – | – | 2 / 2 | 148 | 498 |
+| S14 | 4096 | rect | ρ = 20 |  | 24/500 | 24/500 | 19/500 | – | – | 0 / 0 | 0 | 500 |
+| S15 | 4096 | hann | ρ = 3 |  | 17/296 | 17/296 | 0/6 | – | – | 204 / 204 | 494 | 289 |
+| S16 | 4096 | hann | ρ = 6 |  | 22/499 | 22/499 | 21/361 | – | – | 1 / 1 | 139 | 500 |
+| S17 | 4096 | hann | ρ = 20 |  | 26/500 | 26/500 | 27/500 | – | – | 0 / 0 | 0 | 500 |
+| M18 | 1024 | rect | d = 1/2 |  | 20/500 | – | – | – | – | 0 / 500 | 500 | 500 |
+| M19 | 1024 | rect | d = 1 |  | 32/500 | 32/500 | – | – | – | 0 / 0 | 500 | 500 |
+| M20 | 1024 | rect | d = 3/2 |  | 18/500 | 18/500 | – | – | – | 0 / 0 | 500 | 500 |
+| M21 | 1024 | rect | d = 5/2 |  | 23/499 | 23/499 | – | – | – | 1 / 1 | 500 | 500 |
+| M22 | 1024 | hann | d = 1 |  | 19/500 | – | – | – | – | 0 / 500 | 500 | 500 |
+| M23 | 1024 | hann | d = 3/2 |  | 19/500 | – | – | – | – | 0 / 500 | 500 | 500 |
+| M24 | 1024 | hann | d = 2 |  | 28/500 | 28/500 | 28/500 | – | – | 0 / 0 | 0 | 500 |
+| M25 | 1024 | hann | d = 5/2 |  | 32/500 | 32/500 | 17/497 | – | – | 0 / 0 | 3 | 500 |
+| M26 | 1024 | hann | d = 3 |  | 21/500 | 21/500 | 33/499 | – | – | 0 / 0 | 1 | 500 |
+| M27 | 1024 | hann | d = 4 |  | 27/499 | 27/499 | 34/496 | – | – | 1 / 1 | 4 | 500 |
+| U28 | 1024 | rect | d = 5/2, 0 dB | 1.02 | 52/500 | 46/465 | – | – | – | 0 / 35 | 500 | 500 |
+| U29 | 1024 | rect | d = 5/2, 20 dB | 10.25 | 381/466 | – | – | – | – | 34 / 500 | 500 | 464 |
+| U30 | 1024 | rect | d = 5/2, 40 dB | 102.47 | 498/498 | – | – | – | – | 2 / 500 | 500 | 500 |
+| U31 | 1024 | rect | d = 13/2, 0 dB | 0.40 | 32/500 | 29/445 | – | – | – | 0 / 55 | 500 | 500 |
+| U32 | 1024 | rect | d = 13/2, 20 dB | 3.98 | 333/496 | – | – | – | – | 4 / 500 | 500 | 495 |
+| U33 | 1024 | rect | d = 13/2, 40 dB | 39.85 | 497/497 | – | – | – | – | 3 / 500 | 500 | 500 |
+| U34 | 1024 | hann | d = 5/2, 0 dB | 0.19 | 25/500 | 16/315 | 18/313 | – | – | 0 / 185 | 187 | 500 |
+| U35 | 1024 | hann | d = 5/2, 20 dB | 1.94 | 146/499 | – | – | – | – | 1 / 500 | 500 | 500 |
+| U36 | 1024 | hann | d = 5/2, 40 dB | 19.40 | 497/500 | – | – | – | – | 0 / 500 | 500 | 500 |
+| U37 | 1024 | hann | d = 13/2, 0 dB | 0.01 | 17/498 | 11/324 | 17/321 | – | – | 2 / 176 | 179 | 500 |
+| U38 | 1024 | hann | d = 13/2, 20 dB | 0.09 | 25/500 | – | – | – | – | 0 / 500 | 500 | 500 |
+| U39 | 1024 | hann | d = 13/2, 40 dB | 0.95 | 62/500 | – | – | – | – | 0 / 500 | 500 | 500 |
+| U40 | 256 | rect | d = 5/2, 0 dB | 1.03 | 52/499 | – | – | 52/499 | – | 1 / 1 | 500 | 500 |
+| U41 | 256 | rect | d = 5/2, 20 dB | 10.32 | 376/470 | – | – | 376/470 | – | 30 / 30 | 500 | 470 |
+| U42 | 256 | hann | d = 5/2, 0 dB | 0.19 | 17/500 | – | – | 17/500 | 35/498 | 0 / 0 | 2 | 500 |
+| U43 | 256 | hann | d = 5/2, 20 dB | 1.94 | 138/499 | – | – | 138/499 | 135/471 | 1 / 1 | 29 | 499 |
+| Z44 | 256 | rect | ρ = 0 |  | 6/6 | – | – | 6/6 | – | 494 / 494 | 500 | 5 |
+| Z45 | 256 | hann | ρ = 0 |  | 5/5 | – | – | 5/5 | – | 495 / 495 | 500 | 4 |
+| Z46 | 1024 | rect | ρ = 0 |  | 1/1 | 1/1 | – | – | – | 499 / 499 | 500 | 1 |
+| Z47 | 1024 | hann | ρ = 0 |  | 7/7 | 7/7 | – | – | – | 493 / 493 | 500 | 7 |
+| Z48 | 4096 | rect | ρ = 0 |  | 6/6 | 6/6 | – | – | – | 494 / 494 | 500 | 6 |
+| Z49 | 4096 | hann | ρ = 0 |  | 9/9 | 9/9 | – | – | – | 491 / 491 | 500 | 7 |
+| E50 | 1024 | hann | d = 2 | 1.31 | 86/500 | – | – | – | – | 0 / 500 | 500 | 500 |
+| E51 | 1024 | hann | d = 5/2 | 0.27 | 31/500 | – | – | – | – | 0 / 500 | 500 | 500 |
+| E52 | 1024 | hann | d = 3 | 0.33 | 23/500 | – | – | – | – | 0 / 500 | 500 | 500 |
+| E53 | 1024 | hann | d = 4 | 0.13 | 28/500 | – | – | – | – | 0 / 500 | 500 | 500 |
+
+**Pooled figures (descriptive; pooling was not registered).**
+
+| Population | Revision 1 amplitude | Revision 2 amplitude | Revision 2 phase |
+|---|---|---|---|
+| S (clean line), stated | 382/7705 (0.050) | 265/5132 (0.052) | 137/2576 (0.053) |
+| M (modelled neighbour), stated | 239/4998 (0.048) | 181/3498 (0.052) | 112/1992 (0.056) |
+| U, N = 1024 (unmodelled neighbour), stated | **2565/5954 (0.431)** | 102/1549 (0.066) | 35/634 (0.055) |
+| U, N = 256, revision 2 conditional (revision 1: stated, same records) | 583/1968 (0.296) | 583/1968 (0.296), conditional | 170/969 (0.175), conditional |
+
+**Reported, not judged.**
+- *Withhold rates.* In clean white noise with N ≥ 1024 revision 2 withheld no amplitude claim that revision 1
+  stated (the residual check flagged 2 of 8000 clean records, and both were already withheld). Its cost there is the
+  phase claim: withheld in all rectangular N = 1024 cells (anisotropy 1.9 × 10⁻³) and below the phase threshold
+  (146 of 500 at ρ = 6). With a modelled neighbour it withholds everything inside the main lobe (M18, M22, M23:
+  1500 claims that revision 1 stated with 58 misses, 0.039).
+- *Unmodelled neighbour, N = 1024.* At 20 and 40 dB revision 2 withheld all 4000 records of the eight cells;
+  revision 1 stated 3956 of them and missed in 2439 (0.29 to 1.00 in six cells; 0.050 in U38 and 0.124 in U39,
+  where the hann bias is only 0.09 and 0.95 standard deviations). At 0 dB the residual check flagged 35 and 55 of 500
+  (rectangular) and 185 and 175 (hann).
+- *Qualifier "model incomplete".* In U28 only 4 of the 465 stated intervals carried it (0 missed); the 46 misses
+  are all among intervals without any qualifier.
+- *Noise-only bins (Z).* 30 detections in 3000 records (0.010; configured 0.01). Every non-detection was reported
+  with a limit (mean 4.18 standard deviations of the estimate) or withheld; at N = 256 the status is `conditional`
+  (989 records), at N ≥ 1024 `permitted`. An amplitude interval was stated on 23 noise-only records at N ≥ 1024
+  (and conditionally on 11 at N = 256); all exclude zero. These are the false alarms plus the records between the
+  interval threshold |ĉ|/u = 3 and the detection threshold (about 3.03).
+- *Phase near its threshold (ρ = 6, selection at ρ̂ ≥ 5.5).* 66/1067 (0.062) over S10, S13 and S16.
+
+**Open design questions (measured comparisons; no verdict).**
+
+| Question | As implemented | Variant | What the data show |
+|---|---|---|---|
+| Q-H hann threshold | 2 bins: M24 (d = 2) amplitude 28/500, phase 28/500; M25 (d = 2.5) 32/500, 17/497 | 3 bins: the same 1997 claims withheld, 0 stated | No excess miss between 2 and 3 bins with an exactly modelled neighbour (pooled 105/1997 = 0.053). In E (40 dB neighbour modelled 0.01 bin off) the residual check withheld all 2000 records at d = 2, 2.5, 3 and 4, so the two thresholds gave the same output; revision 1 stated them and missed 86/500 (0.172) at d = 2, 31/500 at 2.5, 23/500 at 3, 28/500 at 4 |
+| Q-N N < 512 | conditional: clean (S) amplitude 117/2573 (0.045), phase 48/853 (0.056); with an unmodelled neighbour (U40–U43) amplitude 52/499, 376/470, 17/500, 138/499 and phase 35/498, 135/471 | withheld: none of these 4541 amplitude and 1822 phase claims stated | The condition is doing real work: where it is false the conditional claims miss up to 0.80 and nothing in the record shows it. Where it is true they are nominal |
+| Q-A anisotropy bound | 10⁻³: the phase claim withheld in every rectangular N = 1024 cell | 10⁻²: 3257 further phase claims, 203 missed (0.062). Clean and modelled cells only (S, M): 117/2357 (0.050); per cell S07 **33/362 (0.091)**, S08 19/500, M19 20/500, M20 23/497, M21 22/496; with an unmodelled neighbour U28 60/457 (0.131), U31 26/443 | Nominal on the pool, but one clean cell (ρ = 6, anisotropy 1.9 × 10⁻³) is at 0.091, exactly at the G1 tolerance (33 misses at n = 362) had it been judged. Anisotropy between 2 × 10⁻³ and 10⁻² was not sampled |
+
+**What the result means.** Points 1 to 3 follow from the registered rules. The rest is post hoc and labelled so.
+1. **Revision 2 failed its registered interval-validity rule in one population:** with rectangular weights a weak
+   unmodelled neighbour (equal to the target, 2.5 bins away, bias about one standard deviation) is flagged in 7 % of
+   records and the stated amplitude interval misses twice as often as nominal. Revision 2 is not better than
+   revision 1 there (0.099 against 0.104).
+2. In every other judged cell the stated revision-2 intervals are within the tolerance, including the phase
+   interval (stated only at ρ̂ ≥ 5.5 and anisotropy ≤ 10⁻³).
+3. The reporting rules held without exception: no non-detection without a limit, none as absent, nothing less
+   restrictive than revision 1.
+4. *Post hoc.* The main measured benefit of revision 2 is against strong unmodelled or mis-modelled neighbours at
+   N ≥ 512: revision 1 stated 2565 wrong intervals of 5954 in U (N = 1024) and 86 of 500 in E at d = 2; revision 2
+   stated none of the wrong ones at 20 and 40 dB.
+5. *Post hoc.* The gap is the neighbour that is too weak for the residual check and strong enough to bias:
+   bias 1.02 standard deviations (rectangular, U28) is outside the tolerance; 0.40 (U31, 0.065) and 0.19 (hann, U34,
+   0.051) are inside. With hann the same neighbour biases five times less, because the side lobe is −31.5 dB
+   instead of −13.3 dB. The design note says the power of the residual check is not calibrated (§3.2); this is the
+   measurement of that statement.
+6. *Post hoc.* At N < 512 revision 2 gives no protection against an unmodelled neighbour (the check cannot run);
+   its claims are conditional and the condition is not verifiable from the record.
+
+**Limits.** As registered (§7). In addition: `not_assessed` did not occur; the residual-noise mode (no reference)
+was not exercised, so `DOF_APPROXIMATE`, `NOISE_MODEL_UNVERIFIED` and `MODEL_CHECK_UNSUPPORTED` were never raised
+here; one neighbour level per decade.
+
+**Seed roots.** **8617061222415404649** spent by E-G2 (streams (23, cell), cells 0 … 53). **2977320995366384904**
+spent as a throwaway: timing only, 20 records per cell, run once; it printed the time and nothing else (its run
+also exercised the variant cross-checks, which are assertions without output). No reserved root used.
+
+**Commands.** `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python
+scripts/m2_3/gate_revision_2_validation.py --pilot`, then the same without the flag.
+**Commits.** `d5b9069` pre-registration; `58ccabb` script; `80442c0` result; then the commit adding this section.
