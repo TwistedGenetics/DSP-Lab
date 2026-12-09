@@ -1,0 +1,182 @@
+{
+ "check": "L0 (docs/M2_4_TRUSTED_GATE_TAIL_CALIBRATION_E_T2.md section 10)",
+ "status": "post hoc on E-T1 data; descriptive; never evidence; E-T1 outcome unchanged",
+ "source": "results/m2.4/trusted_gate_exploratory/result.json",
+ "source_commit": "b43c4fac812a4f6b40c4dd39a964c78e1aa32033",
+ "source_sha256_lf": "b38163c1b64f27329e8d38ad8f4ada2d0b9c33a5c0df9ce3c229c856414632e7",
+ "declared_sizes": {
+  "pooled": 0.001,
+  "per_family": 0.00016666666666666666
+ },
+ "result": {
+  "m3": {
+   "pooled": {
+    "count": 115,
+    "expected": 119.33622220819886,
+    "band": [
+     85,
+     157
+    ],
+    "consistent": true,
+    "two_sided_p": 0.7340826902503766,
+    "ratio_observed_over_expected": 0.9636638220318915
+   },
+   "per_family": {
+    "identity": {
+     "count": 22,
+     "expected": 19.890780954176854,
+     "band": [
+      6,
+      39
+     ],
+     "consistent": true,
+     "two_sided_p": 0.6932397178934717
+    },
+    "integer-delay": {
+     "count": 15,
+     "expected": 19.890780954176854,
+     "band": [
+      6,
+      39
+     ],
+     "consistent": true,
+     "two_sided_p": 0.3218713331107758
+    },
+    "single-rate-filter": {
+     "count": 26,
+     "expected": 19.890780954176854,
+     "band": [
+      6,
+      39
+     ],
+     "consistent": true,
+     "two_sided_p": 0.21254881522730307
+    },
+    "noise-only": {
+     "count": 19,
+     "expected": 19.88774306018449,
+     "band": [
+      6,
+      39
+     ],
+     "consistent": true,
+     "two_sided_p": 0.959720589653247
+    },
+    "band-limited": {
+     "count": 17,
+     "expected": 19.888135308846245,
+     "band": [
+      6,
+      39
+     ],
+     "consistent": true,
+     "two_sided_p": 0.6089611506809609
+    },
+    "transition-tone": {
+     "count": 16,
+     "expected": 19.888000976637564,
+     "band": [
+      6,
+      39
+     ],
+     "consistent": true,
+     "two_sided_p": 0.45420693176433236
+    }
+   },
+   "all_consistent": true
+  },
+  "configured": {
+   "pooled": {
+    "count": 166,
+    "expected": 165.31698574838333,
+    "band": [
+     125,
+     209
+    ],
+    "consistent": true,
+    "two_sided_p": 0.9784466136502679,
+    "ratio_observed_over_expected": 1.0041315430990028
+   },
+   "per_family": {
+    "identity": {
+     "count": 22,
+     "expected": 19.890780954176854,
+     "band": [
+      6,
+      39
+     ],
+     "consistent": true,
+     "two_sided_p": 0.6932397178934717
+    },
+    "integer-delay": {
+     "count": 15,
+     "expected": 19.890780954176854,
+     "band": [
+      6,
+      39
+     ],
+     "consistent": true,
+     "two_sided_p": 0.3218713331107758
+    },
+    "single-rate-filter": {
+     "count": 26,
+     "expected": 19.890780954176854,
+     "band": [
+      6,
+      39
+     ],
+     "consistent": true,
+     "two_sided_p": 0.21254881522730307
+    },
+    "noise-only": {
+     "count": 41,
+     "expected": 39.57117499154755,
+     "band": [
+      18,
+      65
+     ],
+     "consistent": true,
+     "two_sided_p": 0.8616735682482072
+    },
+    "band-limited": {
+     "count": 36,
+     "expected": 33.034378763467636,
+     "band": [
+      14,
+      56
+     ],
+     "consistent": true,
+     "two_sided_p": 0.6487806900946775
+    },
+    "transition-tone": {
+     "count": 26,
+     "expected": 33.039089130837574,
+     "band": [
+      14,
+      56
+     ],
+     "consistent": true,
+     "two_sided_p": 0.2467188372963519
+    }
+   },
+   "all_consistent": true
+  },
+  "record_checks": {
+   "m3_le_configured_every_family": true,
+   "m3_eq_configured_31_test_families": true,
+   "trusted_le_m3_every_family": true
+  }
+ },
+ "provenance": {
+  "git_head": "0264e044822f7564e0b3d55766170882f4309db6",
+  "worktree_clean": true,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "loadavg": [
+   "1.69",
+   "1.66",
+   "0.97"
+  ]
+ }
+}
