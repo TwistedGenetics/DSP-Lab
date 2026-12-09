@@ -1,0 +1,10 @@
+Full regression on a clean checkout of committed head ab9d03b (git worktree, scripts/run_m1_checks.sh), 2026-12-09
+CPython 3.13.18, NumPy 2.5.3, SciPy 1.18.1, Linux x64, OMP_NUM_THREADS=1
+Run concurrently with the CRLF suite on 2 CPUs. Includes the production-guard race fix and its regression test.
+============ 3069 passed, 1 skipped, 1 xfailed in 857.95s (0:14:17) ============
+pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0
+validate-lab: Overall: PASS (PASS=198; total=198)
+
+CRLF suite (scripts/review/crlf_suite.sh, core.autocrlf=true checkout of ab9d03b):
+3069 passed, 1 skipped, 1 xfailed in 858.48s (0:14:18)
+exit 0
