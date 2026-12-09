@@ -1,0 +1,2349 @@
+{
+ "purpose": "M2.3 review preparation (round 12): census of conditional line claims in the lab cases under gate revision 2.1.",
+ "status": "descriptive; not an experiment; nothing judged",
+ "gate_revision_examined": 3,
+ "label": "2.1",
+ "definitions": "Counts for one revision-2.1 result of ``aliasing_entry.identify`` (pure; reads the record only).\n\nA line \"carries a white-noise-conditional claim\" when its claim record lists NOISE_MODEL_UNVERIFIED and at least\none of its four claims has status ``conditional``. A line is \"counted\" in the aggregate of its role when it has\ncontributions of exactly one role (alias, intended, image) and the entry point did not list it as excluded.\n",
+ "summary": {
+  "cases": 198,
+  "cases_all_pass_as_committed": true,
+  "cases_calling_the_gated_entry_point": [
+   "LAB-ALIAS-001",
+   "LAB-ALIAS-002",
+   "LAB-ALIAS-003",
+   "LAB-ALIAS-004",
+   "LAB-ALIAS-005",
+   "LAB-OSC-002",
+   "LAB-OSC-003",
+   "LAB-NLA-002",
+   "LAB-NLA-005",
+   "LAB-NLA-006",
+   "LAB-NLA-007",
+   "LAB-NLA-008"
+  ],
+  "gated_calls": 36,
+  "cases_with_white_noise_conditional_claims": [
+   "LAB-NLA-008"
+  ],
+  "calls_with_white_noise_conditional_claims": 1,
+  "lines_with_white_noise_conditional_claim": 8,
+  "cases_with_an_aggregate_that_would_be_relabelled": [
+   "LAB-NLA-008"
+  ],
+  "aggregates_that_would_be_relabelled": 2,
+  "aggregates_that_would_be_relabelled_by_name": {
+   "identified_alias_power": 1,
+   "intended_power": 1,
+   "identified_image_power": 0
+  },
+  "white_noise_conditional_lines_counted_in_an_aggregate": 6,
+  "cases_with_lines_listed_not_counted_by_rule_r2": [],
+  "lines_listed_not_counted_by_rule_r2": 0,
+  "calls_whose_revision_2_1_evaluation_raised": 0
+ },
+ "rows": [
+  {
+   "case_id": "LAB-FFT-001",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FFT-002",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FFT-003",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FFT-004",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FFT-005",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FFT-006",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LVL-001",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LVL-002",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LVL-003",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LVL-004",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LVL-005",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-001",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-002",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-003",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-004",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-005",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-THD-001",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-THD-002",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-THD-003",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-THD-004",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-THD-005",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-THD-006",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LAT-001",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LAT-002",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LAT-003",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LAT-004",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LAT-005",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-IO-001",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-IO-N01",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-INT-N01",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-INT-N02",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-INT-N03",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-INT-N04",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-INT-N05",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-INT-N06",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LVL-N01",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LVL-N02",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LVL-N03",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-N01",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-N02",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-N03",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-THD-N01",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-THD-N02",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-THD-N03",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LAT-N01",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LAT-N02",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-006",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-007",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-008",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-009",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-010",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-N04",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-N05",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LAT-006",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LAT-007",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LAT-N03",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LAT-N04",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LAT-N05",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FIT-001",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FIT-N01",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FIT-N02",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-THD-007",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FFT-007",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-FFT-008",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-THD-008",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-001",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-002",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-003",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-004",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-005",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-006",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-007",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-008",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-009",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-010",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-011",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-012",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-013",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-014",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-015",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-016",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-017",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-018",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-019",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-020",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-021",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-022",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-023",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-024",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-025",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-N01",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-N02",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-N03",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-N04",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-N05",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-026",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-027",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-028",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-029",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-N06",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-N07",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-036",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-N08",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-N09",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-N10",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-030",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-031",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-032",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-033",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-034",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-035",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-037",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-038",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-039",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-040",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-N11",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-N12",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-TF-N13",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-001",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-002",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-003",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-004",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-005",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-006",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-007",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-008",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-009",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-010",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-011",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-012",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-013",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-014",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-015",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-016",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-017",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-018",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-019",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-020",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-021",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-022",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-023",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-024",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-025",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-N01",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-N02",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-SP-N03",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LINE-001",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LINE-002",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LINE-003",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LINE-004",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LINE-005",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-LINE-N01",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-ALIAS-001",
+   "verdict": "PASS",
+   "gated_calls": 1,
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 19,
+     "gate_conditions": [],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 7,
+      "intended_power": 12,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    }
+   ],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-ALIAS-002",
+   "verdict": "PASS",
+   "gated_calls": 1,
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 12,
+     "gate_conditions": [
+      "LOW_SNR"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 4,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    }
+   ],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-ALIAS-003",
+   "verdict": "PASS",
+   "gated_calls": 3,
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 34,
+     "gate_conditions": [
+      "LOW_SNR",
+      "OVERLAPPING_COMPONENTS",
+      "PHASE_LOW_SNR"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 7,
+      "intended_power": 11,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 34,
+     "gate_conditions": [
+      "LOW_SNR",
+      "OVERLAPPING_COMPONENTS",
+      "PHASE_LOW_SNR"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 8,
+      "intended_power": 10,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 34,
+     "gate_conditions": [
+      "LOW_SNR",
+      "OVERLAPPING_COMPONENTS",
+      "PHASE_LOW_SNR"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 8,
+      "intended_power": 10,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    }
+   ],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-ALIAS-004",
+   "verdict": "PASS",
+   "gated_calls": 3,
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 19,
+     "gate_conditions": [
+      "LOW_SNR",
+      "PHASE_LOW_SNR"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 19,
+     "gate_conditions": [
+      "LOW_SNR",
+      "PHASE_LOW_SNR"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 12,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 2,
+     "gate_conditions": [
+      "LOW_SNR",
+      "PHASE_LOW_SNR"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 1,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    }
+   ],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-ALIAS-005",
+   "verdict": "PASS",
+   "gated_calls": 4,
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 19,
+     "gate_conditions": [
+      "COLOURED_NOISE_AT_LINE",
+      "UNMODELLED_NEIGHBOUR_SUSPECTED"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 1,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 2,
+     "gate_conditions": [
+      "OVERLAPPING_COMPONENTS",
+      "UNRESOLVED_COMPONENT"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": false,
+     "weighting": "rectangular",
+     "n": 96,
+     "lines": 19,
+     "gate_conditions": [
+      "LEAKAGE_NOT_BOUNDED",
+      "NEIGHBOUR_CHECK_NOT_ASSESSED",
+      "NOISE_MODEL_UNVERIFIED",
+      "OVERLAPPING_COMPONENTS",
+      "PHASE_COVERAGE_NOT_SHOWN",
+      "RESIDUAL_DOF_INSUFFICIENT",
+      "UNRESOLVED_COMPONENT"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 19,
+     "gate_conditions": [
+      "LOW_SNR",
+      "PHASE_LOW_SNR"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 6,
+      "intended_power": 12,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    }
+   ],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-ALIAS-006",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-ALIAS-N01",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-OSC-001",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-OSC-002",
+   "verdict": "PASS",
+   "gated_calls": 6,
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 12,
+     "gate_conditions": [],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 12,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 6,
+     "gate_conditions": [],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 6,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 6,
+     "gate_conditions": [],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 6,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 12,
+     "gate_conditions": [],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 12,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 10,
+     "gate_conditions": [],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 10,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 6,
+     "gate_conditions": [],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 6,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    }
+   ],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-OSC-003",
+   "verdict": "PASS",
+   "gated_calls": 1,
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 17,
+     "gate_conditions": [
+      "UNMODELLED_CONTENT",
+      "UNMODELLED_NEIGHBOUR_SUSPECTED"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 5,
+      "intended_power": 10,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    }
+   ],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-OSC-004",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-OSC-005",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-OSC-006",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-OSC-007",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-OSC-N01",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-NLA-001",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-NLA-002",
+   "verdict": "PASS",
+   "gated_calls": 3,
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 8,
+     "gate_conditions": [],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 3,
+      "intended_power": 5,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 5,
+     "gate_conditions": [
+      "LOW_SNR",
+      "PHASE_LOW_SNR"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 2,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 4,
+     "gate_conditions": [
+      "LOW_SNR",
+      "PHASE_LOW_SNR"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 1,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    }
+   ],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-NLA-003",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-NLA-004",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-NLA-005",
+   "verdict": "PASS",
+   "gated_calls": 2,
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 8,
+     "gate_conditions": [],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 3,
+      "intended_power": 5,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 8,
+     "gate_conditions": [],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 3,
+      "intended_power": 5,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    }
+   ],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-NLA-006",
+   "verdict": "PASS",
+   "gated_calls": 3,
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 8,
+     "gate_conditions": [
+      "LOW_SNR",
+      "PHASE_LOW_SNR"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 1,
+      "intended_power": 5,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 8,
+     "gate_conditions": [
+      "LOW_SNR",
+      "PHASE_LOW_SNR"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 1,
+      "intended_power": 5,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 8,
+     "gate_conditions": [
+      "LOW_SNR",
+      "PHASE_LOW_SNR"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 1,
+      "intended_power": 5,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    }
+   ],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-NLA-007",
+   "verdict": "PASS",
+   "gated_calls": 5,
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 6144,
+     "lines": 3,
+     "gate_conditions": [],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 1,
+      "identified_image_power": 2
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 6144,
+     "lines": 3,
+     "gate_conditions": [],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 1,
+      "identified_image_power": 2
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 6144,
+     "lines": 3,
+     "gate_conditions": [],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 1,
+      "identified_image_power": 2
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 4096,
+     "lines": 1,
+     "gate_conditions": [],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 1,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 6144,
+     "lines": 2,
+     "gate_conditions": [],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    }
+   ],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-NLA-008",
+   "verdict": "PASS",
+   "gated_calls": 4,
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 6144,
+     "lines": 4,
+     "gate_conditions": [
+      "LOW_SNR",
+      "PHASE_LOW_SNR"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 1,
+      "identified_image_power": 2
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 6144,
+     "lines": 4,
+     "gate_conditions": [],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 1,
+      "identified_image_power": 2
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": false,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 8,
+     "gate_conditions": [
+      "DOF_APPROXIMATE",
+      "LOW_SNR",
+      "NOISE_MODEL_UNVERIFIED",
+      "PHASE_LOW_SNR"
+     ],
+     "lines_with_white_noise_conditional_claim": 8,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 1,
+      "intended_power": 5,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 1,
+      "intended_power": 5,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [
+      "identified_alias_power",
+      "intended_power"
+     ],
+     "white_noise_conditional_lines_counted": 6
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "weighting": "hann",
+     "n": 8192,
+     "lines": 8,
+     "gate_conditions": [
+      "LOW_SNR",
+      "PHASE_LOW_SNR"
+     ],
+     "lines_with_white_noise_conditional_claim": 0,
+     "lines_conditional_on_no_unmodelled_component": 0,
+     "lines_listed_not_counted_by_rule_r2": 0,
+     "counted_lines_by_aggregate": {
+      "identified_alias_power": 1,
+      "intended_power": 5,
+      "identified_image_power": 0
+     },
+     "white_noise_conditional_counted_lines_by_aggregate": {
+      "identified_alias_power": 0,
+      "intended_power": 0,
+      "identified_image_power": 0
+     },
+     "aggregates_containing_a_white_noise_conditional_line": [],
+     "white_noise_conditional_lines_counted": 0
+    }
+   ],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-NLA-N01",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-RS-001",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-RS-002",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-RS-003",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-RS-004",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-RS-006",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-RS-007",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-RS-008",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-RS-N01",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-RS-N03",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-RS-N04",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-RS-N05",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-RS-N06",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-RS-N09",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-RS-N11",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-RSH-002",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-RSH-003",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-NL-001",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-NL-002",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-NL-003",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-NL-004",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-NL-005",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  },
+  {
+   "case_id": "LAB-NL-006",
+   "verdict": "PASS",
+   "gated_calls": 0,
+   "calls": [],
+   "revision_2_1_errors": []
+  }
+ ],
+ "provenance": {
+  "git_head": "0596d11d7f7b536e02eaae683584eb6945e2080a",
+  "worktree_clean": true,
+  "python": "3.13.18"
+ }
+}
