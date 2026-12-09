@@ -119,3 +119,100 @@ Limits: those of E-G2 section 7 (white noise with a long reference only; one tar
 for R-1 is the conditional miss rates (reported) together with G4. The entry-point rule R-2 is not exercised (it is
 deterministic and covered by tests). N > 4096 is not sampled. The power of the residual check is still not
 calibrated.
+
+## 8. Result (single run; `results/research/m2_3/gate_revision_2_1_validation.json` and `…_run1.log`, produced at `a57ae1a`, tree clean, 100 s)
+
+**Verdicts, as registered: G1 PASS, G2 PASS, G3 PASS, G4 PASS. Overall: PASS.** One run; nothing re-run; no rule
+changed. **T = 300, not 500:** the pilot (20 records per cell, throwaway root) extrapolated to 196.8 s, above the
+registered 150 s, so the run-time clause reduced T to 300 before the evidence root was touched (the machine was
+shared; the run itself took 100 s). The tolerances follow from the same formula (k_max = 28 at n = 300). No
+measurement was refused. One slip in the pre-registration header, left as written: the code of the correction is
+commit `adbb8df`; `2de8d85` is its tests.
+
+- **G1.** 32 (cell, claim) pairs had at least one claim stated without condition and were judged; **all 32 are
+  within the binomial tolerance.** The closest is S10 phase (hann, N = 1024, ρ = 6): 19 of 230 (0.083) against a
+  tolerance of 23. 88 pairs stated nothing (every rectangular cell; N = 256; cells where everything was withheld).
+- **G2.** 0 violations in 2612 non-detected line records. As in E-G2, `not_assessed` did not occur.
+- **G3.** 0 claims less restrictive than revision 1; 0 less restrictive than revision 2.
+- **G4.** (a) 0 claims stated without condition with rectangular weights; (b) 0 hann claims differing from
+  revision 2.
+
+**What G1 does and does not show** (as registered in section 2). Revision 2.1 equals revision 2 with hann, and
+states nothing with rectangular weights. The PASS therefore says: *the claims that remain unconditional were within
+tolerance in every cell sampled.* It is not an independent confirmation that hann is safe: in the two new cells
+meant to probe it (H62, H63: 2.5 bins at 6 and 12 dB) the residual check flagged all 600 records, so no claim was
+stated and nothing was judged there.
+
+**Pooled figures (descriptive; pooling was not registered).** k/n = misses / claims.
+
+| Claims of revision 2.1 | Amplitude | Phase |
+|---|---|---|
+| **Stated without condition** (hann; S, M, U, H) | 201/4119 (0.049) | 210/3616 (0.058) |
+| of which with an unmodelled neighbour at or beyond 2.5 bins (U, H; N = 1024) | 66/1389 (0.048) | 67/1377 (0.049) |
+| **Conditional, rectangular, no unmodelled neighbour** (S, M) | 133/3238 (0.041) | — |
+| **Conditional, rectangular, unmodelled neighbour** (U, R; N = 1024) | **265/1960 (0.135)** | — |
+| Conditional, N = 256, no neighbour (S) | 76/1569 (0.048) | |
+| Conditional, N = 256, unmodelled neighbour (U) | 377/1177 (0.320) | |
+| *Out of scope:* stated, hann, neighbour inside the main lobe (X) | **189/599 (0.316)** | 164/553 (0.297) |
+
+The 1960 conditional rectangular claims with a neighbour are exactly the claims revision 2 states without condition
+on the same records (265 misses, 0.135). Revision 1 stated 4167 and missed 1653 (0.397).
+
+**The new cells** (N = 1024, ρ = 8; "pred." = phase-averaged miss rate that the deterministic bias predicts for an
+interval stated on every record; "all" = misses of the plain interval on all 300 records; "flagged" = residual check):
+
+| Cell | w | d, L | bias (sd) | pred. | all | flagged | revision 2 stated | **revision 2.1** |
+|---|---|---|---|---|---|---|---|---|
+| R54 | rect | 3/2, 0 dB | 1.70 | 0.225 | 65 | 25 | 58/274 (0.212) | conditional 58/274 |
+| R55 | rect | 3/2, 20 dB | 17.0 | 0.926 | 270 | 300 | – | withheld |
+| R56 | rect | 3, 0 dB | 0.01 | 0.050 | 17 | 27 | 17/273 | conditional 17/273 |
+| R57 | rect | 3, 20 dB | 0.08 | 0.050 | 13 | 300 | – | withheld |
+| R58 | rect | 33/2, 0 dB | 0.16 | 0.051 | 15 | 29 | 14/270 | conditional 14/270 |
+| R59 | rect | 33/2, 20 dB | 1.61 | 0.207 | 64 | 300 | – | withheld |
+| R60 | rect | 201/2, 20 dB | 0.32 | 0.056 | 14 | **0** | 14/297 | conditional 14/297 |
+| R61 | rect | 201/2, 40 dB | 3.16 | 0.533 | 115 | **0** | **115/300 (0.383)** | conditional 115/300 |
+| H62 | hann | 5/2, 6 dB | 0.39 | 0.059 | 13 | 300 | – | withheld |
+| H63 | hann | 5/2, 12 dB | 0.77 | 0.085 | 19 | 300 | – | withheld |
+| H64 | hann | 3, 0 dB | 0.00 | 0.050 | 16 | 99 | 13/200 | stated 13/200; phase 10/196 |
+| H65 | hann | 3, 20 dB | 0.00 | 0.050 | 17 | 300 | – | withheld |
+| H66 | hann | 33/2, 0 dB | 0.00 | 0.050 | 13 | 87 | 10/213 | stated 10/213; phase 12/211 |
+| H67 | hann | 33/2, 20 dB | 0.01 | 0.050 | 7 | 300 | – | withheld |
+| H68 | hann | 201/2, 20 dB | 0.00 | 0.050 | 15 | 0 | 15/300 | stated 15/300; phase 12/298 |
+| H69 | hann | 201/2, 40 dB | 0.00 | 0.050 | 10 | 0 | 10/300 | stated 10/300; phase 18/298 |
+| X70 | hann | 1, −6 dB | 2.00 | 0.289 | 80 | 6 | 80/294 (0.272) | stated 80/294; phase 77/277 |
+| X71 | hann | 1, 0 dB | 4.00 | 0.654 | 193 | 172 | 85/126 (0.675) | stated 85/126; phase 65/102 |
+| X72 | hann | 3/2, 0 dB | 1.36 | 0.161 | 46 | 120 | 24/179 (0.134) | stated 24/179; phase 22/174 |
+| X73 | hann | 3/2, 6 dB | 2.71 | 0.445 | 133 | 300 | – | withheld |
+
+The E-G2 cells again (same design, new draws): U28 (the cell that failed E-G2) 32/274 (0.117) under revision 2, now
+conditional; U31 15/272; U34 (hann) stated 11/190 (0.058); every 20 and 40 dB cell of U at N = 1024 withheld (2400
+records). The JSON has every cell.
+
+**What the result means.** Points 1 to 3 follow from the registered rules; the rest is post hoc and labelled so.
+1. Every claim revision 2.1 stated without condition, in every judged cell, was within the binomial tolerance.
+2. The reporting rules held without exception, and revision 2.1 was never less restrictive than revision 1 or 2.
+3. With rectangular weights revision 2.1 stated nothing without condition.
+4. *Post hoc.* The condition does real work. Conditional rectangular claims are nominal when the condition holds
+   (0.041) and miss 0.135 on the pool when it does not, with 0.212 at 1.5 bins (bias 1.7 sd) and 0.383 for a 40 dB
+   component 100.5 bins away, **which the residual check flagged in none of 300 records** (it is outside the local
+   band). The same holds at N = 256 (0.048 against 0.320).
+5. *Post hoc.* The bias formula of the correction note predicts the all-record miss counts closely: R54 0.225
+   (measured 65/300 = 0.217), R59 0.207 (0.213), R61 0.533 (0.383, lower), X70 0.289 (0.267), X71 0.654 (0.643),
+   X72 0.161 (0.153).
+6. *Post hoc.* **The stated limit is real:** an unmodelled component inside the hann main lobe (population X, out of
+   scope, not judged) makes the claims revision 2.1 states miss in 0.13 to 0.68 of records. Had X been judged, G1
+   would have failed in all three cells that stated claims. A hann claim is a statement about the resolution cell
+   only (correction note section 5 item 1); whether that scope is acceptable is the reviewer's decision.
+7. *Post hoc.* Hann between 0 and 6 dB at 2.5 bins is still unsampled as a *stated* claim: at 6 dB every record was
+   flagged. The residual check, not the leakage bound, did the work there.
+
+**Limits.** As registered. T = 300. `not_assessed` did not occur. Only N ≤ 4096. One target frequency.
+
+**Seed roots.** **2539821435512410541** spent by E-G3 (streams (24, cell), cells 0 … 73). **9075624579332800218**
+spent as a throwaway: once for the timing pilot (20 records per cell; it printed the time only) and once, before
+that, for a dry run of the reporting code with 4 records per cell whose output was discarded unread (only the exit
+status and the JSON keys were checked). No reserved root used. E-G2's roots were not used.
+
+**Commands.** `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python
+scripts/m2_3/gate_revision_2_1_validation.py --pilot`, then the same with `--trials 300`.
+**Commits.** `ba9c98e` pre-registration; `a57ae1a` script; `02d5e28` result; then the commit adding this section.
