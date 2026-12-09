@@ -53,7 +53,7 @@ development dry run to a scratch file gave the identical file).
 ### 2.1 Law of the estimator
 
 White Gaussian noise of variance σ² on a coherent capture: the DFT bins are independent; with u = σ²/N,
-P_b/u ~ χ²(2, 2|c_b|²/(2u)·…) for an interior bin, so
+P_b/u is non-central χ² with 2 degrees of freedom and parameter |c_b|²/(2u) for an interior bin, so
 
 - X = Σ_T P_b/u ~ non-central χ²(w_T, λ), λ = P_h/u = SNR·W_C (exact: the truth of R4-5 is the power of the
   noise-free samples in exactly those bins);
@@ -199,3 +199,108 @@ captures that both measured; no analyser error. Change: the number of captures a
 power is unchanged. Predicted run time about 12.5 min. The reduction of the production counts instead of n is a
 deviation from the wording "the n of this table is reduced"; it keeps the power and only weakens the fall-back
 evaluation, which applies if the equality check fails.
+
+## 4. Result of E-A3B (run once; recorded as it came)
+
+`results/m2.5/a3_bias/E-A3B_1661315417380615961.json`, clean tree 4443dc6, 1124 s (18.7 min: longer than the
+12.5 min predicted and than the 15-minute target, because the shared machine was more loaded than during the
+pilot; nothing was cut). Replica equal to production, as floats, on all 28 500 captures measured by both; no
+analyser error; every mean holds all 40 000 captures (nothing censored: H5).
+
+| Cell | mean e | exact E[e] | z₀ (against 0) | z₁ (against exact) | mean with the true SE: z | covered of 40 000 (exact coverage) |
+|---|---|---|---|---|---|---|
+| P-a3, 2¹⁴, SNR 0.1 | −0.02794 | −0.02712 | **−5.58** | −0.16 | −0.18 | 38 053 (0.9494) |
+| tanh, 2¹⁴, SNR 0.1 | −0.02934 | −0.02678 | **−5.86** | −0.51 | −0.51 | 37 976 (0.9495) |
+| P-a3, 2¹⁶, SNR 0.1 | −0.02071 | −0.01354 | −4.15 | −1.44 | −1.46 | 37 985 (0.9499) |
+| tanh, 2¹⁶, SNR 0.1 | −0.01810 | −0.01350 | −3.62 | −0.92 | −0.92 | 38 019 (0.9499) |
+| tanh, 2¹⁴, SNR 1 | +0.00158 | −0.00854 | +0.32 | +2.03 | +2.01 | 38 077 (0.9499) |
+| tanh, 2¹⁴, SNR 10 | −0.00835 | −0.00270 | −1.66 | −1.13 | −1.12 | 37 913 (0.9500) |
+| P-a3, 2¹⁴, SNR 1 | −0.00152 | −0.00856 | −0.30 | +1.40 | +1.41 | 37 923 (0.9499) |
+| P-a3, 2¹⁴, SNR 10 | +0.00351 | −0.00271 | +0.70 | +1.24 | +1.23 | 37 987 (0.9500) |
+
+**Outcome by the pre-registered rule (z_c = 3.2905): S, "H2′ confirmed".** z₀ < −z_c in cells 0 and 1; |z₁| ≤ 2.03
+in all eight cells.
+
+Descriptive, no rule: (i) the same captures standardised by the true standard error have means within 2.01
+standard errors of 0 in every cell: P̂_h is unbiased (H2 excluded) and the negative mean of e comes from the
+denominator. (ii) The control with an exact truth (P-a3) shows the same shift as tanh (H3 excluded). (iii) The
+largest |z₁| is 2.03 among eight; the SNR 1 and SNR 10 cells cannot by themselves distinguish 0 from the predicted
+−0.009 and −0.003 (standard error 0.005) and the two N = 2¹⁶ cells cannot by themselves distinguish −0.0135 from
+about −0.03. (iv) t of blocks of 2000 consecutive captures (the size of a binding family), 20 blocks per cell:
+mean −1.25 (P-a3) and −1.31 (tanh) at SNR 0.1 and N = 2¹⁴ against the predicted −1.21 and −1.20; **one of the
+40 blocks of those two cells exceeded the binding limit (t = −3.26)**, where the exact model expects 0.92 and an
+unbiased statistic 0.06; none of the other 120 blocks did. (v) A bias of the rehearsal size (−0.18, −0.25) is
+excluded by 30 and 46 standard errors.
+
+## 5. Conclusion
+
+1. **What the evidence supports.** The rehearsal values t = −2.17 and −2.77 were mostly chance (H1): the true
+   means of e in those two cells are −0.027 and −0.014, not −0.18 and −0.25, and the pattern has a family-wise
+   probability of about 0.12. There is nevertheless a real, small, negative expectation of the *standardised*
+   error in every family (H2′): E[e] ≈ −1/sqrt(SNR·W_C), derived, computed exactly by two independent quadratures
+   and confirmed by E-A3B. It is a property of dividing an unbiased, right-skewed estimate by a standard error
+   computed from the same estimate (a Wald-type standardisation). The estimator P̂_h is unbiased (H2 excluded);
+   the tanh truth is exact to 10⁻¹⁹ (H3 excluded); the harness follows R4-5 (H4 excluded); nothing is censored
+   (H5 excluded). No defect was found in production code or in a fixture, and none was changed.
+2. **A3(b) as pre-registered, at n = 2000.** Expected t per family: −1.2 (SNR 0.1, N = 2¹⁴), −0.6 (SNR 0.1,
+   N = 2¹⁶), −0.38 / −0.19 (SNR 1), −0.12 / −0.06 (SNR 10). **P(A3(b) passes in all 18 families) = 0.900 per phase**
+   (0.81 for calibration and held-out together), against the 0.975 on which R2-2(d) and R2-3 rest; the family-wise
+   type-I error of A3(b) for a conforming implementation is 0.100, not ≤ 0.025. The most likely outcome is still a
+   pass. A3(a) is unaffected (0.956; pre-registered 0.957). A3(b) keeps its power against the faults it is meant
+   to expose (the M-A3 mutations shift t by tens of units).
+3. **Recommendation: (iii).** The criterion's definition assumes E[e] = 0, which does not hold for a
+   self-standardised error even when the estimator is exactly unbiased. This is a pre-registration issue found
+   before any binding data exist, not a production defect: I recommend against changing the analyser's standard
+   error to remove it (the plug-in standard error is the documented method and its interval has the nominal
+   coverage). Option (i) (no change) is defensible only if the reviewer accepts a 10 % probability per phase that
+   a conforming implementation fails A3(b). No threshold has been changed; the proposal below is for the reviewer.
+
+### Proposal for a Revision 5 of `docs/M2_5_PREREGISTRATION.md` (NOT applied; insertions only; reviewer's decision)
+
+> **R5-1 (A3(b), proposed).** *Finding, before any binding data:* the standardised error e = (P̂_h − P_h)/SE of
+> R4-5 uses the analyser's own SE, which contains λ̂ = max(P̂_h, 0)/û. For an exactly unbiased P̂_h this gives
+> E[e] = μ_f < 0, with μ_f ≈ −1/sqrt(SNR·W_C) (exact values per family in `results/m2.5/a3_bias/analytic.json`,
+> commit e9d9798: −0.0271 … −0.0014; confirmed by the exploratory experiment E-A3B, root 1661315417380615961,
+> which is not evidence for this criterion). The statement "|t| ≤ 3.2 has per-family type-I error 0.0014,
+> family-wise ≤ 0.025" (R2-2(d), R2-3) therefore does not hold: the family-wise value is 0.100.
+> *Inserted definition:* A3(b) is evaluated on the centred statistic t′ = (mean(e) − μ_f)/(sd(e)/√n), with μ_f the
+> 18 tabulated constants, fixed by this revision before any binding capture; A3(b) passes iff |t′| ≤ 3.2 in each of
+> the 18 families. The threshold 3.2, n, the families, the seeds and A3(a), A3(c) are unchanged. The uncentred t of
+> R4-5 is still computed and reported. Per-family type-I error 0.0014, family-wise ≤ 0.025, as R2-2(d) intended;
+> the power figures of R2-3 (standardised bias 0.05 / 0.075 / 0.1) then apply to a bias in addition to μ_f.
+> *Alternative for the reviewer (R5-1′):* keep the centring at 0 and standardise by the generator-side standard
+> error SE₀ = u·sqrt(2 w_T + 4λ + 2 w_T²/D) (u = σ²/N and λ = P_h/u known to the generator): E = 0 exactly; this
+> tests the subtraction alone and leaves the analyser's SE to A3(a).
+> *Harness consequence (either form):* a change to `scripts/m2_5/binding_evaluation.py` (a frozen file; no freeze
+> record exists yet), with a test, reviewed before the freeze.
+
+If the reviewer adopts R5-1, the harness change is small (a table of 18 constants and one subtraction); I have not
+made it, because it would implement a decision that has not been taken.
+
+### Run time of the A3 binding phase, and the speed-up that was not made
+
+- **Measured.** Rehearsal (n = 100, one worker): 450 s of captures, i.e. 9000 s = **2.5 h per phase** at n = 2000,
+  of which the two clip families at N = 2¹⁶ take 1.2 h and the tanh families at N = 2¹⁶ 0.8 h. During this
+  investigation the same captures were 1.4 times slower (pilot) and, timed again on 12 or 6 captures per family
+  under a load average of 3.5 on the 2 CPUs (timing-only stream from the label "DSP-LAB M2.5 A3 speed-up
+  bit-identity check (throwaway, round 10)", root 772290750459366247; no statistic computed), 2.5 times slower:
+  22 400 s = **6.2 h per phase**. Realistic figure: 2.5 h per phase on a free core, 1.3 h with `--jobs 2` on two
+  free cores, and up to 6 h per phase if the machine is shared as it was today. Two phases: 5 h to 12 h with one
+  worker. The integration authority should run it on an otherwise idle machine with `--jobs 2`.
+- **Speed-up: none delivered.** 99 % of a tanh or clip capture is spent in `analysis/lines.measure` (called by
+  `measure_harmonics` for the fundamental and the line record), and about 80 % of that is work that depends only
+  on (N, the line frequencies, the weighting): the design matrix, its QR factorisation, the covariance structure
+  and the 465 to 820 pairwise canonical correlations. Caching those per plan would make the path about five times
+  faster and can be bit-identical, but it is a change inside `analysis/lines.py`, which this task may not edit;
+  reproducing that arithmetic in another module, or patching the module at run time, would bypass a protected
+  file, so I did not do it. Nothing under `src/` and nothing in the harness was changed, so no bit-identity proof
+  was needed. The figure "five times" is an estimate from a profile (10 captures), not a measured implementation.
+- The numbers `p_harmonic`, `standard_error` (hence every A3(a, b, c) count) do not depend on the line fit: the
+  replica of section 3 reproduces them exactly at 0.6 ms per capture (N = 2¹⁴). That is a fact about the path, not
+  a proposal to replace the production call in a binding run.
+
+### Roots
+
+Spent by this investigation (exploratory, never evidence; to be added to the spent list by the integration
+authority): **1661315417380615961** (E-A3B), **3563512051651773585** (pilot, timing and equality only),
+**772290750459366247** (timing only). No reserved root was used; no binding experiment was begun.
