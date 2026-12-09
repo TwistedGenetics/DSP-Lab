@@ -1,0 +1,99 @@
+E6-T2 estimated-scale phase interval, 48 cells; seed root 4363811741964249049; T = 10000 per cell; k_min = 9432 (tolerance 0.0068)
+  nu=   4 rho=0.0: q_nu 3.3231 predicted 0.95000 (reference 0.95000); with q = 2.2668 (reported only): 0.86119
+  nu=   4 rho=0.5: q_nu 3.3231 predicted 0.96268 (reference 0.96268); with q = 2.2668 (reported only): 0.89236
+  nu=   4 rho=1.0: q_nu 3.3231 predicted 0.96803 (reference 0.96803); with q = 2.2668 (reported only): 0.90646
+  nu=   4 rho=2.0: q_nu 3.3231 predicted 0.97053 (reference 0.97053); with q = 2.2668 (reported only): 0.91344
+  nu=   4 rho=3.0: q_nu 3.3231 predicted 0.97070 (reference 0.97070); with q = 2.2668 (reported only): 0.91395
+  nu=   4 rho=4.0: q_nu 3.3231 predicted 0.97071 (reference 0.97071); with q = 2.2668 (reported only): 0.91397
+  nu=   4 rho=5.5: q_nu 3.3231 predicted 0.97071 (reference 0.97071); with q = 2.2668 (reported only): 0.91397
+  nu=   4 rho=8.0: q_nu 3.3231 predicted 0.97071 (reference 0.97071); with q = 2.2668 (reported only): 0.91397
+  nu=   8 rho=0.0: q_nu 2.7138 predicted 0.95000 (reference 0.95000); with q = 2.2668 (reported only): 0.90469
+  nu=   8 rho=0.5: q_nu 2.7138 predicted 0.96500 (reference 0.96500); with q = 2.2668 (reported only): 0.93083
+  nu=   8 rho=1.0: q_nu 2.7138 predicted 0.97085 (reference 0.97085); with q = 2.2668 (reported only): 0.94166
+  nu=   8 rho=2.0: q_nu 2.7138 predicted 0.97334 (reference 0.97334); with q = 2.2668 (reported only): 0.94652
+  nu=   8 rho=3.0: q_nu 2.7138 predicted 0.97349 (reference 0.97349); with q = 2.2668 (reported only): 0.94683
+  nu=   8 rho=4.0: q_nu 2.7138 predicted 0.97350 (reference 0.97350); with q = 2.2668 (reported only): 0.94684
+  nu=   8 rho=5.5: q_nu 2.7138 predicted 0.97350 (reference 0.97350); with q = 2.2668 (reported only): 0.94684
+  nu=   8 rho=8.0: q_nu 2.7138 predicted 0.97350 (reference 0.97350); with q = 2.2668 (reported only): 0.94684
+  nu=  16 rho=0.0: q_nu 2.4732 predicted 0.95000 (reference 0.95000); with q = 2.2668 (reported only): 0.92732
+  nu=  16 rho=0.5: q_nu 2.4732 predicted 0.96637 (reference 0.96637); with q = 2.2668 (reported only): 0.94983
+  nu=  16 rho=1.0: q_nu 2.4732 predicted 0.97244 (reference 0.97244); with q = 2.2668 (reported only): 0.95854
+  nu=  16 rho=2.0: q_nu 2.4732 predicted 0.97487 (reference 0.97487); with q = 2.2668 (reported only): 0.96216
+  nu=  16 rho=3.0: q_nu 2.4732 predicted 0.97501 (reference 0.97501); with q = 2.2668 (reported only): 0.96238
+  nu=  16 rho=4.0: q_nu 2.4732 predicted 0.97502 (reference 0.97502); with q = 2.2668 (reported only): 0.96238
+  nu=  16 rho=5.5: q_nu 2.4732 predicted 0.97502 (reference 0.97502); with q = 2.2668 (reported only): 0.96238
+  nu=  16 rho=8.0: q_nu 2.4732 predicted 0.97502 (reference 0.97502); with q = 2.2668 (reported only): 0.96238
+  nu=  32 rho=0.0: q_nu 2.3661 predicted 0.95000 (reference 0.95000); with q = 2.2668 (reported only): 0.93870
+  nu=  32 rho=0.5: q_nu 2.3661 predicted 0.96710 (reference 0.96710); with q = 2.2668 (reported only): 0.95903
+  nu=  32 rho=1.0: q_nu 2.3661 predicted 0.97327 (reference 0.97327); with q = 2.2668 (reported only): 0.96654
+  nu=  32 rho=2.0: q_nu 2.3661 predicted 0.97566 (reference 0.97566); with q = 2.2668 (reported only): 0.96953
+  nu=  32 rho=3.0: q_nu 2.3661 predicted 0.97580 (reference 0.97580); with q = 2.2668 (reported only): 0.96970
+  nu=  32 rho=4.0: q_nu 2.3661 predicted 0.97580 (reference 0.97580); with q = 2.2668 (reported only): 0.96970
+  nu=  32 rho=5.5: q_nu 2.3661 predicted 0.97580 (reference 0.97580); with q = 2.2668 (reported only): 0.96970
+  nu=  32 rho=8.0: q_nu 2.3661 predicted 0.97580 (reference 0.97580); with q = 2.2668 (reported only): 0.96970
+  nu=  50 rho=0.0: q_nu 2.3295 predicted 0.95000 (reference 0.95000); with q = 2.2668 (reported only): 0.94278
+  nu=  50 rho=0.5: q_nu 2.3295 predicted 0.96738 (reference 0.96738); with q = 2.2668 (reported only): 0.96226
+  nu=  50 rho=1.0: q_nu 2.3295 predicted 0.97357 (reference 0.97357); with q = 2.2668 (reported only): 0.96933
+  nu=  50 rho=2.0: q_nu 2.3295 predicted 0.97595 (reference 0.97595); with q = 2.2668 (reported only): 0.97208
+  nu=  50 rho=3.0: q_nu 2.3295 predicted 0.97608 (reference 0.97608); with q = 2.2668 (reported only): 0.97224
+  nu=  50 rho=4.0: q_nu 2.3295 predicted 0.97609 (reference 0.97609); with q = 2.2668 (reported only): 0.97224
+  nu=  50 rho=5.5: q_nu 2.3295 predicted 0.97609 (reference 0.97609); with q = 2.2668 (reported only): 0.97224
+  nu=  50 rho=8.0: q_nu 2.3295 predicted 0.97609 (reference 0.97609); with q = 2.2668 (reported only): 0.97224
+  nu= 100 rho=0.0: q_nu 2.2978 predicted 0.95000 (reference 0.95000); with q = 2.2668 (reported only): 0.94640
+  nu= 100 rho=0.5: q_nu 2.2978 predicted 0.96762 (reference 0.96762); with q = 2.2668 (reported only): 0.96509
+  nu= 100 rho=1.0: q_nu 2.2978 predicted 0.97385 (reference 0.97385); with q = 2.2668 (reported only): 0.97175
+  nu= 100 rho=2.0: q_nu 2.2978 predicted 0.97621 (reference 0.97621); with q = 2.2668 (reported only): 0.97430
+  nu= 100 rho=3.0: q_nu 2.2978 predicted 0.97634 (reference 0.97634); with q = 2.2668 (reported only): 0.97444
+  nu= 100 rho=4.0: q_nu 2.2978 predicted 0.97634 (reference 0.97634); with q = 2.2668 (reported only): 0.97444
+  nu= 100 rho=5.5: q_nu 2.2978 predicted 0.97634 (reference 0.97634); with q = 2.2668 (reported only): 0.97444
+  nu= 100 rho=8.0: q_nu 2.2978 predicted 0.97634 (reference 0.97634); with q = 2.2668 (reported only): 0.97444
+  nu=   4 rho=0.0: covered 9525 (0.9525) [0.9451, 0.9592] predicted 0.9500 U1 pass; full 0.933 hw 2.991 | reported only: known-scale q 0.8614, delta-t 0.6791
+  nu=   4 rho=0.5: covered 9611 (0.9611) [0.9544, 0.9671] predicted 0.9627 U1 pass; full 0.919 hw 2.962 | reported only: known-scale q 0.8909, delta-t 0.7982
+  nu=   4 rho=1.0: covered 9694 (0.9694) [0.9633, 0.9747] predicted 0.9680 U1 pass; full 0.877 hw 2.868 | reported only: known-scale q 0.9061, delta-t 0.8660
+  nu=   4 rho=2.0: covered 9718 (0.9718) [0.9660, 0.9769] predicted 0.9705 U1 pass; full 0.713 hw 2.486 | reported only: known-scale q 0.9108, delta-t 0.9267
+  nu=   4 rho=3.0: covered 9739 (0.9739) [0.9683, 0.9788] predicted 0.9707 U1 pass; full 0.472 hw 1.907 | reported only: known-scale q 0.9174, delta-t 0.9445
+  nu=   4 rho=4.0: covered 9732 (0.9732) [0.9675, 0.9782] predicted 0.9707 U1 pass; full 0.246 hw 1.330 | reported only: known-scale q 0.9158, delta-t 0.9480
+  nu=   4 rho=5.5: covered 9718 (0.9718) [0.9660, 0.9769] predicted 0.9707 U1 pass; full 0.058 hw 0.744 | reported only: known-scale q 0.9147, delta-t 0.9501
+  nu=   4 rho=8.0: covered 9711 (0.9711) [0.9652, 0.9763] predicted 0.9707 U1 pass; full 0.001 hw 0.415 | reported only: known-scale q 0.9119, delta-t 0.9484
+  nu=   8 rho=0.0: covered 9475 (0.9475) [0.9398, 0.9545] predicted 0.9500 U1 pass; full 0.925 hw 2.981 | reported only: known-scale q 0.9026, delta-t 0.6430
+  nu=   8 rho=0.5: covered 9605 (0.9605) [0.9537, 0.9666] predicted 0.9650 U1 pass; full 0.905 hw 2.936 | reported only: known-scale q 0.9261, delta-t 0.7642
+  nu=   8 rho=1.0: covered 9713 (0.9713) [0.9654, 0.9765] predicted 0.9709 U1 pass; full 0.855 hw 2.829 | reported only: known-scale q 0.9399, delta-t 0.8465
+  nu=   8 rho=2.0: covered 9738 (0.9738) [0.9681, 0.9787] predicted 0.9733 U1 pass; full 0.635 hw 2.322 | reported only: known-scale q 0.9455, delta-t 0.9160
+  nu=   8 rho=3.0: covered 9714 (0.9714) [0.9655, 0.9766] predicted 0.9735 U1 pass; full 0.327 hw 1.569 | reported only: known-scale q 0.9405, delta-t 0.9316
+  nu=   8 rho=4.0: covered 9738 (0.9738) [0.9681, 0.9787] predicted 0.9735 U1 pass; full 0.105 hw 0.945 | reported only: known-scale q 0.9455, delta-t 0.9423
+  nu=   8 rho=5.5: covered 9735 (0.9735) [0.9678, 0.9785] predicted 0.9735 U1 pass; full 0.007 hw 0.534 | reported only: known-scale q 0.9476, delta-t 0.9477
+  nu=   8 rho=8.0: covered 9735 (0.9735) [0.9678, 0.9785] predicted 0.9735 U1 pass; full 0.000 hw 0.340 | reported only: known-scale q 0.9475, delta-t 0.9486
+  nu=  16 rho=0.0: covered 9516 (0.9516) [0.9442, 0.9583] predicted 0.9500 U1 pass; full 0.926 hw 2.987 | reported only: known-scale q 0.9279, delta-t 0.6168
+  nu=  16 rho=0.5: covered 9681 (0.9681) [0.9619, 0.9736] predicted 0.9664 U1 pass; full 0.906 hw 2.942 | reported only: known-scale q 0.9484, delta-t 0.7464
+  nu=  16 rho=1.0: covered 9714 (0.9714) [0.9655, 0.9766] predicted 0.9724 U1 pass; full 0.839 hw 2.797 | reported only: known-scale q 0.9594, delta-t 0.8381
+  nu=  16 rho=2.0: covered 9735 (0.9735) [0.9678, 0.9785] predicted 0.9749 U1 pass; full 0.571 hw 2.186 | reported only: known-scale q 0.9593, delta-t 0.9126
+  nu=  16 rho=3.0: covered 9736 (0.9736) [0.9679, 0.9786] predicted 0.9750 U1 pass; full 0.243 hw 1.364 | reported only: known-scale q 0.9596, delta-t 0.9359
+  nu=  16 rho=4.0: covered 9770 (0.9770) [0.9717, 0.9816] predicted 0.9750 U1 pass; full 0.055 hw 0.793 | reported only: known-scale q 0.9634, delta-t 0.9437
+  nu=  16 rho=5.5: covered 9761 (0.9761) [0.9707, 0.9808] predicted 0.9750 U1 pass; full 0.002 hw 0.477 | reported only: known-scale q 0.9628, delta-t 0.9440
+  nu=  16 rho=8.0: covered 9742 (0.9742) [0.9686, 0.9791] predicted 0.9750 U1 pass; full 0.000 hw 0.313 | reported only: known-scale q 0.9601, delta-t 0.9457
+  nu=  32 rho=0.0: covered 9498 (0.9498) [0.9422, 0.9567] predicted 0.9500 U1 pass; full 0.924 hw 2.983 | reported only: known-scale q 0.9384, delta-t 0.6060
+  nu=  32 rho=0.5: covered 9649 (0.9649) [0.9585, 0.9706] predicted 0.9671 U1 pass; full 0.900 hw 2.933 | reported only: known-scale q 0.9565, delta-t 0.7421
+  nu=  32 rho=1.0: covered 9727 (0.9727) [0.9669, 0.9777] predicted 0.9733 U1 pass; full 0.831 hw 2.783 | reported only: known-scale q 0.9647, delta-t 0.8304
+  nu=  32 rho=2.0: covered 9754 (0.9754) [0.9699, 0.9802] predicted 0.9757 U1 pass; full 0.545 hw 2.129 | reported only: known-scale q 0.9697, delta-t 0.9136
+  nu=  32 rho=3.0: covered 9743 (0.9743) [0.9687, 0.9792] predicted 0.9758 U1 pass; full 0.209 hw 1.281 | reported only: known-scale q 0.9688, delta-t 0.9310
+  nu=  32 rho=4.0: covered 9769 (0.9769) [0.9716, 0.9815] predicted 0.9758 U1 pass; full 0.042 hw 0.740 | reported only: known-scale q 0.9696, delta-t 0.9407
+  nu=  32 rho=5.5: covered 9751 (0.9751) [0.9696, 0.9799] predicted 0.9758 U1 pass; full 0.001 hw 0.454 | reported only: known-scale q 0.9694, delta-t 0.9419
+  nu=  32 rho=8.0: covered 9755 (0.9755) [0.9700, 0.9803] predicted 0.9758 U1 pass; full 0.000 hw 0.302 | reported only: known-scale q 0.9705, delta-t 0.9479
+  nu=  50 rho=0.0: covered 9501 (0.9501) [0.9426, 0.9570] predicted 0.9500 U1 pass; full 0.924 hw 2.985 | reported only: known-scale q 0.9435, delta-t 0.6059
+  nu=  50 rho=0.5: covered 9700 (0.9700) [0.9640, 0.9753] predicted 0.9674 U1 pass; full 0.902 hw 2.937 | reported only: known-scale q 0.9645, delta-t 0.7353
+  nu=  50 rho=1.0: covered 9725 (0.9725) [0.9667, 0.9776] predicted 0.9736 U1 pass; full 0.822 hw 2.764 | reported only: known-scale q 0.9681, delta-t 0.8293
+  nu=  50 rho=2.0: covered 9771 (0.9771) [0.9718, 0.9817] predicted 0.9760 U1 pass; full 0.533 hw 2.105 | reported only: known-scale q 0.9731, delta-t 0.9110
+  nu=  50 rho=3.0: covered 9788 (0.9788) [0.9737, 0.9832] predicted 0.9761 U1 pass; full 0.200 hw 1.254 | reported only: known-scale q 0.9754, delta-t 0.9376
+  nu=  50 rho=4.0: covered 9769 (0.9769) [0.9716, 0.9815] predicted 0.9761 U1 pass; full 0.036 hw 0.721 | reported only: known-scale q 0.9718, delta-t 0.9432
+  nu=  50 rho=5.5: covered 9749 (0.9749) [0.9694, 0.9797] predicted 0.9761 U1 pass; full 0.000 hw 0.448 | reported only: known-scale q 0.9698, delta-t 0.9443
+  nu=  50 rho=8.0: covered 9766 (0.9766) [0.9712, 0.9813] predicted 0.9761 U1 pass; full 0.000 hw 0.296 | reported only: known-scale q 0.9729, delta-t 0.9476
+  nu= 100 rho=0.0: covered 9494 (0.9494) [0.9418, 0.9563] predicted 0.9500 U1 pass; full 0.922 hw 2.980 | reported only: known-scale q 0.9450, delta-t 0.6018
+  nu= 100 rho=0.5: covered 9650 (0.9650) [0.9586, 0.9707] predicted 0.9676 U1 pass; full 0.897 hw 2.928 | reported only: known-scale q 0.9626, delta-t 0.7372
+  nu= 100 rho=1.0: covered 9754 (0.9754) [0.9699, 0.9802] predicted 0.9738 U1 pass; full 0.828 hw 2.776 | reported only: known-scale q 0.9728, delta-t 0.8341
+  nu= 100 rho=2.0: covered 9730 (0.9730) [0.9673, 0.9780] predicted 0.9762 U1 pass; full 0.518 hw 2.072 | reported only: known-scale q 0.9710, delta-t 0.9085
+  nu= 100 rho=3.0: covered 9759 (0.9759) [0.9705, 0.9806] predicted 0.9763 U1 pass; full 0.188 hw 1.224 | reported only: known-scale q 0.9743, delta-t 0.9352
+  nu= 100 rho=4.0: covered 9770 (0.9770) [0.9717, 0.9816] predicted 0.9763 U1 pass; full 0.031 hw 0.703 | reported only: known-scale q 0.9758, delta-t 0.9423
+  nu= 100 rho=5.5: covered 9755 (0.9755) [0.9700, 0.9803] predicted 0.9763 U1 pass; full 0.000 hw 0.440 | reported only: known-scale q 0.9738, delta-t 0.9468
+  nu= 100 rho=8.0: covered 9780 (0.9780) [0.9728, 0.9825] predicted 0.9763 U1 pass; full 0.000 hw 0.294 | reported only: known-scale q 0.9760, delta-t 0.9496
+verdicts {'U1': True, 'U2': True, 'PASS': True}; reported only: 48 of 48 Clopper-Pearson intervals contain the prediction; minimum covering count 9475
+wrote /home/claude/wt/gate-r9/results/research/m2_6/round7_phase_estimated_scale_grid.json

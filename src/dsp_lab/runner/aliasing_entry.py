@@ -5,6 +5,15 @@ identify_sweep()  several fundamentals of one declared model family -> fold-orig
 
 Only gated results carry claims. A withheld claim states nothing about the line; a withheld measurement is never
 reported as an absent component, never enters an aggregate, and is listed explicitly.
+
+``gate_revision`` (keyword of both public functions; default 1) selects the line-claim gate revision. With 1 every
+output is exactly what it was before the keyword existed. With 2 (opt-in; docs/M2_3_GATE_REVISION_2_DESIGN.md
+section 5, Round-6 and Round-8 decisions) the entry point uses gate revision 2 and:
+  * keeps ``below_noise_floor`` only for a non-detection that the gate permits with its detection limit; a
+    ``conditional`` or ``not_assessed`` non-detection is reported as withheld, never as below the noise floor;
+  * reports lines whose contributions are all declared images in an aggregate of their own (never as alias power,
+    never under the mixed/edge wording);
+  * reports the phase estimate next to the amplitude when the gate states the phase claim (no aggregate uses phase).
 """
 from __future__ import annotations
 
@@ -19,9 +28,35 @@ WITHHELD = "withheld"
 FOLD_ORIGIN = "fold_origin_attribution"
 
 
-def _gated_status(line: dict[str, Any], claim: dict[str, Any]) -> tuple[str, list[str]]:
+GATE_REVISIONS = (1, 2)
+IMAGE_POWER_NOTE = ("image power is kept apart from alias power; an image line that is not counted is listed, never "
+                    "treated as missing from the signal; no verdict")
+
+
+def _check_revision(gate_revision: int) -> None:
+    if isinstance(gate_revision, bool) or gate_revision not in GATE_REVISIONS:
+        raise ValueError(f"unknown line-claim gate revision {gate_revision!r}; one of {GATE_REVISIONS}")
+
+
+def _has_limit(non_detection: dict[str, Any]) -> bool:
+    lim = non_detection.get("detection_limit_amplitude")
+    return isinstance(lim, float) and math.isfinite(lim) and lim > 0.0
+
+
+def _gated_status(line: dict[str, Any], claim: dict[str, Any], gate_revision: int = 1) -> tuple[str, list[str]]:
     st = line["status"]
     why: list[str] = []
+    if gate_revision == 2 and st == A.BELOW_FLOOR:
+        nd = claim["non_detection"]
+        if nd["status"] == G.PERMITTED and _has_limit(nd):
+            return st, why
+        if nd["status"] == G.NOT_ASSESSED:
+            return WITHHELD, ["non_detection not assessed: no detection limit, so no statement about the line "
+                              f"(conditions {claim['conditions']})"]
+        if nd["status"] == G.CONDITIONAL:
+            return WITHHELD, ["non_detection is conditional under gate revision 2, so it is not reported as below "
+                              f"the noise floor (conditions {claim['conditions']}; no statement about the line)"]
+        return WITHHELD, [f"non_detection withheld by {claim['conditions']} (no statement about the line)"]
     if st in (A.MODEL_CONSISTENT, A.MODEL_INCONSISTENT):
         if claim["presence"]["status"] == G.WITHHELD or claim["amplitude_interval"]["status"] == G.WITHHELD:
             why = [f"{st} requires presence and amplitude_interval; withheld by {claim['conditions']}"]
@@ -36,17 +71,24 @@ def _gated_status(line: dict[str, Any], claim: dict[str, Any]) -> tuple[str, lis
 
 
 def identify(x: Any, fs: Any, components: Sequence[folding.Component], *, probes: Sequence[Any] = (),
-             noise: Any = None, weighting: str | None = None, below_hz: Any = None) -> dict[str, Any]:
-    """Gated aliasing identification at one fundamental (design section 7)."""
+             noise: Any = None, weighting: str | None = None, below_hz: Any = None,
+             gate_revision: int = 1) -> dict[str, Any]:
+    """Gated aliasing identification at one fundamental (design section 7). ``gate_revision`` 1 (default): the
+    output is unchanged. 2: gate revision 2, with the differences listed in the module docstring."""
+    _check_revision(gate_revision)
+    r2 = gate_revision == 2
     rec = A.identify(x, fs, components, probes=probes, noise=noise, weighting=weighting)
-    gate = G.evaluate(rec.measurement, noise=noise)
+    gate = G.evaluate(rec.measurement, noise=noise, revision=2) if r2 else G.evaluate(rec.measurement, noise=noise)
     fs_q = rec.fs
     below = folding.rational(below_hz, "declared frequency") if below_hz is not None else None
     lines, excluded = [], []
     alias_p = alias_p_below = int_p = 0.0
     worst = None
+    image_p = 0.0
+    image_lines: list[dict[str, Any]] = []
+    image_excluded: list[dict[str, Any]] = []
     for ln, cl in zip(rec.lines, gate["claims"]):
-        gst, why = _gated_status(ln, cl)
+        gst, why = _gated_status(ln, cl, gate_revision) if r2 else _gated_status(ln, cl)
         meas = ln["measurement"]
         amp_ok = cl["amplitude_interval"]["status"] != G.WITHHELD and cl["presence"]["status"] != G.WITHHELD
         out = {"index": ln["index"], "observed_hz": ln["observed_hz"], "observed_hz_float": ln["observed_hz_float"],
@@ -58,6 +100,10 @@ def identify(x: Any, fs: Any, components: Sequence[folding.Component], *, probes
                "u_amplitude": meas["u_amplitude"] if amp_ok else None,
                "amplitude_interval": meas["amplitude_interval"] if amp_ok else None,
                "consistency": ln["consistency"]}
+        if r2:
+            ph_ok = amp_ok and cl["phase_interval"]["status"] not in (G.WITHHELD, G.NOT_APPLICABLE)
+            out["phase_rad"] = meas.get("phase_rad") if ph_ok else None
+            out["u_phase_rad"] = meas.get("u_phase_rad") if ph_ok else None
         lines.append(out)
         roles = {c["role"] for c in ln["contributions"]}
         if not ln["contributions"]:
@@ -81,6 +127,20 @@ def identify(x: Any, fs: Any, components: Sequence[folding.Component], *, probes
             else:
                 excluded.append({"observed_hz": ln["observed_hz"], "status": gst, "role": ln["role"],
                                  "why": "intended line not counted (claim withheld or not detected)"})
+        elif r2 and roles == {A.IMAGE}:
+            if counted and gst == A.MODEL_CONSISTENT:
+                image_p += power_line
+                image_lines.append({"observed_hz": ln["observed_hz"], "amplitude": meas["amplitude"],
+                                    "origins": [c["origin"] for c in ln["contributions"]],
+                                    "folded": [c["m"] != 0 for c in ln["contributions"]]})
+            else:
+                image_excluded.append({"observed_hz": ln["observed_hz"], "status": gst, "role": ln["role"],
+                                       "why": "image line not counted (claim withheld, not detected, collision or "
+                                              "inconsistent); no statement that it is missing"})
+        elif r2:
+            excluded.append({"observed_hz": ln["observed_hz"], "status": gst, "role": ln["role"],
+                             "why": f"mixed or edge line ({ln['role']}): contributions of different roles cannot "
+                                    "be separated"})
         else:
             excluded.append({"observed_hz": ln["observed_hz"], "status": gst, "role": ln["role"],
                              "why": "mixed or edge line: alias and intended content cannot be separated"})
@@ -88,29 +148,42 @@ def identify(x: Any, fs: Any, components: Sequence[folding.Component], *, probes
     def db(a: float, b: float) -> float | None:
         return 10 * math.log10(a / b) if a > 0 and b > 0 else None
 
-    return {"method": {"id": A.METHOD_ID, "revision": A.METHOD_REVISION}, "gate": gate["gate"],
-            "fs_hz": str(fs_q), "n": rec.n, "lines": lines, "gate_conditions": gate["conditions"],
-            "colour_test": gate["colour_test"], "constants": {"method": rec.constants, "gate": gate["constants"]},
-            "aggregates": {"identified_alias_power": alias_p, "intended_power": int_p,
-                           "alias_to_signal_db": db(alias_p, int_p),
-                           "below_hz": str(below) if below is not None else None,
-                           "identified_alias_power_below": alias_p_below if below is not None else None,
-                           "alias_to_signal_below_db": db(alias_p_below, int_p) if below is not None else None,
-                           "worst_identified_alias": worst, "excluded_lines": excluded,
-                           "note": "aggregates use only lines whose amplitude claim is permitted; excluded lines are "
-                                   "listed, none is treated as absent"},
-            "line_measurement": rec.measurement.summary(),
-            "rule": "withheld is never absence; no verdict (verdicts belong to lab cases and the evaluation layer)"}
+    res = {"method": {"id": A.METHOD_ID, "revision": A.METHOD_REVISION}, "gate": gate["gate"],
+           "fs_hz": str(fs_q), "n": rec.n, "lines": lines, "gate_conditions": gate["conditions"],
+           "colour_test": gate["colour_test"], "constants": {"method": rec.constants, "gate": gate["constants"]},
+           "aggregates": {"identified_alias_power": alias_p, "intended_power": int_p,
+                          "alias_to_signal_db": db(alias_p, int_p),
+                          "below_hz": str(below) if below is not None else None,
+                          "identified_alias_power_below": alias_p_below if below is not None else None,
+                          "alias_to_signal_below_db": db(alias_p_below, int_p) if below is not None else None,
+                          "worst_identified_alias": worst, "excluded_lines": excluded,
+                          "note": "aggregates use only lines whose amplitude claim is permitted; excluded lines are "
+                                  "listed, none is treated as absent"},
+           "line_measurement": rec.measurement.summary(),
+           "rule": "withheld is never absence; no verdict (verdicts belong to lab cases and the evaluation layer)"}
+    if r2:
+        res["aggregates"].update({"identified_image_power": image_p, "image_to_signal_db": db(image_p, int_p),
+                                  "image_lines": image_lines, "excluded_image_lines": image_excluded,
+                                  "image_note": IMAGE_POWER_NOTE})
+        res["gate_revision_2"] = {"residual_check": gate["residual_check"], "separation": gate["separation"],
+                                  "record": gate["record"], "rules": gate["rules"],
+                                  "non_detection_rule": "below_noise_floor only for a permitted non-detection "
+                                                        "with its detection limit; conditional and not-assessed "
+                                                        "non-detections are reported as withheld"}
+    return res
 
 
 def identify_sweep(conditions: Sequence[dict[str, Any]], fs: Any, *, origins: Sequence[str] | None = None,
-                   probes: Sequence[Any] = (), weighting: str | None = None) -> dict[str, Any]:
+                   probes: Sequence[Any] = (), weighting: str | None = None,
+                   gate_revision: int = 1) -> dict[str, Any]:
     """Fold-origin attribution over several fundamentals (design section 5, amendment 1).
 
     Each condition: {"f0": exact fundamental, "x": capture, "components": declared model, "noise": optional}.
     Probes at every other condition's observed frequency of each candidate origin are added automatically where free
     (supplementary static-spur evidence). ``probes``: further frequencies measured in every condition (for example
-    a suspected static spur, so that it is modelled and reported as a black-box anomaly)."""
+    a suspected static spur, so that it is modelled and reported as a black-box anomaly). ``gate_revision``: as in
+    ``identify`` (default 1: unchanged output)."""
+    _check_revision(gate_revision)
     fs = folding.rational(fs, "sample rate")
     if len(conditions) < 2:
         return {"attributions": {}, "conditions": [], "note": "a sweep needs at least two fundamentals"}
@@ -129,6 +202,10 @@ def identify_sweep(conditions: Sequence[dict[str, Any]], fs: Any, *, origins: Se
         extra = {folding.rational(f, "probe frequency") for f in probes} - occupied
         cross = {single[j][o].observed for o in cand for j in range(len(conditions))
                  if j != i and o in single[j] and single[j][o].observed not in occupied}
+        if gate_revision == 2:
+            results.append(identify(c["x"], fs, c["components"], probes=sorted(extra | cross),
+                                    noise=c.get("noise"), weighting=weighting, gate_revision=2))
+            continue
         results.append(identify(c["x"], fs, c["components"], probes=sorted(extra | cross), noise=c.get("noise"),
                                 weighting=weighting))
     attributions: dict[str, Any] = {}
@@ -167,8 +244,11 @@ def identify_sweep(conditions: Sequence[dict[str, Any]], fs: Any, *, origins: Se
                     reasons.append(f"slope {dfa / df0} != k sign(r) = {k * a['direction']}")
         attributions[o] = {"status": FOLD_ORIGIN if not reasons else "not_attributed", "conditions": rows,
                            "reasons": reasons}
-    return {"method": {"id": A.METHOD_ID, "revision": A.METHOD_REVISION, "mode": "sweep"},
-            "fs_hz": str(fs), "f0_hz": [str(f) for f in f0s], "attributions": attributions, "conditions": results}
+    out = {"method": {"id": A.METHOD_ID, "revision": A.METHOD_REVISION, "mode": "sweep"},
+           "fs_hz": str(fs), "f0_hz": [str(f) for f in f0s], "attributions": attributions, "conditions": results}
+    if gate_revision == 2:
+        out["gate"] = {"id": G.GATE_ID, "revision": 2}
+    return out
 
 
 def _distinct_fundamentals(f0s: Sequence[Fraction]) -> bool:

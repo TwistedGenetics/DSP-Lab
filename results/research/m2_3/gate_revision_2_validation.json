@@ -1,0 +1,4242 @@
+{
+ "purpose": "M2.3 line-claim gate revision 2, validation experiment E-G2: revision 1 and revision 2 side by side on synthetic populations with known truth.",
+ "status": "exploratory research; pre-registered in docs/M2_3_GATE_REVISION_2_VALIDATION.md (commit d5b9069); single run; not binding evidence",
+ "design": {
+  "configuration": "8.0.0",
+  "trials_per_cell": 500,
+  "registered_trials": 500,
+  "noise_reference_samples": 2048,
+  "target_frequency": "13713/102400",
+  "nominal_miss_rate": 0.05,
+  "judged_tests": 100,
+  "per_test_alpha": 0.0005,
+  "k_max_examples": {
+   "50": 9,
+   "100": 13,
+   "200": 21,
+   "500": 42
+  },
+  "variants": {
+   "hann3": "main-lobe half-width 3 bins for hann",
+   "aniso1e-2": "phase anisotropy bound 1e-2",
+   "short_withheld": "NEIGHBOUR_CHECK_NOT_ASSESSED withholds instead of conditional"
+  }
+ },
+ "seed": {
+  "label": "DSP-LAB M2.3 gate revision 2 validation experiment E-G2 (exploratory, OWNER-027; not binding evidence)",
+  "root": 8617061222415404649,
+  "pilot_label": "DSP-LAB M2.3 gate revision 2 validation E-G2 pilot timing (throwaway; not evidence)",
+  "pilot_root": 2977320995366384904,
+  "streams": "SeedSequence(root, spawn_key=(23, cell index))",
+  "refused_spent": [
+   424242,
+   515151,
+   616161,
+   20261201,
+   20261202,
+   1295146805,
+   2026120101,
+   2026120199,
+   2026120201,
+   2026120260,
+   2026120301,
+   2026120310,
+   2026120330,
+   2026120390,
+   2026120401,
+   2026120402,
+   2026120403,
+   2026120408,
+   202612039001,
+   569177142998195345,
+   1058174003571135471,
+   1309319215251134699,
+   1716288729057577909,
+   2439252599816443446,
+   3236298130695892696,
+   3476959494557341653,
+   4363811741964249049,
+   4369278130279365780,
+   4946591704028248134,
+   5095159411090736761,
+   5357519435059469170,
+   5390672648421093896,
+   6243691988499733736,
+   6578885290113052349,
+   6720007954351585845,
+   6811335227627918038,
+   7532007681253041688,
+   7750783221241440966,
+   7840993215975546327,
+   8621589100574668733,
+   8688658170942165211
+  ],
+  "refused_reserved": [
+   491674386282860425,
+   705931587789708071,
+   752266532224825752,
+   837007940343446286,
+   1237220207295204858,
+   1371141928125753100,
+   2183645625617922479,
+   3292170249665418337,
+   3639307289535041094,
+   3908729496994581303,
+   4394108686856909906,
+   4867512506078119994,
+   5275324496601373807,
+   6276149275515170723,
+   6946862995386537270,
+   7232007805453073452,
+   7837581508907984706,
+   8456843351981038264
+  ],
+  "refused_listed_in": [
+   "docs/MATHEMATICAL_CONTRACTS.md",
+   "docs/M2_4_PREREGISTRATION.md",
+   "docs/M2_5_PREREGISTRATION.md",
+   "docs/PARALLEL_PROGRAMME.md"
+  ]
+ },
+ "verdict": {
+  "G1": false,
+  "G2": true,
+  "G3": true,
+  "PASS": false
+ },
+ "G1": [
+  {
+   "cell": 0,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 0,
+   "population": "S",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 1,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 1,
+   "population": "S",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 2,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 2,
+   "population": "S",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 3,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 3,
+   "population": "S",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 4,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 4,
+   "population": "S",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 5,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 5,
+   "population": "S",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 6,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 279,
+   "missed": 16,
+   "judged": true,
+   "cp_lower": 0.021824188326036623,
+   "k_max": 27,
+   "within_tolerance": true
+  },
+  {
+   "cell": 6,
+   "population": "S",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 7,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 499,
+   "missed": 34,
+   "judged": true,
+   "cp_lower": 0.03665460012627482,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 7,
+   "population": "S",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 8,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 500,
+   "missed": 19,
+   "judged": true,
+   "cp_lower": 0.01580602732732319,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 8,
+   "population": "S",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 9,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 279,
+   "missed": 14,
+   "judged": true,
+   "cp_lower": 0.017564412237500736,
+   "k_max": 27,
+   "within_tolerance": true
+  },
+  {
+   "cell": 9,
+   "population": "S",
+   "claim": "phase",
+   "stated": 2,
+   "missed": 1,
+   "judged": true,
+   "cp_lower": 0.00025003125781491477,
+   "k_max": 2,
+   "within_tolerance": true
+  },
+  {
+   "cell": 10,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 500,
+   "missed": 26,
+   "judged": true,
+   "cp_lower": 0.025133297770576254,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 10,
+   "population": "S",
+   "claim": "phase",
+   "stated": 354,
+   "missed": 25,
+   "judged": true,
+   "cp_lower": 0.03372879772254908,
+   "k_max": 33,
+   "within_tolerance": true
+  },
+  {
+   "cell": 11,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 499,
+   "missed": 28,
+   "judged": true,
+   "cp_lower": 0.02798513807412161,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 11,
+   "population": "S",
+   "claim": "phase",
+   "stated": 499,
+   "missed": 23,
+   "judged": true,
+   "cp_lower": 0.021083197314815345,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 12,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 283,
+   "missed": 16,
+   "judged": true,
+   "cp_lower": 0.021510634979149353,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 12,
+   "population": "S",
+   "claim": "phase",
+   "stated": 2,
+   "missed": 1,
+   "judged": true,
+   "cp_lower": 0.00025003125781491477,
+   "k_max": 2,
+   "within_tolerance": true
+  },
+  {
+   "cell": 13,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 498,
+   "missed": 23,
+   "judged": true,
+   "cp_lower": 0.021126040136920876,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 13,
+   "population": "S",
+   "claim": "phase",
+   "stated": 352,
+   "missed": 20,
+   "judged": true,
+   "cp_lower": 0.02438332000058873,
+   "k_max": 32,
+   "within_tolerance": true
+  },
+  {
+   "cell": 14,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 500,
+   "missed": 24,
+   "judged": true,
+   "cp_lower": 0.022390465488908856,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 14,
+   "population": "S",
+   "claim": "phase",
+   "stated": 500,
+   "missed": 19,
+   "judged": true,
+   "cp_lower": 0.01580602732732319,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 15,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 296,
+   "missed": 17,
+   "judged": true,
+   "cp_lower": 0.022624977846132523,
+   "k_max": 28,
+   "within_tolerance": true
+  },
+  {
+   "cell": 15,
+   "population": "S",
+   "claim": "phase",
+   "stated": 6,
+   "missed": 0,
+   "judged": true,
+   "cp_lower": 0.0,
+   "k_max": 3,
+   "within_tolerance": true
+  },
+  {
+   "cell": 16,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 499,
+   "missed": 22,
+   "judged": true,
+   "cp_lower": 0.019746016376375887,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 16,
+   "population": "S",
+   "claim": "phase",
+   "stated": 361,
+   "missed": 21,
+   "judged": true,
+   "cp_lower": 0.02557873513121863,
+   "k_max": 33,
+   "within_tolerance": true
+  },
+  {
+   "cell": 17,
+   "population": "S",
+   "claim": "amplitude",
+   "stated": 500,
+   "missed": 26,
+   "judged": true,
+   "cp_lower": 0.025133297770576254,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 17,
+   "population": "S",
+   "claim": "phase",
+   "stated": 500,
+   "missed": 27,
+   "judged": true,
+   "cp_lower": 0.0265246570049062,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 18,
+   "population": "M",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 18,
+   "population": "M",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 19,
+   "population": "M",
+   "claim": "amplitude",
+   "stated": 500,
+   "missed": 32,
+   "judged": true,
+   "cp_lower": 0.03365580003647593,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 19,
+   "population": "M",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 20,
+   "population": "M",
+   "claim": "amplitude",
+   "stated": 500,
+   "missed": 18,
+   "judged": true,
+   "cp_lower": 0.014544605956950101,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 20,
+   "population": "M",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 21,
+   "population": "M",
+   "claim": "amplitude",
+   "stated": 499,
+   "missed": 23,
+   "judged": true,
+   "cp_lower": 0.021083197314815345,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 21,
+   "population": "M",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 22,
+   "population": "M",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 22,
+   "population": "M",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 23,
+   "population": "M",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 23,
+   "population": "M",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 24,
+   "population": "M",
+   "claim": "amplitude",
+   "stated": 500,
+   "missed": 28,
+   "judged": true,
+   "cp_lower": 0.0279284024261666,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 24,
+   "population": "M",
+   "claim": "phase",
+   "stated": 500,
+   "missed": 28,
+   "judged": true,
+   "cp_lower": 0.0279284024261666,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 25,
+   "population": "M",
+   "claim": "amplitude",
+   "stated": 500,
+   "missed": 32,
+   "judged": true,
+   "cp_lower": 0.03365580003647593,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 25,
+   "population": "M",
+   "claim": "phase",
+   "stated": 497,
+   "missed": 17,
+   "judged": true,
+   "cp_lower": 0.013386052538075437,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 26,
+   "population": "M",
+   "claim": "amplitude",
+   "stated": 500,
+   "missed": 21,
+   "judged": true,
+   "cp_lower": 0.01838807346296656,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 26,
+   "population": "M",
+   "claim": "phase",
+   "stated": 499,
+   "missed": 33,
+   "judged": true,
+   "cp_lower": 0.035184724162540884,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 27,
+   "population": "M",
+   "claim": "amplitude",
+   "stated": 499,
+   "missed": 27,
+   "judged": true,
+   "cp_lower": 0.026578522973960544,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 27,
+   "population": "M",
+   "claim": "phase",
+   "stated": 496,
+   "missed": 34,
+   "judged": true,
+   "cp_lower": 0.03687979101785932,
+   "k_max": 42,
+   "within_tolerance": true
+  },
+  {
+   "cell": 28,
+   "population": "U",
+   "claim": "amplitude",
+   "stated": 465,
+   "missed": 46,
+   "judged": true,
+   "cp_lower": 0.059009587651210255,
+   "k_max": 40,
+   "within_tolerance": false
+  },
+  {
+   "cell": 28,
+   "population": "U",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 29,
+   "population": "U",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 29,
+   "population": "U",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 30,
+   "population": "U",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 30,
+   "population": "U",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 31,
+   "population": "U",
+   "claim": "amplitude",
+   "stated": 445,
+   "missed": 29,
+   "judged": true,
+   "cp_lower": 0.03302796081773371,
+   "k_max": 39,
+   "within_tolerance": true
+  },
+  {
+   "cell": 31,
+   "population": "U",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 32,
+   "population": "U",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 32,
+   "population": "U",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 33,
+   "population": "U",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 33,
+   "population": "U",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 34,
+   "population": "U",
+   "claim": "amplitude",
+   "stated": 315,
+   "missed": 16,
+   "judged": true,
+   "cp_lower": 0.019293158979087052,
+   "k_max": 30,
+   "within_tolerance": true
+  },
+  {
+   "cell": 34,
+   "population": "U",
+   "claim": "phase",
+   "stated": 313,
+   "missed": 18,
+   "judged": true,
+   "cp_lower": 0.023374565069705,
+   "k_max": 30,
+   "within_tolerance": true
+  },
+  {
+   "cell": 35,
+   "population": "U",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 35,
+   "population": "U",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 36,
+   "population": "U",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 36,
+   "population": "U",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 37,
+   "population": "U",
+   "claim": "amplitude",
+   "stated": 324,
+   "missed": 11,
+   "judged": true,
+   "cp_lower": 0.009988753943658033,
+   "k_max": 30,
+   "within_tolerance": true
+  },
+  {
+   "cell": 37,
+   "population": "U",
+   "claim": "phase",
+   "stated": 321,
+   "missed": 17,
+   "judged": true,
+   "cp_lower": 0.020836210775405213,
+   "k_max": 30,
+   "within_tolerance": true
+  },
+  {
+   "cell": 38,
+   "population": "U",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 38,
+   "population": "U",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 39,
+   "population": "U",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 39,
+   "population": "U",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 40,
+   "population": "U",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 40,
+   "population": "U",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 41,
+   "population": "U",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 41,
+   "population": "U",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 42,
+   "population": "U",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 42,
+   "population": "U",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 43,
+   "population": "U",
+   "claim": "amplitude",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  },
+  {
+   "cell": 43,
+   "population": "U",
+   "claim": "phase",
+   "stated": 0,
+   "missed": 0,
+   "judged": false
+  }
+ ],
+ "G2_violations": 0,
+ "G3_violations": 0,
+ "cells": [
+  {
+   "population": "S",
+   "n": 256,
+   "weighting": "rectangular",
+   "rho": 3.0,
+   "index": 0,
+   "judged_G1": true,
+   "amplitude": 0.26584785782417025,
+   "target_sd": 0.08861595260805676,
+   "design_anisotropy": 0.0103134864981409,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 0.010313486498142233,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 272,
+    "hann3.amplitude.conditional": 282,
+    "hann3.amplitude.conditional.miss": 13,
+    "hann3.amplitude.withheld": 218,
+    "hann3.phase.withheld": 500,
+    "non_detected_lines_all": 228,
+    "r1.amplitude.stated": 282,
+    "r1.amplitude.stated.miss": 13,
+    "r1.amplitude.withheld": 218,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.conditional": 282,
+    "r2.amplitude.conditional.miss": 13,
+    "r2.amplitude.withheld": 218,
+    "r2.phase.withheld": 500,
+    "r2.presence.conditional": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 218
+    },
+    "r2": {
+     "LOW_SNR": 218,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 500,
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "PHASE_LOW_SNR": 495
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 272,
+     "permitted": 228
+    },
+    "r2": {
+     "conditional": 228,
+     "not_applicable": 272
+    }
+   },
+   "mean_detection_limit": 0.3705143516549816,
+   "mean_detection_limit_over_sd": 4.18112473827083
+  },
+  {
+   "population": "S",
+   "n": 256,
+   "weighting": "rectangular",
+   "rho": 6.0,
+   "index": 1,
+   "judged_G1": true,
+   "amplitude": 0.5316957156483405,
+   "target_sd": 0.08861595260805676,
+   "design_anisotropy": 0.0103134864981409,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 0.010313486498141788,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 500,
+    "hann3.amplitude.conditional": 498,
+    "hann3.amplitude.conditional.miss": 20,
+    "hann3.amplitude.withheld": 2,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 498,
+    "r1.amplitude.stated.miss": 20,
+    "r1.amplitude.withheld": 2,
+    "r1.presence.permitted": 498,
+    "r1.presence.withheld": 2,
+    "r2.amplitude.conditional": 498,
+    "r2.amplitude.conditional.miss": 20,
+    "r2.amplitude.withheld": 2,
+    "r2.phase.withheld": 500,
+    "r2.presence.conditional": 498,
+    "r2.presence.withheld": 2,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 2
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 500,
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "PHASE_LOW_SNR": 137
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "S",
+   "n": 256,
+   "weighting": "rectangular",
+   "rho": 20.0,
+   "index": 2,
+   "judged_G1": true,
+   "amplitude": 1.7723190521611352,
+   "target_sd": 0.08861595260805676,
+   "design_anisotropy": 0.0103134864981409,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 0.01031348649814201,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 500,
+    "hann3.amplitude.conditional": 499,
+    "hann3.amplitude.conditional.miss": 16,
+    "hann3.amplitude.withheld": 1,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 499,
+    "r1.amplitude.stated.miss": 16,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 499,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.conditional": 499,
+    "r2.amplitude.conditional.miss": 16,
+    "r2.amplitude.withheld": 1,
+    "r2.phase.withheld": 500,
+    "r2.presence.conditional": 499,
+    "r2.presence.withheld": 1,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 1
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 500,
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "UNMODELLED_CONTENT": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "S",
+   "n": 256,
+   "weighting": "hann",
+   "rho": 3.0,
+   "index": 3,
+   "judged_G1": true,
+   "amplitude": 0.3247598525254032,
+   "target_sd": 0.10825328417513438,
+   "design_anisotropy": 4.016591229172306e-06,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 4.016591228062083e-06,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.conditional": 6,
+    "aniso1e-2.phase.conditional.miss": 1,
+    "aniso1e-2.phase.withheld": 494,
+    "detected": 285,
+    "hann3.amplitude.conditional": 295,
+    "hann3.amplitude.conditional.miss": 16,
+    "hann3.amplitude.withheld": 205,
+    "hann3.phase.conditional": 6,
+    "hann3.phase.conditional.miss": 1,
+    "hann3.phase.withheld": 494,
+    "non_detected_lines_all": 215,
+    "r1.amplitude.stated": 295,
+    "r1.amplitude.stated.miss": 16,
+    "r1.amplitude.withheld": 205,
+    "r1.presence.permitted": 499,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.conditional": 295,
+    "r2.amplitude.conditional.miss": 16,
+    "r2.amplitude.withheld": 205,
+    "r2.phase.conditional": 6,
+    "r2.phase.conditional.miss": 1,
+    "r2.phase.withheld": 494,
+    "r2.presence.conditional": 499,
+    "r2.presence.withheld": 1,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 205
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 205,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 500,
+     "PHASE_LOW_SNR": 494
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 285,
+     "permitted": 214,
+     "withheld": 1
+    },
+    "r2": {
+     "conditional": 214,
+     "not_applicable": 285,
+     "withheld": 1
+    }
+   },
+   "mean_detection_limit": 0.4525591191920395,
+   "mean_detection_limit_over_sd": 4.180557870742102
+  },
+  {
+   "population": "S",
+   "n": 256,
+   "weighting": "hann",
+   "rho": 6.0,
+   "index": 4,
+   "judged_G1": true,
+   "amplitude": 0.6495197050508064,
+   "target_sd": 0.10825328417513438,
+   "design_anisotropy": 4.016591229172306e-06,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 4.016591227840038e-06,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.conditional": 347,
+    "aniso1e-2.phase.conditional.miss": 18,
+    "aniso1e-2.phase.withheld": 153,
+    "detected": 500,
+    "hann3.amplitude.conditional": 499,
+    "hann3.amplitude.conditional.miss": 31,
+    "hann3.amplitude.withheld": 1,
+    "hann3.phase.conditional": 347,
+    "hann3.phase.conditional.miss": 18,
+    "hann3.phase.withheld": 153,
+    "r1.amplitude.stated": 499,
+    "r1.amplitude.stated.miss": 31,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 499,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.conditional": 499,
+    "r2.amplitude.conditional.miss": 31,
+    "r2.amplitude.withheld": 1,
+    "r2.phase.conditional": 347,
+    "r2.phase.conditional.miss": 18,
+    "r2.phase.withheld": 153,
+    "r2.presence.conditional": 499,
+    "r2.presence.withheld": 1,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 2
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 500,
+     "PHASE_LOW_SNR": 152,
+     "UNMODELLED_CONTENT": 2
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "S",
+   "n": 256,
+   "weighting": "hann",
+   "rho": 20.0,
+   "index": 5,
+   "judged_G1": true,
+   "amplitude": 2.1650656835026876,
+   "target_sd": 0.10825328417513438,
+   "design_anisotropy": 4.016591229172306e-06,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 4.016591227840038e-06,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.conditional": 500,
+    "aniso1e-2.phase.conditional.miss": 29,
+    "detected": 500,
+    "hann3.amplitude.conditional": 500,
+    "hann3.amplitude.conditional.miss": 21,
+    "hann3.phase.conditional": 500,
+    "hann3.phase.conditional.miss": 29,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 21,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.conditional": 500,
+    "r2.amplitude.conditional.miss": 21,
+    "r2.phase.conditional": 500,
+    "r2.phase.conditional.miss": 29,
+    "r2.presence.conditional": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 1
+    },
+    "r2": {
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 500,
+     "UNMODELLED_CONTENT": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "S",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 3.0,
+   "index": 6,
+   "judged_G1": true,
+   "amplitude": 0.13264586123836494,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 0.0019114101950734597,
+   "counts": {
+    "G3_violations": 0,
+    "QA.extra_phase_claims": 2,
+    "QA.extra_phase_claims.miss": 0,
+    "aniso1e-2.phase.stated": 2,
+    "aniso1e-2.phase.stated.miss": 0,
+    "aniso1e-2.phase.withheld": 498,
+    "detected": 275,
+    "hann3.amplitude.stated": 279,
+    "hann3.amplitude.stated.miss": 16,
+    "hann3.amplitude.withheld": 221,
+    "hann3.phase.withheld": 500,
+    "non_detected_lines_all": 225,
+    "r1.amplitude.stated": 279,
+    "r1.amplitude.stated.miss": 16,
+    "r1.amplitude.withheld": 221,
+    "r1.presence.permitted": 498,
+    "r1.presence.withheld": 2,
+    "r2.amplitude.stated": 279,
+    "r2.amplitude.stated.miss": 16,
+    "r2.amplitude.stated.model_incomplete": 1,
+    "r2.amplitude.stated.model_incomplete.miss": 0,
+    "r2.amplitude.stated.no_model_qualifier": 278,
+    "r2.amplitude.stated.no_model_qualifier.miss": 16,
+    "r2.amplitude.withheld": 221,
+    "r2.phase.withheld": 500,
+    "r2.presence.permitted": 497,
+    "r2.presence.withheld": 3,
+    "records": 500,
+    "short_withheld.amplitude.stated": 279,
+    "short_withheld.amplitude.stated.miss": 16,
+    "short_withheld.amplitude.withheld": 221,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "LOW_SNR": 220,
+     "UNMODELLED_CONTENT": 1
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "LOW_SNR": 220,
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "PHASE_LOW_SNR": 498,
+     "UNMODELLED_CONTENT": 1,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 275,
+     "permitted": 224,
+     "withheld": 1
+    },
+    "r2": {
+     "not_applicable": 275,
+     "permitted": 223,
+     "withheld": 2
+    }
+   },
+   "mean_detection_limit": 0.18480018515699298,
+   "mean_detection_limit_over_sd": 4.179554117219833
+  },
+  {
+   "population": "S",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 6.0,
+   "index": 7,
+   "judged_G1": true,
+   "amplitude": 0.2652917224767299,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 0.0019114101950736817,
+   "counts": {
+    "G3_violations": 0,
+    "QA.extra_phase_claims": 362,
+    "QA.extra_phase_claims.miss": 33,
+    "aniso1e-2.phase.stated": 362,
+    "aniso1e-2.phase.stated.miss": 33,
+    "aniso1e-2.phase.withheld": 138,
+    "detected": 499,
+    "hann3.amplitude.stated": 499,
+    "hann3.amplitude.stated.miss": 34,
+    "hann3.amplitude.withheld": 1,
+    "hann3.phase.withheld": 500,
+    "non_detected_lines_all": 1,
+    "r1.amplitude.stated": 499,
+    "r1.amplitude.stated.miss": 34,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.stated": 499,
+    "r2.amplitude.stated.miss": 34,
+    "r2.amplitude.stated.no_model_qualifier": 499,
+    "r2.amplitude.stated.no_model_qualifier.miss": 34,
+    "r2.amplitude.withheld": 1,
+    "r2.phase.withheld": 500,
+    "r2.presence.permitted": 500,
+    "records": 500,
+    "short_withheld.amplitude.stated": 499,
+    "short_withheld.amplitude.stated.miss": 34,
+    "short_withheld.amplitude.withheld": 1,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 1
+    },
+    "r2": {
+     "LOW_SNR": 1,
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "PHASE_LOW_SNR": 138
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 499,
+     "permitted": 1
+    },
+    "r2": {
+     "not_applicable": 499,
+     "permitted": 1
+    }
+   },
+   "mean_detection_limit": 0.18161696818627837,
+   "mean_detection_limit_over_sd": 4.107560533530229
+  },
+  {
+   "population": "S",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 20.0,
+   "index": 8,
+   "judged_G1": true,
+   "amplitude": 0.8843057415890997,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 0.0019114101950736817,
+   "counts": {
+    "G3_violations": 0,
+    "QA.extra_phase_claims": 500,
+    "QA.extra_phase_claims.miss": 19,
+    "aniso1e-2.phase.stated": 500,
+    "aniso1e-2.phase.stated.miss": 19,
+    "detected": 500,
+    "hann3.amplitude.stated": 500,
+    "hann3.amplitude.stated.miss": 19,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 19,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.stated": 500,
+    "r2.amplitude.stated.miss": 19,
+    "r2.amplitude.stated.no_model_qualifier": 500,
+    "r2.amplitude.stated.no_model_qualifier.miss": 19,
+    "r2.phase.withheld": 500,
+    "r2.presence.permitted": 500,
+    "records": 500,
+    "short_withheld.amplitude.stated": 500,
+    "short_withheld.amplitude.stated.miss": 19,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "PHASE_COVERAGE_NOT_SHOWN": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "S",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 3.0,
+   "index": 9,
+   "judged_G1": true,
+   "amplitude": 0.1623797651050831,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 4.66930369924512e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.stated": 2,
+    "aniso1e-2.phase.stated.miss": 1,
+    "aniso1e-2.phase.withheld": 498,
+    "detected": 267,
+    "hann3.amplitude.stated": 279,
+    "hann3.amplitude.stated.miss": 14,
+    "hann3.amplitude.withheld": 221,
+    "hann3.phase.stated": 2,
+    "hann3.phase.stated.miss": 1,
+    "hann3.phase.withheld": 498,
+    "non_detected_lines_all": 233,
+    "r1.amplitude.stated": 279,
+    "r1.amplitude.stated.miss": 14,
+    "r1.amplitude.withheld": 221,
+    "r1.presence.permitted": 498,
+    "r1.presence.withheld": 2,
+    "r2.amplitude.stated": 279,
+    "r2.amplitude.stated.miss": 14,
+    "r2.amplitude.stated.no_model_qualifier": 279,
+    "r2.amplitude.stated.no_model_qualifier.miss": 14,
+    "r2.amplitude.withheld": 221,
+    "r2.phase.stated": 2,
+    "r2.phase.stated.miss": 1,
+    "r2.phase.withheld": 498,
+    "r2.presence.permitted": 498,
+    "r2.presence.withheld": 2,
+    "records": 500,
+    "short_withheld.amplitude.stated": 279,
+    "short_withheld.amplitude.stated.miss": 14,
+    "short_withheld.amplitude.withheld": 221,
+    "short_withheld.phase.stated": 2,
+    "short_withheld.phase.stated.miss": 1,
+    "short_withheld.phase.withheld": 498
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "LOW_SNR": 220
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "LOW_SNR": 220,
+     "PHASE_LOW_SNR": 498
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 267,
+     "permitted": 232,
+     "withheld": 1
+    },
+    "r2": {
+     "not_applicable": 267,
+     "permitted": 232,
+     "withheld": 1
+    }
+   },
+   "mean_detection_limit": 0.2263229453424029,
+   "mean_detection_limit_over_sd": 4.181363580541073
+  },
+  {
+   "population": "S",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 6.0,
+   "index": 10,
+   "judged_G1": true,
+   "amplitude": 0.3247595302101662,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 4.669303654836199e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.stated": 354,
+    "aniso1e-2.phase.stated.miss": 25,
+    "aniso1e-2.phase.withheld": 146,
+    "detected": 500,
+    "hann3.amplitude.stated": 500,
+    "hann3.amplitude.stated.miss": 26,
+    "hann3.phase.stated": 354,
+    "hann3.phase.stated.miss": 25,
+    "hann3.phase.withheld": 146,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 26,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.stated": 500,
+    "r2.amplitude.stated.miss": 26,
+    "r2.amplitude.stated.model_incomplete": 2,
+    "r2.amplitude.stated.model_incomplete.miss": 0,
+    "r2.amplitude.stated.no_model_qualifier": 498,
+    "r2.amplitude.stated.no_model_qualifier.miss": 26,
+    "r2.phase.stated": 354,
+    "r2.phase.stated.miss": 25,
+    "r2.phase.withheld": 146,
+    "r2.presence.permitted": 500,
+    "records": 500,
+    "short_withheld.amplitude.stated": 500,
+    "short_withheld.amplitude.stated.miss": 26,
+    "short_withheld.phase.stated": 354,
+    "short_withheld.phase.stated.miss": 25,
+    "short_withheld.phase.withheld": 146
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 2
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 146,
+     "UNMODELLED_CONTENT": 2
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "S",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 20.0,
+   "index": 11,
+   "judged_G1": true,
+   "amplitude": 1.0825317673672206,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 4.66930369924512e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.stated": 499,
+    "aniso1e-2.phase.stated.miss": 23,
+    "aniso1e-2.phase.withheld": 1,
+    "detected": 500,
+    "hann3.amplitude.stated": 499,
+    "hann3.amplitude.stated.miss": 28,
+    "hann3.amplitude.withheld": 1,
+    "hann3.phase.stated": 499,
+    "hann3.phase.stated.miss": 23,
+    "hann3.phase.withheld": 1,
+    "r1.amplitude.stated": 499,
+    "r1.amplitude.stated.miss": 28,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 499,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.stated": 499,
+    "r2.amplitude.stated.miss": 28,
+    "r2.amplitude.stated.model_incomplete": 1,
+    "r2.amplitude.stated.model_incomplete.miss": 1,
+    "r2.amplitude.stated.no_model_qualifier": 498,
+    "r2.amplitude.stated.no_model_qualifier.miss": 27,
+    "r2.amplitude.withheld": 1,
+    "r2.phase.stated": 499,
+    "r2.phase.stated.miss": 23,
+    "r2.phase.withheld": 1,
+    "r2.presence.permitted": 499,
+    "r2.presence.withheld": 1,
+    "records": 500,
+    "short_withheld.amplitude.stated": 499,
+    "short_withheld.amplitude.stated.miss": 28,
+    "short_withheld.amplitude.withheld": 1,
+    "short_withheld.phase.stated": 499,
+    "short_withheld.phase.stated.miss": 23,
+    "short_withheld.phase.withheld": 1
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 1
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "S",
+   "n": 4096,
+   "weighting": "rectangular",
+   "rho": 3.0,
+   "index": 12,
+   "judged_G1": true,
+   "amplitude": 0.06629262107198086,
+   "target_sd": 0.02209754035732695,
+   "design_anisotropy": 8.208319976787948e-05,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 8.208319977831557e-05,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.stated": 2,
+    "aniso1e-2.phase.stated.miss": 1,
+    "aniso1e-2.phase.withheld": 498,
+    "detected": 277,
+    "hann3.amplitude.stated": 283,
+    "hann3.amplitude.stated.miss": 16,
+    "hann3.amplitude.withheld": 217,
+    "hann3.phase.stated": 2,
+    "hann3.phase.stated.miss": 1,
+    "hann3.phase.withheld": 498,
+    "non_detected_lines_all": 223,
+    "r1.amplitude.stated": 283,
+    "r1.amplitude.stated.miss": 16,
+    "r1.amplitude.withheld": 217,
+    "r1.presence.permitted": 498,
+    "r1.presence.withheld": 2,
+    "r2.amplitude.stated": 283,
+    "r2.amplitude.stated.miss": 16,
+    "r2.amplitude.stated.no_model_qualifier": 283,
+    "r2.amplitude.stated.no_model_qualifier.miss": 16,
+    "r2.amplitude.withheld": 217,
+    "r2.phase.stated": 2,
+    "r2.phase.stated.miss": 1,
+    "r2.phase.withheld": 498,
+    "r2.presence.permitted": 498,
+    "r2.presence.withheld": 2,
+    "records": 500,
+    "short_withheld.amplitude.stated": 283,
+    "short_withheld.amplitude.stated.miss": 16,
+    "short_withheld.amplitude.withheld": 217,
+    "short_withheld.phase.stated": 2,
+    "short_withheld.phase.stated.miss": 1,
+    "short_withheld.phase.withheld": 498
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "LOW_SNR": 216
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "LOW_SNR": 216,
+     "PHASE_LOW_SNR": 498
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 277,
+     "permitted": 222,
+     "withheld": 1
+    },
+    "r2": {
+     "not_applicable": 277,
+     "permitted": 222,
+     "withheld": 1
+    }
+   },
+   "mean_detection_limit": 0.09255996331658045,
+   "mean_detection_limit_over_sd": 4.188699819972952
+  },
+  {
+   "population": "S",
+   "n": 4096,
+   "weighting": "rectangular",
+   "rho": 6.0,
+   "index": 13,
+   "judged_G1": true,
+   "amplitude": 0.13258524214396172,
+   "target_sd": 0.02209754035732695,
+   "design_anisotropy": 8.208319976787948e-05,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 8.208319977809353e-05,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.stated": 352,
+    "aniso1e-2.phase.stated.miss": 20,
+    "aniso1e-2.phase.withheld": 148,
+    "detected": 498,
+    "hann3.amplitude.stated": 498,
+    "hann3.amplitude.stated.miss": 23,
+    "hann3.amplitude.withheld": 2,
+    "hann3.phase.stated": 352,
+    "hann3.phase.stated.miss": 20,
+    "hann3.phase.withheld": 148,
+    "non_detected_lines_all": 2,
+    "r1.amplitude.stated": 498,
+    "r1.amplitude.stated.miss": 23,
+    "r1.amplitude.withheld": 2,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.stated": 498,
+    "r2.amplitude.stated.miss": 23,
+    "r2.amplitude.stated.model_incomplete": 1,
+    "r2.amplitude.stated.model_incomplete.miss": 0,
+    "r2.amplitude.stated.no_model_qualifier": 497,
+    "r2.amplitude.stated.no_model_qualifier.miss": 23,
+    "r2.amplitude.withheld": 2,
+    "r2.phase.stated": 352,
+    "r2.phase.stated.miss": 20,
+    "r2.phase.withheld": 148,
+    "r2.presence.permitted": 500,
+    "records": 500,
+    "short_withheld.amplitude.stated": 498,
+    "short_withheld.amplitude.stated.miss": 23,
+    "short_withheld.amplitude.withheld": 2,
+    "short_withheld.phase.stated": 352,
+    "short_withheld.phase.stated.miss": 20,
+    "short_withheld.phase.withheld": 148
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 1
+    },
+    "r2": {
+     "LOW_SNR": 2,
+     "PHASE_LOW_SNR": 148,
+     "UNMODELLED_CONTENT": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 498,
+     "permitted": 2
+    },
+    "r2": {
+     "not_applicable": 498,
+     "permitted": 2
+    }
+   },
+   "mean_detection_limit": 0.0918158943701069,
+   "mean_detection_limit_over_sd": 4.155027794288571
+  },
+  {
+   "population": "S",
+   "n": 4096,
+   "weighting": "rectangular",
+   "rho": 20.0,
+   "index": 14,
+   "judged_G1": true,
+   "amplitude": 0.441950807146539,
+   "target_sd": 0.02209754035732695,
+   "design_anisotropy": 8.208319976787948e-05,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 8.208319977853762e-05,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.stated": 500,
+    "aniso1e-2.phase.stated.miss": 19,
+    "detected": 500,
+    "hann3.amplitude.stated": 500,
+    "hann3.amplitude.stated.miss": 24,
+    "hann3.phase.stated": 500,
+    "hann3.phase.stated.miss": 19,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 24,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.stated": 500,
+    "r2.amplitude.stated.miss": 24,
+    "r2.amplitude.stated.no_model_qualifier": 500,
+    "r2.amplitude.stated.no_model_qualifier.miss": 24,
+    "r2.phase.stated": 500,
+    "r2.phase.stated.miss": 19,
+    "r2.presence.permitted": 500,
+    "records": 500,
+    "short_withheld.amplitude.stated": 500,
+    "short_withheld.amplitude.stated.miss": 24,
+    "short_withheld.phase.stated": 500,
+    "short_withheld.phase.stated.miss": 19
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {}
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "S",
+   "n": 4096,
+   "weighting": "hann",
+   "rho": 3.0,
+   "index": 15,
+   "judged_G1": true,
+   "amplitude": 0.08118988160733738,
+   "target_sd": 0.02706329386911246,
+   "design_anisotropy": 1.2544076888332256e-10,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 1.2543299732215019e-10,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.stated": 6,
+    "aniso1e-2.phase.stated.miss": 0,
+    "aniso1e-2.phase.withheld": 494,
+    "detected": 289,
+    "hann3.amplitude.stated": 296,
+    "hann3.amplitude.stated.miss": 17,
+    "hann3.amplitude.withheld": 204,
+    "hann3.phase.stated": 6,
+    "hann3.phase.stated.miss": 0,
+    "hann3.phase.withheld": 494,
+    "non_detected_lines_all": 211,
+    "r1.amplitude.stated": 296,
+    "r1.amplitude.stated.miss": 17,
+    "r1.amplitude.withheld": 204,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.stated": 296,
+    "r2.amplitude.stated.miss": 17,
+    "r2.amplitude.stated.no_model_qualifier": 296,
+    "r2.amplitude.stated.no_model_qualifier.miss": 17,
+    "r2.amplitude.withheld": 204,
+    "r2.phase.stated": 6,
+    "r2.phase.stated.miss": 0,
+    "r2.phase.withheld": 494,
+    "r2.presence.permitted": 500,
+    "records": 500,
+    "short_withheld.amplitude.stated": 296,
+    "short_withheld.amplitude.stated.miss": 17,
+    "short_withheld.amplitude.withheld": 204,
+    "short_withheld.phase.stated": 6,
+    "short_withheld.phase.stated.miss": 0,
+    "short_withheld.phase.withheld": 494
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 204
+    },
+    "r2": {
+     "LOW_SNR": 204,
+     "PHASE_LOW_SNR": 494
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 289,
+     "permitted": 211
+    },
+    "r2": {
+     "not_applicable": 289,
+     "permitted": 211
+    }
+   },
+   "mean_detection_limit": 0.11307419252159061,
+   "mean_detection_limit_over_sd": 4.17813859127632
+  },
+  {
+   "population": "S",
+   "n": 4096,
+   "weighting": "hann",
+   "rho": 6.0,
+   "index": 16,
+   "judged_G1": true,
+   "amplitude": 0.16237976321467476,
+   "target_sd": 0.02706329386911246,
+   "design_anisotropy": 1.2544076888332256e-10,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 1.2543277527754526e-10,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.stated": 361,
+    "aniso1e-2.phase.stated.miss": 21,
+    "aniso1e-2.phase.withheld": 139,
+    "detected": 500,
+    "hann3.amplitude.stated": 499,
+    "hann3.amplitude.stated.miss": 22,
+    "hann3.amplitude.withheld": 1,
+    "hann3.phase.stated": 361,
+    "hann3.phase.stated.miss": 21,
+    "hann3.phase.withheld": 139,
+    "r1.amplitude.stated": 499,
+    "r1.amplitude.stated.miss": 22,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 499,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.stated": 499,
+    "r2.amplitude.stated.miss": 22,
+    "r2.amplitude.stated.model_incomplete": 2,
+    "r2.amplitude.stated.model_incomplete.miss": 1,
+    "r2.amplitude.stated.no_model_qualifier": 497,
+    "r2.amplitude.stated.no_model_qualifier.miss": 21,
+    "r2.amplitude.withheld": 1,
+    "r2.phase.stated": 361,
+    "r2.phase.stated.miss": 21,
+    "r2.phase.withheld": 139,
+    "r2.presence.permitted": 499,
+    "r2.presence.withheld": 1,
+    "records": 500,
+    "short_withheld.amplitude.stated": 499,
+    "short_withheld.amplitude.stated.miss": 22,
+    "short_withheld.amplitude.withheld": 1,
+    "short_withheld.phase.stated": 361,
+    "short_withheld.phase.stated.miss": 21,
+    "short_withheld.phase.withheld": 139
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 2
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_LOW_SNR": 138,
+     "UNMODELLED_CONTENT": 2
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "S",
+   "n": 4096,
+   "weighting": "hann",
+   "rho": 20.0,
+   "index": 17,
+   "judged_G1": true,
+   "amplitude": 0.5412658773822492,
+   "target_sd": 0.02706329386911246,
+   "design_anisotropy": 1.2544076888332256e-10,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 1.2543277527754526e-10,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.stated": 500,
+    "aniso1e-2.phase.stated.miss": 27,
+    "detected": 500,
+    "hann3.amplitude.stated": 500,
+    "hann3.amplitude.stated.miss": 26,
+    "hann3.phase.stated": 500,
+    "hann3.phase.stated.miss": 27,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 26,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.stated": 500,
+    "r2.amplitude.stated.miss": 26,
+    "r2.amplitude.stated.no_model_qualifier": 500,
+    "r2.amplitude.stated.no_model_qualifier.miss": 26,
+    "r2.phase.stated": 500,
+    "r2.phase.stated.miss": 27,
+    "r2.presence.permitted": 500,
+    "records": 500,
+    "short_withheld.amplitude.stated": 500,
+    "short_withheld.amplitude.stated.miss": 26,
+    "short_withheld.phase.stated": 500,
+    "short_withheld.phase.stated.miss": 27
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {}
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "1/2",
+   "neighbour_ratio": 10.0,
+   "index": 18,
+   "judged_G1": true,
+   "amplitude": 0.45868025812629665,
+   "target_sd": 0.05733503226578708,
+   "design_anisotropy": 0.00192262021651457,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 0.0019226202164950301,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 500,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 20,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.withheld": 500,
+    "r2.phase.withheld": 500,
+    "r2.presence.withheld": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 1
+    },
+    "r2": {
+     "OVERLAPPING_COMPONENTS": 500,
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "1",
+   "neighbour_ratio": 10.0,
+   "index": 19,
+   "judged_G1": true,
+   "amplitude": 0.35372245729418794,
+   "target_sd": 0.04421530716177349,
+   "design_anisotropy": 0.0019114136549467364,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 0.001911413654954952,
+   "counts": {
+    "G3_violations": 0,
+    "QA.extra_phase_claims": 500,
+    "QA.extra_phase_claims.miss": 20,
+    "aniso1e-2.phase.stated": 500,
+    "aniso1e-2.phase.stated.miss": 20,
+    "detected": 500,
+    "hann3.amplitude.stated": 500,
+    "hann3.amplitude.stated.miss": 32,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 32,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.stated": 500,
+    "r2.amplitude.stated.miss": 32,
+    "r2.amplitude.stated.no_model_qualifier": 500,
+    "r2.amplitude.stated.no_model_qualifier.miss": 32,
+    "r2.phase.withheld": 500,
+    "r2.presence.permitted": 500,
+    "records": 500,
+    "short_withheld.amplitude.stated": 500,
+    "short_withheld.amplitude.stated.miss": 32,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "PHASE_COVERAGE_NOT_SHOWN": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "3/2",
+   "neighbour_ratio": 10.0,
+   "index": 20,
+   "judged_G1": true,
+   "amplitude": 0.3618946205811903,
+   "target_sd": 0.04523682757264879,
+   "design_anisotropy": 0.0011172377965555924,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 0.0011172377965649183,
+   "counts": {
+    "G3_violations": 0,
+    "QA.extra_phase_claims": 497,
+    "QA.extra_phase_claims.miss": 23,
+    "aniso1e-2.phase.stated": 497,
+    "aniso1e-2.phase.stated.miss": 23,
+    "aniso1e-2.phase.withheld": 3,
+    "detected": 500,
+    "hann3.amplitude.stated": 500,
+    "hann3.amplitude.stated.miss": 18,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 18,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.stated": 500,
+    "r2.amplitude.stated.miss": 18,
+    "r2.amplitude.stated.model_incomplete": 1,
+    "r2.amplitude.stated.model_incomplete.miss": 0,
+    "r2.amplitude.stated.no_model_qualifier": 499,
+    "r2.amplitude.stated.no_model_qualifier.miss": 18,
+    "r2.phase.withheld": 500,
+    "r2.presence.permitted": 500,
+    "records": 500,
+    "short_withheld.amplitude.stated": 500,
+    "short_withheld.amplitude.stated.miss": 18,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 1
+    },
+    "r2": {
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "PHASE_LOW_SNR": 3,
+     "UNMODELLED_CONTENT": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_ratio": 10.0,
+   "index": 21,
+   "judged_G1": true,
+   "amplitude": 0.3565839449559346,
+   "target_sd": 0.044572993119491824,
+   "design_anisotropy": 0.0014500350032449205,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 0.0014500350032535803,
+   "counts": {
+    "G3_violations": 0,
+    "QA.extra_phase_claims": 496,
+    "QA.extra_phase_claims.miss": 22,
+    "aniso1e-2.phase.stated": 496,
+    "aniso1e-2.phase.stated.miss": 22,
+    "aniso1e-2.phase.withheld": 4,
+    "detected": 500,
+    "hann3.amplitude.stated": 499,
+    "hann3.amplitude.stated.miss": 23,
+    "hann3.amplitude.withheld": 1,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 499,
+    "r1.amplitude.stated.miss": 23,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 499,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.stated": 499,
+    "r2.amplitude.stated.miss": 23,
+    "r2.amplitude.stated.no_model_qualifier": 499,
+    "r2.amplitude.stated.no_model_qualifier.miss": 23,
+    "r2.amplitude.withheld": 1,
+    "r2.phase.withheld": 500,
+    "r2.presence.permitted": 499,
+    "r2.presence.withheld": 1,
+    "records": 500,
+    "short_withheld.amplitude.stated": 499,
+    "short_withheld.amplitude.stated.miss": 23,
+    "short_withheld.amplitude.withheld": 1,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "PHASE_LOW_SNR": 3
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "1",
+   "neighbour_ratio": 10.0,
+   "index": 22,
+   "judged_G1": true,
+   "amplitude": 0.44095856500519254,
+   "target_sd": 0.05511982062564907,
+   "design_anisotropy": 1.1938622912488484e-07,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 1.193862320114647e-07,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 500,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 19,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.withheld": 500,
+    "r2.phase.withheld": 500,
+    "r2.presence.withheld": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "OVERLAPPING_COMPONENTS": 500,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "3/2",
+   "neighbour_ratio": 10.0,
+   "index": 23,
+   "judged_G1": true,
+   "amplitude": 0.42229342594872443,
+   "target_sd": 0.052786678243590554,
+   "design_anisotropy": 5.3194838534054156e-08,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 5.3194841642678625e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 500,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 19,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.withheld": 500,
+    "r2.phase.withheld": 500,
+    "r2.presence.withheld": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 1
+    },
+    "r2": {
+     "OVERLAPPING_COMPONENTS": 500,
+     "PHASE_LOW_SNR": 3,
+     "UNMODELLED_CONTENT": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "2",
+   "neighbour_ratio": 10.0,
+   "index": 24,
+   "judged_G1": true,
+   "amplitude": 0.43301270777215173,
+   "target_sd": 0.054126588471518966,
+   "design_anisotropy": 5.4316490638584014e-08,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 5.431649263698546e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.stated": 500,
+    "aniso1e-2.phase.stated.miss": 28,
+    "detected": 500,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 28,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.stated": 500,
+    "r2.amplitude.stated.miss": 28,
+    "r2.amplitude.stated.model_incomplete": 2,
+    "r2.amplitude.stated.model_incomplete.miss": 0,
+    "r2.amplitude.stated.no_model_qualifier": 498,
+    "r2.amplitude.stated.no_model_qualifier.miss": 28,
+    "r2.phase.stated": 500,
+    "r2.phase.stated.miss": 28,
+    "r2.presence.permitted": 500,
+    "records": 500,
+    "short_withheld.amplitude.stated": 500,
+    "short_withheld.amplitude.stated.miss": 28,
+    "short_withheld.phase.stated": 500,
+    "short_withheld.phase.stated.miss": 28
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 2
+    },
+    "r2": {
+     "UNMODELLED_CONTENT": 2
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_ratio": 10.0,
+   "index": 25,
+   "judged_G1": true,
+   "amplitude": 0.4338476091907219,
+   "target_sd": 0.05423095114884024,
+   "design_anisotropy": 5.1567370595861917e-08,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 5.1567372372218756e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.stated": 497,
+    "aniso1e-2.phase.stated.miss": 17,
+    "aniso1e-2.phase.withheld": 3,
+    "detected": 500,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 32,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.stated": 500,
+    "r2.amplitude.stated.miss": 32,
+    "r2.amplitude.stated.model_incomplete": 1,
+    "r2.amplitude.stated.model_incomplete.miss": 0,
+    "r2.amplitude.stated.no_model_qualifier": 499,
+    "r2.amplitude.stated.no_model_qualifier.miss": 32,
+    "r2.phase.stated": 497,
+    "r2.phase.stated.miss": 17,
+    "r2.phase.withheld": 3,
+    "r2.presence.permitted": 500,
+    "records": 500,
+    "short_withheld.amplitude.stated": 500,
+    "short_withheld.amplitude.stated.miss": 32,
+    "short_withheld.phase.stated": 497,
+    "short_withheld.phase.stated.miss": 17,
+    "short_withheld.phase.withheld": 3
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 1
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 3,
+     "UNMODELLED_CONTENT": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "3",
+   "neighbour_ratio": 10.0,
+   "index": 26,
+   "judged_G1": true,
+   "amplitude": 0.4330127069468885,
+   "target_sd": 0.05412658836836106,
+   "design_anisotropy": 4.6693034994049754e-08,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 4.669303654836199e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.stated": 499,
+    "aniso1e-2.phase.stated.miss": 33,
+    "aniso1e-2.phase.withheld": 1,
+    "detected": 500,
+    "hann3.amplitude.stated": 500,
+    "hann3.amplitude.stated.miss": 21,
+    "hann3.phase.stated": 499,
+    "hann3.phase.stated.miss": 33,
+    "hann3.phase.withheld": 1,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 21,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.stated": 500,
+    "r2.amplitude.stated.miss": 21,
+    "r2.amplitude.stated.no_model_qualifier": 500,
+    "r2.amplitude.stated.no_model_qualifier.miss": 21,
+    "r2.phase.stated": 499,
+    "r2.phase.stated.miss": 33,
+    "r2.phase.withheld": 1,
+    "r2.presence.permitted": 500,
+    "records": 500,
+    "short_withheld.amplitude.stated": 500,
+    "short_withheld.amplitude.stated.miss": 21,
+    "short_withheld.phase.stated": 499,
+    "short_withheld.phase.stated.miss": 33,
+    "short_withheld.phase.withheld": 1
+   },
+   "conditions": {
+    "r1": {},
+    "r2": {
+     "PHASE_LOW_SNR": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "M",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "4",
+   "neighbour_ratio": 10.0,
+   "index": 27,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688854,
+   "target_sd": 0.05412658836836107,
+   "design_anisotropy": 4.669303477200515e-08,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 4.669303677040659e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.stated": 496,
+    "aniso1e-2.phase.stated.miss": 34,
+    "aniso1e-2.phase.withheld": 4,
+    "detected": 500,
+    "hann3.amplitude.stated": 499,
+    "hann3.amplitude.stated.miss": 27,
+    "hann3.amplitude.withheld": 1,
+    "hann3.phase.stated": 496,
+    "hann3.phase.stated.miss": 34,
+    "hann3.phase.withheld": 4,
+    "r1.amplitude.stated": 499,
+    "r1.amplitude.stated.miss": 27,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 499,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.stated": 499,
+    "r2.amplitude.stated.miss": 27,
+    "r2.amplitude.stated.no_model_qualifier": 499,
+    "r2.amplitude.stated.no_model_qualifier.miss": 27,
+    "r2.amplitude.withheld": 1,
+    "r2.phase.stated": 496,
+    "r2.phase.stated.miss": 34,
+    "r2.phase.withheld": 4,
+    "r2.presence.permitted": 499,
+    "r2.presence.withheld": 1,
+    "records": 500,
+    "short_withheld.amplitude.stated": 499,
+    "short_withheld.amplitude.stated.miss": 27,
+    "short_withheld.amplitude.withheld": 1,
+    "short_withheld.phase.stated": 496,
+    "short_withheld.phase.stated.miss": 34,
+    "short_withheld.phase.withheld": 4
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_LOW_SNR": 3
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 28,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 1.0247474517775415,
+   "gate_anisotropy_first_record": 0.0019114101950736817,
+   "counts": {
+    "G3_violations": 0,
+    "QA.extra_phase_claims": 457,
+    "QA.extra_phase_claims.miss": 60,
+    "aniso1e-2.phase.stated": 457,
+    "aniso1e-2.phase.stated.miss": 60,
+    "aniso1e-2.phase.withheld": 43,
+    "detected": 500,
+    "hann3.amplitude.stated": 465,
+    "hann3.amplitude.stated.miss": 46,
+    "hann3.amplitude.withheld": 35,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 52,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.stated": 465,
+    "r2.amplitude.stated.miss": 46,
+    "r2.amplitude.stated.model_incomplete": 4,
+    "r2.amplitude.stated.model_incomplete.miss": 0,
+    "r2.amplitude.stated.no_model_qualifier": 461,
+    "r2.amplitude.stated.no_model_qualifier.miss": 46,
+    "r2.amplitude.withheld": 35,
+    "r2.phase.withheld": 500,
+    "r2.presence.permitted": 465,
+    "r2.presence.withheld": 35,
+    "records": 500,
+    "short_withheld.amplitude.stated": 465,
+    "short_withheld.amplitude.stated.miss": 46,
+    "short_withheld.amplitude.withheld": 35,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 4
+    },
+    "r2": {
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "PHASE_LOW_SNR": 11,
+     "UNMODELLED_CONTENT": 4,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 35
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 29,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 10.247474517775414,
+   "gate_anisotropy_first_record": 0.0019114101950739038,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 464,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "non_detected_lines_all": 36,
+    "r1.amplitude.stated": 466,
+    "r1.amplitude.stated.miss": 381,
+    "r1.amplitude.withheld": 34,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.withheld": 500,
+    "r2.phase.withheld": 500,
+    "r2.presence.withheld": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 34,
+     "UNMODELLED_CONTENT": 500
+    },
+    "r2": {
+     "LOW_SNR": 34,
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "PHASE_LOW_SNR": 92,
+     "UNMODELLED_CONTENT": 500,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 464,
+     "withheld": 36
+    },
+    "r2": {
+     "not_applicable": 464,
+     "withheld": 36
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 40.0,
+   "neighbour_ratio": 100.0,
+   "index": 30,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 102.47474517775414,
+   "gate_anisotropy_first_record": 0.0019114101950734597,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 500,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 498,
+    "r1.amplitude.stated.miss": 498,
+    "r1.amplitude.withheld": 2,
+    "r1.presence.permitted": 498,
+    "r1.presence.withheld": 2,
+    "r2.amplitude.withheld": 500,
+    "r2.phase.withheld": 500,
+    "r2.presence.withheld": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "UNMODELLED_CONTENT": 500
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "UNMODELLED_CONTENT": 500,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "13/2",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 31,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 0.39846018890412316,
+   "gate_anisotropy_first_record": 0.0019114101950734597,
+   "counts": {
+    "G3_violations": 0,
+    "QA.extra_phase_claims": 443,
+    "QA.extra_phase_claims.miss": 26,
+    "aniso1e-2.phase.stated": 443,
+    "aniso1e-2.phase.stated.miss": 26,
+    "aniso1e-2.phase.withheld": 57,
+    "detected": 500,
+    "hann3.amplitude.stated": 445,
+    "hann3.amplitude.stated.miss": 29,
+    "hann3.amplitude.withheld": 55,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 32,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.stated": 445,
+    "r2.amplitude.stated.miss": 29,
+    "r2.amplitude.stated.model_incomplete": 12,
+    "r2.amplitude.stated.model_incomplete.miss": 0,
+    "r2.amplitude.stated.no_model_qualifier": 433,
+    "r2.amplitude.stated.no_model_qualifier.miss": 29,
+    "r2.amplitude.withheld": 55,
+    "r2.phase.withheld": 500,
+    "r2.presence.permitted": 445,
+    "r2.presence.withheld": 55,
+    "records": 500,
+    "short_withheld.amplitude.stated": 445,
+    "short_withheld.amplitude.stated.miss": 29,
+    "short_withheld.amplitude.withheld": 55,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 14
+    },
+    "r2": {
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "PHASE_LOW_SNR": 3,
+     "UNMODELLED_CONTENT": 14,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 55
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "13/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 32,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 3.984601889041232,
+   "gate_anisotropy_first_record": 0.0019114101950736817,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 495,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "non_detected_lines_all": 5,
+    "r1.amplitude.stated": 496,
+    "r1.amplitude.stated.miss": 333,
+    "r1.amplitude.withheld": 4,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.withheld": 500,
+    "r2.phase.withheld": 500,
+    "r2.presence.withheld": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 4,
+     "UNMODELLED_CONTENT": 500
+    },
+    "r2": {
+     "LOW_SNR": 4,
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "PHASE_LOW_SNR": 113,
+     "UNMODELLED_CONTENT": 500,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 495,
+     "withheld": 5
+    },
+    "r2": {
+     "not_applicable": 495,
+     "withheld": 5
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "13/2",
+   "neighbour_db": 40.0,
+   "neighbour_ratio": 100.0,
+   "index": 33,
+   "judged_G1": true,
+   "amplitude": 0.35372229663563987,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": 39.84601889041232,
+   "gate_anisotropy_first_record": 0.0019114101950732376,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 500,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 497,
+    "r1.amplitude.stated.miss": 497,
+    "r1.amplitude.withheld": 3,
+    "r1.presence.permitted": 497,
+    "r1.presence.withheld": 3,
+    "r2.amplitude.withheld": 500,
+    "r2.phase.withheld": 500,
+    "r2.presence.withheld": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 3,
+     "UNMODELLED_CONTENT": 500
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 3,
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "UNMODELLED_CONTENT": 500,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 34,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 0.194017542201978,
+   "gate_anisotropy_first_record": 4.669303654836199e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.stated": 313,
+    "aniso1e-2.phase.stated.miss": 18,
+    "aniso1e-2.phase.withheld": 187,
+    "detected": 500,
+    "hann3.amplitude.stated": 315,
+    "hann3.amplitude.stated.miss": 16,
+    "hann3.amplitude.withheld": 185,
+    "hann3.phase.stated": 313,
+    "hann3.phase.stated.miss": 18,
+    "hann3.phase.withheld": 187,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 25,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.stated": 315,
+    "r2.amplitude.stated.miss": 16,
+    "r2.amplitude.stated.model_incomplete": 16,
+    "r2.amplitude.stated.model_incomplete.miss": 0,
+    "r2.amplitude.stated.no_model_qualifier": 299,
+    "r2.amplitude.stated.no_model_qualifier.miss": 16,
+    "r2.amplitude.withheld": 185,
+    "r2.phase.stated": 313,
+    "r2.phase.stated.miss": 18,
+    "r2.phase.withheld": 187,
+    "r2.presence.permitted": 315,
+    "r2.presence.withheld": 185,
+    "records": 500,
+    "short_withheld.amplitude.stated": 315,
+    "short_withheld.amplitude.stated.miss": 16,
+    "short_withheld.amplitude.withheld": 185,
+    "short_withheld.phase.stated": 313,
+    "short_withheld.phase.stated.miss": 18,
+    "short_withheld.phase.withheld": 187
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 34
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 3,
+     "UNMODELLED_CONTENT": 34,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 185
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 35,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 1.94017542201978,
+   "gate_anisotropy_first_record": 4.669303677040659e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 500,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 499,
+    "r1.amplitude.stated.miss": 146,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 499,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.withheld": 500,
+    "r2.phase.withheld": 500,
+    "r2.presence.withheld": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 500
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "PHASE_LOW_SNR": 32,
+     "UNMODELLED_CONTENT": 500,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 40.0,
+   "neighbour_ratio": 100.0,
+   "index": 36,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 19.401754220197798,
+   "gate_anisotropy_first_record": 4.669303654836199e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 500,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 497,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.withheld": 500,
+    "r2.phase.withheld": 500,
+    "r2.presence.withheld": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 500
+    },
+    "r2": {
+     "UNMODELLED_CONTENT": 500,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "13/2",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 37,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 0.009497440182105254,
+   "gate_anisotropy_first_record": 4.669303654836199e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.stated": 321,
+    "aniso1e-2.phase.stated.miss": 17,
+    "aniso1e-2.phase.withheld": 179,
+    "detected": 500,
+    "hann3.amplitude.stated": 324,
+    "hann3.amplitude.stated.miss": 11,
+    "hann3.amplitude.withheld": 176,
+    "hann3.phase.stated": 321,
+    "hann3.phase.stated.miss": 17,
+    "hann3.phase.withheld": 179,
+    "r1.amplitude.stated": 498,
+    "r1.amplitude.stated.miss": 17,
+    "r1.amplitude.withheld": 2,
+    "r1.presence.permitted": 498,
+    "r1.presence.withheld": 2,
+    "r2.amplitude.stated": 324,
+    "r2.amplitude.stated.miss": 11,
+    "r2.amplitude.stated.model_incomplete": 21,
+    "r2.amplitude.stated.model_incomplete.miss": 2,
+    "r2.amplitude.stated.no_model_qualifier": 303,
+    "r2.amplitude.stated.no_model_qualifier.miss": 9,
+    "r2.amplitude.withheld": 176,
+    "r2.phase.stated": 321,
+    "r2.phase.stated.miss": 17,
+    "r2.phase.withheld": 179,
+    "r2.presence.permitted": 324,
+    "r2.presence.withheld": 176,
+    "records": 500,
+    "short_withheld.amplitude.stated": 324,
+    "short_withheld.amplitude.stated.miss": 11,
+    "short_withheld.amplitude.withheld": 176,
+    "short_withheld.phase.stated": 321,
+    "short_withheld.phase.stated.miss": 17,
+    "short_withheld.phase.withheld": 179
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "UNMODELLED_CONTENT": 41
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "PHASE_LOW_SNR": 4,
+     "UNMODELLED_CONTENT": 41,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 175
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "13/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 38,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 0.09497440182105253,
+   "gate_anisotropy_first_record": 4.669303677040659e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 500,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 25,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.withheld": 500,
+    "r2.phase.withheld": 500,
+    "r2.presence.withheld": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 500
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 500,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "U",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "13/2",
+   "neighbour_db": 40.0,
+   "neighbour_ratio": 100.0,
+   "index": 39,
+   "judged_G1": true,
+   "amplitude": 0.43301270694688826,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": 0.9497440182105253,
+   "gate_anisotropy_first_record": 4.669303677040659e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 500,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 62,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.withheld": 500,
+    "r2.phase.withheld": 500,
+    "r2.presence.withheld": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 500
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 9,
+     "UNMODELLED_CONTENT": 500,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "U",
+   "n": 256,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 40,
+   "judged_G1": true,
+   "amplitude": 0.708927620864454,
+   "target_sd": 0.08861595260805676,
+   "design_anisotropy": 0.0103134864981409,
+   "bias_sd_worst_phase": 1.0323239936242448,
+   "gate_anisotropy_first_record": 0.01031348649814201,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 500,
+    "hann3.amplitude.conditional": 499,
+    "hann3.amplitude.conditional.miss": 52,
+    "hann3.amplitude.withheld": 1,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 499,
+    "r1.amplitude.stated.miss": 52,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 499,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.conditional": 499,
+    "r2.amplitude.conditional.miss": 52,
+    "r2.amplitude.withheld": 1,
+    "r2.phase.withheld": 500,
+    "r2.presence.conditional": 499,
+    "r2.presence.withheld": 1,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "UNMODELLED_CONTENT": 127
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 500,
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "PHASE_LOW_SNR": 7,
+     "UNMODELLED_CONTENT": 127
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "U",
+   "n": 256,
+   "weighting": "rectangular",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 41,
+   "judged_G1": true,
+   "amplitude": 0.708927620864454,
+   "target_sd": 0.08861595260805676,
+   "design_anisotropy": 0.0103134864981409,
+   "bias_sd_worst_phase": 10.323239936242448,
+   "gate_anisotropy_first_record": 0.010313486498142677,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 470,
+    "hann3.amplitude.conditional": 470,
+    "hann3.amplitude.conditional.miss": 376,
+    "hann3.amplitude.withheld": 30,
+    "hann3.phase.withheld": 500,
+    "non_detected_lines_all": 30,
+    "r1.amplitude.stated": 470,
+    "r1.amplitude.stated.miss": 376,
+    "r1.amplitude.withheld": 30,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.conditional": 470,
+    "r2.amplitude.conditional.miss": 376,
+    "r2.amplitude.withheld": 30,
+    "r2.phase.withheld": 500,
+    "r2.presence.conditional": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 30,
+     "UNMODELLED_CONTENT": 500
+    },
+    "r2": {
+     "LOW_SNR": 30,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 500,
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "PHASE_LOW_SNR": 78,
+     "UNMODELLED_CONTENT": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 470,
+     "withheld": 30
+    },
+    "r2": {
+     "not_applicable": 470,
+     "withheld": 30
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "U",
+   "n": 256,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 0.0,
+   "neighbour_ratio": 1.0,
+   "index": 42,
+   "judged_G1": true,
+   "amplitude": 0.8660262734010751,
+   "target_sd": 0.10825328417513438,
+   "design_anisotropy": 4.016591229172306e-06,
+   "bias_sd_worst_phase": 0.1940187712193979,
+   "gate_anisotropy_first_record": 4.016591227840038e-06,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.conditional": 498,
+    "aniso1e-2.phase.conditional.miss": 35,
+    "aniso1e-2.phase.withheld": 2,
+    "detected": 500,
+    "hann3.amplitude.conditional": 500,
+    "hann3.amplitude.conditional.miss": 17,
+    "hann3.phase.conditional": 498,
+    "hann3.phase.conditional.miss": 35,
+    "hann3.phase.withheld": 2,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 17,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.conditional": 500,
+    "r2.amplitude.conditional.miss": 17,
+    "r2.phase.conditional": 498,
+    "r2.phase.conditional.miss": 35,
+    "r2.phase.withheld": 2,
+    "r2.presence.conditional": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 341
+    },
+    "r2": {
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 500,
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 341
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "U",
+   "n": 256,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_db": 20.0,
+   "neighbour_ratio": 10.0,
+   "index": 43,
+   "judged_G1": true,
+   "amplitude": 0.8660262734010751,
+   "target_sd": 0.10825328417513438,
+   "design_anisotropy": 4.016591229172306e-06,
+   "bias_sd_worst_phase": 1.940187712193979,
+   "gate_anisotropy_first_record": 4.016591227840038e-06,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.conditional": 471,
+    "aniso1e-2.phase.conditional.miss": 135,
+    "aniso1e-2.phase.withheld": 29,
+    "detected": 499,
+    "hann3.amplitude.conditional": 499,
+    "hann3.amplitude.conditional.miss": 138,
+    "hann3.amplitude.withheld": 1,
+    "hann3.phase.conditional": 471,
+    "hann3.phase.conditional.miss": 135,
+    "hann3.phase.withheld": 29,
+    "non_detected_lines_all": 1,
+    "r1.amplitude.stated": 499,
+    "r1.amplitude.stated.miss": 138,
+    "r1.amplitude.withheld": 1,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.conditional": 499,
+    "r2.amplitude.conditional.miss": 138,
+    "r2.amplitude.withheld": 1,
+    "r2.phase.conditional": 471,
+    "r2.phase.conditional.miss": 135,
+    "r2.phase.withheld": 29,
+    "r2.presence.conditional": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 1,
+     "UNMODELLED_CONTENT": 500
+    },
+    "r2": {
+     "LOW_SNR": 1,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 500,
+     "PHASE_LOW_SNR": 29,
+     "UNMODELLED_CONTENT": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 499,
+     "withheld": 1
+    },
+    "r2": {
+     "not_applicable": 499,
+     "withheld": 1
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "Z",
+   "n": 256,
+   "weighting": "rectangular",
+   "rho": 0.0,
+   "index": 44,
+   "judged_G1": false,
+   "amplitude": 0.0,
+   "target_sd": 0.08861595260805676,
+   "design_anisotropy": 0.0103134864981409,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 0.01031348649814201,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 5,
+    "hann3.amplitude.conditional": 6,
+    "hann3.amplitude.conditional.miss": 6,
+    "hann3.amplitude.withheld": 494,
+    "hann3.phase.withheld": 500,
+    "non_detected_lines_all": 495,
+    "r1.amplitude.stated": 6,
+    "r1.amplitude.stated.miss": 6,
+    "r1.amplitude.withheld": 494,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.conditional": 6,
+    "r2.amplitude.conditional.miss": 6,
+    "r2.amplitude.withheld": 494,
+    "r2.phase.withheld": 500,
+    "r2.presence.conditional": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 494,
+     "UNMODELLED_CONTENT": 2
+    },
+    "r2": {
+     "LOW_SNR": 494,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 500,
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "PHASE_LOW_SNR": 500,
+     "UNMODELLED_CONTENT": 2
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 5,
+     "permitted": 493,
+     "withheld": 2
+    },
+    "r2": {
+     "conditional": 493,
+     "not_applicable": 5,
+     "withheld": 2
+    }
+   },
+   "mean_detection_limit": 0.370456771467786,
+   "mean_detection_limit_over_sd": 4.180474966017631
+  },
+  {
+   "population": "Z",
+   "n": 256,
+   "weighting": "hann",
+   "rho": 0.0,
+   "index": 45,
+   "judged_G1": false,
+   "amplitude": 0.0,
+   "target_sd": 0.10825328417513438,
+   "design_anisotropy": 4.016591229172306e-06,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 4.016591228062083e-06,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 4,
+    "hann3.amplitude.conditional": 5,
+    "hann3.amplitude.conditional.miss": 5,
+    "hann3.amplitude.withheld": 495,
+    "hann3.phase.withheld": 500,
+    "non_detected_lines_all": 496,
+    "r1.amplitude.stated": 5,
+    "r1.amplitude.stated.miss": 5,
+    "r1.amplitude.withheld": 495,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.conditional": 5,
+    "r2.amplitude.conditional.miss": 5,
+    "r2.amplitude.withheld": 495,
+    "r2.phase.withheld": 500,
+    "r2.presence.conditional": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 495
+    },
+    "r2": {
+     "LOW_SNR": 495,
+     "NEIGHBOUR_CHECK_NOT_ASSESSED": 500,
+     "PHASE_LOW_SNR": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 4,
+     "permitted": 496
+    },
+    "r2": {
+     "conditional": 496,
+     "not_applicable": 4
+    }
+   },
+   "mean_detection_limit": 0.4527734263686788,
+   "mean_detection_limit_over_sd": 4.182537553652161
+  },
+  {
+   "population": "Z",
+   "n": 1024,
+   "weighting": "rectangular",
+   "rho": 0.0,
+   "index": 46,
+   "judged_G1": false,
+   "amplitude": 0.0,
+   "target_sd": 0.04421528707945498,
+   "design_anisotropy": 0.001911410195065244,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 0.0019114101950739038,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 1,
+    "hann3.amplitude.stated": 1,
+    "hann3.amplitude.stated.miss": 1,
+    "hann3.amplitude.withheld": 499,
+    "hann3.phase.withheld": 500,
+    "non_detected_lines_all": 499,
+    "r1.amplitude.stated": 1,
+    "r1.amplitude.stated.miss": 1,
+    "r1.amplitude.withheld": 499,
+    "r1.presence.permitted": 499,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.stated": 1,
+    "r2.amplitude.stated.miss": 1,
+    "r2.amplitude.stated.no_model_qualifier": 1,
+    "r2.amplitude.stated.no_model_qualifier.miss": 1,
+    "r2.amplitude.withheld": 499,
+    "r2.phase.withheld": 500,
+    "r2.presence.permitted": 498,
+    "r2.presence.withheld": 2,
+    "records": 500,
+    "short_withheld.amplitude.stated": 1,
+    "short_withheld.amplitude.stated.miss": 1,
+    "short_withheld.amplitude.withheld": 499,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 499
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 499,
+     "PHASE_COVERAGE_NOT_SHOWN": 500,
+     "PHASE_LOW_SNR": 500,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 1,
+     "permitted": 498,
+     "withheld": 1
+    },
+    "r2": {
+     "not_applicable": 1,
+     "permitted": 497,
+     "withheld": 2
+    }
+   },
+   "mean_detection_limit": 0.18467637188553268,
+   "mean_detection_limit_over_sd": 4.176753880477328
+  },
+  {
+   "population": "Z",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 0.0,
+   "index": 47,
+   "judged_G1": false,
+   "amplitude": 0.0,
+   "target_sd": 0.05412658836836103,
+   "design_anisotropy": 4.669303432791594e-08,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 4.669303654836199e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 7,
+    "hann3.amplitude.stated": 7,
+    "hann3.amplitude.stated.miss": 7,
+    "hann3.amplitude.withheld": 493,
+    "hann3.phase.withheld": 500,
+    "non_detected_lines_all": 493,
+    "r1.amplitude.stated": 7,
+    "r1.amplitude.stated.miss": 7,
+    "r1.amplitude.withheld": 493,
+    "r1.presence.permitted": 498,
+    "r1.presence.withheld": 2,
+    "r2.amplitude.stated": 7,
+    "r2.amplitude.stated.miss": 7,
+    "r2.amplitude.stated.no_model_qualifier": 7,
+    "r2.amplitude.stated.no_model_qualifier.miss": 7,
+    "r2.amplitude.withheld": 493,
+    "r2.phase.withheld": 500,
+    "r2.presence.permitted": 498,
+    "r2.presence.withheld": 2,
+    "records": 500,
+    "short_withheld.amplitude.stated": 7,
+    "short_withheld.amplitude.stated.miss": 7,
+    "short_withheld.amplitude.withheld": 493,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "LOW_SNR": 493
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 2,
+     "LOW_SNR": 493,
+     "PHASE_LOW_SNR": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 7,
+     "permitted": 491,
+     "withheld": 2
+    },
+    "r2": {
+     "not_applicable": 7,
+     "permitted": 491,
+     "withheld": 2
+    }
+   },
+   "mean_detection_limit": 0.22616179349737062,
+   "mean_detection_limit_over_sd": 4.178386266620315
+  },
+  {
+   "population": "Z",
+   "n": 4096,
+   "weighting": "rectangular",
+   "rho": 0.0,
+   "index": 48,
+   "judged_G1": false,
+   "amplitude": 0.0,
+   "target_sd": 0.02209754035732695,
+   "design_anisotropy": 8.208319976787948e-05,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 8.208319977853762e-05,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 6,
+    "hann3.amplitude.stated": 6,
+    "hann3.amplitude.stated.miss": 6,
+    "hann3.amplitude.withheld": 494,
+    "hann3.phase.withheld": 500,
+    "non_detected_lines_all": 494,
+    "r1.amplitude.stated": 6,
+    "r1.amplitude.stated.miss": 6,
+    "r1.amplitude.withheld": 494,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.stated": 6,
+    "r2.amplitude.stated.miss": 6,
+    "r2.amplitude.stated.no_model_qualifier": 6,
+    "r2.amplitude.stated.no_model_qualifier.miss": 6,
+    "r2.amplitude.withheld": 494,
+    "r2.phase.withheld": 500,
+    "r2.presence.permitted": 500,
+    "records": 500,
+    "short_withheld.amplitude.stated": 6,
+    "short_withheld.amplitude.stated.miss": 6,
+    "short_withheld.amplitude.withheld": 494,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "LOW_SNR": 494
+    },
+    "r2": {
+     "LOW_SNR": 494,
+     "PHASE_LOW_SNR": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 6,
+     "permitted": 494
+    },
+    "r2": {
+     "not_applicable": 6,
+     "permitted": 494
+    }
+   },
+   "mean_detection_limit": 0.09236366585780248,
+   "mean_detection_limit_over_sd": 4.179816593351177
+  },
+  {
+   "population": "Z",
+   "n": 4096,
+   "weighting": "hann",
+   "rho": 0.0,
+   "index": 49,
+   "judged_G1": false,
+   "amplitude": 0.0,
+   "target_sd": 0.02706329386911246,
+   "design_anisotropy": 1.2544076888332256e-10,
+   "bias_sd_worst_phase": null,
+   "gate_anisotropy_first_record": 1.2543277527754526e-10,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 7,
+    "hann3.amplitude.stated": 9,
+    "hann3.amplitude.stated.miss": 9,
+    "hann3.amplitude.withheld": 491,
+    "hann3.phase.withheld": 500,
+    "non_detected_lines_all": 493,
+    "r1.amplitude.stated": 9,
+    "r1.amplitude.stated.miss": 9,
+    "r1.amplitude.withheld": 491,
+    "r1.presence.permitted": 499,
+    "r1.presence.withheld": 1,
+    "r2.amplitude.stated": 9,
+    "r2.amplitude.stated.miss": 9,
+    "r2.amplitude.stated.no_model_qualifier": 9,
+    "r2.amplitude.stated.no_model_qualifier.miss": 9,
+    "r2.amplitude.withheld": 491,
+    "r2.phase.withheld": 500,
+    "r2.presence.permitted": 499,
+    "r2.presence.withheld": 1,
+    "records": 500,
+    "short_withheld.amplitude.stated": 9,
+    "short_withheld.amplitude.stated.miss": 9,
+    "short_withheld.amplitude.withheld": 491,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 491,
+     "UNMODELLED_CONTENT": 1
+    },
+    "r2": {
+     "COLOURED_NOISE_AT_LINE": 1,
+     "LOW_SNR": 491,
+     "PHASE_LOW_SNR": 500,
+     "UNMODELLED_CONTENT": 1
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 7,
+     "permitted": 491,
+     "withheld": 2
+    },
+    "r2": {
+     "not_applicable": 7,
+     "permitted": 491,
+     "withheld": 2
+    }
+   },
+   "mean_detection_limit": 0.11313750759329774,
+   "mean_detection_limit_over_sd": 4.180478109592655
+  },
+  {
+   "population": "E",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "2",
+   "neighbour_ratio": 100.0,
+   "model_frequency_error_bins": "1/100",
+   "index": 50,
+   "judged_G1": false,
+   "amplitude": 0.43313007077161925,
+   "target_sd": 0.054141258846452406,
+   "design_anisotropy": 5.46142262525251e-08,
+   "bias_sd_worst_phase": 1.3089042125622472,
+   "gate_anisotropy_first_record": 5.461423024932799e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 500,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 86,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.withheld": 500,
+    "r2.phase.withheld": 500,
+    "r2.presence.withheld": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 487
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 19,
+     "UNMODELLED_CONTENT": 487,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "E",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "5/2",
+   "neighbour_ratio": 100.0,
+   "model_frequency_error_bins": "1/100",
+   "index": 51,
+   "judged_G1": false,
+   "amplitude": 0.43381499741054863,
+   "target_sd": 0.05422687467631858,
+   "design_anisotropy": 5.12924061002451e-08,
+   "bias_sd_worst_phase": 0.27079944053100724,
+   "gate_anisotropy_first_record": 5.129240765455734e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 500,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 31,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.withheld": 500,
+    "r2.phase.withheld": 500,
+    "r2.presence.withheld": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 488
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 4,
+     "UNMODELLED_CONTENT": 488,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "E",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "3",
+   "neighbour_ratio": 100.0,
+   "model_frequency_error_bins": "1/100",
+   "index": 52,
+   "judged_G1": false,
+   "amplitude": 0.43301287540589317,
+   "target_sd": 0.054126609425736646,
+   "design_anisotropy": 4.67658356484435e-08,
+   "bias_sd_worst_phase": 0.32967349646025107,
+   "gate_anisotropy_first_record": 4.676583853502336e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 500,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 23,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.withheld": 500,
+    "r2.phase.withheld": 500,
+    "r2.presence.withheld": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 488
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 3,
+     "UNMODELLED_CONTENT": 488,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  },
+  {
+   "population": "E",
+   "n": 1024,
+   "weighting": "hann",
+   "rho": 8.0,
+   "d_bins": "4",
+   "neighbour_ratio": 100.0,
+   "model_frequency_error_bins": "1/100",
+   "index": 53,
+   "judged_G1": false,
+   "amplitude": 0.4330127286255871,
+   "target_sd": 0.05412659107819839,
+   "design_anisotropy": 4.671843623071936e-08,
+   "bias_sd_worst_phase": 0.13226435210551885,
+   "gate_anisotropy_first_record": 4.6718438673210017e-08,
+   "counts": {
+    "G3_violations": 0,
+    "aniso1e-2.phase.withheld": 500,
+    "detected": 500,
+    "hann3.amplitude.withheld": 500,
+    "hann3.phase.withheld": 500,
+    "r1.amplitude.stated": 500,
+    "r1.amplitude.stated.miss": 28,
+    "r1.presence.permitted": 500,
+    "r2.amplitude.withheld": 500,
+    "r2.phase.withheld": 500,
+    "r2.presence.withheld": 500,
+    "records": 500,
+    "short_withheld.amplitude.withheld": 500,
+    "short_withheld.phase.withheld": 500
+   },
+   "conditions": {
+    "r1": {
+     "UNMODELLED_CONTENT": 489
+    },
+    "r2": {
+     "PHASE_LOW_SNR": 2,
+     "UNMODELLED_CONTENT": 489,
+     "UNMODELLED_NEIGHBOUR_SUSPECTED": 500
+    }
+   },
+   "non_detection_status": {
+    "r1": {
+     "not_applicable": 500
+    },
+    "r2": {
+     "not_applicable": 500
+    }
+   },
+   "mean_detection_limit": null,
+   "mean_detection_limit_over_sd": null
+  }
+ ],
+ "provenance": {
+  "script": "scripts/m2_3/gate_revision_2_validation.py",
+  "script_sha256_lf": "6a0432e597853fb6561f3e0e11630c578f221ac5afd0b3c141a63c5fee2e8ee7",
+  "command": "python scripts/m2_3/gate_revision_2_validation.py",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Linux-x86_64",
+  "git_head": "58ccabb1c75029298cee312ed324e3bafb3d3c40",
+  "git_branch": "work/gate-r2-validation",
+  "worktree_clean": true,
+  "utc_finished": "2026-12-09T00:04:24+00:00",
+  "wall_time_s": 44.754
+ }
+}
