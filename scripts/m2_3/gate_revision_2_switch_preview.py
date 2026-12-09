@@ -7,8 +7,10 @@ default is restored). It lists the cases whose verdict changes and, for each, th
 with the gate conditions that revision 2 adds. The lab cases use their own committed fixture roots.
 
 Run: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python \
-     scripts/m2_3/gate_revision_2_switch_preview.py
-Output: results/research/m2_3/gate_revision_2_switch_preview.json (refuses to overwrite).
+     scripts/m2_3/gate_revision_2_switch_preview.py [--revision 3]
+Output: results/research/m2_3/gate_revision_2_switch_preview.json (refuses to overwrite). With ``--revision 3``
+(gate revision 2.1, docs/M2_3_GATE_REVISION_2_CORRECTION.md) the preview is made for that revision and written to
+gate_revision_2_1_switch_preview.json; without the option the script does what it did before (revision 2).
 """
 from __future__ import annotations
 
@@ -30,6 +32,13 @@ from dsp_lab.runner.framework import REGISTRY, run_case  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "results" / "research" / "m2_3" / "gate_revision_2_switch_preview.json"
 PREFIXES = ("LAB-ALIAS-", "LAB-OSC-", "LAB-NLA-")
+REVISION = 2
+if "--revision" in sys.argv[1:]:
+    REVISION = int(sys.argv[sys.argv.index("--revision") + 1])
+    if REVISION not in (2, 3):
+        raise SystemExit("--revision must be 2 or 3 (3 is gate revision 2.1)")
+if REVISION == 3:
+    OUT = OUT.with_name("gate_revision_2_1_switch_preview.json")
 
 
 def main() -> None:
@@ -43,7 +52,7 @@ def main() -> None:
     def spy(*a: Any, **k: Any) -> dict[str, Any]:
         k2 = dict(k)
         k2.pop("gate_revision", None)
-        r1, r2 = identify(*a, **k2, gate_revision=1), identify(*a, **k2, gate_revision=2)
+        r1, r2 = identify(*a, **k2, gate_revision=1), identify(*a, **k2, gate_revision=REVISION)
         for l1, l2 in zip(r1["lines"], r2["lines"]):
             if l1["status"] != l2["status"]:
                 changed.append({"observed_hz": l1["observed_hz"], "role": l1["role"],
@@ -58,8 +67,8 @@ def main() -> None:
     for mod, names in ((E, ("identify", "identify_sweep")),):
         old = {n: dict(getattr(mod, n).__kwdefaults__) for n in names}
     try:
-        E.identify.__kwdefaults__["gate_revision"] = 2
-        E.identify_sweep.__kwdefaults__["gate_revision"] = 2
+        E.identify.__kwdefaults__["gate_revision"] = REVISION
+        E.identify_sweep.__kwdefaults__["gate_revision"] = REVISION
         E.identify = spy                                       # the lab cases call E.identify by attribute
         for c in cases:
             changed.clear()
@@ -86,6 +95,7 @@ def main() -> None:
     def git(*a: str) -> str:
         return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=False).stdout.strip()
     payload = {"purpose": __doc__.splitlines()[0], "status": "descriptive; not an experiment; nothing judged",
+               **({} if REVISION == 2 else {"previewed_gate_revision": REVISION, "label": "2.1"}),
                "cases": len(rows), "cases_whose_verdict_changes": [r["case_id"] for r in diff], "rows": rows,
                "provenance": {"git_head": git("rev-parse", "HEAD"), "worktree_clean": git("status", "--porcelain") == "",
                               "python": sys.version.split()[0]}}

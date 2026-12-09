@@ -206,7 +206,7 @@ def test_frozen_copy_is_the_committed_source_apart_from_its_notice():
 
 def test_unknown_revision_is_refused():
     args, kw = fixtures()["saw"]
-    for bad in (0, 3, "2", True, None, 2.5):
+    for bad in (0, 4, "2", True, None, 2.5):          # 3 is revision 2.1 since round 10
         with pytest.raises(ValueError, match="gate revision"):
             E.identify(*args, **kw, gate_revision=bad)
         with pytest.raises(ValueError, match="gate revision"):

@@ -14,6 +14,9 @@ section 5, Round-6 and Round-8 decisions) the entry point uses gate revision 2 a
   * reports lines whose contributions are all declared images in an aggregate of their own (never as alias power,
     never under the mixed/edge wording);
   * reports the phase estimate next to the amplitude when the gate states the phase claim (no aggregate uses phase).
+With 3 (opt-in; "revision 2.1", docs/M2_3_GATE_REVISION_2_CORRECTION.md) everything is as with 2, on gate
+revision 2.1, and in addition a line whose amplitude claim is conditional on no unmodelled component (rectangular
+weighting, or a record too short for the residual check) is listed and never counted in an aggregate.
 """
 from __future__ import annotations
 
@@ -28,7 +31,9 @@ WITHHELD = "withheld"
 FOLD_ORIGIN = "fold_origin_attribution"
 
 
-GATE_REVISIONS = (1, 2)
+GATE_REVISIONS = (1, 2, 3)
+CONDITIONAL_NOT_COUNTED = ("amplitude claim conditional on no unmodelled component: listed, not counted (no "
+                           "statement that the line is missing)")
 IMAGE_POWER_NOTE = ("image power is kept apart from alias power; an image line that is not counted is listed, never "
                     "treated as missing from the signal; no verdict")
 
@@ -46,6 +51,9 @@ def _has_limit(non_detection: dict[str, Any]) -> bool:
 def _gated_status(line: dict[str, Any], claim: dict[str, Any], gate_revision: int = 1) -> tuple[str, list[str]]:
     st = line["status"]
     why: list[str] = []
+    name = "2.1" if gate_revision == 3 else "2"
+    if gate_revision == 3:                       # revision 2.1 maps a non-detection exactly as revision 2 does
+        gate_revision = 2
     if gate_revision == 2 and st == A.BELOW_FLOOR:
         nd = claim["non_detection"]
         if nd["status"] == G.PERMITTED and _has_limit(nd):
@@ -54,7 +62,8 @@ def _gated_status(line: dict[str, Any], claim: dict[str, Any], gate_revision: in
             return WITHHELD, ["non_detection not assessed: no detection limit, so no statement about the line "
                               f"(conditions {claim['conditions']})"]
         if nd["status"] == G.CONDITIONAL:
-            return WITHHELD, ["non_detection is conditional under gate revision 2, so it is not reported as below "
+            return WITHHELD, [f"non_detection is conditional under gate revision {name}, so it is not reported as "
+                              "below "
                               f"the noise floor (conditions {claim['conditions']}; no statement about the line)"]
         return WITHHELD, [f"non_detection withheld by {claim['conditions']} (no statement about the line)"]
     if st in (A.MODEL_CONSISTENT, A.MODEL_INCONSISTENT):
@@ -76,9 +85,11 @@ def identify(x: Any, fs: Any, components: Sequence[folding.Component], *, probes
     """Gated aliasing identification at one fundamental (design section 7). ``gate_revision`` 1 (default): the
     output is unchanged. 2: gate revision 2, with the differences listed in the module docstring."""
     _check_revision(gate_revision)
-    r2 = gate_revision == 2
+    r2 = gate_revision in (2, 3)
+    r3 = gate_revision == 3
     rec = A.identify(x, fs, components, probes=probes, noise=noise, weighting=weighting)
-    gate = G.evaluate(rec.measurement, noise=noise, revision=2) if r2 else G.evaluate(rec.measurement, noise=noise)
+    gate = (G.evaluate(rec.measurement, noise=noise, revision=gate_revision) if r2
+            else G.evaluate(rec.measurement, noise=noise))
     fs_q = rec.fs
     below = folding.rational(below_hz, "declared frequency") if below_hz is not None else None
     lines, excluded = [], []
@@ -110,6 +121,11 @@ def identify(x: Any, fs: Any, components: Sequence[folding.Component], *, probes
             continue
         power_line = 0.5 * meas["amplitude"] ** 2 if ln["kind"] == folding.INTERIOR else meas["amplitude"] ** 2
         counted = amp_ok and meas["detection"]["detected"] is True and gst != WITHHELD
+        if (r3 and counted and len(roles) == 1 and roles <= {A.ALIAS, A.INTENDED, A.IMAGE}
+                and G.conditional_on_no_unmodelled_component(cl)):
+            (image_excluded if roles == {A.IMAGE} else excluded).append(
+                {"observed_hz": ln["observed_hz"], "status": gst, "role": ln["role"], "why": CONDITIONAL_NOT_COUNTED})
+            continue
         if roles == {A.ALIAS}:
             if counted and gst in (A.MODEL_CONSISTENT, A.COLLISION):
                 alias_p += power_line
@@ -170,6 +186,10 @@ def identify(x: Any, fs: Any, components: Sequence[folding.Component], *, probes
                                   "non_detection_rule": "below_noise_floor only for a permitted non-detection "
                                                         "with its detection limit; conditional and not-assessed "
                                                         "non-detections are reported as withheld"}
+    if r3:
+        res["gate_revision_2_1"] = {"scope": gate["scope"],
+                                    "aggregate_rule": "a line whose amplitude claim is conditional on no "
+                                                      "unmodelled component is listed and never counted"}
     return res
 
 
@@ -202,6 +222,10 @@ def identify_sweep(conditions: Sequence[dict[str, Any]], fs: Any, *, origins: Se
         extra = {folding.rational(f, "probe frequency") for f in probes} - occupied
         cross = {single[j][o].observed for o in cand for j in range(len(conditions))
                  if j != i and o in single[j] and single[j][o].observed not in occupied}
+        if gate_revision == 3:
+            results.append(identify(c["x"], fs, c["components"], probes=sorted(extra | cross),
+                                    noise=c.get("noise"), weighting=weighting, gate_revision=3))
+            continue
         if gate_revision == 2:
             results.append(identify(c["x"], fs, c["components"], probes=sorted(extra | cross),
                                     noise=c.get("noise"), weighting=weighting, gate_revision=2))
@@ -248,6 +272,8 @@ def identify_sweep(conditions: Sequence[dict[str, Any]], fs: Any, *, origins: Se
            "fs_hz": str(fs), "f0_hz": [str(f) for f in f0s], "attributions": attributions, "conditions": results}
     if gate_revision == 2:
         out["gate"] = {"id": G.GATE_ID, "revision": 2}
+    elif gate_revision == 3:
+        out["gate"] = {"id": G.GATE_ID, "revision": 3, "label": G.REVISION_2_1_LABEL}
     return out
 
 

@@ -232,7 +232,7 @@ def test_revision_1_results_are_unchanged_on_the_existing_fixtures(name):
 def test_unknown_revision_is_rejected():
     m, nz = fixtures()["reference_hann"]
     with pytest.raises(ValueError):
-        G.evaluate(m, noise=nz, revision=3)
+        G.evaluate(m, noise=nz, revision=4)       # 3 is revision 2.1 since round 10
 
 
 # ---------------------------------------------------------------------------- never less restrictive (hard rule 3)

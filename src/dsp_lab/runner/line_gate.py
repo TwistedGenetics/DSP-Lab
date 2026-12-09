@@ -14,6 +14,10 @@ component. The r2-protected runner/measurement_gate.py is not modified; this is 
 Revision 2 (docs/M2_3_GATE_REVISION_2_DESIGN.md; evaluate(..., revision=2)) adds a fourth claim, phase_interval, and
 restrictions on overlapping lines, unmodelled neighbours, the model-check margin and the detection limit. It starts
 from the revision-1 record and only restricts it. Revision 1 is the default and is unchanged.
+
+Revision 2.1 (docs/M2_3_GATE_REVISION_2_CORRECTION.md; evaluate(..., revision=3)) starts from the revision-2 record
+and only restricts it: with a weighting whose leakage is not bounded (rectangular) every claim is at best
+conditional on no unmodelled component. Revision 2 is unchanged.
 """
 from __future__ import annotations
 
@@ -121,12 +125,15 @@ def _low_snr_lines(m: L.LineMeasurement) -> tuple[int, ...]:
 def evaluate(m: L.LineMeasurement, *, noise: Any = None, revision: int = 1) -> dict[str, Any]:
     """Conditions and per-line claims for a line measurement. ``revision`` 1 (default): design section 6 of
     docs/M2_3_STAGE_C_DESIGN.md, unchanged. ``revision`` 2: docs/M2_3_GATE_REVISION_2_DESIGN.md (never less
-    restrictive than revision 1)."""
+    restrictive than revision 1). ``revision`` 3: "revision 2.1", docs/M2_3_GATE_REVISION_2_CORRECTION.md (never
+    less restrictive than revision 2)."""
     if revision == 1:
         return _evaluate_r1(m, noise=noise)
     if revision == 2:
         return _evaluate_r2(m, noise=noise)
-    raise ValueError(f"unknown line-claim gate revision {revision!r}; 1 or 2")
+    if revision == 3:
+        return _evaluate_r3(m, noise=noise)
+    raise ValueError(f"unknown line-claim gate revision {revision!r}; 1, 2 or 3 (3 is revision 2.1)")
 
 
 def _evaluate_r1(m: L.LineMeasurement, *, noise: Any = None) -> dict[str, Any]:
@@ -458,5 +465,62 @@ def _evaluate_r2(m: L.LineMeasurement, *, noise: Any = None) -> dict[str, Any]:
                       "noise_source": m.noise["source"], "min_residual_margin": MIN_RESIDUAL_MARGIN,
                       "min_noise_dof": MIN_NOISE_DOF},
            "claims": claims, "rule": r1["rule"], "rules": list(RULES_R2)}
+    check_output_r2(res)
+    return res
+
+
+# ------------------------------------------------------------------------------- revision 2.1 (code revision 3)
+# Normative definition: docs/M2_3_GATE_REVISION_2_CORRECTION.md. No threshold: one table of weightings.
+REVISION_2_1 = 3
+REVISION_2_1_LABEL = "2.1"
+LEAKAGE_BOUNDED_WEIGHTINGS = frozenset({"hann"})      # side lobes fall faster than 1/spacing (correction section 2)
+LEAKAGE_NOT_BOUNDED = "LEAKAGE_NOT_BOUNDED"
+NEIGHBOUR_CHECK_NOT_ASSESSED = "NEIGHBOUR_CHECK_NOT_ASSESSED"
+UNMODELLED_CONDITIONAL_CODES = (LEAKAGE_NOT_BOUNDED, NEIGHBOUR_CHECK_NOT_ASSESSED)   # R-2: listed, never counted
+LEAKAGE_QUALIFIER = ("conditional on no unmodelled component (rectangular weighting: leakage bias not bounded by "
+                     "the record)")
+RULES_R3 = RULES_R2 + ("every claim is at least as restrictive as in gate revision 2",
+                       "a stated claim concerns the content of the line's resolution cell (main lobe); an unmodelled "
+                       "component inside it is not separable from the line by the record")
+
+
+def leakage_bounded(weighting: str) -> bool:
+    """True when the weighting is in the table of weightings whose leakage beyond the main lobe is bounded."""
+    return weighting in LEAKAGE_BOUNDED_WEIGHTINGS
+
+
+def conditional_on_no_unmodelled_component(claim: dict[str, Any]) -> bool:
+    """R-2 (correction section 3.2): the claim's validity rests on a condition the record cannot check."""
+    return any(c in UNMODELLED_CONDITIONAL_CODES for c in claim["conditions"])
+
+
+def _evaluate_r3(m: L.LineMeasurement, *, noise: Any = None) -> dict[str, Any]:
+    """Revision 2.1: the revision-2 record, restricted further (docs/M2_3_GATE_REVISION_2_CORRECTION.md)."""
+    res = _evaluate_r2(m, noise=noise)
+    hw = main_lobe_half_width(m.weighting)
+    unbounded = hw is not None and not leakage_bounded(m.weighting)
+    if unbounded:
+        cond = Condition(LEAKAGE_NOT_BOUNDED, "LIM-101", None,
+                         "every claim conditional on no unmodelled component",
+                         f"weighting {m.weighting!r}: side lobes fall as 1/spacing, so an unmodelled component "
+                         "that the residual check does not flag can bias the estimate by more than its standard "
+                         "deviation; origin not classified")
+        res["conditions"] = res["conditions"] + [cond.record()]
+        for c in res["claims"]:
+            for k in _ALL_CLAIMS:
+                st = c[k]["status"]
+                if st in (PERMITTED, APPROXIMATE):
+                    c[k]["status"] = CONDITIONAL
+            c["qualifiers"] = sorted(set(c["qualifiers"]) | {LEAKAGE_QUALIFIER})
+            c["conditions"] = list(c["conditions"]) + [LEAKAGE_NOT_BOUNDED]
+    res["gate"] = {"id": GATE_ID, "revision": REVISION_2_1, "label": REVISION_2_1_LABEL, "base_revision": 2}
+    res["constants"] = {**res["constants"],
+                        "revision_2_1": {"leakage_bounded_weightings": sorted(LEAKAGE_BOUNDED_WEIGHTINGS),
+                                         "status": "proposed (docs/M2_3_GATE_REVISION_2_CORRECTION.md)"}}
+    res["scope"] = {"weighting": m.weighting, "resolution_cell_half_width_bins": None if hw is None else str(hw),
+                    "leakage_bounded": bool(hw is not None and not unbounded),
+                    "statement": "a stated claim concerns the content of the line's resolution cell; a passed "
+                                 "residual check is not evidence that no unmodelled component exists"}
+    res["rules"] = list(RULES_R3)
     check_output_r2(res)
     return res
