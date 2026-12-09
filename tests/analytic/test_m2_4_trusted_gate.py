@@ -529,3 +529,24 @@ def test_exploratory_script_guards_and_registered_constants(tmp_path):
         assert d["outcome"] == want, (counts, k)
     broken = [family_record(2, decision_cross_check_disagreements=1)] + null[1:]
     assert X.decide(broken, planted, registered=True)["outcome"] == "FAIL"
+
+
+def test_the_committed_exploratory_record_is_consistent_and_never_evidence():
+    d = REPO / "results" / "m2.4" / "trusted_gate_exploratory"
+    if not (d / "result.json").is_file():
+        pytest.skip("E-T1 has not been run in this checkout")
+    res = json.loads((d / "result.json").read_text(encoding="utf-8"))
+    started = json.loads((d / "started.json").read_text(encoding="utf-8"))
+    assert res["registered"] is True and res["n_trials"] == 2000 and "never evidence" in res["experiment"]
+    assert res["roots"] == started["roots"] == {"null": X.NULL_ROOT, "planted": X.PLANTED_ROOT}
+    assert res["commit"] == started["commit"] and res["revision_5_section_sha256_lf"] == R5_SECTION_SHA256
+    assert [r["family"] for r in res["null"]] == list(H.NEGATIVE_CONTROL_FAMILIES)
+    again = X.decide(res["null"], res["planted"], registered=True)            # the outcome follows from the counts
+    assert again == res["decision"]
+    assert res["decision"]["pooled_trusted_captures"] == sum(r["count"] for r in res["null"])
+    for r in res["null"]:
+        assert r["verdict"] == ("PASS" if r["count"] <= 9 else "FAIL") and r["n_trials"] == 2000
+        assert r["count"] <= r["captures_with_a_detection_at_the_configured_level"]
+    lines = (d / "manifest.txt").read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 14000 and hashlib.sha256("\n".join(lines).encode()).hexdigest() == res["manifest_sha256"]
+    assert refusal(X.run, git=lambda: {"commit": "0" * 40, "clean": True}) == "ALREADY_WRITTEN"

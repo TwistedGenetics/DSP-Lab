@@ -221,3 +221,44 @@ One exploratory experiment on new roots (never evidence, never a reserved root),
   fails that test; a reviewed change is a new revision with a new hash, recorded here.
 - The file hash of the pre-registration therefore differs from the Revision 4 binding freeze record. That record
   is complete and is not re-used; a binding run of Revision 5 writes its own freeze record.
+
+## 11. Result of the exploratory experiment E-T1 (never evidence for any criterion)
+
+Registered in R5-6 (commit `8f31318`), script committed in `b43c4fa`, run **once** on the clean tree `b43c4fa`:
+`PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python scripts/m2_4/trusted_gate_exploratory.py`
+(CPython 3.13, NumPy 2.5.3, SciPy 1.18.1). Record: `results/m2.4/trusted_gate_exploratory/` (`started.json`,
+`result.json`, `manifest.txt` with one SHA-256 per generated array). Nothing was re-run.
+
+| Rule | Registered band | Observed | |
+|---|---|---|---|
+| T1 pooled trusted captures, 12 000 null captures | [4, 22] | **15** (0.125 %; design mean 11.99) | inside |
+| T2 planted line (λ₈₀ = 28.2427) trusted on bin 20, 2000 captures | [1540, 1658] | **1580** (0.790; design 0.800) | inside |
+| T3 integrity | all zero | 0 errors, 0 not evaluable, 0 records without ν = 1000, 0 cross-check disagreements in 14 000 captures, 0 trusted captures without a detection | met |
+| **Outcome** | | **PASS as registered** | |
+
+Reported, not judged:
+
+| Family | m | trusted captures of 2000 (limit 9) | captures with a detection at the configured level | m3 (α_T × 10) count > 9 | m4 (gate removed) count > 9 |
+|---|---|---|---|---|---|
+| identity | 31 | 1 | 22 | exposed | exposed |
+| integer delay | 31 | 0 | 15 | exposed | exposed |
+| single-rate filter | 31 | 3 | 26 | exposed | exposed |
+| noise only | 49 | 4 | 41 | exposed | exposed |
+| band-limited | 46 | 2 | 36 | exposed | exposed |
+| transition tone | 47 | 5 | 26 | exposed | exposed |
+
+- The planted line was a detection at the configured level in 1825 of 2000 captures (0.9125; design 0.918): 245
+  captures carried it as a candidate only.
+- Configured-level counts: 166 of 12 000. The two families whose planned fit consists of absent lines only or
+  mostly (noise only, band-limited) show about twice the single-fit level, as the two union bounds imply (design
+  note 3.2); the one-family Bonferroni rule keeps their trusted counts at the level of the others.
+- Run time 968 s (16.1 minutes) at a load average near 4, inside the registered sizing (at most about 17).
+
+**Limits of this result.**
+- It is a rehearsal on exploratory roots. It is not an evaluation of AC-RS-7 and changes no outcome: AC-RS-7 stays
+  UNEVALUATED.
+- T1 has little power against a moderate inflation (0.61 against a doubling of the rate). The exact 95 % interval
+  of the pooled rate is 0.070 % to 0.206 %: a rate of 0.2 % is not excluded by these data.
+- Rectangular weights, white Gaussian noise, ν = 1000 and frames of 64 and 96 samples only. `hann`, coloured noise
+  and large m (many unplanned bins in batches) were not exercised.
+- These fixtures on these roots are now *data seen* for any later revision of R5-1 to R5-4.
