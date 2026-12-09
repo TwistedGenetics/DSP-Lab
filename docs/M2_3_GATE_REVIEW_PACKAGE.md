@@ -160,3 +160,68 @@ need the integration authority's edits; the decision on R-1 and on item 2 of sec
   "(never absent)", which the revision-1 entry point already prints. No production change.
 - Three numbers first written into result text were wrong against the logs (a coverage entry in plan §7.2; a flag
   count and a tolerance in the E-G2 result section) and were corrected before those sections were committed.
+
+## 10. Round 10 (OWNER-028): correction "revision 2.1" and experiment E-G3
+
+Sections 1 to 9 are the round-9 package and are unchanged. E-G2 stays failed as registered and was not re-run.
+Branch `work/gate-r2-correction` from `a27cad3`. **Revision 1 is still the default; nothing here changes a default,
+a lab case, a contract or a configuration.**
+
+**Where everything is**
+
+| Item | File |
+|---|---|
+| Correction note (committed before code) | `docs/M2_3_GATE_REVISION_2_CORRECTION.md` |
+| Code | `line_gate.evaluate(..., revision=3)`; `aliasing_entry.identify(..., gate_revision=3)` ("2.1" is code revision 3: the revision is an integer wherever it is stored) |
+| Tests (60; 10 mutations) | `tests/analytic/test_line_gate_revision_2_1.py` |
+| E-G3 pre-registration and result | `docs/M2_3_GATE_REVISION_2_1_VALIDATION.md`; `scripts/m2_3/gate_revision_2_1_validation.py`; `results/research/m2_3/gate_revision_2_1_validation.json` |
+| Switch-over preview for 2.1 | `scripts/m2_3/gate_revision_2_switch_preview.py --revision 3`; `results/research/m2_3/gate_revision_2_1_switch_preview.json` |
+
+**The correction (both round-9 [open] changes)**
+- **R-1, `LEAKAGE_NOT_BOUNDED`:** with rectangular weights every claim (presence, amplitude interval, phase
+  interval, non-detection) is at best `conditional` on no unmodelled component. Reason, from the window: rectangular
+  leakage falls as Δ⁻¹, so a neighbour that passes the residual check biases the estimate by 1.36 standard
+  deviations at 2.5 bins and without bound outside the check's band; hann falls as Δ⁻³ (0.21 at 2.5 bins, at most
+  about 0.26 beyond the main lobe). The formula reproduces the E-G2 miss rates at the biases it sampled.
+- **R-2:** in the opt-in entry point a line whose amplitude claim is conditional on no unmodelled component
+  (rectangular weights, or N < 512) is listed and never counted in an aggregate.
+- Revision 2 is unchanged (its source text is hash-checked; its outputs equal those of the `a27cad3` modules on
+  every fixture). Revision 1 and the default entry-point output are unchanged (frozen-copy comparison).
+
+**E-G3 (pre-registered, one run, clean tree, T = 300 by the registered run-time clause): G1, G2, G3, G4 PASS.**
+
+| | Measured |
+|---|---|
+| G1: claims stated without condition | 32 (cell, claim) pairs judged, all within tolerance; pooled amplitude 201/4119 (0.049), phase 210/3616 (0.058); closest S10 phase 19/230 against 23 |
+| G2: non-detection reporting | 0 violations in 2612 non-detected line records |
+| G3: never less restrictive | 0 against revision 1; 0 against revision 2 |
+| G4: the rule does what it says | 0 rectangular claims stated; 0 hann claims differing from revision 2 |
+| Conditional rectangular claims (reported) | no neighbour 133/3238 (0.041); unmodelled neighbour 265/1960 (0.135), up to 0.383 for a 40 dB component outside the check's band that was flagged in 0 of 300 records |
+| Cell U28 again (new draws) | revision 2 would state 32/274 (0.117); revision 2.1 makes them conditional |
+| **Out of scope, not judged (population X)** | hann, unmodelled component inside the main lobe: stated claims miss 80/294, 85/126, 24/179 |
+
+**What the PASS is worth, plainly.** With hann, revision 2.1 is revision 2; with rectangular weights it states
+nothing. G1 therefore confirms that the claims left unconditional stayed within tolerance; the evidence *for R-1* is
+the conditional miss rates and the leakage mathematics. Two things remain open and are not hidden by the PASS:
+1. **A hann claim is not protected against a weak unmodelled component inside its main lobe (closer than 2 bins).**
+   Population X shows it (0.13 to 0.68 missed). No record-internal test can separate two components in one
+   resolution cell. The correction states the scope ("the content of the line's resolution cell") and does not
+   remove the limit. Had X been judged, E-G3 would have failed. **The reviewer must decide whether that scope is
+   acceptable.**
+2. Hann at 2.5 bins between 0 and 6 dB was not observed as a stated claim (every record at 6 and 12 dB was flagged).
+
+**Switch-over preview for revision 2.1** (default set in memory only; 24 Stage C, D and E lab cases): **the same 4
+verdicts change as for revision 2, for the same reasons, with identical rows** (LAB-ALIAS-003, LAB-ALIAS-004,
+LAB-OSC-003, LAB-NLA-007; section 7). No further case changes, because every lab case uses hann with N ≥ 512. A
+case with rectangular weights or N < 512 would lose its aggregates under 2.1.
+
+**Recommendation.** Revision 2.1 is the candidate for a reviewed switch-over in place of revision 2, once the
+reviewer has ruled on the hann scope (item 1) and the four lab cases and one Stage C test are re-specified in the
+same change. Not recommended: switching to revision 2 as it is.
+
+**Changed outside my two modules (reported):** `tests/analytic/test_line_gate_revision_2.py` and
+`tests/analytic/test_aliasing_entry_gate_revision_2.py`, one line each: the "unknown revision" examples used 3,
+which is now revision 2.1; they use 4.
+
+**Seed roots (round 10).** E-G3 2539821435512410541 (spent); pilot 9075624579332800218 (throwaway, spent). Both
+derived from labels and checked against every listed root. No reserved root used; no binding experiment run.

@@ -1,0 +1,347 @@
+{
+ "purpose": "M2.3 gate revision 2: what the switch-over would change in the existing Stage C, D and E lab cases.",
+ "status": "descriptive; not an experiment; nothing judged",
+ "previewed_gate_revision": 3,
+ "label": "2.1",
+ "cases": 24,
+ "cases_whose_verdict_changes": [
+  "LAB-OSC-003",
+  "LAB-NLA-007",
+  "LAB-ALIAS-003",
+  "LAB-ALIAS-004"
+ ],
+ "rows": [
+  {
+   "case_id": "LAB-OSC-001",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-OSC-002",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-OSC-003",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "FAIL",
+   "error": null,
+   "failing_checks": [
+    {
+     "metric": "statuses",
+     "reason": "'[\"model_consistent\", \"withheld\"]' != '[\"model_consistent\"]'"
+    },
+    {
+     "metric": "identified alias power (relative error)",
+     "reason": "|0.0458376| > 0.001 "
+    }
+   ],
+   "lines_with_changed_status": [
+    {
+     "observed_hz": "2217",
+     "role": "intended",
+     "origins": [
+      "sideband -6 (reflected -6)"
+     ],
+     "status_revision_1": "model_consistent",
+     "status_revision_2": "withheld",
+     "conditions_added": [
+      "UNMODELLED_NEIGHBOUR_SUSPECTED"
+     ],
+     "non_detection_revision_2": "not_applicable"
+    },
+    {
+     "observed_hz": "11781",
+     "role": "alias",
+     "origins": [
+      "sideband 6"
+     ],
+     "status_revision_1": "model_consistent",
+     "status_revision_2": "withheld",
+     "conditions_added": [
+      "UNMODELLED_NEIGHBOUR_SUSPECTED"
+     ],
+     "non_detection_revision_2": "not_applicable"
+    }
+   ]
+  },
+  {
+   "case_id": "LAB-OSC-004",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-OSC-005",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-OSC-006",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-OSC-007",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-OSC-N01",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-NLA-001",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-NLA-002",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-NLA-003",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-NLA-004",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-NLA-005",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-NLA-006",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-NLA-007",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "FAIL",
+   "error": null,
+   "failing_checks": [
+    {
+     "metric": "linear 3/1: image lines listed as excluded by the entry point",
+     "reason": "0 != 2"
+    },
+    {
+     "metric": "hold 3/1: image lines listed as excluded by the entry point",
+     "reason": "0 != 2"
+    },
+    {
+     "metric": "linear 3/2: image lines listed as excluded by the entry point",
+     "reason": "0 != 2"
+    }
+   ],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-NLA-008",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-NLA-N01",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-ALIAS-001",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-ALIAS-002",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-ALIAS-003",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "FAIL",
+   "error": null,
+   "failing_checks": [
+    {
+     "metric": "attributed origins",
+     "reason": "'[\"harmonic 14\", \"harmonic 15\", \"harmonic 16\", \"harmonic 17\", \"harmonic 18\"]' != '[\"harmonic 13\", \"harmonic 14\", \"harmonic 15\", \"harmonic 16\", \"harmonic 17\", \"harmonic 18\", \"harmonic 19\"]'"
+    }
+   ],
+   "lines_with_changed_status": [
+    {
+     "observed_hz": "21967",
+     "role": "intended",
+     "origins": [
+      "harmonic 11"
+     ],
+     "status_revision_1": "model_consistent",
+     "status_revision_2": "withheld",
+     "conditions_added": [
+      "OVERLAPPING_COMPONENTS"
+     ],
+     "non_detection_revision_2": "not_applicable"
+    },
+    {
+     "observed_hz": "21961",
+     "role": "probe",
+     "origins": [],
+     "status_revision_1": "below_noise_floor",
+     "status_revision_2": "withheld",
+     "conditions_added": [
+      "OVERLAPPING_COMPONENTS",
+      "PHASE_LOW_SNR"
+     ],
+     "non_detection_revision_2": "withheld"
+    },
+    {
+     "observed_hz": "22033",
+     "role": "intended",
+     "origins": [
+      "harmonic 11"
+     ],
+     "status_revision_1": "model_consistent",
+     "status_revision_2": "withheld",
+     "conditions_added": [
+      "OVERLAPPING_COMPONENTS"
+     ],
+     "non_detection_revision_2": "not_applicable"
+    },
+    {
+     "observed_hz": "22039",
+     "role": "probe",
+     "origins": [],
+     "status_revision_1": "below_noise_floor",
+     "status_revision_2": "withheld",
+     "conditions_added": [
+      "OVERLAPPING_COMPONENTS",
+      "PHASE_LOW_SNR"
+     ],
+     "non_detection_revision_2": "withheld"
+    },
+    {
+     "observed_hz": "10055",
+     "role": "intended",
+     "origins": [
+      "harmonic 5"
+     ],
+     "status_revision_1": "model_consistent",
+     "status_revision_2": "withheld",
+     "conditions_added": [
+      "OVERLAPPING_COMPONENTS"
+     ],
+     "non_detection_revision_2": "not_applicable"
+    },
+    {
+     "observed_hz": "10057",
+     "role": "probe",
+     "origins": [],
+     "status_revision_1": "below_noise_floor",
+     "status_revision_2": "withheld",
+     "conditions_added": [
+      "OVERLAPPING_COMPONENTS",
+      "PHASE_LOW_SNR"
+     ],
+     "non_detection_revision_2": "withheld"
+    }
+   ]
+  },
+  {
+   "case_id": "LAB-ALIAS-004",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "FAIL",
+   "error": null,
+   "failing_checks": [
+    {
+     "metric": "probe statements",
+     "reason": "'[\"not detected at the stated detection limit (not absent)\"]' != '[\"not detected (not absent)\"]'"
+    }
+   ],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-ALIAS-005",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-ALIAS-006",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  },
+  {
+   "case_id": "LAB-ALIAS-N01",
+   "verdict_revision_1": "PASS",
+   "verdict_with_revision_2_default": "PASS",
+   "error": null,
+   "failing_checks": [],
+   "lines_with_changed_status": []
+  }
+ ],
+ "provenance": {
+  "git_head": "5522f11b41317052fb564f80ae8e8c543e6e59cb",
+  "worktree_clean": true,
+  "python": "3.13.18"
+ }
+}
