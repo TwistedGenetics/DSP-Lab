@@ -11,7 +11,7 @@ committed work is merged; what they did not finish is listed in section 4. Nothi
 Validation:
 - **Full regression on a clean checkout of `ab9d03b`:** 3069 passed, 1 skipped (cost), 1 xfailed (F-M2.2-C1,
   retained); validate-lab 198/198; CRLF suite the same. Record: `results/checkpoint19/full_regression_ab9d03b.txt`.
-- **Binding CI:** run **48420391273** on `ab9d03b` passes on Linux x64, macOS ARM64 and Windows x64; the comparator
+- **Binding CI:** run **48420391273** on `69a71ac` (`ab9d03b` plus its regression record) passes on Linux x64, macOS ARM64 and Windows x64; the comparator
   finds them compatible. Evidence commit `8f77cb4`.
 - **A defect found and fixed this round** (not caused by it): routine CI run 48412739918 failed one test of 3068,
   `test_stop_revokes_permission_and_request_is_requeued`. The cause was a race in the production guard's state write
