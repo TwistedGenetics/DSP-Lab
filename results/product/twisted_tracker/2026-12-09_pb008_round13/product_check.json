@@ -1,0 +1,2515 @@
+{
+ "rows": [
+  {
+   "event": "bass_dnb_f__kick__1",
+   "old": "bass_dnb_f",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.516,
+    "heard_hf_db_5000": -15.921,
+    "edge_excess_db": -16.191,
+    "peak_re_louder_db": 0.0
+   },
+   "reconstruction": {
+    "step_ratio": 0.516,
+    "heard_hf_db_5000": -16.293,
+    "added_hf_re_music_db_5000": -311.226,
+    "edge_excess_db": -16.955,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": -0.026
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003326,
+   "old_peak": 0.1778
+  },
+  {
+   "event": "bass_dnb_f__kick__1",
+   "old": "bass_dnb_f",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.613,
+    "heard_hf_db_5000": -12.65,
+    "edge_excess_db": -12.172,
+    "peak_re_louder_db": 0.001
+   },
+   "reconstruction": {
+    "step_ratio": 0.575,
+    "heard_hf_db_5000": -12.988,
+    "added_hf_re_music_db_5000": -311.226,
+    "edge_excess_db": -12.692,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": -0.104
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003285,
+   "old_peak": 0.1778
+  },
+  {
+   "event": "bass_dnb_f__kick__1",
+   "old": "bass_dnb_f",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.808,
+    "heard_hf_db_5000": -10.352,
+    "edge_excess_db": -9.052,
+    "peak_re_louder_db": 0.573
+   },
+   "reconstruction": {
+    "step_ratio": 0.786,
+    "heard_hf_db_5000": -10.613,
+    "added_hf_re_music_db_5000": -311.226,
+    "edge_excess_db": -9.434,
+    "peak_re_today_db": 0.521,
+    "peak_re_louder_db": 0.521,
+    "level2ms_re_today_db": 0.051
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.002867,
+   "old_peak": 0.1778
+  },
+  {
+   "event": "bass_dnb_f__kick__2",
+   "old": "bass_dnb_f",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.5,
+    "heard_hf_db_5000": -7.271,
+    "edge_excess_db": -8.702,
+    "peak_re_louder_db": 0.0
+   },
+   "reconstruction": {
+    "step_ratio": 0.458,
+    "heard_hf_db_5000": -7.502,
+    "added_hf_re_music_db_5000": -311.795,
+    "edge_excess_db": -9.541,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": 0.501
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.010435,
+   "old_peak": 0.2266
+  },
+  {
+   "event": "bass_dnb_f__kick__2",
+   "old": "bass_dnb_f",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.765,
+    "heard_hf_db_5000": -5.945,
+    "edge_excess_db": -5.369,
+    "peak_re_louder_db": 0.374
+   },
+   "reconstruction": {
+    "step_ratio": 0.72,
+    "heard_hf_db_5000": -6.13,
+    "added_hf_re_music_db_5000": -311.795,
+    "edge_excess_db": -5.783,
+    "peak_re_today_db": 0.222,
+    "peak_re_louder_db": 0.222,
+    "level2ms_re_today_db": 0.95
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.005867,
+   "old_peak": 0.2266
+  },
+  {
+   "event": "bass_dnb_f__kick__2",
+   "old": "bass_dnb_f",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.89,
+    "heard_hf_db_5000": -4.907,
+    "edge_excess_db": -3.929,
+    "peak_re_louder_db": 0.906
+   },
+   "reconstruction": {
+    "step_ratio": 0.868,
+    "heard_hf_db_5000": -5.051,
+    "added_hf_re_music_db_5000": -311.795,
+    "edge_excess_db": -4.162,
+    "peak_re_today_db": 0.835,
+    "peak_re_louder_db": 0.835,
+    "level2ms_re_today_db": 1.058
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003513,
+   "old_peak": 0.2266
+  },
+  {
+   "event": "bass_dnb_f__kick__3",
+   "old": "bass_dnb_f",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.713,
+    "heard_hf_db_5000": -4.709,
+    "edge_excess_db": -7.367,
+    "peak_re_louder_db": -0.0
+   },
+   "reconstruction": {
+    "step_ratio": 0.713,
+    "heard_hf_db_5000": -4.763,
+    "added_hf_re_music_db_5000": -312.682,
+    "edge_excess_db": -8.013,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": -0.512
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.009165,
+   "old_peak": 0.2386
+  },
+  {
+   "event": "bass_dnb_f__kick__3",
+   "old": "bass_dnb_f",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.714,
+    "heard_hf_db_5000": -4.207,
+    "edge_excess_db": -5.365,
+    "peak_re_louder_db": 0.013
+   },
+   "reconstruction": {
+    "step_ratio": 0.712,
+    "heard_hf_db_5000": -4.296,
+    "added_hf_re_music_db_5000": -312.682,
+    "edge_excess_db": -5.688,
+    "peak_re_today_db": 0.001,
+    "peak_re_louder_db": 0.001,
+    "level2ms_re_today_db": -1.036
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.005014,
+   "old_peak": 0.2386
+  },
+  {
+   "event": "bass_dnb_f__kick__3",
+   "old": "bass_dnb_f",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.747,
+    "heard_hf_db_5000": -3.034,
+    "edge_excess_db": -3.464,
+    "peak_re_louder_db": 1.032
+   },
+   "reconstruction": {
+    "step_ratio": 0.744,
+    "heard_hf_db_5000": -3.171,
+    "added_hf_re_music_db_5000": -312.682,
+    "edge_excess_db": -3.721,
+    "peak_re_today_db": 0.955,
+    "peak_re_louder_db": 0.955,
+    "level2ms_re_today_db": -0.305
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003391,
+   "old_peak": 0.2386
+  },
+  {
+   "event": "bass_dnb_f__off__1",
+   "old": "bass_dnb_f",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.297,
+    "heard_hf_db_5000": -17.822,
+    "edge_excess_db": -16.191
+   },
+   "reconstruction": {
+    "step_ratio": 0.258,
+    "heard_hf_db_5000": -18.415,
+    "added_hf_re_music_db_5000": -301.587,
+    "edge_excess_db": -16.955
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003326,
+   "old_peak": 0.1778
+  },
+  {
+   "event": "bass_dnb_f__off__1",
+   "old": "bass_dnb_f",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.501,
+    "heard_hf_db_5000": -14.01,
+    "edge_excess_db": -12.172
+   },
+   "reconstruction": {
+    "step_ratio": 0.456,
+    "heard_hf_db_5000": -14.409,
+    "added_hf_re_music_db_5000": -301.587,
+    "edge_excess_db": -12.692
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003285,
+   "old_peak": 0.1778
+  },
+  {
+   "event": "bass_dnb_f__off__1",
+   "old": "bass_dnb_f",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.732,
+    "heard_hf_db_5000": -11.268,
+    "edge_excess_db": -9.052
+   },
+   "reconstruction": {
+    "step_ratio": 0.706,
+    "heard_hf_db_5000": -11.586,
+    "added_hf_re_music_db_5000": -301.587,
+    "edge_excess_db": -9.434
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.002867,
+   "old_peak": 0.1778
+  },
+  {
+   "event": "bass_dnb_f__off__2",
+   "old": "bass_dnb_f",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.463,
+    "heard_hf_db_5000": -7.835,
+    "edge_excess_db": -8.702
+   },
+   "reconstruction": {
+    "step_ratio": 0.446,
+    "heard_hf_db_5000": -8.075,
+    "added_hf_re_music_db_5000": -304.583,
+    "edge_excess_db": -9.541
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.010435,
+   "old_peak": 0.2266
+  },
+  {
+   "event": "bass_dnb_f__off__2",
+   "old": "bass_dnb_f",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.767,
+    "heard_hf_db_5000": -6.311,
+    "edge_excess_db": -5.369
+   },
+   "reconstruction": {
+    "step_ratio": 0.723,
+    "heard_hf_db_5000": -6.513,
+    "added_hf_re_music_db_5000": -304.583,
+    "edge_excess_db": -5.783
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.005867,
+   "old_peak": 0.2266
+  },
+  {
+   "event": "bass_dnb_f__off__2",
+   "old": "bass_dnb_f",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.891,
+    "heard_hf_db_5000": -5.186,
+    "edge_excess_db": -3.929
+   },
+   "reconstruction": {
+    "step_ratio": 0.869,
+    "heard_hf_db_5000": -5.339,
+    "added_hf_re_music_db_5000": -304.583,
+    "edge_excess_db": -4.162
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003513,
+   "old_peak": 0.2266
+  },
+  {
+   "event": "bass_dnb_f__off__3",
+   "old": "bass_dnb_f",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.477,
+    "heard_hf_db_5000": -5.231,
+    "edge_excess_db": -7.367
+   },
+   "reconstruction": {
+    "step_ratio": 0.429,
+    "heard_hf_db_5000": -5.301,
+    "added_hf_re_music_db_5000": -305.218,
+    "edge_excess_db": -8.013
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.009165,
+   "old_peak": 0.2386
+  },
+  {
+   "event": "bass_dnb_f__off__3",
+   "old": "bass_dnb_f",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.525,
+    "heard_hf_db_5000": -4.742,
+    "edge_excess_db": -5.365
+   },
+   "reconstruction": {
+    "step_ratio": 0.512,
+    "heard_hf_db_5000": -4.836,
+    "added_hf_re_music_db_5000": -305.218,
+    "edge_excess_db": -5.688
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.005014,
+   "old_peak": 0.2386
+  },
+  {
+   "event": "bass_dnb_f__off__3",
+   "old": "bass_dnb_f",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.533,
+    "heard_hf_db_5000": -3.439,
+    "edge_excess_db": -3.464
+   },
+   "reconstruction": {
+    "step_ratio": 0.527,
+    "heard_hf_db_5000": -3.594,
+    "added_hf_re_music_db_5000": -305.218,
+    "edge_excess_db": -3.721
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003391,
+   "old_peak": 0.2386
+  },
+  {
+   "event": "bass_hard_c__kick__1",
+   "old": "bass_hard_c",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.566,
+    "heard_hf_db_5000": -13.498,
+    "edge_excess_db": -12.309,
+    "peak_re_louder_db": 0.0
+   },
+   "reconstruction": {
+    "step_ratio": 0.574,
+    "heard_hf_db_5000": -13.635,
+    "added_hf_re_music_db_5000": -313.244,
+    "edge_excess_db": -13.601,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": 0.742
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.01294,
+   "old_peak": 0.2517
+  },
+  {
+   "event": "bass_hard_c__kick__1",
+   "old": "bass_hard_c",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.64,
+    "heard_hf_db_5000": -12.635,
+    "edge_excess_db": -9.368,
+    "peak_re_louder_db": 1.794
+   },
+   "reconstruction": {
+    "step_ratio": 0.632,
+    "heard_hf_db_5000": -12.826,
+    "added_hf_re_music_db_5000": -313.244,
+    "edge_excess_db": -10.258,
+    "peak_re_today_db": 1.604,
+    "peak_re_louder_db": 1.604,
+    "level2ms_re_today_db": 2.032
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.007219,
+   "old_peak": 0.2517
+  },
+  {
+   "event": "bass_hard_c__kick__1",
+   "old": "bass_hard_c",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.673,
+    "heard_hf_db_5000": -11.516,
+    "edge_excess_db": -8.184,
+    "peak_re_louder_db": 2.429
+   },
+   "reconstruction": {
+    "step_ratio": 0.669,
+    "heard_hf_db_5000": -11.669,
+    "added_hf_re_music_db_5000": -313.244,
+    "edge_excess_db": -8.674,
+    "peak_re_today_db": 2.342,
+    "peak_re_louder_db": 2.342,
+    "level2ms_re_today_db": 2.182
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003904,
+   "old_peak": 0.2517
+  },
+  {
+   "event": "bass_hard_c__kick__2",
+   "old": "bass_hard_c",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.838,
+    "heard_hf_db_5000": -9.702,
+    "edge_excess_db": -9.777,
+    "peak_re_louder_db": -0.0
+   },
+   "reconstruction": {
+    "step_ratio": 0.771,
+    "heard_hf_db_5000": -9.877,
+    "added_hf_re_music_db_5000": -312.207,
+    "edge_excess_db": -10.992,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": 0.161
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.004905,
+   "old_peak": 0.23
+  },
+  {
+   "event": "bass_hard_c__kick__2",
+   "old": "bass_hard_c",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.947,
+    "heard_hf_db_5000": -9.149,
+    "edge_excess_db": -7.101,
+    "peak_re_louder_db": -0.009
+   },
+   "reconstruction": {
+    "step_ratio": 0.928,
+    "heard_hf_db_5000": -9.257,
+    "added_hf_re_music_db_5000": -312.207,
+    "edge_excess_db": -7.834,
+    "peak_re_today_db": -0.001,
+    "peak_re_louder_db": -0.001,
+    "level2ms_re_today_db": 0.065
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003354,
+   "old_peak": 0.23
+  },
+  {
+   "event": "bass_hard_c__kick__2",
+   "old": "bass_hard_c",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.969,
+    "heard_hf_db_5000": -8.837,
+    "edge_excess_db": -5.591,
+    "peak_re_louder_db": -0.083
+   },
+   "reconstruction": {
+    "step_ratio": 0.96,
+    "heard_hf_db_5000": -8.916,
+    "added_hf_re_music_db_5000": -312.207,
+    "edge_excess_db": -6.059,
+    "peak_re_today_db": -0.083,
+    "peak_re_louder_db": -0.083,
+    "level2ms_re_today_db": -0.636
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003144,
+   "old_peak": 0.23
+  },
+  {
+   "event": "bass_hard_c__kick__3",
+   "old": "bass_hard_c",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.497,
+    "heard_hf_db_5000": -10.331,
+    "edge_excess_db": -9.68,
+    "peak_re_louder_db": 0.0
+   },
+   "reconstruction": {
+    "step_ratio": 0.504,
+    "heard_hf_db_5000": -10.478,
+    "added_hf_re_music_db_5000": -310.014,
+    "edge_excess_db": -10.333,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": 0.986
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.009467,
+   "old_peak": 0.2247
+  },
+  {
+   "event": "bass_hard_c__kick__3",
+   "old": "bass_hard_c",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.675,
+    "heard_hf_db_5000": -8.17,
+    "edge_excess_db": -7.423,
+    "peak_re_louder_db": 0.082
+   },
+   "reconstruction": {
+    "step_ratio": 0.639,
+    "heard_hf_db_5000": -8.447,
+    "added_hf_re_music_db_5000": -310.014,
+    "edge_excess_db": -8.076,
+    "peak_re_today_db": -0.0,
+    "peak_re_louder_db": -0.0,
+    "level2ms_re_today_db": 1.476
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.00539,
+   "old_peak": 0.2247
+  },
+  {
+   "event": "bass_hard_c__kick__3",
+   "old": "bass_hard_c",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.83,
+    "heard_hf_db_5000": -6.638,
+    "edge_excess_db": -5.669,
+    "peak_re_louder_db": 0.315
+   },
+   "reconstruction": {
+    "step_ratio": 0.807,
+    "heard_hf_db_5000": -6.813,
+    "added_hf_re_music_db_5000": -310.014,
+    "edge_excess_db": -6.097,
+    "peak_re_today_db": 0.272,
+    "peak_re_louder_db": 0.272,
+    "level2ms_re_today_db": 1.835
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003462,
+   "old_peak": 0.2247
+  },
+  {
+   "event": "bass_hard_c__off__1",
+   "old": "bass_hard_c",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.28,
+    "heard_hf_db_5000": -16.576,
+    "edge_excess_db": -12.309
+   },
+   "reconstruction": {
+    "step_ratio": 0.28,
+    "heard_hf_db_5000": -16.806,
+    "added_hf_re_music_db_5000": -305.08,
+    "edge_excess_db": -13.601
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.01294,
+   "old_peak": 0.2517
+  },
+  {
+   "event": "bass_hard_c__off__1",
+   "old": "bass_hard_c",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.317,
+    "heard_hf_db_5000": -15.314,
+    "edge_excess_db": -9.368
+   },
+   "reconstruction": {
+    "step_ratio": 0.308,
+    "heard_hf_db_5000": -15.631,
+    "added_hf_re_music_db_5000": -305.08,
+    "edge_excess_db": -10.258
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.007219,
+   "old_peak": 0.2517
+  },
+  {
+   "event": "bass_hard_c__off__1",
+   "old": "bass_hard_c",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.336,
+    "heard_hf_db_5000": -13.745,
+    "edge_excess_db": -8.184
+   },
+   "reconstruction": {
+    "step_ratio": 0.327,
+    "heard_hf_db_5000": -13.987,
+    "added_hf_re_music_db_5000": -305.08,
+    "edge_excess_db": -8.674
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003904,
+   "old_peak": 0.2517
+  },
+  {
+   "event": "bass_hard_c__off__2",
+   "old": "bass_hard_c",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.645,
+    "heard_hf_db_5000": -11.196,
+    "edge_excess_db": -9.777
+   },
+   "reconstruction": {
+    "step_ratio": 0.582,
+    "heard_hf_db_5000": -11.452,
+    "added_hf_re_music_db_5000": -304.834,
+    "edge_excess_db": -10.992
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.004905,
+   "old_peak": 0.23
+  },
+  {
+   "event": "bass_hard_c__off__2",
+   "old": "bass_hard_c",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.749,
+    "heard_hf_db_5000": -10.444,
+    "edge_excess_db": -7.101
+   },
+   "reconstruction": {
+    "step_ratio": 0.731,
+    "heard_hf_db_5000": -10.593,
+    "added_hf_re_music_db_5000": -304.834,
+    "edge_excess_db": -7.834
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003354,
+   "old_peak": 0.23
+  },
+  {
+   "event": "bass_hard_c__off__2",
+   "old": "bass_hard_c",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.769,
+    "heard_hf_db_5000": -10.008,
+    "edge_excess_db": -5.591
+   },
+   "reconstruction": {
+    "step_ratio": 0.761,
+    "heard_hf_db_5000": -10.121,
+    "added_hf_re_music_db_5000": -304.834,
+    "edge_excess_db": -6.059
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003144,
+   "old_peak": 0.23
+  },
+  {
+   "event": "bass_hard_c__off__3",
+   "old": "bass_hard_c",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.651,
+    "heard_hf_db_5000": -12.805,
+    "edge_excess_db": -9.68
+   },
+   "reconstruction": {
+    "step_ratio": 0.595,
+    "heard_hf_db_5000": -13.103,
+    "added_hf_re_music_db_5000": -304.308,
+    "edge_excess_db": -10.333
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.009467,
+   "old_peak": 0.2247
+  },
+  {
+   "event": "bass_hard_c__off__3",
+   "old": "bass_hard_c",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.726,
+    "heard_hf_db_5000": -11.006,
+    "edge_excess_db": -7.423
+   },
+   "reconstruction": {
+    "step_ratio": 0.71,
+    "heard_hf_db_5000": -11.376,
+    "added_hf_re_music_db_5000": -304.308,
+    "edge_excess_db": -8.076
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.00539,
+   "old_peak": 0.2247
+  },
+  {
+   "event": "bass_hard_c__off__3",
+   "old": "bass_hard_c",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.74,
+    "heard_hf_db_5000": -9.014,
+    "edge_excess_db": -5.669
+   },
+   "reconstruction": {
+    "step_ratio": 0.733,
+    "heard_hf_db_5000": -9.273,
+    "added_hf_re_music_db_5000": -304.308,
+    "edge_excess_db": -6.097
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003462,
+   "old_peak": 0.2247
+  },
+  {
+   "event": "bd_boom__kick__1",
+   "old": "bd_boom",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.99,
+    "heard_hf_db_5000": -0.027,
+    "edge_excess_db": 20.478,
+    "peak_re_louder_db": -0.0
+   },
+   "reconstruction": {
+    "step_ratio": 0.992,
+    "heard_hf_db_5000": 0.039,
+    "added_hf_re_music_db_5000": -39.124,
+    "edge_excess_db": 20.256,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": -0.323
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.016972,
+   "old_peak": 0.25
+  },
+  {
+   "event": "bd_boom__kick__1",
+   "old": "bd_boom",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.883,
+    "heard_hf_db_5000": -0.004,
+    "edge_excess_db": 12.378,
+    "peak_re_louder_db": 0.038
+   },
+   "reconstruction": {
+    "step_ratio": 0.884,
+    "heard_hf_db_5000": -0.002,
+    "added_hf_re_music_db_5000": -312.978,
+    "edge_excess_db": 12.292,
+    "peak_re_today_db": 0.002,
+    "peak_re_louder_db": 0.002,
+    "level2ms_re_today_db": -0.26
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.008981,
+   "old_peak": 0.25
+  },
+  {
+   "event": "bd_boom__kick__1",
+   "old": "bd_boom",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.928,
+    "heard_hf_db_5000": 0.004,
+    "edge_excess_db": 8.028,
+    "peak_re_louder_db": 2.406
+   },
+   "reconstruction": {
+    "step_ratio": 0.926,
+    "heard_hf_db_5000": -0.005,
+    "added_hf_re_music_db_5000": -312.978,
+    "edge_excess_db": 8.002,
+    "peak_re_today_db": 2.249,
+    "peak_re_louder_db": 2.249,
+    "level2ms_re_today_db": 2.043
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.006098,
+   "old_peak": 0.25
+  },
+  {
+   "event": "bd_boom__kick__2",
+   "old": "bd_boom",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 1.038,
+    "heard_hf_db_5000": -0.011,
+    "edge_excess_db": 18.512,
+    "peak_re_louder_db": -0.0
+   },
+   "reconstruction": {
+    "step_ratio": 1.039,
+    "heard_hf_db_5000": 0.02,
+    "added_hf_re_music_db_5000": -40.656,
+    "edge_excess_db": 18.57,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": -0.408
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.010039,
+   "old_peak": 0.231
+  },
+  {
+   "event": "bd_boom__kick__2",
+   "old": "bd_boom",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.976,
+    "heard_hf_db_5000": -0.002,
+    "edge_excess_db": 9.157,
+    "peak_re_louder_db": 0.004
+   },
+   "reconstruction": {
+    "step_ratio": 0.978,
+    "heard_hf_db_5000": -0.0,
+    "added_hf_re_music_db_5000": -311.648,
+    "edge_excess_db": 9.271,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": -0.931
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.00416,
+   "old_peak": 0.231
+  },
+  {
+   "event": "bd_boom__kick__2",
+   "old": "bd_boom",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.982,
+    "heard_hf_db_5000": -0.002,
+    "edge_excess_db": 4.855,
+    "peak_re_louder_db": 0.432
+   },
+   "reconstruction": {
+    "step_ratio": 0.983,
+    "heard_hf_db_5000": -0.0,
+    "added_hf_re_music_db_5000": -311.648,
+    "edge_excess_db": 4.897,
+    "peak_re_today_db": 0.394,
+    "peak_re_louder_db": 0.394,
+    "level2ms_re_today_db": -0.38
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.002272,
+   "old_peak": 0.231
+  },
+  {
+   "event": "bd_boom__kick__3",
+   "old": "bd_boom",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 1.029,
+    "heard_hf_db_5000": 0.011,
+    "edge_excess_db": 11.59,
+    "peak_re_louder_db": 0.0
+   },
+   "reconstruction": {
+    "step_ratio": 1.028,
+    "heard_hf_db_5000": -0.008,
+    "added_hf_re_music_db_5000": -311.967,
+    "edge_excess_db": 11.049,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": 0.367
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.004073,
+   "old_peak": 0.1775
+  },
+  {
+   "event": "bd_boom__kick__3",
+   "old": "bd_boom",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 1.056,
+    "heard_hf_db_5000": 0.003,
+    "edge_excess_db": 6.629,
+    "peak_re_louder_db": -0.012
+   },
+   "reconstruction": {
+    "step_ratio": 1.056,
+    "heard_hf_db_5000": 0.003,
+    "added_hf_re_music_db_5000": -49.235,
+    "edge_excess_db": 6.366,
+    "peak_re_today_db": -0.001,
+    "peak_re_louder_db": -0.001,
+    "level2ms_re_today_db": 0.773
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003039,
+   "old_peak": 0.1775
+  },
+  {
+   "event": "bd_boom__kick__3",
+   "old": "bd_boom",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 1.033,
+    "heard_hf_db_5000": -0.002,
+    "edge_excess_db": 4.13,
+    "peak_re_louder_db": -0.083
+   },
+   "reconstruction": {
+    "step_ratio": 1.034,
+    "heard_hf_db_5000": 0.004,
+    "added_hf_re_music_db_5000": -47.612,
+    "edge_excess_db": 3.969,
+    "peak_re_today_db": -0.083,
+    "peak_re_louder_db": -0.083,
+    "level2ms_re_today_db": 0.378
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.00259,
+   "old_peak": 0.1775
+  },
+  {
+   "event": "bd_boom__off__1",
+   "old": "bd_boom",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 3.664,
+    "heard_hf_db_5000": 14.133,
+    "edge_excess_db": 20.478
+   },
+   "reconstruction": {
+    "step_ratio": 3.634,
+    "heard_hf_db_5000": 12.659,
+    "added_hf_re_music_db_5000": -54.098,
+    "edge_excess_db": 20.256
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.016972,
+   "old_peak": 0.25
+  },
+  {
+   "event": "bd_boom__off__1",
+   "old": "bd_boom",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 1.948,
+    "heard_hf_db_5000": 3.492,
+    "edge_excess_db": 12.378
+   },
+   "reconstruction": {
+    "step_ratio": 1.937,
+    "heard_hf_db_5000": 2.121,
+    "added_hf_re_music_db_5000": -68.524,
+    "edge_excess_db": 12.292
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.008981,
+   "old_peak": 0.25
+  },
+  {
+   "event": "bd_boom__off__1",
+   "old": "bd_boom",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 1.379,
+    "heard_hf_db_5000": -2.749,
+    "edge_excess_db": 8.028
+   },
+   "reconstruction": {
+    "step_ratio": 1.373,
+    "heard_hf_db_5000": -3.534,
+    "added_hf_re_music_db_5000": -310.286,
+    "edge_excess_db": 8.002
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.006098,
+   "old_peak": 0.25
+  },
+  {
+   "event": "bd_boom__off__2",
+   "old": "bd_boom",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 3.314,
+    "heard_hf_db_5000": 8.816,
+    "edge_excess_db": 18.51
+   },
+   "reconstruction": {
+    "step_ratio": 3.364,
+    "heard_hf_db_5000": 8.058,
+    "added_hf_re_music_db_5000": -57.547,
+    "edge_excess_db": 18.568
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.010039,
+   "old_peak": 0.231
+  },
+  {
+   "event": "bd_boom__off__2",
+   "old": "bd_boom",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 1.743,
+    "heard_hf_db_5000": -5.064,
+    "edge_excess_db": 9.156
+   },
+   "reconstruction": {
+    "step_ratio": 1.76,
+    "heard_hf_db_5000": -5.113,
+    "added_hf_re_music_db_5000": -308.235,
+    "edge_excess_db": 9.27
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.00416,
+   "old_peak": 0.231
+  },
+  {
+   "event": "bd_boom__off__2",
+   "old": "bd_boom",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 1.299,
+    "heard_hf_db_5000": -8.902,
+    "edge_excess_db": 4.853
+   },
+   "reconstruction": {
+    "step_ratio": 1.307,
+    "heard_hf_db_5000": -9.202,
+    "added_hf_re_music_db_5000": -308.235,
+    "edge_excess_db": 4.895
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.002272,
+   "old_peak": 0.231
+  },
+  {
+   "event": "bd_boom__off__3",
+   "old": "bd_boom",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 1.331,
+    "heard_hf_db_5000": 3.618,
+    "edge_excess_db": 11.59
+   },
+   "reconstruction": {
+    "step_ratio": 1.27,
+    "heard_hf_db_5000": 1.511,
+    "added_hf_re_music_db_5000": -65.861,
+    "edge_excess_db": 11.049
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.004073,
+   "old_peak": 0.1775
+  },
+  {
+   "event": "bd_boom__off__3",
+   "old": "bd_boom",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 1.0,
+    "heard_hf_db_5000": -2.867,
+    "edge_excess_db": 6.629
+   },
+   "reconstruction": {
+    "step_ratio": 1.0,
+    "heard_hf_db_5000": -4.682,
+    "added_hf_re_music_db_5000": -305.801,
+    "edge_excess_db": 6.366
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003039,
+   "old_peak": 0.1775
+  },
+  {
+   "event": "bd_boom__off__3",
+   "old": "bd_boom",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 1.0,
+    "heard_hf_db_5000": -5.85,
+    "edge_excess_db": 4.13
+   },
+   "reconstruction": {
+    "step_ratio": 1.0,
+    "heard_hf_db_5000": -7.036,
+    "added_hf_re_music_db_5000": -305.801,
+    "edge_excess_db": 3.969
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.00259,
+   "old_peak": 0.1775
+  },
+  {
+   "event": "drum_cymbal_open__kick__1",
+   "old": "drum_cymbal_open",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.929,
+    "heard_hf_db_5000": -11.958,
+    "edge_excess_db": -9.895,
+    "peak_re_louder_db": 0.0
+   },
+   "reconstruction": {
+    "step_ratio": 0.869,
+    "heard_hf_db_5000": -12.177,
+    "added_hf_re_music_db_5000": -311.48,
+    "edge_excess_db": -10.314,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": 0.057
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.009233,
+   "old_peak": 0.2371
+  },
+  {
+   "event": "drum_cymbal_open__kick__1",
+   "old": "drum_cymbal_open",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.972,
+    "heard_hf_db_5000": -11.259,
+    "edge_excess_db": -8.799,
+    "peak_re_louder_db": 0.007
+   },
+   "reconstruction": {
+    "step_ratio": 0.956,
+    "heard_hf_db_5000": -11.405,
+    "added_hf_re_music_db_5000": -311.48,
+    "edge_excess_db": -9.088,
+    "peak_re_today_db": 0.001,
+    "peak_re_louder_db": 0.001,
+    "level2ms_re_today_db": 0.082
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.007044,
+   "old_peak": 0.2371
+  },
+  {
+   "event": "drum_cymbal_open__kick__1",
+   "old": "drum_cymbal_open",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.98,
+    "heard_hf_db_5000": -10.19,
+    "edge_excess_db": -7.284,
+    "peak_re_louder_db": 1.37
+   },
+   "reconstruction": {
+    "step_ratio": 0.973,
+    "heard_hf_db_5000": -10.379,
+    "added_hf_re_music_db_5000": -311.48,
+    "edge_excess_db": -7.582,
+    "peak_re_today_db": 1.214,
+    "peak_re_louder_db": 1.214,
+    "level2ms_re_today_db": 0.051
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.005831,
+   "old_peak": 0.2371
+  },
+  {
+   "event": "drum_cymbal_open__kick__2",
+   "old": "drum_cymbal_open",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.496,
+    "heard_hf_db_5000": -12.622,
+    "edge_excess_db": -11.769,
+    "peak_re_louder_db": 0.0
+   },
+   "reconstruction": {
+    "step_ratio": 0.493,
+    "heard_hf_db_5000": -12.829,
+    "added_hf_re_music_db_5000": -311.172,
+    "edge_excess_db": -12.778,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": -0.032
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.006573,
+   "old_peak": 0.1507
+  },
+  {
+   "event": "drum_cymbal_open__kick__2",
+   "old": "drum_cymbal_open",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.676,
+    "heard_hf_db_5000": -11.039,
+    "edge_excess_db": -8.097,
+    "peak_re_louder_db": 0.006
+   },
+   "reconstruction": {
+    "step_ratio": 0.626,
+    "heard_hf_db_5000": -11.266,
+    "added_hf_re_music_db_5000": -311.172,
+    "edge_excess_db": -8.601,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": -0.045
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.004319,
+   "old_peak": 0.1507
+  },
+  {
+   "event": "drum_cymbal_open__kick__2",
+   "old": "drum_cymbal_open",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.846,
+    "heard_hf_db_5000": -9.71,
+    "edge_excess_db": -6.371,
+    "peak_re_louder_db": 0.474
+   },
+   "reconstruction": {
+    "step_ratio": 0.817,
+    "heard_hf_db_5000": -9.916,
+    "added_hf_re_music_db_5000": -311.172,
+    "edge_excess_db": -6.687,
+    "peak_re_today_db": 0.428,
+    "peak_re_louder_db": 0.428,
+    "level2ms_re_today_db": -0.03
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.002363,
+   "old_peak": 0.1507
+  },
+  {
+   "event": "drum_cymbal_open__kick__3",
+   "old": "drum_cymbal_open",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.799,
+    "heard_hf_db_5000": -10.826,
+    "edge_excess_db": -11.97,
+    "peak_re_louder_db": 0.0
+   },
+   "reconstruction": {
+    "step_ratio": 0.796,
+    "heard_hf_db_5000": -10.878,
+    "added_hf_re_music_db_5000": -311.113,
+    "edge_excess_db": -12.513,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": 0.022
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.002231,
+   "old_peak": 0.0992
+  },
+  {
+   "event": "drum_cymbal_open__kick__3",
+   "old": "drum_cymbal_open",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.799,
+    "heard_hf_db_5000": -10.462,
+    "edge_excess_db": -10.162,
+    "peak_re_louder_db": -0.001
+   },
+   "reconstruction": {
+    "step_ratio": 0.799,
+    "heard_hf_db_5000": -10.539,
+    "added_hf_re_music_db_5000": -311.113,
+    "edge_excess_db": -10.51,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": 0.017
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.001898,
+   "old_peak": 0.0992
+  },
+  {
+   "event": "drum_cymbal_open__kick__3",
+   "old": "drum_cymbal_open",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.799,
+    "heard_hf_db_5000": -9.649,
+    "edge_excess_db": -8.35,
+    "peak_re_louder_db": 0.184
+   },
+   "reconstruction": {
+    "step_ratio": 0.799,
+    "heard_hf_db_5000": -9.768,
+    "added_hf_re_music_db_5000": -311.113,
+    "edge_excess_db": -8.638,
+    "peak_re_today_db": 0.154,
+    "peak_re_louder_db": 0.154,
+    "level2ms_re_today_db": 0.028
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.001612,
+   "old_peak": 0.0992
+  },
+  {
+   "event": "drum_cymbal_open__off__1",
+   "old": "drum_cymbal_open",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.943,
+    "heard_hf_db_5000": -11.982,
+    "edge_excess_db": -9.895
+   },
+   "reconstruction": {
+    "step_ratio": 0.885,
+    "heard_hf_db_5000": -12.2,
+    "added_hf_re_music_db_5000": -300.999,
+    "edge_excess_db": -10.314
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.009233,
+   "old_peak": 0.2371
+  },
+  {
+   "event": "drum_cymbal_open__off__1",
+   "old": "drum_cymbal_open",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.986,
+    "heard_hf_db_5000": -11.289,
+    "edge_excess_db": -8.799
+   },
+   "reconstruction": {
+    "step_ratio": 0.97,
+    "heard_hf_db_5000": -11.435,
+    "added_hf_re_music_db_5000": -300.999,
+    "edge_excess_db": -9.088
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.007044,
+   "old_peak": 0.2371
+  },
+  {
+   "event": "drum_cymbal_open__off__1",
+   "old": "drum_cymbal_open",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.994,
+    "heard_hf_db_5000": -10.209,
+    "edge_excess_db": -7.284
+   },
+   "reconstruction": {
+    "step_ratio": 0.987,
+    "heard_hf_db_5000": -10.399,
+    "added_hf_re_music_db_5000": -300.999,
+    "edge_excess_db": -7.582
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.005831,
+   "old_peak": 0.2371
+  },
+  {
+   "event": "drum_cymbal_open__off__2",
+   "old": "drum_cymbal_open",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.524,
+    "heard_hf_db_5000": -12.814,
+    "edge_excess_db": -11.769
+   },
+   "reconstruction": {
+    "step_ratio": 0.521,
+    "heard_hf_db_5000": -13.029,
+    "added_hf_re_music_db_5000": -295.946,
+    "edge_excess_db": -12.778
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.006573,
+   "old_peak": 0.1507
+  },
+  {
+   "event": "drum_cymbal_open__off__2",
+   "old": "drum_cymbal_open",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.682,
+    "heard_hf_db_5000": -11.165,
+    "edge_excess_db": -8.097
+   },
+   "reconstruction": {
+    "step_ratio": 0.628,
+    "heard_hf_db_5000": -11.4,
+    "added_hf_re_music_db_5000": -295.946,
+    "edge_excess_db": -8.601
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.004319,
+   "old_peak": 0.1507
+  },
+  {
+   "event": "drum_cymbal_open__off__2",
+   "old": "drum_cymbal_open",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.849,
+    "heard_hf_db_5000": -9.802,
+    "edge_excess_db": -6.371
+   },
+   "reconstruction": {
+    "step_ratio": 0.82,
+    "heard_hf_db_5000": -10.013,
+    "added_hf_re_music_db_5000": -295.946,
+    "edge_excess_db": -6.687
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.002363,
+   "old_peak": 0.1507
+  },
+  {
+   "event": "drum_cymbal_open__off__3",
+   "old": "drum_cymbal_open",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.657,
+    "heard_hf_db_5000": -11.109,
+    "edge_excess_db": -11.97
+   },
+   "reconstruction": {
+    "step_ratio": 0.655,
+    "heard_hf_db_5000": -11.167,
+    "added_hf_re_music_db_5000": -292.068,
+    "edge_excess_db": -12.513
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.002231,
+   "old_peak": 0.0992
+  },
+  {
+   "event": "drum_cymbal_open__off__3",
+   "old": "drum_cymbal_open",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.658,
+    "heard_hf_db_5000": -10.616,
+    "edge_excess_db": -10.162
+   },
+   "reconstruction": {
+    "step_ratio": 0.657,
+    "heard_hf_db_5000": -10.706,
+    "added_hf_re_music_db_5000": -292.068,
+    "edge_excess_db": -10.51
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.001898,
+   "old_peak": 0.0992
+  },
+  {
+   "event": "drum_cymbal_open__off__3",
+   "old": "drum_cymbal_open",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.658,
+    "heard_hf_db_5000": -9.713,
+    "edge_excess_db": -8.35
+   },
+   "reconstruction": {
+    "step_ratio": 0.657,
+    "heard_hf_db_5000": -9.84,
+    "added_hf_re_music_db_5000": -292.068,
+    "edge_excess_db": -8.638
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.001612,
+   "old_peak": 0.0992
+  },
+  {
+   "event": "loop_breakbeat__kick__1",
+   "old": "loop_breakbeat",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.984,
+    "heard_hf_db_5000": -2.415,
+    "edge_excess_db": -14.34,
+    "peak_re_louder_db": 0.0
+   },
+   "reconstruction": {
+    "step_ratio": 0.983,
+    "heard_hf_db_5000": -2.444,
+    "added_hf_re_music_db_5000": -312.669,
+    "edge_excess_db": -15.065,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": 0.927
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.007687,
+   "old_peak": 0.1413
+  },
+  {
+   "event": "loop_breakbeat__kick__1",
+   "old": "loop_breakbeat",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 1.029,
+    "heard_hf_db_5000": -2.422,
+    "edge_excess_db": -12.232,
+    "peak_re_louder_db": 0.354
+   },
+   "reconstruction": {
+    "step_ratio": 1.027,
+    "heard_hf_db_5000": -2.424,
+    "added_hf_re_music_db_5000": -312.669,
+    "edge_excess_db": -12.649,
+    "peak_re_today_db": 0.26,
+    "peak_re_louder_db": 0.26,
+    "level2ms_re_today_db": 1.658
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003428,
+   "old_peak": 0.1413
+  },
+  {
+   "event": "loop_breakbeat__kick__1",
+   "old": "loop_breakbeat",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 1.019,
+    "heard_hf_db_5000": -2.419,
+    "edge_excess_db": -10.514,
+    "peak_re_louder_db": 0.608
+   },
+   "reconstruction": {
+    "step_ratio": 1.019,
+    "heard_hf_db_5000": -2.425,
+    "added_hf_re_music_db_5000": -312.669,
+    "edge_excess_db": -10.966,
+    "peak_re_today_db": 0.565,
+    "peak_re_louder_db": 0.565,
+    "level2ms_re_today_db": 1.633
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.00197,
+   "old_peak": 0.1413
+  },
+  {
+   "event": "loop_breakbeat__kick__2",
+   "old": "loop_breakbeat",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 1.041,
+    "heard_hf_db_5000": -8.458,
+    "edge_excess_db": -16.391,
+    "peak_re_louder_db": 0.0
+   },
+   "reconstruction": {
+    "step_ratio": 1.044,
+    "heard_hf_db_5000": -8.453,
+    "added_hf_re_music_db_5000": -312.235,
+    "edge_excess_db": -17.306,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": -0.43
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.006373,
+   "old_peak": 0.1478
+  },
+  {
+   "event": "loop_breakbeat__kick__2",
+   "old": "loop_breakbeat",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.952,
+    "heard_hf_db_5000": -8.587,
+    "edge_excess_db": -12.289,
+    "peak_re_louder_db": 0.012
+   },
+   "reconstruction": {
+    "step_ratio": 0.945,
+    "heard_hf_db_5000": -8.605,
+    "added_hf_re_music_db_5000": -312.235,
+    "edge_excess_db": -13.202,
+    "peak_re_today_db": 0.001,
+    "peak_re_louder_db": 0.001,
+    "level2ms_re_today_db": -0.784
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.004009,
+   "old_peak": 0.1478
+  },
+  {
+   "event": "loop_breakbeat__kick__2",
+   "old": "loop_breakbeat",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.97,
+    "heard_hf_db_5000": -8.402,
+    "edge_excess_db": -9.284,
+    "peak_re_louder_db": 1.239
+   },
+   "reconstruction": {
+    "step_ratio": 0.965,
+    "heard_hf_db_5000": -8.475,
+    "added_hf_re_music_db_5000": -312.235,
+    "edge_excess_db": -9.896,
+    "peak_re_today_db": 1.146,
+    "peak_re_louder_db": 1.146,
+    "level2ms_re_today_db": 0.245
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003127,
+   "old_peak": 0.1478
+  },
+  {
+   "event": "loop_breakbeat__kick__3",
+   "old": "loop_breakbeat",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 1.078,
+    "heard_hf_db_5000": -2.52,
+    "edge_excess_db": -10.449,
+    "peak_re_louder_db": -0.0
+   },
+   "reconstruction": {
+    "step_ratio": 1.078,
+    "heard_hf_db_5000": -2.495,
+    "added_hf_re_music_db_5000": -311.134,
+    "edge_excess_db": -11.492,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": -0.454
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.008537,
+   "old_peak": 0.1408
+  },
+  {
+   "event": "loop_breakbeat__kick__3",
+   "old": "loop_breakbeat",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.996,
+    "heard_hf_db_5000": -2.572,
+    "edge_excess_db": -8.465,
+    "peak_re_louder_db": 0.007
+   },
+   "reconstruction": {
+    "step_ratio": 1.002,
+    "heard_hf_db_5000": -2.57,
+    "added_hf_re_music_db_5000": -311.134,
+    "edge_excess_db": -8.999,
+    "peak_re_today_db": 0.001,
+    "peak_re_louder_db": 0.001,
+    "level2ms_re_today_db": -0.944
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003839,
+   "old_peak": 0.1408
+  },
+  {
+   "event": "loop_breakbeat__kick__3",
+   "old": "loop_breakbeat",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.993,
+    "heard_hf_db_5000": -2.559,
+    "edge_excess_db": -6.73,
+    "peak_re_louder_db": 0.648
+   },
+   "reconstruction": {
+    "step_ratio": 0.995,
+    "heard_hf_db_5000": -2.57,
+    "added_hf_re_music_db_5000": -311.134,
+    "edge_excess_db": -7.118,
+    "peak_re_today_db": 0.596,
+    "peak_re_louder_db": 0.596,
+    "level2ms_re_today_db": -0.271
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.002256,
+   "old_peak": 0.1408
+  },
+  {
+   "event": "loop_breakbeat__off__1",
+   "old": "loop_breakbeat",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.82,
+    "heard_hf_db_5000": -17.058,
+    "edge_excess_db": -14.34
+   },
+   "reconstruction": {
+    "step_ratio": 0.788,
+    "heard_hf_db_5000": -17.39,
+    "added_hf_re_music_db_5000": -305.503,
+    "edge_excess_db": -15.065
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.007687,
+   "old_peak": 0.1413
+  },
+  {
+   "event": "loop_breakbeat__off__1",
+   "old": "loop_breakbeat",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.563,
+    "heard_hf_db_5000": -15.875,
+    "edge_excess_db": -12.232
+   },
+   "reconstruction": {
+    "step_ratio": 0.564,
+    "heard_hf_db_5000": -16.103,
+    "added_hf_re_music_db_5000": -305.503,
+    "edge_excess_db": -12.649
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003428,
+   "old_peak": 0.1413
+  },
+  {
+   "event": "loop_breakbeat__off__1",
+   "old": "loop_breakbeat",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.479,
+    "heard_hf_db_5000": -14.629,
+    "edge_excess_db": -10.514
+   },
+   "reconstruction": {
+    "step_ratio": 0.48,
+    "heard_hf_db_5000": -14.906,
+    "added_hf_re_music_db_5000": -305.503,
+    "edge_excess_db": -10.966
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.00197,
+   "old_peak": 0.1413
+  },
+  {
+   "event": "loop_breakbeat__off__2",
+   "old": "loop_breakbeat",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.288,
+    "heard_hf_db_5000": -17.233,
+    "edge_excess_db": -16.391
+   },
+   "reconstruction": {
+    "step_ratio": 0.293,
+    "heard_hf_db_5000": -17.427,
+    "added_hf_re_music_db_5000": -305.186,
+    "edge_excess_db": -17.306
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.006373,
+   "old_peak": 0.1478
+  },
+  {
+   "event": "loop_breakbeat__off__2",
+   "old": "loop_breakbeat",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.374,
+    "heard_hf_db_5000": -15.646,
+    "edge_excess_db": -12.289
+   },
+   "reconstruction": {
+    "step_ratio": 0.342,
+    "heard_hf_db_5000": -15.988,
+    "added_hf_re_music_db_5000": -305.186,
+    "edge_excess_db": -13.202
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.004009,
+   "old_peak": 0.1478
+  },
+  {
+   "event": "loop_breakbeat__off__2",
+   "old": "loop_breakbeat",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.443,
+    "heard_hf_db_5000": -13.538,
+    "edge_excess_db": -9.284
+   },
+   "reconstruction": {
+    "step_ratio": 0.426,
+    "heard_hf_db_5000": -13.89,
+    "added_hf_re_music_db_5000": -305.186,
+    "edge_excess_db": -9.896
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003127,
+   "old_peak": 0.1478
+  },
+  {
+   "event": "loop_breakbeat__off__3",
+   "old": "loop_breakbeat",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 1.175,
+    "heard_hf_db_5000": -15.747,
+    "edge_excess_db": -10.449
+   },
+   "reconstruction": {
+    "step_ratio": 1.163,
+    "heard_hf_db_5000": -16.262,
+    "added_hf_re_music_db_5000": -304.596,
+    "edge_excess_db": -11.492
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.008537,
+   "old_peak": 0.1408
+  },
+  {
+   "event": "loop_breakbeat__off__3",
+   "old": "loop_breakbeat",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 0.786,
+    "heard_hf_db_5000": -13.639,
+    "edge_excess_db": -8.465
+   },
+   "reconstruction": {
+    "step_ratio": 0.791,
+    "heard_hf_db_5000": -14.015,
+    "added_hf_re_music_db_5000": -304.596,
+    "edge_excess_db": -8.999
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003839,
+   "old_peak": 0.1408
+  },
+  {
+   "event": "loop_breakbeat__off__3",
+   "old": "loop_breakbeat",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 0.731,
+    "heard_hf_db_5000": -11.886,
+    "edge_excess_db": -6.73
+   },
+   "reconstruction": {
+    "step_ratio": 0.706,
+    "heard_hf_db_5000": -12.208,
+    "added_hf_re_music_db_5000": -304.596,
+    "edge_excess_db": -7.118
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.002256,
+   "old_peak": 0.1408
+  },
+  {
+   "event": "sine_41__kick__1",
+   "old": "sine_41",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.963,
+    "heard_hf_db_5000": 0.005,
+    "edge_excess_db": 19.134,
+    "peak_re_louder_db": 0.0
+   },
+   "reconstruction": {
+    "step_ratio": 0.963,
+    "heard_hf_db_5000": -0.015,
+    "added_hf_re_music_db_5000": -314.771,
+    "edge_excess_db": 19.304,
+    "peak_re_today_db": 0.0,
+    "peak_re_louder_db": 0.0,
+    "level2ms_re_today_db": 0.953
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.007339,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__kick__1",
+   "old": "sine_41",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 1.004,
+    "heard_hf_db_5000": -0.0,
+    "edge_excess_db": 9.902,
+    "peak_re_louder_db": 0.171
+   },
+   "reconstruction": {
+    "step_ratio": 1.002,
+    "heard_hf_db_5000": -0.001,
+    "added_hf_re_music_db_5000": -314.771,
+    "edge_excess_db": 10.05,
+    "peak_re_today_db": 0.081,
+    "peak_re_louder_db": 0.081,
+    "level2ms_re_today_db": 1.618
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.002799,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__kick__1",
+   "old": "sine_41",
+   "incoming": "kick",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 1.005,
+    "heard_hf_db_5000": 0.002,
+    "edge_excess_db": 6.344,
+    "peak_re_louder_db": 0.428
+   },
+   "reconstruction": {
+    "step_ratio": 1.004,
+    "heard_hf_db_5000": -0.002,
+    "added_hf_re_music_db_5000": -314.771,
+    "edge_excess_db": 6.352,
+    "peak_re_today_db": 0.387,
+    "peak_re_louder_db": 0.387,
+    "level2ms_re_today_db": 1.723
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.001445,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__kick__2",
+   "old": "sine_41",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.973,
+    "heard_hf_db_5000": 0.019,
+    "edge_excess_db": 25.281,
+    "peak_re_louder_db": 0.794
+   },
+   "reconstruction": {
+    "step_ratio": 0.971,
+    "heard_hf_db_5000": -0.031,
+    "added_hf_re_music_db_5000": -314.109,
+    "edge_excess_db": 25.247,
+    "peak_re_today_db": 0.309,
+    "peak_re_louder_db": 0.309,
+    "level2ms_re_today_db": 2.006
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.014884,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__kick__2",
+   "old": "sine_41",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 1.061,
+    "heard_hf_db_5000": 0.003,
+    "edge_excess_db": 15.745,
+    "peak_re_louder_db": 2.684
+   },
+   "reconstruction": {
+    "step_ratio": 1.058,
+    "heard_hf_db_5000": 0.001,
+    "added_hf_re_music_db_5000": -58.675,
+    "edge_excess_db": 15.801,
+    "peak_re_today_db": 2.546,
+    "peak_re_louder_db": 2.546,
+    "level2ms_re_today_db": 3.296
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.006687,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__kick__2",
+   "old": "sine_41",
+   "incoming": "kick",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 1.039,
+    "heard_hf_db_5000": -0.0,
+    "edge_excess_db": 10.396,
+    "peak_re_louder_db": 3.075
+   },
+   "reconstruction": {
+    "step_ratio": 1.04,
+    "heard_hf_db_5000": 0.002,
+    "added_hf_re_music_db_5000": -53.469,
+    "edge_excess_db": 10.462,
+    "peak_re_today_db": 3.01,
+    "peak_re_louder_db": 3.01,
+    "level2ms_re_today_db": 3.402
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003951,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__kick__3",
+   "old": "sine_41",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 0.989,
+    "heard_hf_db_5000": 0.028,
+    "edge_excess_db": 25.02,
+    "peak_re_louder_db": 1.813
+   },
+   "reconstruction": {
+    "step_ratio": 0.987,
+    "heard_hf_db_5000": -0.041,
+    "added_hf_re_music_db_5000": -313.605,
+    "edge_excess_db": 24.899,
+    "peak_re_today_db": 1.361,
+    "peak_re_louder_db": 1.361,
+    "level2ms_re_today_db": 2.509
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.018835,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__kick__3",
+   "old": "sine_41",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 1.104,
+    "heard_hf_db_5000": 0.003,
+    "edge_excess_db": 15.947,
+    "peak_re_louder_db": 3.762
+   },
+   "reconstruction": {
+    "step_ratio": 1.102,
+    "heard_hf_db_5000": 0.001,
+    "added_hf_re_music_db_5000": -56.622,
+    "edge_excess_db": 15.924,
+    "peak_re_today_db": 3.607,
+    "peak_re_louder_db": 3.607,
+    "level2ms_re_today_db": 4.096
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.009136,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__kick__3",
+   "old": "sine_41",
+   "incoming": "kick",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 1.065,
+    "heard_hf_db_5000": -0.004,
+    "edge_excess_db": 10.764,
+    "peak_re_louder_db": 4.201
+   },
+   "reconstruction": {
+    "step_ratio": 1.066,
+    "heard_hf_db_5000": 0.003,
+    "added_hf_re_music_db_5000": -50.723,
+    "edge_excess_db": 10.777,
+    "peak_re_today_db": 4.129,
+    "peak_re_louder_db": 4.129,
+    "level2ms_re_today_db": 4.298
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.00582,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__off__1",
+   "old": "sine_41",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 2.872,
+    "heard_hf_db_5000": 7.026,
+    "edge_excess_db": 19.135
+   },
+   "reconstruction": {
+    "step_ratio": 2.94,
+    "heard_hf_db_5000": 6.655,
+    "added_hf_re_music_db_5000": -63.139,
+    "edge_excess_db": 19.305
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.007339,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__off__1",
+   "old": "sine_41",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 1.592,
+    "heard_hf_db_5000": -5.884,
+    "edge_excess_db": 9.902
+   },
+   "reconstruction": {
+    "step_ratio": 1.62,
+    "heard_hf_db_5000": -5.632,
+    "added_hf_re_music_db_5000": -310.936,
+    "edge_excess_db": 10.05
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.002799,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__off__1",
+   "old": "sine_41",
+   "incoming": "off",
+   "cut_line": 1,
+   "cut_sample": 5759,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 1.263,
+    "heard_hf_db_5000": -7.442,
+    "edge_excess_db": 6.345
+   },
+   "reconstruction": {
+    "step_ratio": 1.273,
+    "heard_hf_db_5000": -7.872,
+    "added_hf_re_music_db_5000": -310.936,
+    "edge_excess_db": 6.353
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.001445,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__off__2",
+   "old": "sine_41",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 5.037,
+    "heard_hf_db_5000": 13.525,
+    "edge_excess_db": 25.282
+   },
+   "reconstruction": {
+    "step_ratio": 5.081,
+    "heard_hf_db_5000": 12.384,
+    "added_hf_re_music_db_5000": -55.101,
+    "edge_excess_db": 25.248
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.014884,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__off__2",
+   "old": "sine_41",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 2.534,
+    "heard_hf_db_5000": 0.79,
+    "edge_excess_db": 15.745
+   },
+   "reconstruction": {
+    "step_ratio": 2.553,
+    "heard_hf_db_5000": -0.442,
+    "added_hf_re_music_db_5000": -309.791,
+    "edge_excess_db": 15.801
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.006687,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__off__2",
+   "old": "sine_41",
+   "incoming": "off",
+   "cut_line": 2,
+   "cut_sample": 11519,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 1.754,
+    "heard_hf_db_5000": -6.453,
+    "edge_excess_db": 10.396
+   },
+   "reconstruction": {
+    "step_ratio": 1.765,
+    "heard_hf_db_5000": -7.594,
+    "added_hf_re_music_db_5000": -309.791,
+    "edge_excess_db": 10.462
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.003951,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__off__3",
+   "old": "sine_41",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 1.0,
+   "product": {
+    "step_ratio": 6.034,
+    "heard_hf_db_5000": 16.086,
+    "edge_excess_db": 25.02
+   },
+   "reconstruction": {
+    "step_ratio": 6.047,
+    "heard_hf_db_5000": 14.807,
+    "added_hf_re_music_db_5000": -52.492,
+    "edge_excess_db": 24.898
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.018835,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__off__3",
+   "old": "sine_41",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 2.0,
+   "product": {
+    "step_ratio": 3.038,
+    "heard_hf_db_5000": 4.41,
+    "edge_excess_db": 15.946
+   },
+   "reconstruction": {
+    "step_ratio": 3.042,
+    "heard_hf_db_5000": 3.212,
+    "added_hf_re_music_db_5000": -66.76,
+    "edge_excess_db": 15.923
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.009136,
+   "old_peak": 0.25
+  },
+  {
+   "event": "sine_41__off__3",
+   "old": "sine_41",
+   "incoming": "off",
+   "cut_line": 3,
+   "cut_sample": 17279,
+   "L_ms": 3.0,
+   "product": {
+    "step_ratio": 2.059,
+    "heard_hf_db_5000": -2.455,
+    "edge_excess_db": 10.763
+   },
+   "reconstruction": {
+    "step_ratio": 2.061,
+    "heard_hf_db_5000": -3.204,
+    "added_hf_re_music_db_5000": -309.512,
+    "edge_excess_db": 10.777
+   },
+   "max_abs_diff_product_vs_reconstruction": 0.00582,
+   "old_peak": 0.25
+  }
+ ],
+ "summary": {
+  "heard_hf_db_5000": {
+   "n": 108,
+   "median_diff": 0.18,
+   "min_diff": -0.252,
+   "max_diff": 2.107
+  },
+  "edge_excess_db": {
+   "n": 108,
+   "median_diff": 0.401,
+   "min_diff": -0.17,
+   "max_diff": 1.292
+  },
+  "peak_re_louder_db": {
+   "n": 54,
+   "median_diff": 0.011,
+   "min_diff": -0.011,
+   "max_diff": 0.485
+  },
+  "step_ratio": {
+   "n": 108,
+   "median_diff": 0.003,
+   "min_diff": -0.068,
+   "max_diff": 0.067
+  },
+  "max_abs_sample_diff": 0.018835
+ }
+}
