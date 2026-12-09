@@ -69,9 +69,12 @@ PROVISIONAL_SETTINGS: dict[str, tuple[Any, str]] = {
 }
 
 THRESHOLD_RULES = {
-    "floor_plus_margin": "registered (plan N5.3): floor * 10^(margin_db / 20)",
-    "additive_union": "proposed (pre-registration R3-2), not adopted: B + s * sqrt(2 ln(M / alpha_capture))",
+    "floor_plus_margin": "superseded (plan N5.3; kept by name): floor * 10^(margin_db / 20)",
+    "additive_union": "adopted (pre-registration Revision 4, R4-2): B + s * sqrt(2 ln(M / alpha_capture))",
 }
+#: The rule used when none is named (pre-registration Revision 4, R4-2; before that revision: 'floor_plus_margin').
+DEFAULT_THRESHOLD_RULE = "additive_union"
+DETECTION_LIMIT_PROBABILITY = 0.9      # A_90 of R4-2: the amplitude claimed with probability 0.9
 
 
 def setting(section: str, key: str, override: Any = None) -> tuple[Any, str]:
@@ -87,15 +90,37 @@ def setting(section: str, key: str, override: Any = None) -> tuple[Any, str]:
         return value, f"module default ({source})"
 
 
-def claim_threshold(bias_floor: float, sigma: float, lines: int, *, rule: str = "floor_plus_margin",
+def detection_limit_factor(sigma_factor: float, probability: float) -> float:
+    """a / s at which a line of amplitude a (unknown phase, circular Gaussian error of standard deviation s per
+    component, no bias) exceeds the threshold ``sigma_factor`` * s with the given probability: the root of
+    P(chi-square(2, non-centrality (a/s)^2) > sigma_factor^2) = probability (the Marcum-Q function Q_1)."""
+    t2, p = float(sigma_factor) ** 2, float(probability)
+    if not (math.isfinite(t2) and t2 > 0.0) or not math.exp(-t2 / 2.0) < p < 1.0:
+        raise MeasurementError(errors.BAD_ARGUMENT, "need sigma_factor > 0 and exp(-sigma_factor^2 / 2) < "
+                                                    f"probability < 1, got ({sigma_factor!r}, {probability!r})")
+    lo, hi = 0.0, math.sqrt(t2) + 40.0
+    for _ in range(200):                                     # bisection: the survival function increases with a/s
+        mid = 0.5 * (lo + hi)
+        if float(stats.ncx2.sf(t2, 2, mid * mid)) < p:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+def claim_threshold(bias_floor: float, sigma: float, lines: int, *, rule: str = DEFAULT_THRESHOLD_RULE,
                     margin_db: float | None = None, alpha_capture: float | None = None) -> dict[str, Any]:
     """Amplitude above which a line may be claimed, in the units of ``bias_floor`` and ``sigma``.
 
-    ``rule='floor_plus_margin'`` (default; the registered rule of plan N5.3): bias_floor * 10^(margin_db / 20).
-    ``rule='additive_union'`` (PROPOSED in pre-registration R3-2, not adopted; never selected implicitly):
+    ``rule='additive_union'`` (default; adopted by pre-registration Revision 4, R4-2):
     bias_floor + sigma * sqrt(2 ln(lines / alpha_capture)), with bias_floor the summed certified bias floors B,
-    sigma the standard deviation s of the line estimate and ``lines`` the number M of lines tested in the capture.
-    A pure formula: measure_harmonics does not use it (detection there is the lines.py statistic)."""
+    sigma the standard deviation s of one component of the line estimate and ``lines`` the number M of lines
+    tested in the capture. The record also gives ``detection_limit_90`` = B + s sqrt(lambda), lambda the
+    non-centrality at which a chi-square variable with 2 degrees of freedom exceeds the squared factor with
+    probability 0.9 (reported with every non-claim).
+    ``rule='floor_plus_margin'`` (the earlier rule of plan N5.3, superseded; available by name only):
+    bias_floor * 10^(margin_db / 20).
+    A pure formula: measure_harmonics does not use it (its 'detection' field is the lines.py statistic)."""
     if rule not in THRESHOLD_RULES:
         raise MeasurementError(errors.BAD_ARGUMENT, f"unknown threshold rule {rule!r}; one of "
                                                     f"{sorted(THRESHOLD_RULES)}")
@@ -118,8 +143,10 @@ def claim_threshold(bias_floor: float, sigma: float, lines: int, *, rule: str = 
         if not 0.0 < alpha < 1.0:
             raise MeasurementError(errors.BAD_ARGUMENT, f"alpha_capture must be in (0, 1), got {alpha!r}")
         factor = math.sqrt(2.0 * math.log(lines / alpha))
+        limit = detection_limit_factor(factor, DETECTION_LIMIT_PROBABILITY)
         rec.update({"alpha_capture": alpha, "alpha_source": src, "sigma_factor": factor,
-                    "threshold": b + s * factor})
+                    "threshold": b + s * factor, "detection_limit_probability": DETECTION_LIMIT_PROBABILITY,
+                    "detection_limit_sigma_factor": limit, "detection_limit_90": b + s * limit})
     return rec
 
 

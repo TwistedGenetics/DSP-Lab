@@ -1135,3 +1135,6 @@ from dsp_lab.runner import cases_m2_3_stage_e as _cases_m2_3_stage_e  # noqa: E4
 
 # M2.4 resampling measurement (LAB-RS-*), deterministic criteria, pinned to candidate configuration 8.0.0
 from dsp_lab.runner import cases_m2_4 as _cases_m2_4  # noqa: E402,F401
+
+# M2.5 nonlinear measurement (LAB-NL-*), deterministic criteria, pinned to candidate configuration 8.0.0
+from dsp_lab.runner import cases_m2_5 as _cases_m2_5  # noqa: E402,F401

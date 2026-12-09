@@ -1,0 +1,1431 @@
+{
+ "content": "exact collision structure of 19 + 20 kHz two-tone products; a computation, no verdict",
+ "f1_hz": "19000",
+ "f2_hz": "20000",
+ "rule": "largest Q <= 5 with no tone in a collision group",
+ "largest_order_without_tone_collision": {
+  "192000": 5,
+  "48000": 3
+ },
+ "rows": [
+  {
+   "fs_hz": 192000,
+   "n": 3840,
+   "max_order": 2,
+   "products": 7,
+   "observed_lines": 7,
+   "colliding_lines": 0,
+   "products_in_collisions": 0,
+   "collisions": [],
+   "colliding_lines_with_a_tone": 0,
+   "products_observed_at_nyquist": [],
+   "conjugated_and_not_collided": [],
+   "product_plan": "accepted"
+  },
+  {
+   "fs_hz": 192000,
+   "n": 3840,
+   "max_order": 3,
+   "products": 13,
+   "observed_lines": 13,
+   "colliding_lines": 0,
+   "products_in_collisions": 0,
+   "collisions": [],
+   "colliding_lines_with_a_tone": 0,
+   "products_observed_at_nyquist": [],
+   "conjugated_and_not_collided": [],
+   "product_plan": "accepted"
+  },
+  {
+   "fs_hz": 192000,
+   "n": 3840,
+   "max_order": 4,
+   "products": 21,
+   "observed_lines": 21,
+   "colliding_lines": 0,
+   "products_in_collisions": 0,
+   "collisions": [],
+   "colliding_lines_with_a_tone": 0,
+   "products_observed_at_nyquist": [],
+   "conjugated_and_not_collided": [],
+   "product_plan": "accepted"
+  },
+  {
+   "fs_hz": 192000,
+   "n": 3840,
+   "max_order": 5,
+   "products": 31,
+   "observed_lines": 30,
+   "colliding_lines": 1,
+   "products_in_collisions": 2,
+   "collisions": [
+    {
+     "observed_hz": "95000",
+     "products": [
+      [
+       3,
+       2
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "holds_a_tone": false
+    }
+   ],
+   "colliding_lines_with_a_tone": 0,
+   "products_observed_at_nyquist": [
+    [
+     4,
+     1
+    ]
+   ],
+   "conjugated_and_not_collided": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "product_plan": "accepted"
+  },
+  {
+   "fs_hz": 192000,
+   "n": 3840,
+   "max_order": 6,
+   "products": 43,
+   "observed_lines": 38,
+   "colliding_lines": 5,
+   "products_in_collisions": 10,
+   "collisions": [
+    {
+     "observed_hz": "75000",
+     "products": [
+      [
+       3,
+       3
+      ],
+      [
+       5,
+       -1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "76000",
+     "products": [
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "77000",
+     "products": [
+      [
+       3,
+       1
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "78000",
+     "products": [
+      [
+       2,
+       2
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "95000",
+     "products": [
+      [
+       3,
+       2
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "holds_a_tone": false
+    }
+   ],
+   "colliding_lines_with_a_tone": 0,
+   "products_observed_at_nyquist": [
+    [
+     4,
+     1
+    ]
+   ],
+   "conjugated_and_not_collided": [
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "product_plan": "accepted"
+  },
+  {
+   "fs_hz": 192000,
+   "n": 3840,
+   "max_order": 7,
+   "products": 57,
+   "observed_lines": 46,
+   "colliding_lines": 11,
+   "products_in_collisions": 22,
+   "collisions": [
+    {
+     "observed_hz": "55000",
+     "products": [
+      [
+       3,
+       4
+      ],
+      [
+       5,
+       -2
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "56000",
+     "products": [
+      [
+       4,
+       -1
+      ],
+      [
+       4,
+       3
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "57000",
+     "products": [
+      [
+       3,
+       0
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "58000",
+     "products": [
+      [
+       2,
+       1
+      ],
+      [
+       6,
+       1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "59000",
+     "products": [
+      [
+       1,
+       2
+      ],
+      [
+       7,
+       0
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "75000",
+     "products": [
+      [
+       3,
+       3
+      ],
+      [
+       5,
+       -1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "76000",
+     "products": [
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "77000",
+     "products": [
+      [
+       3,
+       1
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "78000",
+     "products": [
+      [
+       2,
+       2
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "94000",
+     "products": [
+      [
+       2,
+       3
+      ],
+      [
+       6,
+       -1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "95000",
+     "products": [
+      [
+       3,
+       2
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "holds_a_tone": false
+    }
+   ],
+   "colliding_lines_with_a_tone": 0,
+   "products_observed_at_nyquist": [
+    [
+     4,
+     1
+    ]
+   ],
+   "conjugated_and_not_collided": [
+    [
+     -1,
+     6
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "product_plan": "accepted"
+  },
+  {
+   "fs_hz": 48000,
+   "n": 960,
+   "max_order": 2,
+   "products": 7,
+   "observed_lines": 7,
+   "colliding_lines": 0,
+   "products_in_collisions": 0,
+   "collisions": [],
+   "colliding_lines_with_a_tone": 0,
+   "products_observed_at_nyquist": [],
+   "conjugated_and_not_collided": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "product_plan": "accepted"
+  },
+  {
+   "fs_hz": 48000,
+   "n": 960,
+   "max_order": 3,
+   "products": 13,
+   "observed_lines": 11,
+   "colliding_lines": 2,
+   "products_in_collisions": 4,
+   "collisions": [
+    {
+     "observed_hz": "9000",
+     "products": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "10000",
+     "products": [
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "holds_a_tone": false
+    }
+   ],
+   "colliding_lines_with_a_tone": 0,
+   "products_observed_at_nyquist": [],
+   "conjugated_and_not_collided": [
+    [
+     0,
+     2
+    ]
+   ],
+   "product_plan": "accepted"
+  },
+  {
+   "fs_hz": 48000,
+   "n": 960,
+   "max_order": 4,
+   "products": 21,
+   "observed_lines": 15,
+   "colliding_lines": 6,
+   "products_in_collisions": 12,
+   "collisions": [
+    {
+     "observed_hz": "9000",
+     "products": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "10000",
+     "products": [
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "11000",
+     "products": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       -1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "18000",
+     "products": [
+      [
+       2,
+       -1
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "19000",
+     "products": [
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "holds_a_tone": true
+    },
+    {
+     "observed_hz": "20000",
+     "products": [
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "holds_a_tone": true
+    }
+   ],
+   "colliding_lines_with_a_tone": 2,
+   "products_observed_at_nyquist": [],
+   "conjugated_and_not_collided": [
+    [
+     -1,
+     3
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "product_plan": "refused (NONLINEAR_PLAN_INFEASIBLE)"
+  },
+  {
+   "fs_hz": 48000,
+   "n": 960,
+   "max_order": 5,
+   "products": 31,
+   "observed_lines": 19,
+   "colliding_lines": 11,
+   "products_in_collisions": 23,
+   "collisions": [
+    {
+     "observed_hz": "0",
+     "products": [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "1000",
+     "products": [
+      [
+       -1,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "2000",
+     "products": [
+      [
+       -2,
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "8000",
+     "products": [
+      [
+       0,
+       2
+      ],
+      [
+       4,
+       -1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "9000",
+     "products": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "10000",
+     "products": [
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "11000",
+     "products": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       -1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "17000",
+     "products": [
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       -2
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "18000",
+     "products": [
+      [
+       2,
+       -1
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "19000",
+     "products": [
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "holds_a_tone": true
+    },
+    {
+     "observed_hz": "20000",
+     "products": [
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "holds_a_tone": true
+    }
+   ],
+   "colliding_lines_with_a_tone": 2,
+   "products_observed_at_nyquist": [],
+   "conjugated_and_not_collided": [
+    [
+     -1,
+     3
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "product_plan": "refused (NONLINEAR_PLAN_INFEASIBLE)"
+  },
+  {
+   "fs_hz": 48000,
+   "n": 960,
+   "max_order": 6,
+   "products": 43,
+   "observed_lines": 23,
+   "colliding_lines": 15,
+   "products_in_collisions": 35,
+   "collisions": [
+    {
+     "observed_hz": "0",
+     "products": [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "1000",
+     "products": [
+      [
+       -1,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "2000",
+     "products": [
+      [
+       -2,
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "3000",
+     "products": [
+      [
+       -3,
+       3
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "8000",
+     "products": [
+      [
+       0,
+       2
+      ],
+      [
+       4,
+       -1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "9000",
+     "products": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "10000",
+     "products": [
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "11000",
+     "products": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       -1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "12000",
+     "products": [
+      [
+       0,
+       3
+      ],
+      [
+       4,
+       -2
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "17000",
+     "products": [
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       -2
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "18000",
+     "products": [
+      [
+       2,
+       -1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "19000",
+     "products": [
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "holds_a_tone": true
+    },
+    {
+     "observed_hz": "20000",
+     "products": [
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "holds_a_tone": true
+    },
+    {
+     "observed_hz": "21000",
+     "products": [
+      [
+       -1,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       5,
+       -1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "22000",
+     "products": [
+      [
+       -2,
+       3
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "holds_a_tone": false
+    }
+   ],
+   "colliding_lines_with_a_tone": 2,
+   "products_observed_at_nyquist": [
+    [
+     0,
+     6
+    ]
+   ],
+   "conjugated_and_not_collided": [
+    [
+     -2,
+     4
+    ],
+    [
+     -1,
+     3
+    ],
+    [
+     -1,
+     5
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "product_plan": "refused (NONLINEAR_PLAN_INFEASIBLE)"
+  },
+  {
+   "fs_hz": 48000,
+   "n": 960,
+   "max_order": 7,
+   "products": 57,
+   "observed_lines": 25,
+   "colliding_lines": 21,
+   "products_in_collisions": 53,
+   "collisions": [
+    {
+     "observed_hz": "0",
+     "products": [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "1000",
+     "products": [
+      [
+       -1,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "2000",
+     "products": [
+      [
+       -2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       6,
+       -1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "3000",
+     "products": [
+      [
+       -3,
+       3
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "4000",
+     "products": [
+      [
+       0,
+       5
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "5000",
+     "products": [
+      [
+       -1,
+       6
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "6000",
+     "products": [
+      [
+       -2,
+       4
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "7000",
+     "products": [
+      [
+       -1,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       5,
+       -2
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "8000",
+     "products": [
+      [
+       0,
+       2
+      ],
+      [
+       4,
+       -1
+      ],
+      [
+       4,
+       3
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "9000",
+     "products": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "10000",
+     "products": [
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       6,
+       1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "11000",
+     "products": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       -1
+      ],
+      [
+       7,
+       0
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "12000",
+     "products": [
+      [
+       0,
+       3
+      ],
+      [
+       4,
+       -2
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "16000",
+     "products": [
+      [
+       0,
+       4
+      ],
+      [
+       4,
+       -3
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "17000",
+     "products": [
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       -2
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "18000",
+     "products": [
+      [
+       2,
+       -1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "19000",
+     "products": [
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       5,
+       1
+      ]
+     ],
+     "holds_a_tone": true
+    },
+    {
+     "observed_hz": "20000",
+     "products": [
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "holds_a_tone": true
+    },
+    {
+     "observed_hz": "21000",
+     "products": [
+      [
+       -1,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       5,
+       -1
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "22000",
+     "products": [
+      [
+       -2,
+       3
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "holds_a_tone": false
+    },
+    {
+     "observed_hz": "23000",
+     "products": [
+      [
+       -3,
+       4
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "holds_a_tone": false
+    }
+   ],
+   "colliding_lines_with_a_tone": 2,
+   "products_observed_at_nyquist": [
+    [
+     0,
+     6
+    ]
+   ],
+   "conjugated_and_not_collided": [
+    [
+     -1,
+     5
+    ]
+   ],
+   "product_plan": "refused (NONLINEAR_PLAN_INFEASIBLE)"
+  }
+ ],
+ "random_numbers": "none"
+}

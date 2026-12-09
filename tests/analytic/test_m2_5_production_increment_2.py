@@ -664,7 +664,8 @@ def test_production_modules_import_no_reference_runner_or_signals():
         assert not [k for k in names if k.startswith(("dsp_lab.reference", "dsp_lab.runner", "dsp_lab.signals"))]
     assert IMD.NONLINEAR_PLAN_INFEASIBLE == NL.NONLINEAR_PLAN_INFEASIBLE
     assert not hasattr(errors, "NONLINEAR_PLAN_INFEASIBLE")        # still a module constant (round-7 decision)
-    assert NL.claim_threshold(1.0, 1.0, 40)["rule"] == "floor_plus_margin"   # the registered rule stays default
+    assert NL.claim_threshold(1.0, 1.0, 40)["rule"] == "additive_union"      # default since Revision 4 (R4-2)
+    assert NL.claim_threshold(1.0, 1.0, 40, rule="floor_plus_margin")["threshold"] == pytest.approx(10 ** 0.3)
 
 
 # ----------------------------------------------------------------------------------------------- mutations

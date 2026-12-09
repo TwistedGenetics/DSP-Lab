@@ -1,0 +1,378 @@
+{
+ "content": "M2.5 statistical evaluation (pre-registration Revisions 2 and 4); measurement-layer criteria",
+ "criterion": "A4",
+ "mode": "rehearsal",
+ "evidence": "none: a rehearsal on a throwaway root is never evidence",
+ "qualifier": "A8 gate unevaluated (Revision 4, R4-7): this outcome cannot by itself support acceptance of M2.5",
+ "root": 5349649809043244092,
+ "root_label": "DSP-LAB M2.5 Revision 4 rehearsal 1 full size (throwaway, never evidence)",
+ "root_used": true,
+ "n_per_family": 2000,
+ "reduced": false,
+ "git_head": "c771c68b87beeb0b3dea2cccde6af22e7d2bac9b",
+ "tree_dirty": false,
+ "freeze": null,
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Linux-6.18.44-fc-v1401-x86_64-with-glibc2.39"
+ },
+ "configuration": "8.0.0",
+ "deterministic_gate": {
+  "LAB-NL-001": "PASS",
+  "LAB-NL-002": "PASS",
+  "LAB-NL-003": "PASS",
+  "LAB-NL-004": "PASS",
+  "LAB-NL-005": "PASS",
+  "LAB-NL-006": "PASS"
+ },
+ "regions": {
+  "A3a": [
+   1870,
+   1928
+  ],
+  "A3c_max_valid": 124,
+  "A4b": [
+   1871,
+   1927
+  ],
+  "A4c": {
+   "0.2": [
+    356,
+    445
+   ],
+   "0.5": [
+    944,
+    1056
+   ],
+   "0.8": [
+    1555,
+    1644
+   ],
+   "0.95": [
+    1875,
+    1924
+   ]
+  }
+ },
+ "parts": {
+  "A4(b) coverage": "PASS",
+  "A4(c) detection": "PASS"
+ },
+ "outcome": "PASS",
+ "families": [
+  {
+   "index": 0,
+   "name": "part=A4b | device=P-q5 | snr=20.0 | layout=L1 bins 263+331 @48k",
+   "part": "A4b",
+   "n": 2000,
+   "trials_done": 2000,
+   "complete": true,
+   "errors": {},
+   "truth": 0.0096,
+   "sigma": 0.02172232031805074,
+   "covered": 1905,
+   "low_snr_flagged": 0,
+   "coverage_region": [
+    1871,
+    1927
+   ],
+   "pass": true
+  },
+  {
+   "index": 1,
+   "name": "part=A4b | device=P-q5 | snr=20.0 | layout=L2 19+20 kHz @192k",
+   "part": "A4b",
+   "n": 2000,
+   "trials_done": 2000,
+   "complete": true,
+   "errors": {},
+   "truth": 0.0096,
+   "sigma": 0.021032546208198378,
+   "covered": 1904,
+   "low_snr_flagged": 0,
+   "coverage_region": [
+    1871,
+    1927
+   ],
+   "pass": true
+  },
+  {
+   "index": 2,
+   "name": "part=A4b | device=P-q5 | snr=10.0 | layout=L1 bins 263+331 @48k",
+   "part": "A4b",
+   "n": 2000,
+   "trials_done": 2000,
+   "complete": true,
+   "errors": {},
+   "truth": 0.0096,
+   "sigma": 0.04344464063610148,
+   "covered": 1902,
+   "low_snr_flagged": 0,
+   "coverage_region": [
+    1871,
+    1927
+   ],
+   "pass": true
+  },
+  {
+   "index": 3,
+   "name": "part=A4b | device=P-q5 | snr=10.0 | layout=L2 19+20 kHz @192k",
+   "part": "A4b",
+   "n": 2000,
+   "trials_done": 2000,
+   "complete": true,
+   "errors": {},
+   "truth": 0.0096,
+   "sigma": 0.042065092416396756,
+   "covered": 1892,
+   "low_snr_flagged": 0,
+   "coverage_region": [
+    1871,
+    1927
+   ],
+   "pass": true
+  },
+  {
+   "index": 4,
+   "name": "part=A4b | device=P-q5 | snr=5.0 | layout=L1 bins 263+331 @48k",
+   "part": "A4b",
+   "n": 2000,
+   "trials_done": 2000,
+   "complete": true,
+   "errors": {},
+   "truth": 0.0096,
+   "sigma": 0.08688928127220295,
+   "covered": 1891,
+   "low_snr_flagged": 42,
+   "coverage_region": [
+    1871,
+    1927
+   ],
+   "pass": true
+  },
+  {
+   "index": 5,
+   "name": "part=A4b | device=P-q5 | snr=5.0 | layout=L2 19+20 kHz @192k",
+   "part": "A4b",
+   "n": 2000,
+   "trials_done": 2000,
+   "complete": true,
+   "errors": {},
+   "truth": 0.0096,
+   "sigma": 0.08413018483279351,
+   "covered": 1910,
+   "low_snr_flagged": 31,
+   "coverage_region": [
+    1871,
+    1927
+   ],
+   "pass": true
+  },
+  {
+   "index": 6,
+   "name": "part=A4b | device=P-a5 | snr=20.0 | layout=L1 bins 263+331 @48k",
+   "part": "A4b",
+   "n": 2000,
+   "trials_done": 2000,
+   "complete": true,
+   "errors": {},
+   "truth": 0.00448,
+   "sigma": 0.010137082815090345,
+   "covered": 1912,
+   "low_snr_flagged": 0,
+   "coverage_region": [
+    1871,
+    1927
+   ],
+   "pass": true
+  },
+  {
+   "index": 7,
+   "name": "part=A4b | device=P-a5 | snr=20.0 | layout=L2 19+20 kHz @192k",
+   "part": "A4b",
+   "n": 2000,
+   "trials_done": 2000,
+   "complete": true,
+   "errors": {},
+   "truth": 0.00448,
+   "sigma": 0.009815188230492577,
+   "covered": 1912,
+   "low_snr_flagged": 0,
+   "coverage_region": [
+    1871,
+    1927
+   ],
+   "pass": true
+  },
+  {
+   "index": 8,
+   "name": "part=A4b | device=P-a5 | snr=10.0 | layout=L1 bins 263+331 @48k",
+   "part": "A4b",
+   "n": 2000,
+   "trials_done": 2000,
+   "complete": true,
+   "errors": {},
+   "truth": 0.00448,
+   "sigma": 0.02027416563018069,
+   "covered": 1899,
+   "low_snr_flagged": 0,
+   "coverage_region": [
+    1871,
+    1927
+   ],
+   "pass": true
+  },
+  {
+   "index": 9,
+   "name": "part=A4b | device=P-a5 | snr=10.0 | layout=L2 19+20 kHz @192k",
+   "part": "A4b",
+   "n": 2000,
+   "trials_done": 2000,
+   "complete": true,
+   "errors": {},
+   "truth": 0.00448,
+   "sigma": 0.019630376460985154,
+   "covered": 1885,
+   "low_snr_flagged": 0,
+   "coverage_region": [
+    1871,
+    1927
+   ],
+   "pass": true
+  },
+  {
+   "index": 10,
+   "name": "part=A4b | device=P-a5 | snr=5.0 | layout=L1 bins 263+331 @48k",
+   "part": "A4b",
+   "n": 2000,
+   "trials_done": 2000,
+   "complete": true,
+   "errors": {},
+   "truth": 0.00448,
+   "sigma": 0.04054833126036138,
+   "covered": 1911,
+   "low_snr_flagged": 29,
+   "coverage_region": [
+    1871,
+    1927
+   ],
+   "pass": true
+  },
+  {
+   "index": 11,
+   "name": "part=A4b | device=P-a5 | snr=5.0 | layout=L2 19+20 kHz @192k",
+   "part": "A4b",
+   "n": 2000,
+   "trials_done": 2000,
+   "complete": true,
+   "errors": {},
+   "truth": 0.00448,
+   "sigma": 0.03926075292197031,
+   "covered": 1909,
+   "low_snr_flagged": 34,
+   "coverage_region": [
+    1871,
+    1927
+   ],
+   "pass": true
+  },
+  {
+   "index": 12,
+   "name": "part=A4c | device=linear gain 1 + injected line | pd=0.2",
+   "part": "A4c",
+   "n": 2000,
+   "trials_done": 2000,
+   "complete": true,
+   "errors": {},
+   "truth": 7.880402151536509e-05,
+   "sigma": 0.001,
+   "claimed": 403,
+   "theoretical_pd": 0.2,
+   "claim_region": [
+    356,
+    445
+   ],
+   "pass": true
+  },
+  {
+   "index": 13,
+   "name": "part=A4c | device=linear gain 1 + injected line | pd=0.5",
+   "part": "A4c",
+   "n": 2000,
+   "trials_done": 2000,
+   "complete": true,
+   "errors": {},
+   "truth": 9.768193341525003e-05,
+   "sigma": 0.001,
+   "claimed": 1013,
+   "theoretical_pd": 0.5,
+   "claim_region": [
+    944,
+    1056
+   ],
+   "pass": true
+  },
+  {
+   "index": 14,
+   "name": "part=A4c | device=linear gain 1 + injected line | pd=0.8",
+   "part": "A4c",
+   "n": 2000,
+   "trials_done": 2000,
+   "complete": true,
+   "errors": {},
+   "truth": 0.00011649406899777619,
+   "sigma": 0.001,
+   "claimed": 1621,
+   "theoretical_pd": 0.8,
+   "claim_region": [
+    1555,
+    1644
+   ],
+   "pass": true
+  },
+  {
+   "index": 15,
+   "name": "part=A4c | device=linear gain 1 + injected line | pd=0.95",
+   "part": "A4c",
+   "n": 2000,
+   "trials_done": 2000,
+   "complete": true,
+   "errors": {},
+   "truth": 0.00013440761141126007,
+   "sigma": 0.001,
+   "claimed": 1896,
+   "theoretical_pd": 0.95,
+   "claim_region": [
+    1875,
+    1924
+   ],
+   "pass": true
+  }
+ ],
+ "timing": {
+  "deterministic_gate_seconds": 36.160064697265625,
+  "total_seconds": 1140.1093471050262,
+  "jobs": 1,
+  "time_budget_s": 1200.0,
+  "family_seconds": {
+   "part=A4b | device=P-q5 | snr=20.0 | layout=L1 bins 263+331 @48k": 85.20614719390869,
+   "part=A4b | device=P-q5 | snr=20.0 | layout=L2 19+20 kHz @192k": 64.88657546043396,
+   "part=A4b | device=P-q5 | snr=10.0 | layout=L1 bins 263+331 @48k": 66.1125476360321,
+   "part=A4b | device=P-q5 | snr=10.0 | layout=L2 19+20 kHz @192k": 59.84738755226135,
+   "part=A4b | device=P-q5 | snr=5.0 | layout=L1 bins 263+331 @48k": 63.05801558494568,
+   "part=A4b | device=P-q5 | snr=5.0 | layout=L2 19+20 kHz @192k": 57.2656352519989,
+   "part=A4b | device=P-a5 | snr=20.0 | layout=L1 bins 263+331 @48k": 64.75087428092957,
+   "part=A4b | device=P-a5 | snr=20.0 | layout=L2 19+20 kHz @192k": 58.12158203125,
+   "part=A4b | device=P-a5 | snr=10.0 | layout=L1 bins 263+331 @48k": 63.5226616859436,
+   "part=A4b | device=P-a5 | snr=10.0 | layout=L2 19+20 kHz @192k": 59.650413036346436,
+   "part=A4b | device=P-a5 | snr=5.0 | layout=L1 bins 263+331 @48k": 64.81759309768677,
+   "part=A4b | device=P-a5 | snr=5.0 | layout=L2 19+20 kHz @192k": 57.15711045265198,
+   "part=A4c | device=linear gain 1 + injected line | pd=0.2": 85.08325028419495,
+   "part=A4c | device=linear gain 1 + injected line | pd=0.5": 85.38112044334412,
+   "part=A4c | device=linear gain 1 + injected line | pd=0.8": 82.6276421546936,
+   "part=A4c | device=linear gain 1 + injected line | pd=0.95": 86.45656633377075
+  }
+ }
+}
