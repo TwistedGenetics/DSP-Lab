@@ -321,4 +321,73 @@ computation where Music Production Protection applies. The round-12 "41 minutes"
 
 ## 13. Results (appended after sections 1 to 12 were committed)
 
-*(empty at registration)*
+**Frozen text.** Sections 1 to 12 were committed in `db82350` before any script of this round existed. The SHA-256 of
+the bytes from the line `## 1. Question` up to (not including) the line `## 13. Results`, after CRLF → LF, is
+**`d3f4e5802c202c095fc34a151be31a3140f8fe7c37d09f10828f205b58daa158`** (22 877 bytes; identical at `db82350` and
+now). The E-T2 script, when written, must refuse to run if it differs. **E-T2 itself has not been run.**
+
+**Scripts and tests** (commit `0264e04`, pushed once): `scripts/m2_4/e_t2_design_check.py`,
+`scripts/m2_4/e_t1_free_law_check.py`; tests `tests/analytic/test_m2_4_trusted_gate_tail_calibration.py`
+(M24-ET2-01 to 07, all PASS locally; four hand mutations X1 to X4, each exposed by its named test). M24-ET2-01
+supplies the hann/rectangular identity test that the power note Q5 cites under this file name (the file did not
+exist before this round): largest relative difference of an unplanned p-value 3.4 × 10⁻¹⁵ against 10⁻¹².
+
+### 13.1 V-T2: verification of the design (section 9; run once on the clean tree `ca7a453`)
+Result `results/research/m2_4/e_t2_design_verification.json`; root 7656414841855043823 (now spent); 14.9 s, load
+average 2.74 → 3.24.
+
+| Check | Simulated | Exact | z | Criterion |
+|---|---|---|---|---|
+| S1, ratio 1 (size) | 0.009358 | 0.009336 | +0.23 | within 4 SE: met |
+| S1, ratio 1.5 | 0.633432 | 0.633026 | +0.84 | met |
+| **S1, ratio 2 (the 0.994)** | **0.994491** | **0.994406** | +1.14 | met |
+
+- S2 (capture-level simulation of q, 10⁶ captures per row, identity and noise-only, null / scale / contamination,
+  a = 0.001, 0.01, 0.1): **18 of 18 counts inside their 0.999 bands.** Null at a = 0.001: 1005 and 1011 against
+  999.4 expected. The scale defect sized on m = 31 doubles the noise-only rate as well (2108 against 2064.6).
+- S3 (reported; 2 × 10⁵ replicates of the rectangular rules jointly):
+
+| Model | T2-A alone | law check alone | any rectangular rule | stopped after stage 1 |
+|---|---|---|---|---|
+| null | 0.00950 | 0.00183 | **0.0113** | 0.0051 |
+| scale (doubles the rate at α_T) | 0.9961 | 1.0000 | 1.0000 | 1.0000 |
+| ν = 120.6 | 0.9972 | 0.99997 | 1.0000 | 0.99997 |
+| contamination 0.1 % | 0.9946 | 0.0069 | 0.9946 | 0.6089 |
+
+  **Overall false-rejection probability:** the simulated 0.0113 of the rectangular rules agrees with their union
+  bound 0.0112 within its Monte Carlo standard error (0.0002): the nested counts overlap little, so the bound is
+  nearly attained. With the hann arm (at most 0.0013, no joint model) the figure of record stays the registered
+  union bound, **0.0125**. Against a law defect E-T2 stops after stage 1 essentially always; against contamination
+  it needs stage 2 in 39 % of runs.
+- **Verdict on the reviewer's question:** the power 0.994 against a doubled false-report rate is confirmed by exact
+  convolution (0.994406), by an independent single-binomial computation (agrees to 2 × 10⁻¹¹) and by simulation
+  (0.994491 ± 0.000075). It holds for a doubling **in all six families**; a doubling in one family is a pooled
+  ratio of 1.17 and is seen with probability 0.082.
+
+### 13.2 L0: the free law check on the E-T1 record (section 10; run once on the clean tree `0264e04`)
+Result `results/research/m2_4/e_t1_free_law_check.json`. No capture, no root, no random number; 0.9 s.
+
+| | count | expected under the design law | registered band | exact two-sided p | 95 % interval of observed / expected |
+|---|---|---|---|---|---|
+| **L0-1 pooled q < 0.01 (m3)** | **115 of 12 000** | 119.34 | [85, 157] | 0.73 | 0.796 to 1.156 |
+| L0-2 per family (R5-3 order) | 22, 15, 26, 19, 17, 16 | 19.89 each | [6, 39] | 0.69, 0.32, 0.21, 0.96, 0.61, 0.45 | |
+| L0-3 pooled configured level | 166 of 12 000 | 165.32 | [125, 209] | 0.98 | 0.858 to 1.168 |
+| L0-4 per family | 22, 15, 26, 41, 36, 26 | 19.89 ×3, 39.57, 33.03, 33.04 | as registered | 0.69, 0.32, 0.21, 0.86, 0.65, 0.25 | |
+
+- **Every count is consistent with the design law.** Record checks hold: m3 ≤ configured in every family, equal in
+  the three 31-test families, trusted ≤ m3 everywhere.
+- What it shows (post hoc, descriptive): at a = 0.01 the E-T1 captures exclude, at 95 %, a rate more than 1.16 times
+  the design value. The two law defects that would double the rate at α_T raise the rate at 0.01 by 1.74 (scale)
+  and 1.55 (ν); both are outside that interval. The previously unseen counts (noise-only 19, band-limited 17,
+  transition-tone 16) are the families with planned-absent tests, where a defect of the pooled family rule would
+  show first.
+- What it does not show: contamination or any defect that lives only beyond q = 0.001; anything at a = 0.1 (no
+  record holds it); anything under hann. E-T1's own interval at α_T (0.70 to 2.06) is unchanged: **L0 does not
+  replace T2-A**, it lowers the prior weight of the law-defect explanations of a doubled rate.
+- It cannot change E-T1's outcome and is never evidence for AC-RS-7, which stays UNEVALUATED with "count ≤ 9 of
+  2000" retained.
+
+### 13.3 What remains
+E-T2 is registered, sized, verified and not run. It needs the reviewer's decisions of section 12, then a script that
+implements sections 4 and 5 exactly (start marker, frozen-text hash above, checkpoints, per-capture statistics), its
+tests on the throwaway label, and about 32 to 50 minutes of one CPU.
