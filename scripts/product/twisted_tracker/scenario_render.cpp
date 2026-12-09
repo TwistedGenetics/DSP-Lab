@@ -1,0 +1,116 @@
+// DSP-Lab driver (outside the product repository; the product is read only): renders scenarios through the
+// production Player. A scenario file gives instruments (raw 16-bit mono files) and renders, each a list of events:
+//   inst <k> <file.s16> <rate>
+//   render <name> <model> <eight> <grit> <env> <tempo> <speed> <tracks> <seconds> <event>...
+//     model: A500 A1200 A4000 CLEAN S950 S1000;  eight / grit: -1 default, 0 off, 1 on;  env: 0/1 (volume envelope of
+//     every instrument: attack 0.001 s is NOT set - the product's defaults are used: 5 ms attack, 0.2 s release)
+//     events:  p:<line>:<track>:<instr>:<vol>   pattern note C-3 (vol 0..64 by command C; -1 none)
+//              P:<line>:<track>:<instr>:<pan>   pattern note; the instrument's own pan is used (0..255, Amiga layout off)
+//              j:<sample>:<note>:<instr>        key down      o:<sample>:<note>   key up
+//              a:<sample>                       all keys off  s:<sample>          stop
+// Key and stop events are applied at their exact sample (the render is chunked there). Output: 32-bit float stereo WAV, and an index line.
+#include "engine/Player.h"
+#include "engine/BuiltinSynths.h"
+#include "engine/Song.h"
+#include <cstdio>
+#include <cstdint>
+#include <algorithm>
+#include <cstring>
+#include <cstdlib>
+#include <fstream>
+#include <map>
+#include <memory>
+#include <sstream>
+#include <string>
+#include <vector>
+using namespace prv;
+static void wav (const std::string& path, const std::vector<float>& l, const std::vector<float>& r, int sr)
+{
+    FILE* f = std::fopen (path.c_str(), "wb"); if (! f) return;
+    uint32_t n = (uint32_t) l.size(), data = n * 8, u; uint16_t s;
+    std::fwrite ("RIFF", 1, 4, f); u = 36 + data; std::fwrite (&u, 4, 1, f); std::fwrite ("WAVEfmt ", 1, 8, f);
+    u = 16; std::fwrite (&u, 4, 1, f); s = 3; std::fwrite (&s, 2, 1, f); s = 2; std::fwrite (&s, 2, 1, f);
+    u = (uint32_t) sr; std::fwrite (&u, 4, 1, f); u = (uint32_t) sr * 8; std::fwrite (&u, 4, 1, f); s = 8; std::fwrite (&s, 2, 1, f); s = 32; std::fwrite (&s, 2, 1, f);
+    std::fwrite ("data", 1, 4, f); std::fwrite (&data, 4, 1, f);
+    for (uint32_t i = 0; i < n; ++i) { std::fwrite (&l[i], 4, 1, f); std::fwrite (&r[i], 4, 1, f); }
+    std::fclose (f);
+}
+struct Ev { char k; long a, b, c, d; };
+int main (int argc, char** argv)
+{
+    if (argc < 3) { std::fprintf (stderr, "usage: scenario_render <scenario file> <out dir> [sample rate]\n"); return 2; }
+    const std::string dir = argv[2];
+    const int sr = argc > 3 ? std::atoi (argv[3]) : 48000;
+    std::ifstream in (argv[1]); std::string line;
+    std::map<int, std::pair<std::vector<int16_t>, double>> insts;
+    FILE* idx = std::fopen ((dir + "/index.tsv").c_str(), "w");
+    const std::map<std::string, PaulaOptions::Model> models = { { "A500", PaulaOptions::Model::A500 }, { "A1200", PaulaOptions::Model::A1200 },
+        { "A4000", PaulaOptions::Model::A4000 }, { "CLEAN", PaulaOptions::Model::Clean }, { "S950", PaulaOptions::Model::S950 }, { "S1000", PaulaOptions::Model::S1000 } };
+    while (std::getline (in, line))
+    {
+        std::istringstream ss (line); std::string w; ss >> w;
+        if (w == "inst")
+        {
+            int k; std::string path; double rate; ss >> k >> path >> rate;
+            std::ifstream f (path, std::ios::binary); std::vector<char> raw ((std::istreambuf_iterator<char> (f)), std::istreambuf_iterator<char>());
+            std::vector<int16_t> d (raw.size() / 2); std::memcpy (d.data(), raw.data(), d.size() * 2);
+            insts[k] = { d, rate };
+        }
+        if (w != "render") continue;
+        std::string name, model; int eight, grit, env, tempo, speed, tracks; double seconds;
+        ss >> name >> model >> eight >> grit >> env >> tempo >> speed >> tracks >> seconds;
+        std::vector<Ev> evs; std::string e;
+        while (ss >> e) { Ev v { e[0], 0, 0, 0, -1 }; std::sscanf (e.c_str() + 2, "%ld:%ld:%ld:%ld", &v.a, &v.b, &v.c, &v.d); evs.push_back (v); }
+        Song s; s.tempo = tempo; s.speed = speed; s.sequence = { 0 }; s.numTracks = tracks; s.blocks[0].lines = 64;
+        for (auto& [k, d] : insts)
+        {
+            auto& I = s.instruments[(size_t) (k - 1)]; I.data = d.first; I.volume = 64; I.rate = d.second; I.volEnv.on = env != 0;
+        }
+        bool plays = false;
+        for (auto& v : evs)
+            if (v.k == 'p' || v.k == 'P')
+            {
+                Cell c {}; c.note = 37; c.instr = (uint8_t) v.c;
+                if (v.k == 'p' && v.d >= 0) { c.cmd = 0x0C; c.param = (uint8_t) v.d; }
+                s.blocks[0].at ((int) v.a, (int) v.b) = c; plays = true;
+                if (v.k == 'P') { auto& I = s.instruments[(size_t) (v.c - 1)]; I.amigaPan = false; I.pan = (int) v.d; }
+            }
+        auto held = std::make_unique<Player>(); Player& p = *held;
+        p.options = PaulaOptions {}; p.options.model = models.at (model); p.options.stereoSep = std::getenv ("TT_SEP") ? (float) std::atof (std::getenv ("TT_SEP")) : 0.0f;   // (0: both sides the same)
+        if (eight >= 0) p.options.eightBit = eight != 0;
+        if (grit >= 0) p.options.crunch8ch = grit != 0;
+        p.setSampleRate (sr);
+        p.synths().factory = [] (int, const Instrument& i2, double r) { return createBuiltinSynth (i2, r); };
+        p.synths().syncNow (s, sr); p.synths().prepare (sr, MixerEngine::kMaxBlock);
+        p.setSong (&s); p.mixer().syncEffectsNow (s.mixer);
+        const int n = (int) (seconds * sr); std::vector<float> L ((size_t) n), R ((size_t) n);
+        if (plays) p.playSong();
+        for (int pos = 0; pos < n;)
+        {
+            int next = std::min (n, pos + 256);   // (chunks end exactly at the next key / stop event, so events are sample-exact)
+            for (auto& v : evs)
+            {
+                if (v.k == 'p' || v.k == 'P') continue;
+                if (v.a == pos)
+                {
+                    if (v.k == 'j') p.jamNoteOn ((int) v.b, (int) v.c - 1);
+                    if (v.k == 'o') p.jamNoteOff ((int) v.b);
+                    if (v.k == 'a') p.jamAllOff();
+                    if (v.k == 's') p.stop();
+                }
+                else if (v.a > pos && v.a < next) next = (int) v.a;
+            }
+            p.render (L.data() + pos, R.data() + pos, next - pos);
+            pos = next;
+        }
+        if (std::getenv ("TT_RAW"))   // (many short renders: one raw float file of the left channel, no WAV header)
+        {
+            FILE* f = std::fopen ((dir + "/" + name + ".f32").c_str(), "wb"); std::fwrite (L.data(), 4, L.size(), f); std::fclose (f);
+            std::fprintf (idx, "%s\t%d\n", name.c_str(), sr); continue;
+        }
+        wav (dir + "/" + name + ".wav", L, R, sr);
+        std::fprintf (idx, "%s\t%d\t%s\n", name.c_str(), sr, line.c_str());
+    }
+    std::fclose (idx);
+    return 0;
+}

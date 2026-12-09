@@ -1,0 +1,226 @@
+{
+ "product": {
+  "sep 0.0|BASS|one note|volume 64": [
+   40.3,
+   40.3
+  ],
+  "sep 0.0|BASS|one note|volume 32": [
+   32.0,
+   32.0
+  ],
+  "sep 0.0|BASS|one note|volume 16": [
+   25.3,
+   25.3
+  ],
+  "sep 0.0|BASS|one note|volume 8": [
+   19.5,
+   19.5
+  ],
+  "sep 0.0|BASS|one note|volume 4": [
+   10.8,
+   10.8
+  ],
+  "sep 0.0|BASS|one note|4 tracks": [
+   40.3,
+   40.3
+  ],
+  "sep 0.0|BASS|one note|8 tracks": [
+   40.3,
+   40.3
+  ],
+  "sep 0.0|BASS|pair, both at 64 (ratio for the sum)": [
+   45.3,
+   45.3
+  ],
+  "sep 0.0|BASS|pair, this note at 8, partner at 64 (ratio for the sum)": [
+   38.5,
+   38.5
+  ],
+  "sep 0.0|BASSH|one note|volume 64": [
+   36.4,
+   36.4
+  ],
+  "sep 0.0|BASSH|one note|volume 32": [
+   28.1,
+   28.1
+  ],
+  "sep 0.0|BASSH|one note|volume 16": [
+   22.7,
+   22.7
+  ],
+  "sep 0.0|BASSH|one note|volume 8": [
+   15.7,
+   15.7
+  ],
+  "sep 0.0|BASSH|one note|volume 4": [
+   9.6,
+   9.6
+  ],
+  "sep 0.0|BASSH|one note|4 tracks": [
+   36.4,
+   36.4
+  ],
+  "sep 0.0|BASSH|one note|8 tracks": [
+   36.4,
+   36.4
+  ],
+  "sep 0.0|BASSH|pair, both at 64 (ratio for the sum)": [
+   45.3,
+   45.3
+  ],
+  "sep 0.0|BASSH|pair, this note at 8, partner at 64 (ratio for the sum)": [
+   41.2,
+   41.2
+  ],
+  "sep 0.2|BASS|one note|volume 64": [
+   42.5,
+   37.9
+  ],
+  "sep 0.2|BASS|one note|volume 32": [
+   35.0,
+   30.7
+  ],
+  "sep 0.2|BASS|one note|volume 16": [
+   26.3,
+   23.8
+  ],
+  "sep 0.2|BASS|one note|volume 8": [
+   20.0,
+   15.3
+  ],
+  "sep 0.2|BASS|one note|volume 4": [
+   14.1,
+   11.3
+  ],
+  "sep 0.2|BASS|one note|4 tracks": [
+   42.5,
+   37.9
+  ],
+  "sep 0.2|BASS|one note|8 tracks": [
+   42.5,
+   37.9
+  ],
+  "sep 0.2|BASS|pair, both at 64 (ratio for the sum)": [
+   46.7,
+   42.8
+  ],
+  "sep 0.2|BASS|pair, this note at 8, partner at 64 (ratio for the sum)": [
+   40.0,
+   35.5
+  ],
+  "sep 0.2|BASSH|one note|volume 64": [
+   38.1,
+   35.1
+  ],
+  "sep 0.2|BASSH|one note|volume 32": [
+   30.3,
+   26.6
+  ],
+  "sep 0.2|BASSH|one note|volume 16": [
+   23.9,
+   20.2
+  ],
+  "sep 0.2|BASSH|one note|volume 8": [
+   17.1,
+   13.4
+  ],
+  "sep 0.2|BASSH|one note|volume 4": [
+   11.0,
+   7.5
+  ],
+  "sep 0.2|BASSH|one note|4 tracks": [
+   38.1,
+   35.1
+  ],
+  "sep 0.2|BASSH|one note|8 tracks": [
+   38.1,
+   35.1
+  ],
+  "sep 0.2|BASSH|pair, both at 64 (ratio for the sum)": [
+   46.7,
+   42.8
+  ],
+  "sep 0.2|BASSH|pair, this note at 8, partner at 64 (ratio for the sum)": [
+   43.7,
+   38.2
+  ],
+  "sep 1.0|BASS|one note|volume 64": [
+   47.7,
+   null
+  ],
+  "sep 1.0|BASS|one note|volume 32": [
+   40.2,
+   null
+  ],
+  "sep 1.0|BASS|one note|volume 16": [
+   32.0,
+   null
+  ],
+  "sep 1.0|BASS|one note|volume 8": [
+   25.3,
+   null
+  ],
+  "sep 1.0|BASS|one note|volume 4": [
+   19.5,
+   null
+  ],
+  "sep 1.0|BASS|one note|4 tracks": [
+   47.7,
+   null
+  ],
+  "sep 1.0|BASS|one note|8 tracks": [
+   47.7,
+   null
+  ],
+  "sep 1.0|BASS|pair, both at 64 (ratio for the sum)": [
+   42.1,
+   null
+  ],
+  "sep 1.0|BASS|pair, this note at 8, partner at 64 (ratio for the sum)": [
+   45.2,
+   null
+  ],
+  "sep 1.0|BASSH|one note|volume 64": [
+   43.5,
+   null
+  ],
+  "sep 1.0|BASSH|one note|volume 32": [
+   36.4,
+   null
+  ],
+  "sep 1.0|BASSH|one note|volume 16": [
+   28.1,
+   null
+  ],
+  "sep 1.0|BASSH|one note|volume 8": [
+   22.7,
+   null
+  ],
+  "sep 1.0|BASSH|one note|volume 4": [
+   15.7,
+   null
+  ],
+  "sep 1.0|BASSH|one note|4 tracks": [
+   43.5,
+   null
+  ],
+  "sep 1.0|BASSH|one note|8 tracks": [
+   43.5,
+   null
+  ],
+  "sep 1.0|BASSH|pair, both at 64 (ratio for the sum)": [
+   42.1,
+   null
+  ],
+  "sep 1.0|BASSH|pair, this note at 8, partner at 64 (ratio for the sum)": [
+   48.7,
+   null
+  ]
+ },
+ "model_R": {
+  "BASS|one note, any volume, any separation": 40.2,
+  "BASSH|one note, any volume, any separation": 37.4,
+  "BASS+BASSH|pair (ratio for the sum)": 39.7,
+  "four-channel song": "no software mixing: no halving error"
+ }
+}

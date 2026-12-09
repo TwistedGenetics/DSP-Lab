@@ -1,0 +1,8 @@
+{
+ "note": "CLEAN, 16-bit, envelope off, 48 kHz; level raised by 4 dB for listening; synthetic material",
+ "files": {
+  "1_bass_cut_by_kick_ladder.wav": "BASS cut by KICK on one track, 15 examples in this order: cut at once (0 ms), linear 0.1 ms, linear 0.25 ms, linear 0.5 ms, linear 1.0 ms, linear 2.0 ms, linear 3.0 ms, linear 5.0 ms, cosine 0.1 ms, cosine 0.25 ms, cosine 0.5 ms, cosine 1.0 ms, cosine 2.0 ms, cosine 3.0 ms, cosine 5.0 ms",
+  "2_bass_retriggered_ladder.wav": "BASS cut by BASS on one track, 15 examples in this order: cut at once (0 ms), linear 0.1 ms, linear 0.25 ms, linear 0.5 ms, linear 1.0 ms, linear 2.0 ms, linear 3.0 ms, linear 5.0 ms, cosine 0.1 ms, cosine 0.25 ms, cosine 0.5 ms, cosine 1.0 ms, cosine 2.0 ms, cosine 3.0 ms, cosine 5.0 ms",
+  "3_break_cut_by_chop_ladder.wav": "BREAK cut by CHOPA on one track, 15 examples in this order: cut at once (0 ms), linear 0.1 ms, linear 0.25 ms, linear 0.5 ms, linear 1.0 ms, linear 2.0 ms, linear 3.0 ms, linear 5.0 ms, cosine 0.1 ms, cosine 0.25 ms, cosine 0.5 ms, cosine 1.0 ms, cosine 2.0 ms, cosine 3.0 ms, cosine 5.0 ms"
+ }
+}

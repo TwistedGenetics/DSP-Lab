@@ -1,0 +1,1745 @@
+{
+ "sr": 48000,
+ "K": 240,
+ "pre": 512,
+ "post": 14400,
+ "cuts": {
+  "BASS": 2880,
+  "BASSH": 8640,
+  "KICK": 2880,
+  "SNARE": 3840,
+  "BREAK": 2880
+ },
+ "roll_ms": [
+  1,
+  2,
+  3,
+  5,
+  10,
+  20,
+  40,
+  80
+ ],
+ "models": [
+  "CLEAN",
+  "CLEAN16",
+  "A500NOGRIT",
+  "S950",
+  "S1000",
+  "A1200NOGRIT"
+ ],
+ "families": [
+  {
+   "key": "seq_CLEAN_e0_BASS_2880",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "seq_CLEAN_e1_BASS_2880",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 1,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "key_CLEAN_e0_BASS_2880",
+   "path": "key",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "seq_CLEAN_e0_BASSH_8640",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "seq_CLEAN_e1_BASSH_8640",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 1,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "key_CLEAN_e0_BASSH_8640",
+   "path": "key",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "seq_CLEAN_e0_KICK_2880",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_CLEAN_e1_KICK_2880",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 1,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "key_CLEAN_e0_KICK_2880",
+   "path": "key",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_CLEAN_e0_SNARE_3840",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "seq_CLEAN_e1_SNARE_3840",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 1,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "key_CLEAN_e0_SNARE_3840",
+   "path": "key",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "seq_CLEAN_e0_BREAK_2880",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_CLEAN_e1_BREAK_2880",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 1,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "key_CLEAN_e0_BREAK_2880",
+   "path": "key",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_CLEAN16_e0_BASS_2880",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "seq_CLEAN16_e1_BASS_2880",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 1,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "key_CLEAN16_e0_BASS_2880",
+   "path": "key",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "seq_CLEAN16_e0_BASSH_8640",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "seq_CLEAN16_e1_BASSH_8640",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 1,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "key_CLEAN16_e0_BASSH_8640",
+   "path": "key",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "seq_CLEAN16_e0_KICK_2880",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_CLEAN16_e1_KICK_2880",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 1,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "key_CLEAN16_e0_KICK_2880",
+   "path": "key",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_CLEAN16_e0_SNARE_3840",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "seq_CLEAN16_e1_SNARE_3840",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 1,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "key_CLEAN16_e0_SNARE_3840",
+   "path": "key",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "seq_CLEAN16_e0_BREAK_2880",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_CLEAN16_e1_BREAK_2880",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 1,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "key_CLEAN16_e0_BREAK_2880",
+   "path": "key",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_BASS_2880",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "seq_A500NOGRIT_e1_BASS_2880",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 1,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "key_A500NOGRIT_e0_BASS_2880",
+   "path": "key",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_BASSH_8640",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "seq_A500NOGRIT_e1_BASSH_8640",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 1,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "key_A500NOGRIT_e0_BASSH_8640",
+   "path": "key",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_KICK_2880",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_A500NOGRIT_e1_KICK_2880",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 1,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "key_A500NOGRIT_e0_KICK_2880",
+   "path": "key",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_SNARE_3840",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "seq_A500NOGRIT_e1_SNARE_3840",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 1,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "key_A500NOGRIT_e0_SNARE_3840",
+   "path": "key",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_BREAK_2880",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_A500NOGRIT_e1_BREAK_2880",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 1,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "key_A500NOGRIT_e0_BREAK_2880",
+   "path": "key",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_S950_e0_BASS_2880",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "seq_S950_e1_BASS_2880",
+   "path": "seq",
+   "model": "S950",
+   "env": 1,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "key_S950_e0_BASS_2880",
+   "path": "key",
+   "model": "S950",
+   "env": 0,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "seq_S950_e0_BASSH_8640",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "seq_S950_e1_BASSH_8640",
+   "path": "seq",
+   "model": "S950",
+   "env": 1,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "key_S950_e0_BASSH_8640",
+   "path": "key",
+   "model": "S950",
+   "env": 0,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "seq_S950_e0_KICK_2880",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_S950_e1_KICK_2880",
+   "path": "seq",
+   "model": "S950",
+   "env": 1,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "key_S950_e0_KICK_2880",
+   "path": "key",
+   "model": "S950",
+   "env": 0,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_S950_e0_SNARE_3840",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "seq_S950_e1_SNARE_3840",
+   "path": "seq",
+   "model": "S950",
+   "env": 1,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "key_S950_e0_SNARE_3840",
+   "path": "key",
+   "model": "S950",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "seq_S950_e0_BREAK_2880",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_S950_e1_BREAK_2880",
+   "path": "seq",
+   "model": "S950",
+   "env": 1,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "key_S950_e0_BREAK_2880",
+   "path": "key",
+   "model": "S950",
+   "env": 0,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_S1000_e0_BASS_2880",
+   "path": "seq",
+   "model": "S1000",
+   "env": 0,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "seq_S1000_e1_BASS_2880",
+   "path": "seq",
+   "model": "S1000",
+   "env": 1,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "key_S1000_e0_BASS_2880",
+   "path": "key",
+   "model": "S1000",
+   "env": 0,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "seq_S1000_e0_BASSH_8640",
+   "path": "seq",
+   "model": "S1000",
+   "env": 0,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "seq_S1000_e1_BASSH_8640",
+   "path": "seq",
+   "model": "S1000",
+   "env": 1,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "key_S1000_e0_BASSH_8640",
+   "path": "key",
+   "model": "S1000",
+   "env": 0,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "seq_S1000_e0_KICK_2880",
+   "path": "seq",
+   "model": "S1000",
+   "env": 0,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_S1000_e1_KICK_2880",
+   "path": "seq",
+   "model": "S1000",
+   "env": 1,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "key_S1000_e0_KICK_2880",
+   "path": "key",
+   "model": "S1000",
+   "env": 0,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_S1000_e0_SNARE_3840",
+   "path": "seq",
+   "model": "S1000",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "seq_S1000_e1_SNARE_3840",
+   "path": "seq",
+   "model": "S1000",
+   "env": 1,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "key_S1000_e0_SNARE_3840",
+   "path": "key",
+   "model": "S1000",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "seq_S1000_e0_BREAK_2880",
+   "path": "seq",
+   "model": "S1000",
+   "env": 0,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_S1000_e1_BREAK_2880",
+   "path": "seq",
+   "model": "S1000",
+   "env": 1,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "key_S1000_e0_BREAK_2880",
+   "path": "key",
+   "model": "S1000",
+   "env": 0,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_A1200NOGRIT_e0_BASS_2880",
+   "path": "seq",
+   "model": "A1200NOGRIT",
+   "env": 0,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "seq_A1200NOGRIT_e1_BASS_2880",
+   "path": "seq",
+   "model": "A1200NOGRIT",
+   "env": 1,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "key_A1200NOGRIT_e0_BASS_2880",
+   "path": "key",
+   "model": "A1200NOGRIT",
+   "env": 0,
+   "old": "BASS",
+   "offset": 2880
+  },
+  {
+   "key": "seq_A1200NOGRIT_e0_BASSH_8640",
+   "path": "seq",
+   "model": "A1200NOGRIT",
+   "env": 0,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "seq_A1200NOGRIT_e1_BASSH_8640",
+   "path": "seq",
+   "model": "A1200NOGRIT",
+   "env": 1,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "key_A1200NOGRIT_e0_BASSH_8640",
+   "path": "key",
+   "model": "A1200NOGRIT",
+   "env": 0,
+   "old": "BASSH",
+   "offset": 8640
+  },
+  {
+   "key": "seq_A1200NOGRIT_e0_KICK_2880",
+   "path": "seq",
+   "model": "A1200NOGRIT",
+   "env": 0,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_A1200NOGRIT_e1_KICK_2880",
+   "path": "seq",
+   "model": "A1200NOGRIT",
+   "env": 1,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "key_A1200NOGRIT_e0_KICK_2880",
+   "path": "key",
+   "model": "A1200NOGRIT",
+   "env": 0,
+   "old": "KICK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_A1200NOGRIT_e0_SNARE_3840",
+   "path": "seq",
+   "model": "A1200NOGRIT",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "seq_A1200NOGRIT_e1_SNARE_3840",
+   "path": "seq",
+   "model": "A1200NOGRIT",
+   "env": 1,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "key_A1200NOGRIT_e0_SNARE_3840",
+   "path": "key",
+   "model": "A1200NOGRIT",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 3840
+  },
+  {
+   "key": "seq_A1200NOGRIT_e0_BREAK_2880",
+   "path": "seq",
+   "model": "A1200NOGRIT",
+   "env": 0,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_A1200NOGRIT_e1_BREAK_2880",
+   "path": "seq",
+   "model": "A1200NOGRIT",
+   "env": 1,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "key_A1200NOGRIT_e0_BREAK_2880",
+   "path": "key",
+   "model": "A1200NOGRIT",
+   "env": 0,
+   "old": "BREAK",
+   "offset": 2880
+  },
+  {
+   "key": "seq_CLEAN16_e0_KICK_48",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "KICK",
+   "offset": 48
+  },
+  {
+   "key": "seq_CLEAN16_e0_KICK_96",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "KICK",
+   "offset": 96
+  },
+  {
+   "key": "seq_CLEAN16_e0_KICK_144",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "KICK",
+   "offset": 144
+  },
+  {
+   "key": "seq_CLEAN16_e0_KICK_240",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "KICK",
+   "offset": 240
+  },
+  {
+   "key": "seq_CLEAN16_e0_KICK_480",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "KICK",
+   "offset": 480
+  },
+  {
+   "key": "seq_CLEAN16_e0_KICK_960",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "KICK",
+   "offset": 960
+  },
+  {
+   "key": "seq_CLEAN16_e0_KICK_1920",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "KICK",
+   "offset": 1920
+  },
+  {
+   "key": "seq_CLEAN16_e0_KICK_3840",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "KICK",
+   "offset": 3840
+  },
+  {
+   "key": "seq_CLEAN16_e0_SNARE_48",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 48
+  },
+  {
+   "key": "seq_CLEAN16_e0_SNARE_96",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 96
+  },
+  {
+   "key": "seq_CLEAN16_e0_SNARE_144",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 144
+  },
+  {
+   "key": "seq_CLEAN16_e0_SNARE_240",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 240
+  },
+  {
+   "key": "seq_CLEAN16_e0_SNARE_480",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 480
+  },
+  {
+   "key": "seq_CLEAN16_e0_SNARE_960",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 960
+  },
+  {
+   "key": "seq_CLEAN16_e0_SNARE_1920",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 1920
+  },
+  {
+   "key": "seq_CLEAN16_e0_BASS_48",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "BASS",
+   "offset": 48
+  },
+  {
+   "key": "seq_CLEAN16_e0_BASS_96",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "BASS",
+   "offset": 96
+  },
+  {
+   "key": "seq_CLEAN16_e0_BASS_144",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "BASS",
+   "offset": 144
+  },
+  {
+   "key": "seq_CLEAN16_e0_BASS_240",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "BASS",
+   "offset": 240
+  },
+  {
+   "key": "seq_CLEAN16_e0_BASS_480",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "BASS",
+   "offset": 480
+  },
+  {
+   "key": "seq_CLEAN16_e0_BASS_960",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "BASS",
+   "offset": 960
+  },
+  {
+   "key": "seq_CLEAN16_e0_BASS_1920",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "BASS",
+   "offset": 1920
+  },
+  {
+   "key": "seq_CLEAN16_e0_BASS_3840",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "BASS",
+   "offset": 3840
+  },
+  {
+   "key": "seq_CLEAN16_e0_CHOPA_48",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 48
+  },
+  {
+   "key": "seq_CLEAN16_e0_CHOPA_96",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 96
+  },
+  {
+   "key": "seq_CLEAN16_e0_CHOPA_144",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 144
+  },
+  {
+   "key": "seq_CLEAN16_e0_CHOPA_240",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 240
+  },
+  {
+   "key": "seq_CLEAN16_e0_CHOPA_480",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 480
+  },
+  {
+   "key": "seq_CLEAN16_e0_CHOPA_960",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 960
+  },
+  {
+   "key": "seq_CLEAN16_e0_CHOPA_1920",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 1920
+  },
+  {
+   "key": "seq_CLEAN16_e0_CHOPA_3840",
+   "path": "seq",
+   "model": "CLEAN16",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 3840
+  },
+  {
+   "key": "seq_CLEAN_e0_KICK_48",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "KICK",
+   "offset": 48
+  },
+  {
+   "key": "seq_CLEAN_e0_KICK_96",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "KICK",
+   "offset": 96
+  },
+  {
+   "key": "seq_CLEAN_e0_KICK_144",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "KICK",
+   "offset": 144
+  },
+  {
+   "key": "seq_CLEAN_e0_KICK_240",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "KICK",
+   "offset": 240
+  },
+  {
+   "key": "seq_CLEAN_e0_KICK_480",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "KICK",
+   "offset": 480
+  },
+  {
+   "key": "seq_CLEAN_e0_KICK_960",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "KICK",
+   "offset": 960
+  },
+  {
+   "key": "seq_CLEAN_e0_KICK_1920",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "KICK",
+   "offset": 1920
+  },
+  {
+   "key": "seq_CLEAN_e0_KICK_3840",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "KICK",
+   "offset": 3840
+  },
+  {
+   "key": "seq_CLEAN_e0_SNARE_48",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 48
+  },
+  {
+   "key": "seq_CLEAN_e0_SNARE_96",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 96
+  },
+  {
+   "key": "seq_CLEAN_e0_SNARE_144",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 144
+  },
+  {
+   "key": "seq_CLEAN_e0_SNARE_240",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 240
+  },
+  {
+   "key": "seq_CLEAN_e0_SNARE_480",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 480
+  },
+  {
+   "key": "seq_CLEAN_e0_SNARE_960",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 960
+  },
+  {
+   "key": "seq_CLEAN_e0_SNARE_1920",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 1920
+  },
+  {
+   "key": "seq_CLEAN_e0_BASS_48",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "BASS",
+   "offset": 48
+  },
+  {
+   "key": "seq_CLEAN_e0_BASS_96",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "BASS",
+   "offset": 96
+  },
+  {
+   "key": "seq_CLEAN_e0_BASS_144",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "BASS",
+   "offset": 144
+  },
+  {
+   "key": "seq_CLEAN_e0_BASS_240",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "BASS",
+   "offset": 240
+  },
+  {
+   "key": "seq_CLEAN_e0_BASS_480",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "BASS",
+   "offset": 480
+  },
+  {
+   "key": "seq_CLEAN_e0_BASS_960",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "BASS",
+   "offset": 960
+  },
+  {
+   "key": "seq_CLEAN_e0_BASS_1920",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "BASS",
+   "offset": 1920
+  },
+  {
+   "key": "seq_CLEAN_e0_BASS_3840",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "BASS",
+   "offset": 3840
+  },
+  {
+   "key": "seq_CLEAN_e0_CHOPA_48",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 48
+  },
+  {
+   "key": "seq_CLEAN_e0_CHOPA_96",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 96
+  },
+  {
+   "key": "seq_CLEAN_e0_CHOPA_144",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 144
+  },
+  {
+   "key": "seq_CLEAN_e0_CHOPA_240",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 240
+  },
+  {
+   "key": "seq_CLEAN_e0_CHOPA_480",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 480
+  },
+  {
+   "key": "seq_CLEAN_e0_CHOPA_960",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 960
+  },
+  {
+   "key": "seq_CLEAN_e0_CHOPA_1920",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 1920
+  },
+  {
+   "key": "seq_CLEAN_e0_CHOPA_3840",
+   "path": "seq",
+   "model": "CLEAN",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 3840
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_KICK_48",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "KICK",
+   "offset": 48
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_KICK_96",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "KICK",
+   "offset": 96
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_KICK_144",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "KICK",
+   "offset": 144
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_KICK_240",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "KICK",
+   "offset": 240
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_KICK_480",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "KICK",
+   "offset": 480
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_KICK_960",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "KICK",
+   "offset": 960
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_KICK_1920",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "KICK",
+   "offset": 1920
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_KICK_3840",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "KICK",
+   "offset": 3840
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_SNARE_48",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 48
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_SNARE_96",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 96
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_SNARE_144",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 144
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_SNARE_240",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 240
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_SNARE_480",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 480
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_SNARE_960",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 960
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_SNARE_1920",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 1920
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_BASS_48",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "BASS",
+   "offset": 48
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_BASS_96",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "BASS",
+   "offset": 96
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_BASS_144",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "BASS",
+   "offset": 144
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_BASS_240",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "BASS",
+   "offset": 240
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_BASS_480",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "BASS",
+   "offset": 480
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_BASS_960",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "BASS",
+   "offset": 960
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_BASS_1920",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "BASS",
+   "offset": 1920
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_BASS_3840",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "BASS",
+   "offset": 3840
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_CHOPA_48",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 48
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_CHOPA_96",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 96
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_CHOPA_144",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 144
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_CHOPA_240",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 240
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_CHOPA_480",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 480
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_CHOPA_960",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 960
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_CHOPA_1920",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 1920
+  },
+  {
+   "key": "seq_A500NOGRIT_e0_CHOPA_3840",
+   "path": "seq",
+   "model": "A500NOGRIT",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 3840
+  },
+  {
+   "key": "seq_S950_e0_KICK_48",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "KICK",
+   "offset": 48
+  },
+  {
+   "key": "seq_S950_e0_KICK_96",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "KICK",
+   "offset": 96
+  },
+  {
+   "key": "seq_S950_e0_KICK_144",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "KICK",
+   "offset": 144
+  },
+  {
+   "key": "seq_S950_e0_KICK_240",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "KICK",
+   "offset": 240
+  },
+  {
+   "key": "seq_S950_e0_KICK_480",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "KICK",
+   "offset": 480
+  },
+  {
+   "key": "seq_S950_e0_KICK_960",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "KICK",
+   "offset": 960
+  },
+  {
+   "key": "seq_S950_e0_KICK_1920",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "KICK",
+   "offset": 1920
+  },
+  {
+   "key": "seq_S950_e0_KICK_3840",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "KICK",
+   "offset": 3840
+  },
+  {
+   "key": "seq_S950_e0_SNARE_48",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 48
+  },
+  {
+   "key": "seq_S950_e0_SNARE_96",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 96
+  },
+  {
+   "key": "seq_S950_e0_SNARE_144",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 144
+  },
+  {
+   "key": "seq_S950_e0_SNARE_240",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 240
+  },
+  {
+   "key": "seq_S950_e0_SNARE_480",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 480
+  },
+  {
+   "key": "seq_S950_e0_SNARE_960",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 960
+  },
+  {
+   "key": "seq_S950_e0_SNARE_1920",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "SNARE",
+   "offset": 1920
+  },
+  {
+   "key": "seq_S950_e0_BASS_48",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "BASS",
+   "offset": 48
+  },
+  {
+   "key": "seq_S950_e0_BASS_96",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "BASS",
+   "offset": 96
+  },
+  {
+   "key": "seq_S950_e0_BASS_144",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "BASS",
+   "offset": 144
+  },
+  {
+   "key": "seq_S950_e0_BASS_240",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "BASS",
+   "offset": 240
+  },
+  {
+   "key": "seq_S950_e0_BASS_480",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "BASS",
+   "offset": 480
+  },
+  {
+   "key": "seq_S950_e0_BASS_960",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "BASS",
+   "offset": 960
+  },
+  {
+   "key": "seq_S950_e0_BASS_1920",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "BASS",
+   "offset": 1920
+  },
+  {
+   "key": "seq_S950_e0_BASS_3840",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "BASS",
+   "offset": 3840
+  },
+  {
+   "key": "seq_S950_e0_CHOPA_48",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 48
+  },
+  {
+   "key": "seq_S950_e0_CHOPA_96",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 96
+  },
+  {
+   "key": "seq_S950_e0_CHOPA_144",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 144
+  },
+  {
+   "key": "seq_S950_e0_CHOPA_240",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 240
+  },
+  {
+   "key": "seq_S950_e0_CHOPA_480",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 480
+  },
+  {
+   "key": "seq_S950_e0_CHOPA_960",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 960
+  },
+  {
+   "key": "seq_S950_e0_CHOPA_1920",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 1920
+  },
+  {
+   "key": "seq_S950_e0_CHOPA_3840",
+   "path": "seq",
+   "model": "S950",
+   "env": 0,
+   "old": "CHOPA",
+   "offset": 3840
+  }
+ ]
+}
