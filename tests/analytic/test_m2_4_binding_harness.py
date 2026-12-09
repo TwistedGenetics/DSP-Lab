@@ -28,8 +28,12 @@ _spec.loader.exec_module(H)
 COMMIT = "0" * 40                        # a fake freeze commit for scratch runs
 CLEAN = lambda: {"commit": COMMIT, "clean": True}          # noqa: E731
 DIRTY = lambda: {"commit": COMMIT, "clean": False}         # noqa: E731
-ROUND9 = {H.root(f"{H.REHEARSAL_LABEL} calibration-analogue line-coverage"),
-          H.root(f"{H.REHEARSAL_LABEL} calibration-analogue detection"), H.root(H.TEST_LABEL)}
+REHEARSAL_COMMIT = "4b32c50d21a9ec07e8aad16f5d7e388080023bd2"      # freeze commit of the committed rehearsal
+REHEARSAL_ROOTS = {H.root(f"{H.REHEARSAL_LABEL} calibration-analogue line-coverage"),
+                   H.root(f"{H.REHEARSAL_LABEL} calibration-analogue detection"),
+                   H.root(f"{H.REHEARSAL_LABEL} held-out-analogue line-coverage {REHEARSAL_COMMIT}"),
+                   H.root(f"{H.REHEARSAL_LABEL} held-out-analogue detection {REHEARSAL_COMMIT}")}
+ROUND9 = REHEARSAL_ROOTS | {H.root(H.TEST_LABEL)}
 
 
 def code_of(fn, *a, **k) -> str | None:
@@ -58,7 +62,10 @@ def test_roots_are_the_documented_ones_and_no_list_overlaps():
     assert H.root("DSP-LAB M2.4 lab cases (deterministic fixtures, not statistical evidence)") == 3126500631285872118
     assert H.root("DSP-LAB M2.3 Stage D lab cases (deterministic fixtures, not statistical evidence)") in H.SPENT_ROOTS
     assert not H.SPENT_ROOTS & H.RESERVED_ROOTS
-    assert not ROUND9 & (H.SPENT_ROOTS | H.RESERVED_ROOTS) and len(ROUND9) == 3
+    assert REHEARSAL_ROOTS <= H.SPENT_ROOTS and len(REHEARSAL_ROOTS) == 4          # spent by the rehearsal
+    assert REHEARSAL_ROOTS == {923852291546843184, 852371388743903204, 8746668928324912774, 1536611007344007054}
+    assert H.root(H.TEST_LABEL) not in (H.SPENT_ROOTS | H.RESERVED_ROOTS)
+    assert not ROUND9 & H.RESERVED_ROOTS
     assert len(H.RESERVED_ROOTS) == 18 and 0x4D325F35 in H.SPENT_ROOTS
 
 
@@ -269,6 +276,24 @@ def test_judge_and_criterion_outcome_never_turn_missing_or_partial_evidence_into
     assert H.criterion_outcome(ok[:4] + [{"statement": "x", "verdict": "FAIL"}])["AC-RS-8"] == "FAIL"
     assert H.criterion_outcome(ok[:4] + [{"statement": "x", "verdict": "ERROR"}])["AC-RS-8"] == "ERROR"
     assert all(v[0] != "runnable" for k, v in H.RUNNABLE.items() if k in ("AC-RS-7", "AC-RS-8", "AC-RS-10"))
+
+
+def test_the_committed_rehearsal_cannot_be_repeated_and_its_record_is_consistent():
+    d = REPO / "results" / "m2.4" / "rehearsal"
+    if not (d / "held_out_result.json").is_file():
+        pytest.skip("the rehearsal result is not in this checkout")
+    res = json.loads((d / "held_out_result.json").read_text(encoding="utf-8"))
+    fr = json.loads((d / "freeze_record.json").read_text(encoding="utf-8"))
+    assert res["evidence"] is False and res["mode"] == "rehearsal" and res["n_trials"] == 2000
+    assert fr["freeze_commit"] == res["freeze_commit"] == REHEARSAL_COMMIT
+    assert set(res["roots"].values()) | set(fr["roots"]["calibration"]["roots"].values()) == REHEARSAL_ROOTS
+    assert [s["statement"] for s in res["statements"]] == list(H.STATEMENTS)
+    for s in res["statements"]:                                  # the recorded verdict follows from the count
+        lo, hi = s["band"]
+        assert s["band"] == fr["design"][s["statement"]]["band"] and s["n_trials"] == 2000
+        assert s["verdict"] == ("PASS" if lo <= s["count"] <= hi else "FAIL")
+    assert res["outcomes"]["AC-RS-8"] != "PASS" and res["outcomes"]["AC-RS-7"] == "UNEVALUATED"
+    assert code_of(H.run, "rehearsal", git=CLEAN) in ("SECOND_RUN", "FREEZE_MISMATCH")
 
 
 def test_source_hashes_do_not_depend_on_line_endings(tmp_path):

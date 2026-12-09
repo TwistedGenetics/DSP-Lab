@@ -95,6 +95,8 @@ SPENT_ROOTS = frozenset({
     5390672648421093896, 2439252599816443446,
     7750783221241440966, 7840993215975546327,
     3126500631285872118,                                            # round 9: M2.4 lab-case fixture label
+    # round 9: spent by the rehearsal of this harness (results/m2.4/rehearsal/, never evidence); added after it ran
+    923852291546843184, 852371388743903204, 8746668928324912774, 1536611007344007054,
 })
 
 SOURCES = (
