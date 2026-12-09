@@ -1,0 +1,500 @@
+{
+ "E1": [
+  {
+   "material": "sub55",
+   "partner": null,
+   "volume": 64,
+   "model_standard_ser_db": 40.9,
+   "model_hq_ser_db": 40.87,
+   "product_8bit_grit_ser_db": 40.68,
+   "product_8bit_nogrit_ser_db": 51.52
+  },
+  {
+   "material": "sub55",
+   "partner": null,
+   "volume": 32,
+   "model_standard_ser_db": 40.9,
+   "model_hq_ser_db": 40.87,
+   "product_8bit_grit_ser_db": 34.3,
+   "product_8bit_nogrit_ser_db": 51.49
+  },
+  {
+   "material": "sub55",
+   "partner": null,
+   "volume": 16,
+   "model_standard_ser_db": 40.9,
+   "model_hq_ser_db": 40.87,
+   "product_8bit_grit_ser_db": 27.23,
+   "product_8bit_nogrit_ser_db": 51.49
+  },
+  {
+   "material": "sub55",
+   "partner": null,
+   "volume": 8,
+   "model_standard_ser_db": 40.9,
+   "model_hq_ser_db": 40.87,
+   "product_8bit_grit_ser_db": 18.68,
+   "product_8bit_nogrit_ser_db": 51.49
+  },
+  {
+   "material": "sub55",
+   "partner": "loop_breakbeat",
+   "volume": 64,
+   "model_standard_ser_db": 37.42,
+   "model_hq_ser_db": 37.4,
+   "product_8bit_grit_ser_db": 41.75,
+   "product_8bit_nogrit_ser_db": 49.38
+  },
+  {
+   "material": "sub55",
+   "partner": "loop_breakbeat",
+   "volume": 32,
+   "model_standard_ser_db": 37.42,
+   "model_hq_ser_db": 37.4,
+   "product_8bit_grit_ser_db": 35.25,
+   "product_8bit_nogrit_ser_db": 49.36
+  },
+  {
+   "material": "sub55",
+   "partner": "loop_breakbeat",
+   "volume": 16,
+   "model_standard_ser_db": 37.42,
+   "model_hq_ser_db": 37.4,
+   "product_8bit_grit_ser_db": 27.96,
+   "product_8bit_nogrit_ser_db": 49.36
+  },
+  {
+   "material": "sub55",
+   "partner": "loop_breakbeat",
+   "volume": 8,
+   "model_standard_ser_db": 37.42,
+   "model_hq_ser_db": 37.4,
+   "product_8bit_grit_ser_db": 20.96,
+   "product_8bit_nogrit_ser_db": 49.36
+  },
+  {
+   "material": "sub55_minus30dB",
+   "partner": null,
+   "volume": 64,
+   "model_standard_ser_db": 10.1,
+   "model_hq_ser_db": 10.11,
+   "product_8bit_grit_ser_db": 7.59,
+   "product_8bit_nogrit_ser_db": 20.47
+  },
+  {
+   "material": "sub55_minus30dB",
+   "partner": null,
+   "volume": 32,
+   "model_standard_ser_db": 10.1,
+   "model_hq_ser_db": 10.11,
+   "product_8bit_grit_ser_db": 0.08,
+   "product_8bit_nogrit_ser_db": 20.47
+  },
+  {
+   "material": "sub55_minus30dB",
+   "partner": null,
+   "volume": 16,
+   "model_standard_ser_db": 10.1,
+   "model_hq_ser_db": 10.11,
+   "product_8bit_grit_ser_db": 0.0,
+   "product_8bit_nogrit_ser_db": 20.47
+  },
+  {
+   "material": "sub55_minus30dB",
+   "partner": null,
+   "volume": 8,
+   "model_standard_ser_db": 10.1,
+   "model_hq_ser_db": 10.11,
+   "product_8bit_grit_ser_db": 0.0,
+   "product_8bit_nogrit_ser_db": 20.47
+  },
+  {
+   "material": "sub55_minus30dB",
+   "partner": "loop_breakbeat",
+   "volume": 64,
+   "model_standard_ser_db": 31.11,
+   "model_hq_ser_db": 31.11,
+   "product_8bit_grit_ser_db": 35.01,
+   "product_8bit_nogrit_ser_db": 43.05
+  },
+  {
+   "material": "sub55_minus30dB",
+   "partner": "loop_breakbeat",
+   "volume": 32,
+   "model_standard_ser_db": 31.11,
+   "model_hq_ser_db": 31.11,
+   "product_8bit_grit_ser_db": 28.37,
+   "product_8bit_nogrit_ser_db": 43.04
+  },
+  {
+   "material": "sub55_minus30dB",
+   "partner": "loop_breakbeat",
+   "volume": 16,
+   "model_standard_ser_db": 31.11,
+   "model_hq_ser_db": 31.11,
+   "product_8bit_grit_ser_db": 21.6,
+   "product_8bit_nogrit_ser_db": 43.04
+  },
+  {
+   "material": "sub55_minus30dB",
+   "partner": "loop_breakbeat",
+   "volume": 8,
+   "model_standard_ser_db": 31.11,
+   "model_hq_ser_db": 31.11,
+   "product_8bit_grit_ser_db": 15.3,
+   "product_8bit_nogrit_ser_db": 43.04
+  },
+  {
+   "material": "bd_808",
+   "partner": null,
+   "volume": 64,
+   "model_standard_ser_db": 27.48,
+   "model_hq_ser_db": 27.49,
+   "product_8bit_grit_ser_db": 24.79,
+   "product_8bit_nogrit_ser_db": 35.51
+  },
+  {
+   "material": "bd_808",
+   "partner": null,
+   "volume": 32,
+   "model_standard_ser_db": 27.48,
+   "model_hq_ser_db": 27.49,
+   "product_8bit_grit_ser_db": 20.82,
+   "product_8bit_nogrit_ser_db": 35.51
+  },
+  {
+   "material": "bd_808",
+   "partner": null,
+   "volume": 16,
+   "model_standard_ser_db": 27.48,
+   "model_hq_ser_db": 27.49,
+   "product_8bit_grit_ser_db": 16.61,
+   "product_8bit_nogrit_ser_db": 35.51
+  },
+  {
+   "material": "bd_808",
+   "partner": null,
+   "volume": 8,
+   "model_standard_ser_db": 27.48,
+   "model_hq_ser_db": 27.49,
+   "product_8bit_grit_ser_db": 12.72,
+   "product_8bit_nogrit_ser_db": 35.51
+  },
+  {
+   "material": "bd_808",
+   "partner": "loop_breakbeat",
+   "volume": 64,
+   "model_standard_ser_db": 33.29,
+   "model_hq_ser_db": 33.29,
+   "product_8bit_grit_ser_db": 35.67,
+   "product_8bit_nogrit_ser_db": 43.9
+  },
+  {
+   "material": "bd_808",
+   "partner": "loop_breakbeat",
+   "volume": 32,
+   "model_standard_ser_db": 33.29,
+   "model_hq_ser_db": 33.29,
+   "product_8bit_grit_ser_db": 28.78,
+   "product_8bit_nogrit_ser_db": 43.89
+  },
+  {
+   "material": "bd_808",
+   "partner": "loop_breakbeat",
+   "volume": 16,
+   "model_standard_ser_db": 33.29,
+   "model_hq_ser_db": 33.29,
+   "product_8bit_grit_ser_db": 21.85,
+   "product_8bit_nogrit_ser_db": 43.89
+  },
+  {
+   "material": "bd_808",
+   "partner": "loop_breakbeat",
+   "volume": 8,
+   "model_standard_ser_db": 33.29,
+   "model_hq_ser_db": 33.29,
+   "product_8bit_grit_ser_db": 15.7,
+   "product_8bit_nogrit_ser_db": 43.89
+  },
+  {
+   "material": "drum_snare_hard",
+   "partner": null,
+   "volume": 64,
+   "model_standard_ser_db": 29.97,
+   "model_hq_ser_db": 29.98,
+   "product_8bit_grit_ser_db": 30.82,
+   "product_8bit_nogrit_ser_db": 37.31
+  },
+  {
+   "material": "drum_snare_hard",
+   "partner": null,
+   "volume": 32,
+   "model_standard_ser_db": 29.97,
+   "model_hq_ser_db": 29.98,
+   "product_8bit_grit_ser_db": 25.67,
+   "product_8bit_nogrit_ser_db": 37.3
+  },
+  {
+   "material": "drum_snare_hard",
+   "partner": null,
+   "volume": 16,
+   "model_standard_ser_db": 29.97,
+   "model_hq_ser_db": 29.98,
+   "product_8bit_grit_ser_db": 19.7,
+   "product_8bit_nogrit_ser_db": 37.3
+  },
+  {
+   "material": "drum_snare_hard",
+   "partner": null,
+   "volume": 8,
+   "model_standard_ser_db": 29.97,
+   "model_hq_ser_db": 29.98,
+   "product_8bit_grit_ser_db": 14.13,
+   "product_8bit_nogrit_ser_db": 37.3
+  },
+  {
+   "material": "drum_snare_hard",
+   "partner": "loop_breakbeat",
+   "volume": 64,
+   "model_standard_ser_db": 34.22,
+   "model_hq_ser_db": 34.22,
+   "product_8bit_grit_ser_db": 35.93,
+   "product_8bit_nogrit_ser_db": 44.46
+  },
+  {
+   "material": "drum_snare_hard",
+   "partner": "loop_breakbeat",
+   "volume": 32,
+   "model_standard_ser_db": 34.22,
+   "model_hq_ser_db": 34.22,
+   "product_8bit_grit_ser_db": 29.15,
+   "product_8bit_nogrit_ser_db": 44.44
+  },
+  {
+   "material": "drum_snare_hard",
+   "partner": "loop_breakbeat",
+   "volume": 16,
+   "model_standard_ser_db": 34.22,
+   "model_hq_ser_db": 34.22,
+   "product_8bit_grit_ser_db": 22.25,
+   "product_8bit_nogrit_ser_db": 44.44
+  },
+  {
+   "material": "drum_snare_hard",
+   "partner": "loop_breakbeat",
+   "volume": 8,
+   "model_standard_ser_db": 34.22,
+   "model_hq_ser_db": 34.22,
+   "product_8bit_grit_ser_db": 15.97,
+   "product_8bit_nogrit_ser_db": 44.44
+  },
+  {
+   "material": "loop_breakbeat",
+   "partner": null,
+   "volume": 64,
+   "model_standard_ser_db": 36.06,
+   "model_hq_ser_db": 36.05,
+   "product_8bit_grit_ser_db": 35.48,
+   "product_8bit_nogrit_ser_db": 46.88
+  },
+  {
+   "material": "loop_breakbeat",
+   "partner": null,
+   "volume": 32,
+   "model_standard_ser_db": 36.06,
+   "model_hq_ser_db": 36.05,
+   "product_8bit_grit_ser_db": 28.41,
+   "product_8bit_nogrit_ser_db": 46.86
+  },
+  {
+   "material": "loop_breakbeat",
+   "partner": null,
+   "volume": 16,
+   "model_standard_ser_db": 36.06,
+   "model_hq_ser_db": 36.05,
+   "product_8bit_grit_ser_db": 21.45,
+   "product_8bit_nogrit_ser_db": 46.86
+  },
+  {
+   "material": "loop_breakbeat",
+   "partner": null,
+   "volume": 8,
+   "model_standard_ser_db": 36.06,
+   "model_hq_ser_db": 36.05,
+   "product_8bit_grit_ser_db": 15.42,
+   "product_8bit_nogrit_ser_db": 46.86
+  },
+  {
+   "material": "loop_breakbeat",
+   "partner": "sub55",
+   "volume": 64,
+   "model_standard_ser_db": 37.42,
+   "model_hq_ser_db": 37.4,
+   "product_8bit_grit_ser_db": 41.75,
+   "product_8bit_nogrit_ser_db": 49.38
+  },
+  {
+   "material": "loop_breakbeat",
+   "partner": "sub55",
+   "volume": 32,
+   "model_standard_ser_db": 37.42,
+   "model_hq_ser_db": 37.4,
+   "product_8bit_grit_ser_db": 35.25,
+   "product_8bit_nogrit_ser_db": 49.36
+  },
+  {
+   "material": "loop_breakbeat",
+   "partner": "sub55",
+   "volume": 16,
+   "model_standard_ser_db": 37.42,
+   "model_hq_ser_db": 37.4,
+   "product_8bit_grit_ser_db": 27.96,
+   "product_8bit_nogrit_ser_db": 49.36
+  },
+  {
+   "material": "loop_breakbeat",
+   "partner": "sub55",
+   "volume": 8,
+   "model_standard_ser_db": 37.42,
+   "model_hq_ser_db": 37.4,
+   "product_8bit_grit_ser_db": 20.96,
+   "product_8bit_nogrit_ser_db": 49.36
+  }
+ ],
+ "E2": [
+  {
+   "material": "sub55",
+   "source_rate_hz": 16000,
+   "split_standard_error_re_signal_db": -42.02,
+   "split_standard_error_above_8k_re_signal_db": -46.04,
+   "split_hq_error_re_signal_db": -44.07,
+   "split_hq_error_above_8k_re_signal_db": -46.23,
+   "dma_error_re_signal_db": -44.7,
+   "dma_error_above_8k_re_signal_db": -46.2
+  },
+  {
+   "material": "sub55",
+   "source_rate_hz": 32000,
+   "split_standard_error_re_signal_db": -38.2,
+   "split_standard_error_above_8k_re_signal_db": -40.06,
+   "split_hq_error_re_signal_db": -41.39,
+   "split_hq_error_above_8k_re_signal_db": -51.89,
+   "dma_error_re_signal_db": -46.92,
+   "dma_error_above_8k_re_signal_db": -66.93
+  },
+  {
+   "material": "sub55_minus30dB",
+   "source_rate_hz": 16000,
+   "split_standard_error_re_signal_db": -42.02,
+   "split_standard_error_above_8k_re_signal_db": -46.04,
+   "split_hq_error_re_signal_db": -44.07,
+   "split_hq_error_above_8k_re_signal_db": -46.23,
+   "dma_error_re_signal_db": -44.7,
+   "dma_error_above_8k_re_signal_db": -46.2
+  },
+  {
+   "material": "sub55_minus30dB",
+   "source_rate_hz": 32000,
+   "split_standard_error_re_signal_db": -38.2,
+   "split_standard_error_above_8k_re_signal_db": -40.06,
+   "split_hq_error_re_signal_db": -41.39,
+   "split_hq_error_above_8k_re_signal_db": -51.89,
+   "dma_error_re_signal_db": -46.92,
+   "dma_error_above_8k_re_signal_db": -66.93
+  },
+  {
+   "material": "bd_808",
+   "source_rate_hz": 16000,
+   "split_standard_error_re_signal_db": -45.68,
+   "split_standard_error_above_8k_re_signal_db": -49.44,
+   "split_hq_error_re_signal_db": -47.38,
+   "split_hq_error_above_8k_re_signal_db": -49.5,
+   "dma_error_re_signal_db": -47.97,
+   "dma_error_above_8k_re_signal_db": -49.46
+  },
+  {
+   "material": "bd_808",
+   "source_rate_hz": 32000,
+   "split_standard_error_re_signal_db": -42.0,
+   "split_standard_error_above_8k_re_signal_db": -43.85,
+   "split_hq_error_re_signal_db": -45.18,
+   "split_hq_error_above_8k_re_signal_db": -55.48,
+   "dma_error_re_signal_db": -50.68,
+   "dma_error_above_8k_re_signal_db": -67.27
+  },
+  {
+   "material": "drum_snare_hard",
+   "source_rate_hz": 16000,
+   "split_standard_error_re_signal_db": -12.35,
+   "split_standard_error_above_8k_re_signal_db": -16.62,
+   "split_hq_error_re_signal_db": -14.05,
+   "split_hq_error_above_8k_re_signal_db": -16.57,
+   "dma_error_re_signal_db": -14.97,
+   "dma_error_above_8k_re_signal_db": -16.86
+  },
+  {
+   "material": "drum_snare_hard",
+   "source_rate_hz": 32000,
+   "split_standard_error_re_signal_db": -8.42,
+   "split_standard_error_above_8k_re_signal_db": -11.4,
+   "split_hq_error_re_signal_db": -10.36,
+   "split_hq_error_above_8k_re_signal_db": -11.81,
+   "dma_error_re_signal_db": -14.63,
+   "dma_error_above_8k_re_signal_db": -15.29
+  },
+  {
+   "material": "loop_breakbeat",
+   "source_rate_hz": 16000,
+   "split_standard_error_re_signal_db": -30.24,
+   "split_standard_error_above_8k_re_signal_db": -34.35,
+   "split_hq_error_re_signal_db": -32.06,
+   "split_hq_error_above_8k_re_signal_db": -34.51,
+   "dma_error_re_signal_db": -32.8,
+   "dma_error_above_8k_re_signal_db": -34.65
+  },
+  {
+   "material": "loop_breakbeat",
+   "source_rate_hz": 32000,
+   "split_standard_error_re_signal_db": -26.54,
+   "split_standard_error_above_8k_re_signal_db": -29.44,
+   "split_hq_error_re_signal_db": -28.76,
+   "split_hq_error_above_8k_re_signal_db": -30.8,
+   "dma_error_re_signal_db": -33.43,
+   "dma_error_above_8k_re_signal_db": -34.63
+  }
+ ],
+ "E3": [
+  {
+   "material": "sub55",
+   "volume": 64,
+   "tracks": 4,
+   "product_8bit_grit_ser_db": 40.68,
+   "product_8bit_nogrit_ser_db": 51.52,
+   "model_4ch_ser_db": 49.44
+  },
+  {
+   "material": "sub55",
+   "volume": 16,
+   "tracks": 4,
+   "product_8bit_grit_ser_db": 27.23,
+   "product_8bit_nogrit_ser_db": 51.49,
+   "model_4ch_ser_db": 49.44
+  },
+  {
+   "material": "loop_breakbeat",
+   "volume": 64,
+   "tracks": 4,
+   "product_8bit_grit_ser_db": 35.48,
+   "product_8bit_nogrit_ser_db": 46.88,
+   "model_4ch_ser_db": 44.69
+  },
+  {
+   "material": "loop_breakbeat",
+   "volume": 16,
+   "tracks": 4,
+   "product_8bit_grit_ser_db": 21.45,
+   "product_8bit_nogrit_ser_db": 46.86,
+   "model_4ch_ser_db": 44.69
+  }
+ ]
+}

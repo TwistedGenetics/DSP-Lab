@@ -1,0 +1,26 @@
+--- a/Source/engine/DrumSynth.cpp	2026-12-09 23:32:22.483066445 +0000
++++ b/Source/engine/DrumSynth.cpp	2026-12-09 23:32:22.486014085 +0000
+@@ -3,6 +3,7 @@
+ #include "BuiltinSynths.h"
+ #include <algorithm>
+ #include <cmath>
++#include <cstdlib>
+ #include <cstring>
+ #include <memory>
+ 
+@@ -373,8 +374,13 @@
+     const bool two = w.kind == Snare || w.kind == Cymbal || w.kind == Crash || w.kind == Cowbell;
+     const bool gone = w.kind == Clap ? w.env2 < 1.0e-5f : (w.env < 1.0e-5f && (! two || w.env2 < 1.0e-5f));
+     if (w.t > 0.05 && gone) w.active = false;
+-    if (w.riseStep > 0) { const float r = w.rise; w.rise = std::min (1.0f, w.rise + w.riseStep); if (w.rise >= 1.0f) w.riseStep = 0; return y * w.gain * w.fade * r; }
+-    return y * w.gain * w.fade;
++    // (DSP-Lab study build, round 13: with PRV_DRUM_TAIL_COS set, an old ring fading under a re-hit follows a raised
++    //  cosine of the same length instead of the straight line; nothing else changes)
++    static const bool tailCos = std::getenv ("PRV_DRUM_TAIL_COS") != nullptr;
++    const bool isTail = &w >= tail.data() && &w < tail.data() + tail.size();
++    const float fg = tailCos && isTail ? 0.5f - 0.5f * std::cos (3.14159265f * w.fade) : w.fade;
++    if (w.riseStep > 0) { const float r = w.rise; w.rise = std::min (1.0f, w.rise + w.riseStep); if (w.rise >= 1.0f) w.riseStep = 0; return y * w.gain * fg * r; }
++    return y * w.gain * fg;
+ }
+ 
+ void DrumSynth::renderHi (int n)

@@ -40,6 +40,7 @@ static void wav (const std::string& path, const std::vector<float>& l, const std
     std::fclose (f);
 }
 struct Ev { char k; long a, b, c, d, e; };
+template <class P> int tailsCutOf (const P& p) { if constexpr (requires { p.tailsCut; }) return p.tailsCut; else return -1; }   // (round 13: the candidate's count)
 int main (int argc, char** argv)
 {
     if (argc < 3) { std::fprintf (stderr, "usage: scenario_render <scenario file> <out dir> [sample rate]\n"); return 2; }
@@ -148,6 +149,8 @@ int main (int argc, char** argv)
             std::fprintf (idx, "%s\t%d\n", name.c_str(), sr);
 #ifdef HAVE_TAILSTUDY
             if (FILE* tf = std::fopen ((dir + "/" + name + ".tails").c_str(), "w")) { std::fprintf (tf, "%d\n", p.tailsStolen); std::fclose (tf); }
+            if (tailsCutOf (p) >= 0)
+                if (FILE* tf = std::fopen ((dir + "/" + name + ".tailscut").c_str(), "w")) { std::fprintf (tf, "%d\n", tailsCutOf (p)); std::fclose (tf); }
 #endif
             continue;
         }
