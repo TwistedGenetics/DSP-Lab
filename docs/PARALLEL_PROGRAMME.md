@@ -410,3 +410,14 @@ investigation (the stated priority).
 
 Integration authority: product test 04 (three owner-reported Beta 3 problems); Windows CI timeout 40 → 60 minutes.
 
+**Round 11 (2026-12-09, OWNER-029): completed.** Three agents from `d7b8737`; the integration authority on product
+test 05 (the stated priority).
+
+| Workstream | Delivered | Merge |
+|---|---|---|
+| B3, gate scope | scope review; opt-in labels; E-G4 PASS with limits; full suite 2994 passed | merged |
+| C4, M2.4 trusted gate | design note before code; opt-in module; Revision 5 draft; E-T1 PASS (exploratory); full suite 2957 passed | merged (one conflict in the spent-root list, resolved keeping both) |
+| D5, M2.5 Revision 5 | derivations; R5-2 pre-registered; E-A3R5 validated; measured A3 run time | merged |
+
+Integration authority: product test 05 (outgoing voice release; 8CH GRIT against OctaMED descriptions).
+

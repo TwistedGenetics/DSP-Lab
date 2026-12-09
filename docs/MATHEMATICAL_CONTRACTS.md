@@ -684,6 +684,60 @@ recorded (R5-C21-a, E6-T, E-G2 rule G1).
 E-G3 2539821435512410541 (pilot 9075624579332800218, used twice, once for a dry run whose output was discarded
 unread). No reserved root used.
 
+## Round-11 decisions of the integration authority (2026-12-09, after OWNER-029)
+
+Three workstreams, all completed and merged. Subject to independent review. No default, threshold in force or
+configuration changed. Failed experiments stay as recorded (R5-C21-a, E6-T, E-G2 rule G1).
+
+**M2.3 gate scope**
+- Revision 1 stays the production default; revision 2.1 stays opt-in (OWNER-029).
+- A hann line claim is an interval for the **kernel-weighted content of the line's resolution cell**, not for the
+  line alone (`docs/M2_3_GATE_SCOPE_REVIEW.md`). Hann kernel: 0.5 at 1 bin, 0.17 at 1.5, 0 at 2, at most 0.0267
+  beyond. The E-G3 out-of-scope misses (0.134, 0.272, 0.675) equal the predicted bias.
+- `runner/line_scope.py` (new, opt-in, called by nothing) labels claims resolved / cell / conditional / not_stated.
+  **"resolved" means resolved relative to the model only**: in E-G4, claims so labelled with an unmodelled neighbour
+  at 1 and 1.5 bins missed 115/179 and 37/237. Renaming the label `model_resolved` is **[open]**.
+- E-G4 (pre-registered, one run, T = 400): K1 to K3 PASS. Limit: at 3 dB the residual check flagged 96 to 99 % of
+  records, so that evidence is thin.
+- Recommendation for the reviewer, not adopted: labelled conditional aggregates for all three conditions
+  (rectangular weights, white noise, cell scope) in place of extending rule R-2. **[open]**: the 4-bin label
+  threshold; how many lab cases carry white-noise-conditional claims (not measured).
+
+**M2.4 trusted-detection gate**
+- `analysis/resampling_trust.py` (opt-in candidate; `resampling.py` unchanged): a detection is trusted at
+  alpha_T = 0.001 **per capture**, one Bonferroni family over planned-absent and unplanned tests together (a level
+  per fit would give 0.002 per capture and a 4.7 % six-family chance failure). AC-RS-7 "count <= 9" is retained and
+  applies to trusted detections. A correct system fails a family with probability 4.58e-5.
+- Power 0.80 for a trusted detection: 11.5 to 13.0 dB SNR, 0.64 to 0.97 dB above plain detection.
+- Revision 5 of the M2.4 pre-registration is appended as a **draft** (Revision 4 identical above; section hash in
+  `docs/M2_4_TRUSTED_DETECTION_GATE.md`). E-T1 (exploratory, never evidence, one run): PASS as registered (pooled
+  trusted 15 of 12 000, band [4, 22]; planted 1580 of 2000, band [1540, 1658]). Its power against a doubled false
+  rate is only 0.61.
+- **Decision: AC-RS-7 stays UNEVALUATED and no binding run is made.** The binding path for Revision 5 is not wired
+  (own freeze record, held-out root). **[open]** for the reviewer first: alpha_T; pooled against per-fit family;
+  lambda_neg = 1e-4 for "declared absent"; "no noise reference = not evaluable"; rectangular weights only.
+  The projected trusted count from the 182/20 000 record is post hoc and is not evidence.
+
+**M2.5 A3 Revision 5**
+- Two effects are now separated (`docs/M2_5_A3_REVISION_5.md`): the power estimator's own bias is exactly
+  -q w_T / D (zero for P-a3 and tanh; at most 7.3e-5 standard errors for clip); the shift of about
+  -1/sqrt(SNR W_C) comes **only** from a standard error estimated from the same capture.
+- **A3(b)'s t statistic is exactly invariant to a constant factor on the standard error, in every variant.** The
+  size of the production standard error is therefore tested by A3(a) alone (any-of-18 power 0.999 / 0.974 at
+  -5 % / +5 %).
+- Recommended, pre-registered as Revision 5 (appended; Revision 4 identical above): R5-2, the error of capture i
+  divided by the production standard error of capture i+1. Mean exactly 0 if and only if unbiased; pass-all 0.975.
+  E-A3R5 (exploratory roots, one run, 660 000 captures): validated, 70 of 70 checks.
+- **Decision: the A3 binding experiment is not run** (OWNER-029). **[open]** for the reviewer: R5-2 against R5-1'
+  / R5-1 / no change; an optional dispersion rule; the pairing rule. The harness changed, so a new freeze is
+  needed after review.
+- **Measured run time: 10.4 s per phase unit at load about 3, that is 5.8 h per phase and 11.6 h for both on one
+  worker**, not five hours. The 2.5 h rehearsal figure was not reproduced.
+
+**Seeds (round 11).** Spent, exploratory: E-A3R5 3256987080092290939 (pilot 1187236936843757767; timing
+3220195012613365584); E-T1 4003493905734016557 (pilot 2372105274857577282); E-G4 5476898373276628824 (pilot
+6035531749766371957, used twice, once for a discarded dry run of reporting code). No reserved root used.
+
 ## Open items
 
 - **[open]** The window for non-coherent line estimation in M2.3 (Hann versus Blackman-Harris, or a declared choice per plan).

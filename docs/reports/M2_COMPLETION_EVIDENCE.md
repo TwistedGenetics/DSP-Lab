@@ -138,6 +138,16 @@ Sections 1 to 7 are kept as written at round 9. Round 10 changes no acceptance s
 | M2.5 | A3 bias explained analytically and confirmed by E-A3B (pre-registered, one run): standardised error has expectation about -1/sqrt(SNR W_C); A3(b) pass probability 0.900 per phase, not 0.975. Revision 5 proposed, not applied; binding experiment not run | None. The five-hour binding run waits for the reviewer's choice |
 | Cross-cutting | Windows CI job limit 40 to 60 minutes; product test 04 | See LIM-112 |
 
+## 7b. Round 11 addendum (2026-12-09, OWNER-029)
+
+Round 11 changes no acceptance state.
+
+| Milestone | Added in round 11 | Effect on what could be accepted |
+|---|---|---|
+| M2.3 | Scope review of hann cell claims; opt-in scope labels; E-G4 (K1 to K3 PASS, thin at 3 dB) | None. Revision 1 default; 2.1 opt-in |
+| M2.4 | Trusted-detection gate candidate (alpha_T = 0.001, one family per capture); Revision 5 draft; E-T1 exploratory PASS | None. AC-RS-7 unevaluated; binding path not wired |
+| M2.5 | Estimator bias separated from same-capture standard-error bias; R5-2 pre-registered; E-A3R5 validated; A3 run time measured at 11.6 h | None. Binding run not made |
+
 ## 8. What independent review is asked to decide
 
 1. M2.2: confirm the recommendation to accept baseline revision 2 (the owner's action follows).
@@ -149,3 +159,6 @@ Sections 1 to 7 are kept as written at round 9. Round 10 changes no acceptance s
 6. Round 10: gate revision 2.1 and its two scope questions; AC-RS-7 (brief); the M2.5 Revision 5 choice (R5-1,
    R5-1', or accept the 10 % risk) before the A3 binding run; whether a design cache may be added to frozen
    `analysis/lines.py`.
+7. Round 11: the label name and 4-bin threshold, and labelled conditional aggregates (M2.3); alpha_T, the pooled
+   family, lambda_neg, the not-evaluable rule (M2.4); R5-2 and its pairing rule, and whether A3(a) alone is an
+   acceptable test of the size of the standard error (M2.5).

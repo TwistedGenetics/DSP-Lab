@@ -241,7 +241,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 86 (1214 test functions)
+## pytest modules: 90 (1269 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -257,20 +257,24 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/analytic/test_lab_registry_analytic.py` | 2 | Every analytic lab case (LAB-*-NNN) must PASS against its independent reference. |
 | `tests/analytic/test_line_gate_revision_2.py` | 30 | M2.3 line-claim gate, revision 2 (docs/M2_3_GATE_REVISION_2_DESIGN.md). |
 | `tests/analytic/test_line_gate_revision_2_1.py` | 27 | M2.3 line-claim gate, revision 2.1 (code revision 3; docs/M2_3_GATE_REVISION_2_CORRECTION.md). |
+| `tests/analytic/test_line_gate_scope.py` | 23 | M2.3 line-claim scope labels (docs/M2_3_GATE_SCOPE_REVIEW.md; dsp_lab.runner.line_scope; OWNER-029). |
 | `tests/analytic/test_lines.py` | 20 | M2.3 Stage B: spectral line measurement (dsp_lab.analysis.lines) against independent computations. |
 | `tests/analytic/test_m2_4_binding_harness.py` | 14 | M2.4 binding harness (scripts/m2_4/binding_evaluation.py): refusals, records and determinism. |
 | `tests/analytic/test_m2_4_mock_converter_fixtures.py` | 5 | M2.4 round 4: the specified mock-converter fixtures (``tests/analytic/m2_4_mock_converters.py``) are the round-3 |
 | `tests/analytic/test_m2_4_production_increment_1.py` | 23 | M2.4 production increment 1: ``analysis/resampling.py`` and ``signals/resamplers.py`` against the independent |
 | `tests/analytic/test_m2_4_production_increment_2.py` | 23 | M2.4 production increment 2: ``fractional_delay_error``, ``latency``, ``round_trip`` and the batched unplanned |
 | `tests/analytic/test_m2_4_round5_deterministic.py` | 11 | M2.4 round 5 (checkpoint 19 section 6): deterministic development checks through the specified mock converters. |
+| `tests/analytic/test_m2_4_trusted_gate.py` | 22 | M2.4 trusted-detection gate (candidate, opt-in): ``analysis.resampling_trust`` and the Revision 5 draft arithmetic. |
 | `tests/analytic/test_m2_5_binding_harness.py` | 9 | Safety and determinism of scripts/m2_5/binding_evaluation.py (pre-registration Revision 4, round-9 rules). |
 | `tests/analytic/test_m2_5_production_increment_1.py` | 22 | M2.5 production increment 1 (docs/M2_5_PRODUCTION_INCREMENT_1.md): dsp_lab.analysis.nonlinear_lines and |
 | `tests/analytic/test_m2_5_production_increment_2.py` | 23 | M2.5 production increment 2 (docs/M2_5_PRODUCTION_INCREMENT_2.md): dsp_lab.analysis.imd and |
+| `tests/analytic/test_m2_5_revision5.py` | 7 | Pre-registration Revision 5 of M2.5 (A3(b) on the cross-capture standardised error, R5-2) and its harness code. |
 | `tests/analytic/test_m2_5_round4_facts.py` | 13 | M2.5 round 4 (checkpoint 18): regression tests for the facts that pre-registration Revision 2 and V1b-R1 rest on. |
 | `tests/analytic/test_m2_6_shared_statistics.py` | 13 | M2.6 round 5, item 1: numerical agreement of the duplicate and near-duplicate implementations listed in |
 | `tests/analytic/test_measurement_config.py` | 36 | LAB-M1-012: versioned measurement configuration. |
 | `tests/analytic/test_nonlinear_models_stage_e.py` | 26 | M2.3 Stage E: nonlinear and quantiser aliasing models and the image role (docs/M2_3_STAGE_E_DESIGN.md). |
 | `tests/analytic/test_oscillator_models_stage_d.py` | 15 | M2.3 Stage D: oscillator reference models (docs/M2_3_STAGE_D_DESIGN.md): D-1, D-7, D-8 (mutations), D-9. |
+| `tests/analytic/test_product_anticlick_tools.py` | 3 | The outgoing-release study tools (scripts/product/twisted_tracker): the identities they rest on. |
 | `tests/analytic/test_reference_distributions.py` | 19 | Tests of ``dsp_lab.reference.distributions`` (M2.6 round 6; gap G1 and recommendation R-1 of |
 | `tests/analytic/test_reference_estimators.py` | 37 | Tests of the independent line-estimator reference ``dsp_lab.reference.estimators`` (owner: M2.6; decision CQ-2, |
 | `tests/analytic/test_reference_estimators_round4.py` | 34 | Tests of the round-4 additions to ``dsp_lab.reference.estimators`` (owner: M2.6; checkpoint 18 section 6): |
