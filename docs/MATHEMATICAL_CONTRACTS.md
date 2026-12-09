@@ -738,6 +738,40 @@ configuration changed. Failed experiments stay as recorded (R5-C21-a, E6-T, E-G2
 3220195012613365584); E-T1 4003493905734016557 (pilot 2372105274857577282); E-G4 5476898373276628824 (pilot
 6035531749766371957, used twice, once for a discarded dry run of reporting code). No reserved root used.
 
+## Round-12 decisions of the integration authority (2026-12-09, after OWNER-030)
+
+Three workstreams started; **all three stopped early on a usage limit of the model they ran on** (limit resets
+2026-12-13). Their committed work is merged; unfinished parts are listed. No default, threshold in force,
+configuration, frozen file or reserved root changed; no binding experiment run.
+
+**M2.2.** An acceptance package for the owner is prepared (`docs/M2_2_BASELINE_REVISION_2_ACCEPTANCE.md`): every hash
+and record re-verified at `bcb76c9`. **Nothing is accepted**; the decision is the owner's.
+
+**M2.3.** Census (read-only, deterministic): under revision 2.1, **1 of 198 lab cases** (LAB-NLA-008, one
+reference-less call of 36 gated calls: 8 lines, 6 counted, 2 aggregates) carries white-noise-conditional claims.
+Review package on labels and conditional aggregates: **not written** (stopped). Revision 1 stays the default.
+
+**M2.4.** `docs/M2_4_TRUSTED_GATE_POWER.md` (exact arithmetic, no random numbers):
+- AC-RS-7 "count <= 9 of 2000" with the trusted gate tests "the trusted false-report rate is below about 1 %", not
+  "the rate is alpha_T": a doubled rate passes a family with probability 0.992 (all six 0.953).
+- The gate's own validation therefore carries the burden; per family at n = 2000 it has no useful power below a
+  ratio of about 5.
+- Recommended for the reviewer, not adopted: a free check of the statistic's law (counts at loose thresholds), and a
+  two-stage count at alpha_T (12 000 + 24 000 captures, level 0.0093, power 0.994 at ratio 2, about 41 min) on new
+  roots. Answers to the five open questions: accept alpha_T = 0.001, the pooled family, lambda_neg = 1e-4 as a
+  fixture constant, "not evaluable" without a noise reference, and the rectangular fixtures.
+- An E-T2 pre-registration was drafted in the worktree but **not committed and not run**; it is not part of the record.
+
+**M2.5.** Opt-in unit mode for the binding harness (`--block-size`, `--jobs`, `--checkpoint-dir`): streams derived
+from (root, family) and skipped to each block, so the result is bit-identical for any block size, worker count and
+completion order; duplicated, missing, unplanned or misplaced units are refused; serial default unchanged
+(`tests/analytic/test_m2_5_parallel.py`, 8 hand mutations caught). **Not done (stopped):** the measured parallel
+timing and the final review package. The 11.6 h binding run is not launched (OWNER-030).
+
+**M2.6.** Acceptance package **not written** (stopped).
+
+**Seeds (round 12).** None spent.
+
 ## Open items
 
 - **[open]** The window for non-coherent line estimation in M2.3 (Hann versus Blackman-Harris, or a declared choice per plan).

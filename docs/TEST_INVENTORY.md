@@ -241,7 +241,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 90 (1269 test functions)
+## pytest modules: 94 (1295 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -265,7 +265,9 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/analytic/test_m2_4_production_increment_2.py` | 23 | M2.4 production increment 2: ``fractional_delay_error``, ``latency``, ``round_trip`` and the batched unplanned |
 | `tests/analytic/test_m2_4_round5_deterministic.py` | 11 | M2.4 round 5 (checkpoint 19 section 6): deterministic development checks through the specified mock converters. |
 | `tests/analytic/test_m2_4_trusted_gate.py` | 22 | M2.4 trusted-detection gate (candidate, opt-in): ``analysis.resampling_trust`` and the Revision 5 draft arithmetic. |
+| `tests/analytic/test_m2_4_trusted_gate_power.py` | 4 | Exact arithmetic of docs/M2_4_TRUSTED_GATE_POWER.md (round 12): second computations, boundaries, mutations. |
 | `tests/analytic/test_m2_5_binding_harness.py` | 9 | Safety and determinism of scripts/m2_5/binding_evaluation.py (pre-registration Revision 4, round-9 rules). |
+| `tests/analytic/test_m2_5_parallel.py` | 10 | Opt-in unit mode of scripts/m2_5/binding_evaluation.py (docs/M2_5_PARALLEL_EXECUTION.md, round 12, OWNER-030). |
 | `tests/analytic/test_m2_5_production_increment_1.py` | 22 | M2.5 production increment 1 (docs/M2_5_PRODUCTION_INCREMENT_1.md): dsp_lab.analysis.nonlinear_lines and |
 | `tests/analytic/test_m2_5_production_increment_2.py` | 23 | M2.5 production increment 2 (docs/M2_5_PRODUCTION_INCREMENT_2.md): dsp_lab.analysis.imd and |
 | `tests/analytic/test_m2_5_revision5.py` | 7 | Pre-registration Revision 5 of M2.5 (A3(b) on the cross-capture standardised error, R5-2) and its harness code. |
@@ -275,6 +277,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/analytic/test_nonlinear_models_stage_e.py` | 26 | M2.3 Stage E: nonlinear and quantiser aliasing models and the image role (docs/M2_3_STAGE_E_DESIGN.md). |
 | `tests/analytic/test_oscillator_models_stage_d.py` | 15 | M2.3 Stage D: oscillator reference models (docs/M2_3_STAGE_D_DESIGN.md): D-1, D-7, D-8 (mutations), D-9. |
 | `tests/analytic/test_product_anticlick_tools.py` | 3 | The outgoing-release study tools (scripts/product/twisted_tracker): the identities they rest on. |
+| `tests/analytic/test_product_pb008_tools.py` | 6 | PB-008 round-12 study tools (scripts/product/twisted_tracker): the facts the measurements rest on. |
 | `tests/analytic/test_reference_distributions.py` | 19 | Tests of ``dsp_lab.reference.distributions`` (M2.6 round 6; gap G1 and recommendation R-1 of |
 | `tests/analytic/test_reference_estimators.py` | 37 | Tests of the independent line-estimator reference ``dsp_lab.reference.estimators`` (owner: M2.6; decision CQ-2, |
 | `tests/analytic/test_reference_estimators_round4.py` | 34 | Tests of the round-4 additions to ``dsp_lab.reference.estimators`` (owner: M2.6; checkpoint 18 section 6): |
@@ -310,6 +313,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/integration/test_m2_2_acceptance_record.py` | 2 | M2.2 acceptance record prepared for owner approval (checkpoint 18 section 1): LAB-ACR-001..002. |
 | `tests/integration/test_m2_2_proposed_baseline.py` | 4 | The PROPOSED M2.2 baseline manifest (review document 13 section 11; not accepted, tag not created). |
 | `tests/integration/test_m2_2_proposed_baseline_r2.py` | 5 | Regenerated proposed M2.2 baseline, revision 2 (checkpoint 17, section 1). |
+| `tests/integration/test_m2_3_conditional_claim_census.py` | 6 | Read-only review helper scripts/review/m2_3_conditional_claim_census.py (round 12): its counting rules, on one real |
 | `tests/integration/test_measurement_gate.py` | 9 | Enforceable limitation handling at the orchestration layer (review document 13 section 6). |
 | `tests/integration/test_production_guard.py` | 13 | Music Production Mode guard (checkpoint 17 section 7, checkpoint 18 section 8; mandatory on the MacBook): |
 | `tests/integration/test_report_schema3_implementation.py` | 6 | Report schema 3: controlled implementation and compatibility tests, INACTIVE (checkpoint 18 section 3): |

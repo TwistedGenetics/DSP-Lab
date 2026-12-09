@@ -421,3 +421,13 @@ test 05 (the stated priority).
 
 Integration authority: product test 05 (outgoing voice release; 8CH GRIT against OctaMED descriptions).
 
+
+
+**Round 12 (2026-12-09, OWNER-030): partly completed.** Three agents from `bcb76c9`; all three stopped early on a
+usage limit (resets 2026-12-13). The integration authority on product test 06 (the stated priority).
+
+| Workstream | Committed and merged | Not done |
+|---|---|---|
+| R1, review packages | M2.2 acceptance package; M2.3 census (1 of 198 lab cases) | M2.3 review package; M2.6 acceptance package |
+| C5, M2.4 gate power | power analysis; answers to the five review questions | E-T2 (draft only, uncommitted, not run) |
+| D6, M2.5 parallel | design note; opt-in parallel-safe unit mode with tests | measured timing; final review package |

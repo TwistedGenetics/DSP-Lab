@@ -148,6 +148,17 @@ Round 11 changes no acceptance state.
 | M2.4 | Trusted-detection gate candidate (alpha_T = 0.001, one family per capture); Revision 5 draft; E-T1 exploratory PASS | None. AC-RS-7 unevaluated; binding path not wired |
 | M2.5 | Estimator bias separated from same-capture standard-error bias; R5-2 pre-registered; E-A3R5 validated; A3 run time measured at 11.6 h | None. Binding run not made |
 
+## 7c. Round 12 addendum (2026-12-09, OWNER-030)
+
+Round 12 changes no acceptance state. Three workstreams stopped early on a usage limit; committed work only.
+
+| Milestone | Added in round 12 | Effect on what could be accepted |
+|---|---|---|
+| M2.2 | Owner acceptance package, re-verified at `bcb76c9` (`docs/M2_2_BASELINE_REVISION_2_ACCEPTANCE.md`) | **Ready for the owner's decision** |
+| M2.3 | Census: 1 of 198 lab cases has white-noise-conditional claims under revision 2.1 | None |
+| M2.4 | Power analysis: AC-RS-7 with the gate is loose (a doubled rate passes 99 % of the time); recommended gate validation designs; answers to the five questions | None. Reviewer decides first |
+| M2.5 | Parallel-safe, bit-identical unit mode for the harness (opt-in) | None. Binding run not launched |
+
 ## 8. What independent review is asked to decide
 
 1. M2.2: confirm the recommendation to accept baseline revision 2 (the owner's action follows).
