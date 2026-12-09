@@ -1,0 +1,1868 @@
+{
+ "content": "M2.5 unit mode, round 13: equivalence, timing, memory, aggregation, recovery (scaled down)",
+ "evidence": "none for any criterion: throwaway rehearsal root, reduced n; nothing binding",
+ "root": 2180349323665432664,
+ "root_label": "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+ "root_used": true,
+ "git_head": "c7839099436771a4aff95cc6be700f8b0f09297a",
+ "tree_dirty": false,
+ "n_per_family": {
+  "A3": 4,
+  "A4": 4
+ },
+ "repeats_of_timed_configurations": 3,
+ "machine": {
+  "nproc": 2,
+  "affinity": 2,
+  "note": "a shared 2-CPU container with other sessions' jobs: every figure is indicative"
+ },
+ "started_utc": "2026-12-09T23:27:50Z",
+ "finished_utc": "2026-12-09T23:51:02Z",
+ "checks": {
+  "EQ-0": {
+   "what": "the serial default path of this commit gives the families of the harness of bcb76c9, as text",
+   "old_harness_sha256": "f29eb42e965c9d92f6051030ecc2cd40e7dc7919adc3fc8e44e66a4342409cb2",
+   "A3": {
+    "n": 2,
+    "equal_as_text": true,
+    "families_complete": true,
+    "sha256": [
+     "ea9924ec2587a3c6700424660a490b4e05a8c18a6b71a6f0c9992190b16a2d16",
+     "ea9924ec2587a3c6700424660a490b4e05a8c18a6b71a6f0c9992190b16a2d16"
+    ],
+    "seconds_old_new": [
+     13.2,
+     12.3
+    ]
+   },
+   "A4": {
+    "n": 4,
+    "equal_as_text": true,
+    "families_complete": true,
+    "sha256": [
+     "e57e206885bfd01cfca2d1826bc3de12b44e6bb04d36e11e556126d409e9a1af",
+     "e57e206885bfd01cfca2d1826bc3de12b44e6bb04d36e11e556126d409e9a1af"
+    ],
+    "seconds_old_new": [
+     3.5,
+     3.6
+    ]
+   },
+   "pass": true
+  },
+  "EQ-1": {
+   "what": "every completed A3 run gives the same record apart from timing and parallel",
+   "runs": 18,
+   "distinct_hashes": 1,
+   "every_family_complete": true,
+   "pass": true
+  },
+  "EQ-2": {
+   "what": "every A4 run gives the same record apart from timing and parallel",
+   "runs": 3,
+   "distinct_hashes": 1,
+   "every_family_complete": true,
+   "pass": true
+  },
+  "EQ-3": {
+   "what": "the unit log is the same for every unit-mode run of one criterion and block size",
+   "groups": {
+    "A3 B=1": 1,
+    "A3 B=2": 1,
+    "A3 B=3": 1,
+    "A4 B=1": 1,
+    "A4 B=3": 1
+   },
+   "pass": true
+  },
+  "AG-1": {
+   "what": "every family count and A3(b) statistic of the B = 1 record recomputed independently from its checkpoint rows (counts exactly, floats to 1e-12 relative)",
+   "units": 96,
+   "files": 96,
+   "checksums_failed": [],
+   "stream_chain_holds": true,
+   "blocks_cover_every_capture_once": true,
+   "mismatches": [],
+   "a3ab_families_whose_mean_changes_with_summation_order": 0,
+   "pass": true
+  },
+  "AG-2": {
+   "what": "every checkpoint checksum and the stream-fingerprint chain verified independently",
+   "pass": true
+  },
+  "RC-1": {
+   "what": "a worker killed by SIGKILL: exit 3 within the limit, no record, units kept; the restart resumes them and gives the uninterrupted record",
+   "exit_code": 3,
+   "wall_seconds": 35.38,
+   "killed": {
+    "what": "one worker process of 2",
+    "units_stored_at_kill": 6
+   },
+   "units_stored": 6,
+   "temporary_files_left": [],
+   "units_resumed": 6,
+   "pass": true
+  },
+  "RC-2": {
+   "what": "the parent and its workers killed together: the restart resumes and gives the uninterrupted record",
+   "exit_code": -9,
+   "killed": {
+    "what": "process group",
+    "units_stored_at_kill": 6
+   },
+   "units_stored": 6,
+   "units_resumed": 6,
+   "pass": true
+  },
+  "RC-3": {
+   "what": "a checkpoint altered in one bit of the mantissa of one value is refused by name; after removing that file the restart recomputes that unit only and gives the uninterrupted record",
+   "exit_code": 2,
+   "damaged_file": "A3_2180349323665432664_f08_b00001.json",
+   "pass": true
+  }
+ },
+ "overall": "PASS",
+ "skip_ahead_cost": {
+  "16384": {
+   "ns_per_variate": [
+    11.53,
+    11.79,
+    11.58,
+    11.87,
+    12.64
+   ],
+   "loadavg": [
+    1.3,
+    2.05,
+    2.17
+   ]
+  },
+  "65536": {
+   "ns_per_variate": [
+    11.81,
+    12.43,
+    11.95,
+    13.28,
+    11.66
+   ],
+   "loadavg": [
+    1.3,
+    2.05,
+    2.17
+   ]
+  }
+ },
+ "row_memory_full_phase": {
+  "captures": 48000,
+  "mib": 11.0
+ },
+ "checkpoint_bytes": {
+  "files": 96,
+  "bytes": 71789,
+  "captures": 96
+ },
+ "runs": [
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/01_S"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 54.92,
+   "loadavg_before": [
+    1.11,
+    1.85,
+    1.39
+   ],
+   "loadavg_after": [
+    1.57,
+    1.85,
+    1.42
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 53.84,
+   "cpu_seconds_of_other_processes": 45.14,
+   "largest_process_maxrss_mib_wait4": 421.3,
+   "peak_tree_rss_mib_sampled": 421.3,
+   "peak_tree_pss_mib_sampled": 415.6,
+   "max_processes": 1,
+   "parent_peak_rss_mib": 421.3,
+   "worker_peak_rss_mib": [],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "n_samples=16384: 4/4 in 0 s\n  part=A3c | device=linear gain 1 | snr=0.1 | n_samples=65536: 4/4 in 0 s\nA3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (53 s); record: /home/claude/scratch-m256/evidence/runs/01_S/A3_rehearsal_2180349323665432664.json\n",
+   "name": "S",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 1,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 31.29434323310852,
+    "total_seconds": 52.95107316970825,
+    "jobs": 1,
+    "time_budget_s": null
+   },
+   "population_seconds": 21.66
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/02_F2",
+    "--jobs",
+    "2"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 52.25,
+   "loadavg_before": [
+    1.57,
+    1.85,
+    1.42
+   ],
+   "loadavg_after": [
+    2.21,
+    1.97,
+    1.48
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 53.66,
+   "cpu_seconds_of_other_processes": 50.48,
+   "largest_process_maxrss_mib_wait4": 404.1,
+   "peak_tree_rss_mib_sampled": 1134.4,
+   "peak_tree_pss_mib_sampled": 935.7,
+   "max_processes": 3,
+   "parent_peak_rss_mib": 404.1,
+   "worker_peak_rss_mib": [
+    397.9,
+    397.8,
+    6.0
+   ],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "A3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (50 s); record: /home/claude/scratch-m256/evidence/runs/02_F2/A3_rehearsal_2180349323665432664.json\n",
+   "name": "F2",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 2,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 30.336984634399414,
+    "total_seconds": 50.279293060302734,
+    "jobs": 2,
+    "time_budget_s": null
+   },
+   "population_seconds": 19.94
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/03_U1",
+    "--block-size",
+    "2",
+    "--jobs",
+    "1"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 52.7,
+   "loadavg_before": [
+    2.21,
+    1.97,
+    1.48
+   ],
+   "loadavg_after": [
+    1.48,
+    1.8,
+    1.45
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 52.22,
+   "cpu_seconds_of_other_processes": 6.31,
+   "largest_process_maxrss_mib_wait4": 421.2,
+   "peak_tree_rss_mib_sampled": 421.2,
+   "peak_tree_pss_mib_sampled": 415.6,
+   "max_processes": 1,
+   "parent_peak_rss_mib": 421.2,
+   "worker_peak_rss_mib": [],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "nit family 23 block 0: 2 captures in 0 s (47/48)\n  unit family 23 block 1: 2 captures in 0 s (48/48)\nA3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (51 s); record: /home/claude/scratch-m256/evidence/runs/03_U1/A3_rehearsal_2180349323665432664.json\n",
+   "name": "U1",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 3,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 28.853302240371704,
+    "total_seconds": 50.83969688415527,
+    "jobs": 1,
+    "time_budget_s": null,
+    "unit_wall_seconds": 21.984765768051147,
+    "units_resumed": []
+   },
+   "population_seconds": 21.99,
+   "unit_log_sha256": "a85cd1d837bab248312067e214288c44d1f2ee44935234f98358f32191894574",
+   "units": 48
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/04_U2",
+    "--block-size",
+    "2",
+    "--jobs",
+    "2"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 58.85,
+   "loadavg_before": [
+    1.48,
+    1.8,
+    1.45
+   ],
+   "loadavg_after": [
+    2.54,
+    2.0,
+    1.54
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 56.14,
+   "cpu_seconds_of_other_processes": 43.06,
+   "largest_process_maxrss_mib_wait4": 404.2,
+   "peak_tree_rss_mib_sampled": 1134.5,
+   "peak_tree_pss_mib_sampled": 934.9,
+   "max_processes": 3,
+   "parent_peak_rss_mib": 404.2,
+   "worker_peak_rss_mib": [
+    397.9,
+    397.8
+   ],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "nit family 23 block 0: 2 captures in 0 s (47/48)\n  unit family 23 block 1: 2 captures in 0 s (48/48)\nA3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (57 s); record: /home/claude/scratch-m256/evidence/runs/04_U2/A3_rehearsal_2180349323665432664.json\n",
+   "name": "U2",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 4,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 30.873096227645874,
+    "total_seconds": 56.951865434646606,
+    "jobs": 2,
+    "time_budget_s": null,
+    "unit_wall_seconds": 26.07732129096985,
+    "units_resumed": []
+   },
+   "population_seconds": 26.08,
+   "unit_log_sha256": "a85cd1d837bab248312067e214288c44d1f2ee44935234f98358f32191894574",
+   "units": 48
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/05_F2",
+    "--jobs",
+    "2"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 63.85,
+   "loadavg_before": [
+    2.54,
+    2.0,
+    1.54
+   ],
+   "loadavg_after": [
+    3.43,
+    2.33,
+    1.68
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 58.34,
+   "cpu_seconds_of_other_processes": 69.36,
+   "largest_process_maxrss_mib_wait4": 404.4,
+   "peak_tree_rss_mib_sampled": 1134.8,
+   "peak_tree_pss_mib_sampled": 936.2,
+   "max_processes": 3,
+   "parent_peak_rss_mib": 404.4,
+   "worker_peak_rss_mib": [
+    398.1,
+    398.0
+   ],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "A3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (61 s); record: /home/claude/scratch-m256/evidence/runs/05_F2/A3_rehearsal_2180349323665432664.json\n",
+   "name": "F2",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 5,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 32.737449645996094,
+    "total_seconds": 61.49803924560547,
+    "jobs": 2,
+    "time_budget_s": null
+   },
+   "population_seconds": 28.76
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/06_U1",
+    "--block-size",
+    "2",
+    "--jobs",
+    "1"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 82.94,
+   "loadavg_before": [
+    3.43,
+    2.33,
+    1.68
+   ],
+   "loadavg_after": [
+    4.06,
+    2.8,
+    1.91
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 64.69,
+   "cpu_seconds_of_other_processes": 101.18,
+   "largest_process_maxrss_mib_wait4": 421.3,
+   "peak_tree_rss_mib_sampled": 421.3,
+   "peak_tree_pss_mib_sampled": 415.5,
+   "max_processes": 1,
+   "parent_peak_rss_mib": 421.3,
+   "worker_peak_rss_mib": [],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "nit family 23 block 0: 2 captures in 0 s (47/48)\n  unit family 23 block 1: 2 captures in 0 s (48/48)\nA3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (81 s); record: /home/claude/scratch-m256/evidence/runs/06_U1/A3_rehearsal_2180349323665432664.json\n",
+   "name": "U1",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 6,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 42.69008183479309,
+    "total_seconds": 80.72175717353821,
+    "jobs": 1,
+    "time_budget_s": null,
+    "unit_wall_seconds": 38.02582812309265,
+    "units_resumed": []
+   },
+   "population_seconds": 38.03,
+   "unit_log_sha256": "a85cd1d837bab248312067e214288c44d1f2ee44935234f98358f32191894574",
+   "units": 48
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/07_U2",
+    "--block-size",
+    "2",
+    "--jobs",
+    "2"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 86.99,
+   "loadavg_before": [
+    4.06,
+    2.8,
+    1.91
+   ],
+   "loadavg_after": [
+    4.39,
+    3.16,
+    2.11
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 74.42,
+   "cpu_seconds_of_other_processes": 98.82,
+   "largest_process_maxrss_mib_wait4": 404.4,
+   "peak_tree_rss_mib_sampled": 1134.8,
+   "peak_tree_pss_mib_sampled": 936.5,
+   "max_processes": 3,
+   "parent_peak_rss_mib": 404.4,
+   "worker_peak_rss_mib": [
+    398.1,
+    397.9
+   ],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "nit family 23 block 0: 2 captures in 0 s (47/48)\n  unit family 23 block 1: 2 captures in 0 s (48/48)\nA3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (85 s); record: /home/claude/scratch-m256/evidence/runs/07_U2/A3_rehearsal_2180349323665432664.json\n",
+   "name": "U2",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 7,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 43.45011305809021,
+    "total_seconds": 84.51556038856506,
+    "jobs": 2,
+    "time_budget_s": null,
+    "unit_wall_seconds": 41.06408071517944,
+    "units_resumed": []
+   },
+   "population_seconds": 41.07,
+   "unit_log_sha256": "a85cd1d837bab248312067e214288c44d1f2ee44935234f98358f32191894574",
+   "units": 48
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/08_S"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 79.98,
+   "loadavg_before": [
+    4.39,
+    3.16,
+    2.11
+   ],
+   "loadavg_after": [
+    3.62,
+    3.25,
+    2.23
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 66.98,
+   "cpu_seconds_of_other_processes": 82.89,
+   "largest_process_maxrss_mib_wait4": 421.3,
+   "peak_tree_rss_mib_sampled": 421.3,
+   "peak_tree_pss_mib_sampled": 415.7,
+   "max_processes": 1,
+   "parent_peak_rss_mib": 421.3,
+   "worker_peak_rss_mib": [],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "n_samples=16384: 4/4 in 0 s\n  part=A3c | device=linear gain 1 | snr=0.1 | n_samples=65536: 4/4 in 0 s\nA3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (77 s); record: /home/claude/scratch-m256/evidence/runs/08_S/A3_rehearsal_2180349323665432664.json\n",
+   "name": "S",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 8,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 46.63910126686096,
+    "total_seconds": 77.40297317504883,
+    "jobs": 1,
+    "time_budget_s": null
+   },
+   "population_seconds": 30.76
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/09_U1",
+    "--block-size",
+    "2",
+    "--jobs",
+    "1"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 73.68,
+   "loadavg_before": [
+    3.62,
+    3.25,
+    2.23
+   ],
+   "loadavg_after": [
+    2.65,
+    3.01,
+    2.23
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 69.23,
+   "cpu_seconds_of_other_processes": 78.07,
+   "largest_process_maxrss_mib_wait4": 421.3,
+   "peak_tree_rss_mib_sampled": 421.5,
+   "peak_tree_pss_mib_sampled": 415.1,
+   "max_processes": 1,
+   "parent_peak_rss_mib": 421.3,
+   "worker_peak_rss_mib": [],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "nit family 23 block 0: 2 captures in 0 s (47/48)\n  unit family 23 block 1: 2 captures in 0 s (48/48)\nA3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (71 s); record: /home/claude/scratch-m256/evidence/runs/09_U1/A3_rehearsal_2180349323665432664.json\n",
+   "name": "U1",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 9,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 40.01251721382141,
+    "total_seconds": 70.97962737083435,
+    "jobs": 1,
+    "time_budget_s": null,
+    "unit_wall_seconds": 30.96583390235901,
+    "units_resumed": []
+   },
+   "population_seconds": 30.97,
+   "unit_log_sha256": "a85cd1d837bab248312067e214288c44d1f2ee44935234f98358f32191894574",
+   "units": 48
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/10_U2",
+    "--block-size",
+    "2",
+    "--jobs",
+    "2"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 66.57,
+   "loadavg_before": [
+    2.65,
+    3.01,
+    2.23
+   ],
+   "loadavg_after": [
+    2.69,
+    2.94,
+    2.25
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 67.32,
+   "cpu_seconds_of_other_processes": 65.55,
+   "largest_process_maxrss_mib_wait4": 404.3,
+   "peak_tree_rss_mib_sampled": 1134.4,
+   "peak_tree_pss_mib_sampled": 935.7,
+   "max_processes": 3,
+   "parent_peak_rss_mib": 404.3,
+   "worker_peak_rss_mib": [
+    398.0,
+    397.8
+   ],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "nit family 23 block 1: 2 captures in 0 s (47/48)\n  unit family 23 block 0: 2 captures in 0 s (48/48)\nA3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (63 s); record: /home/claude/scratch-m256/evidence/runs/10_U2/A3_rehearsal_2180349323665432664.json\n",
+   "name": "U2",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 10,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 39.6270866394043,
+    "total_seconds": 63.48766374588013,
+    "jobs": 2,
+    "time_budget_s": null,
+    "unit_wall_seconds": 23.856831073760986,
+    "units_resumed": []
+   },
+   "population_seconds": 23.86,
+   "unit_log_sha256": "a85cd1d837bab248312067e214288c44d1f2ee44935234f98358f32191894574",
+   "units": 48
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/11_S"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 61.18,
+   "loadavg_before": [
+    2.69,
+    2.94,
+    2.25
+   ],
+   "loadavg_after": [
+    2.14,
+    2.71,
+    2.22
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 59.12,
+   "cpu_seconds_of_other_processes": 35.09,
+   "largest_process_maxrss_mib_wait4": 421.0,
+   "peak_tree_rss_mib_sampled": 421.2,
+   "peak_tree_pss_mib_sampled": 415.6,
+   "max_processes": 2,
+   "parent_peak_rss_mib": 421.0,
+   "worker_peak_rss_mib": [
+    5.8
+   ],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "n_samples=16384: 4/4 in 0 s\n  part=A3c | device=linear gain 1 | snr=0.1 | n_samples=65536: 4/4 in 0 s\nA3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (59 s); record: /home/claude/scratch-m256/evidence/runs/11_S/A3_rehearsal_2180349323665432664.json\n",
+   "name": "S",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 11,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 33.15916204452515,
+    "total_seconds": 58.7620153427124,
+    "jobs": 1,
+    "time_budget_s": null
+   },
+   "population_seconds": 25.6
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/12_F2",
+    "--jobs",
+    "2"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 69.08,
+   "loadavg_before": [
+    2.14,
+    2.71,
+    2.22
+   ],
+   "loadavg_after": [
+    2.58,
+    2.71,
+    2.25
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 67.67,
+   "cpu_seconds_of_other_processes": 70.44,
+   "largest_process_maxrss_mib_wait4": 404.4,
+   "peak_tree_rss_mib_sampled": 1051.7,
+   "peak_tree_pss_mib_sampled": 864.6,
+   "max_processes": 3,
+   "parent_peak_rss_mib": 404.4,
+   "worker_peak_rss_mib": [
+    398.0,
+    398.0
+   ],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "A3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (67 s); record: /home/claude/scratch-m256/evidence/runs/12_F2/A3_rehearsal_2180349323665432664.json\n",
+   "name": "F2",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 12,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 37.64665341377258,
+    "total_seconds": 66.6446886062622,
+    "jobs": 2,
+    "time_budget_s": null
+   },
+   "population_seconds": 29.0
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/13_U2-B1-ck",
+    "--block-size",
+    "1",
+    "--jobs",
+    "2",
+    "--checkpoint-dir",
+    "/home/claude/scratch-m256/evidence/runs/ck_B1"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 64.77,
+   "loadavg_before": [
+    2.58,
+    2.71,
+    2.25
+   ],
+   "loadavg_after": [
+    2.58,
+    2.67,
+    2.27
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 63.76,
+   "cpu_seconds_of_other_processes": 65.67,
+   "largest_process_maxrss_mib_wait4": 404.3,
+   "peak_tree_rss_mib_sampled": 1134.8,
+   "peak_tree_pss_mib_sampled": 935.4,
+   "max_processes": 3,
+   "parent_peak_rss_mib": 404.3,
+   "worker_peak_rss_mib": [
+    398.2,
+    398.0
+   ],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "mily 23 block 3: 1 captures in 0 s (95/96)\n  unit family 23 block 2: 1 captures in 0 s (96/96)\nA3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (63 s); record: /home/claude/scratch-m256/evidence/runs/13_U2-B1-ck/A3_rehearsal_2180349323665432664.json\n",
+   "name": "U2-B1-ck",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 13,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 34.65668749809265,
+    "total_seconds": 62.58381485939026,
+    "jobs": 2,
+    "time_budget_s": null,
+    "unit_wall_seconds": 27.923689126968384,
+    "units_resumed": []
+   },
+   "population_seconds": 27.93,
+   "unit_log_sha256": "cfe8c62e6076fc67a0578150e53a077a360f8ed831ecf8fc0f80bcc5245d2b2c",
+   "units": 96
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/14_U2-B3",
+    "--block-size",
+    "3",
+    "--jobs",
+    "2"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 65.38,
+   "loadavg_before": [
+    2.58,
+    2.67,
+    2.27
+   ],
+   "loadavg_after": [
+    2.74,
+    2.66,
+    2.29
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 61.61,
+   "cpu_seconds_of_other_processes": 69.07,
+   "largest_process_maxrss_mib_wait4": 404.1,
+   "peak_tree_rss_mib_sampled": 1134.8,
+   "peak_tree_pss_mib_sampled": 929.8,
+   "max_processes": 3,
+   "parent_peak_rss_mib": 404.1,
+   "worker_peak_rss_mib": [
+    398.3,
+    398.1
+   ],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": " family 23 block 1: 1 captures in 0 s (47/48)\n  unit family 17 block 0: 3 captures in 4 s (48/48)\nA3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (63 s); record: /home/claude/scratch-m256/evidence/runs/14_U2-B3/A3_rehearsal_2180349323665432664.json\n",
+   "name": "U2-B3",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 14,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 33.687336444854736,
+    "total_seconds": 63.49355125427246,
+    "jobs": 2,
+    "time_budget_s": null,
+    "unit_wall_seconds": 29.8048996925354,
+    "units_resumed": []
+   },
+   "population_seconds": 29.81,
+   "unit_log_sha256": "aa06b216efddb2b4247486c64c2b529eb63e0224d1019f2846dce76a7b79aa6c",
+   "units": 48
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/15_U2-B2-spawn",
+    "--block-size",
+    "2",
+    "--jobs",
+    "2"
+   ],
+   "spawn": true,
+   "exit_code": 0,
+   "wall_seconds": 62.57,
+   "loadavg_before": [
+    2.74,
+    2.66,
+    2.29
+   ],
+   "loadavg_after": [
+    2.73,
+    2.66,
+    2.32
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 61.99,
+   "cpu_seconds_of_other_processes": 63.04,
+   "largest_process_maxrss_mib_wait4": 403.0,
+   "peak_tree_rss_mib_sampled": 1134.9,
+   "peak_tree_pss_mib_sampled": 1043.2,
+   "max_processes": 4,
+   "parent_peak_rss_mib": 403.0,
+   "worker_peak_rss_mib": [
+    391.3,
+    391.3,
+    14.8
+   ],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "y 23 block 0: 2 captures in 0 s (47/48)\n  unit family 23 block 1: 2 captures in 0 s (48/48)\nA3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (60 s); record: /home/claude/scratch-m256/evidence/runs/15_U2-B2-spawn/A3_rehearsal_2180349323665432664.json\n",
+   "name": "U2-B2-spawn",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 15,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 32.75685524940491,
+    "total_seconds": 60.34465837478638,
+    "jobs": 2,
+    "time_budget_s": null,
+    "unit_wall_seconds": 27.585256576538086,
+    "units_resumed": []
+   },
+   "population_seconds": 27.59,
+   "unit_log_sha256": "a85cd1d837bab248312067e214288c44d1f2ee44935234f98358f32191894574",
+   "units": 48
+  },
+  {
+   "args": [
+    "--criterion",
+    "A4",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/16_S"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 37.82,
+   "loadavg_before": [
+    2.73,
+    2.66,
+    2.32
+   ],
+   "loadavg_after": [
+    2.53,
+    2.62,
+    2.32
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 35.64,
+   "cpu_seconds_of_other_processes": 39.98,
+   "largest_process_maxrss_mib_wait4": 404.2,
+   "peak_tree_rss_mib_sampled": 404.4,
+   "peak_tree_pss_mib_sampled": 397.9,
+   "max_processes": 1,
+   "parent_peak_rss_mib": 404.2,
+   "worker_peak_rss_mib": [],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "vice=linear gain 1 + injected line | pd=0.8: 4/4 in 0 s\n  part=A4c | device=linear gain 1 + injected line | pd=0.95: 4/4 in 0 s\nA4 rehearsal: PASS {'A4(b) coverage': 'PASS', 'A4(c) detection': 'PASS'} (36 s); record: /home/claude/scratch-m256/evidence/runs/16_S/A4_rehearsal_2180349323665432664.json\n",
+   "name": "S",
+   "criterion": "A4",
+   "n": 4,
+   "sequence": 16,
+   "record_sha256_without_timing_and_parallel": "fe9013138a28c8456fc87354b68ab5e17c549ad2866f760ede7e8c5458800ae6",
+   "families_sha256": "65320961d6346061aaa5cabbef5c1c9ab08085b36f267f3c0cd79c308c9a6ca9",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 32.91130566596985,
+    "total_seconds": 35.77146673202515,
+    "jobs": 1,
+    "time_budget_s": null
+   },
+   "population_seconds": 2.86
+  },
+  {
+   "args": [
+    "--criterion",
+    "A4",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/17_U2-B1",
+    "--block-size",
+    "1",
+    "--jobs",
+    "2"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 37.81,
+   "loadavg_before": [
+    2.53,
+    2.62,
+    2.32
+   ],
+   "loadavg_after": [
+    2.37,
+    2.57,
+    2.31
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 35.97,
+   "cpu_seconds_of_other_processes": 39.3,
+   "largest_process_maxrss_mib_wait4": 404.2,
+   "peak_tree_rss_mib_sampled": 965.5,
+   "peak_tree_pss_mib_sampled": 397.9,
+   "max_processes": 3,
+   "parent_peak_rss_mib": 404.2,
+   "worker_peak_rss_mib": [
+    313.6,
+    313.6
+   ],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "ures in 0 s (62/64)\n  unit family 15 block 3: 1 captures in 0 s (63/64)\n  unit family 15 block 2: 1 captures in 0 s (64/64)\nA4 rehearsal: PASS {'A4(b) coverage': 'PASS', 'A4(c) detection': 'PASS'} (36 s); record: /home/claude/scratch-m256/evidence/runs/17_U2-B1/A4_rehearsal_2180349323665432664.json\n",
+   "name": "U2-B1",
+   "criterion": "A4",
+   "n": 4,
+   "sequence": 17,
+   "record_sha256_without_timing_and_parallel": "fe9013138a28c8456fc87354b68ab5e17c549ad2866f760ede7e8c5458800ae6",
+   "families_sha256": "65320961d6346061aaa5cabbef5c1c9ab08085b36f267f3c0cd79c308c9a6ca9",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 32.729783058166504,
+    "total_seconds": 35.82174062728882,
+    "jobs": 2,
+    "time_budget_s": null,
+    "unit_wall_seconds": 3.0906331539154053,
+    "units_resumed": []
+   },
+   "population_seconds": 3.09,
+   "unit_log_sha256": "3d97292ba3fe568d67d1ec4494bb93f70c930c8f47193ec56e7651f6a6c9d664",
+   "units": 64
+  },
+  {
+   "args": [
+    "--criterion",
+    "A4",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/18_U2-B3",
+    "--block-size",
+    "3",
+    "--jobs",
+    "2"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 35.49,
+   "loadavg_before": [
+    2.37,
+    2.57,
+    2.31
+   ],
+   "loadavg_after": [
+    2.13,
+    2.49,
+    2.29
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 35.26,
+   "cpu_seconds_of_other_processes": 29.46,
+   "largest_process_maxrss_mib_wait4": 403.9,
+   "peak_tree_rss_mib_sampled": 965.3,
+   "peak_tree_pss_mib_sampled": 397.8,
+   "max_processes": 3,
+   "parent_peak_rss_mib": 403.9,
+   "worker_peak_rss_mib": [
+    313.6,
+    313.6
+   ],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "ures in 0 s (30/32)\n  unit family 15 block 1: 1 captures in 0 s (31/32)\n  unit family 15 block 0: 3 captures in 0 s (32/32)\nA4 rehearsal: PASS {'A4(b) coverage': 'PASS', 'A4(c) detection': 'PASS'} (33 s); record: /home/claude/scratch-m256/evidence/runs/18_U2-B3/A4_rehearsal_2180349323665432664.json\n",
+   "name": "U2-B3",
+   "criterion": "A4",
+   "n": 4,
+   "sequence": 18,
+   "record_sha256_without_timing_and_parallel": "fe9013138a28c8456fc87354b68ab5e17c549ad2866f760ede7e8c5458800ae6",
+   "families_sha256": "65320961d6346061aaa5cabbef5c1c9ab08085b36f267f3c0cd79c308c9a6ca9",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 31.94431233406067,
+    "total_seconds": 33.47242784500122,
+    "jobs": 2,
+    "time_budget_s": null,
+    "unit_wall_seconds": 1.5268993377685547,
+    "units_resumed": []
+   },
+   "population_seconds": 1.53,
+   "unit_log_sha256": "8c08983e20967703241a8a9c5143330102352af9077b22649ab50d4d62b3e2de",
+   "units": 32
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/19_K1-kill-worker",
+    "--block-size",
+    "2",
+    "--jobs",
+    "2",
+    "--checkpoint-dir",
+    "/home/claude/scratch-m256/evidence/runs/ck_worker_killed"
+   ],
+   "spawn": false,
+   "exit_code": 3,
+   "wall_seconds": 35.38,
+   "loadavg_before": [
+    2.13,
+    2.49,
+    2.29
+   ],
+   "loadavg_after": [
+    2.32,
+    2.5,
+    2.3
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 32.63,
+   "cpu_seconds_of_other_processes": 34.48,
+   "largest_process_maxrss_mib_wait4": 404.2,
+   "peak_tree_rss_mib_sampled": 967.8,
+   "peak_tree_pss_mib_sampled": 396.4,
+   "max_processes": 3,
+   "parent_peak_rss_mib": 404.2,
+   "worker_peak_rss_mib": [
+    314.8,
+    314.7
+   ],
+   "killed": {
+    "what": "one worker process of 2",
+    "units_stored_at_kill": 6
+   },
+   "stderr_tail": "ABORTED (no record written): a worker process died (unit family 3 block 0 or a unit running beside it): A process in the process pool was terminated abruptly while the future was running or pending.\n",
+   "stdout_tail": "  unit family 0 block 1: 2 captures in 0 s (1/48)\n  unit family 0 block 0: 2 captures in 0 s (2/48)\n  unit family 1 block 0: 2 captures in 0 s (3/48)\n  unit family 1 block 1: 2 captures in 0 s (4/48)\n  unit family 2 block 0: 2 captures in 0 s (5/48)\n  unit family 2 block 1: 2 captures in 0 s (6/48)\n",
+   "name": "K1-kill-worker",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 19
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/20_K1-resume",
+    "--block-size",
+    "2",
+    "--jobs",
+    "2",
+    "--checkpoint-dir",
+    "/home/claude/scratch-m256/evidence/runs/ck_worker_killed"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 61.87,
+   "loadavg_before": [
+    2.32,
+    2.5,
+    2.3
+   ],
+   "loadavg_after": [
+    2.54,
+    2.51,
+    2.32
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 60.46,
+   "cpu_seconds_of_other_processes": 63.08,
+   "largest_process_maxrss_mib_wait4": 404.1,
+   "peak_tree_rss_mib_sampled": 1134.6,
+   "peak_tree_pss_mib_sampled": 931.8,
+   "max_processes": 3,
+   "parent_peak_rss_mib": 404.1,
+   "worker_peak_rss_mib": [
+    398.2,
+    397.9
+   ],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "ily 23 block 0: 2 captures in 0 s (47/48)\n  unit family 23 block 1: 2 captures in 0 s (48/48)\nA3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (60 s); record: /home/claude/scratch-m256/evidence/runs/20_K1-resume/A3_rehearsal_2180349323665432664.json\n",
+   "name": "K1-resume",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 20,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 33.19046330451965,
+    "total_seconds": 59.8266065120697,
+    "jobs": 2,
+    "time_budget_s": null,
+    "unit_wall_seconds": 26.633492946624756,
+    "units_resumed": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "population_seconds": 26.64,
+   "unit_log_sha256": "a85cd1d837bab248312067e214288c44d1f2ee44935234f98358f32191894574",
+   "units": 48
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/21_K2-kill-group",
+    "--block-size",
+    "2",
+    "--jobs",
+    "2",
+    "--checkpoint-dir",
+    "/home/claude/scratch-m256/evidence/runs/ck_group_killed"
+   ],
+   "spawn": false,
+   "exit_code": -9,
+   "wall_seconds": 35.07,
+   "loadavg_before": [
+    2.54,
+    2.51,
+    2.32
+   ],
+   "loadavg_after": [
+    2.36,
+    2.47,
+    2.31
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 32.28,
+   "cpu_seconds_of_other_processes": 37.68,
+   "largest_process_maxrss_mib_wait4": 404.2,
+   "peak_tree_rss_mib_sampled": 967.5,
+   "peak_tree_pss_mib_sampled": 396.7,
+   "max_processes": 3,
+   "parent_peak_rss_mib": 404.2,
+   "worker_peak_rss_mib": [
+    314.7,
+    314.6
+   ],
+   "killed": {
+    "what": "process group",
+    "units_stored_at_kill": 6
+   },
+   "stderr_tail": "",
+   "stdout_tail": "  unit family 0 block 0: 2 captures in 0 s (1/48)\n  unit family 0 block 1: 2 captures in 0 s (2/48)\n  unit family 1 block 0: 2 captures in 0 s (3/48)\n  unit family 1 block 1: 2 captures in 0 s (4/48)\n  unit family 2 block 0: 2 captures in 0 s (5/48)\n  unit family 2 block 1: 2 captures in 0 s (6/48)\n",
+   "name": "K2-kill-group",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 21
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/22_K2-resume",
+    "--block-size",
+    "2",
+    "--jobs",
+    "2",
+    "--checkpoint-dir",
+    "/home/claude/scratch-m256/evidence/runs/ck_group_killed"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 48.52,
+   "loadavg_before": [
+    2.36,
+    2.47,
+    2.31
+   ],
+   "loadavg_after": [
+    1.93,
+    2.34,
+    2.27
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 59.09,
+   "cpu_seconds_of_other_processes": 16.47,
+   "largest_process_maxrss_mib_wait4": 404.2,
+   "peak_tree_rss_mib_sampled": 1134.9,
+   "peak_tree_pss_mib_sampled": 936.8,
+   "max_processes": 3,
+   "parent_peak_rss_mib": 404.2,
+   "worker_peak_rss_mib": [
+    398.2,
+    398.1
+   ],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "ily 23 block 0: 2 captures in 0 s (47/48)\n  unit family 23 block 1: 2 captures in 0 s (48/48)\nA3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (47 s); record: /home/claude/scratch-m256/evidence/runs/22_K2-resume/A3_rehearsal_2180349323665432664.json\n",
+   "name": "K2-resume",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 22,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 32.91249179840088,
+    "total_seconds": 46.50894212722778,
+    "jobs": 2,
+    "time_budget_s": null,
+    "unit_wall_seconds": 13.594234704971313,
+    "units_resumed": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "population_seconds": 13.6,
+   "unit_log_sha256": "a85cd1d837bab248312067e214288c44d1f2ee44935234f98358f32191894574",
+   "units": 48
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/23_K3-damaged",
+    "--block-size",
+    "2",
+    "--jobs",
+    "2",
+    "--checkpoint-dir",
+    "/home/claude/scratch-m256/evidence/runs/ck_damaged"
+   ],
+   "spawn": false,
+   "exit_code": 2,
+   "wall_seconds": 34.88,
+   "loadavg_before": [
+    1.93,
+    2.34,
+    2.27
+   ],
+   "loadavg_after": [
+    1.59,
+    2.2,
+    2.23
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 34.43,
+   "cpu_seconds_of_other_processes": 5.52,
+   "largest_process_maxrss_mib_wait4": 404.1,
+   "peak_tree_rss_mib_sampled": 404.2,
+   "peak_tree_pss_mib_sampled": 398.5,
+   "max_processes": 1,
+   "parent_peak_rss_mib": 404.1,
+   "worker_peak_rss_mib": [],
+   "killed": null,
+   "stderr_tail": "REFUSED: checkpoint /home/claude/scratch-m256/evidence/runs/ck_damaged/A3_2180349323665432664_f08_b00001.json is damaged (its content does not match its checksum): remove this file (its unit is recomputed from its key) and restart\n",
+   "stdout_tail": "",
+   "name": "K3-damaged",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 23
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 parallel execution evidence: equivalence, timing, memory, recovery (throwaway, never evidence for a criterion, round 13)",
+    "--reduced-n",
+    "4",
+    "--out-dir",
+    "/home/claude/scratch-m256/evidence/runs/24_K3-resume",
+    "--block-size",
+    "2",
+    "--jobs",
+    "2",
+    "--checkpoint-dir",
+    "/home/claude/scratch-m256/evidence/runs/ck_damaged"
+   ],
+   "spawn": false,
+   "exit_code": 0,
+   "wall_seconds": 36.79,
+   "loadavg_before": [
+    1.59,
+    2.2,
+    2.23
+   ],
+   "loadavg_after": [
+    1.3,
+    2.05,
+    2.17
+   ],
+   "nproc": 2,
+   "cpu_seconds_of_this_run": 36.38,
+   "cpu_seconds_of_other_processes": 3.27,
+   "largest_process_maxrss_mib_wait4": 404.1,
+   "peak_tree_rss_mib_sampled": 954.8,
+   "peak_tree_pss_mib_sampled": 416.0,
+   "max_processes": 3,
+   "parent_peak_rss_mib": 404.1,
+   "worker_peak_rss_mib": [
+    314.0,
+    302.6,
+    5.9
+   ],
+   "killed": null,
+   "stderr_tail": "",
+   "stdout_tail": "  unit family 8 block 1: 2 captures in 1 s (48/48)\nA3 rehearsal: PASS {'A3(a) coverage': 'PASS', 'A3(b) bias': 'PASS', 'A3(c) null validity': 'PASS'} (35 s); record: /home/claude/scratch-m256/evidence/runs/24_K3-resume/A3_rehearsal_2180349323665432664.json\n",
+   "name": "K3-resume",
+   "criterion": "A3",
+   "n": 4,
+   "sequence": 24,
+   "record_sha256_without_timing_and_parallel": "9ae5512bc547adcff8c69cf84cf6ad96acd2703bfb0333f5ec5d68cd21d830b4",
+   "families_sha256": "4625bf22cab4cb364ab794a6a530183af677577a53e10eebbab637f7b841ead5",
+   "record_root": 2180349323665432664,
+   "record_outcome": "PASS",
+   "families_complete": true,
+   "harness_timing": {
+    "deterministic_gate_seconds": 34.092976570129395,
+    "total_seconds": 34.667293071746826,
+    "jobs": 2,
+    "time_budget_s": null,
+    "unit_wall_seconds": 0.5707266330718994,
+    "units_resumed": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      8,
+      0
+     ],
+     [
+      9,
+      0
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      10,
+      0
+     ],
+     [
+      10,
+      1
+     ],
+     [
+      11,
+      0
+     ],
+     [
+      11,
+      1
+     ],
+     [
+      12,
+      0
+     ],
+     [
+      12,
+      1
+     ],
+     [
+      13,
+      0
+     ],
+     [
+      13,
+      1
+     ],
+     [
+      14,
+      0
+     ],
+     [
+      14,
+      1
+     ],
+     [
+      15,
+      0
+     ],
+     [
+      15,
+      1
+     ],
+     [
+      16,
+      0
+     ],
+     [
+      16,
+      1
+     ],
+     [
+      17,
+      0
+     ],
+     [
+      17,
+      1
+     ],
+     [
+      18,
+      0
+     ],
+     [
+      18,
+      1
+     ],
+     [
+      19,
+      0
+     ],
+     [
+      19,
+      1
+     ],
+     [
+      20,
+      0
+     ],
+     [
+      20,
+      1
+     ],
+     [
+      21,
+      0
+     ],
+     [
+      21,
+      1
+     ],
+     [
+      22,
+      0
+     ],
+     [
+      22,
+      1
+     ],
+     [
+      23,
+      0
+     ],
+     [
+      23,
+      1
+     ]
+    ]
+   },
+   "population_seconds": 0.57,
+   "unit_log_sha256": "a85cd1d837bab248312067e214288c44d1f2ee44935234f98358f32191894574",
+   "units": 48
+  }
+ ]
+}
