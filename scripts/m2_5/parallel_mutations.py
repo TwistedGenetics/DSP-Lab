@@ -81,7 +81,7 @@ def main(argv: list[str]) -> int:
     copy = a.scratch / "repo"
     if copy.exists():
         shutil.rmtree(copy)
-    for d in ("src", "scripts", "tests"):
+    for d in ("src", "scripts", "tests", "docs"):            # docs: the harness hashes the pre-registration
         shutil.copytree(REPO / d, copy / d, ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copy2(REPO / "pyproject.toml", copy / "pyproject.toml")
     env = dict(os.environ, PYTHONPATH=str(copy / "src"), OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
