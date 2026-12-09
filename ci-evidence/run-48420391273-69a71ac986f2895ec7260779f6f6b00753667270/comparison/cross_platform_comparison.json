@@ -1,0 +1,523 @@
+{
+  "mode": "same-revision",
+  "inputs": [
+    "platform-evidence/m1-results-linux-x64",
+    "platform-evidence/m1-results-macos-arm64",
+    "platform-evidence/m1-results-windows-x64"
+  ],
+  "notes": [],
+  "lab_commits": {
+    "linux-x86_64 (CI)": "69a71ac986f2895ec7260779f6f6b00753667270",
+    "darwin-arm64 (CI)": "69a71ac986f2895ec7260779f6f6b00753667270",
+    "win32-amd64 (CI)": "69a71ac986f2895ec7260779f6f6b00753667270"
+  },
+  "working_trees": {
+    "linux-x86_64 (CI)": "clean",
+    "darwin-arm64 (CI)": "clean",
+    "win32-amd64 (CI)": "clean"
+  },
+  "environments": {
+    "linux-x86_64 (CI)": {
+      "python": "3.13.17",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "os": "Linux 7.0.0-1020-azure",
+      "runner_image": "ubuntu24 20261129.29.1",
+      "run_url": "https://github.com/TwistedGenetics/DSP-Lab/actions/runs/48420391273"
+    },
+    "darwin-arm64 (CI)": {
+      "python": "3.13.17",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "os": "Darwin 25.6.0",
+      "runner_image": "macos26 20261130.0538.1",
+      "run_url": "https://github.com/TwistedGenetics/DSP-Lab/actions/runs/48420391273"
+    },
+    "win32-amd64 (CI)": {
+      "python": "3.13.17",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "os": "Windows 2022Server",
+      "runner_image": "win22 20261129.381.1",
+      "run_url": "https://github.com/TwistedGenetics/DSP-Lab/actions/runs/48420391273"
+    }
+  },
+  "measurement_configs": {
+    "linux-x86_64 (CI)": {
+      "version": "4.0.0",
+      "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"
+    },
+    "darwin-arm64 (CI)": {
+      "version": "4.0.0",
+      "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"
+    },
+    "win32-amd64 (CI)": {
+      "version": "4.0.0",
+      "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"
+    }
+  },
+  "validate_lab_summary": {
+    "linux-x86_64 (CI)": {
+      "total": 198,
+      "counts": {
+        "PASS": 198,
+        "FAIL": 0,
+        "SKIP": 0,
+        "ERROR": 0,
+        "NOT_EVALUATED": 0
+      },
+      "overall": "PASS",
+      "exit_code": 0
+    },
+    "darwin-arm64 (CI)": {
+      "total": 198,
+      "counts": {
+        "PASS": 198,
+        "FAIL": 0,
+        "SKIP": 0,
+        "ERROR": 0,
+        "NOT_EVALUATED": 0
+      },
+      "overall": "PASS",
+      "exit_code": 0
+    },
+    "win32-amd64 (CI)": {
+      "total": 198,
+      "counts": {
+        "PASS": 198,
+        "FAIL": 0,
+        "SKIP": 0,
+        "ERROR": 0,
+        "NOT_EVALUATED": 0
+      },
+      "overall": "PASS",
+      "exit_code": 0
+    }
+  },
+  "junit": {
+    "linux-x86_64 (CI)": {
+      "tests": "3071",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "2",
+      "time": "660.828"
+    },
+    "darwin-arm64 (CI)": {
+      "tests": "3071",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "2",
+      "time": "585.201"
+    },
+    "win32-amd64 (CI)": {
+      "tests": "3071",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "2",
+      "time": "767.332"
+    }
+  },
+  "exit_codes": {
+    "linux-x86_64 (CI)": "pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0",
+    "darwin-arm64 (CI)": "pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0",
+    "win32-amd64 (CI)": "pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0"
+  },
+  "platforms": [
+    "linux-x86_64 (CI)",
+    "darwin-arm64 (CI)",
+    "win32-amd64 (CI)"
+  ],
+  "checks_compared": 1901,
+  "checks_bitwise_identical": 1323,
+  "checks_differing": 578,
+  "differing_without_numeric_tolerance": [],
+  "largest_cross_platform_difference_over_tolerance": 0.011102230246251565,
+  "spread_within_platform_tolerance": true,
+  "verdict_mismatches": [],
+  "case_verdicts_equal": true,
+  "largest_differences": [
+    {
+      "check": [
+        "LAB-FFT-004",
+        "max |blackman-harris-4 - scipy|, N=4096",
+        0
+      ],
+      "max_abs_diff": 1.1102230246251565e-16,
+      "max_rel_diff": 0.3333333333333333,
+      "diff_over_tolerance": 0.011102230246251565,
+      "values": {
+        "linux-x86_64 (CI)": 3.3306690738754696e-16,
+        "darwin-arm64 (CI)": 2.220446049250313e-16,
+        "win32-amd64 (CI)": 3.3306690738754696e-16
+      }
+    },
+    {
+      "check": [
+        "LAB-TF-009",
+        "highpass: group delay (IR ramp, Smith) vs analytic group delay",
+        0
+      ],
+      "max_abs_diff": 1.0520281534809328e-08,
+      "max_rel_diff": 0.6886897921810857,
+      "diff_over_tolerance": 0.010520281534809328,
+      "values": {
+        "linux-x86_64 (CI)": 5.315378359682654e-09,
+        "darwin-arm64 (CI)": 4.755509763754162e-09,
+        "win32-amd64 (CI)": 1.527579129856349e-08
+      }
+    },
+    {
+      "check": [
+        "LAB-TF-009",
+        "highpass: group delay (IR ramp) in seconds vs analytic tau / Fs",
+        0
+      ],
+      "max_abs_diff": 2.191725262650629e-13,
+      "max_rel_diff": 0.6886897855004841,
+      "diff_over_tolerance": 0.010520281260723019,
+      "values": {
+        "linux-x86_64 (CI)": 1.1073704887093472e-13,
+        "darwin-arm64 (CI)": 9.907312058417272e-14,
+        "win32-amd64 (CI)": 3.182456468492356e-13
+      }
+    },
+    {
+      "check": [
+        "LAB-FFT-004",
+        "max |flattop - scipy|, N=4096",
+        0
+      ],
+      "max_abs_diff": 5.551115123125783e-17,
+      "max_rel_diff": 0.14285714285714285,
+      "diff_over_tolerance": 0.005551115123125783,
+      "values": {
+        "linux-x86_64 (CI)": 3.885780586188048e-16,
+        "darwin-arm64 (CI)": 3.3306690738754696e-16,
+        "win32-amd64 (CI)": 3.885780586188048e-16
+      }
+    },
+    {
+      "check": [
+        "LAB-TF-022",
+        "max |H - H_ref| / max |H_ref| over valid bins",
+        0
+      ],
+      "max_abs_diff": 4.527792867330891e-12,
+      "max_rel_diff": 0.25651020876165137,
+      "diff_over_tolerance": 0.004527792867330891,
+      "values": {
+        "linux-x86_64 (CI)": 1.7651511373327463e-11,
+        "darwin-arm64 (CI)": 1.3123718505996572e-11,
+        "win32-amd64 (CI)": 1.7651511373327463e-11
+      }
+    },
+    {
+      "check": [
+        "LAB-TF-011",
+        "notch: group delay (IR ramp, Smith) vs analytic group delay",
+        0
+      ],
+      "max_abs_diff": 3.572495188564062e-09,
+      "max_rel_diff": 0.0326015897995535,
+      "diff_over_tolerance": 0.003572495188564062,
+      "values": {
+        "linux-x86_64 (CI)": 1.0958039808883768e-07,
+        "darwin-arm64 (CI)": 1.0600790290027362e-07,
+        "win32-amd64 (CI)": 1.0936591365862114e-07
+      }
+    },
+    {
+      "check": [
+        "LAB-TF-011",
+        "notch: group delay (IR ramp) in seconds vs analytic tau / Fs",
+        0
+      ],
+      "max_abs_diff": 7.442679285374343e-14,
+      "max_rel_diff": 0.032601506838866874,
+      "diff_over_tolerance": 0.0035724860569796846,
+      "values": {
+        "linux-x86_64 (CI)": 2.2829249341632663e-12,
+        "darwin-arm64 (CI)": 2.208498141309523e-12,
+        "win32-amd64 (CI)": 2.278456720170019e-12
+      }
+    },
+    {
+      "check": [
+        "LAB-TF-013",
+        "tap symmetry h[n] = h[62-n] (linear phase by construction)",
+        0
+      ],
+      "max_abs_diff": 3.469446951953614e-18,
+      "max_rel_diff": 0.25,
+      "diff_over_tolerance": 0.0034694469519536138,
+      "values": {
+        "linux-x86_64 (CI)": 1.0408340855860843e-17,
+        "darwin-arm64 (CI)": 1.0408340855860843e-17,
+        "win32-amd64 (CI)": 1.3877787807814457e-17
+      }
+    },
+    {
+      "check": [
+        "LAB-TF-035",
+        "default grid: IR-ramp error away from the two bins straddling the zero",
+        0
+      ],
+      "max_abs_diff": 2.0450272586458595e-09,
+      "max_rel_diff": 0.03763915313082448,
+      "diff_over_tolerance": 0.0020450272586458595,
+      "values": {
+        "linux-x86_64 (CI)": 5.433244609776011e-08,
+        "darwin-arm64 (CI)": 5.228741883911425e-08,
+        "win32-amd64 (CI)": 5.408936942785658e-08
+      }
+    },
+    {
+      "check": [
+        "LAB-TF-013",
+        "group delay (IR ramp, Smith) vs analytic group delay",
+        0
+      ],
+      "max_abs_diff": 1.6643575406760647e-09,
+      "max_rel_diff": 0.13816264838162648,
+      "diff_over_tolerance": 0.0016643575406760647,
+      "values": {
+        "linux-x86_64 (CI)": 1.0382006365716734e-08,
+        "darwin-arm64 (CI)": 1.0727685406664023e-08,
+        "win32-amd64 (CI)": 1.2046363906392799e-08
+      }
+    },
+    {
+      "check": [
+        "LAB-TF-013",
+        "group delay (IR ramp) in seconds vs analytic tau / Fs",
+        0
+      ],
+      "max_abs_diff": 3.4674086518693414e-14,
+      "max_rel_diff": 0.13816253317850033,
+      "diff_over_tolerance": 0.0016643561528972839,
+      "values": {
+        "linux-x86_64 (CI)": 2.1629182819782322e-13,
+        "darwin-arm64 (CI)": 2.234934242881237e-13,
+        "win32-amd64 (CI)": 2.5096591471651664e-13
+      }
+    },
+    {
+      "check": [
+        "LAB-LVL-N03",
+        "DC mean",
+        0
+      ],
+      "max_abs_diff": 1.3010426069826053e-18,
+      "max_rel_diff": 1.3010426069825955e-15,
+      "diff_over_tolerance": 0.0013010426069826053,
+      "values": {
+        "linux-x86_64 (CI)": 0.0010000000000000076,
+        "darwin-arm64 (CI)": 0.0010000000000000076,
+        "win32-amd64 (CI)": 0.0010000000000000063
+      }
+    },
+    {
+      "check": [
+        "LAB-LAT-002",
+        "correlation coefficient",
+        0
+      ],
+      "max_abs_diff": 6.661338147750939e-16,
+      "max_rel_diff": 6.661338147750938e-16,
+      "diff_over_tolerance": 0.0006661338147750939,
+      "values": {
+        "linux-x86_64 (CI)": 1.0000000000000002,
+        "darwin-arm64 (CI)": 0.9999999999999996,
+        "win32-amd64 (CI)": 1.0000000000000002
+      }
+    },
+    {
+      "check": [
+        "LAB-TF-015",
+        "periodic deconvolved IR vs partial fractions: max |h - h_ref| over 1500 samples",
+        0
+      ],
+      "max_abs_diff": 4.440892098500626e-16,
+      "max_rel_diff": 0.25,
+      "diff_over_tolerance": 0.0004440892098500626,
+      "values": {
+        "linux-x86_64 (CI)": 1.3322676295501878e-15,
+        "darwin-arm64 (CI)": 1.7763568394002505e-15,
+        "win32-amd64 (CI)": 1.4432899320127035e-15
+      }
+    },
+    {
+      "check": [
+        "LAB-FFT-008",
+        "N=1025: [0, f] + [f, Fs/2] with f at the DC bin edge (df/2)",
+        0
+      ],
+      "max_abs_diff": 4.440892098500626e-16,
+      "max_rel_diff": 4.0861637310010166e-16,
+      "diff_over_tolerance": 0.0004086163731001018,
+      "values": {
+        "linux-x86_64 (CI)": 1.0868120787251732,
+        "darwin-arm64 (CI)": 1.0868120787251734,
+        "win32-amd64 (CI)": 1.0868120787251736
+      }
+    },
+    {
+      "check": [
+        "LAB-FFT-008",
+        "N=1025: [0, f] + [f, Fs/2] with f inside the DC bin (df/4)",
+        0
+      ],
+      "max_abs_diff": 4.440892098500626e-16,
+      "max_rel_diff": 4.0861637310010166e-16,
+      "diff_over_tolerance": 0.0004086163731001018,
+      "values": {
+        "linux-x86_64 (CI)": 1.0868120787251732,
+        "darwin-arm64 (CI)": 1.0868120787251734,
+        "win32-amd64 (CI)": 1.0868120787251736
+      }
+    },
+    {
+      "check": [
+        "LAB-TF-019",
+        "max |H - H_ref| / max |H_ref| over valid bins",
+        0
+      ],
+      "max_abs_diff": 4.0669942723846054e-13,
+      "max_rel_diff": 0.21961282451492778,
+      "diff_over_tolerance": 0.00040669942723846054,
+      "values": {
+        "linux-x86_64 (CI)": 1.4451934580552938e-12,
+        "darwin-arm64 (CI)": 1.6277923225448157e-12,
+        "win32-amd64 (CI)": 1.8518928852937544e-12
+      }
+    },
+    {
+      "check": [
+        "LAB-TF-033",
+        "all-pass r 0.999: max |H - H_ref| / max |H_ref| over valid bins",
+        0
+      ],
+      "max_abs_diff": 3.8320711791683045e-13,
+      "max_rel_diff": 0.7552224708958724,
+      "diff_over_tolerance": 0.0003832071179168304,
+      "values": {
+        "linux-x86_64 (CI)": 2.933903953131199e-13,
+        "darwin-arm64 (CI)": 5.074095815266941e-13,
+        "win32-amd64 (CI)": 1.242024636098636e-13
+      }
+    },
+    {
+      "check": [
+        "LAB-NL-001",
+        "H-NL-03: worst line error / tolerance (6 captures)",
+        0
+      ],
+      "max_abs_diff": 0.00037653059937029214,
+      "max_rel_diff": 0.3718134655396043,
+      "diff_over_tolerance": 0.00037653059937029214,
+      "values": {
+        "linux-x86_64 (CI)": 0.0006361562295584072,
+        "darwin-arm64 (CI)": 0.0010126868289286994,
+        "win32-amd64 (CI)": 0.0006991406751654586
+      }
+    },
+    {
+      "check": [
+        "LAB-NL-001",
+        "F-NL-03: worst line error / tolerance (30 captures)",
+        0
+      ],
+      "max_abs_diff": 0.0003629486244394566,
+      "max_rel_diff": 0.3407936733814391,
+      "diff_over_tolerance": 0.0003629486244394566,
+      "values": {
+        "linux-x86_64 (CI)": 0.0007020612416128987,
+        "darwin-arm64 (CI)": 0.0010650098660523553,
+        "win32-amd64 (CI)": 0.0007250717541511897
+      }
+    },
+    {
+      "check": [
+        "LAB-NLA-001",
+        "oversampled polynomial x8: max line error",
+        0
+      ],
+      "max_abs_diff": 3.5015747480937266e-16,
+      "max_rel_diff": 0.6497443146887716,
+      "diff_over_tolerance": 0.0003501574748093727,
+      "values": {
+        "linux-x86_64 (CI)": 5.389157964038493e-16,
+        "darwin-arm64 (CI)": 1.8875832159447664e-16,
+        "win32-amd64 (CI)": 5.389157964038493e-16
+      }
+    },
+    {
+      "check": [
+        "LAB-FRQ-007",
+        "square 110 Hz (odd harmonics to 59): fundamental",
+        0
+      ],
+      "max_abs_diff": 2.685496506671811e-08,
+      "max_rel_diff": 1.5349460593718023,
+      "diff_over_tolerance": 0.0002685496506671811,
+      "values": {
+        "linux-x86_64 (CI)": 1.6375916287501086e-10,
+        "darwin-arm64 (CI)": -9.359259010631113e-09,
+        "win32-amd64 (CI)": 1.7495706056086994e-08
+      }
+    },
+    {
+      "check": [
+        "LAB-FRQ-008",
+        "dominant frequency is the 2nd harmonic",
+        0
+      ],
+      "max_abs_diff": 2.4569256177178767e-08,
+      "max_rel_diff": 0.03236083080078241,
+      "diff_over_tolerance": 0.00024569256177178766,
+      "values": {
+        "linux-x86_64 (CI)": 7.592282265072359e-07,
+        "darwin-arm64 (CI)": 7.346589703300571e-07,
+        "win32-amd64 (CI)": 7.588142156660644e-07
+      }
+    },
+    {
+      "check": [
+        "LAB-FFT-008",
+        "N=1024: rectangular PSD over [0, Fs/2] vs mean(x^2)",
+        0
+      ],
+      "max_abs_diff": 2.220446049250313e-16,
+      "max_rel_diff": 2.2376943800361426e-16,
+      "diff_over_tolerance": 0.00022376943800361433,
+      "values": {
+        "linux-x86_64 (CI)": 0.9922919184408232,
+        "darwin-arm64 (CI)": 0.9922919184408232,
+        "win32-amd64 (CI)": 0.9922919184408234
+      }
+    },
+    {
+      "check": [
+        "LAB-FFT-008",
+        "N=1025: rectangular PSD over [0, Fs/2] vs mean(x^2)",
+        0
+      ],
+      "max_abs_diff": 2.220446049250313e-16,
+      "max_rel_diff": 2.193443664303391e-16,
+      "diff_over_tolerance": 0.0002193443664303391,
+      "values": {
+        "linux-x86_64 (CI)": 1.0123104985035014,
+        "darwin-arm64 (CI)": 1.0123104985035016,
+        "win32-amd64 (CI)": 1.0123104985035016
+      }
+    }
+  ],
+  "platform_numerical_settings": {
+    "require_identical_verdicts": true,
+    "max_spread_fraction_of_tolerance": 0.1,
+    "source": "measurement_config recorded in the reports (identical on all platforms)"
+  },
+  "checks_only_in_newer_evidence": [],
+  "status": "compatible; agreement within platform tolerance",
+  "problems": []
+}

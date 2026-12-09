@@ -1,0 +1,17 @@
+{
+  "GITHUB_REPOSITORY": "TwistedGenetics/DSP-Lab",
+  "GITHUB_RUN_ID": "48420391273",
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_NUMBER": "66",
+  "GITHUB_JOB": "m1",
+  "GITHUB_SHA": "69a71ac986f2895ec7260779f6f6b00753667270",
+  "GITHUB_REF": "refs/heads/development/m2-advanced",
+  "GITHUB_WORKFLOW": "m1-core",
+  "RUNNER_OS": "Windows",
+  "RUNNER_ARCH": "X64",
+  "RUNNER_NAME": "GitHub Actions 1000006452",
+  "ImageOS": "win22",
+  "ImageVersion": "20261129.381.1",
+  "matrix_label": "windows-x64",
+  "run_url": "https://github.com/TwistedGenetics/DSP-Lab/actions/runs/48420391273"
+}
