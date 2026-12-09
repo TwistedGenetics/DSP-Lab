@@ -46,6 +46,7 @@ import os
 import signal
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from dataclasses import asdict, dataclass, field
@@ -157,12 +158,31 @@ def _load_state() -> dict[str, Any]:
         return {}
 
 
+_STATE_LOCK = threading.Lock()
+
+
 def _save_state(st: dict[str, Any]) -> None:
+    """Atomic write of state.json. Each write has its own temporary file in the same directory, so concurrent writers
+    (threads, or the guard and a workload in two processes) cannot rename each other's file away (regression test
+    tests/integration/test_production_guard_state_race.py; CI run 48412739918). Last writer wins."""
     d = state_dir()
     d.mkdir(parents=True, exist_ok=True)
-    tmp = d / "state.json.tmp"
-    tmp.write_text(json.dumps(st, indent=1) + "\n", encoding="utf-8")
-    os.replace(tmp, d / "state.json")
+    with _STATE_LOCK:
+        fd, name = tempfile.mkstemp(prefix="state.json.", suffix=".tmp", dir=d)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                fh.write(json.dumps(st, indent=1) + "\n")
+            for attempt in range(50):
+                try:
+                    os.replace(name, d / "state.json")
+                    break
+                except PermissionError:          # Windows: another process is replacing or reading it this instant
+                    if attempt == 49:
+                        raise
+                    time.sleep(0.01)
+        finally:
+            if os.path.exists(name):
+                os.remove(name)
 
 
 def _event(name: str, **kw: Any) -> None:
