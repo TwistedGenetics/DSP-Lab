@@ -300,3 +300,25 @@ Recommendations (none decided here; no switch-over):
 5. The power of the residual check is still not calibrated; bound (R-u) rests on a₅₀.
 6. How many current lab cases produce claims conditional on white noise (not measured).
 7. Unchanged from round 10: the window choice, coherent rectangular designs, N > 4096, one target frequency.
+
+## 9. Added after the helper and experiment E-G4 (sections 1 to 8 are unchanged)
+
+**Helper.** `src/dsp_lab/runner/line_scope.py` (new module; `classify`, `nearest_modelled`, `resolved_spacing`),
+tests `tests/analytic/test_line_gate_scope.py` (59). `runner/line_gate.py` and `runner/aliasing_entry.py` are
+byte-identical to `d7b8737` (hash-checked in the tests), so no result of revision 1, 2 or 2.1 and no public signature
+changed. Nothing calls the helper.
+
+**Experiment E-G4** (`docs/M2_3_GATE_SCOPE_EXPERIMENT_E_G4.md`; pre-registered, one run, exploratory): hann,
+N = 1024, a second component at 1 to 4 bins at 0 and 3 dB, fitted unmodelled and modelled on the same records.
+K1, K2, K3 PASS as registered. What it adds to sections 1 to 5:
+- Beyond the cell, including the edge (2 bins) and the largest side lobe (2.36), stated claims were nominal
+  (unmodelled 50/1106, modelled 137/3199; pooled post hoc).
+- Claims labelled `resolved` with an unmodelled component at 1 and 1.5 bins missed 115/179 and 37/237; the same
+  records with the component modelled were withheld. **This confirms the warning of section 6: `resolved` is
+  relative to the model.** It strengthens open item 4 (the word may mislead; `model_resolved` is the safer name).
+- `cell` and `resolved` claims with a modelled neighbour did not differ in coverage (102/2399 against 35/800).
+- At 1.75 bins and 0 dB (bias 0.5 sd) no excess was visible: the harmful part of the cell is about ±1.5 bins for a
+  neighbour of the line's own level.
+- At 3 dB the residual check flagged 96 to 99 % of records at every distance, so almost nothing was stated: the
+  evidence for stated hann claims next to a neighbour stronger than the line remains thin (E-G3 item 7 narrowed, not
+  closed).

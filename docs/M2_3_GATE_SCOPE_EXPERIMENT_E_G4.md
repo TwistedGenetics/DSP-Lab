@@ -108,3 +108,75 @@ labelled post hoc. Nothing in sections 1 to 6 changes after the script exists. L
 reference; one N, one ρ, one target frequency, two levels; T = 400 resolves about 0.09 against 0.05 per cell; the
 stated claims of fit A are selected by the residual check, whose power is not calibrated; a PASS of K1 is evidence
 about these cells only and decides nothing about the acceptability of the resolution-cell scope.
+
+## 8. Result (single run; `results/research/m2_3/gate_scope_experiment_e_g4.json` and `…_run1.log`, produced at `4147f55`, tree clean, 27 s)
+
+**Verdicts, as registered: K1 PASS, K2 PASS, K3 PASS. Overall: PASS.** One run; nothing re-run; no rule changed.
+T = 400 as registered (pilot: 20 s extrapolated against a budget of 300 s). k/n = misses / claims stated without
+condition for the target; "flagged" = residual check, fit A, of 400.
+
+| d (bins) | L | bias A (sd) | pred. | flagged A | **fit A (unmodelled): amplitude** | fit A: phase | label A | **fit B (modelled): amplitude** | fit B: phase | label B |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0 dB | 4.00 | 0.654 | 219 | **115/179 (0.642)** | 113/147 (0.769) | resolved | none stated | none | – |
+| 1 | 3 dB | 5.65 | 0.770 | 398 | 1/2 | 1/1 | resolved | none stated | none | – |
+| 1.5 | 0 dB | 1.36 | 0.161 | 161 | **37/237 (0.156)** | 31/230 (0.135) | resolved | none stated | none | – |
+| 1.5 | 3 dB | 1.92 | 0.270 | 390 | 3/10 | 1/10 | resolved | none stated | none | – |
+| 1.75 | 0 dB | 0.50 | 0.064 | 136 | 11/264 (0.042) | 16/263 (0.061) | resolved | none stated | none | – |
+| 1.75 | 3 dB | 0.70 | 0.079 | 386 | 0/14 | 1/14 | resolved | none stated | none | – |
+| 2 | 0 dB | 0.00 | 0.050 | 145 | 9/255 (0.035) | 11/253 | resolved | 15/400 (0.037) | 18/398 | cell |
+| 2 | 3 dB | 0.00 | 0.050 | 382 | 1/18 | 0/18 | resolved | 13/400 (0.033) | 19/398 | cell |
+| 2.36 | 0 dB | 0.21 | 0.053 | 137 | 13/263 (0.049) | 12/262 | resolved | 15/400 (0.037) | 21/398 | cell |
+| 2.36 | 3 dB | 0.30 | 0.055 | 382 | 1/18 | 0/17 | resolved | 14/400 (0.035) | 30/397 (0.076) | cell |
+| 3 | 0 dB | 0.00 | 0.050 | 131 | 18/269 (0.067) | 12/268 | resolved | 22/400 (0.055) | 18/399 | cell |
+| 3 | 3 dB | 0.00 | 0.050 | 391 | 0/9 | 0/9 | resolved | 23/399 (0.058) | 17/396 | cell |
+| 4 | 0 dB | 0.00 | 0.050 | 140 | 8/260 (0.031) | 19/259 (0.073) | resolved | 16/400 (0.040) | 27/399 (0.068) | resolved |
+| 4 | 3 dB | 0.00 | 0.050 | 386 | 0/14 | 0/14 | resolved | 19/400 (0.048) | 25/398 (0.063) | resolved |
+
+- **K1.** 16 judged pairs (fit A, d ≥ 2), all within tolerance. Closest: 4 bins, 0 dB, phase 19/259 (tolerance 24 at
+  n = 259 by the registered formula).
+- **K2.** 16 judged pairs (fit B, d ≥ 2), all within tolerance. Closest: 2.36 bins, 3 dB, phase 30/397 (0.076;
+  tolerance 34 at n = 397).
+- **K3.** 0 violations of (a) to (e) in 11 200 fits: every stated fit-A claim was labelled `resolved`; fit B stated
+  nothing below 2 bins, `cell` from 2 to below 4 bins and `resolved` at 4; every stated claim carried
+  `unresolved_content_excluded: false`.
+
+**What the result means.** Points 1 and 2 follow from the registered rules; the rest is post hoc and labelled so.
+1. Beyond the cell (2 bins and more), at 0 and 3 dB, the claims revision 2.1 stated were within tolerance whether the
+   second component was modelled or not, including at the cell edge (2 bins) and at the largest side lobe (2.36).
+2. The labels behaved as specified on every record.
+3. *Post hoc.* **The label `resolved` gives no protection against unresolved content, and the experiment shows it on
+   the labels themselves:** with the second component unmodelled at 1 and 1.5 bins (0 dB), claims labelled
+   `resolved` missed 115/179 (0.642) and 37/237 (0.156), as the bias κ·K(d) predicts (0.654, 0.161), and as E-G3
+   population X (0.675, 0.134). On the same records with the component modelled the gate stated nothing (800 of 800
+   withheld by `OVERLAPPING_COMPONENTS`). The record is the same; only the model differs. `resolved` means "resolved
+   relative to the model" and nothing more.
+4. *Post hoc.* The cell edge is soft on the inside: at 1.75 bins (bias 0.50 sd, predicted 0.064) the stated
+   amplitude claims missed 11/264 (0.042), not distinguishable from nominal at this T. The harmful region for a
+   0 dB neighbour is about ±1.5 bins, not the whole ±2.
+5. *Post hoc.* Pooled, descriptive (pooling was not registered): fit A, d ≥ 2, amplitude 50/1106 (0.045); fit B,
+   d ≥ 2, amplitude 137/3199 (0.043); `cell`-labelled (fit B, 2 to 3 bins) 102/2399 (0.043) against
+   `resolved`-labelled (fit B, 4 bins) 35/800 (0.044): **no difference in coverage between `cell` and `resolved`
+   when the neighbour is modelled**, as the review note section 2.3 expected (the distinction concerns the subject
+   of the claim and the independence of two claims, not coverage).
+6. *Post hoc.* **The residual check, not the leakage bound, did the work at 3 dB:** it flagged 382 to 398 of 400
+   records in every 3 dB cell, at every distance, so only 2 to 18 claims per cell were stated there. K1 at 3 dB is
+   therefore nearly empty (as E-G3 H62, H63 at 6 and 12 dB). The gap "2.36 to 2.5 bins above 0 dB as a stated claim"
+   is narrowed to a handful of records, not closed.
+7. *Post hoc.* With the component modelled inside the cell (fit B, d < 2) the plain interval missed 27, 17, 23, 23,
+   22, 15 of 400 (nominal): the joint fit is unbiased there too; revision 2.1 withholds because the two estimates
+   are strongly coupled, not because the interval is wrong. Not a proposal to change the rule.
+
+**Slips, left as written.** Section 6 expected a predicted miss of 0.83 at 1 bin and 3 dB; the formula gives 0.770
+(an arithmetic slip in an expectation, not a rule). Section 6 expected "more" flags at 3 dB; it was 96 to 99 %.
+
+**Limits.** As registered. One N, one ρ, one frequency, two levels; T = 400; the 3 dB cells of fit A have 2 to 18
+stated claims each.
+
+**Seed roots.** **5476898373276628824** spent by E-G4 (streams (25, cell), cells 0 … 13). **6035531749766371957**
+spent as a throwaway: once for the timing pilot (10 records per cell; it printed the time only) and once for a dry
+run of the reporting code (100 records per cell, written to a temporary directory and deleted; only the exit status
+and the JSON keys were looked at). No reserved root used.
+
+**Commands.** `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src /tmp/venvt/bin/python
+scripts/m2_3/gate_scope_experiment.py --pilot`, then the same without the flag.
+**Commits.** `5c60464` pre-registration; `4147f55` script; `2400df1` result; then the commit adding this section.
