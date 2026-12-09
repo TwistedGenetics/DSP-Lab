@@ -16,7 +16,9 @@ Modes
                                                    family's own stream. Same draws, same statistics, same record
                                                    as the serial default for any B, J and completion order, plus a
                                                    "parallel" block (the unit log). Without --block-size the
-                                                   harness behaves exactly as before.
+                                                   harness behaves exactly as before. A unit that raises or a
+                                                   worker that dies aborts the run: no record, exit code 3; the
+                                                   checkpointed units are kept and a restart resumes (round 13).
 
 Safety (round-9 rules). A reserved root is refused without --binding. Binding mode refuses: a dirty tree; a
 missing or mismatching freeze record; a root recorded as spent; --reduced-n, --time-budget-s, --label, --root and
@@ -33,6 +35,7 @@ enumeration). Distortion is a measurement: nothing here grades a device.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import functools
 import hashlib
 import json
@@ -43,6 +46,7 @@ import platform
 import subprocess
 import sys
 import time
+from concurrent.futures.process import BrokenProcessPool
 from fractions import Fraction as Fr
 from pathlib import Path
 from typing import Any
@@ -141,6 +145,12 @@ ALPHA_CAPTURE = 1e-3
 
 class Refusal(Exception):
     """The harness refuses to run (nothing is drawn, nothing is written)."""
+
+
+class Aborted(Exception):
+    """Unit mode only: a run that had begun drawing could not finish (a unit raised, or a worker process died). No
+    record is written (exit code 3). Units already delivered stay in the checkpoint directory, if one was given; a
+    restart with the same arguments resumes from them and gives the result of an uninterrupted run."""
 
 
 # ----------------------------------------------------------------------------------------------- statistics
@@ -574,6 +584,44 @@ def _checkpoint_path(directory: Path, header: dict[str, Any], f: int, b: int) ->
     return directory / f"{header['criterion']}_{header['root']}_f{f:02d}_b{b:05d}.json"
 
 
+def unit_digest(unit: dict[str, Any]) -> str:
+    """SHA-256 of the canonical JSON text of a unit result, stored beside it in its checkpoint file and checked when
+    the unit is resumed, so that a damaged (but still readable) checkpoint cannot change the result unnoticed."""
+    return hashlib.sha256(json.dumps(unit, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def _pool_results(todo: list[tuple[str, int, int, int, int, int]], jobs: int) -> Any:
+    """Unit results from ``jobs`` worker processes, in completion order. A unit that raises, or a worker process
+    that dies (killed, out of memory), raises Aborted at once; the units already yielded have been stored by the
+    caller. (multiprocessing.Pool would wait forever for the unit of a dead worker: measured in round 13.)"""
+    ex = concurrent.futures.ProcessPoolExecutor(max_workers=jobs)
+    try:
+        futures = {ex.submit(run_unit, t): t for t in todo}
+        for fut in concurrent.futures.as_completed(futures):
+            key = futures[fut][1:3]
+            try:
+                unit = fut.result()
+            except BrokenProcessPool as exc:
+                raise Aborted(f"a worker process died (unit family {key[0]} block {key[1]} or a unit running beside "
+                              f"it): {exc}") from None
+            except Exception as exc:                            # noqa: BLE001 - any failure of a unit aborts
+                raise Aborted(f"unit family {key[0]} block {key[1]} failed in a worker: {type(exc).__name__}: "
+                              f"{exc}") from None
+            yield unit
+    finally:
+        ex.shutdown(wait=True, cancel_futures=True)
+
+
+def _serial_results(todo: list[tuple[str, int, int, int, int, int]]) -> Any:
+    """Unit results computed in the parent, in plan order; a unit that raises aborts the run (as with workers)."""
+    for t in todo:
+        try:
+            unit = run_unit(t)
+        except Exception as exc:                                # noqa: BLE001 - any failure of a unit aborts
+            raise Aborted(f"unit family {t[1]} block {t[2]} failed: {type(exc).__name__}: {exc}") from None
+        yield unit
+
+
 def execute_units(criterion: str, root: int, n: int, block_size: int, jobs: int = 1, mapper: Any = None,
                   checkpoint_dir: Path | None = None, header: dict[str, Any] | None = None,
                   progress: Any = None) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
@@ -591,11 +639,16 @@ def execute_units(criterion: str, root: int, n: int, block_size: int, jobs: int 
             try:
                 stored = json.loads(path.read_text(encoding="utf-8"))
             except (OSError, ValueError):
-                raise Refusal(f"checkpoint {path} is unreadable: remove the checkpoint directory and restart") \
-                    from None
-            if stored.get("header") != header or (stored["unit"]["family"], stored["unit"]["block"]) != (f, b):
+                raise Refusal(f"checkpoint {path} is unreadable: remove this file (its unit is recomputed from its "
+                              "key) and restart") from None
+            if not isinstance(stored, dict) or not isinstance(stored.get("unit"), dict):
+                raise Refusal(f"checkpoint {path} is not a unit checkpoint: remove this file and restart")
+            if stored.get("header") != header or (stored["unit"].get("family"), stored["unit"].get("block")) != (f, b):
                 raise Refusal(f"checkpoint {path} belongs to another run (root, size, block size, commit or "
                               "harness differ)")
+            if stored.get("unit_sha256") != unit_digest(stored["unit"]):
+                raise Refusal(f"checkpoint {path} is damaged (its content does not match its checksum): remove this "
+                              "file (its unit is recomputed from its key) and restart")
             units.append(stored["unit"])
             resumed.append([f, b])
         else:
@@ -609,7 +662,8 @@ def execute_units(criterion: str, root: int, n: int, block_size: int, jobs: int 
                     raise Refusal(f"checkpoint {path} exists: a unit is stored once")
                 path.parent.mkdir(parents=True, exist_ok=True)
                 tmp = path.with_suffix(".tmp")
-                tmp.write_text(json.dumps({"header": header, "unit": u}) + "\n", encoding="utf-8", newline="\n")
+                tmp.write_text(json.dumps({"header": header, "unit": u, "unit_sha256": unit_digest(u)}) + "\n",
+                               encoding="utf-8", newline="\n")
                 os.replace(tmp, path)
             units.append(u)
             if progress is not None:                            # a key, a count and seconds: never a statistic
@@ -620,10 +674,9 @@ def execute_units(criterion: str, root: int, n: int, block_size: int, jobs: int 
     if mapper is not None:
         collect(mapper(run_unit, todo))
     elif jobs > 1 and todo:
-        with multiprocessing.Pool(jobs) as pool:
-            collect(pool.imap_unordered(run_unit, todo, chunksize=1))
+        collect(_pool_results(todo, jobs))
     else:
-        collect(map(run_unit, todo))
+        collect(_serial_results(todo))
     seconds = {f"{u['family']}/{u['block']}": u.pop("seconds", None) for u in units}
     results, log = assemble_units(criterion, n, block_size, units)
     return results, log, {"unit_wall_seconds": time.time() - t0, "units_resumed": sorted(resumed),
@@ -699,6 +752,9 @@ def main(argv: list[str] | None = None) -> int:
     except Refusal as exc:
         print(f"REFUSED: {exc}", file=sys.stderr)
         return 2
+    except Aborted as exc:
+        print(f"ABORTED (no record written): {exc}", file=sys.stderr)
+        return 3
 
 
 def _run(a: argparse.Namespace) -> int:

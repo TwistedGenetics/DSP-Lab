@@ -240,12 +240,17 @@ def test_execute_units_with_an_injected_mapper_and_resumption_from_a_checkpoint(
     victim.write_text("{", encoding="utf-8")
     with pytest.raises(H.Refusal, match="unreadable"):
         H.execute_units(crit, H.TEST_ROOT, n, block, mapper=counting, checkpoint_dir=ck, header=header)
-    # a stored unit whose rows were altered cannot hide: the result differs from the serial one
+    # a stored unit whose rows were altered is refused by its checksum (round 13; in round 12 it changed the result
+    # unnoticed); removing the damaged file recomputes that unit from its key and restores the serial result
     stored["header"]["n_per_family"] = n
     stored["unit"]["rows"][0]["p_error"] = stored["unit"]["rows"][0].get("p_error", 0.0) + 1.0
     victim.write_text(json.dumps(stored), encoding="utf-8")
-    fams3, _, _ = H.execute_units(crit, H.TEST_ROOT, n, block, mapper=counting, checkpoint_dir=ck, header=header)
-    assert H._jsonable(fams3) != serial
+    with pytest.raises(H.Refusal, match="damaged"):
+        H.execute_units(crit, H.TEST_ROOT, n, block, mapper=counting, checkpoint_dir=ck, header=header)
+    victim.unlink()
+    computed.clear()
+    fams3, log3, _ = H.execute_units(crit, H.TEST_ROOT, n, block, mapper=counting, checkpoint_dir=ck, header=header)
+    assert json.dumps(H._jsonable(fams3)) == json.dumps(serial) and log3 == log and len(computed) == 1
 
 
 def test_real_worker_processes_one_two_and_three_give_the_serial_result(monkeypatch):
