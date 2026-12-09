@@ -1,0 +1,842 @@
+{
+ "purpose": "E-T2 pre-registration, section 9: verification V-T2 of the design arithmetic",
+ "status": "verification of arithmetic; never evidence; no capture; no DSP code path",
+ "exact": {
+  "model": "(design note docs/M2_4_TRUSTED_DETECTION_GATE.md section 2): one capture of family f has m_U unplanned tests\n(two of them DC and Nyquist, law F(1, nu)) and m_P planned-absent interior tests (law F(2, nu)); all share\ns = sigma_hat^2 / sigma^2 ~ chi2_nu / nu, nu = 1000; given s the tests are independent (rectangular weights,\ncoherent frame). q = m * min p, m = m_U + m_P.",
+  "nu": 1000.0,
+  "alpha_T": 0.001,
+  "null_rate_at_alpha_T": {
+   "identity": 0.0009994054784316115,
+   "integer-delay": 0.0009994054784316115,
+   "single-rate-filter": 0.0009994054784316115,
+   "noise-only": 0.0009993861781605387,
+   "band-limited": 0.0009993886973632287,
+   "transition-tone": 0.0009993878355127887
+  },
+  "pooled_mean_null_rate": 0.0009993965243885652,
+  "stage_1_one_sided_critical_0.01": 22,
+  "two_stage_12000_24000": {
+   "1.0": {
+    "reject": 0.009335829960429289,
+    "reject_at_stage_1": 0.003010601846423842,
+    "reject_at_stage_2": 0.006325228114005446,
+    "continue_to_stage_2": 0.996989398147027,
+    "expected_captures": 35927.74555552864
+   },
+   "1.17": {
+    "reject": 0.08480021131522941,
+    "reject_at_stage_1": 0.017040613373260873,
+    "reject_at_stage_2": 0.06775959794196854,
+    "continue_to_stage_2": 0.9829593866202698,
+    "expected_captures": 35591.025278886475
+   },
+   "1.5": {
+    "reject": 0.6330259228726074,
+    "reject_at_stage_1": 0.14413472832619845,
+    "reject_at_stage_2": 0.4888911945464089,
+    "continue_to_stage_2": 0.8558652716680548,
+    "expected_captures": 32540.766520033314
+   },
+   "2.0": {
+    "reject": 0.9944057301385691,
+    "reject_at_stage_1": 0.6073294254442385,
+    "reject_at_stage_2": 0.38707630469433063,
+    "continue_to_stage_2": 0.3926705745517911,
+    "expected_captures": 21424.093789242987
+   },
+   "2.5": {
+    "reject": 0.9999947309974284,
+    "reject_at_stage_1": 0.9192187365202527,
+    "reject_at_stage_2": 0.08077599447717579,
+    "continue_to_stage_2": 0.08078126347726941,
+    "expected_captures": 13938.750323454466
+   },
+   "3.0": {
+    "reject": 0.9999999992794951,
+    "reject_at_stage_1": 0.991541014010256,
+    "reject_at_stage_2": 0.008458985269239194,
+    "continue_to_stage_2": 0.008458985987841953,
+    "expected_captures": 12203.015663708207
+   }
+  },
+  "two_stage_one_family_doubled_noise_only": {
+   "reject": 0.08193037088661953,
+   "reject_at_stage_1": 0.016547602230791464,
+   "reject_at_stage_2": 0.06538276865582807,
+   "continue_to_stage_2": 0.9834523977630872
+  },
+  "two_stage_single_binomial_at_mean_rate": {
+   "1.0": 0.009335829960237737,
+   "1.5": 0.6330259228566931,
+   "2.0": 0.9944057301182015,
+   "3.0": 0.999999999270835
+  },
+  "design_grid_level_0.01": [
+   {
+    "r1": 22,
+    "r2": 53,
+    "level": 0.009795749177389259,
+    "power_ratio_2": 0.9922990827200723
+   },
+   {
+    "r1": 23,
+    "r2": 52,
+    "level": 0.009335829960429289,
+    "power_ratio_2": 0.9944057301385691
+   },
+   {
+    "r1": 24,
+    "r2": 52,
+    "level": 0.008053185921190132,
+    "power_ratio_2": 0.9943029836434647
+   },
+   {
+    "r1": 25,
+    "r2": 52,
+    "level": 0.007455355107751697,
+    "power_ratio_2": 0.9942455894518238
+   },
+   {
+    "r1": 26,
+    "r2": 52,
+    "level": 0.007192644663312118,
+    "power_ratio_2": 0.9942158694227469
+   },
+   {
+    "r1": 27,
+    "r2": 52,
+    "level": 0.007083937400580698,
+    "power_ratio_2": 0.9942016011979358
+   },
+   {
+    "r1": 28,
+    "r2": 52,
+    "level": 0.007041642974197588,
+    "power_ratio_2": 0.9941952509150365
+   },
+   {
+    "r1": 29,
+    "r2": 52,
+    "level": 0.007026196350902517,
+    "power_ratio_2": 0.99419263161511
+   },
+   {
+    "r1": 30,
+    "r2": 52,
+    "level": 0.007020910397565704,
+    "power_ratio_2": 0.994191630890466
+   },
+   {
+    "r1": 31,
+    "r2": 52,
+    "level": 0.0070192187844566635,
+    "power_ratio_2": 0.9941912770178114
+   },
+   {
+    "r1": 32,
+    "r2": 52,
+    "level": 0.007018713601153397,
+    "power_ratio_2": 0.9941911613160415
+   },
+   {
+    "r1": 33,
+    "r2": 52,
+    "level": 0.007018573133385329,
+    "power_ratio_2": 0.9941911263831543
+   },
+   {
+    "r1": 34,
+    "r2": 52,
+    "level": 0.007018536858198927,
+    "power_ratio_2": 0.9941911166591924
+   },
+   {
+    "r1": 35,
+    "r2": 52,
+    "level": 0.0070185281811205045,
+    "power_ratio_2": 0.9941911141684139
+   },
+   {
+    "r1": 36,
+    "r2": 52,
+    "level": 0.007018526264336678,
+    "power_ratio_2": 0.9941911135826661
+   },
+   {
+    "r1": 37,
+    "r2": 52,
+    "level": 0.007018525874604676,
+    "power_ratio_2": 0.9941911134565539
+   },
+   {
+    "r1": 38,
+    "r2": 52,
+    "level": 0.007018525801939012,
+    "power_ratio_2": 0.9941911134317833
+   },
+   {
+    "r1": 39,
+    "r2": 52,
+    "level": 0.007018525789567671,
+    "power_ratio_2": 0.9941911134273673
+   },
+   {
+    "r1": 40,
+    "r2": 52,
+    "level": 0.007018525787653831,
+    "power_ratio_2": 0.99419111342666
+   },
+   {
+    "r1": 41,
+    "r2": 52,
+    "level": 0.007018525787386331,
+    "power_ratio_2": 0.9941911134265613
+   }
+  ],
+  "design_grid_best": {
+   "r1": 23,
+   "r2": 52,
+   "level": 0.009335829960429289,
+   "power_ratio_2": 0.9944057301385691
+  },
+  "defects_doubling_m31_rate": {
+   "scale": 1.0732223768604705,
+   "nu_true": 120.60617993338576,
+   "contamination": 0.001000405288958048
+  },
+  "law_check": {
+   "0.1": {
+    "null_rates": {
+     "identity": 0.09502074473953796,
+     "integer-delay": 0.09502074473953796,
+     "single-rate-filter": 0.09502074473953796,
+     "noise-only": 0.0949116437213383,
+     "band-limited": 0.09492550836021393,
+     "transition-tone": 0.09492075292270949
+    },
+    "pooled_expected": 1139.6402784457514,
+    "pooled_band": [
+     1024,
+     1259
+    ],
+    "pooled_size": 0.00023799917600459677,
+    "defects": {
+     "scale": {
+      "ratio_pooled": 1.4562345855020804,
+      "power_pooled": 0.99999999999535,
+      "power_per_family": {
+       "identity": 0.9840047926035723,
+       "integer-delay": 0.9840047926035723,
+       "single-rate-filter": 0.9840047926035723,
+       "noise-only": 0.9966354510335612,
+       "band-limited": 0.9958704240948886,
+       "transition-tone": 0.9961467479249497
+      }
+     },
+     "nu_true": {
+      "ratio_pooled": 1.2156186425080877,
+      "power_pooled": 0.999864322760528,
+      "power_per_family": {
+       "identity": 0.1895170861460408,
+       "integer-delay": 0.1895170861460408,
+       "single-rate-filter": 0.1895170861460408,
+       "noise-only": 0.3547340644534658,
+       "band-limited": 0.3319992078519197,
+       "transition-tone": 0.33965615424117696
+      }
+     },
+     "contamination": {
+      "ratio_pooled": 1.0095335006237645,
+      "power_pooled": 0.00045379885781636486,
+      "power_per_family": {
+       "identity": 0.00024131061679254096,
+       "integer-delay": 0.00024131061679254096,
+       "single-rate-filter": 0.00024131061679254096,
+       "noise-only": 0.0002852211993111507,
+       "band-limited": 0.00028639044867274693,
+       "transition-tone": 0.0002859873920010663
+      }
+     }
+    },
+    "per_family_band": {
+     "identity": {
+      "band": [
+       144,
+       240
+      ],
+      "size": 0.00021448965839334716
+     },
+     "integer-delay": {
+      "band": [
+       144,
+       240
+      ],
+      "size": 0.00021448965839334716
+     },
+     "single-rate-filter": {
+      "band": [
+       144,
+       240
+      ],
+      "size": 0.00021448965839334716
+     },
+     "noise-only": {
+      "band": [
+       144,
+       239
+      ],
+      "size": 0.00024541141026311527
+     },
+     "band-limited": {
+      "band": [
+       144,
+       239
+      ],
+      "size": 0.00024550050171854063
+     },
+     "transition-tone": {
+      "band": [
+       144,
+       239
+      ],
+      "size": 0.0002454681718886849
+     }
+    }
+   },
+   "0.01": {
+    "null_rates": {
+     "identity": 0.009945390477088428,
+     "integer-delay": 0.009945390477088428,
+     "single-rate-filter": 0.009945390477088428,
+     "noise-only": 0.009943871530092246,
+     "band-limited": 0.009944067654423122,
+     "transition-tone": 0.009944000488318781
+    },
+    "pooled_expected": 119.33622220819886,
+    "pooled_band": [
+     82,
+     161
+    ],
+    "pooled_size": 0.00022812461918645554,
+    "defects": {
+     "scale": {
+      "ratio_pooled": 1.7347738854594372,
+      "power_pooled": 0.999527912770628
+     },
+     "nu_true": {
+      "ratio_pooled": 1.5523876046444018,
+      "power_pooled": 0.9629426261848267
+     },
+     "contamination": {
+      "ratio_pooled": 1.0995965739463358,
+      "power_pooled": 0.004953708926270821
+     }
+    }
+   },
+   "0.001": {
+    "null_rates": {
+     "identity": 0.0009994054784316115,
+     "integer-delay": 0.0009994054784316115,
+     "single-rate-filter": 0.0009994054784316115,
+     "noise-only": 0.0009993861781605387,
+     "band-limited": 0.0009993886973632287,
+     "transition-tone": 0.0009993878355127887
+    },
+    "pooled_expected": 11.992758292662781,
+    "pooled_band": [
+     2,
+     27
+    ],
+    "pooled_size": 0.00013470729430573172,
+    "defects": {
+     "scale": {
+      "ratio_pooled": 2.030412213406002,
+      "power_pooled": 0.2549425532799724,
+      "two_stage_power": 0.9960748166648362
+     },
+     "nu_true": {
+      "ratio_pooled": 2.0597458244643265,
+      "power_pooled": 0.278816917246457,
+      "two_stage_power": 0.9972374611640517
+     },
+     "contamination": {
+      "ratio_pooled": 2.0000089684129367,
+      "power_pooled": 0.23114758787431347,
+      "two_stage_power": 0.9944063062614508
+     }
+    }
+   }
+  },
+  "category_probabilities": {
+   "null": {
+    "identity": [
+     0.0009994054784316115,
+     0.008945984998656816,
+     0.08507535426244954,
+     0.9049792552604621
+    ],
+    "integer-delay": [
+     0.0009994054784316115,
+     0.008945984998656816,
+     0.08507535426244954,
+     0.9049792552604621
+    ],
+    "single-rate-filter": [
+     0.0009994054784316115,
+     0.008945984998656816,
+     0.08507535426244954,
+     0.9049792552604621
+    ],
+    "noise-only": [
+     0.0009993861781605387,
+     0.008944485351931708,
+     0.08496777219124606,
+     0.9050883562786617
+    ],
+    "band-limited": [
+     0.0009993886973632287,
+     0.008944678957059894,
+     0.0849814407057908,
+     0.905074491639786
+    ],
+    "transition-tone": [
+     0.0009993878355127887,
+     0.008944612652805993,
+     0.0849767524343907,
+     0.9050792470772905
+    ]
+   },
+   "scale": {
+    "identity": [
+     0.001998810956862756,
+     0.014998911106424099,
+     0.11949084960608268,
+     0.8635114283306304
+    ],
+    "integer-delay": [
+     0.001998810956862756,
+     0.014998911106424099,
+     0.11949084960608268,
+     0.8635114283306304
+    ],
+    "single-rate-filter": [
+     0.001998810956862756,
+     0.014998911106424099,
+     0.11949084960608268,
+     0.8635114283306304
+    ],
+    "noise-only": [
+     0.002064602764291003,
+     0.015483436800468662,
+     0.12286190814481662,
+     0.8595900522904237
+    ],
+    "band-limited": [
+     0.0020554931912902794,
+     0.015416269327047741,
+     0.1223936933434843,
+     0.8601345441381777
+    ],
+    "transition-tone": [
+     0.002058592628754763,
+     0.01543912003637095,
+     0.12255296300732908,
+     0.8599493243275452
+    ]
+   },
+   "nu_true": {
+    "identity": [
+     0.0019988109568631674,
+     0.013095905987662634,
+     0.09891877674415311,
+     0.885986506311321
+    ],
+    "integer-delay": [
+     0.0019988109568631674,
+     0.013095905987662634,
+     0.09891877674415311,
+     0.885986506311321
+    ],
+    "single-rate-filter": [
+     0.0019988109568631674,
+     0.013095905987662634,
+     0.09891877674415311,
+     0.885986506311321
+    ],
+    "noise-only": [
+     0.002128437095865783,
+     0.013711647404253657,
+     0.10128605328321304,
+     0.8828738622166675
+    ],
+    "band-limited": [
+     0.0021099361725964044,
+     0.013623951635845741,
+     0.1009497026486091,
+     0.8833164095429488
+    ],
+    "transition-tone": [
+     0.002116210769509356,
+     0.013653702158900615,
+     0.10106386188105114,
+     0.8831662251905389
+    ]
+   },
+   "contamination": {
+    "identity": [
+     0.001998810956863223,
+     0.00893703538794922,
+     0.0849902444280854,
+     0.9040739092271022
+    ],
+    "integer-delay": [
+     0.001998810956863223,
+     0.00893703538794922,
+     0.0849902444280854,
+     0.9040739092271022
+    ],
+    "single-rate-filter": [
+     0.001998810956863223,
+     0.00893703538794922,
+     0.0849902444280854,
+     0.9040739092271022
+    ],
+    "noise-only": [
+     0.0019987916759002435,
+     0.008935537241478627,
+     0.08488276998255494,
+     0.9041829011000662
+    ],
+    "band-limited": [
+     0.0019987941925827097,
+     0.008935730652923218,
+     0.08489642482304546,
+     0.9041690503314486
+    ],
+    "transition-tone": [
+     0.0019987933315944693,
+     0.008935664415000445,
+     0.08489174124181686,
+     0.9041738010115882
+    ]
+   }
+  },
+  "hann_per_bin": {
+   "0.1": {
+    "band": [
+     147,
+     257
+    ],
+    "size": 3.41017295889329e-05,
+    "power_one_bin_scale_1.1": 0.22522673209519953,
+    "power_one_bin_scale_1.2": 0.9892277988334304,
+    "power_any_of_19_bins_independent_approx_scale_1.1": 0.9921599663262785
+   },
+   "0.01": {
+    "band": [
+     5,
+     41
+    ],
+    "size": 2.639225778641031e-05,
+    "power_one_bin_scale_1.1": 0.024925771816496745,
+    "power_one_bin_scale_1.2": 0.5800293818550355,
+    "power_any_of_19_bins_independent_approx_scale_1.1": 0.3809640366203032
+   }
+  },
+  "hann_capture_count": {
+   "n": 6000,
+   "critical_reject_if_at_least": 17,
+   "size_at_alpha_T": 0.00017321172937778413,
+   "power_at_2_alpha_T": 0.10107361673636936,
+   "power_at_3_alpha_T": 0.6252153266057754
+  },
+  "overall_false_rejection_union_bound": {
+   "two_stage": 0.009335829960429289,
+   "law_check": 0.0018459728542414345,
+   "hann_arm": 0.001322597489509305,
+   "total": 0.012504400304180027
+  },
+  "configured_level_null_rate": {
+   "identity": 0.009945390477088428,
+   "integer-delay": 0.009945390477088428,
+   "single-rate-filter": 0.009945390477088428,
+   "noise-only": 0.019785587495773777,
+   "band-limited": 0.016517189381733816,
+   "transition-tone": 0.01651954456541879
+  }
+ },
+ "simulation": {
+  "label": "DSP-LAB M2.4 round 13 E-T2 design verification V-T2 (simulation of decision rules; never evidence)",
+  "root": 7656414841855043823,
+  "streams": "SeedSequence(root).spawn(3): S1, S2, S3",
+  "S1_two_stage_binomial": {
+   "1.0": {
+    "replicates": 1000000,
+    "simulated": 0.009358,
+    "exact": 0.009335829960429289,
+    "se_at_exact": 9.617001736185369e-05,
+    "z": 0.23052964093053518,
+    "within_4_se": true
+   },
+   "1.5": {
+    "replicates": 1000000,
+    "simulated": 0.633432,
+    "exact": 0.6330259228726074,
+    "se_at_exact": 0.00048197936039201007,
+    "z": 0.8425197441283065,
+    "within_4_se": true
+   },
+   "2.0": {
+    "replicates": 1000000,
+    "simulated": 0.994491,
+    "exact": 0.9944057301385691,
+    "se_at_exact": 7.458534712762515e-05,
+    "z": 1.1432521898029417,
+    "within_4_se": true
+   }
+  },
+  "S2_capture_level_q": {
+   "identity null": {
+    "0.001": {
+     "count": 1005,
+     "n": 1000000,
+     "expected": 999.4054784316114,
+     "band_0.999": [
+      897,
+      1105
+     ],
+     "inside": true
+    },
+    "0.01": {
+     "count": 9926,
+     "n": 1000000,
+     "expected": 9945.390477088427,
+     "band_0.999": [
+      9620,
+      10274
+     ],
+     "inside": true
+    },
+    "0.1": {
+     "count": 94816,
+     "n": 1000000,
+     "expected": 95020.74473953796,
+     "band_0.999": [
+      94057,
+      95987
+     ],
+     "inside": true
+    }
+   },
+   "identity scale": {
+    "0.001": {
+     "count": 1901,
+     "n": 1000000,
+     "expected": 1998.8109568627558,
+     "band_0.999": [
+      1853,
+      2147
+     ],
+     "inside": true
+    },
+    "0.01": {
+     "count": 16902,
+     "n": 1000000,
+     "expected": 16997.722063286856,
+     "band_0.999": [
+      16574,
+      17425
+     ],
+     "inside": true
+    },
+    "0.1": {
+     "count": 136224,
+     "n": 1000000,
+     "expected": 136488.57166936953,
+     "band_0.999": [
+      135360,
+      137619
+     ],
+     "inside": true
+    }
+   },
+   "identity contamination": {
+    "0.001": {
+     "count": 1882,
+     "n": 1000000,
+     "expected": 1998.8109568632228,
+     "band_0.999": [
+      1853,
+      2147
+     ],
+     "inside": true
+    },
+    "0.01": {
+     "count": 10870,
+     "n": 1000000,
+     "expected": 10935.846344812444,
+     "band_0.999": [
+      10595,
+      11280
+     ],
+     "inside": true
+    },
+    "0.1": {
+     "count": 95771,
+     "n": 1000000,
+     "expected": 95926.09077289785,
+     "band_0.999": [
+      94958,
+      96896
+     ],
+     "inside": true
+    }
+   },
+   "noise-only null": {
+    "0.001": {
+     "count": 1011,
+     "n": 1000000,
+     "expected": 999.3861781605387,
+     "band_0.999": [
+      897,
+      1105
+     ],
+     "inside": true
+    },
+    "0.01": {
+     "count": 9982,
+     "n": 1000000,
+     "expected": 9943.871530092247,
+     "band_0.999": [
+      9619,
+      10272
+     ],
+     "inside": true
+    },
+    "0.1": {
+     "count": 94509,
+     "n": 1000000,
+     "expected": 94911.6437213383,
+     "band_0.999": [
+      93949,
+      95877
+     ],
+     "inside": true
+    }
+   },
+   "noise-only scale": {
+    "0.001": {
+     "count": 2108,
+     "n": 1000000,
+     "expected": 2064.602764291003,
+     "band_0.999": [
+      1917,
+      2216
+     ],
+     "inside": true
+    },
+    "0.01": {
+     "count": 17676,
+     "n": 1000000,
+     "expected": 17548.039564759663,
+     "band_0.999": [
+      17118,
+      17982
+     ],
+     "inside": true
+    },
+    "0.1": {
+     "count": 140227,
+     "n": 1000000,
+     "expected": 140409.94770957628,
+     "band_0.999": [
+      139268,
+      141554
+     ],
+     "inside": true
+    }
+   },
+   "noise-only contamination": {
+    "0.001": {
+     "count": 1973,
+     "n": 1000000,
+     "expected": 1998.7916759002435,
+     "band_0.999": [
+      1853,
+      2147
+     ],
+     "inside": true
+    },
+    "0.01": {
+     "count": 10848,
+     "n": 1000000,
+     "expected": 10934.32891737887,
+     "band_0.999": [
+      10594,
+      11278
+     ],
+     "inside": true
+    },
+    "0.1": {
+     "count": 95704,
+     "n": 1000000,
+     "expected": 95817.09889993382,
+     "band_0.999": [
+      94850,
+      96787
+     ],
+     "inside": true
+    }
+   }
+  },
+  "S3_joint_rules": {
+   "null": {
+    "replicates": 200000,
+    "two_stage_alone": 0.009495,
+    "law_check_alone": 0.00183,
+    "E_T2_rectangular_rules_any": 0.0113,
+    "stopped_after_stage_1": 0.00514
+   },
+   "scale": {
+    "replicates": 200000,
+    "two_stage_alone": 0.996145,
+    "law_check_alone": 1.0,
+    "E_T2_rectangular_rules_any": 1.0,
+    "stopped_after_stage_1": 1.0
+   },
+   "nu_true": {
+    "replicates": 200000,
+    "two_stage_alone": 0.99717,
+    "law_check_alone": 0.99997,
+    "E_T2_rectangular_rules_any": 1.0,
+    "stopped_after_stage_1": 0.99997
+   },
+   "contamination": {
+    "replicates": 200000,
+    "two_stage_alone": 0.994615,
+    "law_check_alone": 0.00687,
+    "E_T2_rectangular_rules_any": 0.994615,
+    "stopped_after_stage_1": 0.60892
+   }
+  },
+  "note": "S3 covers the rectangular rules only; the hann arm is bounded by Bonferroni (no joint model)"
+ },
+ "seconds": 14.855448704999844,
+ "provenance_at_start": {
+  "git_head": "ca7a453ffb8e2ed8c41d62867e99b8b443b10d7d",
+  "worktree_clean": true,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "loadavg": [
+   "2.74",
+   "1.91",
+   "1.09"
+  ]
+ },
+ "loadavg_at_end": [
+  "3.24",
+  "2.07",
+  "1.15"
+ ]
+}
