@@ -381,19 +381,23 @@ def test_thd_uncertainty_is_the_delta_method_of_the_lines_covariance():
 # ------------------------------------------------------------------------------- threshold rule (R3-2)
 
 def test_claim_threshold_default_is_the_registered_rule_and_the_additive_rule_is_an_option():
-    r = NL.claim_threshold(2e-6, 1e-7, 40)
-    assert r["rule"] == "floor_plus_margin" and r["rule_status"].startswith("registered")
+    # Pre-registration Revision 4 (R4-2) adopted the additive rule as the default; the earlier rule is requested
+    # by name here (the name of this test is kept). Its formula and values are unchanged.
+    assert NL.claim_threshold(2e-6, 1e-7, 40)["rule"] == "additive_union"
+    r = NL.claim_threshold(2e-6, 1e-7, 40, rule="floor_plus_margin")
+    assert r["rule"] == "floor_plus_margin" and r["rule_status"].startswith("superseded")
     assert r["threshold"] == pytest.approx(2e-6 * 10 ** (6 / 20), rel=1e-12) and r["margin_db"] == 6.0
-    assert NL.claim_threshold(2e-6, 1e-7, 40, margin_db=12.0)["threshold"] == pytest.approx(2e-6 * 10 ** 0.6)
+    assert NL.claim_threshold(2e-6, 1e-7, 40, rule="floor_plus_margin", margin_db=12.0)["threshold"] == \
+        pytest.approx(2e-6 * 10 ** 0.6)
     p = NL.claim_threshold(2e-6, 1e-7, 40, rule="additive_union")
-    assert "proposed" in p["rule_status"] and "not adopted" in p["rule_status"]
+    assert p["rule_status"].startswith("adopted")
     assert p["threshold"] == pytest.approx(2e-6 + 1e-7 * math.sqrt(2 * math.log(40 / 1e-3)), rel=1e-12)
     assert round(p["sigma_factor"], 2) == 4.60                                   # the R3-2 figure for M = 40
     assert NL.claim_threshold(0.0, 1.0, 40, rule="additive_union", alpha_capture=0.01)["sigma_factor"] == \
         pytest.approx(math.sqrt(2 * math.log(4000)))
     for args, kw in (((1.0, 1.0, 40), {"rule": "six_db"}), ((-1.0, 1.0, 40), {}), ((1.0, math.nan, 40), {}),
                      ((1.0, 1.0, 0), {}), ((1.0, 1.0, 40), {"rule": "additive_union", "alpha_capture": 2.0}),
-                     ((1.0, 1.0, 40), {"margin_db": -1.0})):
+                     ((1.0, 1.0, 40), {"rule": "floor_plus_margin", "margin_db": -1.0})):
         with pytest.raises(MeasurementError) as e:
             NL.claim_threshold(*args, **kw)
         assert e.value.code == errors.BAD_ARGUMENT
