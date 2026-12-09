@@ -173,3 +173,118 @@ The same counts as 3.4, read as a statement about α_T: "the rate at a = 0.01 is
   placement is a reviewer decision (section 6).
 - Not recommended alone: 3.5 (its assumption excludes the defect that matters most for an anomaly detector);
   per-family counts at α_T (no power).
+
+## 4. The five open review questions (note section 9; R5-7)
+
+Each answer: evidence available now, what it does not settle, a recommendation, and the smallest experiment that
+would settle the rest. The recommendations are for the reviewer; none is adopted.
+
+### Q1. α_T = 0.001
+
+Evidence (exact; SNR₈₀ is the SNR at which a real unplanned line is trusted with probability 0.80, ν = 1000):
+
+| α_T | a correct system fails one family / any of six (limit 9 retained) | SNR₈₀, m = 31 | SNR₈₀, m = 4096 |
+|---|---|---|---|
+| 0.0005 | 1.1 × 10⁻⁷ / 6.6 × 10⁻⁷ | 11.75 dB | 13.18 dB |
+| **0.001** | **4.6 × 10⁻⁵ / 2.7 × 10⁻⁴** | **11.50 dB** | **13.01 dB** |
+| 0.0015 | 1.1 × 10⁻³ / 6.5 × 10⁻³ | 11.34 dB | 12.90 dB |
+| 0.002 | 8.1 × 10⁻³ / 4.7 × 10⁻² | 11.23 dB | 12.82 dB |
+| 0.003 | 8.4 × 10⁻² / 0.41 | 11.07 dB | 12.71 dB |
+| (detection at the configured 0.01) | not applicable | 10.53 dB | 12.36 dB |
+
+- With the limit 9 retained, the level is bounded from above by the producer's risk: at 0.002 a correct system
+  fails the criterion one time in 21. From below nothing bounds it but sensitivity, and the whole range 0.0005 to
+  0.002 costs 0.5 dB.
+- At 0.001 there is a margin: a gate that really runs at 1.5 times its level still fails by chance below 1 %.
+  That margin is also why AC-RS-7 cannot see such an error (section 1).
+- A lower level makes the validation harder: at 0.0005 the pooled expected count in 12 000 captures is 6.
+- Not settled by analysis: nothing. α_T is a design choice between a producer's risk and 0.25 dB steps.
+- **Recommendation: accept α_T = 0.001.** No experiment is needed for this question.
+
+### Q2. One Bonferroni family per capture, or one level per fit (the brief's A1)
+
+- Exact: with one level α_T per fit, a capture with planned-absent tests has a null rate up to 1 − (1 − α_T)² =
+  0.002. Three of the six families have such tests (m_P = 9, 6, 4). With those three at 0.002 and three at 0.001,
+  P(all six pass) = 0.976; a correct system would fail AC-RS-7 with probability 2.4 % (the note's 4.7 % is the
+  figure if all six had two fits).
+- Committed data (E-T1, reported, at the **configured** level, where production does use one level per fit):
+  captures with a detection were 22, 15, 26 of 2000 in the three one-fit families and 41, 36, 26 in the three
+  families with planned-absent tests. The doubling that two union bounds imply is visible where all or most planned
+  bins are tests. The trusted counts of the same captures (1, 0, 3 against 4, 2, 5) show no such step, within
+  counts too small to test it (post hoc reading; not evidence).
+- Cost of pooling: the per-test level drops by m/n_fit, below 0.1 dB.
+- Not settled: whether the pooled rule holds its level in the planned-absent tests specifically. E-T1 pooled all
+  tests; a defect confined to the m_P tests would be diluted (3.2). E-T2 (section 5) reads those tests separately
+  under `hann`, where they are the only tests that change.
+- **Recommendation: accept the pooled family.** It is the only choice for which "rate ≤ α_T per capture" is true
+  for every family, which is what the count rule's risk figures assume.
+
+### Q3. λ_neg = 10⁻⁴ as the meaning of "declared absent"
+
+Exact relative inflation of one test's false-alarm probability when the line really has noncentrality λ
+(m = 49, ν = 1000, noncentral F):
+
+| λ | 10⁻⁵ | 10⁻⁴ | 10⁻³ | 10⁻² | 10⁻¹ |
+|---|---|---|---|---|---|
+| inflation | 5.3 × 10⁻⁵ | 5.3 × 10⁻⁴ | 5.3 × 10⁻³ | 5.4 × 10⁻² | 0.59 |
+
+- In the six fixtures the choice is not active: the largest predicted λ of a declared-absent line is
+  1.49 × 10⁻⁵ (transition-tone family, bin 35), the smallest of a line predicted present is 1020 (committed E-T1
+  record, `fixtures`). Any λ_neg between 1.5 × 10⁻⁵ and 10³ gives the same declared-absent lists and the same
+  experiment. The harness refuses to run if the list differs from R5-3.
+- So λ_neg matters for *future* fixtures only. There, 10⁻⁴ bounds the inflation of the capture level at 0.05 %;
+  10⁻³ would bound it at 0.5 %, still far inside the margin of section 1. λ depends on the declared σ: the same
+  converter at a noise level 20 dB lower has λ 100 times larger, so "absent" is a property of the fixture, not of
+  the converter.
+- Not settled, and not a statistical question: whether the reference prediction (`reference.kernels`) is the right
+  source. For AC-RS-7 it is used only to build fixtures, never by production code (analysis does not import the
+  reference).
+- **Recommendation: accept λ_neg = 10⁻⁴ as a fixture design constant, and record that it selects nothing in the
+  six fixtures.** No experiment is needed.
+
+### Q4. "No noise reference = not evaluable"
+
+- What exists: without a noise reference production withholds every unplanned decision (status
+  `detection_withheld`); the gate then reports `no_noise_reference`, and AC-RS-7 counts such a capture as an ERROR
+  (`test_no_noise_reference_is_not_evaluable_on_a_production_record`). All six fixtures carry a reference, so the
+  question does not touch the binding experiment.
+- What a residual-based scale would need (analysis, not built): with rectangular weights and white noise, the
+  residual of the planned fit is the sum of the unplanned bins, so the tested bin is part of its own scale. An exact
+  law exists (the bin against the residual without it, F(2, ν_r − 2) with ν_r the residual degrees of freedom), but
+  it is a **different statistic** from the one production computes, ν_r is small (58 for the 64-sample fixtures),
+  and every other unmodelled line inflates the scale and hides the tested one.
+- Cost of the small ν alone, m = 31, power 0.80 at α_T: 11.50 dB at ν = 1000, **12.26 dB at ν = 58** (+0.76 dB),
+  13.17 dB at ν = 28. The masking by other anomalies comes on top and has no bound without a model.
+- **Recommendation: accept "not evaluable".** A residual-based trusted level is separate candidate work with its
+  own derivation; it should not ride on AC-RS-7. Smallest experiment if the reviewer wants it later: the
+  leave-one-bin-out statistic with its exact law, deterministic tests, then a null run of the E-T2 kind (multi-
+  threshold counts on q) and a planted pair of lines to measure the masking.
+
+### Q5. Rectangular weights only
+
+Evidence found in this round (deterministic, from the production code path; no random number):
+- `component_lines` fits the planned bins with the requested weights and measures the **unplanned bins on the
+  residual of that fit with rectangular weights** (its docstring). On a coherent frame the unplanned regressors
+  are orthogonal to the planned ones, so the residual keeps the unplanned bins unchanged whatever weights the
+  planned fit used. **The unplanned statistics, and so every unplanned p-value, are identical under `hann` and
+  `rectangular`**: on the six clean fixtures plus a deterministic non-random sequence the largest relative
+  difference of an unplanned p-value was 9 × 10⁻¹⁵ (a test of this is in `tests/analytic/test_m2_4_trusted_gate_
+  tail_calibration.py`).
+- Consequence: for the three families without planned-absent tests (identity, integer delay, single-rate filter;
+  m_P = 0) the gate's decision under `hann` is the decision under `rectangular`, capture by capture. A `hann`
+  family of that kind would repeat the rectangular one and add no information.
+- Only the planned-absent tests change (families noise only, band-limited, transition tone: 9, 6 and 4 of 49, 46,
+  47 tests). Under `hann` they are weighted estimates: wider (less power for a real image line) and no longer
+  independent of the neighbouring unplanned bins. The per-test law is claimed exact (C19) and the capture level is
+  then covered by Bonferroni; the exact capture rate under `hann` is not derived.
+- Not settled by analysis: that the per-test law of a planned-absent line is right under `hann` in the tail, and
+  that the capture rate stays at or below α_T. **This needs data, and little:** the paired arm of E-T2 (section 5).
+- **Recommendation: keep the six rectangular fixtures for AC-RS-7** (the exact null law is what makes the risk
+  figures exact) **and do not add a `hann` family to the criterion.** Cover `hann` in the gate validation instead,
+  on the planned-absent tests where it differs, as E-T2 does. If E-T2's hann rules fail, the gate's scope statement
+  must be narrowed to rectangular weights before any switch-over.
+
+## 5. Experiment E-T2 (exploratory; registered separately before its script exists)
+
+Rule, sizing and roots: `docs/M2_4_TRUSTED_GATE_TAIL_CALIBRATION_E_T2.md`, committed before the script. Result:
+section 8 of this note, added after the single run. Never evidence for AC-RS-7.
