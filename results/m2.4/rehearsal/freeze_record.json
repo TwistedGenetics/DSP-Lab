@@ -1,0 +1,486 @@
+{
+ "command": "scripts/m2_4/binding_evaluation.py --freeze --rehearsal",
+ "configuration": {
+  "sha256": "de1e0b0666fd5c41da50f8313ae20f0129832d14c1280aab749026dbfd0a9961",
+  "version": "8.0.0"
+ },
+ "declared_nu_per_detection_fixture": 1000.0,
+ "default_configuration_version": "4.0.0",
+ "design": {
+  "chance_failure_of_a_correct_system_on_the_five_statements": 0.011617349095359053,
+  "critical_F_1-P_FA_2_nu": 6.955692868339705,
+  "detection-12dB": {
+   "band": [
+    1932,
+    1975
+   ],
+   "band_level": 0.999,
+   "lambda": 31.697863849222266,
+   "pd_abs_difference": 7.716050021144838e-14,
+   "pd_ncf": 0.9774308925905655,
+   "pd_quadrature": 0.9774308925904883,
+   "prob_inside_if_correct": 0.9991321404937186,
+   "snr_db": 12
+  },
+  "detection-15dB": {
+   "band": [
+    1999,
+    2000
+   ],
+   "band_level": 0.999,
+   "lambda": 63.245553203367585,
+   "pd_abs_difference": 8.770761894538737e-14,
+   "pd_ncf": 0.9999914131684374,
+   "pd_quadrature": 0.9999914131683497,
+   "prob_inside_if_correct": 0.9998542814278055,
+   "snr_db": 15
+  },
+  "detection-6dB": {
+   "band": [
+    394,
+    517
+   ],
+   "band_level": 0.999,
+   "lambda": 7.9621434110699445,
+   "pd_abs_difference": 1.9817480989559044e-14,
+   "pd_ncf": 0.22714835638940303,
+   "pd_quadrature": 0.22714835638938322,
+   "prob_inside_if_correct": 0.9990663056597906,
+   "snr_db": 6
+  },
+  "detection-9dB": {
+   "band": [
+    1230,
+    1371
+   ],
+   "band_level": 0.999,
+   "lambda": 15.886564694485632,
+   "pd_abs_difference": 5.206945985491984e-14,
+   "pd_ncf": 0.6505326642613817,
+   "pd_quadrature": 0.6505326642613296,
+   "prob_inside_if_correct": 0.9991351855765813,
+   "snr_db": 9
+  },
+  "line-coverage": {
+   "band": [
+    1874,
+    1924
+   ],
+   "band_level": 0.99,
+   "critical_F_0.95_2_nu": 3.0047246355778476,
+   "nominal": 0.95,
+   "prob_inside_if_correct": 0.9911671675777401
+  },
+  "mutant_m2_critical_F_1-P_FA_1_nu": 10.891865559487956,
+  "n_trials": 2000,
+  "nu": 1000.0,
+  "p_fa_per_line": 0.001,
+  "pre_registered_size": true,
+  "quadrature_agrees": true
+ },
+ "environment": {
+  "implementation": "CPython",
+  "numpy": "2.5.3",
+  "platform": "Linux-6.18.44-fc-v1401-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "scipy": "1.18.1"
+ },
+ "evidence": false,
+ "fixtures": {
+  "detection-12dB": {
+   "L": 5,
+   "M": 1,
+   "clean_capture_sha256": "a4457302898df0a232b4b3a8d9fd8682efb5d465219dd8d6d0b7cadd5b72493b",
+   "designated_output_bin": 3,
+   "j0": -80,
+   "n_out": 80,
+   "n_ref": 1001,
+   "name": "detection-12dB",
+   "nu": 1000.0,
+   "planned_output_bins": [
+    3,
+    5,
+    11,
+    13,
+    19,
+    21,
+    27,
+    29,
+    35,
+    37
+   ],
+   "prototype_taps": 161,
+   "sigma": 0.05,
+   "tones": [
+    [
+     3,
+     0.044509889818556844,
+     0.3
+    ],
+    [
+     5,
+     0.5,
+     -1.1
+    ]
+   ],
+   "truth": [
+    0.0425217737608273,
+    0.0131535260219232
+   ],
+   "u": 16,
+   "weights": "rectangular"
+  },
+  "detection-15dB": {
+   "L": 5,
+   "M": 1,
+   "clean_capture_sha256": "aab990d6923d3560aec87bd822973a44bbd2fa2afcbb9050888ef434063f9be7",
+   "designated_output_bin": 3,
+   "j0": -80,
+   "n_out": 80,
+   "n_ref": 1001,
+   "name": "detection-15dB",
+   "nu": 1000.0,
+   "planned_output_bins": [
+    3,
+    5,
+    11,
+    13,
+    19,
+    21,
+    27,
+    29,
+    35,
+    37
+   ],
+   "prototype_taps": 161,
+   "sigma": 0.05,
+   "tones": [
+    [
+     3,
+     0.06287189047573362,
+     0.3
+    ],
+    [
+     5,
+     0.5,
+     -1.1
+    ]
+   ],
+   "truth": [
+    0.060063601901123254,
+    0.018579849350138903
+   ],
+   "u": 16,
+   "weights": "rectangular"
+  },
+  "detection-6dB": {
+   "L": 5,
+   "M": 1,
+   "clean_capture_sha256": "9360d115f85c187821af3bcefcdf17e1d35ea5953ff4eb090d6700e2f45f4de9",
+   "designated_output_bin": 3,
+   "j0": -80,
+   "n_out": 80,
+   "n_ref": 1001,
+   "name": "detection-6dB",
+   "nu": 1000.0,
+   "planned_output_bins": [
+    3,
+    5,
+    11,
+    13,
+    19,
+    21,
+    27,
+    29,
+    35,
+    37
+   ],
+   "prototype_taps": 161,
+   "sigma": 0.05,
+   "tones": [
+    [
+     3,
+     0.022307788547217197,
+     0.3
+    ],
+    [
+     5,
+     0.5,
+     -1.1
+    ]
+   ],
+   "truth": [
+    0.021311370160113766,
+    0.006592379319372028
+   ],
+   "u": 16,
+   "weights": "rectangular"
+  },
+  "detection-9dB": {
+   "L": 5,
+   "M": 1,
+   "clean_capture_sha256": "044e11bc88e0b7d8cdd9571e2de26c6a1e0e377c4396a95ac845e9f691e469a9",
+   "designated_output_bin": 3,
+   "j0": -80,
+   "n_out": 80,
+   "n_ref": 1001,
+   "name": "detection-9dB",
+   "nu": 1000.0,
+   "planned_output_bins": [
+    3,
+    5,
+    11,
+    13,
+    19,
+    21,
+    27,
+    29,
+    35,
+    37
+   ],
+   "prototype_taps": 161,
+   "sigma": 0.05,
+   "tones": [
+    [
+     3,
+     0.03151058886044978,
+     0.3
+    ],
+    [
+     5,
+     0.5,
+     -1.1
+    ]
+   ],
+   "truth": [
+    0.030103110478513734,
+    0.00931198329700759
+   ],
+   "u": 16,
+   "weights": "rectangular"
+  },
+  "line-coverage": {
+   "L": 3,
+   "M": 2,
+   "clean_capture_sha256": "cbecdd41747f6d89556eba9b0f29a22d775cd7568aabee00d7e65cb0c5ba878d",
+   "designated_output_bin": 3,
+   "j0": -48,
+   "n_out": 96,
+   "n_ref": 1001,
+   "name": "line-coverage",
+   "nu": 1000.0,
+   "planned_output_bins": [
+    3,
+    5,
+    6,
+    26,
+    27,
+    29,
+    35,
+    37,
+    38
+   ],
+   "prototype_taps": 97,
+   "sigma": 0.05,
+   "tones": [
+    [
+     3,
+     0.5,
+     0.3
+    ],
+    [
+     5,
+     0.25,
+     -1.1
+    ],
+    [
+     6,
+     0.125,
+     2.0
+    ]
+   ],
+   "truth": [
+    0.4776679938356423,
+    0.1477600257716702
+   ],
+   "u": 32,
+   "weights": "hann"
+  }
+ },
+ "freeze_commit": "4b32c50d21a9ec07e8aad16f5d7e388080023bd2",
+ "mode": "rehearsal",
+ "n_trials": 2000,
+ "nu_recorded_by_production_on_a_deterministic_probe": 1000.0,
+ "record": "M2.4 freeze record (AC-RS-13)",
+ "roots": {
+  "calibration": {
+   "labels": {
+    "detection": "DSP-LAB M2.4 round 9 harness rehearsal (throwaway, never evidence) calibration-analogue detection",
+    "line-coverage": "DSP-LAB M2.4 round 9 harness rehearsal (throwaway, never evidence) calibration-analogue line-coverage"
+   },
+   "roots": {
+    "detection": 852371388743903204,
+    "line-coverage": 923852291546843184
+   }
+  },
+  "held_out": {
+   "labels": {
+    "detection": "DSP-LAB M2.4 round 9 harness rehearsal (throwaway, never evidence) held-out-analogue detection 4b32c50d21a9ec07e8aad16f5d7e388080023bd2",
+    "line-coverage": "DSP-LAB M2.4 round 9 harness rehearsal (throwaway, never evidence) held-out-analogue line-coverage 4b32c50d21a9ec07e8aad16f5d7e388080023bd2"
+   },
+   "roots": {
+    "detection": 1536611007344007054,
+    "line-coverage": 8746668928324912774
+   }
+  }
+ },
+ "roots_refused": {
+  "recorded_by_earlier_runs": [],
+  "reserved": [
+   491674386282860425,
+   705931587789708071,
+   752266532224825752,
+   837007940343446286,
+   1237220207295204858,
+   1371141928125753100,
+   2183645625617922479,
+   3292170249665418337,
+   3639307289535041094,
+   3908729496994581303,
+   4394108686856909906,
+   4867512506078119994,
+   5275324496601373807,
+   6276149275515170723,
+   6946862995386537270,
+   7232007805453073452,
+   7837581508907984706,
+   8456843351981038264
+  ],
+  "spent": [
+   424242,
+   515151,
+   616161,
+   20261201,
+   20261202,
+   1295146805,
+   2026120101,
+   2026120199,
+   2026120201,
+   2026120260,
+   2026120301,
+   2026120310,
+   2026120330,
+   2026120390,
+   2026120401,
+   2026120402,
+   2026120403,
+   2026120408,
+   202612039001,
+   569177142998195345,
+   1058174003571135471,
+   1309319215251134699,
+   1716288729057577909,
+   2439252599816443446,
+   3126500631285872118,
+   3236298130695892696,
+   3264176829999000212,
+   3476959494557341653,
+   4369278130279365780,
+   4946591704028248134,
+   5357519435059469170,
+   5390672648421093896,
+   6243691988499733736,
+   6578885290113052349,
+   6720007954351585845,
+   6811335227627918038,
+   7532007681253041688,
+   7750783221241440966,
+   7840993215975546327,
+   8621589100574668733,
+   8688658170942165211
+  ]
+ },
+ "roots_reserved_and_not_used": {
+  "latency coverage": 4394108686856909906,
+  "negative controls (AC-RS-7)": 837007940343446286,
+  "ripple coverage": 8456843351981038264
+ },
+ "runnable_table": {
+  "AC-RS-1": {
+   "class": "runnable",
+   "reason": "binding CI on three platforms (not this harness)"
+  },
+  "AC-RS-10": {
+   "class": "not runnable",
+   "reason": "no resampling entries of profiles P1 to P4, no evaluation layer for M2.4"
+  },
+  "AC-RS-11": {
+   "class": "partly",
+   "reason": "mutants of code that does not exist cannot be exposed"
+  },
+  "AC-RS-12": {
+   "class": "runnable",
+   "reason": "full suite and evidence hashes (integration authority, CI)"
+  },
+  "AC-RS-13": {
+   "class": "runnable",
+   "reason": "stimuli are regenerated from the roots, not archived; one SHA-256 per array"
+  },
+  "AC-RS-14": {
+   "class": "runnable",
+   "reason": "timings of the M2.4 test files"
+  },
+  "AC-RS-2": {
+   "class": "partly",
+   "reason": "LAB-RS-013, 014 need interface 2.7; LAB-RS-005 at full size exceeds max_lines; no route-A consistency function"
+  },
+  "AC-RS-3": {
+   "class": "runnable",
+   "reason": "LAB-RS-013 excepted (interface 2.7)"
+  },
+  "AC-RS-4": {
+   "class": "runnable",
+   "reason": ""
+  },
+  "AC-RS-5": {
+   "class": "partly",
+   "reason": "LAB-RS-012 with D changing every sample (interface 2.7); nu = 1e-6 and 1e-3 off any practical grid; latency in noise has no production interval"
+  },
+  "AC-RS-6": {
+   "class": "partly",
+   "reason": "N10: its named status needs interface 2.7 (10 of 11)"
+  },
+  "AC-RS-7": {
+   "class": "not runnable",
+   "reason": "the M2.4 gate (plan R5.9) does not exist: 'trusted' report is undefined"
+  },
+  "AC-RS-8": {
+   "class": "partly",
+   "reason": "5 of 7 statements; latency coverage and ripple coverage have no production interval"
+  },
+  "AC-RS-9": {
+   "class": "runnable",
+   "reason": ""
+  }
+ },
+ "source_sha256_lf": {
+  "docs/M2_4_PREREGISTRATION.md": "5502ad2d31c8e9bca500015747dab59b99ec658b7de42a87fe37152776525551",
+  "scripts/m2_4/binding_evaluation.py": "5d53afc59d153732a8ad39b67fa925195d8e894cb5f1d09bdc4b8876d84bec4a",
+  "src/dsp_lab/analysis/folding.py": "16a1b976469aec06f84841207a578204f0755c98cb871466e0780e81a018c680",
+  "src/dsp_lab/analysis/lines.py": "a5c44ae8a69b8dca4d2d15fb3f8ff47e86f5d02f51185a7d2eb517907bf0baa6",
+  "src/dsp_lab/analysis/resampling.py": "023f7c6ec8271847eb50abc25c5607b23b6c668d805a56deac6f944913134ea0",
+  "src/dsp_lab/analysis/transfer.py": "42dae2c970a77aab9ad9a3f7768bb6b7cbbcae017bf2ce47c0a4dfcbc8c64c2f",
+  "src/dsp_lab/configs/measurement-config-8.0.0.json": "ae91bdcadba8c027ef7d57f1d62ed79e5cdcb69beeb083fab0a309c949ef03ff",
+  "src/dsp_lab/reference/convergence.py": "66f5db97bc357be253f1bd01838a336f306f287b7307acbdb7a0cf89f57bea32",
+  "src/dsp_lab/reference/folding.py": "ae377a650141189f09f4f52f32036c03b5218d8c6b0a02fc36ffaa262db06443",
+  "src/dsp_lab/reference/kernels.py": "f21a790a5bf5afefe35230bec2c211c5ce3f9d384d3c9c8f70779adfa993cb19",
+  "src/dsp_lab/reference/multirate.py": "70439f9f9f7fc42b1e4098ead44ea8ad36699dae5807730b07c0da46b9f70f0f",
+  "src/dsp_lab/signals/resamplers.py": "287f108de0cbfde4f402670839627ffe9a1de23cc03d77cb7bdcc4f1bbecf825"
+ },
+ "unevaluated_statements": {
+  "AC-RS-7 (six negative-control families)": "not runnable: gate missing (R4-3); root 837007940343446286 unused",
+  "AC-RS-8 latency coverage": "not runnable: latency has no noise interval; root 4394108686856909906 unused",
+  "AC-RS-8 ripple coverage": "not runnable: no ripple interval in production; root 8456843351981038264 unused"
+ },
+ "written_utc": "2026-12-09T00:09:57Z"
+}

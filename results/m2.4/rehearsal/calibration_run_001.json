@@ -1,0 +1,157 @@
+{
+ "command": "scripts/m2_4/binding_evaluation.py --rehearsal",
+ "configuration": {
+  "sha256": "de1e0b0666fd5c41da50f8313ae20f0129832d14c1280aab749026dbfd0a9961",
+  "version": "8.0.0"
+ },
+ "decides": "nothing: only the held-out counts decide (R4-4)",
+ "environment": {
+  "implementation": "CPython",
+  "numpy": "2.5.3",
+  "platform": "Linux-6.18.44-fc-v1401-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "scipy": "1.18.1"
+ },
+ "evidence": false,
+ "freeze_commit": "4b32c50d21a9ec07e8aad16f5d7e388080023bd2",
+ "labels": {
+  "detection": "DSP-LAB M2.4 round 9 harness rehearsal (throwaway, never evidence) calibration-analogue detection",
+  "line-coverage": "DSP-LAB M2.4 round 9 harness rehearsal (throwaway, never evidence) calibration-analogue line-coverage"
+ },
+ "manifest_file": "calibration_run_001_manifest.txt",
+ "manifest_sha256": "cb5684be36d46f6c83b87c2403e88a91c17afe7880e62db0ea375e59c1e1bb6a",
+ "mode": "rehearsal",
+ "mutation_exposure": {
+  "m1 Cramer-Rao covariance in the coverage decision (must leave the band)": true,
+  "m2 at 12 and 15 dB (recorded, not required)": [
+   true,
+   false
+  ],
+  "m2 known-phase threshold, 6 dB (must leave the band)": true,
+  "m2 known-phase threshold, 9 dB (must leave the band)": true
+ },
+ "n_trials": 2000,
+ "note": "REHEARSAL on throwaway roots: never evidence for any criterion",
+ "phase": "calibration",
+ "pre_registered_size": true,
+ "roots": {
+  "detection": 852371388743903204,
+  "line-coverage": 923852291546843184
+ },
+ "run_commit": "ec988adc6b0a02c2f1709a641817bb9c0f0302c6",
+ "seconds": 274.04824257300015,
+ "statements": [
+  {
+   "arrays_sha256_chain": "233acf592b4f46e8f3303704a50dd388039cb877f72164603f16558ae955174c",
+   "band": [
+    1874,
+    1924
+   ],
+   "by_product_captures_with_unplanned_anomaly_report": 23,
+   "by_product_note": "reported, not judged; not AC-RS-7 (R4-3)",
+   "captures_with_model_check_flag": 3,
+   "count": 1887,
+   "measurement_errors": {},
+   "mutant_count": 1714,
+   "mutant_exposed": true,
+   "n_trials": 2000,
+   "records_without_nu_1000": 0,
+   "root": 923852291546843184,
+   "seconds": 65.10200402500004,
+   "statement": "line-coverage",
+   "verdict": "PASS"
+  },
+  {
+   "arrays_sha256_chain": "4afb8490a73aff33876aaf84797349cf4c726c6b5dddfa79f3f4aaa99f98726c",
+   "band": [
+    394,
+    517
+   ],
+   "by_product_captures_with_unplanned_anomaly_report": 13,
+   "by_product_note": "reported, not judged; not AC-RS-7 (R4-3)",
+   "captures_with_model_check_flag": 2,
+   "count": 457,
+   "decision_cross_check_disagreements": 0,
+   "measurement_errors": {},
+   "mutant_count": 758,
+   "mutant_exposed": true,
+   "n_trials": 2000,
+   "records_without_nu_1000": 0,
+   "root": 852371388743903204,
+   "seconds": 42.68688407700006,
+   "snr_db": 6,
+   "snr_realised": 3.9810717055349714,
+   "statement": "detection-6dB",
+   "verdict": "PASS"
+  },
+  {
+   "arrays_sha256_chain": "6f7a6d29d9c91992e5b6a7c4e1d1ce559ac0904f36af9ec4a21bd58300442442",
+   "band": [
+    1230,
+    1371
+   ],
+   "by_product_captures_with_unplanned_anomaly_report": 28,
+   "by_product_note": "reported, not judged; not AC-RS-7 (R4-3)",
+   "captures_with_model_check_flag": 2,
+   "count": 1286,
+   "decision_cross_check_disagreements": 0,
+   "measurement_errors": {},
+   "mutant_count": 1582,
+   "mutant_exposed": true,
+   "n_trials": 2000,
+   "records_without_nu_1000": 0,
+   "root": 852371388743903204,
+   "seconds": 65.60610012699999,
+   "snr_db": 9,
+   "snr_realised": 7.9432823472428105,
+   "statement": "detection-9dB",
+   "verdict": "PASS"
+  },
+  {
+   "arrays_sha256_chain": "c304056093fd7b0543e3d042e1678b9f5d3dc54ca292ebde3b6b108b8824434c",
+   "band": [
+    1932,
+    1975
+   ],
+   "by_product_captures_with_unplanned_anomaly_report": 17,
+   "by_product_note": "reported, not judged; not AC-RS-7 (R4-3)",
+   "captures_with_model_check_flag": 0,
+   "count": 1949,
+   "decision_cross_check_disagreements": 0,
+   "measurement_errors": {},
+   "mutant_count": 1976,
+   "mutant_exposed": true,
+   "n_trials": 2000,
+   "records_without_nu_1000": 0,
+   "root": 852371388743903204,
+   "seconds": 48.93477908,
+   "snr_db": 12,
+   "snr_realised": 15.848931924611131,
+   "statement": "detection-12dB",
+   "verdict": "PASS"
+  },
+  {
+   "arrays_sha256_chain": "0a5a902b701e275c5ca3ce250e92d1410a2377a24cf84d0730fb14008db6f081",
+   "band": [
+    1999,
+    2000
+   ],
+   "by_product_captures_with_unplanned_anomaly_report": 22,
+   "by_product_note": "reported, not judged; not AC-RS-7 (R4-3)",
+   "captures_with_model_check_flag": 1,
+   "count": 2000,
+   "decision_cross_check_disagreements": 0,
+   "measurement_errors": {},
+   "mutant_count": 2000,
+   "mutant_exposed": false,
+   "n_trials": 2000,
+   "records_without_nu_1000": 0,
+   "root": 852371388743903204,
+   "seconds": 51.62602181300008,
+   "snr_db": 15,
+   "snr_realised": 31.622776601683782,
+   "statement": "detection-15dB",
+   "verdict": "PASS"
+  }
+ ]
+}
