@@ -373,3 +373,159 @@ def test_revision_5_section_is_frozen_and_revision_4_is_unchanged_above_it():
     assert hashlib.sha256(above).hexdigest() == fr["source_sha256_lf"]["docs/M2_4_PREREGISTRATION.md"]
     note = (REPO / "docs/M2_4_TRUSTED_DETECTION_GATE.md").read_text(encoding="utf-8")
     assert R5_SECTION_SHA256 in note and fr["source_sha256_lf"]["docs/M2_4_PREREGISTRATION.md"] in note
+
+
+# ===================================================================================== E. harness (Revision 5 draft)
+# Random numbers only from the throwaway harness test label (H.TEST_LABEL plus a suffix; never evidence), tiny counts.
+
+def _load(name: str, file: str):
+    spec = importlib.util.spec_from_file_location(name, REPO / "scripts" / "m2_4" / file)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+H = _load("m2_4_binding_evaluation_r11", "binding_evaluation.py")
+X = _load("m2_4_trusted_gate_exploratory", "trusted_gate_exploratory.py")
+
+
+def refusal(fn, *a, **k):
+    try:
+        fn(*a, **k)
+    except H.Refusal as r:
+        return r.code
+    except X.H.Refusal as r:
+        return r.code
+    return None
+
+
+def family_record(count: int, n: int = 2000, **over):
+    rec = {"family": "identity", "n_trials": n, "count": count, "measurement_errors": {},
+           "captures_not_evaluable": 0, "records_without_nu_1000": 0, "decision_cross_check_disagreements": 0,
+           "trusted_captures_without_a_detection": 0}
+    rec.update(over)
+    return rec
+
+
+def test_count_boundary_9_passes_10_fails():
+    assert H.AC_RS_7_LIMIT == 9 and H.ALPHA_TRUSTED == ALPHA_T and H.N_TRIALS == 2000
+    assert H.judge_negative_control(family_record(9))["verdict"] == "PASS"
+    assert H.judge_negative_control(family_record(10))["verdict"] == "FAIL"
+    assert H.judge_negative_control(family_record(0))["verdict"] == "PASS"
+    assert H.judge_negative_control(family_record(0, n=1999))["verdict"].startswith("NOT JUDGED")
+    j = H.judge_negative_control(family_record(2, mutant_m3_alpha_x10_count=10, mutant_m4_gate_removed_count=9))
+    assert j["mutant_m3_alpha_x10_exposed"] is True and j["mutant_m4_gate_removed_exposed"] is False
+    six = [dict(H.judge_negative_control(family_record(9)), family=f) for f in H.NEGATIVE_CONTROL_FAMILIES]
+    assert H.ac_rs_7_outcome(six) == "PASS"
+    assert H.ac_rs_7_outcome(six[:5]) == "UNEVALUATED"                       # five families are not the criterion
+    bad = six[:5] + [dict(H.judge_negative_control(family_record(10)), family="transition-tone")]
+    assert H.ac_rs_7_outcome(bad) == "FAIL"
+
+
+def test_missing_evidence_is_error_never_pass():
+    for key in ("captures_not_evaluable", "records_without_nu_1000", "decision_cross_check_disagreements",
+                "trusted_captures_without_a_detection"):
+        assert H.judge_negative_control(family_record(0, **{key: 1}))["verdict"] == "ERROR", key
+    assert H.judge_negative_control(family_record(0, measurement_errors={"TOO_SHORT": 1}))["verdict"] == "ERROR"
+    six = [dict(H.judge_negative_control(family_record(0)), family=f) for f in H.NEGATIVE_CONTROL_FAMILIES]
+    six[2] = dict(H.judge_negative_control(family_record(0, captures_not_evaluable=1)), family=six[2]["family"])
+    six[3] = dict(H.judge_negative_control(family_record(50)), family=six[3]["family"])
+    assert H.ac_rs_7_outcome(six) == "ERROR"                                 # ERROR takes precedence over FAIL
+
+
+def test_negative_control_fixtures_are_the_table_of_r5_3_and_noise_free_gives_no_report():
+    fxs = H.negative_control_fixtures()
+    assert tuple(fxs) == H.NEGATIVE_CONTROL_FAMILIES and len(fxs) == 6
+    assert [fx.m for fx in fxs.values()] == [31, 31, 31, 49, 46, 47]
+    assert [len(fx.absent_bins) for fx in fxs.values()] == [0, 0, 0, 9, 6, 4]
+    lam = fxs["transition-tone"].predicted_lambda
+    assert max(lam[b] for b in (3, 27, 35, 37)) == pytest.approx(1.49e-5, rel=0.01)
+    assert 1.5e-5 < H.LAMBDA_NEGLIGIBLE
+    assert min(lam[5], lam[29]) > 1000 and math.sqrt(lam[29] * 2 * H.SIGMA ** 2 / 96) == pytest.approx(0.2305, abs=1e-4)
+    assert np.array_equal(fxs["integer-delay"].clean[7:], fxs["identity"].clean[:-7])
+    assert not np.any(fxs["noise-only"].clean)
+    ref = weyl(1001, 0.9, H.SIGMA)
+    for fx in fxs.values():                                                  # deterministic clause of AC-RS-7
+        ls = RS.component_lines(fx.clean, fx.plan, fx.decl, settle_out_samples=0, noise_reference=ref,
+                                weights="rectangular")
+        rec = GT.trusted_detections(ls, planned_absent_bins=fx.absent_bins, alpha_trusted=ALPHA_T)
+        assert rec.evaluable and rec.tests == fx.m and rec.capture_trusted is False, fx.name
+        assert rec.trusted_bins == () and rec.candidate_bins == (), fx.name
+        assert H.own_trusted_bins(ls, fx.absent_bins, ALPHA_T) == ([], False)
+    # an absent list that differs from the table is refused
+    assert refusal(H.NegativeControl, "band-limited", 3, 2, 32, (3, 5, 6), fxs["band-limited"].clean, (26, 27)) \
+        == "FIXTURE"
+
+
+def test_reserved_and_spent_roots_are_refused_before_any_random_number(monkeypatch):
+    def boom(*a, **k):
+        raise AssertionError("a random stream was requested from a refused root")
+    monkeypatch.setattr(H, "streams", boom)
+    assert refusal(H.run_negative_controls, H.NEGATIVE_CONTROL_ROOT, 4) == "RESERVED_ROOT"
+    assert H.NEGATIVE_CONTROL_ROOT == H.root("DSP-LAB M2.4 pre-registration v1 calibration negative-controls")
+    for r in (X.NULL_ROOT, X.PLANTED_ROOT, 5275324496601373807, 4394108686856909906):
+        assert refusal(H.run_negative_controls, r, 4) in ("SPENT_ROOT", "RESERVED_ROOT")
+    assert {X.NULL_ROOT, X.PLANTED_ROOT} <= H.SPENT_ROOTS and not {X.NULL_ROOT, X.PLANTED_ROOT} & H.RESERVED_ROOTS
+    assert (H.root(X.NULL_LABEL), H.root(X.PLANTED_LABEL)) == (X.NULL_ROOT, X.PLANTED_ROOT)
+    assert not any("negative" in a or "trusted" in a for a in H.main.__code__.co_consts if isinstance(a, str))
+
+
+def test_family_run_is_deterministic_and_the_cross_check_agrees():
+    r = H.root(H.TEST_LABEL + " negative-controls round 11")
+    assert r not in (H.SPENT_ROOTS | H.RESERVED_ROOTS)
+    a = H.run_negative_controls(r, 6, with_mutants=True)
+    b = H.run_negative_controls(r, 6, with_mutants=True)
+    strip = lambda recs: [{k: v for k, v in x.items() if k != "seconds"} for x in recs]  # noqa: E731
+    assert strip(a) == strip(b) and [x["family"] for x in a] == list(H.NEGATIVE_CONTROL_FAMILIES)
+    for x in a:
+        assert x["verdict"].startswith("NOT JUDGED") and not H.negative_control_broken(x)
+        assert x["count"] <= x["mutant_m3_alpha_x10_count"] <= x["mutant_m4_gate_removed_count"] <= 6
+    assert H.ac_rs_7_outcome(a) == "UNEVALUATED"
+
+
+def test_exploratory_script_guards_and_registered_constants(tmp_path):
+    clean = lambda: {"commit": "0" * 40, "clean": True}           # noqa: E731
+    dirty = lambda: {"commit": "0" * 40, "clean": False}          # noqa: E731
+    assert X.R5_SECTION_SHA256 == R5_SECTION_SHA256 == X.r5_section_sha256()
+    assert X.planted_amplitude() == pytest.approx(0.04697, abs=5e-6)
+    c = E.f_isf(ALPHA_T / 31, 2, NU)
+    assert E.noncentral_f_sf(c, 2, NU, X.LAMBDA_80) == pytest.approx(0.80, abs=1e-5)
+    # T2 band: central 99.9 % at 0.80; T1 band: central 99 % of the sum of six binomials at the exact rates
+    assert E.binomial_cdf(1539, 2000, 0.8) < 0.0005 <= E.binomial_cdf(1540, 2000, 0.8)
+    assert E.binomial_sf(1658, 2000, 0.8) < 0.0005 <= E.binomial_sf(1657, 2000, 0.8)
+    rates = [capture_rate(29, 2)] * 3 + [capture_rate(47, 2), capture_rate(44, 2), capture_rate(45, 2)]
+    pmf = np.array([1.0])
+    for p in rates:
+        one = np.array([E.binomial_cdf(k, 2000, p) for k in range(60)])
+        pmf = np.convolve(pmf, np.diff(np.concatenate([[0.0], one])))
+    cdf = np.cumsum(pmf)
+    assert cdf[3] < 0.005 <= cdf[4] and cdf[21] < 0.995 <= cdf[22]
+    assert cdf[22] - cdf[3] == pytest.approx(0.9947, abs=1e-4) and 2000 * sum(rates) == pytest.approx(11.99, abs=0.01)
+    # refusals: registered roots only at the registered size and directory; dirty tree; reserved label; second run
+    assert refusal(X.run, out_dir=tmp_path / "a", git=clean) == "REGISTERED_PARAMETERS"
+    assert refusal(X.run, n_trials=5, git=clean) == "REGISTERED_PARAMETERS"
+    labels = (H.TEST_LABEL + " E-T1 null round 11", H.TEST_LABEL + " E-T1 planted round 11")
+    assert refusal(X.run, out_dir=tmp_path / "a", n_trials=3, labels=labels, git=dirty) == "DIRTY_TREE"
+    assert refusal(X.run, out_dir=tmp_path / "a", n_trials=3, git=clean,
+                   labels=("DSP-LAB M2.4 pre-registration v1 calibration negative-controls", labels[1])) \
+        == "RESERVED_ROOT"
+    assert refusal(X.run, out_dir=tmp_path / "a", n_trials=3, git=clean, labels=(X.NULL_LABEL, labels[1])) \
+        == "SPENT_ROOT"
+    assert not (tmp_path / "a").exists()
+    res = X.run(out_dir=tmp_path / "a", n_trials=3, labels=labels, git=clean)
+    assert res["registered"] is False and res["decision"]["outcome"].startswith("NOT JUDGED")
+    assert res["decision"]["T3_integrity"] is True and "T1" not in res["decision"]
+    assert refusal(X.run, out_dir=tmp_path / "a", n_trials=3, labels=labels, git=clean) == "ALREADY_WRITTEN"
+    # the decision rule at the registered size
+    null = [family_record(c) for c in (2, 2, 2, 2, 2, 2)]
+    planted = family_record(1600, designated_bin_trusted_count=1600)
+    assert X.decide(null, planted, registered=True)["outcome"] == "PASS"
+    for counts, k, want in (((1, 1, 1, 0, 0, 0), 1600, "FAIL"), ((4, 0, 0, 0, 0, 0), 1540, "PASS"),
+                            ((22, 0, 0, 0, 0, 0), 1658, "PASS"), ((23, 0, 0, 0, 0, 0), 1600, "FAIL"),
+                            ((2, 2, 2, 2, 2, 2), 1539, "FAIL"), ((2, 2, 2, 2, 2, 2), 1659, "FAIL")):
+        d = X.decide([family_record(c) for c in counts], family_record(k, designated_bin_trusted_count=k),
+                     registered=True)
+        assert d["outcome"] == want, (counts, k)
+    broken = [family_record(2, decision_cross_check_disagreements=1)] + null[1:]
+    assert X.decide(broken, planted, registered=True)["outcome"] == "FAIL"

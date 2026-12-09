@@ -46,6 +46,7 @@ from scipy import stats  # noqa: E402
 
 from dsp_lab import config  # noqa: E402
 from dsp_lab.analysis import resampling as RS  # noqa: E402
+from dsp_lab.analysis import resampling_trust as GT  # noqa: E402
 from dsp_lab.errors import MeasurementError  # noqa: E402
 from dsp_lab.reference import folding as RF, kernels as K  # noqa: E402
 from dsp_lab.signals import resamplers as R  # noqa: E402
@@ -109,6 +110,7 @@ SPENT_ROOTS = frozenset({
 
 SOURCES = (
     "src/dsp_lab/analysis/resampling.py", "src/dsp_lab/analysis/lines.py", "src/dsp_lab/analysis/folding.py",
+    "src/dsp_lab/analysis/resampling_trust.py",                     # round 11: the candidate gate (Revision 5 draft)
     "src/dsp_lab/analysis/transfer.py", "src/dsp_lab/signals/resamplers.py", "src/dsp_lab/reference/kernels.py",
     "src/dsp_lab/reference/multirate.py", "src/dsp_lab/reference/folding.py",
     "src/dsp_lab/reference/convergence.py", "scripts/m2_4/binding_evaluation.py", "docs/M2_4_PREREGISTRATION.md",
@@ -477,6 +479,223 @@ def criterion_outcome(statements: list[dict[str, Any]]) -> dict[str, Any]:
             "AC-RS-8 statements not evaluated": ["latency coverage", "ripple coverage"],
             "AC-RS-7": "UNEVALUATED", "AC-RS-10": "UNEVALUATED",
             "rule": "a partly runnable criterion is never PASS; a failed evaluated statement stands as FAIL"}
+
+
+# ------------------------------------------------------------------------- Revision 5 (DRAFT): AC-RS-7, trusted gate
+# docs/M2_4_PREREGISTRATION.md Revision 5 (R5-1 to R5-5; frozen draft, NOT reviewed, NOT in force) and
+# docs/M2_4_TRUSTED_DETECTION_GATE.md. No command of this harness runs these functions on a reserved root: the
+# negative-control root 837007940343446286 is refused by ``check_roots`` in every mode, and ``main`` has no option
+# for it. A binding run of Revision 5 needs a reviewed revision, its own freeze record and its own directory.
+ALPHA_TRUSTED = 1e-3                  # R5-2 (candidate)
+AC_RS_7_LIMIT = 9                     # Revisions 1 to 4: pass iff count <= 9 of 2000
+LAMBDA_NEGLIGIBLE = 1e-4              # R5-2: a planned line with predicted lambda at most this is declared absent
+NEGATIVE_CONTROL_ROOT = 837007940343446286
+NEGATIVE_CONTROL_FAMILIES = ("identity", "integer-delay", "single-rate-filter", "noise-only", "band-limited",
+                             "transition-tone")
+# R5-3: (planned bins, declared-absent bins, m_U, m) per family; checked when the fixtures are built
+NEGATIVE_CONTROL_TABLE = {
+    "identity": ((5, 11), (), 31, 31), "integer-delay": ((5, 11), (), 31, 31),
+    "single-rate-filter": ((5, 11), (), 31, 31),
+    "noise-only": ((3, 5, 6, 26, 27, 29, 35, 37, 38), (3, 5, 6, 26, 27, 29, 35, 37, 38), 40, 49),
+    "band-limited": ((3, 5, 6, 26, 27, 29, 35, 37, 38), (26, 27, 29, 35, 37, 38), 40, 46),
+    "transition-tone": ((3, 5, 27, 29, 35, 37), (3, 27, 35, 37), 43, 47),
+}
+
+
+class NegativeControl:
+    """One negative-control fixture of R5-3: the clean capture, the plan and the declared-absent planned bins."""
+
+    def __init__(self, name: str, L: int, M: int, u: int, tone_bins, clean: np.ndarray, absent_bins,
+                 predicted_lambda: dict[int, float] | None = None):
+        self.name, self.L, self.M, self.u = name, L, M, u
+        self.n_in, self.n_out = M * u, L * u
+        self.decl = RS.declare_ratio(FS_IN, FS_IN * L / M, max_ratio_denominator=1000)
+        self.plan = RS.plan_converter_stimulus(self.decl, list(tone_bins), u)
+        self.clean = np.asarray(clean, dtype=np.float64)
+        self.planned_bins = tuple(sorted({c.output_bin for c in self.plan.components}))
+        self.absent_bins = tuple(sorted(int(b) for b in absent_bins))
+        self.predicted_lambda = dict(predicted_lambda or {})
+        self.m_unplanned = self.n_out // 2 + 1 - len(self.planned_bins)
+        self.m = self.m_unplanned + len(self.absent_bins)
+        if (self.planned_bins, self.absent_bins, self.m_unplanned, self.m) != NEGATIVE_CONTROL_TABLE[name] \
+                or self.clean.shape != (self.n_out,) or self.plan.collisions:
+            raise Refusal("FIXTURE", f"negative control {name!r} differs from the table of R5-3")
+
+    def describe(self) -> dict[str, Any]:
+        return {"name": self.name, "L": self.L, "M": self.M, "u": self.u, "n_out": self.n_out,
+                "planned_output_bins": list(self.planned_bins), "declared_absent_bins": list(self.absent_bins),
+                "tests_unplanned": self.m_unplanned, "tests": self.m, "sigma": SIGMA, "n_ref": N_REF, "nu": NU,
+                "predicted_lambda_of_planned_bins": {str(k): v for k, v in sorted(self.predicted_lambda.items())},
+                "clean_capture_sha256": hashlib.sha256(self.clean.tobytes()).hexdigest()}
+
+
+def negative_control_fixtures() -> dict[str, NegativeControl]:
+    """The six fixtures of R5-3, in the stream order f = 0 .. 5. No random number is drawn."""
+    t11 = ((5, 0.5, 0.3), (11, 0.25, -1.1))
+    x11 = R.tone_input(64, list(t11))
+    t32 = ((3, 0.5, 0.3), (5, 0.25, -1.1), (6, 0.125, 2.0))
+    k = np.arange(96, dtype=np.int64)
+    ideal = np.zeros(96)
+    for c, a, phi in t32:                         # the trigonometric interpolant: output bin c, images exactly zero
+        ideal += a * np.cos(2.0 * np.pi * (np.mod(c * k, 96) / 96) + phi)
+    tt = ((29, 0.5, 0.3), (5, 0.25, -1.1))
+    taps, j0 = kaiser_sinc(3, 97, 10.0, 0.45 / 3)
+    trans = R.mock_polyphase(R.tone_input(64, list(tt)), taps, j0, 3, 2, 96)
+    lam = {b: abs(true_line(tt, 64, 3, 2, taps, j0, b)) ** 2 * 96 / (2.0 * SIGMA ** 2)
+           for b in NEGATIVE_CONTROL_TABLE["transition-tone"][0]}
+    out = {
+        "identity": NegativeControl("identity", 1, 1, 64, (5, 11), x11, ()),
+        "integer-delay": NegativeControl("integer-delay", 1, 1, 64, (5, 11), np.roll(x11, 7), ()),
+        "single-rate-filter": NegativeControl("single-rate-filter", 1, 1, 64, (5, 11),
+                                              R.mock_fd(x11, kaiser_sinc(1, 9, 5.0, 0.25)[0]), ()),
+        "noise-only": NegativeControl("noise-only", 3, 2, 32, (3, 5, 6), np.zeros(96),
+                                      NEGATIVE_CONTROL_TABLE["noise-only"][0]),
+        "band-limited": NegativeControl("band-limited", 3, 2, 32, (3, 5, 6), ideal,
+                                        NEGATIVE_CONTROL_TABLE["band-limited"][1]),
+        "transition-tone": NegativeControl("transition-tone", 3, 2, 32, (29, 5), trans,
+                                           [b for b, v in lam.items() if v <= LAMBDA_NEGLIGIBLE], lam),
+    }
+    assert tuple(out) == NEGATIVE_CONTROL_FAMILIES
+    return out
+
+
+def own_trusted_bins(ls, absent_bins, alpha: float) -> tuple[list[int], bool]:
+    """The harness's own decision per test (R5-4), not the gate's: (trusted bins, any detection among the tests).
+    Interior lines: p = (1 + T/nu)^(-nu/2) in closed form; DC and Nyquist: p = 2 P(t_nu > sqrt(T))."""
+    absent = set(absent_bins)
+    tests = [x for x in ls.lines if x.kind == RS.UNPLANNED or x.output_bin in absent]
+    trusted, any_detected = [], False
+    for x in tests:
+        if x.detected is not True:
+            continue
+        any_detected = True
+        T, nu = float(x.detection_statistic), float(x.nu)
+        if x.line_kind == RS.folding.INTERIOR:
+            p = math.exp(-nu / 2.0 * math.log1p(T / nu)) if math.isfinite(T) else 0.0
+        else:
+            p = 2.0 * float(stats.t.sf(math.sqrt(T), nu)) if math.isfinite(T) else 0.0
+        if p < alpha / len(tests):
+            trusted.append(x.output_bin)
+    return trusted, any_detected
+
+
+def run_negative_control(fx: NegativeControl, children, *, alpha_trusted: float = ALPHA_TRUSTED,
+                         planted: tuple[int, float, float] | None = None, with_mutants: bool = False,
+                         manifest: list[str] | None = None) -> dict[str, Any]:
+    """One family on the given per-capture streams (R5-1, R5-4): one trial per capture, trusted iff the gate says
+    ``capture_trusted``. ``planted`` (output bin, amplitude, phase) adds one line (exploratory power check only).
+    Returns counts; the decision against the limit is made by ``judge_negative_control``."""
+    clean = fx.clean
+    if planted is not None:
+        b, a, phi = planted
+        clean = clean + a * np.cos(2.0 * np.pi * (np.mod(b * np.arange(fx.n_out, dtype=np.int64), fx.n_out)
+                                                  / fx.n_out) + phi)
+    count = candidates_only = configured = designated = m3 = bad_nu = not_evaluable = disagree = orphan = 0
+    errors_seen: dict[str, int] = {}
+    digest = hashlib.sha256()
+    t0 = time.perf_counter()
+    for i, child in enumerate(children):
+        rng = np.random.Generator(np.random.PCG64(child))
+        y = clean + SIGMA * rng.standard_normal(fx.n_out)               # capture noise first,
+        ref = SIGMA * rng.standard_normal(N_REF)                        # then the noise reference (R5-2)
+        hy, hr = hashlib.sha256(y.tobytes()).hexdigest(), hashlib.sha256(ref.tobytes()).hexdigest()
+        digest.update((hy + hr).encode())
+        if manifest is not None:
+            manifest.append(f"{fx.name} {i} {hy} {hr}")
+        try:
+            ls = RS.component_lines(y, fx.plan, fx.decl, settle_out_samples=0, noise_reference=ref,
+                                    weights="rectangular")
+            rec = GT.trusted_detections(ls, planned_absent_bins=fx.absent_bins, alpha_trusted=alpha_trusted)
+        except MeasurementError as exc:
+            errors_seen[exc.code] = errors_seen.get(exc.code, 0) + 1
+            continue
+        if not rec.evaluable or rec.tests != fx.m:
+            not_evaluable += 1
+            continue
+        absent = set(fx.absent_bins)
+        if any(x.nu != NU for x in ls.lines if x.kind == RS.UNPLANNED or x.output_bin in absent):
+            bad_nu += 1
+            continue
+        own, any_detected = own_trusted_bins(ls, fx.absent_bins, alpha_trusted)
+        disagree += sorted(own) != list(rec.trusted_bins)
+        orphan += bool(rec.capture_trusted and not any_detected)
+        count += bool(rec.capture_trusted)
+        configured += any_detected
+        candidates_only += bool(rec.candidate_bins and not rec.trusted_bins)
+        if planted is not None:
+            designated += planted[0] in rec.trusted_bins
+        if with_mutants:                                                 # m3: alpha_T x 10 on the same capture
+            m3 += bool(GT.trusted_detections(ls, planned_absent_bins=fx.absent_bins,
+                                             alpha_trusted=10.0 * alpha_trusted).capture_trusted)
+    n = len(children)
+    out = {"statement": f"negative-control {fx.name}", "family": fx.name, "n_trials": n, "count": int(count),
+           "alpha_trusted": alpha_trusted, "tests_per_capture": fx.m, "limit": AC_RS_7_LIMIT,
+           "captures_with_a_detection_at_the_configured_level": int(configured),
+           "captures_with_candidates_only": int(candidates_only),
+           "reported_note": "configured-level and candidate counts are reported, not judged (R5-4)",
+           "captures_not_evaluable": int(not_evaluable), "records_without_nu_1000": int(bad_nu),
+           "decision_cross_check_disagreements": int(disagree),
+           "trusted_captures_without_a_detection": int(orphan), "measurement_errors": errors_seen,
+           "arrays_sha256_chain": digest.hexdigest(), "seconds": time.perf_counter() - t0}
+    if planted is not None:
+        out["planted"] = {"output_bin": planted[0], "amplitude": planted[1], "phase_rad": planted[2]}
+        out["designated_bin_trusted_count"] = int(designated)
+    if with_mutants:
+        out["mutant_m3_alpha_x10_count"] = int(m3)
+        out["mutant_m4_gate_removed_count"] = int(configured)
+    return out
+
+
+def negative_control_broken(rec: dict[str, Any]) -> bool:
+    return bool(rec["measurement_errors"] or rec["captures_not_evaluable"] or rec["records_without_nu_1000"]
+                or rec["decision_cross_check_disagreements"] or rec["trusted_captures_without_a_detection"])
+
+
+def judge_negative_control(rec: dict[str, Any]) -> dict[str, Any]:
+    """R5-1: ERROR on missing or inconsistent evidence; PASS iff count <= 9 of exactly 2000; a family with another
+    trial count is never judged."""
+    if negative_control_broken(rec):
+        verdict = "ERROR"
+    elif rec["n_trials"] != N_TRIALS:
+        verdict = "NOT JUDGED (trial count is not 2000)"
+    else:
+        verdict = "PASS" if rec["count"] <= AC_RS_7_LIMIT else "FAIL"
+    out = dict(rec, verdict=verdict)
+    for key in ("mutant_m3_alpha_x10_count", "mutant_m4_gate_removed_count"):
+        if key in rec:
+            out[key.replace("_count", "_exposed")] = rec[key] > AC_RS_7_LIMIT
+    return out
+
+
+def ac_rs_7_outcome(judged: list[dict[str, Any]]) -> str:
+    """R5-1 at criterion level: all six families are needed for PASS."""
+    verdicts = [j["verdict"] for j in judged]
+    if "ERROR" in verdicts:
+        return "ERROR"
+    if "FAIL" in verdicts:
+        return "FAIL"
+    if [j["family"] for j in judged] != list(NEGATIVE_CONTROL_FAMILIES) or set(verdicts) != {"PASS"}:
+        return "UNEVALUATED"
+    return "PASS"
+
+
+def run_negative_controls(root_value: int, n: int, *, recorded: set[int] = frozenset(), with_mutants: bool = False,
+                          manifest: list[str] | None = None,
+                          progress: Callable[[str], None] | None = None) -> list[dict[str, Any]]:
+    """The six families on one root, streams SeedSequence(root).spawn(6)[f].spawn(n)[i]. The root check comes
+    first and is never in binding mode here: a reserved or spent root is refused before any random number."""
+    check_roots({"negative-controls": int(root_value)}, binding=False, recorded=recorded)
+    out = []
+    with config.use(config.load(CFG)):
+        for f, (name, fx) in enumerate(negative_control_fixtures().items()):
+            rec = judge_negative_control(run_negative_control(
+                fx, streams(root_value, len(NEGATIVE_CONTROL_FAMILIES), f, n), with_mutants=with_mutants,
+                manifest=manifest))
+            rec["root"] = int(root_value)
+            out.append(rec)
+            if progress:
+                progress(f"{name}: trusted captures {rec['count']} of {n}, {rec['verdict']}, {rec['seconds']:.1f} s")
+    return out
 
 
 # ------------------------------------------------------------------------------------------- freeze and run
