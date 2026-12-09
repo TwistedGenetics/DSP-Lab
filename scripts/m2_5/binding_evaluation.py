@@ -24,6 +24,7 @@ enumeration). Distortion is a measurement: nothing here grades a device.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import math
@@ -153,7 +154,9 @@ def max_null_count(n: int, level: float, rate: float) -> int:
     return k
 
 
+@functools.lru_cache(maxsize=8)
 def regions(n: int) -> dict[str, Any]:
+    """Acceptance regions at n captures per family, by the pre-registered Clopper-Pearson rules."""
     return {"A3a": accept_range(n, 1 - ALPHA_FAMILYWISE / A3_FAMILIES, 0.95),
             "A3c_max_valid": max_null_count(n, 1 - ALPHA_FAMILYWISE / A3_NULL_FAMILIES, A3_NULL_RATE),
             "A4b": accept_range(n, 1 - ALPHA_FAMILYWISE / A4B_FAMILIES, 0.95),
@@ -447,8 +450,8 @@ def evaluate(criterion: str, fams: list[dict[str, Any]], n: int) -> dict[str, An
             parts.setdefault("A3(b) bias", []).append(None)
         else:
             parts.setdefault(key, []).append(f["pass"])
-    verdicts = {k: ("INCOMPLETE" if any(v is None for v in vs) else ("PASS" if all(vs) else "FAIL"))
-                for k, vs in parts.items()}
+    verdicts = {k: ("FAIL" if any(v is False for v in vs) else ("INCOMPLETE" if any(v is None for v in vs)
+                                                                 else "PASS")) for k, vs in parts.items()}
     if "FAIL" in verdicts.values():
         overall = "FAIL"                       # a failed family is a failure whatever else is incomplete
     elif "INCOMPLETE" in verdicts.values():
