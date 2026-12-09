@@ -9,9 +9,15 @@ DSP and no heritage baseline was changed. No repository setting was changed; no 
 committed work is merged; what they did not finish is listed in section 4. Nothing unfinished is presented as done.
 
 Validation:
-- Tests added or touched this round, run on the merged head: 89 passed. Routine CI on Linux: run 48409181873 on `c544c9f` (product test 06 tools and tests) passed, full suite, 18 min. The merged M2
-  head's routine run is recorded in section 5.
-- No binding CI run this round: no source module changed.
+- **Full regression on a clean checkout of `ab9d03b`:** 3069 passed, 1 skipped (cost), 1 xfailed (F-M2.2-C1,
+  retained); validate-lab 198/198; CRLF suite the same. Record: `results/checkpoint19/full_regression_ab9d03b.txt`.
+- **Binding CI:** run **48420391273** on `ab9d03b` passes on Linux x64, macOS ARM64 and Windows x64; the comparator
+  finds them compatible. Evidence commit `8f77cb4`.
+- **A defect found and fixed this round** (not caused by it): routine CI run 48412739918 failed one test of 3068,
+  `test_stop_revokes_permission_and_request_is_requeued`. The cause was a race in the production guard's state write
+  (`scripts/local/production_guard.py`): two writers shared one temporary file name. Each write now has its own
+  temporary file. Regression test `tests/integration/test_production_guard_state_race.py`: it failed 3 of 3 runs
+  before the fix and passes after; it is now proven on all three platforms by the binding run.
 
 ## 1. PB-008 (full report: `PRODUCT_TEST_TWISTED_TRACKER_06.md`)
 
@@ -85,7 +91,13 @@ narrowing point from the hardware architecture. No heritage change; the decision
 
 ## 5. CI and expenditure
 
-@@USAGE@@
+Three runs this round:
+- routine 48409181873 (passed);
+- routine 48412739918 (failed on the race above; fixed);
+- binding 48420391273 (passed).
+
+Estimated gross usage at list rates, before the plan's included allowance (not the actual charge): December
+33.84 USD of the 60 USD budget; mean binding run 0.72 USD. Record: `results/ci/ci_usage_2026-12-09d.json`.
 
 ## Decisions requested
 
@@ -100,3 +112,5 @@ narrowing point from the hardware architecture. No heritage change; the decision
    end-of-sample guard for samples that end away from zero (optional). Then a test-only build for DSP-Lab to re-measure
    at the next scheduled build.
 6. **Reviewer:** the M2.4 gate-validation design and the five answers; the M2.5 parallel mode.
+7. **The stopped workstreams** resume when the usage limit resets (2026-12-13), or earlier on another model if you
+   want: the M2.3 and M2.6 packages, the M2.5 timing and review package, and the M2.4 E-T2 experiment.
