@@ -197,6 +197,73 @@ exploratory captures of E-A3B are not reused in the validation of section 5 (new
 The Revision 5 section is appended to `docs/M2_5_PREREGISTRATION.md` in the commit that follows this note (Revision 4
 and everything above it byte-identical). Its SHA-256 is recorded in section 6 of this note.
 
+## 5. Pre-registration of the exploratory validation experiment E-A3R5 (committed before its script)
+
+Exploratory; never evidence for a criterion; no reserved root. It validates the *method* of Revision 5 (frozen
+section, SHA-256 in section 6, committed at 448cafc; harness at 9a9ab86) before any reserved root is spent.
+
+- **Labels and roots.** "DSP-LAB M2.5 A3 Revision 5 validation exploratory experiment E-A3R5 (round 11)" →
+  int(sha256(label)[:16], 16) mod 2⁶³ = **3256987080092290939**. Pilot, timing and equality only (prints no
+  statistic): "DSP-LAB M2.5 A3 Revision 5 E-A3R5 pilot (throwaway, timing only)" → **1187236936843757767**. Neither
+  number occurred in the repository before this round (`git grep`), so neither is a spent or reserved root of
+  `docs/MATHEMATICAL_CONTRACTS.md` (rounds 2 to 10), of the two pre-registrations or of the two harnesses; both are
+  now in `SPENT_ROOTS` of both harnesses, so no other run can use them.
+- **Captures.** Families of the binding harness (its `prepare`), stream = child i of `SeedSequence(root).spawn(4)`,
+  captures drawn in order and cut into consecutive **blocks of 2000** (one block = one binding family at full
+  size):
+
+  | i | Device | N | SNR | blocks B | captures | first captures also measured by production |
+  |---|---|---|---|---|---|---|
+  | 0 | P-a3 | 2¹⁴ | 0.1 | 150 | 300 000 | 2000 |
+  | 1 | tanh | 2¹⁴ | 0.1 | 75 | 150 000 | 300 |
+  | 2 | clip | 2¹⁴ | 10 | 75 | 150 000 | 200 |
+  | 3 | P-a3 | 2¹⁶ | 0.1 | 30 | 60 000 | 300 |
+
+  Cells 0, 1, 3: the largest effect (ii); cell 1 is the rehearsal's cell; cell 2 has the largest real estimator
+  bias (−7.3·10⁻⁵ SE₀) and K = 41.
+- **Replica.** As in E-A3B, `p_harmonic`, `standard_error` and here also the interval's `low` and `high` are
+  recomputed in the script with the production arithmetic and must equal production **exactly, as floats**, on
+  every capture that production also measures. If any differs or the analyser raises, the outcome is
+  **INVALID (replica)** and nothing is claimed.
+- **Per block.** `a3_bias_statistics` of the harness (the code the binding run uses) gives t× and the R4-5 t.
+  Covered count for SE factor c ∈ {0.90, 0.95, 1, 1.05, 1.10}: P̂_h − z·c·SE ≤ P_h ≤ P̂_h + z·c·SE (c = 1: the
+  interval as returned); A3(a) rejects the block iff the count is outside 1870–1928. Planted estimator bias
+  b ∈ {0.05, 0.075, 0.1}: t× of d_i + b·SE₀ with the SE unchanged.
+- **Stated values** (exact law; `results/m2.5/a3_revision5/analytic.json`, commit 2de17b6), per cell 0 / 1 / 2 / 3:
+  P(|t×| > 3.2) = 0.00140; P(|t×| > 1.96) = 0.0501; coverage of one capture and P(A3(a) rejects) for each c from
+  the fields `coverage_by_se_factor` and `p_A3a_rejects_by_se_factor` (c = 0.95: 0.346 / 0.345 / 0.305 / 0.318;
+  c = 1.05: 0.158 / 0.159 / 0.193 / 0.182; c = 0.90: 0.983–0.987; c = 1.10: 0.854–0.886; c = 1: 0.0024–0.0027);
+  P(|t×| > 3.2) under bias b: 0.167–0.168 / 0.560–0.561 / 0.898 (`p_abs_t_cross_above_3.2_by_bias`).
+- **Checks** (M = 70; overall α = 0.01, Bonferroni: each at level 1 − α/M; z_c = 3.803; "CP" = the exact two-sided
+  Clopper–Pearson interval at that level must contain the stated value):
+  1. (2) cells 0 and 1: pooled same-capture z₀ = mean(e)/(sd(e)/√n) < −z_c (expected −14.8 and −10.4): effect (ii)
+     is present in these captures;
+  2. (4) every cell: pooled |z×| ≤ z_c, e× paired within blocks: effect (ii) is absent from the revised statistic;
+  3. (12) every cell: CP of the block rate of |t×| > 3.2; CP of the block rate of |t×| > 1.96; the mean of the B
+     block values of t× is zero by a one-sample Student test at the same level (B − 1 degrees of freedom);
+  4. (8) every cell, c = 1: CP of the pooled coverage (all captures); CP of the block rate of A3(a) rejections;
+  5. (32) every cell, each c ≠ 1: the same two CP checks against the stated coverage and the stated power;
+  6. (12) every cell, each b: CP of the block rate of |t×| > 3.2 against the stated power.
+- **Outcome rule.** **VALIDATED** iff the replica is valid and all 70 checks hold; otherwise **NOT VALIDATED**, with
+  the failed checks listed; recorded as it comes, one run. A correct method is declared NOT VALIDATED with
+  probability ≤ 0.01.
+- **What the checks can and cannot show** (computed before the run). Sharp: the pooled checks (coverage resolved to
+  about ±0.002 at this level; a mean of e× of ±0.007 in cell 0) and check 3's block mean (the R4-5 statistic put
+  through it would give z = −1.21·√150 = −14.8 in cell 0). The A3(a) power follows from the per-capture coverage by
+  the binomial law, so check 5's pooled part validates it to the third decimal. Coarse: the block rates (B ≤ 150:
+  a CP half-width of 0.15 to 0.3 at this level; the rate 0.0014 cannot be distinguished from 0.02 with 150
+  blocks). Not shown: anything about noise that is not white and Gaussian; the null families of A3(c). The checks
+  share captures and are dependent; Bonferroni does not need independence. That t× is unchanged by c is an
+  algebraic identity, tested in `tests/analytic/test_m2_5_revision5.py`; the experiment records max |Δt×|.
+- **Recorded, descriptive:** block statistics of the R4-5 t (mean, rate above 3.2); sd(e) per block and its rates
+  outside 0.951–1.052 for each c; counts of captures; run times.
+- **Size and run time.** Replica cost in E-A3B: about 0.6 ms per capture at N = 2¹⁴; estimated 2.6 ms at 2¹⁶:
+  600 000 · 0.6 ms + 60 000 · 2.6 ms ≈ 8.6 min, plus about 2 min of production cross-checks: about 11 min on a free
+  core, limit 20 min. A pilot at 1/50 size on the pilot root prints run times and the equality check only. If it
+  predicts more than 16 min, every B is multiplied by one common factor (rounded down) in an amendment committed
+  before the run; M, the levels and the rule do not change.
+- **Run.** Once, on a clean committed tree; the result is committed whatever it is.
+
 ## 6. Record
 
 - **Frozen Revision 5 section** of `docs/M2_5_PREREGISTRATION.md` (from the line `## Revision 5 (A3(b) statistic, …`
@@ -204,6 +271,10 @@ and everything above it byte-identical). Its SHA-256 is recorded in section 6 of
   `ec030888ab20630070e6b1da8aef63c46831c1e6f207c981b1e577d7bc095542`, committed at 448cafc. What precedes it is the
   Revision 4 file of commit d7b8737 (SHA-256 `97281ce355fbf36228fb52e0953aebc16ea311c3d2f2c9b788d8d163e8c37afc`)
   plus one empty line. Both hashes are checked by `tests/analytic/test_m2_5_revision5.py`.
+- **Numbers of sections 1 to 3 against the committed analysis** (`results/m2.5/a3_revision5/analytic.json`, 2de17b6;
+  one dry run to a scratch file gave the identical file). All reproduce, with one difference in the third decimal:
+  the power of t× against a bias b·SE₀ in the worst family is 0.167 / 0.560 / 0.898 (the note's 0.167 / 0.559 /
+  0.897 divided b by sd(e×) instead of using E[1/SE]). Nothing in the frozen section is affected.
 - **Harness.** `scripts/m2_5/binding_evaluation.py`: `cross_standardised`, `a3_bias_statistics`; A3(b) judged on
   `t_cross`; `t`, `mean_standardised_error`, `sd_standardised_error` reported. The draws are unchanged (same
   streams, same order). Nothing under `src/` changed. No freeze record exists; the harness is frozen after review.
