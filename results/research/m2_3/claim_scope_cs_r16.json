@@ -1,0 +1,2652 @@
+{
+ "purpose": "M2.3 claim scope (reviewer C8, round 16): CS-1, CS-3, CS-4 and CS-5 over every gated lab-case call.",
+ "status": "descriptive; not an experiment; nothing judged",
+ "evaluated_with": "claim_scope.identify (gate revision 2.1, labelled aggregates)",
+ "summary": {
+  "cases": 198,
+  "cases_all_pass_as_committed": true,
+  "cases_calling_the_gated_entry_point": [
+   "LAB-ALIAS-001",
+   "LAB-ALIAS-002",
+   "LAB-ALIAS-003",
+   "LAB-ALIAS-004",
+   "LAB-ALIAS-005",
+   "LAB-OSC-002",
+   "LAB-OSC-003",
+   "LAB-NLA-002",
+   "LAB-NLA-005",
+   "LAB-NLA-006",
+   "LAB-NLA-007",
+   "LAB-NLA-008"
+  ],
+  "gated_calls": 36,
+  "calls_whose_claim_scope_evaluation_raised": 0,
+  "calls_failing_cs1_one_condition_per_aggregate": 0,
+  "calls_failing_d3_partition": 0,
+  "calls_failing_cs3_condition_printed": 0,
+  "calls_failing_cs4_cell_sum_label": 0,
+  "calls_failing_cs5_no_bare_resolved": 0,
+  "counted_lines_by_condition": {
+   "none": 243,
+   "white_noise": 6,
+   "leakage_not_bounded": 0,
+   "neighbour_check_not_assessed": 0
+  },
+  "lines_not_counted": 84,
+  "lines_not_counted_several_conditions": 0,
+  "cases_with_a_conditional_aggregate_holding_lines": [
+   "LAB-NLA-008"
+  ]
+ },
+ "rows": [
+  {
+   "case_id": "LAB-FFT-001",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FFT-002",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FFT-003",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FFT-004",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FFT-005",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FFT-006",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LVL-001",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LVL-002",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LVL-003",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LVL-004",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LVL-005",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-001",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-002",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-003",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-004",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-005",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-THD-001",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-THD-002",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-THD-003",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-THD-004",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-THD-005",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-THD-006",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LAT-001",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LAT-002",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LAT-003",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LAT-004",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LAT-005",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-IO-001",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-IO-N01",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-INT-N01",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-INT-N02",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-INT-N03",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-INT-N04",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-INT-N05",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-INT-N06",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LVL-N01",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LVL-N02",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LVL-N03",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-N01",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-N02",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-N03",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-THD-N01",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-THD-N02",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-THD-N03",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LAT-N01",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LAT-N02",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-006",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-007",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-008",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-009",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-010",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-N04",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FRQ-N05",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LAT-006",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LAT-007",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LAT-N03",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LAT-N04",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LAT-N05",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FIT-001",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FIT-N01",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FIT-N02",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-THD-007",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FFT-007",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-FFT-008",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-THD-008",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-001",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-002",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-003",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-004",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-005",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-006",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-007",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-008",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-009",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-010",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-011",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-012",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-013",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-014",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-015",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-016",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-017",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-018",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-019",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-020",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-021",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-022",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-023",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-024",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-025",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-N01",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-N02",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-N03",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-N04",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-N05",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-026",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-027",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-028",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-029",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-N06",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-N07",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-036",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-N08",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-N09",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-N10",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-030",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-031",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-032",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-033",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-034",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-035",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-037",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-038",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-039",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-040",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-N11",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-N12",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-TF-N13",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-001",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-002",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-003",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-004",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-005",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-006",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-007",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-008",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-009",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-010",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-011",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-012",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-013",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-014",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-015",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-016",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-017",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-018",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-019",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-020",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-021",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-022",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-023",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-024",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-025",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-N01",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-N02",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-SP-N03",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LINE-001",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LINE-002",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LINE-003",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LINE-004",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LINE-005",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-LINE-N01",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-ALIAS-001",
+   "verdict": "PASS",
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 19,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 19,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    }
+   ],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-ALIAS-002",
+   "verdict": "PASS",
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 4,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 4,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 8,
+     "not_counted_several_conditions": 0
+    }
+   ],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-ALIAS-003",
+   "verdict": "PASS",
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 18,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 16,
+       "cell": 2,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 1,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 18,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 16,
+       "cell": 2,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 1,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 18,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 17,
+       "cell": 1,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 1,
+     "not_counted_several_conditions": 0
+    }
+   ],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-ALIAS-004",
+   "verdict": "PASS",
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 0,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 19,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 12,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 12,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 1,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 1,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    }
+   ],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-ALIAS-005",
+   "verdict": "PASS",
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 1,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 1,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 18,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 0,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 2,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": false,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 0,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 19,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 18,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 18,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 1,
+     "not_counted_several_conditions": 0
+    }
+   ],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-ALIAS-006",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-ALIAS-N01",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-OSC-001",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-OSC-002",
+   "verdict": "PASS",
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 12,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 12,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 6,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 6,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 6,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 6,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 12,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 12,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 10,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 10,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 6,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 6,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    }
+   ],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-OSC-003",
+   "verdict": "PASS",
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 15,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 15,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 2,
+     "not_counted_several_conditions": 0
+    }
+   ],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-OSC-004",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-OSC-005",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-OSC-006",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-OSC-007",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-OSC-N01",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-NLA-001",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-NLA-002",
+   "verdict": "PASS",
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 8,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 8,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 2,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 2,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 1,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 1,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    }
+   ],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-NLA-003",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-NLA-004",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-NLA-005",
+   "verdict": "PASS",
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 8,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 8,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 8,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 8,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    }
+   ],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-NLA-006",
+   "verdict": "PASS",
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 6,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 6,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 2,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 6,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 6,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 2,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 6,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 6,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 2,
+     "not_counted_several_conditions": 0
+    }
+   ],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-NLA-007",
+   "verdict": "PASS",
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 3,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 3,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 3,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 3,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 3,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 3,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 1,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 1,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 0,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 2,
+     "not_counted_several_conditions": 0
+    }
+   ],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-NLA-008",
+   "verdict": "PASS",
+   "calls": [
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 3,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 3,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 3,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 3,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 0,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": false,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 0,
+      "white_noise": 6,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 6
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 2,
+     "not_counted_several_conditions": 0
+    },
+    {
+     "requested_gate_revision": 1,
+     "noise_reference_supplied": true,
+     "cs1_one_condition_per_aggregate": true,
+     "d3_partition": true,
+     "cs3_condition_printed": true,
+     "cs4_cell_sum_label": true,
+     "cs5_no_bare_resolved": true,
+     "lines_by_condition": {
+      "none": 6,
+      "white_noise": 0,
+      "leakage_not_bounded": 0,
+      "neighbour_check_not_assessed": 0
+     },
+     "labels_by_condition": {
+      "none": {
+       "model_resolved": 6,
+       "cell": 0,
+       "conditional": 0
+      },
+      "white_noise": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "leakage_not_bounded": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      },
+      "neighbour_check_not_assessed": {
+       "model_resolved": 0,
+       "cell": 0,
+       "conditional": 0
+      }
+     },
+     "not_counted": 2,
+     "not_counted_several_conditions": 0
+    }
+   ],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-NLA-N01",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-RS-001",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-RS-002",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-RS-003",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-RS-004",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-RS-006",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-RS-007",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-RS-008",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-RS-N01",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-RS-N03",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-RS-N04",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-RS-N05",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-RS-N06",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-RS-N09",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-RS-N11",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-RSH-002",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-RSH-003",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-NL-001",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-NL-002",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-NL-003",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-NL-004",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-NL-005",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  },
+  {
+   "case_id": "LAB-NL-006",
+   "verdict": "PASS",
+   "calls": [],
+   "errors": []
+  }
+ ],
+ "provenance": {
+  "git_head": "850fab0a1fa5f041ef8b72260ca522487c30740b",
+  "worktree_clean": true,
+  "python": "3.13.18"
+ }
+}
