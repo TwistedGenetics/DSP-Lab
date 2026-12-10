@@ -1,3 +1,40 @@
-# Claude implementation instructions
-Read AGENTS.md and all docs before writing code. Produce a plan and inventory, then implement milestone M1 only in a reviewable branch. Use Python with pinned dependencies, pytest and independent analytic fixtures; C/C++ adapters later. Never use production DSP as its own sole reference. Do not change other repositories without explicit authorization. Do not auto-approve baselines, suppress failures, or invent measurements. Record commands, versions, commit IDs, artifacts and limitations. Every claimed fix requires a reproducible regression test. Request owner review before release or baseline promotion. See docs/IMPLEMENTATION_ROADMAP.md and docs/VALIDATION_PROTOCOL.md.
-Listening WAVs are force-added (`*.wav` is ignored) and checked on GitHub through the API before any link is given; every listening file must start and end in silence.
+# DSP-Lab — rules for Claude
+
+Roles: Jamie (owner) approves requirements, baselines and releases · ChatGPT writes the specs and reviews independently · Claude implements.
+The permanent engineering rules are in AGENTS.md (11 lines). Always follow them.
+
+## Start of every chat
+1. Read AGENTS.md, STATUS.md, TASK.md if it exists, and the summary and open items of the latest round report named in
+   STATUS.md. Open nothing else until the task needs it.
+2. TASK.md rules apply to the current task only. If TASK.md conflicts with this file, AGENTS.md, an outstanding instruction
+   or an approved specification, stop and ask Jamie.
+
+## Continuity (set by ChatGPT, the engineering authority)
+- The engineering docs on GitHub are the authoritative project record. STATUS.md only indexes them; where they disagree, the docs win.
+- A new chat resumes from the latest documented checkpoint. It never restarts development.
+- A new chat never permits dropping outstanding instructions or tasks, repeating completed experiments, changing approved
+  specifications or promoting unapproved experimental algorithms.
+- Outstanding instructions, owner approvals, restrictions, acceptance criteria and unresolved findings carry over through every wrap and restart.
+
+## Reading budget (docs/ holds 125 files, 29,000+ lines)
+- Never read docs/ wholesale. Open only the files the task names, plus the latest round report named in STATUS.md.
+- Implementation plans and preregistrations run to 1,000–2,800 lines. Search them for the section you need
+  (`grep -n "AC-RS-7" docs/*.md`); don't read them whole. The same goes for OWNER_DECISIONS.md: search by OWNER-ID.
+- Earlier round, checkpoint and completion reports: only when the task refers to them.
+- Don't open results/ or ci-evidence/ unless the task needs that evidence.
+- docs/IMPLEMENTATION_ROADMAP.md and docs/VALIDATION_PROTOCOL.md are the reference: open the section you need, when you need it.
+- For a failed CI run, fetch only the failure (`gh run view <id> --log-failed`) and filter to the error lines.
+
+## Standing rules
+- Python with pinned dependencies, pytest and independent analytic fixtures; C/C++ adapters later. Never use production DSP
+  as its own sole reference.
+- Don't auto-approve baselines, suppress failures or invent measurements. Every claimed fix needs a reproducible regression test.
+- Record commands, versions, commit IDs, artifacts and limitations. Ask for owner review before any release or baseline promotion.
+- Don't change other repositories without explicit authorisation. Product testing of Twisted Tracker is read-only:
+  never modify Paula-s-Revenge or interrupt its development session.
+- Listening WAVs are force-added (`*.wav` is ignored) and checked on GitHub through the API before any link is given;
+  every listening file must start and end in silence.
+- At most 2–3 parallel agents. Each one starts from scratch and re-reads, so usage multiplies. Commit work regularly.
+- Minimise CI use (docs/governance/CI_BUDGET.md). No new infrastructure, no configuration of Jamie's Mac or PC, no self-hosted runner.
+- CI already skips pushes that only touch docs/, *.md, results/ or ci-evidence/. Run `git pull --rebase` before every push.
+- Keep replies short. Show diffs or targeted edits, never whole files.
