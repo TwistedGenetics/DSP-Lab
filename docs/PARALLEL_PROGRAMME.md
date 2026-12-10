@@ -431,3 +431,26 @@ usage limit (resets 2026-12-13). The integration authority on product test 06 (t
 | R1, review packages | M2.2 acceptance package; M2.3 census (1 of 198 lab cases) | M2.3 review package; M2.6 acceptance package |
 | C5, M2.4 gate power | power analysis; answers to the five review questions | E-T2 (draft only, uncommitted, not run) |
 | D6, M2.5 parallel | design note; opt-in parallel-safe unit mode with tests | measured timing; final review package |
+
+**Round 13 (2026-12-09/10, round 13 instructions in TASK.md): completed as listed.**
+- Two agents from `7807874`, continuing the workstreams stopped in round 12 on another available model, each in its own
+  worktree.
+- The integration authority did the PB-008, OctaMED and PF-007 work itself.
+- Nothing completed in round 12 was restarted or discarded.
+
+| Workstream | Committed and merged | Not done |
+|---|---|---|
+| A, M2.3 + M2.4 | M2.3 claim-scope review package and census (`docs/M2_3_CLAIM_SCOPE_REVIEW_PACKAGE.md`); E-T2 pre-registration, committed before any script (`docs/M2_4_TRUSTED_GATE_TAIL_CALIBRATION_E_T2.md`); V-T2 check of its arithmetic; L0 free law check on the E-T1 record; 12 tests | E-T2 itself (awaits review and the owner's permission) |
+| B, M2.5 + M2.6 | Unit-mode hang on a dead worker fixed (exit 3, checksummed checkpoints, resume; M25-PAR-R13-01..05); parallel evidence 9 of 9 PASS; 16 of 16 hand mutations caught; indicative timing and memory; Revision 5 review package; M2.6 acceptance package (A1-A5 PASS) | Cross-platform record hashes and round-13 tests on macOS/Windows (need a binding run, not launched); scaling above 2 workers (no machine) |
+| Integration | PB-008 product test 07; end-of-sample guard; active-tail candidate diff; 808/909 comparison; OctaMED model and research; PF-007 review; TEST_INVENTORY; this record | - |
+
+Roots:
+- **Spent this round, never to be reused as fresh evidence:**
+  - V-T2 7656414841855043823 (M2.4, verification of the E-T2 design arithmetic);
+  - M2.5 parallel-evidence throwaway root 2180349323665432664.
+- **Reserved for E-T2:**
+  - 583969405450107196 and 1733417345344713010 (stages 1 and 2);
+  - 1511315349492644234 (test label).
+- No earlier reserved root or seed was used.
+- The PB-008 study scripts use fixed seeds (13, 1, 2) for cut positions and test fixtures only. These are not statistical
+  evidence.

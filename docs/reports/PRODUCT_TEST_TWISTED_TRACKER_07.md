@@ -19,7 +19,7 @@ sines. Still no owner samples and no Ableton.
 
 | Question (TASK.md) | Finding | Status |
 |---|---|---|
-| One release length for everything? (s2) | **Yes, on these measures: one fixed raised-cosine length of 2 to 3 ms.** Conditional lengths gain nothing on low sounds, and the pitch rule does worse on real basses | Provisional: listening decides 2 or 3 ms |
+| One release length for everything? (s2) | **Yes, on these measures: one fixed raised-cosine length of 2 to 3 ms.** Conditional lengths gain nothing on low sounds, and the pitch rules do worse on bass material | Provisional: listening decides 2 or 3 ms |
 | Real chopped breaks | **A hard cut clicks on 8 of 107 real slice points and 10 of 107 mid-sound cuts** (synthetic jungle: none). 0.5 ms removes all of them | Corrects round 12's synthetic result |
 | The end-of-sample guard (s3) | Works in every playback model, forward and reverse, at START/END offsets. **Use output time, not source frames**, and trigger it on the value **or slope** at the end | Experimental |
 | Active tails (s4) | Candidate: busy-mask tracking, a 1 ms take-over fade and key-voice coverage. **Bit-identical to today** when no tail is taken over. Cost: section 5 | Experimental, for the product session |
@@ -61,12 +61,18 @@ Rules compared:
 - What fails at 2 and 3 ms is sub note-offs and sub retriggers. Energy added above 5 kHz re the note, worst case:
   - sub note-off: -64 dB at 2 ms, -71 dB at 3 ms;
   - sub retrigger: -66 dB at 2 ms, -73 dB at 3 ms.
-- **pitch2 and pitchk do worse than a fixed 2 ms on real basses.** A bright bass has a high zero-crossing rate, so the rule
-  picks 0.5 ms although the fundamental needs longer. Real bass note-offs passing:
+- **pitch2 and pitchk do worse than a fixed 2 ms on bass material.** Bass note-offs passing (three real basses, the
+  synthetic Reese, tones at 110 and 220 Hz):
   - pitch2: 59 of 72;
   - pitchk: 47 of 72;
   - fixed 2 ms: 72 of 72.
-  - On low pure tones the rules choose 2 to 3 ms anyway, so they equal the fixed length.
+- Where the pitch rules fail:
+  - most failures are the 110 and 220 Hz tones, where the rules' shorter fade (0.5 to 1 ms) is not enough by this
+    criterion;
+  - one real bass was misjudged by its zero-crossing rate (675 Hz) and given 0.5 ms;
+  - for pitchk, two Reese cuts were too.
+- On the three real basses alone the difference is small: 35 of 36 against 36 of 36.
+- On sub-bass tones the rules choose 2 to 3 ms anyway, so they equal the fixed length.
 
 **What a longer release costs: overlap.**
 - The incoming sound is never touched. Every event's output minus the incoming sound is exactly the old sound times a gain
@@ -77,7 +83,7 @@ Rules compared:
 | Old sound / incoming | 0.5 ms | 1 ms | 2 ms | 3 ms | 5 ms |
 |---|---|---|---|---|---|
 | sub / kick | +0.7 | +1.8 | +3.7 | +4.2 | +4.5 |
-| real bass / kick | +0.7 | +1.8 | +3.8 | +4.3 | +4.5 |
+| bass (real and synthetic) / kick | +0.7 | +1.8 | +3.8 | +4.3 | +4.5 |
 | long kick / kick | +0.4 | +1.7 | +3.7 | +4.1 | +4.5 |
 | cymbal / kick | 0.0 | +1.1 | +2.5 | +2.8 | +3.6 |
 | snare / kick | 0.0 | 0.0 | +0.7 | +1.4 | +3.5 |
@@ -259,8 +265,8 @@ with it off by -4 to +2 %, which is the noise of the measurement; the two are bi
   - candidate +1 to +5 %.
 - **Many tails sounding:**
   - The cost is the tails themselves. Each sounding tail renders like a playing voice, so eight to sixteen sounding tails
-    add 70 to 95 % either way.
-  - The candidate is 3 to 10 % cheaper at 96 and 192 kHz and with 16-sample blocks, and no worse elsewhere beyond the
+    add about 70 to 100 % either way.
+  - The candidate is 3 to 9 percentage points lower at 96 and 192 kHz and with 16-sample blocks, and no worse elsewhere beyond the
     noise.
 - **Worst case is bounded:**
   - at most 40 tails and 24 take-over fades, so 64 extra voices;
@@ -342,7 +348,8 @@ Full text: `docs/product/PF_007_REVIEW_R13.md`. In short:
 7. **Is the sub-bass edge left at 0.5 ms acceptable, or should the length follow the old sound's pitch?**
    - At 0.5 ms a sub cut leaves about -40 to -50 dB re the note above 5 kHz, against -64 to -72 dB at 2 ms.
    - Whether that is heard is the listening question.
-   - A pitch-following length **did worse than a fixed 2 ms on real basses** (section 2) and is not recommended.
+   - A pitch-following length **did worse than a fixed 2 ms on bass material** (section 2: 59 or 47 of 72 bass note-offs
+     against 72 of 72) and is not recommended.
    - The note's pitch would not help either: it says nothing about the sample's content.
 8. **The +5.5 dB peak for sounds that peak at once: a clipping concern?**
    - It is the sum of two sounds, measured at every length here too (up to +6 dB under a hat).

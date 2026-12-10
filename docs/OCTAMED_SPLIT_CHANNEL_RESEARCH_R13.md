@@ -69,7 +69,7 @@ floating point. Product: A500 with 8-BIT and 8CH GRIT against A500 16-bit withou
 | breakbeat | 64 | 36.1 | 36.1 | 35.5 | 46.9 |
 | breakbeat | 8 | 36.1 | 36.1 | **15.4** | 46.9 |
 
-- **Low-volume distortion is the clearest difference.** In the product, GRIT loses about 6-7 dB of SER per halving of
+- **Low-volume distortion is the clearest difference.** In the product, GRIT loses about 4 to 8.5 dB of SER per halving (6 to 7 dB for the break, 4 dB for the 808 kick) of
   volume, because the volume is applied before the 8-bit rounding. A quiet sub at volume 16 or less is entirely lost
   (SER 0 dB). In the authentic model the SER does not depend on volume, because Paula scales after the mix.
 - At full volume the two are within about 4.5 dB:
@@ -92,11 +92,10 @@ floating point. Product: A500 with 8-BIT and 8CH GRIT against A500 16-bit withou
 | breakbeat | 32 kHz | -26.5 | -28.8 | -33.4 |
 
 - Most of every figure is the zero-order hold's images, which Paula always has and the A500 filter partly removes.
-- **The split path's own cost is the difference from DMA.** It is 1-3 dB at the sample's own rate. It is **6-7 dB an
-  octave up on bright material**: the 15.7 kHz mixer reads every other frame or so, with no filter. HQ recovers about
-  2 dB of that.
-- Twisted Tracker's GRIT has no mixing rate at all: it rounds at the host rate. This difference is real, and the most
-  audible on bright material played high.
+- **The split path's own cost is the difference from DMA.** It is 1-3 dB at the sample's own rate. It is **6 to 9 dB an
+  octave up** (6 to 7 dB on the snare and break, 9 dB on the sub and kick): the 15.7 kHz mixer reads every other frame or so, with no filter. HQ recovers 2 to 3 dB of that.
+- Twisted Tracker's GRIT has no mixing rate at all: it rounds at the host rate. The difference is real and
+  largest on material played high; whether it is heard is for listening.
 
 **E3: a four-track song.**
 
