@@ -203,18 +203,22 @@ def test_m24_et2p2_06_refusals(tmp_path, monkeypatch):
 def test_m24_et2p2_07_the_run_needs_a_matching_freeze_record(tmp_path, monkeypatch):
     """M24-ET2P2-07. Quantity: refusal code, freeze record. With a temporary results directory and an owner
     decision naming E-T2 in a temporary copy: PASS iff --run without a freeze record is refused, the freeze writes
-    the hashes of both frozen texts and every source, and a source whose hash differs from the record is refused."""
+    the hashes of all three frozen texts and every source, and a source whose hash differs from the record is refused.
+    D-1 (round 16): the decision authorises only if it also names the freeze record's SHA-256."""
     repo = tmp_path / "repo"
     (repo / "docs" / "governance").mkdir(parents=True)
-    (repo / "docs" / "governance" / "OWNER_DECISIONS.md").write_text(
-        "| OWNER-099 | test row: E-T2 run authorised | test | in force |\n", encoding="utf-8")
+    owner = repo / "docs" / "governance" / "OWNER_DECISIONS.md"
+    owner.write_text("| OWNER-099 | test row: E-T2 run authorised | test | in force |\n", encoding="utf-8")
     monkeypatch.setattr(P, "OUT_DIR", tmp_path / "e_t2")
 
     def never(*a, **k):                     # a bypassed check must fail here, before any registered number is drawn
         raise AssertionError("the run reached the drawing step")
 
     monkeypatch.setattr(P, "_stage", never)
-    P.check_authorisation("OWNER-099", repo)
+    with pytest.raises(P.H.Refusal) as e:   # names E-T2, but there is no freeze record to name
+        P.check_authorisation("OWNER-099", repo)
+    assert e.value.code == "NOT_AUTHORISED"
+    real_check = P.check_authorisation
     monkeypatch.setattr(P, "check_authorisation", lambda ref, repo=REPO: None)
     with pytest.raises(P.H.Refusal) as e:
         P.run(mode="run", authorisation="OWNER-099", git=CLEAN)
@@ -223,6 +227,14 @@ def test_m24_et2p2_07_the_run_needs_a_matching_freeze_record(tmp_path, monkeypat
     assert rec["registration_sections_1_12_sha256_lf"] == P.REGISTRATION_SHA256
     assert "scripts/m2_4/e_t2_p2.py" in rec["sources_sha256_lf"] and "scripts/m2_4/binding_evaluation.py" in \
         rec["sources_sha256_lf"] and rec["revision_p2_sections_1_9_sha256_lf"] == P.revision_sha256()
+    assert rec["revision_d1_sections_1_6_sha256_lf"] == P.revision_d1_sha256()
+    with pytest.raises(P.H.Refusal) as e:   # still names E-T2 only
+        real_check("OWNER-099", repo)
+    assert e.value.code == "NOT_AUTHORISED"
+    sha = P.H.lf_sha256(tmp_path / "e_t2" / P.FREEZE_FILE)
+    owner.write_text(f"| OWNER-099 | test row: E-T2 run authorised, freeze record {sha} | test | in force |\n",
+                     encoding="utf-8")
+    real_check("OWNER-099", repo)           # names E-T2 and this freeze record: accepted
     changed = json.loads((tmp_path / "e_t2" / P.FREEZE_FILE).read_text(encoding="utf-8"))
     changed["sources_sha256_lf"]["scripts/m2_4/e_t2_p2.py"] = "0" * 64
     (tmp_path / "e_t2" / P.FREEZE_FILE).write_text(json.dumps(changed), encoding="utf-8")

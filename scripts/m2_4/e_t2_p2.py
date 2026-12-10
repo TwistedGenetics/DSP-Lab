@@ -3,15 +3,17 @@ AC-RS-7, which stays UNEVALUATED with "count <= 9 of 2000" unchanged.
 
 Registered by docs/M2_4_TRUSTED_GATE_TAIL_CALIBRATION_E_T2.md sections 1-12 (frozen, SHA-256 after CRLF -> LF
 d3f4e580...), as revised BEFORE any E-T2 random number by docs/M2_4_E_T2_PREREGISTRATION_P2.md sections 1-9 (reviewer
-decision C9, round 16: package P2 = (24, 52) + per-family cap 18 + per-family band L3x). Nothing here may change a
-root, size, band or rule; a change is a new registration with new roots.
+decision C9, round 16: package P2 = (24, 52) + per-family cap 18 + per-family band L3x), with the stage roots replaced
+after deviation D-1 by docs/M2_4_E_T2_D1_ROOT_REPLACEMENT.md sections 1-6 (reviewer direction R-D1, round 16 CP2; the
+two round-13 roots are retired and refused in every mode). Nothing here may change a root, size, band or rule; a
+change is a new registration with new roots.
 
 Modes
-  --freeze                          write results/m2.4/e_t2/freeze_record.json ONCE on a clean committed tree (hashes
+  --freeze                          write results/m2.4/e_t2_d1/freeze_record.json ONCE on a clean committed tree (hashes
                                     of both frozen texts, this script and every source it runs); commit that record
   --run --authorisation OWNER-NNN   THE run: clean tree, freeze record matching every hash, the owner's decision
-                                    OWNER-NNN in docs/governance/OWNER_DECISIONS.md naming E-T2. Writes
-                                    results/m2.4/e_t2/. An interrupted run is resumed by the same command on the same
+                                    OWNER-NNN in docs/governance/OWNER_DECISIONS.md naming E-T2 and the SHA-256 of
+                                    that freeze record (after the reviewer verified it). Writes results/m2.4/e_t2_d1/. An interrupted run is resumed by the same command on the same
                                     tree (checkpoints per stage and family; fixed streams, so the result equals an
                                     uninterrupted one); a finished run is refused
   --rehearsal --label TEXT --n1 N --n2 N --out-dir DIR
@@ -29,6 +31,7 @@ import importlib.util
 import io
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -50,10 +53,20 @@ REGISTRATION = "docs/M2_4_TRUSTED_GATE_TAIL_CALIBRATION_E_T2.md"
 REGISTRATION_SHA256 = "d3f4e5802c202c095fc34a151be31a3140f8fe7c37d09f10828f205b58daa158"
 REVISION = "docs/M2_4_E_T2_PREREGISTRATION_P2.md"
 REVISION_START, REVISION_END = b"\n## 1. ", b"\n## 10. "            # at the start of a line
-STAGE_LABELS = {
+REVISION_D1 = "docs/M2_4_E_T2_D1_ROOT_REPLACEMENT.md"
+REVISION_D1_START, REVISION_D1_END = b"\n## 1. ", b"\n## 7. "
+STAGE_LABELS = {   # D-1 replacement (REVISION_D1 s4); computed by scripts/m2_4/e_t2_d1_roots.py at 10ba87d
+    1: "DSP-LAB M2.4 round 16 E-T2 P2 tail calibration stage 1, D-1 replacement (exploratory; never evidence for "
+       "AC-RS-7)",
+    2: "DSP-LAB M2.4 round 16 E-T2 P2 tail calibration stage 2, D-1 replacement (exploratory; never evidence for "
+       "AC-RS-7)"}
+STAGE_ROOTS = {1: 909210084152639390, 2: 6826032830462266669}
+# Retired after D-1 (REVISION_D1 s2): the round-13 registered roots. Never drawn again, in any mode.
+RETIRED_LABELS = {
     1: "DSP-LAB M2.4 round 13 E-T2 tail calibration stage 1 (exploratory; never evidence for AC-RS-7)",
     2: "DSP-LAB M2.4 round 13 E-T2 tail calibration stage 2 (exploratory; never evidence for AC-RS-7)"}
-STAGE_ROOTS = {1: 583969405450107196, 2: 1733417345344713010}
+RETIRED_ROOTS = frozenset({583969405450107196, 1733417345344713010})
+PROTECT_ENV = "DSP_LAB_PROTECT_EXPERIMENT_STREAMS"
 TEST_LABEL = "DSP-LAB M2.4 round 13 E-T2 harness tests (throwaway; never evidence)"
 TEST_ROOT = 1511315349492644234
 N_PER_FAMILY = {1: 2000, 2: 4000}
@@ -72,7 +85,8 @@ H1_BAND, H2_BAND, H3_MAX = (147, 257), (5, 41), 16
 CAP_REJECT_AT = 18
 L3X_BAND = {f: ((484, 660) if f in FAMILIES[:3] else (483, 660)) for f in FAMILIES}
 NEAR = 1e-12                       # s11: p-values within this relative distance of a threshold are counted
-OUT_DIR = REPO / "results" / "m2.4" / "e_t2"
+OUT_DIR = REPO / "results" / "m2.4" / "e_t2_d1"
+SUPERSEDED_FREEZE = REPO / "results" / "m2.4" / "e_t2" / "freeze_record.json"     # D-1: kept byte-identical
 FREEZE_FILE = "freeze_record.json"
 EXTRA_SOURCES = ("scripts/m2_4/e_t2_p2.py",)
 
@@ -93,12 +107,35 @@ def revision_sha256(repo: Path = REPO) -> str:
     return hashlib.sha256(text[text.index(REVISION_START) + 1:text.index(REVISION_END) + 1]).hexdigest()
 
 
+def revision_d1_sha256(repo: Path = REPO) -> str:
+    """The frozen part of the D-1 root replacement: from its section 1 up to (not including) its section 7."""
+    text = (Path(repo) / REVISION_D1).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(text[text.index(REVISION_D1_START) + 1:text.index(REVISION_D1_END) + 1]).hexdigest()
+
+
 def frozen_hashes(repo: Path = REPO) -> dict[str, Any]:
     src = dict(H.source_hashes(repo))
     src.update({s: H.lf_sha256(Path(repo) / s) for s in EXTRA_SOURCES})
     return {"registration_sections_1_12_sha256_lf": registration_sha256(repo),
-            "revision_p2_sections_1_9_sha256_lf": revision_sha256(repo), "sources_sha256_lf": src,
+            "revision_p2_sections_1_9_sha256_lf": revision_sha256(repo),
+            "revision_d1_sections_1_6_sha256_lf": revision_d1_sha256(repo), "sources_sha256_lf": src,
             "configuration": H.CFG}
+
+
+def protected_roots() -> frozenset[int]:
+    """Roots no test, rehearsal or mutant may draw: the registered stage roots, the retired ones and the harness's
+    reserved roots."""
+    return frozenset(STAGE_ROOTS.values()) | RETIRED_ROOTS | frozenset(H.RESERVED_ROOTS)
+
+
+def assert_drawable(root: int, mode: str) -> None:
+    """Called immediately before a stream is built (REVISION_D1 s5). Retired roots: never. Protected roots: only in
+    the registered run, never while pytest is loaded or the protection variable is set, whatever else was bypassed."""
+    r = int(root)
+    if r in RETIRED_ROOTS:
+        raise H.Refusal("RETIRED_ROOT", f"root {r} was retired after deviation D-1")
+    if r in protected_roots() and (mode != "run" or "pytest" in sys.modules or os.environ.get(PROTECT_ENV)):
+        raise H.Refusal("PROTECTED_STREAM", f"root {r} is registered or reserved; not drawn under test or rehearsal")
 
 
 # ------------------------------------------------------------------------------------------------- one capture
@@ -286,7 +323,8 @@ def _write_bytes_once(path: Path, data: bytes) -> str:
 
 
 def _stage(stage: int, root: int, n: int, fxs: dict[str, Any], out_dir: Path, header: dict[str, Any],
-           progress: Callable[[str], None] | None, interrupt_after: int | None) -> list[dict[str, Any]]:
+           progress: Callable[[str], None] | None, interrupt_after: int | None,
+           mode: str = "rehearsal") -> list[dict[str, Any]]:
     """One stage, family by family, resuming from completed checkpoints (s5.5 step 5)."""
     ck = out_dir / "checkpoints"
     res = []
@@ -307,6 +345,7 @@ def _stage(stage: int, root: int, n: int, fxs: dict[str, Any], out_dir: Path, he
         if interrupt_after is not None and f >= interrupt_after:
             raise Interrupted(f"test hook: interrupted before stage {stage} family {f}")
         man: list[str] = []
+        assert_drawable(root, mode)
         r = run_family(fx, H.streams(root, len(fxs), f, n), hann=(stage == 1 and name in HANN_FAMILIES),
                        manifest=man)
         arrays = {f"{base.name}_q.npy": _npy(r["q"]), f"{base.name}_manifest.txt": ("\n".join(man) + "\n").encode()}
@@ -322,10 +361,16 @@ def _stage(stage: int, root: int, n: int, fxs: dict[str, Any], out_dir: Path, he
 
 
 def check_authorisation(ref: str, repo: Path = REPO) -> None:
+    """The owner's decision must name E-T2 and the SHA-256 (CRLF -> LF) of the freeze record in OUT_DIR, i.e. the one
+    the reviewer verified (OWNER-031 P5a; REVISION_D1 s5). A decision naming E-T2 alone authorises nothing."""
     text = (Path(repo) / "docs" / "governance" / "OWNER_DECISIONS.md").read_text(encoding="utf-8")
     row = [ln for ln in text.splitlines() if ln.startswith(f"| {ref} |")]
     if not re.fullmatch(r"OWNER-\d{3}", ref or "") or not row or "E-T2" not in row[0]:
         raise H.Refusal("NOT_AUTHORISED", f"no owner decision {ref!r} naming E-T2 in OWNER_DECISIONS.md (P5)")
+    fz = Path(OUT_DIR) / FREEZE_FILE
+    if not fz.exists() or H.lf_sha256(fz) not in row[0]:
+        raise H.Refusal("NOT_AUTHORISED", f"owner decision {ref!r} does not name the SHA-256 of {fz.name} in "
+                                          f"{Path(OUT_DIR).name}/ (the reviewer-verified freeze record)")
 
 
 def freeze(*, out_dir: Path = OUT_DIR, repo: Path = REPO, git: Callable[[], dict] | None = None) -> dict[str, Any]:
@@ -336,6 +381,11 @@ def freeze(*, out_dir: Path = OUT_DIR, repo: Path = REPO, git: Callable[[], dict
         raise H.Refusal("FREEZE_MISMATCH", "sections 1-12 of the registration differ from their frozen hash")
     rec = {"experiment": "E-T2, package P2 (exploratory; never evidence for AC-RS-7)", "freeze_commit": state["commit"],
            **frozen_hashes(repo), "stage_roots": {str(k): v for k, v in STAGE_ROOTS.items()},
+           "retired_roots": sorted(RETIRED_ROOTS),
+           "supersedes": {"freeze_record": "results/m2.4/e_t2/freeze_record.json",
+                          "sha256": hashlib.sha256(SUPERSEDED_FREEZE.read_bytes()).hexdigest(),
+                          "reason": "deviation D-1 (registered stage-1 streams drawn by a test mutant; output deleted "
+                                    "unread); roots retired by reviewer direction R-D1"},
            "environment_at_freeze": H.environment(),
            "note": "commit this record; --run refuses any file whose hash differs from it"}
     H._write_once(Path(out_dir) / FREEZE_FILE, H._dump(rec))
@@ -370,8 +420,12 @@ def run(*, mode: str, out_dir: Path | None = None, label: str | None = None, n1:
         out_dir = Path(out_dir)
         if out_dir.resolve() == OUT_DIR.resolve() or label in STAGE_LABELS.values():
             raise H.Refusal("REGISTERED_PARAMETERS", "a rehearsal never uses the registered labels or directory")
+        if label in RETIRED_LABELS.values():
+            raise H.Refusal("RETIRED_ROOT", "a rehearsal never uses a retired label")
         roots = {1: H.root(label), 2: H.root(f"{label} stage 2")}           # the test label's stage 1 is s4.3's
         H.check_roots({f"stage {s}": r for s, r in roots.items()}, binding=False)
+        if set(roots.values()) & RETIRED_ROOTS:
+            raise H.Refusal("RETIRED_ROOT", "a root retired after deviation D-1")
         if set(roots.values()) & (set(STAGE_ROOTS.values()) | {TEST_ROOT}) and label != TEST_LABEL:
             raise H.Refusal("RESERVED_ROOT", "an E-T2 root")
         sizes = {1: int(n1), 2: int(n2)}
@@ -393,9 +447,9 @@ def run(*, mode: str, out_dir: Path | None = None, label: str | None = None, n1:
     with H.config.use(H.config.load(H.CFG)):
         fxs = H.negative_control_fixtures()
         stop = (lambda s: interrupt_after[1] if interrupt_after and interrupt_after[0] == s else None)
-        s1 = _stage(1, roots[1], sizes[1], fxs, out_dir, header, progress, stop(1))
+        s1 = _stage(1, roots[1], sizes[1], fxs, out_dir, header, progress, stop(1), mode)
         d1 = decide_stage1(s1)
-        s2 = _stage(2, roots[2], sizes[2], fxs, out_dir, header, progress, stop(2)) if d1["continue"] else None
+        s2 = _stage(2, roots[2], sizes[2], fxs, out_dir, header, progress, stop(2), mode) if d1["continue"] else None
         fixtures = {k: v.describe() for k, v in fxs.items()}
     decision = d1 if s2 is None else {**decide_final(s1, s2), "stage_1": d1}
     judged = mode == "run"

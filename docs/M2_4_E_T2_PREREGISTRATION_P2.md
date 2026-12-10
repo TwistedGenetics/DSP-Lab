@@ -224,3 +224,13 @@ before a registered number is drawn. The same mutant now fails in 3 s.
 registration s4.3 ("may be used for nothing else"). No information from them reached anyone, so the run would not
 be data-dependent. **The reviewer decides** whether the registered roots stay, or a new pair of roots is registered
 before the run (a one-line revision with a new freeze).
+
+### 10.4 Reviewer decision on D-1 and its remediation (round 16 checkpoint 2)
+
+- The reviewer (direction R-D1) retired the accidentally initiated registered streams and asked for independent
+  replacement roots, a revised freeze and stream protection, with the statistical design unchanged. This section 10.3
+  is the preserved deviation record.
+- Done in `docs/M2_4_E_T2_D1_ROOT_REPLACEMENT.md`: both round-13 stage roots retired; replacement roots
+  909210084152639390 and 6826032830462266669 by a non-selective procedure; three protection layers; the revised freeze
+  record is `results/m2.4/e_t2_d1/freeze_record.json`. The freeze record of 10.1 is kept byte-identical in place.
+  Sections 1-9 above are unchanged (their hash is in both freeze records).

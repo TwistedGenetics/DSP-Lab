@@ -45,9 +45,11 @@ Retired roots are never drawn again, for any purpose. The script refuses them in
 ## 4. Replacement labels and roots
 
 - Stage 1: "DSP-LAB M2.4 round 16 E-T2 P2 tail calibration stage 1, D-1 replacement (exploratory; never evidence for
-  AC-RS-7)" → root: *computed in the next commit by s3*.
+  AC-RS-7)" → **909210084152639390**;
 - Stage 2: "DSP-LAB M2.4 round 16 E-T2 P2 tail calibration stage 2, D-1 replacement (exploratory; never evidence for
-  AC-RS-7)" → root: *computed in the next commit by s3*.
+  AC-RS-7)" → **6826032830462266669**.
+- Computed once by `scripts/m2_4/e_t2_d1_roots.py` against the tree of the label commit `10ba87d`: no collision, so
+  no suffix was used. Neither root occurs in that tree, nor among the harness's spent, reserved, retired or test roots.
 
 From the commit that records them, the two replacement roots are reserved for E-T2 and may be used for nothing else;
 after the run they are spent.
