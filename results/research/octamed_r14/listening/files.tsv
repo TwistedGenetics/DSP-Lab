@@ -1,0 +1,11 @@
+file	excerpt	variant	gain_db	loudness_before	loudness_after	peak_after_dbfs	last_100ms_peak_dbfs	seconds	bytes	sha256
+E1_break_bass/1_A500.wav	E1_break_bass	1_A500	-2.2	-11.46	-13.66	-3.11	-240.0	6.64	1274924	63812082e1001c659f170dc24e16aaefa5191bb1587f7d4e4527b13a045613a0
+E1_break_bass/2_8CH_GRIT.wav	E1_break_bass	2_8CH_GRIT	-2.2	-11.46	-13.66	-3.11	-240.0	6.64	1274924	12694f6be26f3ff0068557d51b974124a1687eadc58eefe3032376adaedc1308
+E1_break_bass/3_OCTAMED_STD.wav	E1_break_bass	3_OCTAMED_STD	3.86	-17.52	-13.66	-2.13	-240.0	6.64	1274924	4b1173c13c07a202281fd98af248c4452c2f6f081b3592d94e5dfcee67024bea
+E1_break_bass/4_OCTAMED_HQ.wav	E1_break_bass	4_OCTAMED_HQ	3.86	-17.52	-13.66	-2.54	-90.3	6.64	1274924	376b5409c07f91852a863e0bf37e0af07de149eefd7e6e947f4ab4f4e234f742
+E2_sustained/1_A500.wav	E2_sustained	1_A500	-1.45	-12.21	-13.66	-2.36	-240.0	6.64	1274924	c8a78a56c15fff60e15924ceecaf7cd805c3daeb55c6ab65388274b839ac679f
+E2_sustained/2_8CH_GRIT.wav	E2_sustained	2_8CH_GRIT	-1.45	-12.2	-13.66	-2.37	-240.0	6.64	1274924	a5fd23c6fcb821ebc107f52233225f3d983437c7caa820ca93909d1d7efc3c7c
+E2_sustained/3_OCTAMED_STD.wav	E2_sustained	3_OCTAMED_STD	4.59	-18.25	-13.66	-1.0	-240.0	6.64	1274924	5742644c8a83729012d342c101dadf5c453f95c2e2370a18d3ee97d4547936f5
+E2_sustained/4_OCTAMED_HQ.wav	E2_sustained	4_OCTAMED_HQ	4.56	-18.22	-13.66	-1.01	-240.0	6.64	1274924	24afa1ee1efd25bd8d059b8964ff50b27e6b5e76a610efd4af173573bda42d70
+E3_volume_A_vs_B/A_shared_pair_volume.wav	E3_volume_A_vs_B	A_shared_pair_volume	4.59	-22.37	-17.78	-1.0	-240.0	6.64	1274924	4b1f831221e9e14802aac87cf1e21b74faf62a2aae72ebd1fbfa6643cedbb6ae
+E3_volume_A_vs_B/B_independent_track_volume.wav	E3_volume_A_vs_B	B_independent_track_volume	4.59	-20.1	-15.51	-3.79	-240.0	6.64	1274924	81d0ce4ffb78fc752d73fcc174744bc0b577a80ea24f8718ecfb7736fc0184af
