@@ -1,14 +1,16 @@
-# M2.2 bounded engineering acceptance record (prepared for owner approval)
+# M2.2 bounded engineering acceptance record
 
-**Status: PREPARED, NOT ACCEPTED.** Checkpoint 18 §1 recommends formal bounded engineering acceptance of baseline
-revision 2, subject to final manifest integrity verification and owner approval. The verification is complete (§3).
-**Acceptance takes effect only when the owner completes §6.** Until then:
-- the manifest stays `"status": "proposed"` with `"accepted_by": null`;
-- no tag exists.
+**Status: ACCEPTED (bounded engineering baseline), 2026-12-10.** The owner accepted revision 2 within its documented
+measurement restrictions (OWNER-031, P4; §6), after the reviewer's recommendation (checkpoint 18 §1, C13) and the final
+manifest integrity verification (§3). The immutable baseline record is
+[`M2_2_BASELINE.md`](M2_2_BASELINE.md). Still true after acceptance:
+- the manifest stays byte-identical (`"status": "proposed"`, `"accepted_by": null`, as it was hashed); acceptance is
+  recorded here and in `M2_2_BASELINE.md`, against its SHA-256;
+- no tag exists: `m2.2-baseline` at `24f0de9` is **proposed** for the owner to create (`M2_2_BASELINE.md` §4).
 
 The manifest itself is never edited. Acceptance is recorded here, against its SHA-256.
 
-## 1. What would be accepted
+## 1. What is accepted
 
 | Item | Value |
 |---|---|
@@ -103,14 +105,15 @@ Preserved as the direction requires:
 | Final manifest integrity verification | Claude | §3 (`fd2cc08`) |
 | Independent recommendation repeated: "M2.2 revision 2 as a bounded engineering baseline, subject to final integrity verification and owner acceptance" (C13, conditional) | ChatGPT | round 16 checkpoint 1 direction (`docs/governance/reviews/2026-12-10_21_…`, SHA-256 bfdd4d43…) |
 | Final integrity re-verification after C13 | Claude | §3, round 16 (`697f0da`) |
-| **Owner approval** | **owner** (decision P4 of `DECISION_SHEET_R16_OWNER.md`) | §6 |
+| **Owner acceptance, bounded** (2026-12-10) | **owner** (P4; OWNER-031) | §6 |
+| Immutable baseline record and proposed tag prepared | Claude | `M2_2_BASELINE.md` |
 
 ## 6. Owner decision (to be completed by the owner)
 
 | Field | Entry |
 |---|---|
-| Decision | ☐ Accept as bounded engineering baseline ☐ Do not accept ☐ Accept with conditions: … |
-| Conditions or notes | |
-| Owner | |
-| Date (UTC) | |
-| Tag `m2.2-baseline` at `24f0de9` | ☐ create (owner) ☐ do not create |
+| Decision | ☒ Accept as bounded engineering baseline, within its documented measurement restrictions |
+| Conditions or notes | Restrictions retained (reviewer R-M22): minimum validated upper frequency 2.5 kHz; strict expected failure F-M2.2-C1; existing evidence integrity requirements (I-1 to I-11); rejection of unsupported UNGATED results. No unrelated development change is merged into the baseline |
+| Owner | Twisted Genetics (OWNER-031, P4; round 16 CP2 direction `reviews/2026-12-10_22_…`, SHA-256 `d10de40b…`; transcribed by Claude) |
+| Date (UTC) | 2026-12-10 |
+| Tag `m2.2-baseline` at `24f0de9` | prepared, **not created**: proposed for the owner (`M2_2_BASELINE.md` §4) |

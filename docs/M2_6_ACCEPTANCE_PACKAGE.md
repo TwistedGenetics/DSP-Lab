@@ -158,11 +158,14 @@ experiment; changing any earlier result, including the failed E6-T.
 > `results/research/m2_6/acceptance/round13_acceptance_check.json`), with the limits of sections 1 and 5, no
 > production integration, and E6-T kept as failed, is:
 >
-> **Decision:** ______________________ (accept / do not accept / accept with conditions)
+> **Decision:** **accept with conditions** — R-1 as a bounded reference-only library
 >
-> **Conditions or notes:** ______________________ **Owner:** ______________ **Date (UTC):** ______________
+> **Conditions or notes:** within the limits of sections 1 and 5 and section 10; noise-colour declarations and their
+> production gates withheld; ν ≥ 50 and the coverage tolerances never production gates; every limitation, unsupported
+> population and failed experiment (E6-T) kept. **Owner:** Twisted Genetics (OWNER-031, P4) **Date (UTC):** 2026-12-10
 
-A decision given in the chat has the same effect; the integration authority transcribes it.
+A decision given in the chat has the same effect; the integration authority transcribes it. *Transcribed by Claude
+from OWNER-031 (P4), round 16 checkpoint 2 direction, `reviews/2026-12-10_22_…` (SHA-256 `d10de40b…`).*
 
 ## 10. Round 16: reviewer decision C11 and the final acceptance entry
 
@@ -186,3 +189,18 @@ A decision given in the chat has the same effect; the integration authority tran
     reviewer confirms them row by row.
   - The CQ-30 colour declaration is the owner's (P4).
   - A gate use of CQ-32 needs a preregistered Satterthwaite-ν experiment first. None is proposed.
+
+## 11. Round 16 checkpoint 2: owner acceptance (closure record)
+
+- **Status: ACCEPTED (bounded, reference-only)** by the owner on 2026-12-10, OWNER-031 P4, as transcribed in section 9.
+  The reviewer's recommendation (C11) and the round 16 re-verification (section 10, `28b5573`) precede it. This is
+  the acceptance of a laboratory reference library. It is not a production measurement gate, a release or a
+  certification.
+- **Unchanged by acceptance:** the 48 deliverables (round 13 SHA-256), the eight test files, E6-T FAIL, LIM-101 and
+  LIM-104 open, no wiring into `analysis/`, `runner/line_gate.py` or any lab verdict (A5).
+- **Withheld by the owner:** every device-class noise-colour declaration (CQ-30) and every production gate that would
+  depend on one. Without a declaration the gate keeps withholding LP results (LIM-101).
+- **Never production gates (reviewer R-M26):** ν ≥ 50 (CQ-32) and the coverage tolerances, including the LP
+  calibration ratio 0.95 ± 0.005 (CQ-30) and the E6 coverage bands.
+- **CQ-25 to CQ-34:** reviewed against these restrictions in `M2_6_CQ_REVIEW_R16.md`. Its unresolved statistical
+  questions go to the reviewer one by one.
