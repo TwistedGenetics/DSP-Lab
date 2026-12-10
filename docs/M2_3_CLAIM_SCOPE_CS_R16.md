@@ -73,3 +73,13 @@ the new code.
 - These stay open (package s4): calibration of the residual check, a coloured-noise population, and window choice
   and N > 4096. No calibration was launched.
 - macOS and Windows have not been run. They go into the next consolidated CI run.
+
+## Round 16 checkpoint 3: principles S7–S9 approved (reviewer, CP2 direction s4)
+
+- **S7** (a multi-condition line counts in no aggregate, listed with its reason) and **S9** (M2.1's vocabulary kept;
+  claim terms only inside this opt-in contract and version) were already implemented as submitted.
+- **S8 gap found and fixed (F-R16-5, verified).** The report text printed "nothing counted" for an empty aggregate,
+  but `aggregate_for_verdict` returned the stored 0.0, so a threshold verdict on an empty aggregate would have passed.
+  It now raises `NO_QUALIFYING_MEASUREMENTS`, so such a case is ERROR, never PASS; the stored fields are unchanged
+  (M23-CS-R16-07 still holds). Regression test M23-CS-R16-09; with the check removed it fails. No lab case calls the
+  reader, so revision 1's 198 verdicts cannot change (CS-8; confirmed by the checkpoint 3 lab run).

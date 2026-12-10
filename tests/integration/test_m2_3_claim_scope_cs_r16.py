@@ -274,3 +274,24 @@ def test_m23_cs_r16_08_the_claim_scope_is_opt_in_and_changes_nothing_else(monkey
     with pytest.raises(MeasurementError) as e:
         _census(reference=True)
     assert e.value.code == "CLAIM_SCOPE_RECORD_MISMATCH"
+
+
+def test_m23_cs_r16_09_an_empty_aggregate_is_never_a_pass(nla008):
+    """M23-CS-R16-09 (reviewer principle S8, round 16 CP2). LAB-NLA-008 r0's unconditional aggregate counts no line
+    (its stored powers are 0, M23-CS-R16-07). PASS iff ``aggregate_for_verdict`` refuses every quantity of it with
+    MeasurementError NO_QUALIFYING_MEASUREMENTS instead of returning 0; a case whose verdict reads it (alias power at
+    most 0) is ERROR, never PASS; and a non-empty aggregate still returns its value."""
+    r0, r1 = nla008
+    for q in ("identified_alias_power", "intended_power", "identified_image_power", "alias_to_signal_db"):
+        with pytest.raises(MeasurementError) as e:
+            CS.aggregate_for_verdict(r0, q)
+        assert e.value.code == "NO_QUALIFYING_MEASUREMENTS", q
+
+    def on_empty():
+        value = CS.aggregate_for_verdict(r0, "identified_alias_power")
+        return F.CaseBody({}, [C21.exact("identified alias power", value, 0.0)])
+
+    out = F.run_case(F.CaseSpec("TEST-S8", "empty aggregate", "test", "analytic", (), "test", on_empty,
+                                config=next(s.config for s in F.REGISTRY if s.case_id == "LAB-NLA-008")))
+    assert out["verdict"] == "ERROR" and out["error"]["code"] == "NO_QUALIFYING_MEASUREMENTS"
+    assert CS.aggregate_for_verdict(r1, "intended_power") == r1["aggregates"]["intended_power"] > 0

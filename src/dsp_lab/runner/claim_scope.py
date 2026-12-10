@@ -13,7 +13,9 @@ whose source and outputs are unchanged) and replaces revision 2.1's aggregation 
     conditional lines (CS-4, CS-5; ``line_scope.classify(claim_scope=True)``);
   * ``claim_scope_text`` prints every aggregate with its condition beside it (CS-3);
   * ``aggregate_for_verdict`` is the only reader for a verdict: a conditional aggregate needs the case to declare
-    its condition, otherwise MeasurementError, so the case is ERROR (CS-6).
+    its condition, otherwise MeasurementError, so the case is ERROR (CS-6); and a quantity whose aggregate counts
+    no qualifying line is MeasurementError NO_QUALIFYING_MEASUREMENTS, never a value of 0 that a threshold could
+    pass (reviewer principle S8, round 16 CP2; the stored aggregate fields are unchanged).
 The analysis and the gate are evaluated a second time here to reach the line measurement (the frozen entry point
 does not return it); the two gate records are compared and must be identical, otherwise MeasurementError.
 Revision 1 stays the default everywhere (CS-8).
@@ -178,7 +180,21 @@ def aggregate_for_verdict(res: dict[str, Any], quantity: str, *, condition: str 
         raise MeasurementError("CONDITION_NOT_DECLARED", f"the aggregate {quantity!r} {CONDITION_TEXT[condition]} "
                                "is used by a verdict, but the case does not declare that condition")
     agg = res["aggregates"] if condition == UNCONDITIONAL else res["conditional_aggregates"][condition]
+    counted = lines_counted(agg)
+    if counted.get(quantity, 1) == 0 or agg.get(quantity) is None:
+        raise MeasurementError("NO_QUALIFYING_MEASUREMENTS",
+                               f"the aggregate {quantity!r} {CONDITION_TEXT[condition]} contains no qualifying "
+                               "measurement: not a pass and not zero (S8)")
     return agg[quantity]
+
+
+def lines_counted(agg: dict[str, Any]) -> dict[str, int]:
+    """How many counted lines each aggregate quantity rests on (a ratio rests on the smaller of its two sums)."""
+    c = {q: sum(e["quantity"] == q for e in agg["lines"])
+         for q in ("identified_alias_power", "intended_power", "identified_image_power")}
+    c["alias_to_signal_db"] = min(c["identified_alias_power"], c["intended_power"])
+    c["image_to_signal_db"] = min(c["identified_image_power"], c["intended_power"])
+    return c
 
 
 def claim_scope_text(res: dict[str, Any]) -> list[str]:
@@ -193,8 +209,7 @@ def claim_scope_text(res: dict[str, Any]) -> list[str]:
         lab = agg["line_labels"]
         scope = (f"{agg['scope']}: {lab[LS.MODEL_RESOLVED]} model_resolved, {lab[LS.CELL]} cell, "
                  f"{lab[LS.CONDITIONAL]} conditional lines")
-        counted = {q: sum(e["quantity"] == q for e in agg["lines"]) for q, _ in names}
-        counted["alias_to_signal_db"] = min(counted["identified_alias_power"], counted["intended_power"])
+        counted = lines_counted(agg)
         for key, name in names:
             v = agg[key]
             shown = ("n/a" if v is None else format(v, ".6g")) if counted[key] else \
