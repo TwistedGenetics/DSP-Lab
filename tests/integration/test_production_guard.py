@@ -274,3 +274,43 @@ def test_no_background_processes_or_threads_remain(clean_home):
     written = {p.relative_to(clean_home).parts[:3] for p in clean_home.rglob("*") if p.is_file()}
     assert written <= {(".config", "twisted-genetics", "dsp-lab")}
 
+
+
+@pytest.mark.parametrize("how", ["interrupt", "terminate"])
+def test_cancelling_the_guard_stops_its_workload_first(clean_home, tmp_path, how):
+    """LAB-MPM-014 (round 16 CP2 s5): the guard running a workload is cancelled by the owner (POSIX: SIGINT as from
+    Ctrl+C, or SIGTERM; Windows: CTRL_BREAK_EVENT to the guard's own process group). PASS iff the guard exits 130,
+    the workload and the process it started are dead (the workload never outlives its guard), the request is kept
+    in the queue as interrupted, and the permission is revoked (status 77)."""
+    guard = ROOT / "scripts" / "local" / "production_guard.py"
+    env = dict(os.environ)
+    assert subprocess.run([sys.executable, str(guard), "permit"], env=env, capture_output=True).returncode == 0
+    pids = tmp_path / "pids.txt"
+    work = (f"import os, subprocess, sys, time; c = subprocess.Popen([sys.executable, '-c', 'import time; "
+            f"time.sleep(120)']); open({str(pids)!r}, 'w').write(f'{{os.getpid()}} {{c.pid}}'); time.sleep(120)")
+    kw = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {}
+    g = subprocess.Popen([sys.executable, str(guard), "run", "--poll-s", "0.5", "--", sys.executable, "-c", work],
+                         env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, **kw)
+    try:
+        deadline = time.monotonic() + 60
+        while time.monotonic() < deadline and not (pids.exists() and len(pids.read_text().split()) == 2):
+            time.sleep(0.2)
+        assert pids.exists(), g.communicate(timeout=30)
+        time.sleep(0.5)
+        if os.name == "nt":
+            g.send_signal(__import__("signal").CTRL_BREAK_EVENT)
+        else:
+            import signal as _s
+            g.send_signal(_s.SIGINT if how == "interrupt" else _s.SIGTERM)
+        out, err = g.communicate(timeout=60)
+    finally:
+        if g.poll() is None:
+            g.kill()
+    assert g.returncode == PG.EX_CANCELLED, (g.returncode, err[-600:])
+    work_pid, child_pid = (int(x) for x in pids.read_text().split())
+    deadline = time.monotonic() + 15
+    while time.monotonic() < deadline and (_alive(work_pid) or _alive(child_pid)):
+        time.sleep(0.2)
+    assert not _alive(work_pid) and not _alive(child_pid), "the workload outlived its guard"
+    assert any(q["status"] == "interrupted" for q in PG.list_queue())
+    assert PG.permission()[0] is False

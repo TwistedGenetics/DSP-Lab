@@ -25,13 +25,16 @@ running music application is supplementary:
                       machine with no record, a workload is refused (exit 77) until the owner runs `permit`
   safe stopping       SIGTERM to the workload's process group (Windows: CTRL_BREAK_EVENT) with a grace period, then
                       SIGKILL (Windows: taskkill /T /F); the stop is recorded and revokes the permission
+  owner cancel        Ctrl+C, or SIGTERM / SIGHUP (Windows: CTRL_BREAK) sent to the guard, stops the workload the same
+                      way before the guard exits (130); the workload never outlives its guard (round 16 CP2 s5)
   requests kept       a refused or interrupted request is preserved in the queue (command, directory, commit); `queue`
                       lists it, `requeue ID` runs it again under the guard after permission, `drop ID` removes it
   protected paths     a command naming a path inside an audio plug-in, driver or application location is refused
                       (exit 73): DSP-Lab never writes to Ableton, Core Audio, interface drivers or production plug-ins
   no background work  no daemon, no service, no runner: the guard runs only while it wraps a workload
 State: ~/.config/twisted-genetics/dsp-lab/ (state.json, events.jsonl, queue/). Exit codes: 0 or the workload's own
-code; 73 protected path; 75 production mode (refused or stopped); 77 awaiting the owner's permission.
+code; 73 protected path; 75 production mode (refused or stopped); 77 awaiting the owner's permission; 130 cancelled
+by the owner.
 
   python scripts/local/production_guard.py status            exit 0 clear and permitted, 75 active, 77 not permitted
   python scripts/local/production_guard.py enter [--reason TEXT] | leave | permit [--note TEXT]
@@ -56,6 +59,8 @@ from typing import Any, Callable
 EX_PRODUCTION = 75   # EX_TEMPFAIL: refused or stopped because production mode is active; try again later
 EX_NOPERM = 77       # EX_NOPERM: the owner has not permitted local computing since the last mode change or stop
 EX_PROTECTED = 73    # EX_CANTCREAT: the command names a protected audio location
+EX_CANCELLED = 130   # the owner cancelled the guard (Ctrl+C, or SIGTERM / SIGHUP / CTRL_BREAK to the guard): the
+                     # workload and its processes are stopped first; the stop revokes the permission
 STOP_GRACE_S = 10.0
 TRUE = {"1", "true", "yes", "on"}
 ENV_VARS = ("DSPLAB_MUSIC_PRODUCTION_MODE", "MUSIC_PRODUCTION_MODE")
@@ -436,6 +441,34 @@ def _kill_tree(p: subprocess.Popen, grace_s: float = STOP_GRACE_S) -> None:
         pass
 
 
+def _wait_interruptibly(p: subprocess.Popen, capture: bool) -> str | None:
+    """Wait in short slices, so Ctrl+C and stop signals reach the guard while its workload runs (an untimed wait is
+    not interruptible on Windows)."""
+    while True:
+        try:
+            if capture:
+                return p.communicate(timeout=0.5)[0]
+            p.wait(timeout=0.5)
+            return None
+        except subprocess.TimeoutExpired:
+            continue
+
+
+def _raise_interrupt(signum, frame) -> None:                                # noqa: ARG001
+    raise KeyboardInterrupt(f"signal {signum}")
+
+
+def install_cancel_handlers() -> None:
+    """SIGTERM and SIGHUP (POSIX) or SIGBREAK (Windows) to the guard cancel like Ctrl+C."""
+    for name in ("SIGTERM", "SIGHUP", "SIGBREAK"):
+        s = getattr(signal, name, None)
+        if s is not None:
+            try:
+                signal.signal(s, _raise_interrupt)
+            except (ValueError, OSError):           # not the main thread, or not supported here
+                pass
+
+
 def run_guarded(cmd: list[str], *, env: dict | None = None, cwd: str | None = None, poll_s: float = POLL_S,
                 capture: bool = False, check: Callable[[], Status] = status, require_permission: bool = True,
                 record: bool = True, grace_s: float = STOP_GRACE_S,
@@ -493,7 +526,17 @@ def run_guarded(cmd: list[str], *, env: dict | None = None, cwd: str | None = No
 
     t = threading.Thread(target=watch, daemon=True)
     t.start()
-    out = p.communicate()[0] if capture else None
+    try:
+        out = _wait_interruptibly(p, capture)
+    except KeyboardInterrupt:
+        done.set()
+        _kill_tree(p, grace_s)
+        t.join(timeout=poll_s + 10)
+        why = "cancelled by the owner (Ctrl+C or a stop signal to the guard)"
+        if record:
+            _event("stopped", command=list(cmd), reasons=[why])
+        keep("interrupted", why)
+        return EX_CANCELLED, Status(active=False, reasons=[why], checked_utc=_now(), action="cancelled"), ""
     p.wait()
     done.set()
     t.join(timeout=poll_s + 10)
@@ -554,11 +597,13 @@ def main(argv=None) -> int:
             print(f"no queued request {a.id}", file=sys.stderr)
             return 1
         cmd, cwd = recs[0]["command"], recs[0]["cwd"]
+        install_cancel_handlers()
         code, st, _ = run_guarded(cmd, cwd=cwd, request_id=a.id)
     else:
         cmd = a.command[1:] if a.command[:1] == ["--"] else a.command
         if not cmd:
             ap.error("run needs a command after --")
+        install_cancel_handlers()
         code, st, _ = run_guarded(cmd)
     if st is not None:
         print(f"DSP-Lab guard: workload {st.action}; nothing from it is kept; the request is preserved in the queue. "
