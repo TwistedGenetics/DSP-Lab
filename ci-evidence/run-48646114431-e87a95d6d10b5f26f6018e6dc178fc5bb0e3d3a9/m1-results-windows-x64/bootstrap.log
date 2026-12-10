@@ -1,0 +1,129 @@
+**********************
+PowerShell transcript start
+Start time: 20261210205924
+Username: runnervm7itno\runneradmin
+RunAs User: runnervm7itno\runneradmin
+Configuration Name: 
+Machine: runnervm7itno (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\37ac6114-9f6d-424c-a402-4ac1fa8fd19a.ps1'
+Process ID: 2796
+PSVersion: 7.6.10
+PSEdition: Core
+GitCommitId: 7.6.10
+OS: Microsoft Windows 10.0.20348
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is bootstrap.log
++ & $Python -m venv .venv
++ & $py scripts\check_python.py
+Python 3.13.17 (reference patch release)
++ & $py -m pip install --require-hashes --only-binary=:all: --no-input -r requirements\dev.lock.txt
+Collecting numpy==2.5.3 (from -r D:\a\DSP-Lab\DSP-Lab\requirements\runtime.lock.txt (line 5))
+  Downloading numpy-2.5.3-cp313-cp313-win_amd64.whl (12.6 MB)
+     ---------------------------------------- 12.6/12.6 MB 95.1 MB/s  0:00:00
+Collecting scipy==1.18.1 (from -r D:\a\DSP-Lab\DSP-Lab\requirements\runtime.lock.txt (line 72))
+  Downloading scipy-1.18.1-cp313-cp313-win_amd64.whl (36.6 MB)
+     ---------------------------------------- 36.6/36.6 MB 109.7 MB/s  0:00:00
+Collecting pytest==9.1.1 (from -r requirements\dev.lock.txt (line 6))
+  Downloading pytest-9.1.1-py3-none-any.whl (386 kB)
+Collecting iniconfig==2.3.0 (from -r requirements\dev.lock.txt (line 9))
+  Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Collecting packaging==26.3 (from -r requirements\dev.lock.txt (line 12))
+  Downloading packaging-26.3-py3-none-any.whl (129 kB)
+Collecting pluggy==1.6.0 (from -r requirements\dev.lock.txt (line 15))
+  Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Collecting pygments==2.21.0 (from -r requirements\dev.lock.txt (line 18))
+  Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+     ---------------------------------------- 1.3/1.3 MB 48.0 MB/s  0:00:00
+Collecting colorama==0.4.6 (from -r requirements\dev.lock.txt (line 21))
+  Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Collecting jsonschema==4.26.0 (from -r requirements\dev.lock.txt (line 24))
+  Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Collecting jsonschema-specifications==2025.9.1 (from -r requirements\dev.lock.txt (line 27))
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Collecting referencing==0.37.0 (from -r requirements\dev.lock.txt (line 30))
+  Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Collecting rpds-py==2026.6.3 (from -r requirements\dev.lock.txt (line 33))
+  Downloading rpds_py-2026.6.3-cp313-cp313-win_amd64.whl (219 kB)
+Collecting attrs==26.1.0 (from -r requirements\dev.lock.txt (line 150))
+  Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Collecting setuptools==84.2.1 (from -r requirements\dev.lock.txt (line 153))
+  Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+     ---------------------------------------- 876.3/876.3 kB 32.2 MB/s  0:00:00
+Installing collected packages: setuptools, rpds-py, pygments, pluggy, packaging, numpy, iniconfig, colorama, attrs, scipy, referencing, pytest, jsonschema-specifications, jsonschema
+
+Successfully installed attrs-26.1.0 colorama-0.4.6 iniconfig-2.3.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 numpy-2.5.3 packaging-26.3 pluggy-1.6.0 pygments-2.21.0 pytest-9.1.1 referencing-0.37.0 rpds-py-2026.6.3 scipy-1.18.1 setuptools-84.2.1
++ & $py -m pip install --no-deps --no-build-isolation --no-input -e .
+Obtaining file:///D:/a/DSP-Lab/DSP-Lab
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: dsp-lab
+  Building editable for dsp-lab (pyproject.toml): started
+  Building editable for dsp-lab (pyproject.toml): finished with status 'done'
+  Created wheel for dsp-lab: filename=dsp_lab-0.3.0.dev1-0.editable-py3-none-any.whl size=5057 sha256=e0a27a2849896c76645518a8d350aa60d1a8c0d8267f34c7143f47e9ab468763
+  Stored in directory: C:\Users\runneradmin\AppData\Local\Temp\pip-ephem-wheel-cache-qnqxopgv\wheels\07\c4\62\daee220e281e80c14f9360b6122b537e96aae9182792f7ce14
+Successfully built dsp-lab
+Installing collected packages: dsp-lab
+Successfully installed dsp-lab-0.3.0.dev1
++ & $py -m pip check
+No broken requirements found.
++ & $py -m dsp_lab env
+{
+  "lab_version": "0.3.0.dev1",
+  "lab_revision": {
+    "commit": "e87a95d6d10b5f26f6018e6dc178fc5bb0e3d3a9",
+    "branch": "development/m2-advanced",
+    "working_tree": "clean"
+  },
+  "python": {
+    "version": "3.13.17",
+    "implementation": "CPython",
+    "executable_bits": 64,
+    "reference_version": "3.13.17",
+    "is_reference_version": true
+  },
+  "platform": {
+    "system": "Windows",
+    "release": "2022Server",
+    "machine": "AMD64",
+    "platform_tag": "win32-amd64"
+  },
+  "analyzer_methods": {
+    "aliasing.identify": 1,
+    "time.discontinuities": 1,
+    "distortion.harmonic-ls": 1,
+    "frequency.weighted-vp-sine-fit": 1,
+    "fundamental.harmonic-comb": 1,
+    "nonlinear.imd-products": 1,
+    "impulse.response": 3,
+    "latency.xcorr-phase-slope": 1,
+    "levels": 1,
+    "transfer.linearity-assessment": 2,
+    "spectrum.lines": 1,
+    "nonlinear.harmonic-lines": 1,
+    "resampling.converter": 1,
+    "resampling.trusted_detection": 1,
+    "impulse.secondary-paths": 3,
+    "spectrum": 1,
+    "nonlinear.static-curve": 1,
+    "transfer.h-estimate": 5,
+    "integrity": 1
+  },
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pip": "26.2.2",
+    "setuptools": "84.2.1"
+  },
+  "float64_eps": 2.220446049250313e-16
+}
+**********************
+PowerShell transcript end
+End time: 20261210205946
+**********************
