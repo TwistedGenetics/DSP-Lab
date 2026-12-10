@@ -1,0 +1,386 @@
+{
+ "content": "M2.6 acceptance package: read-only integrity and status checks (round 13)",
+ "git_head": "28b5573d60b41083b826dd4cf2bfd1573eb47859",
+ "tree_dirty": false,
+ "checks": {
+  "A1": {
+   "what": "every listed M2.6 deliverable exists (SHA-256 after CRLF -> LF recorded)",
+   "files": 48,
+   "missing": [],
+   "pass": true
+  },
+  "A2": {
+   "what": "the four pre-registered experiments carry the verdicts the plan reports",
+   "experiments": {
+    "E5-P": {
+     "file": "results/research/m2_6/round5_phase_coverage.json",
+     "verdict": {
+      "P1": true,
+      "P2": true,
+      "P3": true,
+      "P4": true,
+      "C1": true,
+      "C2": true,
+      "C3": true
+     },
+     "overall": "PASS",
+     "git_head": "74ab2bbf7c91f15e7090305d507337d33f2bae39",
+     "worktree_clean": true,
+     "script": "scripts/research/m2_6/round5_phase_coverage.py",
+     "script_sha256_recorded": "9653cae22119d8b177ed5c23a4fc3004620f90b12dd5827ad1abc3534ed05c65",
+     "script_sha256_now": "9653cae22119d8b177ed5c23a4fc3004620f90b12dd5827ad1abc3534ed05c65",
+     "wall_time_s": 375.808,
+     "status": "exploratory research; not binding evidence"
+    },
+    "E6-LP": {
+     "file": "results/research/m2_6/round6_local_probe_validation.json",
+     "verdict": {
+      "A1": true,
+      "A2": true,
+      "A3": true,
+      "A4": true
+     },
+     "overall": "PASS",
+     "git_head": "ae198dc0606b5a26df7a53ea5969dd56d2048f6c",
+     "worktree_clean": true,
+     "script": "scripts/research/m2_6/round6_local_probe_validation.py",
+     "script_sha256_recorded": "3a1db929f3a27e6db9479502fed94e7935e1c326b87f46d8a4fa58e029a35b92",
+     "script_sha256_now": "3a1db929f3a27e6db9479502fed94e7935e1c326b87f46d8a4fa58e029a35b92",
+     "wall_time_s": 21.508,
+     "status": "exploratory research; pre-registered in plan section 6.1 (commit d8cac93); single run"
+    },
+    "E6-T": {
+     "file": "results/research/m2_6/round6_phase_estimated_scale.json",
+     "verdict": {
+      "T1": true,
+      "T2": true,
+      "T3": true,
+      "T4": false
+     },
+     "overall": "FAIL",
+     "git_head": "b921a8dd384dee80477e9526635e0ddec1d35329",
+     "worktree_clean": true,
+     "script": "scripts/research/m2_6/round6_phase_estimated_scale.py",
+     "script_sha256_recorded": "07c30af95900b6ed579c506b53045caac86bceb902d87907827db3970e343254",
+     "script_sha256_now": "07c30af95900b6ed579c506b53045caac86bceb902d87907827db3970e343254",
+     "wall_time_s": 2.674,
+     "status": "exploratory research; pre-registered in plan section 6.2 (commit 26ae100); single run"
+    },
+    "E6-T2": {
+     "file": "results/research/m2_6/round7_phase_estimated_scale_grid.json",
+     "verdict": {
+      "U1": true,
+      "U2": true
+     },
+     "overall": "PASS",
+     "git_head": "0d26c314b8d62d9f365af42bcd5b78024421d7fa",
+     "worktree_clean": true,
+     "script": "scripts/research/m2_6/round7_phase_estimated_scale_grid.py",
+     "script_sha256_recorded": "7b14822f2f24c737c6fad07ca634d895f81c2c672aa8de0fed4c2278a38bc457",
+     "script_sha256_now": "7b14822f2f24c737c6fad07ca634d895f81c2c672aa8de0fed4c2278a38bc457",
+     "wall_time_s": 18.656,
+     "status": "exploratory research; pre-registered in plan section 7.1 (commit d7ae9f9); single run; E6-T (round 6) stays recorded as failed on T4"
+    }
+   },
+   "pass": true
+  },
+  "A3": {
+   "what": "every M2.6 seed root is recorded as spent (contracts or plan) and none is a reserved M2.5 binding root",
+   "roots_by_file": {
+    "frequency_crb.json": [
+     8688658170942165211
+    ],
+    "round2_estimator_efficiency.json": [
+     1309319215251134699
+    ],
+    "round3_dof.json": [
+     569177142998195345
+    ],
+    "round4_statistics.json": [
+     6720007954351585845
+    ],
+    "round5_phase_coverage.json": [
+     3236298130695892696
+    ],
+    "round6_local_probe_validation.json": [
+     2439252599816443446,
+     6243691988499733736
+    ],
+    "round6_phase_estimated_scale.json": [
+     5390672648421093896
+    ],
+    "round7_phase_estimated_scale_grid.json": [
+     4363811741964249049,
+     5095159411090736761
+    ]
+   },
+   "roots": 10,
+   "listed_in_contracts": 10,
+   "listed_in_plan_only": [],
+   "not_listed": [],
+   "reserved_m2_5_roots_compared": 12,
+   "clash_with_reserved": [],
+   "pass": true
+  },
+  "A4": {
+   "what": "C13 layer rules",
+   "violations": [],
+   "pass": true
+  },
+  "A5": {
+   "what": "reference-only status inside this repository",
+   "importers": {
+    "series": [
+     "src/dsp_lab/runner/cases_m2_3_stage_c.py",
+     "src/dsp_lab/runner/cases_m2_3_stage_d.py",
+     "src/dsp_lab/runner/oscillator_models.py"
+    ]
+   },
+   "proposal_functions_named_outside_reference": {},
+   "pass": true
+  }
+ },
+ "files": {
+  "scripts/research/m2_6/_common.py": {
+   "round": "round 1 (R21)",
+   "sha256_lf": "508ef5c7c74a4ec11fc32f570ddcfc906a3a32fadc3850a8a84630b9997cb662",
+   "bytes": 5131
+  },
+  "scripts/research/m2_6/fm_bessel_sidebands.py": {
+   "round": "round 1 (R21)",
+   "sha256_lf": "3dfaf6acbdd8a1c8443be03acec94df9dae833325e4e6623c78f9be9627c43f9",
+   "bytes": 15294
+  },
+  "scripts/research/m2_6/frequency_crb.py": {
+   "round": "round 1 (R21)",
+   "sha256_lf": "1de678b58a7abf57e28fd8dab8c34d0d3ba9231bf92f80e4bd2ced0a00cef6e5",
+   "bytes": 9380
+  },
+  "scripts/research/m2_6/phase_accumulator.py": {
+   "round": "round 1 (R21)",
+   "sha256_lf": "30d3d98400f3527093e00143f80a23a170463e0543bc46b9176d6f674fd14404",
+   "bytes": 13288
+  },
+  "scripts/research/m2_6/trivial_waveform_series.py": {
+   "round": "round 1 (R21)",
+   "sha256_lf": "f387d4f3b1d341b54ca982b44366ddcc4715468a362d8dc7f9d9646befa6db7a",
+   "bytes": 13490
+  },
+  "scripts/research/m2_6/wavetable_interpolation.py": {
+   "round": "round 1 (R21)",
+   "sha256_lf": "fb924834efa6614145ca600737eb6889a5fd7edb0c37baadfd95a795269fb4bd",
+   "bytes": 16537
+  },
+  "results/research/m2_6/fm_bessel_sidebands.json": {
+   "round": "round 1 (R21)",
+   "sha256_lf": "98e79eef67ce5964a5b7ec3fd5973cf0e6a434d2cc920af22618ca9f7464d936",
+   "bytes": 27963
+  },
+  "results/research/m2_6/frequency_crb.json": {
+   "round": "round 1 (R21)",
+   "sha256_lf": "b99df3d13168e14920cf1ae572eaf9d42fb7b616c799ed5b77e6bc0a62893f41",
+   "bytes": 6544
+  },
+  "results/research/m2_6/phase_accumulator.json": {
+   "round": "round 1 (R21)",
+   "sha256_lf": "ae6c2b68f5d29ba980cf724a5cfef30d2d44c07646f422a929085ccc0caf786e",
+   "bytes": 86975
+  },
+  "results/research/m2_6/trivial_waveform_series.json": {
+   "round": "round 1 (R21)",
+   "sha256_lf": "eab15c770089f6563c6a3c9104cb9413d0c6923aa65d4b4615017018dc24ded2",
+   "bytes": 21743
+  },
+  "results/research/m2_6/wavetable_interpolation.json": {
+   "round": "round 1 (R21)",
+   "sha256_lf": "3a15d792b945da6f155e0e92055169b31df7ed5600a27d8e5e5a731f4b7a4bd7",
+   "bytes": 14338
+  },
+  "src/dsp_lab/reference/series.py": {
+   "round": "round 2",
+   "sha256_lf": "04f359c93bfd61b1be5f4d0b65b1e9c6ded3e5865e45635e99b39a9870645af9",
+   "bytes": 63989
+  },
+  "tests/analytic/test_reference_series.py": {
+   "round": "round 2",
+   "sha256_lf": "544a976fe715f01f2ffec286aefbdb5687f4e668a6f15f7e36097a3625df92eb",
+   "bytes": 37815
+  },
+  "scripts/research/m2_6/round2_estimator_efficiency.py": {
+   "round": "round 2",
+   "sha256_lf": "d92fb1091d6e2b77f3c095c92a8f3fb9d87543e463001089b08181c1dfe88508",
+   "bytes": 21294
+  },
+  "results/research/m2_6/round2_estimator_efficiency.json": {
+   "round": "round 2",
+   "sha256_lf": "6a46f75baa3b09d402038f1f4cb512241cb1432a75eb8c8c6bca5d3de84d7f09",
+   "bytes": 21375
+  },
+  "results/research/m2_6/round2_estimator_efficiency_run1_superseded.log": {
+   "round": "round 2",
+   "sha256_lf": "4a7d51899b7c3092e03343e927792080055c74e00cfd96f3754f93bc1f8e3ebd",
+   "bytes": 2212
+  },
+  "src/dsp_lab/reference/estimators.py": {
+   "round": "round 3",
+   "sha256_lf": "f4a76ee09b44243e532dd98c252f6b1504d710efb1c1c2f0292037061cbd3ccb",
+   "bytes": 163073
+  },
+  "tests/analytic/test_reference_estimators.py": {
+   "round": "round 3",
+   "sha256_lf": "f5d5d4d20cd341bd41e26bc97f1ba656ca86d73b3563f5a7a33445ae2b248540",
+   "bytes": 33367
+  },
+  "scripts/research/m2_6/round3_dof.py": {
+   "round": "round 3",
+   "sha256_lf": "6102266501cad1079d7f0e67bde0aae294de38abbe605a190bb59e364f4a5881",
+   "bytes": 28408
+  },
+  "results/research/m2_6/round3_dof.json": {
+   "round": "round 3",
+   "sha256_lf": "1c483e399a2d3658fc745febdc4bc269d44b67952633e93d4d8f7dec25f623a7",
+   "bytes": 186657
+  },
+  "results/research/m2_6/round3_dof_run1.log": {
+   "round": "round 3",
+   "sha256_lf": "f5f6ba52a133bdf4335390f31bb95cef33eae201f143fe512f20957cc6dc8f1d",
+   "bytes": 12446
+  },
+  "scripts/research/m2_6/round3_windows.py": {
+   "round": "round 3",
+   "sha256_lf": "64e9341fce45d3085ba6ee5c073739db41cff2ccf5494bd85634a314edae9eaa",
+   "bytes": 14585
+  },
+  "results/research/m2_6/round3_windows.json": {
+   "round": "round 3",
+   "sha256_lf": "2477362d4df1efe51218c6422f146f4f21a7f6fcbc16df900343e4b62a23a3ba",
+   "bytes": 231351
+  },
+  "tests/analytic/test_reference_estimators_round4.py": {
+   "round": "round 4",
+   "sha256_lf": "394092c51e95b360664794ebeda144ca761101634246074d8e42f219186d32e3",
+   "bytes": 33876
+  },
+  "scripts/research/m2_6/round4_statistics.py": {
+   "round": "round 4",
+   "sha256_lf": "9e491aeb8f0097617384868826589404db3df3e5d5eff47941ac74ec7c451577",
+   "bytes": 42704
+  },
+  "results/research/m2_6/round4_statistics.json": {
+   "round": "round 4",
+   "sha256_lf": "a481c37e45ff3b928c24220c38105e750aa604e449e70a69752df1a6f60a4075",
+   "bytes": 283616
+  },
+  "results/research/m2_6/round4_statistics_run1.log": {
+   "round": "round 4",
+   "sha256_lf": "af05b0eb1a3a1f060ebad47186f3339460aff021ebff6d3a69f373a78584b090",
+   "bytes": 23481
+  },
+  "docs/M2_6_SHARED_STATISTICS_CATALOGUE.md": {
+   "round": "round 5",
+   "sha256_lf": "bb23437c1f37b782133248ddee80ff14d628fbde1db735f751b768424855cd20",
+   "bytes": 27475
+  },
+  "tests/analytic/test_m2_6_shared_statistics.py": {
+   "round": "round 5",
+   "sha256_lf": "35adebb423cb0c16d2ed093cdca72dc209b2d13b0cf477fb6dac7b8b3ec23d9f",
+   "bytes": 18832
+  },
+  "tests/analytic/test_reference_estimators_round5.py": {
+   "round": "round 5",
+   "sha256_lf": "264ecd7ff33300cf68bc1d317a8d98f5d2102c62e7128d700edef5e1e277491d",
+   "bytes": 20585
+  },
+  "scripts/research/m2_6/round5_phase_coverage.py": {
+   "round": "round 5",
+   "sha256_lf": "9653cae22119d8b177ed5c23a4fc3004620f90b12dd5827ad1abc3534ed05c65",
+   "bytes": 11327
+  },
+  "results/research/m2_6/round5_phase_coverage.json": {
+   "round": "round 5",
+   "sha256_lf": "1adc0cef2713cc049bc0b819de9ccbcc3d1d38379c102b6938a9851a55b58b73",
+   "bytes": 22011
+  },
+  "results/research/m2_6/round5_phase_coverage_run1.log": {
+   "round": "round 5",
+   "sha256_lf": "f84f78638da2a4ef8fa0ecefc28c469da1e92746ad82213b69bbf130375c484a",
+   "bytes": 1571
+  },
+  "scripts/research/m2_6/round5_local_probe_table.py": {
+   "round": "round 5",
+   "sha256_lf": "601b868a1d58cba95aa55356a6d0b5d69f5a44d83b5c32781cbcbe13347f5093",
+   "bytes": 3496
+  },
+  "results/research/m2_6/round5_local_probe_table.json": {
+   "round": "round 5",
+   "sha256_lf": "77ab5d8e7e4eede431f31c55f89b4d3f28bdbbca22d3c88f7816cedb04f071e2",
+   "bytes": 12370
+  },
+  "src/dsp_lab/reference/distributions.py": {
+   "round": "round 6",
+   "sha256_lf": "9d5c00035ad9c0a297ee70d04a92bfbecfd48b642a220bd5599cac61c5d65218",
+   "bytes": 3824
+  },
+  "tests/analytic/test_reference_distributions.py": {
+   "round": "round 6",
+   "sha256_lf": "4aecc22dc70feeeacc07d89c2b73eb9c694cce67c372d794f745fd01cb5ff4ff",
+   "bytes": 18724
+  },
+  "tests/analytic/test_reference_estimators_round6.py": {
+   "round": "round 6",
+   "sha256_lf": "6ec2e46a5642e3639b683e96f07090a72e7148ae6da55159210c433265f987dc",
+   "bytes": 24868
+  },
+  "scripts/research/m2_6/round6_local_probe_validation.py": {
+   "round": "round 6",
+   "sha256_lf": "3a1db929f3a27e6db9479502fed94e7935e1c326b87f46d8a4fa58e029a35b92",
+   "bytes": 15324
+  },
+  "results/research/m2_6/round6_local_probe_validation.json": {
+   "round": "round 6",
+   "sha256_lf": "3bc5a7c56583ca70e921c4c27d80fc7c6d96d386e44a4a60ec5d01bccaca2830",
+   "bytes": 47321
+  },
+  "results/research/m2_6/round6_local_probe_validation_run1.log": {
+   "round": "round 6",
+   "sha256_lf": "c7cbdb062b67e927e642315d63894afe87056dffa22cecdbe0cbeda20f74da77",
+   "bytes": 7279
+  },
+  "scripts/research/m2_6/round6_phase_estimated_scale.py": {
+   "round": "round 6",
+   "sha256_lf": "07c30af95900b6ed579c506b53045caac86bceb902d87907827db3970e343254",
+   "bytes": 8451
+  },
+  "results/research/m2_6/round6_phase_estimated_scale.json": {
+   "round": "round 6",
+   "sha256_lf": "2d79d4de6020fe1f7499f4980506591726a8a8e520cde58ec18c1c014cc907ad",
+   "bytes": 10419
+  },
+  "results/research/m2_6/round6_phase_estimated_scale_run1.log": {
+   "round": "round 6",
+   "sha256_lf": "13b6de29666f9eafd7a11da34fc40adcf57991dd18fc4b9fdbb26a64892672a4",
+   "bytes": 3066
+  },
+  "scripts/research/m2_6/round7_phase_estimated_scale_grid.py": {
+   "round": "round 7",
+   "sha256_lf": "7b14822f2f24c737c6fad07ca634d895f81c2c672aa8de0fed4c2278a38bc457",
+   "bytes": 12295
+  },
+  "results/research/m2_6/round7_phase_estimated_scale_grid.json": {
+   "round": "round 7",
+   "sha256_lf": "67f232b6c804d22a831271b548418f4621b3bed3c6a99580770c843b8c17a009",
+   "bytes": 47735
+  },
+  "results/research/m2_6/round7_phase_estimated_scale_grid_run1.log": {
+   "round": "round 7",
+   "sha256_lf": "f9e214f3b776908fc981e6218ffd09b120f6a26c67afe77d8c3392ead1f3f907",
+   "bytes": 13285
+  },
+  "docs/M2_6_IMPLEMENTATION_PLAN.md": {
+   "round": "plan",
+   "sha256_lf": "bd030b830faaebf675b81627fd73cfbc057be955622dd80a685e85f485af372b",
+   "bytes": 259973
+  }
+ },
+ "overall": "PASS"
+}

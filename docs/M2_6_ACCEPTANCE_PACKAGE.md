@@ -163,3 +163,26 @@ experiment; changing any earlier result, including the failed E6-T.
 > **Conditions or notes:** ______________________ **Owner:** ______________ **Date (UTC):** ______________
 
 A decision given in the chat has the same effect; the integration authority transcribes it.
+
+## 10. Round 16: reviewer decision C11 and the final acceptance entry
+
+- **Reviewer (conditional, round 16 checkpoint 1, C11):** "Recommend M2.6 R-1 as a bounded reference-only library.
+  Keep statistical limitations explicit." This is a recommendation and is not acceptance. R-1's final acceptance is
+  the owner's (P4 of `docs/governance/DECISION_SHEET_R16_OWNER.md`), through the statement in section 9.
+- **Re-verified at `28b5573` (clean tree, 2026-12-10, Linux, CPython 3.13.18):**
+  - checks A1–A5 PASS (`results/research/m2_6/acceptance/round16_acceptance_check.json`);
+  - the 48 deliverables have the same SHA-256 as in round 13;
+  - the eight test files: **283 passed**;
+  - nothing in M2.6 changed since round 13.
+- **Preserved, as the direction requires:**
+  - E6-T stays FAIL (A2);
+  - LIM-101 (coloured noise) and LIM-104 (phase below SNR 5.5; Satterthwaite ν untested) stay open;
+  - the oscillator / wavetable analyser is neither implemented nor accepted;
+  - no reference function is wired into `analysis/`, `runner/line_gate.py` or a lab verdict (A5).
+- **Provisional thresholds stay provisional and are not gates:** ν ≥ 50 (CQ-32) and the LP calibration ratio
+  0.95 ± 0.005 (CQ-30). No production measurement gate uses either.
+- **Remaining conditions:**
+  - C11 names R-1 only. CQ-25 to CQ-34 stay as proposed in `M2_6_ACCEPTANCE_DECISION_TABLE_R15.md` until the
+    reviewer confirms them row by row.
+  - The CQ-30 colour declaration is the owner's (P4).
+  - A gate use of CQ-32 needs a preregistered Satterthwaite-ν experiment first. None is proposed.
