@@ -1,0 +1,3662 @@
+{
+ "purpose": "Estimate the GitHub Actions spend of this repository from job timings (checkpoint 17 section 7).",
+ "repository": "TwistedGenetics/DSP-Lab",
+ "estimated": true,
+ "visibility": "private",
+ "visibility_checked_utc": "2026-12-10T00:29:58Z",
+ "definitions": {
+  "usd": "ESTIMATED GROSS USAGE at list rates (job minutes rounded up x published rate), before the plan's included allowance; this is NOT the actual charge",
+  "actual_charges": "not readable from the development session; the owner's GitHub billing page is the record (spending protection and email notifications configured by the owner, checkpoint 18 section 9)",
+  "public_repositories": "standard GitHub-hosted runners are free for public repositories; this repository's visibility is recorded above and is never changed here"
+ },
+ "generated_utc": "2026-12-10T00:29:58Z",
+ "rates_usd_per_min": {
+  "ubuntu": 0.006,
+  "windows": 0.01,
+  "macos": 0.062
+ },
+ "rates_source": "https://docs.github.com/en/billing/reference/actions-runner-pricing (read 2026-12-02)",
+ "included_compute_usd_per_month": {
+  "GitHub Free": 12.0,
+  "GitHub Pro": 18.0
+ },
+ "rounding": "each job rounded up to a whole minute",
+ "first_run_utc": "2026-11-30T13:40:33Z",
+ "last_run_utc": "2026-12-10T00:05:12Z",
+ "by_month": {
+  "2026-11": {
+   "runs": 25,
+   "usd": 6.414,
+   "usd_under_routine_tier": 3.504
+  },
+  "2026-12": {
+   "runs": 54,
+   "usd": 34.246,
+   "usd_under_routine_tier": 24.26
+  }
+ },
+ "m1_core": {
+  "runs": 71,
+  "binding_runs": 34,
+  "mean_usd_binding_run": 0.7189,
+  "mean_usd_routine_run_as_run": 0.4019,
+  "mean_usd_routine_run_under_tier": 0.0534
+ },
+ "runs": [
+  {
+   "run": 48436481979,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-10T00:05:12Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.132,
+   "minutes": {
+    "ubuntu": 22
+   },
+   "usd_under_routine_tier": 0.132
+  },
+  {
+   "run": 48434396058,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-09T23:51:29Z",
+   "conclusion": "cancelled",
+   "binding": false,
+   "usd": 0.084,
+   "minutes": {
+    "ubuntu": 14
+   },
+   "usd_under_routine_tier": 0.084
+  },
+  {
+   "run": 48434181361,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-09T23:50:07Z",
+   "conclusion": "cancelled",
+   "binding": false,
+   "usd": 0.012,
+   "minutes": {
+    "ubuntu": 2
+   },
+   "usd_under_routine_tier": 0.012
+  },
+  {
+   "run": 48429735988,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-09T23:21:55Z",
+   "conclusion": "cancelled",
+   "binding": false,
+   "usd": 0.168,
+   "minutes": {
+    "ubuntu": 28
+   },
+   "usd_under_routine_tier": 0.168
+  },
+  {
+   "run": 48429557132,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-09T23:20:49Z",
+   "conclusion": "cancelled",
+   "binding": false,
+   "usd": 0.012,
+   "minutes": {
+    "ubuntu": 2
+   },
+   "usd_under_routine_tier": 0.012
+  },
+  {
+   "run": 48420391273,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-09T22:27:22Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 1.244,
+   "minutes": {
+    "windows": 20,
+    "ubuntu": 19,
+    "macos": 15
+   },
+   "usd_under_routine_tier": 1.244
+  },
+  {
+   "run": 48412739918,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-09T21:45:36Z",
+   "conclusion": "failure",
+   "binding": false,
+   "usd": 0.144,
+   "minutes": {
+    "ubuntu": 24
+   },
+   "usd_under_routine_tier": 0.144
+  },
+  {
+   "run": 48409181873,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-09T21:26:40Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.114,
+   "minutes": {
+    "ubuntu": 19
+   },
+   "usd_under_routine_tier": 0.114
+  },
+  {
+   "run": 48382978814,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-09T19:11:53Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 1.192,
+   "minutes": {
+    "windows": 28,
+    "ubuntu": 28,
+    "macos": 12
+   },
+   "usd_under_routine_tier": 1.192
+  },
+  {
+   "run": 48339549119,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-09T15:41:41Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 1.444,
+   "minutes": {
+    "windows": 32,
+    "macos": 16,
+    "ubuntu": 22
+   },
+   "usd_under_routine_tier": 1.444
+  },
+  {
+   "run": 48205530198,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-09T01:31:19Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 1.478,
+   "minutes": {
+    "macos": 16,
+    "ubuntu": 21,
+    "windows": 36
+   },
+   "usd_under_routine_tier": 1.478
+  },
+  {
+   "run": 48181937094,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-08T22:58:14Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 1.132,
+   "minutes": {
+    "windows": 22,
+    "macos": 12,
+    "ubuntu": 28
+   },
+   "usd_under_routine_tier": 1.132
+  },
+  {
+   "run": 48165037641,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-08T21:25:33Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 1.296,
+   "minutes": {
+    "ubuntu": 21,
+    "windows": 24,
+    "macos": 15
+   },
+   "usd_under_routine_tier": 1.296
+  },
+  {
+   "run": 48146449403,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-08T19:48:45Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 1.07,
+   "minutes": {
+    "ubuntu": 16,
+    "macos": 12,
+    "windows": 23
+   },
+   "usd_under_routine_tier": 1.07
+  },
+  {
+   "run": 48130075086,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-08T18:25:46Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.114,
+   "minutes": {
+    "ubuntu": 19
+   },
+   "usd_under_routine_tier": 0.114
+  },
+  {
+   "run": 48123790097,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-08T17:54:07Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.972,
+   "minutes": {
+    "ubuntu": 20,
+    "macos": 11,
+    "windows": 17
+   },
+   "usd_under_routine_tier": 0.972
+  },
+  {
+   "run": 47750633974,
+   "workflow": "github_actions in /. - Update #1763093127",
+   "event": "dynamic",
+   "created_at": "2026-12-07T04:37:57Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.006,
+   "minutes": {
+    "ubuntu": 1
+   },
+   "usd_under_routine_tier": 0.006
+  },
+  {
+   "run": 46900908593,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-02T14:17:39Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.946,
+   "minutes": {
+    "macos": 11,
+    "ubuntu": 14,
+    "windows": 18
+   },
+   "usd_under_routine_tier": 0.946
+  },
+  {
+   "run": 46895070009,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-02T13:46:19Z",
+   "conclusion": "failure",
+   "binding": true,
+   "usd": 0.892,
+   "minutes": {
+    "macos": 11,
+    "ubuntu": 15,
+    "windows": 12
+   },
+   "usd_under_routine_tier": 0.892
+  },
+  {
+   "run": 46881590286,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-02T12:29:23Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.866,
+   "minutes": {
+    "macos": 11,
+    "windows": 10,
+    "ubuntu": 14
+   },
+   "usd_under_routine_tier": 0.866
+  },
+  {
+   "run": 46878161358,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-02T12:08:44Z",
+   "conclusion": "failure",
+   "binding": true,
+   "usd": 0.964,
+   "minutes": {
+    "ubuntu": 17,
+    "windows": 18,
+    "macos": 11
+   },
+   "usd_under_routine_tier": 0.964
+  },
+  {
+   "run": 46874452029,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-02T11:46:08Z",
+   "conclusion": "failure",
+   "binding": true,
+   "usd": 0.736,
+   "minutes": {
+    "ubuntu": 13,
+    "macos": 9,
+    "windows": 10
+   },
+   "usd_under_routine_tier": 0.736
+  },
+  {
+   "run": 46786927017,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-02T01:24:19Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.898,
+   "minutes": {
+    "ubuntu": 11,
+    "macos": 11,
+    "windows": 15
+   },
+   "usd_under_routine_tier": 0.898
+  },
+  {
+   "run": 46784652626,
+   "workflow": "m1-core",
+   "event": "workflow_dispatch",
+   "created_at": "2026-12-02T01:07:28Z",
+   "conclusion": "failure",
+   "binding": true,
+   "usd": 0.548,
+   "minutes": {
+    "windows": 16,
+    "ubuntu": 13,
+    "macos": 5
+   },
+   "usd_under_routine_tier": 0.548
+  },
+  {
+   "run": 46782532954,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-02T00:52:15Z",
+   "conclusion": "failure",
+   "binding": true,
+   "usd": 0.776,
+   "minutes": {
+    "ubuntu": 13,
+    "macos": 9,
+    "windows": 14
+   },
+   "usd_under_routine_tier": 0.776
+  },
+  {
+   "run": 46773346231,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T23:49:23Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.842,
+   "minutes": {
+    "ubuntu": 12,
+    "windows": 15,
+    "macos": 10
+   },
+   "usd_under_routine_tier": 0.066
+  },
+  {
+   "run": 46766944232,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T23:09:02Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.752,
+   "minutes": {
+    "windows": 14,
+    "macos": 9,
+    "ubuntu": 9
+   },
+   "usd_under_routine_tier": 0.048
+  },
+  {
+   "run": 46761137966,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T22:34:20Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.798,
+   "minutes": {
+    "ubuntu": 15,
+    "windows": 15,
+    "macos": 9
+   },
+   "usd_under_routine_tier": 0.066
+  },
+  {
+   "run": 46758461987,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T22:19:21Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.756,
+   "minutes": {
+    "windows": 12,
+    "ubuntu": 13,
+    "macos": 9
+   },
+   "usd_under_routine_tier": 0.756
+  },
+  {
+   "run": 46755003723,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T22:00:01Z",
+   "conclusion": "failure",
+   "binding": false,
+   "usd": 0.72,
+   "minutes": {
+    "windows": 14,
+    "macos": 8,
+    "ubuntu": 14
+   },
+   "usd_under_routine_tier": 0.078
+  },
+  {
+   "run": 46751431354,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T21:40:17Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.796,
+   "minutes": {
+    "macos": 9,
+    "windows": 16,
+    "ubuntu": 13
+   },
+   "usd_under_routine_tier": 0.796
+  },
+  {
+   "run": 46750900630,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T21:37:26Z",
+   "conclusion": "failure",
+   "binding": true,
+   "usd": 0.582,
+   "minutes": {
+    "macos": 6,
+    "windows": 12,
+    "ubuntu": 15
+   },
+   "usd_under_routine_tier": 0.582
+  },
+  {
+   "run": 46748691516,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T21:25:35Z",
+   "conclusion": "failure",
+   "binding": false,
+   "usd": 0.608,
+   "minutes": {
+    "macos": 7,
+    "windows": 12,
+    "ubuntu": 9
+   },
+   "usd_under_routine_tier": 0.048
+  },
+  {
+   "run": 46746182663,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T21:12:01Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.796,
+   "minutes": {
+    "ubuntu": 13,
+    "windows": 16,
+    "macos": 9
+   },
+   "usd_under_routine_tier": 0.072
+  },
+  {
+   "run": 46722330717,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T19:05:37Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.796,
+   "minutes": {
+    "windows": 11,
+    "ubuntu": 11,
+    "macos": 10
+   },
+   "usd_under_routine_tier": 0.06
+  },
+  {
+   "run": 46722330710,
+   "workflow": "m2-statistics",
+   "event": "push",
+   "created_at": "2026-12-01T19:05:37Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 1.034,
+   "minutes": {
+    "ubuntu": 27,
+    "windows": 19,
+    "macos": 11
+   },
+   "usd_under_routine_tier": 1.034
+  },
+  {
+   "run": 46722330051,
+   "workflow": "m2-statistics",
+   "event": "workflow_dispatch",
+   "created_at": "2026-12-01T19:05:37Z",
+   "conclusion": "cancelled",
+   "binding": true,
+   "usd": 0.012,
+   "minutes": {
+    "ubuntu": 2
+   },
+   "usd_under_routine_tier": 0.012
+  },
+  {
+   "run": 46715519135,
+   "workflow": "m2-statistics",
+   "event": "push",
+   "created_at": "2026-12-01T18:30:21Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.178,
+   "minutes": {
+    "ubuntu": 4,
+    "macos": 2,
+    "windows": 3
+   },
+   "usd_under_routine_tier": 0.178
+  },
+  {
+   "run": 46715519008,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T18:30:21Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.624,
+   "minutes": {
+    "windows": 8,
+    "macos": 8,
+    "ubuntu": 8
+   },
+   "usd_under_routine_tier": 0.042
+  },
+  {
+   "run": 46693589320,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T16:38:17Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.698,
+   "minutes": {
+    "macos": 8,
+    "windows": 13,
+    "ubuntu": 12
+   },
+   "usd_under_routine_tier": 0.066
+  },
+  {
+   "run": 46672475909,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T14:52:50Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.548,
+   "minutes": {
+    "windows": 11,
+    "macos": 6,
+    "ubuntu": 11
+   },
+   "usd_under_routine_tier": 0.548
+  },
+  {
+   "run": 46672475749,
+   "workflow": "m2-statistics",
+   "event": "push",
+   "created_at": "2026-12-01T14:52:50Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.1,
+   "minutes": {
+    "ubuntu": 3,
+    "macos": 1,
+    "windows": 2
+   },
+   "usd_under_routine_tier": 0.1
+  },
+  {
+   "run": 46671852363,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T14:49:35Z",
+   "conclusion": "failure",
+   "binding": false,
+   "usd": 0.446,
+   "minutes": {
+    "macos": 5,
+    "windows": 7,
+    "ubuntu": 11
+   },
+   "usd_under_routine_tier": 0.06
+  },
+  {
+   "run": 46640883585,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T11:54:07Z",
+   "conclusion": "failure",
+   "binding": true,
+   "usd": 0.664,
+   "minutes": {
+    "macos": 8,
+    "windows": 9,
+    "ubuntu": 13
+   },
+   "usd_under_routine_tier": 0.664
+  },
+  {
+   "run": 46633131517,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T11:06:02Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.644,
+   "minutes": {
+    "ubuntu": 8,
+    "macos": 8,
+    "windows": 10
+   },
+   "usd_under_routine_tier": 0.042
+  },
+  {
+   "run": 46629162522,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T10:41:53Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.71,
+   "minutes": {
+    "macos": 9,
+    "ubuntu": 12,
+    "windows": 8
+   },
+   "usd_under_routine_tier": 0.71
+  },
+  {
+   "run": 46624761693,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T10:15:34Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.54,
+   "minutes": {
+    "ubuntu": 8,
+    "windows": 12,
+    "macos": 6
+   },
+   "usd_under_routine_tier": 0.042
+  },
+  {
+   "run": 46573383382,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T04:06:50Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.67,
+   "minutes": {
+    "windows": 12,
+    "macos": 8,
+    "ubuntu": 9
+   },
+   "usd_under_routine_tier": 0.048
+  },
+  {
+   "run": 46570507024,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T03:42:43Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.678,
+   "minutes": {
+    "macos": 8,
+    "windows": 11,
+    "ubuntu": 12
+   },
+   "usd_under_routine_tier": 0.066
+  },
+  {
+   "run": 46564374680,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T02:52:44Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.386,
+   "minutes": {
+    "windows": 9,
+    "macos": 4,
+    "ubuntu": 8
+   },
+   "usd_under_routine_tier": 0.042
+  },
+  {
+   "run": 46564198903,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T02:51:18Z",
+   "conclusion": "failure",
+   "binding": false,
+   "usd": 0.562,
+   "minutes": {
+    "ubuntu": 8,
+    "windows": 8,
+    "macos": 7
+   },
+   "usd_under_routine_tier": 0.042
+  },
+  {
+   "run": 46552891758,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T01:23:03Z",
+   "conclusion": "failure",
+   "binding": false,
+   "usd": 0.344,
+   "minutes": {
+    "windows": 6,
+    "ubuntu": 6,
+    "macos": 4
+   },
+   "usd_under_routine_tier": 0.03
+  },
+  {
+   "run": 46544972242,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T00:24:42Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.392,
+   "minutes": {
+    "macos": 5,
+    "ubuntu": 7,
+    "windows": 4
+   },
+   "usd_under_routine_tier": 0.392
+  },
+  {
+   "run": 46544081348,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-12-01T00:18:17Z",
+   "conclusion": "failure",
+   "binding": true,
+   "usd": 0.33,
+   "minutes": {
+    "macos": 4,
+    "ubuntu": 7,
+    "windows": 4
+   },
+   "usd_under_routine_tier": 0.33
+  },
+  {
+   "run": 46527300599,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T22:27:36Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.53,
+   "minutes": {
+    "macos": 7,
+    "ubuntu": 6,
+    "windows": 6
+   },
+   "usd_under_routine_tier": 0.03
+  },
+  {
+   "run": 46525839776,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T22:19:04Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.468,
+   "minutes": {
+    "macos": 6,
+    "windows": 6,
+    "ubuntu": 6
+   },
+   "usd_under_routine_tier": 0.468
+  },
+  {
+   "run": 46515359685,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T21:18:34Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.36,
+   "minutes": {
+    "ubuntu": 7,
+    "windows": 7,
+    "macos": 4
+   },
+   "usd_under_routine_tier": 0.036
+  },
+  {
+   "run": 46512999470,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T21:05:30Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.362,
+   "minutes": {
+    "windows": 6,
+    "ubuntu": 9,
+    "macos": 4
+   },
+   "usd_under_routine_tier": 0.362
+  },
+  {
+   "run": 46500956456,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T19:58:06Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.35,
+   "minutes": {
+    "macos": 4,
+    "windows": 6,
+    "ubuntu": 7
+   },
+   "usd_under_routine_tier": 0.036
+  },
+  {
+   "run": 46492741397,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T19:12:51Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.328,
+   "minutes": {
+    "windows": 5,
+    "ubuntu": 5,
+    "macos": 4
+   },
+   "usd_under_routine_tier": 0.024
+  },
+  {
+   "run": 46490664604,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T19:01:28Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.344,
+   "minutes": {
+    "macos": 4,
+    "windows": 6,
+    "ubuntu": 6
+   },
+   "usd_under_routine_tier": 0.344
+  },
+  {
+   "run": 46488651992,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T18:50:16Z",
+   "conclusion": "failure",
+   "binding": true,
+   "usd": 0.35,
+   "minutes": {
+    "macos": 4,
+    "windows": 6,
+    "ubuntu": 7
+   },
+   "usd_under_routine_tier": 0.35
+  },
+  {
+   "run": 46486961712,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T18:40:57Z",
+   "conclusion": "failure",
+   "binding": false,
+   "usd": 0.288,
+   "minutes": {
+    "windows": 6,
+    "ubuntu": 7,
+    "macos": 3
+   },
+   "usd_under_routine_tier": 0.036
+  },
+  {
+   "run": 46485072755,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T18:30:37Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.21,
+   "minutes": {
+    "ubuntu": 6,
+    "macos": 2,
+    "windows": 5
+   },
+   "usd_under_routine_tier": 0.03
+  },
+  {
+   "run": 46480036435,
+   "workflow": "github_actions in /. - Update #1740925273",
+   "event": "dynamic",
+   "created_at": "2026-11-30T18:03:09Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.006,
+   "minutes": {
+    "ubuntu": 1
+   },
+   "usd_under_routine_tier": 0.006
+  },
+  {
+   "run": 46480002631,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T18:02:58Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.256,
+   "minutes": {
+    "macos": 3,
+    "ubuntu": 5,
+    "windows": 4
+   },
+   "usd_under_routine_tier": 0.256
+  },
+  {
+   "run": 46478886786,
+   "workflow": "m1-core",
+   "event": "pull_request",
+   "created_at": "2026-11-30T17:56:46Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.328,
+   "minutes": {
+    "macos": 4,
+    "windows": 5,
+    "ubuntu": 5
+   },
+   "usd_under_routine_tier": 0.328
+  },
+  {
+   "run": 46477318863,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T17:48:04Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.334,
+   "minutes": {
+    "ubuntu": 6,
+    "macos": 4,
+    "windows": 5
+   },
+   "usd_under_routine_tier": 0.334
+  },
+  {
+   "run": 46461359176,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T16:23:38Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.256,
+   "minutes": {
+    "windows": 4,
+    "ubuntu": 5,
+    "macos": 3
+   },
+   "usd_under_routine_tier": 0.256
+  },
+  {
+   "run": 46459908321,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T16:16:08Z",
+   "conclusion": "failure",
+   "binding": true,
+   "usd": 0.256,
+   "minutes": {
+    "windows": 4,
+    "ubuntu": 5,
+    "macos": 3
+   },
+   "usd_under_routine_tier": 0.256
+  },
+  {
+   "run": 46458706416,
+   "workflow": "hashed-locks",
+   "event": "push",
+   "created_at": "2026-11-30T16:10:03Z",
+   "conclusion": "success",
+   "binding": true,
+   "usd": 0.006,
+   "minutes": {
+    "ubuntu": 1
+   },
+   "usd_under_routine_tier": 0.006
+  },
+  {
+   "run": 46458706352,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T16:10:03Z",
+   "conclusion": "failure",
+   "binding": true,
+   "usd": 0.256,
+   "minutes": {
+    "macos": 3,
+    "ubuntu": 5,
+    "windows": 4
+   },
+   "usd_under_routine_tier": 0.256
+  },
+  {
+   "run": 46449477049,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T15:22:02Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.234,
+   "minutes": {
+    "ubuntu": 3,
+    "windows": 3,
+    "macos": 3
+   },
+   "usd_under_routine_tier": 0.012
+  },
+  {
+   "run": 46449476969,
+   "workflow": "hashed-locks",
+   "event": "push",
+   "created_at": "2026-11-30T15:22:02Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.006,
+   "minutes": {
+    "ubuntu": 1
+   },
+   "usd_under_routine_tier": 0.006
+  },
+  {
+   "run": 46443199131,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T14:49:10Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.24,
+   "minutes": {
+    "windows": 3,
+    "ubuntu": 4,
+    "macos": 3
+   },
+   "usd_under_routine_tier": 0.018
+  },
+  {
+   "run": 46442280999,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T14:44:14Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.24,
+   "minutes": {
+    "macos": 3,
+    "ubuntu": 4,
+    "windows": 3
+   },
+   "usd_under_routine_tier": 0.018
+  },
+  {
+   "run": 46431765232,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T13:46:13Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.156,
+   "minutes": {
+    "windows": 2,
+    "ubuntu": 2,
+    "macos": 2
+   },
+   "usd_under_routine_tier": 0.012
+  },
+  {
+   "run": 46430957582,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T13:41:32Z",
+   "conclusion": "success",
+   "binding": false,
+   "usd": 0.156,
+   "minutes": {
+    "windows": 2,
+    "macos": 2,
+    "ubuntu": 2
+   },
+   "usd_under_routine_tier": 0.012
+  },
+  {
+   "run": 46430791570,
+   "workflow": "m1-core",
+   "event": "push",
+   "created_at": "2026-11-30T13:40:33Z",
+   "conclusion": "cancelled",
+   "binding": false,
+   "usd": 0.094,
+   "minutes": {
+    "ubuntu": 2,
+    "windows": 2,
+    "macos": 1
+   },
+   "usd_under_routine_tier": 0.012
+  }
+ ],
+ "jobs": [
+  {
+   "run": 48436481979,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 1288.0,
+   "minutes": 22,
+   "usd": 0.132
+  },
+  {
+   "run": 48434396058,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 821.0,
+   "minutes": 14,
+   "usd": 0.084
+  },
+  {
+   "run": 48434181361,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 93.0,
+   "minutes": 2,
+   "usd": 0.012
+  },
+  {
+   "run": 48429735988,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 1673.0,
+   "minutes": 28,
+   "usd": 0.168
+  },
+  {
+   "run": 48429557132,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 82.0,
+   "minutes": 2,
+   "usd": 0.012
+  },
+  {
+   "run": 48420391273,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 1167.0,
+   "minutes": 20,
+   "usd": 0.2
+  },
+  {
+   "run": 48420391273,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 992.0,
+   "minutes": 17,
+   "usd": 0.102
+  },
+  {
+   "run": 48420391273,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 867.0,
+   "minutes": 15,
+   "usd": 0.93
+  },
+  {
+   "run": 48420391273,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 44.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 48420391273,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 15.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 48412739918,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 1388.0,
+   "minutes": 24,
+   "usd": 0.144
+  },
+  {
+   "run": 48409181873,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 1102.0,
+   "minutes": 19,
+   "usd": 0.114
+  },
+  {
+   "run": 48382978814,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 1662.0,
+   "minutes": 28,
+   "usd": 0.28
+  },
+  {
+   "run": 48382978814,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 1533.0,
+   "minutes": 26,
+   "usd": 0.156
+  },
+  {
+   "run": 48382978814,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 664.0,
+   "minutes": 12,
+   "usd": 0.744
+  },
+  {
+   "run": 48382978814,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 46.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 48382978814,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 22.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 48339549119,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 1900.0,
+   "minutes": 32,
+   "usd": 0.32
+  },
+  {
+   "run": 48339549119,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 921.0,
+   "minutes": 16,
+   "usd": 0.992
+  },
+  {
+   "run": 48339549119,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 1144.0,
+   "minutes": 20,
+   "usd": 0.12
+  },
+  {
+   "run": 48339549119,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 49.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 48339549119,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 21.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 48205530198,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 905.0,
+   "minutes": 16,
+   "usd": 0.992
+  },
+  {
+   "run": 48205530198,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 1110.0,
+   "minutes": 19,
+   "usd": 0.114
+  },
+  {
+   "run": 48205530198,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 2113.0,
+   "minutes": 36,
+   "usd": 0.36
+  },
+  {
+   "run": 48205530198,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 42.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 48205530198,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 18.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 48181937094,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 1318.0,
+   "minutes": 22,
+   "usd": 0.22
+  },
+  {
+   "run": 48181937094,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 677.0,
+   "minutes": 12,
+   "usd": 0.744
+  },
+  {
+   "run": 48181937094,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 1543.0,
+   "minutes": 26,
+   "usd": 0.156
+  },
+  {
+   "run": 48181937094,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 45.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 48181937094,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 14.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 48165037641,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 1100.0,
+   "minutes": 19,
+   "usd": 0.114
+  },
+  {
+   "run": 48165037641,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 1398.0,
+   "minutes": 24,
+   "usd": 0.24
+  },
+  {
+   "run": 48165037641,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 845.0,
+   "minutes": 15,
+   "usd": 0.93
+  },
+  {
+   "run": 48165037641,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 39.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 48165037641,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 15.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 48146449403,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 804.0,
+   "minutes": 14,
+   "usd": 0.084
+  },
+  {
+   "run": 48146449403,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 678.0,
+   "minutes": 12,
+   "usd": 0.744
+  },
+  {
+   "run": 48146449403,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 1341.0,
+   "minutes": 23,
+   "usd": 0.23
+  },
+  {
+   "run": 48146449403,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 45.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 48146449403,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 17.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 48130075086,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 1102.0,
+   "minutes": 19,
+   "usd": 0.114
+  },
+  {
+   "run": 48123790097,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 1061.0,
+   "minutes": 18,
+   "usd": 0.108
+  },
+  {
+   "run": 48123790097,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 642.0,
+   "minutes": 11,
+   "usd": 0.682
+  },
+  {
+   "run": 48123790097,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 981.0,
+   "minutes": 17,
+   "usd": 0.17
+  },
+  {
+   "run": 48123790097,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 42.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 48123790097,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 16.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 47750633974,
+   "job": "Dependabot",
+   "runner": "ubuntu",
+   "seconds": 46.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46900908593,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 608.0,
+   "minutes": 11,
+   "usd": 0.682
+  },
+  {
+   "run": 46900908593,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 716.0,
+   "minutes": 12,
+   "usd": 0.072
+  },
+  {
+   "run": 46900908593,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 1066.0,
+   "minutes": 18,
+   "usd": 0.18
+  },
+  {
+   "run": 46900908593,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 44.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46900908593,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 12.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46895070009,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 654.0,
+   "minutes": 11,
+   "usd": 0.682
+  },
+  {
+   "run": 46895070009,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 744.0,
+   "minutes": 13,
+   "usd": 0.078
+  },
+  {
+   "run": 46895070009,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 688.0,
+   "minutes": 12,
+   "usd": 0.12
+  },
+  {
+   "run": 46895070009,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 39.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46895070009,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 15.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46881590286,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 639.0,
+   "minutes": 11,
+   "usd": 0.682
+  },
+  {
+   "run": 46881590286,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 547.0,
+   "minutes": 10,
+   "usd": 0.1
+  },
+  {
+   "run": 46881590286,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 686.0,
+   "minutes": 12,
+   "usd": 0.072
+  },
+  {
+   "run": 46881590286,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 46.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46881590286,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 13.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46878161358,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 887.0,
+   "minutes": 15,
+   "usd": 0.09
+  },
+  {
+   "run": 46878161358,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 1030.0,
+   "minutes": 18,
+   "usd": 0.18
+  },
+  {
+   "run": 46878161358,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 617.0,
+   "minutes": 11,
+   "usd": 0.682
+  },
+  {
+   "run": 46878161358,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 37.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46878161358,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 20.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46874452029,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 633.0,
+   "minutes": 11,
+   "usd": 0.066
+  },
+  {
+   "run": 46874452029,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 509.0,
+   "minutes": 9,
+   "usd": 0.558
+  },
+  {
+   "run": 46874452029,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 598.0,
+   "minutes": 10,
+   "usd": 0.1
+  },
+  {
+   "run": 46874452029,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 39.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46874452029,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 15.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46786927017,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 494.0,
+   "minutes": 9,
+   "usd": 0.054
+  },
+  {
+   "run": 46786927017,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 610.0,
+   "minutes": 11,
+   "usd": 0.682
+  },
+  {
+   "run": 46786927017,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 854.0,
+   "minutes": 15,
+   "usd": 0.15
+  },
+  {
+   "run": 46786927017,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 39.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46786927017,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 14.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46784652626,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 920.0,
+   "minutes": 16,
+   "usd": 0.16
+  },
+  {
+   "run": 46784652626,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 630.0,
+   "minutes": 11,
+   "usd": 0.066
+  },
+  {
+   "run": 46784652626,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 294.0,
+   "minutes": 5,
+   "usd": 0.31
+  },
+  {
+   "run": 46784652626,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 36.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46784652626,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 11.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46782532954,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 617.0,
+   "minutes": 11,
+   "usd": 0.066
+  },
+  {
+   "run": 46782532954,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 512.0,
+   "minutes": 9,
+   "usd": 0.558
+  },
+  {
+   "run": 46782532954,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 836.0,
+   "minutes": 14,
+   "usd": 0.14
+  },
+  {
+   "run": 46782532954,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 42.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46782532954,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 16.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46773346231,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 604.0,
+   "minutes": 11,
+   "usd": 0.066
+  },
+  {
+   "run": 46773346231,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 845.0,
+   "minutes": 15,
+   "usd": 0.15
+  },
+  {
+   "run": 46773346231,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 559.0,
+   "minutes": 10,
+   "usd": 0.62
+  },
+  {
+   "run": 46773346231,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 31.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46766944232,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 831.0,
+   "minutes": 14,
+   "usd": 0.14
+  },
+  {
+   "run": 46766944232,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 534.0,
+   "minutes": 9,
+   "usd": 0.558
+  },
+  {
+   "run": 46766944232,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 459.0,
+   "minutes": 8,
+   "usd": 0.048
+  },
+  {
+   "run": 46766944232,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 39.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46761137966,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 606.0,
+   "minutes": 11,
+   "usd": 0.066
+  },
+  {
+   "run": 46761137966,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 866.0,
+   "minutes": 15,
+   "usd": 0.15
+  },
+  {
+   "run": 46761137966,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 533.0,
+   "minutes": 9,
+   "usd": 0.558
+  },
+  {
+   "run": 46761137966,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 215.0,
+   "minutes": 4,
+   "usd": 0.024
+  },
+  {
+   "run": 46758461987,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 666.0,
+   "minutes": 12,
+   "usd": 0.12
+  },
+  {
+   "run": 46758461987,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 653.0,
+   "minutes": 11,
+   "usd": 0.066
+  },
+  {
+   "run": 46758461987,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 525.0,
+   "minutes": 9,
+   "usd": 0.558
+  },
+  {
+   "run": 46758461987,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 34.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46758461987,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 14.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46755003723,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 835.0,
+   "minutes": 14,
+   "usd": 0.14
+  },
+  {
+   "run": 46755003723,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 435.0,
+   "minutes": 8,
+   "usd": 0.496
+  },
+  {
+   "run": 46755003723,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 726.0,
+   "minutes": 13,
+   "usd": 0.078
+  },
+  {
+   "run": 46755003723,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 36.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46751431354,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 485.0,
+   "minutes": 9,
+   "usd": 0.558
+  },
+  {
+   "run": 46751431354,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 941.0,
+   "minutes": 16,
+   "usd": 0.16
+  },
+  {
+   "run": 46751431354,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 611.0,
+   "minutes": 11,
+   "usd": 0.066
+  },
+  {
+   "run": 46751431354,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 35.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46751431354,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 14.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46750900630,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 342.0,
+   "minutes": 6,
+   "usd": 0.372
+  },
+  {
+   "run": 46750900630,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 707.0,
+   "minutes": 12,
+   "usd": 0.12
+  },
+  {
+   "run": 46750900630,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 731.0,
+   "minutes": 13,
+   "usd": 0.078
+  },
+  {
+   "run": 46750900630,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 36.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46750900630,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 15.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46748691516,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 373.0,
+   "minutes": 7,
+   "usd": 0.434
+  },
+  {
+   "run": 46748691516,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 682.0,
+   "minutes": 12,
+   "usd": 0.12
+  },
+  {
+   "run": 46748691516,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 433.0,
+   "minutes": 8,
+   "usd": 0.048
+  },
+  {
+   "run": 46748691516,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 37.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46746182663,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 715.0,
+   "minutes": 12,
+   "usd": 0.072
+  },
+  {
+   "run": 46746182663,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 902.0,
+   "minutes": 16,
+   "usd": 0.16
+  },
+  {
+   "run": 46746182663,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 488.0,
+   "minutes": 9,
+   "usd": 0.558
+  },
+  {
+   "run": 46746182663,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 30.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46722330717,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 610.0,
+   "minutes": 11,
+   "usd": 0.11
+  },
+  {
+   "run": 46722330717,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 561.0,
+   "minutes": 10,
+   "usd": 0.06
+  },
+  {
+   "run": 46722330717,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 546.0,
+   "minutes": 10,
+   "usd": 0.62
+  },
+  {
+   "run": 46722330717,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 35.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46722330710,
+   "job": "generate captures once (linux-x64)",
+   "runner": "ubuntu",
+   "seconds": 90.0,
+   "minutes": 2,
+   "usd": 0.012
+  },
+  {
+   "run": 46722330710,
+   "job": "statistics windows-x64",
+   "runner": "windows",
+   "seconds": 1117.0,
+   "minutes": 19,
+   "usd": 0.19
+  },
+  {
+   "run": 46722330710,
+   "job": "statistics macos-arm64",
+   "runner": "macos",
+   "seconds": 625.0,
+   "minutes": 11,
+   "usd": 0.682
+  },
+  {
+   "run": 46722330710,
+   "job": "statistics linux-x64",
+   "runner": "ubuntu",
+   "seconds": 1427.0,
+   "minutes": 24,
+   "usd": 0.144
+  },
+  {
+   "run": 46722330710,
+   "job": "compare",
+   "runner": "ubuntu",
+   "seconds": 22.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46722330051,
+   "job": "generate captures once (linux-x64)",
+   "runner": "ubuntu",
+   "seconds": 34.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46722330051,
+   "job": "compare",
+   "runner": "ubuntu",
+   "seconds": 18.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46715519135,
+   "job": "generate captures once (linux-x64)",
+   "runner": "ubuntu",
+   "seconds": 37.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46715519135,
+   "job": "statistics linux-x64",
+   "runner": "ubuntu",
+   "seconds": 117.0,
+   "minutes": 2,
+   "usd": 0.012
+  },
+  {
+   "run": 46715519135,
+   "job": "statistics macos-arm64",
+   "runner": "macos",
+   "seconds": 81.0,
+   "minutes": 2,
+   "usd": 0.124
+  },
+  {
+   "run": 46715519135,
+   "job": "statistics windows-x64",
+   "runner": "windows",
+   "seconds": 122.0,
+   "minutes": 3,
+   "usd": 0.03
+  },
+  {
+   "run": 46715519135,
+   "job": "compare",
+   "runner": "ubuntu",
+   "seconds": 18.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46715519008,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 478.0,
+   "minutes": 8,
+   "usd": 0.08
+  },
+  {
+   "run": 46715519008,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 476.0,
+   "minutes": 8,
+   "usd": 0.496
+  },
+  {
+   "run": 46715519008,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 408.0,
+   "minutes": 7,
+   "usd": 0.042
+  },
+  {
+   "run": 46715519008,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 35.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46693589320,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 452.0,
+   "minutes": 8,
+   "usd": 0.496
+  },
+  {
+   "run": 46693589320,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 735.0,
+   "minutes": 13,
+   "usd": 0.13
+  },
+  {
+   "run": 46693589320,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 655.0,
+   "minutes": 11,
+   "usd": 0.066
+  },
+  {
+   "run": 46693589320,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 40.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46672475909,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 628.0,
+   "minutes": 11,
+   "usd": 0.11
+  },
+  {
+   "run": 46672475909,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 358.0,
+   "minutes": 6,
+   "usd": 0.372
+  },
+  {
+   "run": 46672475909,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 523.0,
+   "minutes": 9,
+   "usd": 0.054
+  },
+  {
+   "run": 46672475909,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 35.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46672475909,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 14.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46672475749,
+   "job": "statistics linux-x64",
+   "runner": "ubuntu",
+   "seconds": 102.0,
+   "minutes": 2,
+   "usd": 0.012
+  },
+  {
+   "run": 46672475749,
+   "job": "statistics macos-arm64",
+   "runner": "macos",
+   "seconds": 60.0,
+   "minutes": 1,
+   "usd": 0.062
+  },
+  {
+   "run": 46672475749,
+   "job": "statistics windows-x64",
+   "runner": "windows",
+   "seconds": 84.0,
+   "minutes": 2,
+   "usd": 0.02
+  },
+  {
+   "run": 46672475749,
+   "job": "compare",
+   "runner": "ubuntu",
+   "seconds": 20.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46671852363,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 273.0,
+   "minutes": 5,
+   "usd": 0.31
+  },
+  {
+   "run": 46671852363,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 414.0,
+   "minutes": 7,
+   "usd": 0.07
+  },
+  {
+   "run": 46671852363,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 555.0,
+   "minutes": 10,
+   "usd": 0.06
+  },
+  {
+   "run": 46671852363,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 41.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46640883585,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 478.0,
+   "minutes": 8,
+   "usd": 0.496
+  },
+  {
+   "run": 46640883585,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 492.0,
+   "minutes": 9,
+   "usd": 0.09
+  },
+  {
+   "run": 46640883585,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 643.0,
+   "minutes": 11,
+   "usd": 0.066
+  },
+  {
+   "run": 46640883585,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 34.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46640883585,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 19.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46633131517,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 381.0,
+   "minutes": 7,
+   "usd": 0.042
+  },
+  {
+   "run": 46633131517,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 427.0,
+   "minutes": 8,
+   "usd": 0.496
+  },
+  {
+   "run": 46633131517,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 578.0,
+   "minutes": 10,
+   "usd": 0.1
+  },
+  {
+   "run": 46633131517,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 39.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46629162522,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 496.0,
+   "minutes": 9,
+   "usd": 0.558
+  },
+  {
+   "run": 46629162522,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 598.0,
+   "minutes": 10,
+   "usd": 0.06
+  },
+  {
+   "run": 46629162522,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 444.0,
+   "minutes": 8,
+   "usd": 0.08
+  },
+  {
+   "run": 46629162522,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 39.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46629162522,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 12.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46624761693,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 392.0,
+   "minutes": 7,
+   "usd": 0.042
+  },
+  {
+   "run": 46624761693,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 676.0,
+   "minutes": 12,
+   "usd": 0.12
+  },
+  {
+   "run": 46624761693,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 327.0,
+   "minutes": 6,
+   "usd": 0.372
+  },
+  {
+   "run": 46624761693,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 38.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46573383382,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 700.0,
+   "minutes": 12,
+   "usd": 0.12
+  },
+  {
+   "run": 46573383382,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 444.0,
+   "minutes": 8,
+   "usd": 0.496
+  },
+  {
+   "run": 46573383382,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 474.0,
+   "minutes": 8,
+   "usd": 0.048
+  },
+  {
+   "run": 46573383382,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 31.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46570507024,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 428.0,
+   "minutes": 8,
+   "usd": 0.496
+  },
+  {
+   "run": 46570507024,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 657.0,
+   "minutes": 11,
+   "usd": 0.11
+  },
+  {
+   "run": 46570507024,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 659.0,
+   "minutes": 11,
+   "usd": 0.066
+  },
+  {
+   "run": 46570507024,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 32.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46564374680,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 493.0,
+   "minutes": 9,
+   "usd": 0.09
+  },
+  {
+   "run": 46564374680,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 219.0,
+   "minutes": 4,
+   "usd": 0.248
+  },
+  {
+   "run": 46564374680,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 366.0,
+   "minutes": 7,
+   "usd": 0.042
+  },
+  {
+   "run": 46564374680,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 38.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46564198903,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 413.0,
+   "minutes": 7,
+   "usd": 0.042
+  },
+  {
+   "run": 46564198903,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 477.0,
+   "minutes": 8,
+   "usd": 0.08
+  },
+  {
+   "run": 46564198903,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 394.0,
+   "minutes": 7,
+   "usd": 0.434
+  },
+  {
+   "run": 46564198903,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 37.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46552891758,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 346.0,
+   "minutes": 6,
+   "usd": 0.06
+  },
+  {
+   "run": 46552891758,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 241.0,
+   "minutes": 5,
+   "usd": 0.03
+  },
+  {
+   "run": 46552891758,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 195.0,
+   "minutes": 4,
+   "usd": 0.248
+  },
+  {
+   "run": 46552891758,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 32.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46544972242,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 254.0,
+   "minutes": 5,
+   "usd": 0.31
+  },
+  {
+   "run": 46544972242,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 295.0,
+   "minutes": 5,
+   "usd": 0.03
+  },
+  {
+   "run": 46544972242,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 206.0,
+   "minutes": 4,
+   "usd": 0.04
+  },
+  {
+   "run": 46544972242,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 35.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46544972242,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 10.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46544081348,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 235.0,
+   "minutes": 4,
+   "usd": 0.248
+  },
+  {
+   "run": 46544081348,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 275.0,
+   "minutes": 5,
+   "usd": 0.03
+  },
+  {
+   "run": 46544081348,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 236.0,
+   "minutes": 4,
+   "usd": 0.04
+  },
+  {
+   "run": 46544081348,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 33.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46544081348,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 8.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46527300599,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 391.0,
+   "minutes": 7,
+   "usd": 0.434
+  },
+  {
+   "run": 46527300599,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 288.0,
+   "minutes": 5,
+   "usd": 0.03
+  },
+  {
+   "run": 46527300599,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 330.0,
+   "minutes": 6,
+   "usd": 0.06
+  },
+  {
+   "run": 46527300599,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 38.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46525839776,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 315.0,
+   "minutes": 6,
+   "usd": 0.372
+  },
+  {
+   "run": 46525839776,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 330.0,
+   "minutes": 6,
+   "usd": 0.06
+  },
+  {
+   "run": 46525839776,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 220.0,
+   "minutes": 4,
+   "usd": 0.024
+  },
+  {
+   "run": 46525839776,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 38.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46525839776,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 9.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46515359685,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 327.0,
+   "minutes": 6,
+   "usd": 0.036
+  },
+  {
+   "run": 46515359685,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 414.0,
+   "minutes": 7,
+   "usd": 0.07
+  },
+  {
+   "run": 46515359685,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 223.0,
+   "minutes": 4,
+   "usd": 0.248
+  },
+  {
+   "run": 46515359685,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 33.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46512999470,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 329.0,
+   "minutes": 6,
+   "usd": 0.06
+  },
+  {
+   "run": 46512999470,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 381.0,
+   "minutes": 7,
+   "usd": 0.042
+  },
+  {
+   "run": 46512999470,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 207.0,
+   "minutes": 4,
+   "usd": 0.248
+  },
+  {
+   "run": 46512999470,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 37.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46512999470,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 17.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46500956456,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 240.0,
+   "minutes": 4,
+   "usd": 0.248
+  },
+  {
+   "run": 46500956456,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 322.0,
+   "minutes": 6,
+   "usd": 0.06
+  },
+  {
+   "run": 46500956456,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 303.0,
+   "minutes": 6,
+   "usd": 0.036
+  },
+  {
+   "run": 46500956456,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 39.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46492741397,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 300.0,
+   "minutes": 5,
+   "usd": 0.05
+  },
+  {
+   "run": 46492741397,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 217.0,
+   "minutes": 4,
+   "usd": 0.024
+  },
+  {
+   "run": 46492741397,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 224.0,
+   "minutes": 4,
+   "usd": 0.248
+  },
+  {
+   "run": 46492741397,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 36.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46490664604,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 191.0,
+   "minutes": 4,
+   "usd": 0.248
+  },
+  {
+   "run": 46490664604,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 308.0,
+   "minutes": 6,
+   "usd": 0.06
+  },
+  {
+   "run": 46490664604,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 208.0,
+   "minutes": 4,
+   "usd": 0.024
+  },
+  {
+   "run": 46490664604,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 34.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46490664604,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 12.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46488651992,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 205.0,
+   "minutes": 4,
+   "usd": 0.248
+  },
+  {
+   "run": 46488651992,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 314.0,
+   "minutes": 6,
+   "usd": 0.06
+  },
+  {
+   "run": 46488651992,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 272.0,
+   "minutes": 5,
+   "usd": 0.03
+  },
+  {
+   "run": 46488651992,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 35.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46488651992,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 8.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46486961712,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 311.0,
+   "minutes": 6,
+   "usd": 0.06
+  },
+  {
+   "run": 46486961712,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 320.0,
+   "minutes": 6,
+   "usd": 0.036
+  },
+  {
+   "run": 46486961712,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 161.0,
+   "minutes": 3,
+   "usd": 0.186
+  },
+  {
+   "run": 46486961712,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 33.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46485072755,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 280.0,
+   "minutes": 5,
+   "usd": 0.03
+  },
+  {
+   "run": 46485072755,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 102.0,
+   "minutes": 2,
+   "usd": 0.124
+  },
+  {
+   "run": 46485072755,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 284.0,
+   "minutes": 5,
+   "usd": 0.05
+  },
+  {
+   "run": 46485072755,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 35.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46480036435,
+   "job": "Dependabot",
+   "runner": "ubuntu",
+   "seconds": 28.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46480002631,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 139.0,
+   "minutes": 3,
+   "usd": 0.186
+  },
+  {
+   "run": 46480002631,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 195.0,
+   "minutes": 4,
+   "usd": 0.024
+  },
+  {
+   "run": 46480002631,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 227.0,
+   "minutes": 4,
+   "usd": 0.04
+  },
+  {
+   "run": 46480002631,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 38.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46478886786,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 206.0,
+   "minutes": 4,
+   "usd": 0.248
+  },
+  {
+   "run": 46478886786,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 256.0,
+   "minutes": 5,
+   "usd": 0.05
+  },
+  {
+   "run": 46478886786,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 240.0,
+   "minutes": 4,
+   "usd": 0.024
+  },
+  {
+   "run": 46478886786,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 34.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46477318863,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 240.0,
+   "minutes": 4,
+   "usd": 0.024
+  },
+  {
+   "run": 46477318863,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 206.0,
+   "minutes": 4,
+   "usd": 0.248
+  },
+  {
+   "run": 46477318863,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 255.0,
+   "minutes": 5,
+   "usd": 0.05
+  },
+  {
+   "run": 46477318863,
+   "job": "cross-platform comparison",
+   "runner": "ubuntu",
+   "seconds": 38.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46477318863,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 12.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46461359176,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 204.0,
+   "minutes": 4,
+   "usd": 0.04
+  },
+  {
+   "run": 46461359176,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 219.0,
+   "minutes": 4,
+   "usd": 0.024
+  },
+  {
+   "run": 46461359176,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 175.0,
+   "minutes": 3,
+   "usd": 0.186
+  },
+  {
+   "run": 46461359176,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 11.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46459908321,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 210.0,
+   "minutes": 4,
+   "usd": 0.04
+  },
+  {
+   "run": 46459908321,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 197.0,
+   "minutes": 4,
+   "usd": 0.024
+  },
+  {
+   "run": 46459908321,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 139.0,
+   "minutes": 3,
+   "usd": 0.186
+  },
+  {
+   "run": 46459908321,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 6.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46458706416,
+   "job": "lock",
+   "runner": "ubuntu",
+   "seconds": 19.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46458706352,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 167.0,
+   "minutes": 3,
+   "usd": 0.186
+  },
+  {
+   "run": 46458706352,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 234.0,
+   "minutes": 4,
+   "usd": 0.024
+  },
+  {
+   "run": 46458706352,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 187.0,
+   "minutes": 4,
+   "usd": 0.04
+  },
+  {
+   "run": 46458706352,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 11.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46449477049,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 105.0,
+   "minutes": 2,
+   "usd": 0.012
+  },
+  {
+   "run": 46449477049,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 145.0,
+   "minutes": 3,
+   "usd": 0.03
+  },
+  {
+   "run": 46449477049,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 123.0,
+   "minutes": 3,
+   "usd": 0.186
+  },
+  {
+   "run": 46449477049,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 8.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46449476969,
+   "job": "lock",
+   "runner": "ubuntu",
+   "seconds": 20.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46443199131,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 163.0,
+   "minutes": 3,
+   "usd": 0.03
+  },
+  {
+   "run": 46443199131,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 150.0,
+   "minutes": 3,
+   "usd": 0.018
+  },
+  {
+   "run": 46443199131,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 135.0,
+   "minutes": 3,
+   "usd": 0.186
+  },
+  {
+   "run": 46443199131,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 10.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46442280999,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 132.0,
+   "minutes": 3,
+   "usd": 0.186
+  },
+  {
+   "run": 46442280999,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 133.0,
+   "minutes": 3,
+   "usd": 0.018
+  },
+  {
+   "run": 46442280999,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 149.0,
+   "minutes": 3,
+   "usd": 0.03
+  },
+  {
+   "run": 46442280999,
+   "job": "commit evidence to branch",
+   "runner": "ubuntu",
+   "seconds": 7.0,
+   "minutes": 1,
+   "usd": 0.006
+  },
+  {
+   "run": 46431765232,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 96.0,
+   "minutes": 2,
+   "usd": 0.02
+  },
+  {
+   "run": 46431765232,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 100.0,
+   "minutes": 2,
+   "usd": 0.012
+  },
+  {
+   "run": 46431765232,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 85.0,
+   "minutes": 2,
+   "usd": 0.124
+  },
+  {
+   "run": 46430957582,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 90.0,
+   "minutes": 2,
+   "usd": 0.02
+  },
+  {
+   "run": 46430957582,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 90.0,
+   "minutes": 2,
+   "usd": 0.124
+  },
+  {
+   "run": 46430957582,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 91.0,
+   "minutes": 2,
+   "usd": 0.012
+  },
+  {
+   "run": 46430791570,
+   "job": "linux-x64",
+   "runner": "ubuntu",
+   "seconds": 99.0,
+   "minutes": 2,
+   "usd": 0.012
+  },
+  {
+   "run": 46430791570,
+   "job": "windows-x64",
+   "runner": "windows",
+   "seconds": 98.0,
+   "minutes": 2,
+   "usd": 0.02
+  },
+  {
+   "run": 46430791570,
+   "job": "macos-arm64",
+   "runner": "macos",
+   "seconds": 1.0,
+   "minutes": 1,
+   "usd": 0.062
+  }
+ ],
+ "limitations": [
+  "estimate from job durations, not the billing record",
+  "included plan allowance not subtracted; the plan is not visible from this session",
+  "cancellation of superseded routine runs is not modelled",
+  "storage (artifacts, cache) is not included"
+ ]
+}
