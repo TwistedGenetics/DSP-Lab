@@ -1,5 +1,7 @@
 # Decisions outstanding after round 15 (TASK.md section 16)
 
+**Round 16 update (2026-12-10):** Test Build 2 has shipped (`1.01.0-beta.3.1-test.2`, checkpoint 6 engine, 24 slots); experimental integrations now target the next authorised build, Test Build 3. New: C14. Native evidence: `docs/reports/TB2_NATIVE_VALIDATION_R16.md`. The rest of the sheet is unchanged until the round 16 checkpoint.
+
 One sheet for everything genuinely open. **Part A needs listening. Part B is the owner's to decide without listening.
 Part C belongs to the independent engineering reviewer (and, for conventions, the integration authority) and is listed
 only so it is not lost: the owner is not asked to approve it.** Nothing is pre-decided by DSP-Lab.
@@ -41,7 +43,7 @@ round 15 report s7):
 | B9 | OctaMED evidence: allow DSP-Lab to build UADE (and its `bencode-tools` dependency) from source to obtain an emulator reference, or supply renders made elsewhere | allow / supply / neither | `OCTAMED_PF023_R15.md` s4 |
 | B10 | Owner samples and Ableton Simpler renders (used locally only, never committed) | supply / not | round 14 s6 priorities |
 | B11 | M2.10 Q10-4: target accuracies and coverage criteria per profile; M2.8 R8-1: one attack-time convention per profile; M2.7 R7-4: perceptual width out of scope (default); M2.9 R9-1: ISO 3382-1 / IEC 61260-1 conformance (needs licensed copies) | per item | `M2_7_M2_10_PROGRESS_R15.md` |
-| B12 | Twisted Tracker: STOP behaviour (the anti-click release on STOP, test-only now), and including round 15's diff in Test Build 2 | yes / no | `TWISTED_TRACKER_HANDOVER_R15.md` |
+| B12 | Twisted Tracker: STOP behaviour (the anti-click release on STOP, test-only now), and including round 15's diff in **Test Build 3** (round 16: Test Build 2 shipped at `b341dba` without it; no rebuild) | yes / no | `TWISTED_TRACKER_HANDOVER_R15.md` |
 
 ## C. Reviewer (not for the owner)
 
@@ -60,3 +62,4 @@ round 15 report s7):
 | C11 | M2.6 R-1 recommendation; CQ-25 to CQ-34 (provisional ν ≥ 50 floor) | `M2_6_ACCEPTANCE_DECISION_TABLE_R15.md` |
 | C12 | Integration authority: contract conventions Q7-1 to Q9-2, Q10-1 to Q10-3 (proposals in each M2.7-M2.10 plan's s8-9) | `M2_7_M2_10_RESEARCH_INDEX.md` |
 | C13 | M2.2 revision 2: the independent review before the owner's acceptance | M2.2 package |
+| C14 | (round 16) An instrument replaced in place (undo of an instrument step, SynthPage/editor/MIDI-out replace, Akai receive, STRETCH) leaves its tails reading the new data, as its voices already do: drop that instrument's tails there (`dropTailsOf`), or keep today's behaviour | product test 10 s1 |
