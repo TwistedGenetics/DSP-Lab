@@ -38,7 +38,7 @@ Code and evidence commits this checkpoint:
 | Direction | Delivered | Where |
 |---|---|---|
 | s1 C1–C16 | Recorded as conditional decisions; engineering recommendation, verified acceptance and owner approval kept apart | `C1_C16_DECISIONS_R16.md` |
-| s2 Test Build 3 | Requirement map against checkpoint 8 (13 rows: 3 verified here, 5 product-reported, 5 open or native); slice false-association study; five product requests P-1..P-5 | `docs/product/TWISTED_TRACKER_TB3_READINESS_R16.md` |
+| s2 Test Build 3 | Requirement map against checkpoint 8: 13 rows, each labelled verified, product-reported or open. Verified here: the lock-free assertion, bounded memory, slice false association and the browser retire-list code. Open: the native figures, median and p95, setter synchronisation and the guard work; slice false-association study; five product requests P-1..P-5 | `docs/product/TWISTED_TRACKER_TB3_READINESS_R16.md` |
 | s3 PR-AUD-001 | Sample-ownership design (capture, end-of-block quiescence snapshot, bounded message-thread retirement, fallback over the release); stand-alone model: deterministic C14 case and 5 s stress, plain, ASan + UBSan (also with a forced small retire list) and TSan, all clean | `docs/product/PR_AUD_001_SAMPLE_OWNERSHIP_R16.md` |
 | s4 M2.2 | I-1..I-11 all hold at `697f0da`; restriction, strict XFAIL, hashes and UNGATED rejection preserved; owner entry ready | `docs/governance/baselines/M2_2_ACCEPTANCE_RECORD.md` §3, §5 |
 | s4 M2.3 | CS-1..CS-7 on the opt-in revision (frozen entry point untouched); CS-8: all 198 lab cases identical (verdicts, 1901 checks, stimulus hashes) | `docs/M2_3_CLAIM_SCOPE_CS_R16.md` |
