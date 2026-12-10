@@ -23,6 +23,8 @@
 | `48aa1fe` | PR-AUD-001 comparison and specification; handover R16 part 4 (s7, s8) |
 | `e35c24c` | LIM-121; scaling-package mechanics re-test |
 | `5970c31` | M2.3 S8 gap fixed (F-R16-5): the verdict reader refuses an empty aggregate |
+| `f47be2a` | this report's draft; binding run 1 (48667778828) |
+| `b698ed9`, `6d201ae` | the two platform fixes found by binding run 1 (s11) |
 | *(this report)* | checkpoint 3 |
 
 ## 2. Completed engineering directions
@@ -110,7 +112,7 @@ exit codes 0/1/2/3/4, and **exact manual PowerShell instructions**.
 - **F-R16-3 (verified, fixed).** Ctrl+C on the guard ended the guard but not its workload. Shown with the previous
   guard (both LAB-MPM-014 cases failed and the workload survived); fixed; LAB-MPM-014. The guard returns 130 and
   revokes the permission.
-- Tests: SCL-01..05 (stand-in harness), LAB-MPM-014. On the Windows CI runner they execute the Windows paths
+- Tests: SCL-01..06 (stand-in harness; SCL-06 the macOS memory reading), LAB-MPM-014. On the Windows CI runner they execute the Windows paths
   (PowerShell CIM, CTRL_BREAK_EVENT, taskkill) for the first time (s11).
 - Mechanics re-test with the real harness after the change (clean worktree at `ba3de56`, n = 4, 1 and 2 workers):
   identical record hash `cba550b2…`; worker-failure and cancellation recoveries PASS; no leftover process
@@ -168,11 +170,39 @@ builds here. Nothing else in OctaMED research changed; no integration and no har
 - **validate-lab** at `5970c31`: **198/198 PASS**, every verdict unchanged (revision 1 the default; CS-8).
 - **Targeted:** the E-T2 mutation set (s5), the guard and package regressions against the previous code (s7), the S8
   mutation (M23-CS-R16-09 fails with the check removed).
-- **Cross-platform (binding run):** *entered below when the run has finished.*
+- **Binding run 1, 48667778828 on `f47be2a` (kept on record, `ci-evidence/run-48667778828-…`):** Linux 3205 passed;
+  validate-lab **198/198 on all three platforms**; cross-platform comparison **compatible**. Two tests failed, one per
+  platform, both new this checkpoint and both in the tests, not in a measurement:
+  - **F-R16-6 (macOS, SCL-05; inferred cause, shown by run 2):** the package's preflight refused on the macOS runner.
+    The likely cause: macOS has no `SC_AVPHYS_PAGES`, so available memory was unknown and the fail-safe check refused.
+    Fixed by reading `vm_stat` (free + inactive + speculative pages); SCL-06 tests the parser; the test now prints the
+    failing check.
+  - **F-R16-7 (Windows, M24-ET2D1-06; verified):** the test hashed the superseded freeze record's raw bytes; a Windows
+    checkout has CRLF line endings (raw `0ae546e3…`; after CRLF → LF `49b52d08…`, the recorded value). Fixed in the
+    test only; the script and both freeze records are unchanged, and the run's authorisation check already used the
+    CRLF → LF hash.
+  - Windows executed SCL-01..05 and LAB-MPM-014 (both cases) and they **passed**: the first execution of the
+    package's and the guard's Windows paths (PowerShell CIM listing, CTRL_BREAK_EVENT, taskkill, cleanup).
+- **Full local regression after the two fixes** at `6d201ae` (code; rebased onto the evidence commit): **3205 passed**,
+  34 skipped, 1 xfailed, 13 min 40 s (`results/checkpoint24/full_regression_6d201ae.txt`).
+- **Binding run 2:** *entered below when it has finished.*
 
 ## 12. GitHub Actions consumption
 
-*Entered after the run (below).*
+Estimated gross usage at list rates (Linux $0.006, Windows $0.010, macOS $0.062 a minute), before included minutes:
+
+| Run | Jobs (minutes, rounded up) | Minutes | Estimate |
+|---|---|---|---|
+| 48667778828 (binding 1) | macOS 14, Windows 33, Linux 34, comparison 1, evidence 1 | 83 | $1.41 |
+| binding 2 | *entered when finished* | | |
+
+- The m2-statistics workflow was skipped (no minutes). Every other push was docs-only or `[skip ci]`; no routine run.
+- **Actual billed expenditure:** the run's timing API reports 0 billable milliseconds for every job, which is
+  consistent with included minutes; the account's bill is not visible from this session.
+- The second binding run is due to F-R16-6 and F-R16-7: a fix for a macOS or Windows failure can only be shown on
+  that platform, and the workflow has no cheaper single-platform binding run.
+- **Local machines:** none used. Session machine: two full regressions (13 min each), the scaling mechanics test
+  (about 6 min, twice), the guard and package regressions against the previous code (about 2 min).
 
 ## 13. Remaining risks and genuine blockers
 

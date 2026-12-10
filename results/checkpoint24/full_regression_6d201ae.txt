@@ -1,0 +1,7 @@
+Full local regression, round 16 checkpoint 3, after binding run 1's two fixes
+commit 6d649f9 (= 6d201ae after rebasing onto the CI evidence commit a91c826; code identical), clean worktree /tmp/dsp-reg2
+command: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src nice -n 10 python3 -m pytest -q -p no:cacheprovider
+started 23:33:16, ended 23:46:57 UTC (2026-12-10)
+environment: CPython 3.13.18, numpy 2.5.3, scipy 1.18.1, Linux x86_64, shared 2-CPU
+
+3205 passed, 34 skipped, 1 xfailed in 820.37s (0:13:40)
