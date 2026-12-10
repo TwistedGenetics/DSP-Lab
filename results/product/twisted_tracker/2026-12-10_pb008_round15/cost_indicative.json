@@ -2,18 +2,18 @@
  "binary": "c15/scenario_render",
  "repeats": 3,
  "load_average_before": [
-  0.423828125,
-  0.24267578125,
-  0.20654296875
+  0.345703125,
+  0.25244140625,
+  0.21826171875
  ],
  "rows": {
   "48000/32/idle": {
    "off": {
     "blocks": 1500,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.05408787699999999,
-    "worst_block_re_its_duration": 0.327735,
-    "p99_block_re_its_duration": 0.071376915,
+    "mean_cpu_re_realtime": 0.054223811999999996,
+    "worst_block_re_its_duration": 0.39265950000000005,
+    "p99_block_re_its_duration": 0.05669856000000001,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -28,9 +28,9 @@
    "candidate": {
     "blocks": 1500,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.05618812699999999,
-    "worst_block_re_its_duration": 0.36125850000000004,
-    "p99_block_re_its_duration": 0.05865765,
+    "mean_cpu_re_realtime": 0.056298893999999995,
+    "worst_block_re_its_duration": 0.34644450000000004,
+    "p99_block_re_its_duration": 0.05850615,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -47,9 +47,9 @@
    "off": {
     "blocks": 1500,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.056395352999999995,
-    "worst_block_re_its_duration": 0.294396,
-    "p99_block_re_its_duration": 0.0968103,
+    "mean_cpu_re_realtime": 0.05634262699999999,
+    "worst_block_re_its_duration": 0.2792325,
+    "p99_block_re_its_duration": 0.09376995,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -64,9 +64,9 @@
    "candidate": {
     "blocks": 1500,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.07193041299999998,
-    "worst_block_re_its_duration": 0.37215750000000003,
-    "p99_block_re_its_duration": 0.16455418500000002,
+    "mean_cpu_re_realtime": 0.07172271899999999,
+    "worst_block_re_its_duration": 0.316902,
+    "p99_block_re_its_duration": 0.15626230500000002,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -83,9 +83,9 @@
    "off": {
     "blocks": 1500,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.056547033,
-    "worst_block_re_its_duration": 0.30258450000000003,
-    "p99_block_re_its_duration": 0.09870055500000001,
+    "mean_cpu_re_realtime": 0.056660450999999994,
+    "worst_block_re_its_duration": 0.31669200000000003,
+    "p99_block_re_its_duration": 0.09580278,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -100,9 +100,9 @@
    "candidate": {
     "blocks": 1500,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.17131056999999997,
-    "worst_block_re_its_duration": 0.33012600000000003,
-    "p99_block_re_its_duration": 0.26879026500000003,
+    "mean_cpu_re_realtime": 0.174469569,
+    "worst_block_re_its_duration": 0.315966,
+    "p99_block_re_its_duration": 0.280358235,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 1600,
@@ -119,9 +119,9 @@
    "off": {
     "blocks": 1505,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.07008108499999999,
-    "worst_block_re_its_duration": 0.285501,
-    "p99_block_re_its_duration": 0.11412123000000003,
+    "mean_cpu_re_realtime": 0.07175488299999999,
+    "worst_block_re_its_duration": 0.304134,
+    "p99_block_re_its_duration": 0.1359933,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -136,9 +136,9 @@
    "candidate": {
     "blocks": 1505,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.23479155799999998,
-    "worst_block_re_its_duration": 0.3614715,
-    "p99_block_re_its_duration": 0.34234734000000006,
+    "mean_cpu_re_realtime": 0.24241603199999998,
+    "worst_block_re_its_duration": 0.4006965,
+    "p99_block_re_its_duration": 0.36295008857142863,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 1640,
@@ -155,9 +155,9 @@
    "off": {
     "blocks": 1505,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.12490575799999999,
-    "worst_block_re_its_duration": 0.256986,
-    "p99_block_re_its_duration": 0.17600905500000005,
+    "mean_cpu_re_realtime": 0.13183215199999998,
+    "worst_block_re_its_duration": 0.31512,
+    "p99_block_re_its_duration": 0.19525382142857145,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -172,9 +172,9 @@
    "candidate": {
     "blocks": 1505,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.39785056499999993,
-    "worst_block_re_its_duration": 0.6045435,
-    "p99_block_re_its_duration": 0.533892195,
+    "mean_cpu_re_realtime": 0.4140730309999999,
+    "worst_block_re_its_duration": 0.6242610000000001,
+    "p99_block_re_its_duration": 0.5580017250000001,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 1640,
@@ -191,9 +191,9 @@
    "off": {
     "blocks": 2237,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.132146478,
-    "worst_block_re_its_duration": 0.2930295,
-    "p99_block_re_its_duration": 0.1916321454545455,
+    "mean_cpu_re_realtime": 0.132652181,
+    "worst_block_re_its_duration": 0.257805,
+    "p99_block_re_its_duration": 0.19008500181818186,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -208,9 +208,9 @@
    "candidate": {
     "blocks": 2237,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.43976294000000005,
-    "worst_block_re_its_duration": 0.8157945000000001,
-    "p99_block_re_its_duration": 0.5848857600000001,
+    "mean_cpu_re_realtime": 0.43963873500000006,
+    "worst_block_re_its_duration": 0.7901115000000001,
+    "p99_block_re_its_duration": 0.5966179650000002,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 2360,
@@ -227,9 +227,9 @@
    "off": {
     "blocks": 1500,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.040046898,
-    "worst_block_re_its_duration": 0.2919765,
-    "p99_block_re_its_duration": 0.08977591500000001,
+    "mean_cpu_re_realtime": 0.040691336999999994,
+    "worst_block_re_its_duration": 0.313257,
+    "p99_block_re_its_duration": 0.093725535,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -244,9 +244,9 @@
    "candidate": {
     "blocks": 1500,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.13049340899999998,
-    "worst_block_re_its_duration": 0.281202,
-    "p99_block_re_its_duration": 0.25673817,
+    "mean_cpu_re_realtime": 0.11284900199999999,
+    "worst_block_re_its_duration": 0.3307335,
+    "p99_block_re_its_duration": 0.27858344999999995,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 960,
@@ -263,9 +263,9 @@
    "off": {
     "blocks": 188,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.052436942,
-    "worst_block_re_its_duration": 0.08684475,
-    "p99_block_re_its_duration": 0.057631014374999914,
+    "mean_cpu_re_realtime": 0.053128054,
+    "worst_block_re_its_duration": 0.09149512500000001,
+    "p99_block_re_its_duration": 0.06053223562499991,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -280,9 +280,9 @@
    "candidate": {
     "blocks": 188,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.055063839,
-    "worst_block_re_its_duration": 0.1024610625,
-    "p99_block_re_its_duration": 0.06963072937499994,
+    "mean_cpu_re_realtime": 0.054725263,
+    "worst_block_re_its_duration": 0.10072518750000001,
+    "p99_block_re_its_duration": 0.060717809999999886,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -299,9 +299,9 @@
    "off": {
     "blocks": 188,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.055494549,
-    "worst_block_re_its_duration": 0.07904775,
-    "p99_block_re_its_duration": 0.062040508125000005,
+    "mean_cpu_re_realtime": 0.056000066,
+    "worst_block_re_its_duration": 0.0822718125,
+    "p99_block_re_its_duration": 0.064051464375,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -316,9 +316,9 @@
    "candidate": {
     "blocks": 188,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.07067615,
-    "worst_block_re_its_duration": 0.088203,
-    "p99_block_re_its_duration": 0.08702114625,
+    "mean_cpu_re_realtime": 0.070377878,
+    "worst_block_re_its_duration": 0.0870725625,
+    "p99_block_re_its_duration": 0.086470408125,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -335,9 +335,9 @@
    "off": {
     "blocks": 188,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.05545489,
-    "worst_block_re_its_duration": 0.0814186875,
-    "p99_block_re_its_duration": 0.0621925875,
+    "mean_cpu_re_realtime": 0.054257209,
+    "worst_block_re_its_duration": 0.077303625,
+    "p99_block_re_its_duration": 0.05983627125,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -352,9 +352,9 @@
    "candidate": {
     "blocks": 188,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.175174873,
-    "worst_block_re_its_duration": 0.1901491875,
-    "p99_block_re_its_duration": 0.1887224775,
+    "mean_cpu_re_realtime": 0.17012931,
+    "worst_block_re_its_duration": 0.1890811875,
+    "p99_block_re_its_duration": 0.186725775,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 1600,
@@ -371,9 +371,9 @@
    "off": {
     "blocks": 192,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.068444781,
-    "worst_block_re_its_duration": 0.07878918750000001,
-    "p99_block_re_its_duration": 0.07527426000000001,
+    "mean_cpu_re_realtime": 0.06950355,
+    "worst_block_re_its_duration": 0.0782505,
+    "p99_block_re_its_duration": 0.07686895875,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -388,9 +388,9 @@
    "candidate": {
     "blocks": 192,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.23873067899999997,
-    "worst_block_re_its_duration": 0.2677824375,
-    "p99_block_re_its_duration": 0.2649698325,
+    "mean_cpu_re_realtime": 0.24388642999999996,
+    "worst_block_re_its_duration": 0.276922125,
+    "p99_block_re_its_duration": 0.268887376875,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 1640,
@@ -407,9 +407,9 @@
    "off": {
     "blocks": 192,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.12944732299999998,
-    "worst_block_re_its_duration": 0.14307975,
-    "p99_block_re_its_duration": 0.13826813062499996,
+    "mean_cpu_re_realtime": 0.133085974,
+    "worst_block_re_its_duration": 0.148363125,
+    "p99_block_re_its_duration": 0.145085171125,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -424,9 +424,9 @@
    "candidate": {
     "blocks": 192,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.41644365799999994,
-    "worst_block_re_its_duration": 0.473182125,
-    "p99_block_re_its_duration": 0.47199690375000003,
+    "mean_cpu_re_realtime": 0.42176474099999994,
+    "worst_block_re_its_duration": 0.4765963125,
+    "p99_block_re_its_duration": 0.474491023125,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 1640,
@@ -443,9 +443,9 @@
    "off": {
     "blocks": 948,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.132992695,
-    "worst_block_re_its_duration": 0.1438393125,
-    "p99_block_re_its_duration": 0.141527655,
+    "mean_cpu_re_realtime": 0.135991479,
+    "worst_block_re_its_duration": 0.1494305625,
+    "p99_block_re_its_duration": 0.14877709875,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -460,9 +460,9 @@
    "candidate": {
     "blocks": 948,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.445293382,
-    "worst_block_re_its_duration": 0.4997300625,
-    "p99_block_re_its_duration": 0.49728192375,
+    "mean_cpu_re_realtime": 0.449550558,
+    "worst_block_re_its_duration": 0.5081840625,
+    "p99_block_re_its_duration": 0.500432175,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 2360,
@@ -479,9 +479,9 @@
    "off": {
     "blocks": 188,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.038747135,
-    "worst_block_re_its_duration": 0.07651068750000001,
-    "p99_block_re_its_duration": 0.061574578125,
+    "mean_cpu_re_realtime": 0.041408328,
+    "worst_block_re_its_duration": 0.0819320625,
+    "p99_block_re_its_duration": 0.07136276999999998,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -496,9 +496,9 @@
    "candidate": {
     "blocks": 188,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.131478038,
-    "worst_block_re_its_duration": 0.19946137500000002,
-    "p99_block_re_its_duration": 0.18706786125,
+    "mean_cpu_re_realtime": 0.112245701,
+    "worst_block_re_its_duration": 0.200767875,
+    "p99_block_re_its_duration": 0.19249730625,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 960,
@@ -515,9 +515,9 @@
    "off": {
     "blocks": 6000,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.138246604,
-    "worst_block_re_its_duration": 1.0567680000000002,
-    "p99_block_re_its_duration": 0.14448618000000002,
+    "mean_cpu_re_realtime": 0.14249849599999997,
+    "worst_block_re_its_duration": 1.018302,
+    "p99_block_re_its_duration": 0.14845236,
     "missed_deadlines": 2,
     "stats": {
      "stolen": 0,
@@ -532,9 +532,9 @@
    "candidate": {
     "blocks": 6000,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.14796363799999998,
-    "worst_block_re_its_duration": 1.084818,
-    "p99_block_re_its_duration": 0.15282024000000002,
+    "mean_cpu_re_realtime": 0.15088693599999997,
+    "worst_block_re_its_duration": 1.243548,
+    "p99_block_re_its_duration": 0.21916290000000005,
     "missed_deadlines": 2,
     "stats": {
      "stolen": 0,
@@ -551,10 +551,10 @@
    "off": {
     "blocks": 6000,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.15313223999999998,
-    "worst_block_re_its_duration": 1.1013840000000001,
-    "p99_block_re_its_duration": 0.3476911200000001,
-    "missed_deadlines": 1,
+    "mean_cpu_re_realtime": 0.14828250899999998,
+    "worst_block_re_its_duration": 1.3299960000000002,
+    "p99_block_re_its_duration": 0.34905624,
+    "missed_deadlines": 2,
     "stats": {
      "stolen": 0,
      "cut": 0,
@@ -568,9 +568,9 @@
    "candidate": {
     "blocks": 6000,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.18758675099999997,
-    "worst_block_re_its_duration": 1.352274,
-    "p99_block_re_its_duration": 0.4468689000000003,
+    "mean_cpu_re_realtime": 0.19088337199999997,
+    "worst_block_re_its_duration": 1.147326,
+    "p99_block_re_its_duration": 0.5033356200000003,
     "missed_deadlines": 1,
     "stats": {
      "stolen": 0,
@@ -587,9 +587,9 @@
    "off": {
     "blocks": 6000,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.143649806,
-    "worst_block_re_its_duration": 1.227894,
-    "p99_block_re_its_duration": 0.30770472000000004,
+    "mean_cpu_re_realtime": 0.146956596,
+    "worst_block_re_its_duration": 1.329606,
+    "p99_block_re_its_duration": 0.3516084000000001,
     "missed_deadlines": 1,
     "stats": {
      "stolen": 0,
@@ -604,10 +604,10 @@
    "candidate": {
     "blocks": 6000,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.49917312399999997,
-    "worst_block_re_its_duration": 1.108278,
-    "p99_block_re_its_duration": 0.8235115800000009,
-    "missed_deadlines": 1,
+    "mean_cpu_re_realtime": 0.508294403,
+    "worst_block_re_its_duration": 1.1516460000000002,
+    "p99_block_re_its_duration": 0.8794783800000002,
+    "missed_deadlines": 7,
     "stats": {
      "stolen": 1600,
      "cut": 0,
@@ -623,9 +623,9 @@
    "off": {
     "blocks": 6006,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.157377786,
-    "worst_block_re_its_duration": 1.2073200000000002,
-    "p99_block_re_its_duration": 0.32807064000000025,
+    "mean_cpu_re_realtime": 0.16101116399999998,
+    "worst_block_re_its_duration": 1.353108,
+    "p99_block_re_its_duration": 0.3956814000000001,
     "missed_deadlines": 1,
     "stats": {
      "stolen": 0,
@@ -640,10 +640,10 @@
    "candidate": {
     "blocks": 6006,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.6275225459999999,
-    "worst_block_re_its_duration": 1.2990517894736844,
-    "p99_block_re_its_duration": 1.0390888800000004,
-    "missed_deadlines": 77,
+    "mean_cpu_re_realtime": 0.6292718489999999,
+    "worst_block_re_its_duration": 1.3493052631578948,
+    "p99_block_re_its_duration": 1.0354137600000002,
+    "missed_deadlines": 81,
     "stats": {
      "stolen": 1640,
      "cut": 0,
@@ -659,9 +659,9 @@
    "off": {
     "blocks": 6006,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.216855908,
-    "worst_block_re_its_duration": 1.223544,
-    "p99_block_re_its_duration": 0.43446546,
+    "mean_cpu_re_realtime": 0.21996142299999996,
+    "worst_block_re_its_duration": 1.2015360000000002,
+    "p99_block_re_its_duration": 0.4589709600000001,
     "missed_deadlines": 1,
     "stats": {
      "stolen": 0,
@@ -676,10 +676,10 @@
    "candidate": {
     "blocks": 6006,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.7971795879999999,
-    "worst_block_re_its_duration": 1.4989844210526317,
-    "p99_block_re_its_duration": 1.2433264800000008,
-    "missed_deadlines": 251,
+    "mean_cpu_re_realtime": 0.7990907639999999,
+    "worst_block_re_its_duration": 1.6301973333333333,
+    "p99_block_re_its_duration": 1.2551971200000003,
+    "missed_deadlines": 257,
     "stats": {
      "stolen": 1640,
      "cut": 0,
@@ -695,9 +695,9 @@
    "off": {
     "blocks": 6738,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.217871855,
-    "worst_block_re_its_duration": 1.1702460000000001,
-    "p99_block_re_its_duration": 0.39703182000000004,
+    "mean_cpu_re_realtime": 0.220951981,
+    "worst_block_re_its_duration": 1.205646,
+    "p99_block_re_its_duration": 0.4239561,
     "missed_deadlines": 1,
     "stats": {
      "stolen": 0,
@@ -712,10 +712,10 @@
    "candidate": {
     "blocks": 6738,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.82943653,
-    "worst_block_re_its_duration": 1.5356580000000002,
-    "p99_block_re_its_duration": 1.3466502000000002,
-    "missed_deadlines": 362,
+    "mean_cpu_re_realtime": 0.835574281,
+    "worst_block_re_its_duration": 1.754046,
+    "p99_block_re_its_duration": 1.4137268400000005,
+    "missed_deadlines": 413,
     "stats": {
      "stolen": 2360,
      "cut": 568,
@@ -731,9 +731,9 @@
    "off": {
     "blocks": 6000,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.10285560399999999,
-    "worst_block_re_its_duration": 1.0908600000000002,
-    "p99_block_re_its_duration": 0.2862416400000005,
+    "mean_cpu_re_realtime": 0.10815645399999999,
+    "worst_block_re_its_duration": 1.139598,
+    "p99_block_re_its_duration": 0.3203556600000002,
     "missed_deadlines": 1,
     "stats": {
      "stolen": 0,
@@ -748,10 +748,10 @@
    "candidate": {
     "blocks": 6000,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.38014222899999994,
-    "worst_block_re_its_duration": 1.074084,
-    "p99_block_re_its_duration": 0.6874857000000004,
-    "missed_deadlines": 1,
+    "mean_cpu_re_realtime": 0.31764579499999995,
+    "worst_block_re_its_duration": 1.192758,
+    "p99_block_re_its_duration": 0.7043540400000085,
+    "missed_deadlines": 2,
     "stats": {
      "stolen": 960,
      "cut": 0,
@@ -767,9 +767,9 @@
    "off": {
     "blocks": 750,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.134019794,
-    "worst_block_re_its_duration": 0.28835475,
-    "p99_block_re_its_duration": 0.146881905,
+    "mean_cpu_re_realtime": 0.137363037,
+    "worst_block_re_its_duration": 0.26678025,
+    "p99_block_re_its_duration": 0.148661385,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -784,9 +784,9 @@
    "candidate": {
     "blocks": 750,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.141960491,
-    "worst_block_re_its_duration": 0.3548325,
-    "p99_block_re_its_duration": 0.15355815,
+    "mean_cpu_re_realtime": 0.144320075,
+    "worst_block_re_its_duration": 0.336282,
+    "p99_block_re_its_duration": 0.15625662,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -803,9 +803,9 @@
    "off": {
     "blocks": 750,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.134189821,
-    "worst_block_re_its_duration": 0.28681425,
-    "p99_block_re_its_duration": 0.16311583500000001,
+    "mean_cpu_re_realtime": 0.13839512699999998,
+    "worst_block_re_its_duration": 0.24918600000000002,
+    "p99_block_re_its_duration": 0.16255272750000002,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -820,9 +820,9 @@
    "candidate": {
     "blocks": 750,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.17698136199999998,
-    "worst_block_re_its_duration": 0.34983600000000004,
-    "p99_block_re_its_duration": 0.32918883,
+    "mean_cpu_re_realtime": 0.18412278299999998,
+    "worst_block_re_its_duration": 0.33596475000000003,
+    "p99_block_re_its_duration": 0.3312032775,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -839,9 +839,9 @@
    "off": {
     "blocks": 750,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.13953787699999998,
-    "worst_block_re_its_duration": 0.28233825,
-    "p99_block_re_its_duration": 0.1723150425,
+    "mean_cpu_re_realtime": 0.138911707,
+    "worst_block_re_its_duration": 0.25327425000000003,
+    "p99_block_re_its_duration": 0.1629056475,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -856,10 +856,10 @@
    "candidate": {
     "blocks": 750,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.504082285,
-    "worst_block_re_its_duration": 0.69104325,
-    "p99_block_re_its_duration": 0.674571405,
-    "missed_deadlines": 0,
+    "mean_cpu_re_realtime": 0.514140231,
+    "worst_block_re_its_duration": 1.12074975,
+    "p99_block_re_its_duration": 0.8915106749999999,
+    "missed_deadlines": 4,
     "stats": {
      "stolen": 1600,
      "cut": 0,
@@ -875,9 +875,9 @@
    "off": {
     "blocks": 753,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.152504493,
-    "worst_block_re_its_duration": 0.259146,
-    "p99_block_re_its_duration": 0.18683550750000003,
+    "mean_cpu_re_realtime": 0.154564349,
+    "worst_block_re_its_duration": 0.26968125000000004,
+    "p99_block_re_its_duration": 0.1850735775,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -892,9 +892,9 @@
    "candidate": {
     "blocks": 753,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.63279725,
-    "worst_block_re_its_duration": 0.8455875,
-    "p99_block_re_its_duration": 0.82285008,
+    "mean_cpu_re_realtime": 0.633709652,
+    "worst_block_re_its_duration": 0.8274577500000001,
+    "p99_block_re_its_duration": 0.8203294275,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 1640,
@@ -911,9 +911,9 @@
    "off": {
     "blocks": 753,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.21272061,
-    "worst_block_re_its_duration": 0.3012735,
-    "p99_block_re_its_duration": 0.25069554750000006,
+    "mean_cpu_re_realtime": 0.214491417,
+    "worst_block_re_its_duration": 0.26762025,
+    "p99_block_re_its_duration": 0.2530954125,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -928,10 +928,10 @@
    "candidate": {
     "blocks": 753,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.809881873,
-    "worst_block_re_its_duration": 1.07205375,
-    "p99_block_re_its_duration": 1.05834405,
-    "missed_deadlines": 31,
+    "mean_cpu_re_realtime": 0.8055137,
+    "worst_block_re_its_duration": 1.0712685,
+    "p99_block_re_its_duration": 1.0502473875,
+    "missed_deadlines": 28,
     "stats": {
      "stolen": 1640,
      "cut": 0,
@@ -947,9 +947,9 @@
    "off": {
     "blocks": 1509,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.21367328,
-    "worst_block_re_its_duration": 0.27698285714285714,
-    "p99_block_re_its_duration": 0.247540125,
+    "mean_cpu_re_realtime": 0.216818644,
+    "worst_block_re_its_duration": 0.2796311351351351,
+    "p99_block_re_its_duration": 0.2653435410921125,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -964,10 +964,10 @@
    "candidate": {
     "blocks": 1509,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.844825016,
-    "worst_block_re_its_duration": 1.28826075,
-    "p99_block_re_its_duration": 1.27133925,
-    "missed_deadlines": 47,
+    "mean_cpu_re_realtime": 0.846246523,
+    "worst_block_re_its_duration": 1.285908,
+    "p99_block_re_its_duration": 1.261818,
+    "missed_deadlines": 53,
     "stats": {
      "stolen": 2360,
      "cut": 568,
@@ -983,9 +983,9 @@
    "off": {
     "blocks": 750,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.10064126899999999,
-    "worst_block_re_its_duration": 0.28675500000000004,
-    "p99_block_re_its_duration": 0.1653657825,
+    "mean_cpu_re_realtime": 0.10304359599999999,
+    "worst_block_re_its_duration": 0.24349200000000001,
+    "p99_block_re_its_duration": 0.1658891325,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 0,
@@ -1000,9 +1000,9 @@
    "candidate": {
     "blocks": 750,
     "same_blocks_each_repeat": true,
-    "mean_cpu_re_realtime": 0.38621836499999995,
-    "worst_block_re_its_duration": 0.68925,
-    "p99_block_re_its_duration": 0.6655315275000001,
+    "mean_cpu_re_realtime": 0.31802575599999994,
+    "worst_block_re_its_duration": 0.6877665000000001,
+    "p99_block_re_its_duration": 0.6586111050000001,
     "missed_deadlines": 0,
     "stats": {
      "stolen": 960,
@@ -1017,9 +1017,9 @@
   }
  },
  "load_average_after": [
-  0.751953125,
-  0.36181640625,
-  0.25048828125
+  0.78515625,
+  0.3857421875,
+  0.267578125
  ],
  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
  "cpus": 2
