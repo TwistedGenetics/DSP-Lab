@@ -1,0 +1,1678 @@
+{
+ "result": {
+  "status": "exact arithmetic for review; not E-T2; nothing adopted; no root, no seed, no capture",
+  "registered_package": "registered (23, 52)",
+  "exploratory_packages": [
+   "(24, 52)",
+   "A: (23, 52) + scope statement and per-family upper bounds reported",
+   "B: (23, 52) + L3x",
+   "C: (24, 52) + cap 17",
+   "P1: (24, 52) + cap 17 + L3x",
+   "P2: (24, 52) + cap 18 + L3x"
+  ],
+  "packages": {
+   "registered (23, 52)": {
+    "registered": true,
+    "thresholds": {
+     "stage_1_reject_if_K1_at_least": 23,
+     "stage_2_reject_if_K1_plus_K2_at_least": 52,
+     "per_family_cap_reject_if_count_at_least": null,
+     "per_family_band_q_below_0.1_over_6000": null,
+     "registered_L3_band_q_below_0.1_stage_1": {
+      "identity": [
+       144,
+       240
+      ],
+      "integer-delay": [
+       144,
+       240
+      ],
+      "single-rate-filter": [
+       144,
+       240
+      ],
+      "noise-only": [
+       144,
+       239
+      ],
+      "band-limited": [
+       144,
+       239
+      ],
+      "transition-tone": [
+       144,
+       239
+      ]
+     },
+     "registered_law_and_hann_rules": "L1-L3 and H1-H3 as registered (section 6), unchanged"
+    },
+    "false_rejection": {
+     "T2A_plus_cap_joint_exact": 0.00933582996044835,
+     "at_stage_1": 0.0030106018464348115,
+     "law_L1_L3_registered": 0.001846,
+     "hann_H1_H3_registered": 0.001323,
+     "per_family_bands_sum": 0.0,
+     "overall_union_bound": 0.01250482996044835
+    },
+    "per_family_false_rejection": {
+     "identity": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.00021448965839351888
+     },
+     "integer-delay": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.00021448965839351888
+     },
+     "single-rate-filter": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.00021448965839351888
+     },
+     "noise-only": {
+      "registered_L3": 0.00024541141026328305,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.00024541141026328305
+     },
+     "band-limited": {
+      "registered_L3": 0.0002455005017187247,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.0002455005017187247
+     },
+     "transition-tone": {
+      "registered_L3": 0.00024546817188886706,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.00024546817188886706
+     }
+    },
+    "power_global": {
+     "1.5": 0.633025922873387,
+     "2.0": 0.9944057301393783,
+     "3.0": 0.9999999992812949
+    },
+    "power_one_family": {
+     "1.5": [
+      0.031053564567798064,
+      0.03105421434702693
+     ],
+     "2.0": [
+      0.08193037088668376,
+      0.0819330916421962
+     ],
+     "3.0": [
+      0.310526342893213,
+      0.31053813777589545
+     ],
+     "4.0": [
+      0.6330670628157054,
+      0.6330846264497243
+     ],
+     "5.0": [
+      0.8683509473338695,
+      0.8683633706961847
+     ],
+     "10.0": [
+      0.9999949326082198,
+      0.9999949349852707
+     ]
+    },
+    "power_one_family_defect": {
+     "scale": {
+      "T2A_plus_cap": [
+       0.08193037088671584,
+       0.08193309164213036
+      ],
+      "band": [
+       0.0,
+       0.0
+      ],
+      "registered_L3": [
+       0.9840047926043081,
+       0.9919326107728687
+      ],
+      "package_lower_bound": [
+       0.9840047926043081,
+       0.9919326107728687
+      ],
+      "package_upper_bound": [
+       1.0,
+       1.0
+      ]
+     },
+     "planned_scale": {
+      "T2A_plus_cap": [
+       0.0819303708866842,
+       0.08193072601453888
+      ],
+      "band": [
+       0.0,
+       0.0
+      ],
+      "registered_L3": [
+       0.5147342211556845,
+       0.8100120364464589
+      ],
+      "package_lower_bound": [
+       0.5147342211556845,
+       0.8100120364464589
+      ],
+      "package_upper_bound": [
+       0.5966648256764683,
+       0.8919424073331431
+      ]
+     },
+     "nu_true": {
+      "T2A_plus_cap": [
+       0.0819303708866228,
+       0.08193309164218932
+      ],
+      "band": [
+       0.0,
+       0.0
+      ],
+      "registered_L3": [
+       0.18951708614624727,
+       0.2566055559096727
+      ],
+      "package_lower_bound": [
+       0.18951708614624727,
+       0.2566055559096727
+      ],
+      "package_upper_bound": [
+       0.2714501777884365,
+       0.3385359267962955
+      ]
+     },
+     "contamination": {
+      "T2A_plus_cap": [
+       0.08193037088668376,
+       0.0819330916421962
+      ],
+      "band": [
+       0.0,
+       0.0
+      ],
+      "registered_L3": [
+       0.00024131061679263387,
+       0.000286389154141509
+      ],
+      "package_lower_bound": [
+       0.08193037088668376,
+       0.0819330916421962
+      ],
+      "package_upper_bound": [
+       0.08217440225898862,
+       0.08221711516869126
+      ]
+     }
+    },
+    "captures": {
+     "expected_H0": 35927.74555568557,
+     "expected_all_doubled": 21424.09378929618,
+     "maximum": 36000,
+     "cpu_minutes_H0_registered_rates": 26.197314467687395,
+     "cpu_minutes_maximum_registered_rates": 26.25,
+     "added_by_the_option": 0
+    }
+   },
+   "(24, 52)": {
+    "registered": false,
+    "thresholds": {
+     "stage_1_reject_if_K1_at_least": 24,
+     "stage_2_reject_if_K1_plus_K2_at_least": 52,
+     "per_family_cap_reject_if_count_at_least": null,
+     "per_family_band_q_below_0.1_over_6000": null,
+     "registered_L3_band_q_below_0.1_stage_1": {
+      "identity": [
+       144,
+       240
+      ],
+      "integer-delay": [
+       144,
+       240
+      ],
+      "single-rate-filter": [
+       144,
+       240
+      ],
+      "noise-only": [
+       144,
+       239
+      ],
+      "band-limited": [
+       144,
+       239
+      ],
+      "transition-tone": [
+       144,
+       239
+      ]
+     },
+     "registered_law_and_hann_rules": "L1-L3 and H1-H3 as registered (section 6), unchanged"
+    },
+    "false_rejection": {
+     "T2A_plus_cap_joint_exact": 0.008053185921202743,
+     "at_stage_1": 0.001452926465210412,
+     "law_L1_L3_registered": 0.001846,
+     "hann_H1_H3_registered": 0.001323,
+     "per_family_bands_sum": 0.0,
+     "overall_union_bound": 0.011222185921202743
+    },
+    "per_family_false_rejection": {
+     "identity": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.00021448965839351888
+     },
+     "integer-delay": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.00021448965839351888
+     },
+     "single-rate-filter": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.00021448965839351888
+     },
+     "noise-only": {
+      "registered_L3": 0.00024541141026328305,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.00024541141026328305
+     },
+     "band-limited": {
+      "registered_L3": 0.0002455005017187247,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.0002455005017187247
+     },
+     "transition-tone": {
+      "registered_L3": 0.00024546817188886706,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.00024546817188886706
+     }
+    },
+    "power_global": {
+     "1.5": 0.628540557670694,
+     "2.0": 0.9943029836436225,
+     "3.0": 0.999999999265352
+    },
+    "power_one_family": {
+     "1.5": [
+      0.02852944437252436,
+      0.028530066341403648
+     ],
+     "2.0": [
+      0.07789211869917678,
+      0.07789478157672014
+     ],
+     "3.0": [
+      0.30463126227835435,
+      0.30464304962841915
+     ],
+     "4.0": [
+      0.6285860319577383,
+      0.6286037422282778
+     ],
+     "5.0": [
+      0.8663832964652485,
+      0.8663958820650719
+     ],
+     "10.0": [
+      0.9999948269735682,
+      0.9999948293996733
+     ]
+    },
+    "power_one_family_defect": {
+     "scale": {
+      "T2A_plus_cap": [
+       0.07789211869920809,
+       0.07789478157665597
+      ],
+      "band": [
+       0.0,
+       0.0
+      ],
+      "registered_L3": [
+       0.9840047926043081,
+       0.9919326107728687
+      ],
+      "package_lower_bound": [
+       0.9840047926043081,
+       0.9919326107728687
+      ],
+      "package_upper_bound": [
+       1.0,
+       1.0
+      ]
+     },
+     "planned_scale": {
+      "T2A_plus_cap": [
+       0.077892118699177,
+       0.0778924662723871
+      ],
+      "band": [
+       0.0,
+       0.0
+      ],
+      "registered_L3": [
+       0.5147342211556845,
+       0.8100120364464589
+      ],
+      "package_lower_bound": [
+       0.5147342211556845,
+       0.8100120364464589
+      ],
+      "package_upper_bound": [
+       0.5926265685188532,
+       0.8879041551456359
+      ]
+     },
+     "nu_true": {
+      "T2A_plus_cap": [
+       0.07789211869911705,
+       0.07789478157671337
+      ],
+      "band": [
+       0.0,
+       0.0
+      ],
+      "registered_L3": [
+       0.18951708614624727,
+       0.2566055559096727
+      ],
+      "package_lower_bound": [
+       0.18951708614624727,
+       0.2566055559096727
+      ],
+      "package_upper_bound": [
+       0.26741186772296055,
+       0.33449767460878976
+      ]
+     },
+     "contamination": {
+      "T2A_plus_cap": [
+       0.07789211869917678,
+       0.07789478157672014
+      ],
+      "band": [
+       0.0,
+       0.0
+      ],
+      "registered_L3": [
+       0.00024131061679263387,
+       0.000286389154141509
+      ],
+      "package_lower_bound": [
+       0.07789211869917678,
+       0.07789478157672014
+      ],
+      "package_upper_bound": [
+       0.07813609219351267,
+       0.07817885542653938
+      ]
+     }
+    },
+    "captures": {
+     "expected_H0": 35965.12976483495,
+     "expected_all_doubled": 23374.688561765244,
+     "maximum": 36000,
+     "cpu_minutes_H0_registered_rates": 26.22457378685882,
+     "cpu_minutes_maximum_registered_rates": 26.25,
+     "added_by_the_option": 0
+    }
+   },
+   "A: (23, 52) + scope statement and per-family upper bounds reported": {
+    "registered": false,
+    "thresholds": {
+     "stage_1_reject_if_K1_at_least": 23,
+     "stage_2_reject_if_K1_plus_K2_at_least": 52,
+     "per_family_cap_reject_if_count_at_least": null,
+     "per_family_band_q_below_0.1_over_6000": null,
+     "registered_L3_band_q_below_0.1_stage_1": {
+      "identity": [
+       144,
+       240
+      ],
+      "integer-delay": [
+       144,
+       240
+      ],
+      "single-rate-filter": [
+       144,
+       240
+      ],
+      "noise-only": [
+       144,
+       239
+      ],
+      "band-limited": [
+       144,
+       239
+      ],
+      "transition-tone": [
+       144,
+       239
+      ]
+     },
+     "registered_law_and_hann_rules": "L1-L3 and H1-H3 as registered (section 6), unchanged"
+    },
+    "false_rejection": {
+     "T2A_plus_cap_joint_exact": 0.00933582996044835,
+     "at_stage_1": 0.0030106018464348115,
+     "law_L1_L3_registered": 0.001846,
+     "hann_H1_H3_registered": 0.001323,
+     "per_family_bands_sum": 0.0,
+     "overall_union_bound": 0.01250482996044835
+    },
+    "per_family_false_rejection": {
+     "identity": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.00021448965839351888
+     },
+     "integer-delay": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.00021448965839351888
+     },
+     "single-rate-filter": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.00021448965839351888
+     },
+     "noise-only": {
+      "registered_L3": 0.00024541141026328305,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.00024541141026328305
+     },
+     "band-limited": {
+      "registered_L3": 0.0002455005017187247,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.0002455005017187247
+     },
+     "transition-tone": {
+      "registered_L3": 0.00024546817188886706,
+      "cap_alone": 0.0,
+      "band": 0.0,
+      "union": 0.00024546817188886706
+     }
+    },
+    "power_global": {
+     "1.5": 0.633025922873387,
+     "2.0": 0.9944057301393783,
+     "3.0": 0.9999999992812949
+    },
+    "power_one_family": {
+     "1.5": [
+      0.031053564567798064,
+      0.03105421434702693
+     ],
+     "2.0": [
+      0.08193037088668376,
+      0.0819330916421962
+     ],
+     "3.0": [
+      0.310526342893213,
+      0.31053813777589545
+     ],
+     "4.0": [
+      0.6330670628157054,
+      0.6330846264497243
+     ],
+     "5.0": [
+      0.8683509473338695,
+      0.8683633706961847
+     ],
+     "10.0": [
+      0.9999949326082198,
+      0.9999949349852707
+     ]
+    },
+    "power_one_family_defect": {
+     "scale": {
+      "T2A_plus_cap": [
+       0.08193037088671584,
+       0.08193309164213036
+      ],
+      "band": [
+       0.0,
+       0.0
+      ],
+      "registered_L3": [
+       0.9840047926043081,
+       0.9919326107728687
+      ],
+      "package_lower_bound": [
+       0.9840047926043081,
+       0.9919326107728687
+      ],
+      "package_upper_bound": [
+       1.0,
+       1.0
+      ]
+     },
+     "planned_scale": {
+      "T2A_plus_cap": [
+       0.0819303708866842,
+       0.08193072601453888
+      ],
+      "band": [
+       0.0,
+       0.0
+      ],
+      "registered_L3": [
+       0.5147342211556845,
+       0.8100120364464589
+      ],
+      "package_lower_bound": [
+       0.5147342211556845,
+       0.8100120364464589
+      ],
+      "package_upper_bound": [
+       0.5966648256764683,
+       0.8919424073331431
+      ]
+     },
+     "nu_true": {
+      "T2A_plus_cap": [
+       0.0819303708866228,
+       0.08193309164218932
+      ],
+      "band": [
+       0.0,
+       0.0
+      ],
+      "registered_L3": [
+       0.18951708614624727,
+       0.2566055559096727
+      ],
+      "package_lower_bound": [
+       0.18951708614624727,
+       0.2566055559096727
+      ],
+      "package_upper_bound": [
+       0.2714501777884365,
+       0.3385359267962955
+      ]
+     },
+     "contamination": {
+      "T2A_plus_cap": [
+       0.08193037088668376,
+       0.0819330916421962
+      ],
+      "band": [
+       0.0,
+       0.0
+      ],
+      "registered_L3": [
+       0.00024131061679263387,
+       0.000286389154141509
+      ],
+      "package_lower_bound": [
+       0.08193037088668376,
+       0.0819330916421962
+      ],
+      "package_upper_bound": [
+       0.08217440225898862,
+       0.08221711516869126
+      ]
+     }
+    },
+    "captures": {
+     "expected_H0": 35927.74555568557,
+     "expected_all_doubled": 21424.09378929618,
+     "maximum": 36000,
+     "cpu_minutes_H0_registered_rates": 26.197314467687395,
+     "cpu_minutes_maximum_registered_rates": 26.25,
+     "added_by_the_option": 0
+    }
+   },
+   "B: (23, 52) + L3x": {
+    "registered": false,
+    "thresholds": {
+     "stage_1_reject_if_K1_at_least": 23,
+     "stage_2_reject_if_K1_plus_K2_at_least": 52,
+     "per_family_cap_reject_if_count_at_least": null,
+     "per_family_band_q_below_0.1_over_6000": {
+      "identity": [
+       484,
+       660
+      ],
+      "integer-delay": [
+       484,
+       660
+      ],
+      "single-rate-filter": [
+       484,
+       660
+      ],
+      "noise-only": [
+       483,
+       660
+      ],
+      "band-limited": [
+       483,
+       660
+      ],
+      "transition-tone": [
+       483,
+       660
+      ]
+     },
+     "registered_L3_band_q_below_0.1_stage_1": {
+      "identity": [
+       144,
+       240
+      ],
+      "integer-delay": [
+       144,
+       240
+      ],
+      "single-rate-filter": [
+       144,
+       240
+      ],
+      "noise-only": [
+       144,
+       239
+      ],
+      "band-limited": [
+       144,
+       239
+      ],
+      "transition-tone": [
+       144,
+       239
+      ]
+     },
+     "registered_law_and_hann_rules": "L1-L3 and H1-H3 as registered (section 6), unchanged"
+    },
+    "false_rejection": {
+     "T2A_plus_cap_joint_exact": 0.00933582996044835,
+     "at_stage_1": 0.0030106018464348115,
+     "law_L1_L3_registered": 0.001846,
+     "hann_H1_H3_registered": 0.001323,
+     "per_family_bands_sum": 0.0005541990356855277,
+     "overall_union_bound": 0.013059028996133877
+    },
+    "per_family_false_rejection": {
+     "identity": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.0,
+      "band": 9.690340981897128e-05,
+      "union": 0.00031139306821249016
+     },
+     "integer-delay": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.0,
+      "band": 9.690340981897128e-05,
+      "union": 0.00031139306821249016
+     },
+     "single-rate-filter": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.0,
+      "band": 9.690340981897128e-05,
+      "union": 0.00031139306821249016
+     },
+     "noise-only": {
+      "registered_L3": 0.00024541141026328305,
+      "cap_alone": 0.0,
+      "band": 8.78188384463293e-05,
+      "union": 0.0003332302487096124
+     },
+     "band-limited": {
+      "registered_L3": 0.0002455005017187247,
+      "cap_alone": 0.0,
+      "band": 8.783963030701815e-05,
+      "union": 0.0003333401320257428
+     },
+     "transition-tone": {
+      "registered_L3": 0.00024546817188886706,
+      "cap_alone": 0.0,
+      "band": 8.783033747526638e-05,
+      "union": 0.00033329850936413344
+     }
+    },
+    "power_global": {
+     "1.5": 0.633025922873387,
+     "2.0": 0.9944057301393783,
+     "3.0": 0.9999999992812949
+    },
+    "power_one_family": {
+     "1.5": [
+      0.031053564567798064,
+      0.03105421434702693
+     ],
+     "2.0": [
+      0.08193037088668376,
+      0.0819330916421962
+     ],
+     "3.0": [
+      0.310526342893213,
+      0.31053813777589545
+     ],
+     "4.0": [
+      0.6330670628157054,
+      0.6330846264497243
+     ],
+     "5.0": [
+      0.8683509473338695,
+      0.8683633706961847
+     ],
+     "10.0": [
+      0.9999949326082198,
+      0.9999949349852707
+     ]
+    },
+    "power_one_family_defect": {
+     "scale": {
+      "T2A_plus_cap": [
+       0.08193037088671584,
+       0.08193309164213036
+      ],
+      "band": [
+       0.9999999995615172,
+       0.9999999999483965
+      ],
+      "registered_L3": [
+       0.9840047926043081,
+       0.9919326107728687
+      ],
+      "package_lower_bound": [
+       0.9999999995615172,
+       0.9999999999483965
+      ],
+      "package_upper_bound": [
+       1.0,
+       1.0
+      ]
+     },
+     "planned_scale": {
+      "T2A_plus_cap": [
+       0.0819303708866842,
+       0.08193072601453888
+      ],
+      "band": [
+       0.991960148634074,
+       0.9999400576853544
+      ],
+      "registered_L3": [
+       0.5147342211556845,
+       0.8100120364464589
+      ],
+      "package_lower_bound": [
+       0.991960148634074,
+       0.9999400576853544
+      ],
+      "package_upper_bound": [
+       1.0,
+       1.0
+      ]
+     },
+     "nu_true": {
+      "T2A_plus_cap": [
+       0.0819303708866228,
+       0.08193309164218932
+      ],
+      "band": [
+       0.8308283822867663,
+       0.8897512456516188
+      ],
+      "registered_L3": [
+       0.18951708614624727,
+       0.2566055559096727
+      ],
+      "package_lower_bound": [
+       0.8308283822867663,
+       0.8897512456516188
+      ],
+      "package_upper_bound": [
+       1.0,
+       1.0
+      ]
+     },
+     "contamination": {
+      "T2A_plus_cap": [
+       0.08193037088668376,
+       0.0819330916421962
+      ],
+      "band": [
+       0.00013235491342370088,
+       0.00014777437515394343
+      ],
+      "registered_L3": [
+       0.00024131061679263387,
+       0.000286389154141509
+      ],
+      "package_lower_bound": [
+       0.08193037088668376,
+       0.0819330916421962
+      ],
+      "package_upper_bound": [
+       0.08232217663414255,
+       0.08235091859102725
+      ]
+     }
+    },
+    "captures": {
+     "expected_H0": 35927.74555568557,
+     "expected_all_doubled": 21424.09378929618,
+     "maximum": 36000,
+     "cpu_minutes_H0_registered_rates": 26.197314467687395,
+     "cpu_minutes_maximum_registered_rates": 26.25,
+     "added_by_the_option": 0
+    }
+   },
+   "C: (24, 52) + cap 17": {
+    "registered": false,
+    "thresholds": {
+     "stage_1_reject_if_K1_at_least": 24,
+     "stage_2_reject_if_K1_plus_K2_at_least": 52,
+     "per_family_cap_reject_if_count_at_least": 17,
+     "per_family_band_q_below_0.1_over_6000": null,
+     "registered_L3_band_q_below_0.1_stage_1": {
+      "identity": [
+       144,
+       240
+      ],
+      "integer-delay": [
+       144,
+       240
+      ],
+      "single-rate-filter": [
+       144,
+       240
+      ],
+      "noise-only": [
+       144,
+       239
+      ],
+      "band-limited": [
+       144,
+       239
+      ],
+      "transition-tone": [
+       144,
+       239
+      ]
+     },
+     "registered_law_and_hann_rules": "L1-L3 and H1-H3 as registered (section 6), unchanged"
+    },
+    "false_rejection": {
+     "T2A_plus_cap_joint_exact": 0.008843461712574552,
+     "at_stage_1": 0.001452926465210412,
+     "law_L1_L3_registered": 0.001846,
+     "hann_H1_H3_registered": 0.001323,
+     "per_family_bands_sum": 0.0,
+     "overall_union_bound": 0.012012461712574552
+    },
+    "per_family_false_rejection": {
+     "identity": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.00017203333649152926,
+      "band": 0.0,
+      "union": 0.00038652299488504813
+     },
+     "integer-delay": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.00017203333649152926,
+      "band": 0.0,
+      "union": 0.00038652299488504813
+     },
+     "single-rate-filter": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.00017203333649152926,
+      "band": 0.0,
+      "union": 0.00038652299488504813
+     },
+     "noise-only": {
+      "registered_L3": 0.00024541141026328305,
+      "cap_alone": 0.00017199519918293402,
+      "band": 0.0,
+      "union": 0.00041740660944621707
+     },
+     "band-limited": {
+      "registered_L3": 0.0002455005017187247,
+      "cap_alone": 0.0001720001767053884,
+      "band": 0.0,
+      "union": 0.00041750067842411307
+     },
+     "transition-tone": {
+      "registered_L3": 0.00024546817188886706,
+      "cap_alone": 0.00017199847381917154,
+      "band": 0.0,
+      "union": 0.0004174666457080386
+     }
+    },
+    "power_global": {
+     "1.5": 0.6313244727994913,
+     "2.0": 0.9943680407869409,
+     "3.0": 0.9999999992756108
+    },
+    "power_one_family": {
+     "1.5": [
+      0.037183925295847464,
+      0.03718597465601481
+     ],
+     "2.0": [
+      0.1493680585073307,
+      0.1493799207661045
+     ],
+     "3.0": [
+      0.6613930537669372,
+      0.6614201253029319
+     ],
+     "4.0": [
+      0.9505732537060748,
+      0.9505820021011091
+     ],
+     "5.0": [
+      0.9966681098001271,
+      0.9966690584429211
+     ],
+     "10.0": [
+      0.9999999999881579,
+      0.9999999999881681
+     ]
+    },
+    "power_one_family_defect": {
+     "scale": {
+      "T2A_plus_cap": [
+       0.14936805850741208,
+       0.14937992076593765
+      ],
+      "band": [
+       0.0,
+       0.0
+      ],
+      "registered_L3": [
+       0.9840047926043081,
+       0.9919326107728687
+      ],
+      "package_lower_bound": [
+       0.9840047926043081,
+       0.9919326107728687
+      ],
+      "package_upper_bound": [
+       1.0,
+       1.0
+      ]
+     },
+     "planned_scale": {
+      "T2A_plus_cap": [
+       0.1493680585073317,
+       0.14936960680316191
+      ],
+      "band": [
+       0.0,
+       0.0
+      ],
+      "registered_L3": [
+       0.5147342211556845,
+       0.8100120364464589
+      ],
+      "package_lower_bound": [
+       0.5147342211556845,
+       0.8100120364464589
+      ],
+      "package_upper_bound": [
+       0.6641032982660988,
+       0.9593800949537906
+      ]
+     },
+     "nu_true": {
+      "T2A_plus_cap": [
+       0.14936805850717572,
+       0.14937992076608708
+      ],
+      "band": [
+       0.0,
+       0.0
+      ],
+      "registered_L3": [
+       0.18951708614624727,
+       0.2566055559096727
+      ],
+      "package_lower_bound": [
+       0.18951708614624727,
+       0.2566055559096727
+      ],
+      "package_upper_bound": [
+       0.3388970069123344,
+       0.4059736144168484
+      ]
+     },
+     "contamination": {
+      "T2A_plus_cap": [
+       0.1493680585073307,
+       0.1493799207661045
+      ],
+      "band": [
+       0.0,
+       0.0
+      ],
+      "registered_L3": [
+       0.00024131061679263387,
+       0.000286389154141509
+      ],
+      "package_lower_bound": [
+       0.1493680585073307,
+       0.1493799207661045
+      ],
+      "package_upper_bound": [
+       0.14962123138289704,
+       0.14965599595733106
+      ]
+     }
+    },
+    "captures": {
+     "expected_H0": 35965.12976483495,
+     "expected_all_doubled": 23374.688561765244,
+     "maximum": 36000,
+     "cpu_minutes_H0_registered_rates": 26.22457378685882,
+     "cpu_minutes_maximum_registered_rates": 26.25,
+     "added_by_the_option": 0
+    }
+   },
+   "P1: (24, 52) + cap 17 + L3x": {
+    "registered": false,
+    "thresholds": {
+     "stage_1_reject_if_K1_at_least": 24,
+     "stage_2_reject_if_K1_plus_K2_at_least": 52,
+     "per_family_cap_reject_if_count_at_least": 17,
+     "per_family_band_q_below_0.1_over_6000": {
+      "identity": [
+       484,
+       660
+      ],
+      "integer-delay": [
+       484,
+       660
+      ],
+      "single-rate-filter": [
+       484,
+       660
+      ],
+      "noise-only": [
+       483,
+       660
+      ],
+      "band-limited": [
+       483,
+       660
+      ],
+      "transition-tone": [
+       483,
+       660
+      ]
+     },
+     "registered_L3_band_q_below_0.1_stage_1": {
+      "identity": [
+       144,
+       240
+      ],
+      "integer-delay": [
+       144,
+       240
+      ],
+      "single-rate-filter": [
+       144,
+       240
+      ],
+      "noise-only": [
+       144,
+       239
+      ],
+      "band-limited": [
+       144,
+       239
+      ],
+      "transition-tone": [
+       144,
+       239
+      ]
+     },
+     "registered_law_and_hann_rules": "L1-L3 and H1-H3 as registered (section 6), unchanged"
+    },
+    "false_rejection": {
+     "T2A_plus_cap_joint_exact": 0.008843461712574552,
+     "at_stage_1": 0.001452926465210412,
+     "law_L1_L3_registered": 0.001846,
+     "hann_H1_H3_registered": 0.001323,
+     "per_family_bands_sum": 0.0005541990356855277,
+     "overall_union_bound": 0.01256666074826008
+    },
+    "per_family_false_rejection": {
+     "identity": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.00017203333649152926,
+      "band": 9.690340981897128e-05,
+      "union": 0.00048342640470401944
+     },
+     "integer-delay": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.00017203333649152926,
+      "band": 9.690340981897128e-05,
+      "union": 0.00048342640470401944
+     },
+     "single-rate-filter": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 0.00017203333649152926,
+      "band": 9.690340981897128e-05,
+      "union": 0.00048342640470401944
+     },
+     "noise-only": {
+      "registered_L3": 0.00024541141026328305,
+      "cap_alone": 0.00017199519918293402,
+      "band": 8.78188384463293e-05,
+      "union": 0.0005052254478925464
+     },
+     "band-limited": {
+      "registered_L3": 0.0002455005017187247,
+      "cap_alone": 0.0001720001767053884,
+      "band": 8.783963030701815e-05,
+      "union": 0.0005053403087311312
+     },
+     "transition-tone": {
+      "registered_L3": 0.00024546817188886706,
+      "cap_alone": 0.00017199847381917154,
+      "band": 8.783033747526638e-05,
+      "union": 0.000505296983183305
+     }
+    },
+    "power_global": {
+     "1.5": 0.6313244727994913,
+     "2.0": 0.9943680407869409,
+     "3.0": 0.9999999992756108
+    },
+    "power_one_family": {
+     "1.5": [
+      0.037183925295847464,
+      0.03718597465601481
+     ],
+     "2.0": [
+      0.1493680585073307,
+      0.1493799207661045
+     ],
+     "3.0": [
+      0.6613930537669372,
+      0.6614201253029319
+     ],
+     "4.0": [
+      0.9505732537060748,
+      0.9505820021011091
+     ],
+     "5.0": [
+      0.9966681098001271,
+      0.9966690584429211
+     ],
+     "10.0": [
+      0.9999999999881579,
+      0.9999999999881681
+     ]
+    },
+    "power_one_family_defect": {
+     "scale": {
+      "T2A_plus_cap": [
+       0.14936805850741208,
+       0.14937992076593765
+      ],
+      "band": [
+       0.9999999995615172,
+       0.9999999999483965
+      ],
+      "registered_L3": [
+       0.9840047926043081,
+       0.9919326107728687
+      ],
+      "package_lower_bound": [
+       0.9999999995615172,
+       0.9999999999483965
+      ],
+      "package_upper_bound": [
+       1.0,
+       1.0
+      ]
+     },
+     "planned_scale": {
+      "T2A_plus_cap": [
+       0.1493680585073317,
+       0.14936960680316191
+      ],
+      "band": [
+       0.991960148634074,
+       0.9999400576853544
+      ],
+      "registered_L3": [
+       0.5147342211556845,
+       0.8100120364464589
+      ],
+      "package_lower_bound": [
+       0.991960148634074,
+       0.9999400576853544
+      ],
+      "package_upper_bound": [
+       1.0,
+       1.0
+      ]
+     },
+     "nu_true": {
+      "T2A_plus_cap": [
+       0.14936805850717572,
+       0.14937992076608708
+      ],
+      "band": [
+       0.8308283822867663,
+       0.8897512456516188
+      ],
+      "registered_L3": [
+       0.18951708614624727,
+       0.2566055559096727
+      ],
+      "package_lower_bound": [
+       0.8308283822867663,
+       0.8897512456516188
+      ],
+      "package_upper_bound": [
+       1.0,
+       1.0
+      ]
+     },
+     "contamination": {
+      "T2A_plus_cap": [
+       0.1493680585073307,
+       0.1493799207661045
+      ],
+      "band": [
+       0.00013235491342370088,
+       0.00014777437515394343
+      ],
+      "registered_L3": [
+       0.00024131061679263387,
+       0.000286389154141509
+      ],
+      "package_lower_bound": [
+       0.1493680585073307,
+       0.1493799207661045
+      ],
+      "package_upper_bound": [
+       0.149769005758051,
+       0.14978979937966705
+      ]
+     }
+    },
+    "captures": {
+     "expected_H0": 35965.12976483495,
+     "expected_all_doubled": 23374.688561765244,
+     "maximum": 36000,
+     "cpu_minutes_H0_registered_rates": 26.22457378685882,
+     "cpu_minutes_maximum_registered_rates": 26.25,
+     "added_by_the_option": 0
+    }
+   },
+   "P2: (24, 52) + cap 18 + L3x": {
+    "registered": false,
+    "thresholds": {
+     "stage_1_reject_if_K1_at_least": 24,
+     "stage_2_reject_if_K1_plus_K2_at_least": 52,
+     "per_family_cap_reject_if_count_at_least": 18,
+     "per_family_band_q_below_0.1_over_6000": {
+      "identity": [
+       484,
+       660
+      ],
+      "integer-delay": [
+       484,
+       660
+      ],
+      "single-rate-filter": [
+       484,
+       660
+      ],
+      "noise-only": [
+       483,
+       660
+      ],
+      "band-limited": [
+       483,
+       660
+      ],
+      "transition-tone": [
+       483,
+       660
+      ]
+     },
+     "registered_L3_band_q_below_0.1_stage_1": {
+      "identity": [
+       144,
+       240
+      ],
+      "integer-delay": [
+       144,
+       240
+      ],
+      "single-rate-filter": [
+       144,
+       240
+      ],
+      "noise-only": [
+       144,
+       239
+      ],
+      "band-limited": [
+       144,
+       239
+      ],
+      "transition-tone": [
+       144,
+       239
+      ]
+     },
+     "registered_law_and_hann_rules": "L1-L3 and H1-H3 as registered (section 6), unchanged"
+    },
+    "false_rejection": {
+     "T2A_plus_cap_joint_exact": 0.008291680479379782,
+     "at_stage_1": 0.001452926465210412,
+     "law_L1_L3_registered": 0.001846,
+     "hann_H1_H3_registered": 0.001323,
+     "per_family_bands_sum": 0.0005541990356855277,
+     "overall_union_bound": 0.012014879515065309
+    },
+    "per_family_false_rejection": {
+     "identity": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 5.585599545964165e-05,
+      "band": 9.690340981897128e-05,
+      "union": 0.00036724906367213185
+     },
+     "integer-delay": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 5.585599545964165e-05,
+      "band": 9.690340981897128e-05,
+      "union": 0.00036724906367213185
+     },
+     "single-rate-filter": {
+      "registered_L3": 0.00021448965839351888,
+      "cap_alone": 5.585599545964165e-05,
+      "band": 9.690340981897128e-05,
+      "union": 0.00036724906367213185
+     },
+     "noise-only": {
+      "registered_L3": 0.00024541141026328305,
+      "cap_alone": 5.5842568060342714e-05,
+      "band": 8.78188384463293e-05,
+      "union": 0.000389072816769955
+     },
+     "band-limited": {
+      "registered_L3": 0.0002455005017187247,
+      "cap_alone": 5.584432053376764e-05,
+      "band": 8.783963030701815e-05,
+      "union": 0.0003891844525595105
+     },
+     "transition-tone": {
+      "registered_L3": 0.00024546817188886706,
+      "cap_alone": 5.584372098542907e-05,
+      "band": 8.783033747526638e-05,
+      "union": 0.0003891422303495625
+     }
+    },
+    "power_global": {
+     "1.5": 0.6294896189668748,
+     "2.0": 0.9943257705246549,
+     "3.0": 0.9999999992690024
+    },
+    "power_one_family": {
+     "1.5": [
+      0.03229069696667575,
+      0.03229202621826466
+     ],
+     "2.0": [
+      0.1189073745049849,
+      0.11891608860218383
+     ],
+     "3.0": [
+      0.5870909856161989,
+      0.587118910440894
+     ],
+     "4.0": [
+      0.9260921078709272,
+      0.9261039823935624
+     ],
+     "5.0": [
+      0.993990623951786,
+      0.9939922263831208
+     ],
+     "10.0": [
+      0.9999999999591068,
+      0.9999999999591411
+     ]
+    },
+    "power_one_family_defect": {
+     "scale": {
+      "T2A_plus_cap": [
+       0.11890737450504929,
+       0.1189160886020525
+      ],
+      "band": [
+       0.9999999995615172,
+       0.9999999999483965
+      ],
+      "registered_L3": [
+       0.9840047926043081,
+       0.9919326107728687
+      ],
+      "package_lower_bound": [
+       0.9999999995615172,
+       0.9999999999483965
+      ],
+      "package_upper_bound": [
+       1.0,
+       1.0
+      ]
+     },
+     "planned_scale": {
+      "T2A_plus_cap": [
+       0.1189073745049859,
+       0.11890851188884888
+      ],
+      "band": [
+       0.991960148634074,
+       0.9999400576853544
+      ],
+      "registered_L3": [
+       0.5147342211556845,
+       0.8100120364464589
+      ],
+      "package_lower_bound": [
+       0.991960148634074,
+       0.9999400576853544
+      ],
+      "package_upper_bound": [
+       1.0,
+       1.0
+      ]
+     },
+     "nu_true": {
+      "T2A_plus_cap": [
+       0.118907374504863,
+       0.11891608860217029
+      ],
+      "band": [
+       0.8308283822867663,
+       0.8897512456516188
+      ],
+      "registered_L3": [
+       0.18951708614624727,
+       0.2566055559096727
+      ],
+      "package_lower_bound": [
+       0.8308283822867663,
+       0.8897512456516188
+      ],
+      "package_upper_bound": [
+       1.0,
+       1.0
+      ]
+     },
+     "contamination": {
+      "T2A_plus_cap": [
+       0.1189073745049849,
+       0.11891608860218383
+      ],
+      "band": [
+       0.00013235491342370088,
+       0.00014777437515394343
+      ],
+      "registered_L3": [
+       0.00024131061679263387,
+       0.000286389154141509
+      ],
+      "package_lower_bound": [
+       0.1189073745049849,
+       0.11891608860218383
+      ],
+      "package_upper_bound": [
+       0.11930517359413041,
+       0.11932870446534813
+      ]
+     }
+    },
+    "captures": {
+     "expected_H0": 35965.12976483495,
+     "expected_all_doubled": 23374.688561765244,
+     "maximum": 36000,
+     "cpu_minutes_H0_registered_rates": 26.22457378685882,
+     "cpu_minutes_maximum_registered_rates": 26.25,
+     "added_by_the_option": 0
+    }
+   }
+  },
+  "defects_doubling_one_family": {
+   "scale": {
+    "identity": {
+     "g_u": 1.0732223768604698,
+     "g_p": 1.0732223768604698
+    },
+    "integer-delay": {
+     "g_u": 1.0732223768604698,
+     "g_p": 1.0732223768604698
+    },
+    "single-rate-filter": {
+     "g_u": 1.0732223768604698,
+     "g_p": 1.0732223768604698
+    },
+    "noise-only": {
+     "g_u": 1.0697261935470856,
+     "g_p": 1.0697261935470856
+    },
+    "band-limited": {
+     "g_u": 1.070183796256833,
+     "g_p": 1.070183796256833
+    },
+    "transition-tone": {
+     "g_u": 1.0700272021864714,
+     "g_p": 1.0700272021864714
+    }
+   },
+   "planned_scale": {
+    "noise-only": {
+     "g_p": 1.2108839377016842
+    },
+    "band-limited": {
+     "g_p": 1.2546279719123636
+    },
+    "transition-tone": {
+     "g_p": 1.3134566202266367
+    }
+   },
+   "nu_true": {
+    "identity": {
+     "nu_true": 120.60617993335521
+    },
+    "integer-delay": {
+     "nu_true": 120.60617993335521
+    },
+    "single-rate-filter": {
+     "nu_true": 120.60617993335521
+    },
+    "noise-only": {
+     "nu_true": 131.11439998978196
+    },
+    "band-limited": {
+     "nu_true": 129.66307525291222
+    },
+    "transition-tone": {
+     "nu_true": 130.1570305692523
+    }
+   },
+   "contamination": {
+    "identity": {
+     "contamination": 0.0010004052889580263
+    },
+    "integer-delay": {
+     "contamination": 0.0010004052889580263
+    },
+    "single-rate-filter": {
+     "contamination": 0.0010004052889580263
+    },
+    "noise-only": {
+     "contamination": 0.0010003859500518247
+    },
+    "band-limited": {
+     "contamination": 0.0010003884742973924
+    },
+    "transition-tone": {
+     "contamination": 0.0010003876107217205
+    }
+   }
+  },
+  "null_rate_at_alpha_T": {
+   "identity": 0.0009994054784315898,
+   "integer-delay": 0.0009994054784315898,
+   "single-rate-filter": 0.0009994054784315898,
+   "noise-only": 0.0009993861781605168,
+   "band-limited": 0.0009993886973632073,
+   "transition-tone": 0.0009993878355127675
+  },
+  "hann_arm": {
+   "registered": "H1 per planned-absent bin p < 0.1 in [147, 257]; H2 p < 0.01 in [5, 41]; H3 hann trusted captures <= 16 of 6000; size <= 0.001323 (registered)",
+   "H3_power_one_family_rate_multiplied": {
+    "1.0": 0.00017321172937916266,
+    "2.0": 0.0036909913287034015,
+    "3.0": 0.026898429499841215,
+    "5.0": 0.24374731650138926
+   }
+  },
+  "seconds": 18.556284489000063
+ },
+ "provenance": {
+  "git_head": "a8d4a835b9b52ba4ea19d75f9251ced3a9bb889b",
+  "worktree_clean": true,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "loadavg": [
+   "0.45",
+   "0.29",
+   "0.25"
+  ],
+  "command": "PYTHONPATH=src nice -n 10 python scripts/m2_4/e_t2_final_r15.py write"
+ }
+}
