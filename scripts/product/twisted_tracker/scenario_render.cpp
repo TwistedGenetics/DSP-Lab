@@ -16,6 +16,14 @@
 // Round 13: TT_ZOH=0 turns STEPPED off (linear interpolation) for the Paula models.
 // Round 14: TT_TIMING=<file> appends each render chunk's length (samples, int32) and wall time (ns, int64), for per-block cost.
 // Round 14: TT_GUARD="<ms>,<region ends 0/1>,<short rule 0/1>" sets the end-of-sample guard study (end_guard_candidate.diff).
+// Round 15 (any product version; each hook is used only where the product has it):
+//   TT_GUARD6="<ms>,<heritage 0/1>"           checkpoint 6's Player::setEndGuardStudy (ms, heritageToo)
+//   TT_GUARDOPT="<region ends 0/1>,<short 0/1>" round 15 candidate's setEndGuardStudyOptions (short 0: quarter cap, 1: none under 4 G)
+//   TT_TAILOPT="<skipUnsounded 0/1>,<stopAtOnset 0/1>"  checkpoint 6's setTailStudyOptions
+//   TT_STOPREL="<ms>,<heritage 0/1>"           round 15 candidate's setStopReleaseStudy (STOP and restart release)
+//   events: y:<sample> play the song (playSong) at that sample;  n:<sample>:<k> replace the project at that sample, as the
+//           app loads one (stop, all keys off, swap in a song whose every instrument plays instrument k's data, setSong)
+//   a "<name>.stats" file: stolen cut shortened guards stops quickPeak tailPeak (-1 where the product lacks the counter)
 #include "engine/Player.h"
 #include "engine/BuiltinSynths.h"
 #include "engine/Song.h"
@@ -45,6 +53,32 @@ static void wav (const std::string& path, const std::vector<float>& l, const std
 }
 struct Ev { char k; long a, b, c, d, e; };
 template <class P> int tailsCutOf (const P& p) { if constexpr (requires { p.tailsCut; }) return p.tailsCut; else return -1; }   // (round 13: the candidate's count)
+// TT_GUARD on any version: round 14's diff (ms, region ends, short rule), or checkpoint 6 + the round 15 candidate with every
+// model allowed (round 14's diff had no heritage switch) and the same region / short options
+template <class P> void setGuard14 (P& p, double ms, bool rg, int sh)
+{
+    if constexpr (requires { p.setEndGuardStudy (1.0, true, 1); }) p.setEndGuardStudy (ms, rg, sh);
+    else if constexpr (requires { p.setEndGuardStudyOptions (true, 1); }) { p.setEndGuardStudy (ms, true); p.setEndGuardStudyOptions (rg, sh); }
+    else std::fprintf (stderr, "TT_GUARD: this product has no guard study with region / short options\n");
+}
+template <class P> int guardsOf (const P& p) { if constexpr (requires { p.guardsApplied; }) return p.guardsApplied; else if constexpr (requires { p.endGuardsArmed; }) return p.endGuardsArmed; else return -1; }
+template <class P> void setGuard6 (P& p, double ms, bool h) { if constexpr (requires { p.setEndGuardStudy (1.0, true); }) p.setEndGuardStudy (ms, h); }
+template <class P> void setGuardOpt (P& p, bool rg, int sh) { if constexpr (requires { p.setEndGuardStudyOptions (true, 1); }) p.setEndGuardStudyOptions (rg, sh); }
+template <class P> void setTailOpt (P& p, bool a, bool b) { if constexpr (requires { p.setTailStudyOptions (true, true); }) p.setTailStudyOptions (a, b); }
+template <class P> bool setStopRel (P& p, double ms, bool h) { if constexpr (requires { p.setStopReleaseStudy (1.0, true); }) { p.setStopReleaseStudy (ms, h); return true; } else return false; }
+template <class P> void stats (const P& p, FILE* f)
+{
+    auto g = [&] (auto fn) -> int { if constexpr (requires { fn (p); }) return fn (p); else return -1; };
+    int v[7] = { -1, -1, -1, -1, -1, -1, -1 };
+    if constexpr (requires { p.tailsStolen; }) v[0] = p.tailsStolen;
+    if constexpr (requires { p.tailsCut; }) v[1] = p.tailsCut;
+    if constexpr (requires { p.tailsShortened; }) v[2] = p.tailsShortened;
+    if constexpr (requires { p.endGuardsArmed; }) v[3] = p.endGuardsArmed;
+    if constexpr (requires { p.stopReleases; }) v[4] = p.stopReleases;
+    if constexpr (requires { p.tailStats(); }) { const auto t = p.tailStats(); v[5] = t.quickPeak; v[6] = t.tailPeak; }
+    (void) g;
+    std::fprintf (f, "%d %d %d %d %d %d %d\n", v[0], v[1], v[2], v[3], v[4], v[5], v[6]);
+}
 int main (int argc, char** argv)
 {
     if (argc < 3) { std::fprintf (stderr, "usage: scenario_render <scenario file> <out dir> [sample rate]\n"); return 2; }
@@ -129,9 +163,12 @@ int main (int argc, char** argv)
         // (the product's own test-only release tail, b3.1/checkpoint-3 onward: TT_TAIL="<ms>,<0 linear | 1 raised cosine>")
         if (const char* tt = std::getenv ("TT_TAIL")) { double ms = 0; int c = 0; std::sscanf (tt, "%lf,%d", &ms, &c); p.setTailStudy (ms, c != 0); }
 #endif
-#ifdef HAVE_GUARDSTUDY
-        if (const char* tg = std::getenv ("TT_GUARD")) { double ms = 0; int rg = 0, sh = 1; std::sscanf (tg, "%lf,%d,%d", &ms, &rg, &sh); p.setEndGuardStudy (ms, rg != 0, sh); }
-#endif
+        if (const char* tg = std::getenv ("TT_GUARD")) { double ms = 0; int rg = 0, sh = 1; std::sscanf (tg, "%lf,%d,%d", &ms, &rg, &sh); setGuard14 (p, ms, rg != 0, sh); }
+        if (const char* g6 = std::getenv ("TT_GUARD6")) { double ms = 0; int h = 0; std::sscanf (g6, "%lf,%d", &ms, &h); setGuard6 (p, ms, h != 0); }
+        if (const char* go = std::getenv ("TT_GUARDOPT")) { int rg = 0, sh = 0; std::sscanf (go, "%d,%d", &rg, &sh); setGuardOpt (p, rg != 0, sh); }
+        if (const char* to = std::getenv ("TT_TAILOPT")) { int a = 0, b = 0; std::sscanf (to, "%d,%d", &a, &b); setTailOpt (p, a != 0, b != 0); }
+        if (const char* sr2 = std::getenv ("TT_STOPREL")) { double ms = 0; int h = 0; std::sscanf (sr2, "%lf,%d", &ms, &h); if (! setStopRel (p, ms, h != 0)) std::fprintf (stderr, "TT_STOPREL: this product has no STOP study\n"); }
+        std::unique_ptr<Song> nextSong;   // (event n: the song that replaces this one)
         p.synths().factory = [] (int, const Instrument& i2, double r) { return createBuiltinSynth (i2, r); };
         p.synths().syncNow (s, sr); p.synths().prepare (sr, MixerEngine::kMaxBlock);
         p.setSong (&s); p.mixer().syncEffectsNow (s.mixer);
@@ -150,6 +187,14 @@ int main (int argc, char** argv)
                     if (v.k == 'o') p.jamNoteOff ((int) v.b);
                     if (v.k == 'a') p.jamAllOff();
                     if (v.k == 's') p.stop();
+                    if (v.k == 'y') p.playSong();
+                    if (v.k == 'n')
+                    {
+                        // as PaulaProcessor::loadSong does under its lock: stop, all keys off, swap, setSong
+                        nextSong = std::make_unique<Song> (s);
+                        for (auto& I : nextSong->instruments) if (! I.data.empty()) { I.data = insts.at ((int) v.b).first; I.dataR.clear(); I.slices.clear(); I.playStart = I.playEnd = 0; I.loopStart = I.loopLength = 0; }
+                        p.stop(); p.jamAllOff(); std::swap (s, *nextSong); p.setSong (&s);
+                    }
                 }
                 else if (v.a > pos && v.a < next) next = (int) v.a;
             }
@@ -169,11 +214,10 @@ int main (int argc, char** argv)
             std::fprintf (idx, "%s\t%d\n", name.c_str(), sr);
 #ifdef HAVE_TAILSTUDY
             if (FILE* tf = std::fopen ((dir + "/" + name + ".tails").c_str(), "w")) { std::fprintf (tf, "%d\n", p.tailsStolen); std::fclose (tf); }
-#ifdef HAVE_GUARDSTUDY
-            if (FILE* gf = std::fopen ((dir + "/" + name + ".guards").c_str(), "w")) { std::fprintf (gf, "%d\n", p.guardsApplied); std::fclose (gf); }
-#endif
+            if (FILE* gf = std::fopen ((dir + "/" + name + ".guards").c_str(), "w")) { std::fprintf (gf, "%d\n", guardsOf (p)); std::fclose (gf); }
             if (tailsCutOf (p) >= 0)
                 if (FILE* tf = std::fopen ((dir + "/" + name + ".tailscut").c_str(), "w")) { std::fprintf (tf, "%d\n", tailsCutOf (p)); std::fclose (tf); }
+            if (FILE* sf = std::fopen ((dir + "/" + name + ".stats").c_str(), "w")) { stats (p, sf); std::fclose (sf); }
 #endif
             continue;
         }

@@ -1,0 +1,292 @@
+diff --git a/Source/engine/Player.cpp b/Source/engine/Player.cpp
+index fc4a1d5..96b5fd4 100644
+--- a/Source/engine/Player.cpp
++++ b/Source/engine/Player.cpp
+@@ -457,6 +457,7 @@ void Player::sendClock (int kind, int offset)
+ void Player::playSong (int pos, int startLine)
+ {
+     if (song == nullptr || song->sequence.empty()) return;
++    if (stopReleaseApplies()) releaseSounding (kMaxTracks);   // (DSP-Lab round 15 STOP study: a restart over sounding voices)
+     if (mode != Mode::Stopped) sendClock (2, chunkPos);
+     synthAllOff();
+     resetSwitches();
+@@ -482,6 +483,7 @@ void Player::playSong (int pos, int startLine)
+ void Player::playBlock (int b, int startLine)
+ {
+     if (song == nullptr || song->blocks.empty()) return;
++    if (stopReleaseApplies()) releaseSounding (kMaxTracks);   // (DSP-Lab round 15 STOP study: a restart over sounding voices)
+     if (mode != Mode::Stopped) sendClock (2, chunkPos);
+     synthAllOff();
+     resetSwitches();
+@@ -535,6 +537,9 @@ bool Player::cueBlock (int b)
+ 
+ void Player::stop()
+ {
++    // (DSP-Lab round 15 STOP study; off: nothing happens) first, while each track's band-limited channel still holds the
++    // level it is at: resetSwitches below starts the channels again from silence
++    if (stopReleaseApplies()) releaseSounding (kMaxTracks);
+     if (mode != Mode::Stopped && ! clockStartPending) sendClock (2, chunkPos);
+     clockStartPending = false;
+     synthAllOff();
+@@ -550,6 +555,32 @@ void Player::stop()
+     for (int i = 0; i < kMaxTracks; ++i) { voices[i].active = false; voices[i].microDelay = -1; }
+ }
+ 
++// (DSP-Lab round 15, PB-008 STOP study) Each sounding track voice carries on in a tail and ends over stopReleaseMs. Only a
++// voice that has rendered sound: a delayed note that has not started never starts.
++void Player::releaseSounding (int count)
++{
++    for (int i = 0; i < count && i < kVoices; ++i)
++        if (voices[i].active && voices[i].sounded) startTail (voices[i], i, stopReleaseMs);
++}
++
++// A new song: tails and take-over fades index its instruments, so they would play the next song's data. They go at once
++// (with no tails, as in the app, this changes nothing).
++void Player::dropTails()
++{
++    for (uint64_t m = tailBusy; m != 0; m &= m - 1) { const int k = std::countr_zero (m); tails[k].active = false; tailBlep[k].reset(); }
++    for (uint32_t m = quickBusy; m != 0; m &= m - 1) { const int q = std::countr_zero (m); quick[q].active = false; quickBlep[q].reset(); }
++    tailBusy = 0; quickBusy = 0;
++}
++
++void Player::publishTailStats()
++{
++    if (resetStatsPending.exchange (false, std::memory_order_relaxed)) { tailsStolen = tailsCut = tailsShortened = endGuardsArmed = stopReleases = 0; quickPeak = tailPeak = 0; }
++    pubStolen.store (tailsStolen, std::memory_order_relaxed); pubCut.store (tailsCut, std::memory_order_relaxed);
++    pubShortened.store (tailsShortened, std::memory_order_relaxed); pubGuards.store (endGuardsArmed, std::memory_order_relaxed);
++    pubStops.store (stopReleases, std::memory_order_relaxed); pubQuickPeak.store (quickPeak, std::memory_order_relaxed);
++    pubTailPeak.store (tailPeak, std::memory_order_relaxed);
++}
++
+ // ---------------------------------------------------------------------------
+ void Player::jamNoteOn (int note, int instrIndex, int velocity127, int start, int end, bool loopRegion)
+ {
+@@ -830,12 +861,14 @@ void Player::triggerNote (Voice& v, const Cell& cell, int ch)
+ }
+ 
+ // (PB-008 study) The sound of v - about to be replaced by a new note, or cut - carries on in a tail voice and fades out.
+-void Player::startTail (Voice& v, int ch)
++void Player::startTail (Voice& v, int ch, double ms)
+ {
+     const int old = v.prevInstr >= 0 ? v.prevInstr : v.instr;
+     v.prevInstr = -1;
+-    if (tailStudyMs <= 0.0 || ! v.active || v.fadeOut > 0 || song == nullptr || old < 0 || ch < 0 || ch >= kVoices) return;
+-    if (tailStudySkipUnsounded && ! v.sounded) return;   // (checkpoint 6 option: never heard, nothing to release)
++    const bool stopping = ms >= 0.0;        // (DSP-Lab round 15 STOP study: the release length is given)
++    const double relMs = stopping ? ms : tailStudyMs;
++    if (relMs <= 0.0 || ! v.active || (v.fadeOut > 0 && ! stopping) || song == nullptr || old < 0 || ch < 0 || ch >= kVoices) return;
++    if ((tailStudySkipUnsounded || stopping) && ! v.sounded) return;   // (checkpoint 6 option: never heard, nothing to release)
+     const auto& in = song->instruments[(size_t) old];
+     if (in.isPlugin() || ! in.hasData()) return;
+     const int slot = ch * kTailsPerVoice + tailNext[ch];
+@@ -845,7 +878,7 @@ void Player::startTail (Voice& v, int ch)
+     {
+         // (candidate) the tail being taken over fades out over 1 ms in a quick slot instead of being cut dead
+         ++tailsStolen;
+-        int q = quickBusy == ((1u << kQuickTails) - 1u) ? -1 : std::countr_one (quickBusy);
++        int q = quickBusy == kQuickFull ? -1 : std::countr_one (quickBusy);
+         if (q < 0)
+         {
+             q = 0;
+@@ -856,14 +889,21 @@ void Player::startTail (Voice& v, int ch)
+         quickLen[q] = quickLeft[q] = std::max (1, (int) std::lround (sampleRate * 0.001));
+         quickBlep[q].reset(); std::swap (quickBlep[q], tailBlep[slot]);
+         quickBusy |= 1u << q;
++        quickPeak = std::max (quickPeak, std::popcount (quickBusy));
+     }
+     tailBusy |= (uint64_t) 1 << slot;
++    tailPeak = std::max (tailPeak, std::popcount (tailBusy));
++    const bool fading = v.fadeOut > 0;      // (STOP study: a voice already fading keeps its own, shorter, fade)
+     t = v;
+     t.instr = old;
+-    t.fadeLen = t.fadeOut = std::max (1, (int) std::lround (sampleRate * tailStudyMs / 1000.0));
+-    if (tailStudyOnset)
+-        if (const int n = onsetLimitedFade (t, t.fadeLen); n < t.fadeLen) { t.fadeLen = t.fadeOut = n; ++tailsShortened; }
+-    t.fadeShape = tailStudyCos ? 1 : 0;
++    if (! fading)
++    {
++        t.fadeLen = t.fadeOut = std::max (1, (int) std::lround (sampleRate * relMs / 1000.0));
++        if (tailStudyOnset)
++            if (const int n = onsetLimitedFade (t, t.fadeLen); n < t.fadeLen) { t.fadeLen = t.fadeOut = n; ++tailsShortened; }
++        t.fadeShape = stopping ? 1 : (tailStudyCos ? 1 : 0);
++    }
++    if (stopping) ++stopReleases;
+     t.jamNote = -1; t.microDelay = -1; t.delayTick = -1; t.tblInstr = -1; t.synthNote = -1;
+     t.cmd = t.cmd2 = 0; t.param = t.param2 = 0;
+     if (options.usesBlep() && ch < kVoices)
+@@ -1867,6 +1907,7 @@ float Player::endGuardGain (Voice& v, const Instrument& in, double p0, double in
+     {
+         v.endGuard = 0; v.endGuardGain = 1.0f;
+         if (looped || inc <= 0.0 || (options.model != PaulaOptions::Model::Clean && ! endGuardHeritage)) return 1.0f;
++        if (v.regionStart >= 0 && v.regionEnd > v.regionStart && ! endGuardRegions) return 1.0f;   // (round 15: region ends only when switched on)
+         const int last = (int) in.data.size() - 1;
+         if (last < 1) return 1.0f;
+         const int e  = v.reverse ? std::clamp ((int) std::floor (begin), 0, last) : std::clamp ((int) std::ceil (end) - 1, 0, last);
+@@ -1878,7 +1919,9 @@ float Player::endGuardGain (Voice& v, const Instrument& in, double p0, double in
+         };
+         if (! edge (in.data) && ! (in.isStereo() && edge (in.dataR))) return 1.0f;
+         const double toEnd = std::max (1.0, (v.reverse ? p0 - begin : end - p0) / inc);   // the note's played length, in output samples
+-        v.endGuardLen = std::max (1, (int) std::lround (std::min (sampleRate * endGuardMs / 1000.0, 0.25 * toEnd)));
++        const double G = sampleRate * endGuardMs / 1000.0;
++        if (endGuardShortRule == 1 && toEnd < 4.0 * G) return 1.0f;   // (round 14's rule: a note under 4 G is left as it is)
++        v.endGuardLen = std::max (1, (int) std::lround (endGuardShortRule == 1 ? G : std::min (G, 0.25 * toEnd)));
+         v.endGuard = 1;
+         ++endGuardsArmed;
+     }
+@@ -2136,6 +2179,7 @@ void Player::render (float* left, float* right, int numSamples)
+         live.process (left + done, right + done, n, (double) uiTempo.load());   // (LIVE MODE's held effects: a pass-through when none)
+         done += n;
+     }
++    publishTailStats();   // (DSP-Lab round 15: seven relaxed stores a block, for Diagnostics)
+ }
+ 
+ void Player::outputStage (float& L, float& R, bool led)
+@@ -2425,7 +2469,7 @@ void Player::renderChunk (float* left, float* right, int numSamples)
+             }
+             // (PB-008 study) the release tails: each adds what is left of the sound it took over, to its own track
+             // (candidate: only the busy ones, in the same order; then the 1 ms take-over fades)
+-            if (tailStudyMs > 0.0 && (tailBusy | quickBusy) != 0)
++            if ((tailBusy | quickBusy) != 0)
+             {
+                 auto one = [&] (Voice& t, BlepChannel& tb, int ch, float ramp) -> bool   // false: nothing left
+                 {
+diff --git a/Source/engine/Player.h b/Source/engine/Player.h
+index ff2f3ae..04a1d33 100644
+--- a/Source/engine/Player.h
++++ b/Source/engine/Player.h
+@@ -103,7 +103,7 @@ public:
+     Player();
+ 
+     void setSampleRate (double sr);
+-    void setSong (const Song* s) { song = s; }
++    void setSong (const Song* s) { song = s; dropTails(); }   // (DSP-Lab round 15: a tail must never read the next song's data)
+     const Song* getSong() const { return song; }
+ 
+     void playSong (int seqPos = 0, int line = 0);
+@@ -501,7 +501,12 @@ public:
+     // taken over is no longer cut dead: it moves to one of kQuickTails slots and fades out over 1 ms from where it
+     // is (raised cosine); only if every quick slot is busy too is the one nearest its end cut (tailsCut). kQuickTails
+     // >= kVoices, so every voice can hand over at the same sample. Fixed storage: no allocation, no lock.
+-    static constexpr int kTailPool = kVoices * kTailsPerVoice, kQuickTails = 24;
++    // (DSP-Lab round 15: round 14's 32 slots on checkpoint 6) 32 = 2 x 16 tracks, the most take-overs the sequencer alone
++    // can make within 1 ms, so only key-note floods can still force a cut (tailsCut). Abrupt termination is NOT
++    // eliminated universally.
++    static constexpr int kTailPool = kVoices * kTailsPerVoice, kQuickTails = 32;
++    // every quick slot busy; written so that 32 slots never shift a 32-bit value by 32 (undefined behaviour)
++    static constexpr uint32_t kQuickFull = kQuickTails >= 32 ? ~0u : ((1u << kQuickTails) - 1u);
+     static_assert (kTailPool <= 64 && kQuickTails >= kVoices && kQuickTails <= 32, "the busy masks are 64 and 32 bits");
+     void setTailStudy (double ms, bool raisedCosine, bool onNoteOff = true) { tailStudyMs = ms; tailStudyCos = raisedCosine; tailStudyOff = onNoteOff; }
+     // (checkpoint 6, study options) skipUnsounded: a note replaced before it rendered a single sample leaves no tail (it
+@@ -514,6 +519,28 @@ public:
+     // its last ms of OUTPUT time (DSP-Lab round 13's 'edge' rule). 0 = off: the default, and what the app runs.
+     // Heritage models (every model but CLEAN) only with heritageToo.
+     void setEndGuardStudy (double ms, bool heritageToo = false) { endGuardMs = ms; endGuardHeritage = heritageToo; }
++    // (DSP-Lab round 15, reconciling round 14's end_guard_candidate with checkpoint 6) regionEnds: slice / selection region
++    // ends are guarded only with this switch - off, the default, so a seamless in-order slice joint is never dipped.
++    // shortRule 0: checkpoint 6's cap (at most a quarter of the note); 1: no guard on a note shorter than 4 G (round 14's
++    // proposal, for experimental evaluation: it leaves very short samples unprotected)
++    void setEndGuardStudyOptions (bool regionEnds, int shortRule) { endGuardRegions = regionEnds; endGuardShortRule = shortRule; }
++    // (DSP-Lab round 15, PB-008 STOP study) on stop() - and on a restart that replaces sounding voices - each sounding
++    // sample voice of the sequencer ends over ms (raised cosine, in a tail) instead of being cut dead. The transport stops
++    // at once; a note that has not sounded yet (a delayed note) never starts. 0 = off: today's hard cut, the default and
++    // what the app runs. Heritage models (every model but CLEAN) only with heritageToo.
++    void setStopReleaseStudy (double ms, bool heritageToo = false) { stopReleaseMs = ms; stopReleaseHeritage = heritageToo; }
++    int  stopReleases = 0;       // (study) voices that STOP or a restart ended over the release instead of cutting
++    // (DSP-Lab round 15) the study counters, published once a block for the message thread (Diagnostics): relaxed atomics,
++    // no lock. Peaks are the most quick slots / tails busy at once since the last resetTailStats().
++    struct TailStats { int stolen = 0, cut = 0, shortened = 0, guards = 0, stops = 0, quickPeak = 0, tailPeak = 0; };
++    TailStats tailStats() const
++    {
++        TailStats t; t.stolen = pubStolen.load (std::memory_order_relaxed); t.cut = pubCut.load (std::memory_order_relaxed);
++        t.shortened = pubShortened.load (std::memory_order_relaxed); t.guards = pubGuards.load (std::memory_order_relaxed);
++        t.stops = pubStops.load (std::memory_order_relaxed); t.quickPeak = pubQuickPeak.load (std::memory_order_relaxed);
++        t.tailPeak = pubTailPeak.load (std::memory_order_relaxed); return t;
++    }
++    void resetTailStats() { resetStatsPending.store (true, std::memory_order_relaxed); }   // (applied on the audio thread)
+     int  endGuardsArmed = 0;     // (study) notes whose end met the edge rule
+     int  tailsActive() const { int n = 0; for (const auto& t : tails) n += t.active ? 1 : 0; for (const auto& t : quick) n += t.active ? 1 : 0; return n; }
+     int  tailsStolen = 0;        // (study) a tail taken over before it had finished (candidate: faded over 1 ms)
+@@ -522,6 +549,15 @@ private:
+     double tailStudyMs = 0.0; bool tailStudyCos = false, tailStudyOff = true;
+     bool tailStudySkipUnsounded = false, tailStudyOnset = false;
+     double endGuardMs = 0.0; bool endGuardHeritage = false;
++    bool endGuardRegions = false; int endGuardShortRule = 0;
++    double stopReleaseMs = 0.0; bool stopReleaseHeritage = false;
++    int quickPeak = 0, tailPeak = 0;
++    std::atomic<int> pubStolen { 0 }, pubCut { 0 }, pubShortened { 0 }, pubGuards { 0 }, pubStops { 0 }, pubQuickPeak { 0 }, pubTailPeak { 0 };
++    std::atomic<bool> resetStatsPending { false };
++    void publishTailStats();
++    bool stopReleaseApplies() const { return stopReleaseMs > 0.0 && (options.model == PaulaOptions::Model::Clean || stopReleaseHeritage); }
++    void releaseSounding (int count);     // (STOP study) the first count track voices end over stopReleaseMs
++    void dropTails();                     // every tail and take-over fade gone (a new song: they would read its data)
+     float endGuardGain (Voice& v, const Instrument& in, double p0, double inc, double begin, double end, bool looped);
+     int onsetLimitedFade (const Voice& v, int fadeLen) const;   // (stopAtOnset) the release length, in output samples
+     Voice tails[kTailPool];
+@@ -533,7 +569,7 @@ private:
+     uint32_t quickBusy = 0;
+     int tailNext[kVoices] = {};
+     BlepChannel* blepBank = nullptr;      // (while a tail renders: its own band-limited-step channel)
+-    void startTail (Voice& v, int ch);    // v is about to be replaced or cut: its sound carries on in a tail
++    void startTail (Voice& v, int ch, double ms = -1.0);   // v is about to be replaced or cut: its sound carries on in a tail (ms >= 0: the STOP study's release)
+     static float fadeGain (const Voice& v)
+     {
+         const float x = (float) v.fadeOut / (float) v.fadeLen;                     // (the linear fade, exactly as before)
+diff --git a/Source/engine/Slicer.cpp b/Source/engine/Slicer.cpp
+index 3e6401d..904681e 100644
+--- a/Source/engine/Slicer.cpp
++++ b/Source/engine/Slicer.cpp
+@@ -74,4 +74,36 @@ std::vector<int> detectSlices (const std::vector<int16_t>& L, const std::vector<
+     }
+     return out;
+ }
++void refineSliceOnsets (const std::vector<int16_t>& L, const std::vector<int16_t>& R, double sampleRate, std::vector<int>& pts)
++{
++    const int n = (int) L.size();
++    const bool stereo = R.size() == L.size();
++    const int blk = std::max (1, (int) std::lround (sampleRate * 0.00025));
++    const int back = (int) std::lround (sampleRate * 0.020), ahead = (int) std::lround (sampleRate * 0.010), gap = (int) std::lround (sampleRate * 0.0025);
++    auto blockDb = [&] (int a)
++    {
++        double e = 0;
++        for (int i = a; i < a + blk; ++i)
++        {
++            const double x = L[(size_t) i] / 32768.0, y = stereo ? R[(size_t) i] / 32768.0 : x;
++            e += stereo ? 0.5 * (x * x + y * y) : x * x;
++        }
++        return 10.0 * std::log10 (e / blk + 1e-12);
++    };
++    for (size_t k = 1; k < pts.size(); ++k)
++    {
++        const int p = pts[k], prev = pts[k - 1];
++        const int lo = std::max ({ p - back, prev + gap, 0 });
++        if (p - lo < blk || p + ahead > n) continue;
++        double pk = -1e9;
++        for (int a = p; a + blk <= p + ahead; a += blk) pk = std::max (pk, blockDb (a));
++        int q = -1;
++        const int nb = (p - lo) / blk;
++        for (int b = nb - 1; b >= 0; --b) if (blockDb (lo + b * blk) < pk - 20.0) { q = lo + (b + 1) * blk; break; }
++        if (q < 0 || q >= p) continue;
++        for (int i = q; i > std::max (q - gap, prev + 1); --i)
++            if ((L[(size_t) i - 1] <= 0) != (L[(size_t) i] <= 0)) { q = i; break; }
++        pts[k] = std::min (q, p);
++    }
++}
+ } // namespace prv
+diff --git a/Source/engine/Slicer.h b/Source/engine/Slicer.h
+index 9089648..ce93a09 100644
+--- a/Source/engine/Slicer.h
++++ b/Source/engine/Slicer.h
+@@ -10,6 +10,13 @@ namespace prv
+ // sensitivity 0..1 (higher finds quieter hits). The first point is always 0.
+ std::vector<int> detectSlices (const std::vector<int16_t>& left, const std::vector<int16_t>& right,
+                                double sampleRate, float sensitivity, int maxSlices = 64);
++// (DSP-Lab round 15 candidate, PB-008 slice points; not called by the app) detectSlices can place a point inside the hit
++// it starts (its 2.5 ms frames and 1 dB walk-back stop early on a two-stage rise). This moves each such point back to
++// the start of its rise: the end of the last 0.25 ms block, at most 20 ms back (never closer than 2.5 ms to the point
++// before), more than 20 dB below the hit's loudest block in the 10 ms after the point; then to the nearest zero
++// crossing at or before it. A point with no such block, or already at its rise, stays. For NEW automatic slicing only:
++// saved slice points are never moved.
++void refineSliceOnsets (const std::vector<int16_t>& left, const std::vector<int16_t>& right, double sampleRate, std::vector<int>& points);
+ 
+ // `count` equal slices
+ std::vector<int> evenSlices (int length, int count);
