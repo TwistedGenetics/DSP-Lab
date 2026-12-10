@@ -142,10 +142,27 @@ def _available_memory_bytes() -> int | None:
         ms = _MS()
         ms.dwLength = ctypes.sizeof(_MS)
         return int(ms.ullAvailPhys) if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(ms)) else None
+    if sys.platform == "darwin":                 # macOS has no SC_AVPHYS_PAGES: free + inactive + speculative pages
+        try:
+            return darwin_available_bytes(subprocess.run(["vm_stat"], capture_output=True, text=True,
+                                                         timeout=20).stdout)
+        except (OSError, subprocess.SubprocessError, ValueError):
+            return None
     try:
         return os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_AVPHYS_PAGES")
     except (ValueError, OSError, AttributeError):
         return None
+
+
+def darwin_available_bytes(vm_stat: str) -> int | None:
+    """Available memory from `vm_stat` output: (free + inactive + speculative) pages x the page size it states.
+    None if any of them is missing (the preflight then refuses: fail-safe)."""
+    import re
+    size = re.search(r"page size of (\d+) bytes", vm_stat)
+    pages = {k: re.search(rf"^Pages {k}:\s+(\d+)\.", vm_stat, re.M) for k in ("free", "inactive", "speculative")}
+    if size is None or any(m is None for m in pages.values()):
+        return None
+    return int(size.group(1)) * sum(int(m.group(1)) for m in pages.values())
 
 
 def _locked_versions() -> dict[str, str]:

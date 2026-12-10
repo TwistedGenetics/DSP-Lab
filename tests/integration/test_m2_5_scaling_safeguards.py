@@ -172,14 +172,36 @@ def test_scl_05_cancelling_the_package_stops_its_harness(fake, tmp_path):
                            stderr=subprocess.PIPE, text=True, **kw)
     try:
         assert _wait_for(lambda: len(_pids(fake)) >= 2 or pkg.poll() is not None, 90.0), "the harness never started"
-        assert pkg.poll() is None, pkg.communicate()
+        if pkg.poll() is not None:
+            o, e = pkg.communicate()
+            pytest.fail(f"the package ended before the stop (exit {pkg.returncode}): "
+                        f"{[ln for ln in o.splitlines() if ln.startswith('preflight FAIL')]} {e[-400:]}")
         time.sleep(1.0)
         pkg.send_signal(signal.CTRL_BREAK_EVENT if WINDOWS else signal.SIGTERM)
         out, err = pkg.communicate(timeout=90)
     finally:
         if pkg.poll() is None:
             pkg.kill()
-    assert pkg.returncode == SP.EXIT_ABORTED, (pkg.returncode, out[-800:], err[-800:])
+    fails = [ln for ln in out.splitlines() if ln.startswith("preflight FAIL")]
+    assert pkg.returncode == SP.EXIT_ABORTED, (pkg.returncode, fails, err[-600:])
     res = json.loads((tmp_path / "scratch" / "scaling_package_result.json").read_text(encoding="utf-8"))
     assert res["outcome"] == "ABORTED" and res["reason"].startswith("SIGNAL") and res["pass"] is False
     _all_dead(fake, 2)
+
+
+def test_scl_06_macos_available_memory_from_vm_stat():
+    """SCL-06. macOS has no SC_AVPHYS_PAGES (the cause of SCL-05's refusal on the macOS runner, binding run
+    48667778828). PASS iff the vm_stat parser returns (free + inactive + speculative) x page size for a real-format
+    sample, and None (so the preflight refuses) when a field or the page size is missing; on macOS the live value is
+    a positive number."""
+    sample = ("Mach Virtual Memory Statistics: (page size of 16384 bytes)\n"
+              "Pages free:                               10000.\n"
+              "Pages active:                             50000.\n"
+              "Pages inactive:                           20000.\n"
+              "Pages speculative:                         3000.\n"
+              "Pages wired down:                         40000.\n")
+    assert SP.darwin_available_bytes(sample) == 16384 * 33000
+    assert SP.darwin_available_bytes(sample.replace("Pages speculative", "Pages other")) is None
+    assert SP.darwin_available_bytes(sample.replace("page size of 16384 bytes", "")) is None
+    if sys.platform == "darwin":
+        assert (SP._available_memory_bytes() or 0) > 0
