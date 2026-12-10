@@ -16,6 +16,10 @@ Labels, per line and per claim:
 Every stated claim, ``resolved`` or ``cell``, concerns the content of the line's resolution cell: unmodelled content
 inside the cell is not excluded by the record (``unresolved_content_excluded`` is always False). ``resolved`` is
 never a statement that the cell holds a single component.
+
+``claim_scope=True`` (opt-in, reviewer decision C8, round 16; docs/M2_3_CLAIM_SCOPE_DECISION_PACKAGE_R15.md D1, CS-5)
+names the label ``model_resolved`` instead of ``resolved``, in the label, its reason, the counts and the rule. Without
+it the output is exactly as before (the committed round-13 census reads ``resolved``).
 """
 from __future__ import annotations
 
@@ -27,6 +31,8 @@ from dsp_lab.runner import line_gate as G
 
 RESOLVED, CELL, CONDITIONAL, NOT_STATED = "resolved", "cell", "conditional", "not_stated"
 LABELS = (RESOLVED, CELL, CONDITIONAL, NOT_STATED)
+MODEL_RESOLVED = "model_resolved"                      # D1: the claim-scope name of RESOLVED (C8, CS-5)
+LABELS_CLAIM_SCOPE = (MODEL_RESOLVED, CELL, CONDITIONAL, NOT_STATED)
 DISJOINT_CELL_FACTOR = 2          # cells of half-width h are disjoint when the centres are >= 2 h apart (derived)
 STATED = (G.PERMITTED, G.APPROXIMATE)
 CELL_STATEMENT = ("the claim concerns the content of the line's resolution cell; unmodelled content inside it is not "
@@ -75,9 +81,11 @@ def _conditional_reason(codes: list[str]) -> str:
     return "valid only if " + "; ".join(named) + " (the record cannot check this)"
 
 
-def classify(m: L.LineMeasurement, record: dict[str, Any]) -> dict[str, Any]:
+def classify(m: L.LineMeasurement, record: dict[str, Any], *, claim_scope: bool = False) -> dict[str, Any]:
     """Scope labels for a revision-2.1 gate record of the measurement ``m`` (see the module docstring). Neither
-    argument is modified. Raises ValueError for a record of another revision or of another measurement."""
+    argument is modified. Raises ValueError for a record of another revision or of another measurement.
+    ``claim_scope``: name ``model_resolved`` instead of ``resolved`` (module docstring)."""
+    resolved = MODEL_RESOLVED if claim_scope else RESOLVED
     gate = record.get("gate", {})
     if gate.get("id") != G.GATE_ID or gate.get("revision") != G.REVISION_2_1:
         raise ValueError("line_scope.classify needs a line-claim gate record of revision 2.1 (code revision "
@@ -89,7 +97,7 @@ def classify(m: L.LineMeasurement, record: dict[str, Any]) -> dict[str, Any]:
     rc = record["residual_check"]
     flagged = set(rc.get("excess_lines", [])) if rc.get("feasible") else set()
     lines = []
-    counts = {k: {lab: 0 for lab in LABELS} for k in G._ALL_CLAIMS}
+    counts = {k: {lab: 0 for lab in (LABELS_CLAIM_SCOPE if claim_scope else LABELS)} for k in G._ALL_CLAIMS}
     for pos, (near, cl) in enumerate(zip(nearest_modelled(m), record["claims"])):
         sp = near["spacing_bins"]
         check = "not_feasible" if not rc.get("feasible") else ("excess" if pos in flagged else "passed")
@@ -109,9 +117,11 @@ def classify(m: L.LineMeasurement, record: dict[str, Any]) -> dict[str, Any]:
                 else:
                     where = "no other modelled component" if sp is None else \
                         f"nearest modelled component ({near['kind']}) at {float(sp):.6g} bins"
-                    lab = {"label": RESOLVED,
-                           "reason": f"{where}; resolved relative to the model at >= {limit} bins ({m.weighting}); "
-                                     "not a statement that the cell holds a single component"}
+                    why = (f"model_resolved at >= {limit} bins ({m.weighting}), relative to the declared model "
+                           "only" if claim_scope else f"resolved relative to the model at >= {limit} bins "
+                           f"({m.weighting})")
+                    lab = {"label": resolved,
+                           "reason": f"{where}; {why}; not a statement that the cell holds a single component"}
                 lab["unresolved_content_excluded"] = False
                 lab["statement"] = CELL_STATEMENT
             else:
@@ -127,6 +137,6 @@ def classify(m: L.LineMeasurement, record: dict[str, Any]) -> dict[str, Any]:
                       "status": STATUS},
             "weighting": m.weighting, "main_lobe_half_width_bins": None if hw is None else str(hw),
             "resolved_spacing_bins": None if limit is None else str(limit),
-            "rule": "resolved and cell both concern the resolution cell; unmodelled content inside the cell is never "
-                    "excluded by the record; a label states nothing about absence",
+            "rule": f"{resolved} and cell both concern the resolution cell; unmodelled content inside the cell is "
+                    "never excluded by the record; a label states nothing about absence",
             "lines": lines, "counts": counts}
