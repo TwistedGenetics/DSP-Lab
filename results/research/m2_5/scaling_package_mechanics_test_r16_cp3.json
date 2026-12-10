@@ -1,0 +1,280 @@
+{
+ "purpose": "M2.5 multicore scaling package (round 16, TASK.md s4 M2.5), prepared for the owner's Windows i9. PORTABLE (Windows,",
+ "label": "DSP-LAB M2.5 round 16 scaling package (throwaway; never evidence for a criterion)",
+ "criterion": "A3",
+ "n": 4,
+ "block_size": 2,
+ "units": 48,
+ "logical_cpus": 2,
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64"
+ },
+ "preflight": {
+  "production_mode_clear": {
+   "ok": true,
+   "detail": "clear"
+  },
+  "owner_permission": {
+   "ok": true,
+   "detail": "permitted at 2026-12-10T22:29:12Z"
+  },
+  "python_64bit_3_13": {
+   "ok": true,
+   "detail": "CPython 3.13.18 64bit"
+  },
+  "locked_numpy_scipy": {
+   "ok": true,
+   "detail": "have {'numpy': '2.5.3', 'scipy': '1.18.1'}, lock {'numpy': '2.5.3', 'scipy': '1.18.1'}"
+  },
+  "process_listing": {
+   "ok": true,
+   "detail": "76 processes; this process seen (ps)"
+  },
+  "logical_cpus": {
+   "ok": true,
+   "detail": "2 logical CPUs; largest worker count 2"
+  },
+  "memory_limit_within_budget": {
+   "ok": true,
+   "detail": "limit 3.9 GiB; guard budget 3.9 GiB"
+  },
+  "estimate_within_limit": {
+   "ok": true,
+   "detail": "estimated peak 1.3 GiB at 2 workers; limit 3.9 GiB"
+  },
+  "memory_available": {
+   "ok": true,
+   "detail": "available 6.8 GiB; needed 3.3 GiB (estimate + 2)"
+  },
+  "scratch_outside_repository": {
+   "ok": true,
+   "detail": "/tmp/mech_scratch2"
+  },
+  "scratch_empty": {
+   "ok": true,
+   "detail": "/tmp/mech_scratch2"
+  },
+  "scratch_not_cloud_synced": {
+   "ok": true,
+   "detail": "/tmp/mech_scratch2"
+  },
+  "scratch_not_protected": {
+   "ok": true,
+   "detail": "none"
+  },
+  "disk_free": {
+   "ok": true,
+   "detail": "58.6 GiB free on /tmp"
+  }
+ },
+ "max_memory_gb": 3.9178295135498047,
+ "rows": [
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 round 16 scaling package (throwaway; never evidence for a criterion)",
+    "--reduced-n",
+    "4",
+    "--block-size",
+    "2",
+    "--jobs",
+    "1"
+   ],
+   "exit_code": 1,
+   "wall_seconds": 47.31,
+   "peak_rss_mb": 398.7,
+   "cpu_seconds_cumulative": 46.832913,
+   "record_sha256": "cba550b2c3714f860d754c7d85c7c024362bbccafa275a22c4a2c2731c8be073",
+   "units_stored": 48,
+   "killed_pid": null,
+   "cancelled": false,
+   "aborted": null,
+   "leftover_processes_killed": [],
+   "stderr_tail": "",
+   "stdout_tail": [
+    "  unit family 23 block 0: 2 captures in 0 s (47/48)",
+    "  unit family 23 block 1: 2 captures in 0 s (48/48)",
+    "A3 rehearsal: FAIL {'A3(a) coverage': 'PASS', 'A3(b) bias': 'FAIL', 'A3(c) null validity': 'PASS'} (45 s); record: /tmp/mech_scratch2/out_j1/A3_rehearsal_782900042583714452.json"
+   ],
+   "workers": 1,
+   "cpu_utilisation": 0.4949578630310716
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 round 16 scaling package (throwaway; never evidence for a criterion)",
+    "--reduced-n",
+    "4",
+    "--block-size",
+    "2",
+    "--jobs",
+    "2"
+   ],
+   "exit_code": 1,
+   "wall_seconds": 38.28,
+   "peak_rss_mb": 1059.2,
+   "cpu_seconds_cumulative": 93.88101,
+   "record_sha256": "cba550b2c3714f860d754c7d85c7c024362bbccafa275a22c4a2c2731c8be073",
+   "units_stored": 48,
+   "killed_pid": null,
+   "cancelled": false,
+   "aborted": null,
+   "leftover_processes_killed": [],
+   "stderr_tail": "",
+   "stdout_tail": [
+    "  unit family 23 block 0: 2 captures in 0 s (47/48)",
+    "  unit family 23 block 1: 2 captures in 0 s (48/48)",
+    "A3 rehearsal: FAIL {'A3(a) coverage': 'PASS', 'A3(b) bias': 'FAIL', 'A3(c) null validity': 'PASS'} (36 s); record: /tmp/mech_scratch2/out_j2/A3_rehearsal_782900042583714452.json"
+   ],
+   "workers": 2,
+   "cpu_utilisation": 0.6145258228840126
+  }
+ ],
+ "recovery": {
+  "worker_failure": {
+   "interrupted": {
+    "args": [
+     "--criterion",
+     "A3",
+     "--rehearsal",
+     "--label",
+     "DSP-LAB M2.5 round 16 scaling package (throwaway; never evidence for a criterion)",
+     "--reduced-n",
+     "4",
+     "--block-size",
+     "2",
+     "--jobs",
+     "2"
+    ],
+    "exit_code": 3,
+    "wall_seconds": 33.25,
+    "peak_rss_mb": 1142.4,
+    "cpu_seconds_cumulative": 131.45449299999999,
+    "record_sha256": null,
+    "units_stored": 22,
+    "killed_pid": 3042,
+    "cancelled": false,
+    "aborted": null,
+    "leftover_processes_killed": [],
+    "stderr_tail": "ABORTED (no record written): a worker process died (unit family 11 block 0 or a unit running beside it): A process in the process pool was terminated abruptly while the future was running or pending.\n",
+    "stdout_tail": [
+     "  unit family 9 block 1: 2 captures in 2 s (20/48)",
+     "  unit family 10 block 0: 2 captures in 0 s (21/48)",
+     "  unit family 10 block 1: 2 captures in 0 s (22/48)"
+    ]
+   },
+   "restart": {
+    "args": [
+     "--criterion",
+     "A3",
+     "--rehearsal",
+     "--label",
+     "DSP-LAB M2.5 round 16 scaling package (throwaway; never evidence for a criterion)",
+     "--reduced-n",
+     "4",
+     "--block-size",
+     "2",
+     "--jobs",
+     "2"
+    ],
+    "exit_code": 1,
+    "wall_seconds": 33.23,
+    "peak_rss_mb": 976.1,
+    "cpu_seconds_cumulative": 169.918709,
+    "record_sha256": "cba550b2c3714f860d754c7d85c7c024362bbccafa275a22c4a2c2731c8be073",
+    "units_stored": 48,
+    "killed_pid": null,
+    "cancelled": false,
+    "aborted": null,
+    "leftover_processes_killed": [],
+    "stderr_tail": "",
+    "stdout_tail": [
+     "  unit family 17 block 1: 2 captures in 1 s (47/48)",
+     "  unit family 23 block 1: 2 captures in 0 s (48/48)",
+     "A3 rehearsal: FAIL {'A3(a) coverage': 'PASS', 'A3(b) bias': 'FAIL', 'A3(c) null validity': 'PASS'} (31 s); record: /tmp/mech_scratch2/out_worker_failure/A3_rehearsal_782900042583714452.json"
+    ]
+   },
+   "pass": true
+  },
+  "cancellation": {
+   "interrupted": {
+    "args": [
+     "--criterion",
+     "A3",
+     "--rehearsal",
+     "--label",
+     "DSP-LAB M2.5 round 16 scaling package (throwaway; never evidence for a criterion)",
+     "--reduced-n",
+     "4",
+     "--block-size",
+     "2",
+     "--jobs",
+     "2"
+    ],
+    "exit_code": -15,
+    "wall_seconds": 33.23,
+    "peak_rss_mb": 1011.7,
+    "cpu_seconds_cumulative": 197.421877,
+    "record_sha256": null,
+    "units_stored": 22,
+    "killed_pid": null,
+    "cancelled": true,
+    "aborted": null,
+    "leftover_processes_killed": [],
+    "stderr_tail": "",
+    "stdout_tail": [
+     "  unit family 9 block 1: 2 captures in 2 s (20/48)",
+     "  unit family 10 block 0: 2 captures in 0 s (21/48)",
+     "  unit family 10 block 1: 2 captures in 0 s (22/48)"
+    ]
+   },
+   "restart": {
+    "args": [
+     "--criterion",
+     "A3",
+     "--rehearsal",
+     "--label",
+     "DSP-LAB M2.5 round 16 scaling package (throwaway; never evidence for a criterion)",
+     "--reduced-n",
+     "4",
+     "--block-size",
+     "2",
+     "--jobs",
+     "2"
+    ],
+    "exit_code": 1,
+    "wall_seconds": 33.23,
+    "peak_rss_mb": 976.3,
+    "cpu_seconds_cumulative": 235.26604500000002,
+    "record_sha256": "cba550b2c3714f860d754c7d85c7c024362bbccafa275a22c4a2c2731c8be073",
+    "units_stored": 48,
+    "killed_pid": null,
+    "cancelled": false,
+    "aborted": null,
+    "leftover_processes_killed": [],
+    "stderr_tail": "",
+    "stdout_tail": [
+     "  unit family 23 block 0: 2 captures in 0 s (47/48)",
+     "  unit family 23 block 1: 2 captures in 0 s (48/48)",
+     "A3 rehearsal: FAIL {'A3(a) coverage': 'PASS', 'A3(b) bias': 'FAIL', 'A3(c) null validity': 'PASS'} (31 s); record: /tmp/mech_scratch2/out_cancellation/A3_rehearsal_782900042583714452.json"
+    ]
+   },
+   "pass": true
+  }
+ },
+ "record_hash_identity": true,
+ "no_crash": true,
+ "no_leftover_processes": true,
+ "note": "throwaway label, reduced n: never evidence for a criterion; send this file back",
+ "outcome": "COMPLETE",
+ "pass": true
+}
