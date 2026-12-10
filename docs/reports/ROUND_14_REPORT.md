@@ -165,6 +165,25 @@ LAB-OMED-R14-01..10. The two skips are round 13's:
 - No binding run, no `[evidence]` or `[full-ci]`.
 - Estimated usage and the routine run's result: section 9a.
 
+### 9a. Routine CI result and expenditure (after the push)
+
+- **Routine CI:** run 48449250599 (m1-core, Linux x64) on `4c3fcd3` **passed**. All steps succeeded, including the M2.1
+  baseline regression. m2-statistics 48449250556 was skipped by its path filter.
+- **Estimated gross usage** at list rates, before the plan's included minutes:
+  - this round's one routine run: 30 Linux minutes, about **0.18 USD**;
+  - no run was cancelled (round 13 lost about 0.28 USD to cancellations);
+  - round 13's last run (48440029761, 22 minutes, about 0.13 USD) completed at the start of this round and is counted
+    in round 13.
+- **December so far:** 34.56 USD of the 60 USD budget (routine-tier view 24.57 USD). Record:
+  `results/ci/ci_usage_2026-12-10b.json`.
+- **Actual billed expenditure is not known here.** Account billing is not reachable from the session, and the plan's
+  included allowance is not subtracted (LIM-103).
+- **Listening links** checked on GitHub through the API at `4c3fcd3`:
+  - the 14 new WAVs match the committed files (git blob hash and size), and each starts and ends in digital silence;
+  - round 12's 61, round 13's 8 and the anticlick set's 3 are present and unchanged at the new tip.
+  - Links: [PB-008 flam set](https://github.com/TwistedGenetics/DSP-Lab/tree/4c3fcd39e6cf0d1af0f0ca66b5f55af533cdbcdb/results/product/twisted_tracker/2026-12-10_pb008_round14/listening),
+    [OctaMED set](https://github.com/TwistedGenetics/DSP-Lab/tree/4c3fcd39e6cf0d1af0f0ca66b5f55af533cdbcdb/results/research/octamed_r14/listening).
+
 ## Decisions requested
 
 1. **Owner, listening:**
