@@ -189,7 +189,7 @@ Round 12 stopped on a usage limit before this section was written. It is written
 
 ## 8. Round 13 (TASK.md section 12): failure handling and the evidence plan (written before the evidence run)
 
-### 8.1 Change to unit mode (commit `60eaed6`; default path untouched)
+### 8.1 Change to unit mode (commit `3b5fcb4`; default path untouched)
 
 - The worker pool is a `concurrent.futures.ProcessPoolExecutor`. A worker process that dies raises
   `BrokenProcessPool`; a unit that raises an exception is reported with its key. Either aborts the run at once:
@@ -255,3 +255,137 @@ script runs at `nice 10`. **Scaling above 2 workers cannot be measured here and 
 What the run cannot show: equality across machines or operating systems (section 5; see section 9 for the CI
 evidence that exists); anything at full size n = 2000 (only the per-capture cost and the memory per unit carry
 over); anything about the statistics of a criterion (the root is a throwaway and n = 4).
+
+## 9. Round 13 results (recorded as they came)
+
+### 9.1 Evidence run
+
+`results/m2.5/parallel/round13_parallel_evidence.json`: one run, 2026-12-09 23:27 to 23:51 UTC, at `c783909` on a
+clean tree (that commit became `862e525` when rebased onto the other session's commits before the push; the trees
+of `src/` and `scripts/m2_5/` are identical in both: `2896d52…` and `61f6db4…`). Root 2180349323665432664. A
+dry run of the script on a separate throwaway root (5330205113530907048, label "DSP-LAB M2.5 parallel evidence
+script dry run (throwaway, never evidence, round 13)", n = 2, one repeat, before EQ-0 existed) came first; its
+summary was not kept as evidence and is not committed; it led to two additions before the commit (EQ-0 and the
+check that every family is complete, so that a run stopped at the deterministic gate cannot pass EQ-1 vacuously)
+and to the Pss sampling.
+
+**Outcome: all nine checks PASS.**
+
+| ID | Result |
+|---|---|
+| EQ-0 | the harness of `bcb76c9` and of this commit give identical text (A3 n = 2: SHA-256 `ea9924ec…` both; A4 n = 4: `e57e2068…` both); every family complete |
+| EQ-1 | 18 A3 records (serial ×3; family-parallel J = 2 ×3; B = 2 with J = 1 ×3 and J = 2 ×3; B = 1; B = 3; `spawn`; three resumed runs): **one** hash apart from `timing` and `parallel`; every family complete (4 of 4 captures) |
+| EQ-2 | 3 A4 records (serial; B = 1, J = 2; B = 3, J = 2): one hash |
+| EQ-3 | one unit log per criterion and block size (A3 B = 1, 2, 3; A4 B = 1, 3) |
+| AG-1 | 96 units read back; every count and every A3(b) statistic of the B = 1 record recomputed with `math.fsum` and an independent R5-2 pairing: no mismatch (counts exact, floats within 10⁻¹²) |
+| AG-2 | 96 checksums verify; the stream-fingerprint chain holds; the blocks cover every capture once |
+| RC-1 | one of two workers killed with SIGKILL when 6 units were stored: exit code 3 after 35.4 s, `ABORTED`, no record, no temporary file; the restart resumed exactly those 6 units and gave the EQ-1 record |
+| RC-2 | the process group killed when 6 units were stored (exit −9); the restart resumed the 6 and gave the EQ-1 record |
+| RC-3 | one value in `A3_2180349323665432664_f08_b00001.json` changed by one part in 2⁴⁰: exit code 2, the file named as damaged; after removing it the restart recomputed that unit only (47 resumed) and gave the EQ-1 record |
+
+Descriptive (no rule): in A3 at n = 4 the R5-2 mean did not change with the summation order in any family (with 4
+values per family a reversal rarely changes the last bit); the harness's plan-order assembly does not rely on that.
+
+### 9.2 Timing (indicative: a shared 2-CPU container; `nproc` 2; the run at `nice 10`)
+
+Population time = the harness's `total_seconds` minus its deterministic-gate time (28.9 to 46.6 s per run, the same
+work in every run). A3, n = 4, i.e. 96 captures with the full fixtures. "Other CPU" = CPU seconds used by **other**
+processes on the machine during the run (`/proc/stat` minus the run's own `wait4` time): 1 CPU-second per second of
+wall time means one of the two CPUs was taken by someone else throughout.
+
+| Configuration | Population time, runs 1 / 2 / 3 (s) | Other CPU in the same runs (s) | Load average (1 min) before → after |
+|---|---|---|---|
+| S: serial default | 21.7 / 30.8 / 25.6 | 45 / 83 / 35 | 1.1→1.6, 4.4→3.6, 2.7→2.1 |
+| F2: family-level `--jobs 2` | 19.9 / 28.8 / 29.0 | 50 / 69 / 70 | 1.6→2.2, 2.5→3.4, 2.1→2.6 |
+| U1: unit mode B = 2, J = 1 | 22.0 / 38.0 / 31.0 | 6 / 101 / 78 | 2.2→1.5, 3.4→4.1, 3.6→2.7 |
+| U2: unit mode B = 2, J = 2 | 26.1 / 41.1 / 23.9 | 43 / 99 / 66 | 1.5→2.5, 4.1→4.4, 2.7→2.7 |
+
+- **Two workers gave no measurable speed-up on this machine during this run.** Other processes used 0.1 to 1.2
+  CPUs on average while the runs were made, so a second worker mostly competed for the same CPU. The spread between
+  repeats of one configuration (for example U1: 22.0 to 38.0 s) is larger than any difference between
+  configurations. This is a statement about this machine at that time, not about parallel execution.
+- **Unit mode costs nothing measurable at this size compared with the serial default** (S and U1 overlap). The one
+  overhead unit mode adds by design is the positioning of each unit: measured **11.5 to 13.3 ns per discarded
+  variate** (N = 2¹⁴ and 2¹⁶, five repeats each, load 1.3). For a full A3 phase (24 families, 12 of N = 2¹⁴ and
+  12 of N = 2¹⁶, n = 2000) that is Σ N·B·nb(nb − 1)/2 = 1.87·10¹⁰ variates at B = 100, i.e. **3.6 to 4.1 CPU-minutes
+  per phase** (3.83·10¹⁰ variates, 7.3 to 8.5 min, at B = 50). Arithmetic from the measured rate, not a run.
+- One A3 phase unit (one capture of each of the 24 families) took 5.4 to 9.5 s of population time with one process
+  here (S and U1, population time / 4), between round 11's 10.4 s (load about 3) and rehearsal 2's 4.5 s (less
+  loaded). No new full-size estimate is made; the 11.6 h of round 11 (one worker, loaded machine) stands as the
+  planning figure.
+- **Scaling above 2 workers cannot be measured here and is not extrapolated.** What would measure it: the same
+  timed configurations with J = 1, 2, 4, 8 on an otherwise idle machine with at least 8 cores, repeated and
+  interleaved, with the load recorded (the method of `scripts/review/benchmark_scaling.py`, which is designed for
+  the owner's machines and was not run: this round may use only this container). The upper bound of section 1 for
+  family-level parallelism (5.25, set by the largest family) does not apply to unit mode, whose units are B
+  captures of one family.
+
+### 9.3 Memory (indicative)
+
+| Configuration | Peak Pss of the run (MiB, sampled every 0.1 s) | Peak RSS per process (MiB, kernel `VmHWM`) |
+|---|---|---|
+| A3 serial (S, U1) | 415 to 416 | 421 (one process) |
+| A3, 2 workers, `fork` (F2, U2, B = 1, 3) | 865 to 937 | parent 404; each worker 398 |
+| A3, 2 workers, `spawn` | 1043 | parent 403; workers 391 each (nothing shared with the parent) |
+| A4 serial / 2 workers | 398 / 398 | parent 404; workers 314 |
+
+- The parent's 400 MiB is reached before any population is drawn (interpreter, NumPy, SciPy, the deterministic
+  gate). A worker's peak does not depend on n (a unit holds B rows), so these per-process figures carry over to a
+  full-size run; each additional worker adds roughly one worker's peak. Summed RSS (up to 1135 MiB) counts pages
+  that forked workers share with the parent once per process and overstates; Pss is the better figure.
+- The rows of a full A3 phase held by the parent: **11.0 MiB** for 48 000 rows (`tracemalloc`, A3 row shape).
+  Checkpoint files at B = 1: 71.8 kB for 96 captures (96 files), i.e. at most 0.75 kB per capture, **at most 36 MB
+  for a full A3 phase** (less at larger B, where the header is shared by B rows).
+
+### 9.4 Hand mutations
+
+`scripts/m2_5/parallel_mutations.py` → `results/m2.5/parallel/round13_mutations.json` (one run at `430c117`,
+clean tree). Each mutation is one exact text replacement in a scratch copy of the harness; the two test files
+run with `-x`, so only the first failing test is named. **The unmodified harness passes (19 tests) and all 16
+mutations are caught.**
+
+| ID | Mutation | First failing test |
+|---|---|---|
+| M01 | assembly in delivery order instead of plan order | `test_any_completion_order_gives_the_same_families_and_the_same_unit_log` |
+| M02 | a unit positioned one capture too early | `test_unit_mode_equals_the_serial_default_bit_for_bit_for_every_block_size[A3-blocks0]` |
+| M03 | a new spawned stream per block instead of a slice of the family's stream | `test_unit_mode_equals_the_serial_default_bit_for_bit_for_every_block_size[A3-blocks0]` |
+| M04 | a duplicated unit is accepted | `test_duplicated_missing_unplanned_and_misplaced_units_are_refused` |
+| M05 | a missing unit is accepted | `test_duplicated_missing_unplanned_and_misplaced_units_are_refused` |
+| M06 | the stream chain is not checked | `test_duplicated_missing_unplanned_and_misplaced_units_are_refused` |
+| M07 | the planned extent of a unit is not checked | `test_duplicated_missing_unplanned_and_misplaced_units_are_refused` |
+| M08 | two units starting at one state are accepted | `test_duplicated_missing_unplanned_and_misplaced_units_are_refused` |
+| M09 | the checkpoint header (another run) is not checked | `test_execute_units_with_an_injected_mapper_and_resumption_from_a_checkpoint` |
+| M10 | the checkpoint checksum is not checked | `test_execute_units_with_an_injected_mapper_and_resumption_from_a_checkpoint` |
+| M11 | the round-12 pool (a dead worker makes the parent wait forever) | `test_real_worker_processes_one_two_and_three_give_the_serial_result` |
+| M12 | a unit that raises in a worker is not turned into an abort | `M25-PAR-R13-01` |
+| M13 | a unit that raises in the parent is skipped | `M25-PAR-R13-05` |
+| M14 | checkpoints are stored without their checksum | `test_execute_units_with_an_injected_mapper_and_resumption_from_a_checkpoint` |
+| M15 | unit mode with several workers accepts multi-threaded BLAS | `test_every_guard_still_applies_in_unit_mode` |
+| M16 | unit mode accepts --time-budget-s | `test_every_guard_still_applies_in_unit_mode` |
+
+M11 is the defect of section 7. Under `-x` it was first caught by the round-12 real-worker test for an incidental reason (the mutated pool is never closed; pytest turns the resulting unraisable warning into a failure). A targeted rerun of the mutated copy (output kept outside the repository) showed what catches the defect itself: **M25-PAR-R13-01[exit] reached its 300 s limit with the parent waiting** (the hang) and M25-PAR-R13-01[raise] failed (a raw worker exception instead of an abort); 3 failed in 307 s.
+
+### 9.5 Cross-platform reproducibility (existing evidence only; no CI was launched for it)
+
+- CI run 48420391273 (`69a71ac`, the binding run of round 12; no harness or test change between it and round 13's
+  first commit) ran the 13 tests of `test_m2_5_parallel.py` on Linux x64, macOS ARM64 and Windows x64: **all pass
+  on all three** (junit files under `ci-evidence/run-48420391273-…/`). On each platform this shows the serial default
+  equal to the Linux snapshot of `bcb76c9` within 10⁻⁹ relative (integers exactly), and unit mode, including real
+  worker processes (started with `spawn` on macOS and Windows), equal to that platform's serial result **bit for
+  bit**.
+- Not shown: byte-identical records across platforms (not expected; LIM-21), and the round-13 tests
+  (M25-PAR-R13-01 to 05) on macOS and Windows: the routine CI that this round's code push triggers runs Linux only.
+  What would show both: one binding CI run with this round's tests plus a step running the EQ-1 configurations of
+  `scripts/m2_5/parallel_evidence.py` on each platform and comparing the record hashes across platforms.
+
+## 10. Limitations after round 13
+
+1. The family-level `--jobs` of the default path still uses `multiprocessing.Pool` and waits forever if a worker
+   process dies (measured for the unit-mode pool in round 13; the same library behaviour). Binding runs with
+   J > 1 should use unit mode if the reviewer allows it; otherwise J = 1.
+2. Optional stopping after an interruption is prevented by procedure, not by the harness (section 4).
+3. Timing and memory figures are from a shared 2-CPU machine under load; no speed-up of 2 workers was observed
+   there; scaling above 2 workers is unmeasured.
+4. Cross-machine equality is claimed to the platform tolerance only; the round-13 tests have run on Linux only.
+5. The evidence run used n = 4 per family; the equality argument does not depend on n, but nothing at n = 2000
+   was run.
