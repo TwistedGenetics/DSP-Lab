@@ -51,6 +51,7 @@ Scope, as stated by the reviewer: the acceptance **does not** constitute univers
 The reviewer found that incompatible measurement configurations could trigger a fallback to default platform tolerances in `scripts/review/compare_platforms.py`. Explicit rejection of incompatible evidence was required before automated cross-platform comparisons could be relied on.
 
 Implemented and validated at M1 closure. See `docs/reports/M1_CLOSURE_REPORT.md` §2 and `tests/integration/test_compare_platforms.py`.
+| 20 | 2026-12-10 | Round 16 checkpoint 1 independent engineering direction, decisions C1–C16 (independent engineering authority; rounds 12–16 instructions are in `docs/tasks/`) | head `b4f7a9d`, evidence `f2d5fea`, CI run 48613173650 (3161 passed, validate-lab 198/198) | **Conditional engineering decisions C1–C16** (table in `C1_C16_DECISIONS_R16.md`): not verified acceptance, not owner approval. TB3 experimental readiness; PR-AUD-001 ownership design before any product authorisation; M2.2–M2.6 closure (P2 selected for E-T2, not executed; exit code 4); heritage profiles; UADE plan only; one simplified owner sheet; no promotion, default, product change or local computing | `reviews/2026-12-10_21_ROUND_16_CP1_INDEPENDENT_ENGINEERING_DIRECTION.txt` (`bfdd4d43c5b24d7d702dd6bf8a0c98044a94d344bb40fd5aaff17ff7cc4909cb`) | pending (round 16 checkpoint 2) |
 
 ## Rules for future entries
 
