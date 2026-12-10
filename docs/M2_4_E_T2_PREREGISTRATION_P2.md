@@ -176,3 +176,51 @@ the same NumPy version (LIM-20).
 
 - Script `scripts/m2_4/e_t2_p2.py` and tests `tests/analytic/test_m2_4_e_t2_p2.py` (M24-ET2P2-01 to 10). Their status
   and the freeze record are entered below when they exist.
+
+### 10.1 Freeze (round 16)
+
+- The sections 1-9 above were committed at `edd7688` together with the script and its tests. On that clean tree
+  `python scripts/m2_4/e_t2_p2.py --freeze` wrote `results/m2.4/e_t2/freeze_record.json`
+  (file SHA-256 `49b52d08d827dc98ff214cd85eee472352433c41aa421795a1d6be63f4f367d6`).
+- The record holds:
+  - freeze commit `edd76888e4283b2500c2a3117bd09e6cee737a01`;
+  - the registration's sections 1-12 hash `d3f4e580…` (unchanged);
+  - this revision's sections 1-9 hash `afe65c2a5f291160…` (full value in the record);
+  - the LF-normalised SHA-256 of 14 sources (the 13 of `binding_evaluation.SOURCES`, among them configuration
+    8.0.0, plus the script);
+  - the configuration 8.0.0 and the environment at the freeze.
+- **E-T2 has not been run.** It needs the owner's permission (P5 of `docs/governance/DECISION_SHEET_R16_OWNER.md`),
+  recorded as an `OWNER-NNN` row naming E-T2.
+
+### 10.2 Verification (Linux, CPython 3.13.18, NumPy 2.5.3, SciPy 1.18.1)
+
+- `tests/analytic/test_m2_4_e_t2_p2.py`: **10 passed**. The tests cover:
+  - the thresholds against `e_t2_final_r15.json` and the registration;
+  - every outcome path of stages 1 and 2 on synthetic counts;
+  - an end-to-end rehearsal on the registration's throwaway test root, n = 2 per family and stage;
+  - resumption to an identical result;
+  - the refusals;
+  - the freeze comparison;
+  - the frozen part of this file;
+  - checkpoint integrity;
+  - the q rule.
+- **Seven hand mutations**, each caught: cap 19; the registered threshold 23; a widened L3x band; the q-rule check
+  removed; the checkpoint header ignored; 4a's descriptive report dropped; the freeze record not compared.
+
+### 10.3 Deviation D-1 (round 16; for the reviewer)
+
+**What happened.** During the mutation check, the mutant "freeze record not compared" made test M24-ET2P2-07, which
+had patched the owner check out, start a **registered-size run in a pytest temporary directory**. It drew from the
+**registered stage-1 streams** (root 583969405450107196). It was stopped by hand after about 10 minutes, with five
+of the six stage-1 families complete.
+
+**What was done with the output.** The temporary directory was **deleted unread**: no count, statistic or outcome
+was printed, opened or kept. Nothing was committed. Stage 2 was not reached.
+
+**What changed in the test.** Test 07 now stops any run at the drawing step, so a bypassed check fails the test
+before a registered number is drawn. The same mutant now fails in 3 s.
+
+**What it means (inferred).** The registered streams were used for something other than E-T2, against
+registration s4.3 ("may be used for nothing else"). No information from them reached anyone, so the run would not
+be data-dependent. **The reviewer decides** whether the registered roots stay, or a new pair of roots is registered
+before the run (a one-line revision with a new freeze).

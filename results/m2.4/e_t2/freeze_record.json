@@ -1,0 +1,35 @@
+{
+ "configuration": "8.0.0",
+ "environment_at_freeze": {
+  "implementation": "CPython",
+  "numpy": "2.5.3",
+  "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "scipy": "1.18.1"
+ },
+ "experiment": "E-T2, package P2 (exploratory; never evidence for AC-RS-7)",
+ "freeze_commit": "edd76888e4283b2500c2a3117bd09e6cee737a01",
+ "note": "commit this record; --run refuses any file whose hash differs from it",
+ "registration_sections_1_12_sha256_lf": "d3f4e5802c202c095fc34a151be31a3140f8fe7c37d09f10828f205b58daa158",
+ "revision_p2_sections_1_9_sha256_lf": "afe65c2a5f291160db8049cb3a3cd340c9417fd9b3366d15e7f7fb290133a9ff",
+ "sources_sha256_lf": {
+  "docs/M2_4_PREREGISTRATION.md": "7fd307d5b43a435b2a78e4dad23211f6ea4629405fb0ee87703ed7f828737d4a",
+  "scripts/m2_4/binding_evaluation.py": "16e09b03e7e435cd132e8a5f49519e28249feba32f785f25f5eea0cab04c55f7",
+  "scripts/m2_4/e_t2_p2.py": "7a59b391f0f87c1db3c0c19258a88981a4673d7b45f38f40d6c948e2c1eab340",
+  "src/dsp_lab/analysis/folding.py": "16a1b976469aec06f84841207a578204f0755c98cb871466e0780e81a018c680",
+  "src/dsp_lab/analysis/lines.py": "a5c44ae8a69b8dca4d2d15fb3f8ff47e86f5d02f51185a7d2eb517907bf0baa6",
+  "src/dsp_lab/analysis/resampling.py": "023f7c6ec8271847eb50abc25c5607b23b6c668d805a56deac6f944913134ea0",
+  "src/dsp_lab/analysis/resampling_trust.py": "159db3f00a84e6b166272d638d647ab5b06aa4974a28866ac54b7cc05556544b",
+  "src/dsp_lab/analysis/transfer.py": "42dae2c970a77aab9ad9a3f7768bb6b7cbbcae017bf2ce47c0a4dfcbc8c64c2f",
+  "src/dsp_lab/configs/measurement-config-8.0.0.json": "ae91bdcadba8c027ef7d57f1d62ed79e5cdcb69beeb083fab0a309c949ef03ff",
+  "src/dsp_lab/reference/convergence.py": "66f5db97bc357be253f1bd01838a336f306f287b7307acbdb7a0cf89f57bea32",
+  "src/dsp_lab/reference/folding.py": "ae377a650141189f09f4f52f32036c03b5218d8c6b0a02fc36ffaa262db06443",
+  "src/dsp_lab/reference/kernels.py": "f21a790a5bf5afefe35230bec2c211c5ce3f9d384d3c9c8f70779adfa993cb19",
+  "src/dsp_lab/reference/multirate.py": "70439f9f9f7fc42b1e4098ead44ea8ad36699dae5807730b07c0da46b9f70f0f",
+  "src/dsp_lab/signals/resamplers.py": "287f108de0cbfde4f402670839627ffe9a1de23cc03d77cb7bdcc4f1bbecf825"
+ },
+ "stage_roots": {
+  "1": 583969405450107196,
+  "2": 1733417345344713010
+ }
+}
