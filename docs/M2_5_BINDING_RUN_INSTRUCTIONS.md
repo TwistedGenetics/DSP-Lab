@@ -81,7 +81,7 @@ rehearsal figure. Run A3 on an otherwise idle machine with `--jobs 2`.
 `A4_held-out.json`. Each result holds: mode and evidence class, the root and its label, the commit, the freeze
 record hash, the deterministic gate, per family the counts (covered, valid, claimed, low-SNR flags, errors by
 code), the acceptance region applied, t for A3(b), the verdict per part, the overall `outcome`, the qualifier, and
-timings. Exit code 0 = PASS, 1 = FAIL, INCOMPLETE or STOPPED, 2 = refused.
+timings. Exit code 0 = PASS, 1 = FAIL or STOPPED, 2 = refused, 3 = aborted (a worker died or a unit raised), 4 = crashed or INCOMPLETE (reviewer C10, round 16; until then 1). Only 0 and 1 are complete evaluations; see `docs/M2_5_EXIT_CODE_4_R16.md`.
 
 ## 6. What each outcome means
 

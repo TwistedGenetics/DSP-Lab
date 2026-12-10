@@ -15,7 +15,8 @@ Only COMPLETE records are compared. The first COMPLETE record is the reference; 
                     relative (LIM-21: 1e-15 to 1e-8 between machines)
   DIFFERENT         anything else (named: the first differing path)
 Exit code: 0 all COMPLETE and none DIFFERENT; 1 a DIFFERENT pair; 2 an input not COMPLETE (STOPPED, INCOMPLETE or
-MISSING), whatever the comparisons say.
+MISSING), whatever the comparisons say; 4 the comparison itself crashed (an uncaught exception, for example a
+malformed argument; reviewer C10, round 16: until then 1, which read as DIFFERENT).
 
 Usage: compare_platform_records.py <label>=<record.json> ... [--out <json>]
 """
@@ -127,6 +128,14 @@ def compare(inputs: dict[str, str]) -> dict[str, Any]:
 
 
 def main(argv: list[str]) -> int:
+    try:
+        return _main(argv)
+    except Exception as exc:                                    # noqa: BLE001 - C10: a crash is 4, never 1
+        print(f"CRASHED (no comparison made, exit code 4): {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 4
+
+
+def _main(argv: list[str]) -> int:
     out = None
     if "--out" in argv:
         i = argv.index("--out"); out = argv[i + 1]; argv = argv[:i] + argv[i + 2:]

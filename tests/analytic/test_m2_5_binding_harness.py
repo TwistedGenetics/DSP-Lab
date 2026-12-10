@@ -191,8 +191,9 @@ def test_a3_rehearsal_runs_every_family_and_a_failed_gate_stops_before_any_popul
     assert len(r["families"]) == 24 and all(f["complete"] and not f["errors"] for f in r["families"])
     assert set(r["parts"]) == {"A3(a) coverage", "A3(b) bias", "A3(c) null validity"}
     assert all(f["truth"] == 0.0 for f in r["families"][18:]) and all(f["truth"] > 0 for f in r["families"][:18])
-    # time budget: families that did not complete have no verdict and the outcome is not a pass
-    assert _rehearse(sandbox / "budget", "A4", "3", ("--time-budget-s", "0")) == 1
+    # time budget: families that did not complete have no verdict and the outcome is not a pass; exit code 4
+    # (incomplete evaluation: reviewer C10, round 16; until then 1)
+    assert _rehearse(sandbox / "budget", "A4", "3", ("--time-budget-s", "0")) == 4
     rb = json.loads((sandbox / "budget" / f"A4_rehearsal_{H.TEST_ROOT}.json").read_text(encoding="utf-8"))
     assert rb["outcome"] == "INCOMPLETE" and all(f["pass"] is None for f in rb["families"])
     # a deterministic failure stops before any draw; the root is not spent

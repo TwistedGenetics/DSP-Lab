@@ -5,8 +5,8 @@ Round 14 reproduced the hang left open in round 13: with ``--jobs J > 1`` and no
 ran the families on ``multiprocessing.Pool(J).map``. When a worker process dies abruptly (killed, out of memory),
 ``Pool`` starts a replacement process but loses the family the dead worker held, and ``map`` waits for it forever.
 The families now run on a ``concurrent.futures.ProcessPoolExecutor``, as unit mode does since round 13: a dead worker
-aborts the run at once with exit code 3 and no record. A family that raises an exception propagates it unchanged,
-exactly as with ``--jobs 1`` and as before (no record either way).
+aborts the run at once with exit code 3 and no record. A family that raises an exception ends the run with exit
+code 4 (CRASHED; reviewer C10, round 16), exactly as with ``--jobs 1`` (no record either way).
 
 Every test carries a stable ID (M25-PAR-R14-nn). Stimulus: the harness's own command line in a fresh interpreter
 (``m2_5_family_jobs_driver.py``: rehearsal, harness test root, real A4 fixtures, n = 2 captures per family, real
@@ -80,14 +80,14 @@ def test_m25_par_r14_01_a_dead_worker_in_family_level_jobs_aborts_with_exit_code
 
 def test_m25_par_r14_02_a_family_that_raises_writes_no_record_as_with_one_job(tmp_path):
     """M25-PAR-R14-02. Quantity: exit code, records written (count). Family 9 raises RuntimeError, once with
-    --jobs 2 and once with --jobs 1 (the serial default). PASS iff both runs end within 120 s with exit code 1 (an
-    uncaught exception), the injected message on stderr and no record: the behaviour of the serial path and of the
-    round-13 family-level path is kept (characterisation; passes before and after the fix)."""
+    --jobs 2 and once with --jobs 1 (the serial default). PASS iff both runs end within 120 s with exit code 4
+    (CRASHED: reviewer decision C10, round 16; until then Python's own 1 for an uncaught exception), "CRASHED" and
+    the injected message on stderr and no record: the serial path and the family-level path end alike."""
     for jobs in (2, 1):
         sandbox = tmp_path / f"j{jobs}"
         code, err, _ = _drive(sandbox, jobs, fault="raise:9")
-        assert code == 1, (jobs, code, err[-2000:])
-        assert "RuntimeError: injected failure of family 9" in err, err[-2000:]
+        assert code == 4, (jobs, code, err[-2000:])
+        assert "CRASHED" in err and "RuntimeError: injected failure of family 9" in err, err[-2000:]
         assert _record(sandbox) is None, jobs
 
 

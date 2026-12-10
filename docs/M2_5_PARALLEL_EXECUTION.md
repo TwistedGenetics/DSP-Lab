@@ -200,7 +200,7 @@ Round 12 stopped on a usage limit before this section was written. It is written
   (the round-12 test asserted exactly that); the test now expects the refusal, then removes the file and checks that
   only that unit is recomputed and the result equals the serial one. A damaged or unreadable file is removed on its
   own (its unit is a pure function of its key); the whole directory need not be discarded.
-- Exit codes: 0 PASS; 1 FAIL, INCOMPLETE or STOPPED; 2 refused; **3 aborted after drawing began (unit mode)**. In
+- Exit codes: 0 PASS; 1 FAIL or STOPPED; 2 refused; **3 aborted after drawing began (unit mode)**; 4 crashed or INCOMPLETE (round 16, reviewer C10: `docs/M2_5_EXIT_CODE_4_R16.md`; until then 1). In
   binding mode an abort spends the root as any interruption does (section 4): the restart must be made on the same
   frozen tree and recorded in the round report.
 - Tests `tests/analytic/test_m2_5_parallel_recovery.py`, IDs **M25-PAR-R13-01 to 05** (real processes for 01 to
@@ -413,7 +413,7 @@ stand.
 - **Fix.** `_family_pool_results` runs the families with `ProcessPoolExecutor.map` (results in family order,
   as `Pool.map` returned them, so the record is unchanged). `BrokenProcessPool` becomes `Aborted`: **exit code 3,
   `ABORTED (no record written)`**, as in unit mode. A family that raises an exception propagates it unchanged
-  (exit 1 with a traceback, no record), as with `--jobs 1` and as before. The serial default (`--jobs 1`) is not
+  (exit 1 with a traceback, no record; since round 16 exit 4, `CRASHED`, reviewer C10), as with `--jobs 1` and as before. The serial default (`--jobs 1`) is not
   touched. The default path has no checkpoint: after an abort a restart redraws the same population from the
   root. `import multiprocessing` stays (hand mutation M11 of section 9 substitutes the round-12 pool).
 - **Tests** (`tests/analytic/test_m2_5_family_jobs.py`; real processes; 120 s limit per driver run, after which

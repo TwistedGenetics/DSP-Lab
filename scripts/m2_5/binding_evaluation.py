@@ -20,7 +20,14 @@ Modes
                                                    worker that dies aborts the run: no record, exit code 3; the
                                                    checkpointed units are kept and a restart resumes (round 13).
   Without --block-size, --jobs J > 1 runs whole families on J worker processes; a worker that dies aborts the run
-  (no record, exit code 3; round 14); a family that raises propagates its exception, as with --jobs 1.
+  (no record, exit code 3; round 14); a family that raises ends the run with exit code 4, as with --jobs 1.
+
+Exit codes (reviewer C10, round 16). 0 PASS and 1 FAIL or STOPPED are complete evaluations with a record; every
+other code means the evaluation is incomplete and its record, if any, must not be read as a result:
+  0 PASS (record)   1 FAIL or STOPPED (record)   2 REFUSED (no record)   3 ABORTED, a worker died or a unit raised
+  (no record; unit mode keeps its checkpoints)   4 CRASHED, any other uncaught exception (no record), or an
+  INCOMPLETE record (a family did not finish: --time-budget-s, rehearsal only; FAIL still wins); until round 16: 1
+  a negative code or 128 + n: killed by signal n from outside (unit mode keeps its checkpoints)
 
 Safety (round-9 rules). A reserved root is refused without --binding. Binding mode refuses: a dirty tree; a
 missing or mismatching freeze record; a root recorded as spent; --reduced-n, --time-budget-s, --label, --root and
@@ -48,6 +55,7 @@ import platform
 import subprocess
 import sys
 import time
+import traceback
 from concurrent.futures.process import BrokenProcessPool
 from fractions import Fraction as Fr
 from pathlib import Path
@@ -774,6 +782,10 @@ def main(argv: list[str] | None = None) -> int:
     except Aborted as exc:
         print(f"ABORTED (no record written): {exc}", file=sys.stderr)
         return 3
+    except Exception as exc:                                    # noqa: BLE001 - C10: a crash is 4, never 1
+        traceback.print_exc(file=sys.stderr)
+        print(f"CRASHED (incomplete evaluation, exit code 4): {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 4
 
 
 def _run(a: argparse.Namespace) -> int:
@@ -894,7 +906,7 @@ def _run(a: argparse.Namespace) -> int:
     write_once(path, record)
     print(f"{a.criterion} {mode}: {record['outcome']} {record['parts']} ({timing['total_seconds']:.0f} s); "
           f"record: {path}")
-    return 0 if record["outcome"] == "PASS" else 1
+    return {"PASS": 0, "INCOMPLETE": 4}.get(record["outcome"], 1)   # C10: an INCOMPLETE record (rehearsal only) is 4
 
 
 if __name__ == "__main__":
