@@ -1,0 +1,238 @@
+{
+ "purpose": "M2.5 multicore scaling package (round 16, TASK.md s4 M2.5), prepared for the owner's Windows i9. PORTABLE (Windows,",
+ "label": "DSP-LAB M2.5 round 16 scaling package (throwaway; never evidence for a criterion)",
+ "criterion": "A3",
+ "n": 4,
+ "block_size": 2,
+ "units": 48,
+ "logical_cpus": 2,
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64"
+ },
+ "rows": [
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 round 16 scaling package (throwaway; never evidence for a criterion)",
+    "--reduced-n",
+    "4",
+    "--block-size",
+    "2",
+    "--jobs",
+    "1"
+   ],
+   "exit_code": 1,
+   "wall_seconds": 55.32,
+   "peak_rss_mb": 424.4,
+   "cpu_seconds_cumulative": 54.231697,
+   "record_sha256": "4e1044742727abe41c38628f9cb6003526859ed41a87a90ec81a818b73a02798",
+   "units_stored": 48,
+   "killed_pid": null,
+   "cancelled": false,
+   "stderr_tail": "",
+   "stdout_tail": [
+    "  unit family 23 block 0: 2 captures in 0 s (47/48)",
+    "  unit family 23 block 1: 2 captures in 0 s (48/48)",
+    "A3 rehearsal: FAIL {'A3(a) coverage': 'PASS', 'A3(b) bias': 'FAIL', 'A3(c) null validity': 'PASS'} (53 s); record: /tmp/scal/out_j1/A3_rehearsal_782900042583714452.json"
+   ],
+   "workers": 1,
+   "cpu_utilisation": 0.49016356652205345
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 round 16 scaling package (throwaway; never evidence for a criterion)",
+    "--reduced-n",
+    "4",
+    "--block-size",
+    "2",
+    "--jobs",
+    "2"
+   ],
+   "exit_code": 1,
+   "wall_seconds": 50.38,
+   "peak_rss_mb": 1141.7,
+   "cpu_seconds_cumulative": 116.968972,
+   "record_sha256": "4e1044742727abe41c38628f9cb6003526859ed41a87a90ec81a818b73a02798",
+   "units_stored": 48,
+   "killed_pid": null,
+   "cancelled": false,
+   "stderr_tail": "",
+   "stdout_tail": [
+    "  unit family 23 block 0: 2 captures in 0 s (47/48)",
+    "  unit family 23 block 1: 2 captures in 0 s (48/48)",
+    "A3 rehearsal: FAIL {'A3(a) coverage': 'PASS', 'A3(b) bias': 'FAIL', 'A3(c) null validity': 'PASS'} (47 s); record: /tmp/scal/out_j2/A3_rehearsal_782900042583714452.json"
+   ],
+   "workers": 2,
+   "cpu_utilisation": 0.6226406808257244
+  },
+  {
+   "args": [
+    "--criterion",
+    "A3",
+    "--rehearsal",
+    "--label",
+    "DSP-LAB M2.5 round 16 scaling package (throwaway; never evidence for a criterion)",
+    "--reduced-n",
+    "4",
+    "--block-size",
+    "2",
+    "--jobs",
+    "4"
+   ],
+   "exit_code": 1,
+   "wall_seconds": 51.37,
+   "peak_rss_mb": 1775.6,
+   "cpu_seconds_cumulative": 182.097211,
+   "record_sha256": "4e1044742727abe41c38628f9cb6003526859ed41a87a90ec81a818b73a02798",
+   "units_stored": 48,
+   "killed_pid": null,
+   "cancelled": false,
+   "stderr_tail": "",
+   "stdout_tail": [
+    "  unit family 17 block 1: 2 captures in 3 s (47/48)",
+    "  unit family 17 block 0: 2 captures in 3 s (48/48)",
+    "A3 rehearsal: FAIL {'A3(a) coverage': 'PASS', 'A3(b) bias': 'FAIL', 'A3(c) null validity': 'PASS'} (48 s); record: /tmp/scal/out_j4/A3_rehearsal_782900042583714452.json"
+   ],
+   "workers": 4,
+   "cpu_utilisation": 0.6339131691648822
+  }
+ ],
+ "recovery": {
+  "worker_failure": {
+   "interrupted": {
+    "args": [
+     "--criterion",
+     "A3",
+     "--rehearsal",
+     "--label",
+     "DSP-LAB M2.5 round 16 scaling package (throwaway; never evidence for a criterion)",
+     "--reduced-n",
+     "4",
+     "--block-size",
+     "2",
+     "--jobs",
+     "4"
+    ],
+    "exit_code": 3,
+    "wall_seconds": 44.3,
+    "peak_rss_mb": 1775.9,
+    "cpu_seconds_cumulative": 233.34035300000002,
+    "record_sha256": null,
+    "units_stored": 22,
+    "killed_pid": 5043,
+    "cancelled": false,
+    "stderr_tail": "ABORTED (no record written): a worker process died (unit family 11 block 0 or a unit running beside it): A process in the process pool was terminated abruptly while the future was running or pending.\n",
+    "stdout_tail": [
+     "  unit family 10 block 1: 2 captures in 1 s (20/48)",
+     "  unit family 9 block 1: 2 captures in 5 s (21/48)",
+     "  unit family 9 block 0: 2 captures in 5 s (22/48)"
+    ]
+   },
+   "restart": {
+    "args": [
+     "--criterion",
+     "A3",
+     "--rehearsal",
+     "--label",
+     "DSP-LAB M2.5 round 16 scaling package (throwaway; never evidence for a criterion)",
+     "--reduced-n",
+     "4",
+     "--block-size",
+     "2",
+     "--jobs",
+     "4"
+    ],
+    "exit_code": 1,
+    "wall_seconds": 44.32,
+    "peak_rss_mb": 1775.7,
+    "cpu_seconds_cumulative": 286.02592,
+    "record_sha256": "4e1044742727abe41c38628f9cb6003526859ed41a87a90ec81a818b73a02798",
+    "units_stored": 48,
+    "killed_pid": null,
+    "cancelled": false,
+    "stderr_tail": "",
+    "stdout_tail": [
+     "  unit family 23 block 1: 2 captures in 0 s (47/48)",
+     "  unit family 17 block 1: 2 captures in 3 s (48/48)",
+     "A3 rehearsal: FAIL {'A3(a) coverage': 'PASS', 'A3(b) bias': 'FAIL', 'A3(c) null validity': 'PASS'} (42 s); record: /tmp/scal/out_worker_failure/A3_rehearsal_782900042583714452.json"
+    ]
+   },
+   "pass": true
+  },
+  "cancellation": {
+   "interrupted": {
+    "args": [
+     "--criterion",
+     "A3",
+     "--rehearsal",
+     "--label",
+     "DSP-LAB M2.5 round 16 scaling package (throwaway; never evidence for a criterion)",
+     "--reduced-n",
+     "4",
+     "--block-size",
+     "2",
+     "--jobs",
+     "4"
+    ],
+    "exit_code": -15,
+    "wall_seconds": 44.31,
+    "peak_rss_mb": 1776.0,
+    "cpu_seconds_cumulative": 322.137386,
+    "record_sha256": null,
+    "units_stored": 20,
+    "killed_pid": null,
+    "cancelled": true,
+    "stderr_tail": "",
+    "stdout_tail": [
+     "  unit family 7 block 0: 2 captures in 6 s (18/48)",
+     "  unit family 10 block 0: 2 captures in 1 s (19/48)",
+     "  unit family 10 block 1: 2 captures in 1 s (20/48)"
+    ]
+   },
+   "restart": {
+    "args": [
+     "--criterion",
+     "A3",
+     "--rehearsal",
+     "--label",
+     "DSP-LAB M2.5 round 16 scaling package (throwaway; never evidence for a criterion)",
+     "--reduced-n",
+     "4",
+     "--block-size",
+     "2",
+     "--jobs",
+     "4"
+    ],
+    "exit_code": 1,
+    "wall_seconds": 46.33,
+    "peak_rss_mb": 1858.8,
+    "cpu_seconds_cumulative": 377.311939,
+    "record_sha256": "4e1044742727abe41c38628f9cb6003526859ed41a87a90ec81a818b73a02798",
+    "units_stored": 48,
+    "killed_pid": null,
+    "cancelled": false,
+    "stderr_tail": "",
+    "stdout_tail": [
+     "  unit family 17 block 0: 2 captures in 2 s (47/48)",
+     "  unit family 17 block 1: 2 captures in 2 s (48/48)",
+     "A3 rehearsal: FAIL {'A3(a) coverage': 'PASS', 'A3(b) bias': 'FAIL', 'A3(c) null validity': 'PASS'} (43 s); record: /tmp/scal/out_cancellation/A3_rehearsal_782900042583714452.json"
+    ]
+   },
+   "pass": true
+  }
+ },
+ "record_hash_identity": true,
+ "no_crash": true,
+ "note": "throwaway label, reduced n: never evidence for a criterion; send this file back",
+ "pass": true
+}
