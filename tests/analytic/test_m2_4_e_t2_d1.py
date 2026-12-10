@@ -7,7 +7,6 @@ PASS iff every assertion holds.
 """
 from __future__ import annotations
 
-import hashlib
 import importlib
 import importlib.util
 import json
@@ -125,12 +124,12 @@ def test_m24_et2d1_05_authorisation_names_the_verified_freeze_record():
 
 
 def test_m24_et2d1_06_superseded_record_kept_and_design_unchanged():
-    """M24-ET2D1-06. Quantity: SHA-256. PASS iff the superseded freeze record is byte-identical with the old roots;
+    """M24-ET2D1-06. Quantity: SHA-256 (CRLF -> LF). PASS iff the superseded freeze record is unchanged, with the old roots;
     the registration's sections 1-12 and the P2 revision's sections 1-9 keep their frozen hashes (the statistical
     design is unchanged); and the revised freeze record, if present, records the new roots, the retired ones, the
     superseded record's hash and the current frozen hashes."""
     old = P.SUPERSEDED_FREEZE
-    assert hashlib.sha256(old.read_bytes()).hexdigest() == SUPERSEDED_SHA256
+    assert P.H.lf_sha256(old) == SUPERSEDED_SHA256      # CRLF -> LF: a Windows checkout converts line endings
     rec_old = json.loads(old.read_text(encoding="utf-8"))
     assert rec_old["stage_roots"] == {str(k): v for k, v in OLD_ROOTS.items()}
     assert rec_old["revision_p2_sections_1_9_sha256_lf"] == P2_REVISION_SHA256 == P.revision_sha256()
