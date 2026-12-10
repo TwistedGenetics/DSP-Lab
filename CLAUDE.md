@@ -51,4 +51,9 @@ The permanent engineering rules are in AGENTS.md (11 lines). Always follow them.
   (source commit, engine diff, study header), and label the results by build.
 - Never ask for a product build just for DSP-Lab analysis; experimental integrations target the next scheduled build.
 - No dependency installs or local computing on Jamie's machines without his approval (Music Production Protection).
+- Characterise heritage behaviour, never correct it: 8-bit quantisation, Akai differences, authentic aliasing, saturation
+  and interpolation, and historical limits are not defects. Never judge a heritage engine by transparent thresholds
+  (docs/governance/HERITAGE_DSP_PROTECTION_POLICY.md).
+- Reuse evidence when source and configuration hashes match, and prefer targeted regression. Keep mandatory
+  cross-platform checks, and never start an experiment that still needs owner approval.
 - Keep replies short. Show diffs or targeted edits, never whole files.
