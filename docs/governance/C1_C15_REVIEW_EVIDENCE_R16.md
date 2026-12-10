@@ -346,3 +346,4 @@ limitations and risks; the recommended acceptance criteria; and whether it block
 | C13 | Bounded baseline with the 2.5 kHz restriction | M2.9; owner B1 |
 | C14 | Today for anti-click; ownership or data-change-only drop before long fades | PF-007 long fades |
 | C15 | Documented interaction; no change | — |
+| C16 (TASK.md s4) | Engine-specific acceptance profiles: Amiga and 8CH GRIT P2, Akai P3, CLEAN P4, none P1 unless declared (`docs/product/TWISTED_TRACKER_ENGINE_PROFILES_R16.md`) | Owner P8 |
