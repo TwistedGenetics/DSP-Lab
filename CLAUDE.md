@@ -30,6 +30,10 @@ The permanent engineering rules are in AGENTS.md (11 lines). Always follow them.
   as its own sole reference.
 - Don't auto-approve baselines, suppress failures or invent measurements. Every claimed fix needs a reproducible regression test.
 - Record commands, versions, commit IDs, artifacts and limitations. Ask for owner review before any release or baseline promotion.
+- No production DSP activation, default change or heritage baseline change without ChatGPT's review and Jamie's approval.
+- Don't retry an archive, host or environment that refused access; record the gap and ask Jamie.
+- Product handovers are incremental: what changed since the last one, not a repeat.
+- Keep listening decisions (Jamie), other owner decisions and reviewer decisions apart; never ask Jamie to approve what belongs to the reviewer.
 - Don't change other repositories without explicit authorisation. Product testing of Twisted Tracker is read-only:
   never modify Paula-s-Revenge or interrupt its development session.
 - Listening WAVs are force-added (`*.wav` is ignored) and checked on GitHub through the API before any link is given;

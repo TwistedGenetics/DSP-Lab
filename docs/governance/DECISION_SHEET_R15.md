@@ -24,7 +24,7 @@ round 15 report s7):
 | A3 | Late slice points: does B (refined points) sound right, and better than A? Is the earlier burst part of the hit? | B better / no difference / A better | **round 15 pair** |
 | A4 | End-of-sample guard length | 1 ms / 2 ms | the sets above, as round 14 asked |
 | A5 | Browser audition release | 3 ms / 5 ms (with the improved design both are equally robust; 5 ms ends cleaner, 3 ms overlaps less when navigating fast) | none yet: product test build |
-| A6 | OctaMED E1-E3: is an authentic option worth pursuing; volume A (authentic shared) or B (independent), or both as options | pursue / drop; A / B / both | OctaMED set |
+| A6 | OctaMED E1-E3: is an authentic option worth pursuing; volume A (authentic shared) or B (independent), or both as options; PAL or NTSC (PAL provisional) | pursue / drop; A / B / both; PAL / NTSC | OctaMED set |
 
 ## B. Owner: decisions that do not need listening
 
