@@ -1,0 +1,563 @@
+{
+ "provenance": {
+  "product_repo": "TwistedGenetics/Paula-s-Revenge",
+  "evidence_commit": "7657b14 (b3.1/checkpoint-7)",
+  "tb2_source": "b341dba0946f1476425f731d90c24d5ef1fa4767",
+  "tb2_run": 48530277931,
+  "macos_study_run": "48522969000 (source f0ddd83; differs from b341dba only in build.yml and a docs file)",
+  "engine_equals_checkpoint6_c4ec656": "verified: no Source/engine file differs (compare API)"
+ },
+ "verified": {
+  "take_over_slots_in_tb2": 24,
+  "header": "Twisted Tracker active-tail study (DSP-Lab round 13 candidate, test-only). Take-over slots: 24, tails a voice: 2, voices: 20",
+  "platform_identical_outputs": {
+   "activetail": true,
+   "endguard": true,
+   "audition": true
+  },
+  "cost_48k_macos": {
+   "512": {
+    "real_time_us": 10667,
+    "rows": [
+     {
+      "load": "16 tracks + 4 keys sounding, study off",
+      "median_us": 206.5,
+      "median_pct": 1.9,
+      "worst_us": 274.2,
+      "worst_pct": 2.6,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "the same, study on, no tail sounding (idle cost)",
+      "median_us": 206.7,
+      "median_pct": 1.9,
+      "worst_us": 642.5,
+      "worst_pct": 6.0,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "16 tracks a line every 9.8 ms, study off (hard cuts)",
+      "median_us": 229.2,
+      "median_pct": 2.1,
+      "worst_us": 307.8,
+      "worst_pct": 2.9,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "the same, 400 ms tails (every tail busy)",
+      "median_us": 682.5,
+      "median_pct": 6.4,
+      "worst_us": 1919.6,
+      "worst_pct": 18.0,
+      "busy_max": 48,
+      "cut": 0
+     },
+     {
+      "load": "the same + 16-key bursts every 1 ms (take-over slots full)",
+      "median_us": 1219.2,
+      "median_pct": 11.4,
+      "worst_us": 1432.6,
+      "worst_pct": 13.4,
+      "busy_max": 64,
+      "cut": 16120
+     }
+    ]
+   },
+   "128": {
+    "real_time_us": 2667,
+    "rows": [
+     {
+      "load": "16 tracks + 4 keys sounding, study off",
+      "median_us": 52.0,
+      "median_pct": 2.0,
+      "worst_us": 119.6,
+      "worst_pct": 4.5,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "the same, study on, no tail sounding (idle cost)",
+      "median_us": 52.3,
+      "median_pct": 2.0,
+      "worst_us": 139.1,
+      "worst_pct": 5.2,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "16 tracks a line every 9.8 ms, study off (hard cuts)",
+      "median_us": 53.0,
+      "median_pct": 2.0,
+      "worst_us": 142.8,
+      "worst_pct": 5.4,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "the same, 400 ms tails (every tail busy)",
+      "median_us": 164.3,
+      "median_pct": 6.2,
+      "worst_us": 535.5,
+      "worst_pct": 20.1,
+      "busy_max": 48,
+      "cut": 0
+     },
+     {
+      "load": "the same + 16-key bursts every 1 ms (take-over slots full)",
+      "median_us": 302.1,
+      "median_pct": 11.3,
+      "worst_us": 440.9,
+      "worst_pct": 16.5,
+      "busy_max": 64,
+      "cut": 16120
+     }
+    ]
+   },
+   "32": {
+    "real_time_us": 667,
+    "rows": [
+     {
+      "load": "16 tracks + 4 keys sounding, study off",
+      "median_us": 13.5,
+      "median_pct": 2.0,
+      "worst_us": 82.7,
+      "worst_pct": 12.4,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "the same, study on, no tail sounding (idle cost)",
+      "median_us": 13.5,
+      "median_pct": 2.0,
+      "worst_us": 74.3,
+      "worst_pct": 11.1,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "16 tracks a line every 9.8 ms, study off (hard cuts)",
+      "median_us": 13.5,
+      "median_pct": 2.0,
+      "worst_us": 73.8,
+      "worst_pct": 11.1,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "the same, 400 ms tails (every tail busy)",
+      "median_us": 39.8,
+      "median_pct": 6.0,
+      "worst_us": 109.8,
+      "worst_pct": 16.5,
+      "busy_max": 48,
+      "cut": 0
+     },
+     {
+      "load": "the same + 16-key bursts every 1 ms (take-over slots full)",
+      "median_us": 80.2,
+      "median_pct": 12.0,
+      "worst_us": 282.0,
+      "worst_pct": 42.3,
+      "busy_max": 64,
+      "cut": 16120
+     }
+    ]
+   }
+  },
+  "cost_48k_windows": {
+   "512": {
+    "real_time_us": 10667,
+    "rows": [
+     {
+      "load": "16 tracks + 4 keys sounding, study off",
+      "median_us": 394.2,
+      "median_pct": 3.7,
+      "worst_us": 951.4,
+      "worst_pct": 8.9,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "the same, study on, no tail sounding (idle cost)",
+      "median_us": 393.9,
+      "median_pct": 3.7,
+      "worst_us": 593.4,
+      "worst_pct": 5.6,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "16 tracks a line every 9.8 ms, study off (hard cuts)",
+      "median_us": 425.0,
+      "median_pct": 4.0,
+      "worst_us": 1021.7,
+      "worst_pct": 9.6,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "the same, 400 ms tails (every tail busy)",
+      "median_us": 1388.0,
+      "median_pct": 13.0,
+      "worst_us": 4726.0,
+      "worst_pct": 44.3,
+      "busy_max": 48,
+      "cut": 0
+     },
+     {
+      "load": "the same + 16-key bursts every 1 ms (take-over slots full)",
+      "median_us": 2315.5,
+      "median_pct": 21.7,
+      "worst_us": 4364.9,
+      "worst_pct": 40.9,
+      "busy_max": 64,
+      "cut": 16120
+     }
+    ]
+   },
+   "128": {
+    "real_time_us": 2667,
+    "rows": [
+     {
+      "load": "16 tracks + 4 keys sounding, study off",
+      "median_us": 98.5,
+      "median_pct": 3.7,
+      "worst_us": 415.1,
+      "worst_pct": 15.6,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "the same, study on, no tail sounding (idle cost)",
+      "median_us": 98.2,
+      "median_pct": 3.7,
+      "worst_us": 229.6,
+      "worst_pct": 8.6,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "16 tracks a line every 9.8 ms, study off (hard cuts)",
+      "median_us": 98.9,
+      "median_pct": 3.7,
+      "worst_us": 429.3,
+      "worst_pct": 16.1,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "the same, 400 ms tails (every tail busy)",
+      "median_us": 334.1,
+      "median_pct": 12.5,
+      "worst_us": 994.2,
+      "worst_pct": 37.3,
+      "busy_max": 48,
+      "cut": 0
+     },
+     {
+      "load": "the same + 16-key bursts every 1 ms (take-over slots full)",
+      "median_us": 570.6,
+      "median_pct": 21.4,
+      "worst_us": 2162.6,
+      "worst_pct": 81.1,
+      "busy_max": 64,
+      "cut": 16120
+     }
+    ]
+   },
+   "32": {
+    "real_time_us": 667,
+    "rows": [
+     {
+      "load": "16 tracks + 4 keys sounding, study off",
+      "median_us": 25.8,
+      "median_pct": 3.9,
+      "worst_us": 427.9,
+      "worst_pct": 64.2,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "the same, study on, no tail sounding (idle cost)",
+      "median_us": 25.8,
+      "median_pct": 3.9,
+      "worst_us": 199.2,
+      "worst_pct": 29.9,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "16 tracks a line every 9.8 ms, study off (hard cuts)",
+      "median_us": 25.6,
+      "median_pct": 3.8,
+      "worst_us": 336.5,
+      "worst_pct": 50.5,
+      "busy_max": 0,
+      "cut": 0
+     },
+     {
+      "load": "the same, 400 ms tails (every tail busy)",
+      "median_us": 81.4,
+      "median_pct": 12.2,
+      "worst_us": 507.0,
+      "worst_pct": 76.1,
+      "busy_max": 48,
+      "cut": 0
+     },
+     {
+      "load": "the same + 16-key bursts every 1 ms (take-over slots full)",
+      "median_us": 146.7,
+      "median_pct": 22.0,
+      "worst_us": 649.5,
+      "worst_pct": 97.4,
+      "busy_max": 64,
+      "cut": 16120
+     }
+    ]
+   }
+  },
+  "new026_macos_tb2": {
+   "cpus": 5,
+   "unpaced_replaceSong_ms": {
+    "mean": 2.664,
+    "audio_wait_worst": 0.0
+   },
+   "unpaced_empty_withlock_ms": {
+    "mean": 0.032,
+    "worst": 0.551
+   },
+   "undo_free_no_audio_ms": {
+    "mean": 1.588,
+    "worst": 3.15
+   },
+   "paced_period_ms": {
+    "asked": 2.67,
+    "achieved_mean": 19.22,
+    "achieved_worst": 34.9,
+    "pacing_valid": false
+   },
+   "paced_replaceSong_ms": {
+    "mean": 2.407,
+    "worst": 7.067,
+    "audio_wait_worst": 0.0
+   },
+   "paced_empty_withlock_ms": {
+    "mean": 0.029,
+    "worst": 0.124
+   }
+  },
+  "new026_macos_f0ddd83": {
+   "cpus": 5,
+   "unpaced_replaceSong_ms": {
+    "mean": 2.528,
+    "audio_wait_worst": 0.0
+   },
+   "unpaced_empty_withlock_ms": {
+    "mean": 0.028,
+    "worst": 0.559
+   },
+   "undo_free_no_audio_ms": {
+    "mean": 1.781,
+    "worst": 6.159
+   },
+   "paced_period_ms": {
+    "asked": 2.67,
+    "achieved_mean": 18.19,
+    "achieved_worst": 40.15,
+    "pacing_valid": false
+   },
+   "paced_replaceSong_ms": {
+    "mean": 2.426,
+    "worst": 7.36,
+    "audio_wait_worst": 0.0
+   },
+   "paced_empty_withlock_ms": {
+    "mean": 0.037,
+    "worst": 0.252
+   }
+  },
+  "new026_windows_tb2": {
+   "cpus": 2,
+   "unpaced_replaceSong_ms": {
+    "mean": 3.869,
+    "audio_wait_worst": 0.0
+   },
+   "unpaced_empty_withlock_ms": {
+    "mean": 0.804,
+    "worst": 25.36
+   },
+   "undo_free_no_audio_ms": {
+    "mean": 1.659,
+    "worst": 2.245
+   },
+   "paced_period_ms": {
+    "asked": 2.67,
+    "achieved_mean": 2.76,
+    "achieved_worst": 6.09,
+    "pacing_valid": true
+   },
+   "paced_replaceSong_ms": {
+    "mean": 2.247,
+    "worst": 3.104,
+    "audio_wait_worst": 0.0
+   },
+   "paced_empty_withlock_ms": {
+    "mean": 0.007,
+    "worst": 0.035
+   }
+  }
+ },
+ "inferred": {
+  "assumption": "per-sample cost independent of the sample rate; 192 kHz % = 4 x the 48 kHz %; not a measurement, and the hosted runners' worst blocks include their scheduling",
+  "projection_192k": [
+   {
+    "block": 32,
+    "load": "16 tracks + 4 keys sounding, study off",
+    "win_over_mac_median": 1.91,
+    "192k_median_pct_mac": 8.0,
+    "192k_median_pct_win": 15.6,
+    "192k_worst_pct_mac": 49.6,
+    "192k_worst_pct_win": 256.8
+   },
+   {
+    "block": 32,
+    "load": "the same, study on, no tail sounding (idle cost)",
+    "win_over_mac_median": 1.91,
+    "192k_median_pct_mac": 8.0,
+    "192k_median_pct_win": 15.6,
+    "192k_worst_pct_mac": 44.4,
+    "192k_worst_pct_win": 119.6
+   },
+   {
+    "block": 32,
+    "load": "16 tracks a line every 9.8 ms, study off (hard cuts)",
+    "win_over_mac_median": 1.9,
+    "192k_median_pct_mac": 8.0,
+    "192k_median_pct_win": 15.2,
+    "192k_worst_pct_mac": 44.4,
+    "192k_worst_pct_win": 202.0
+   },
+   {
+    "block": 32,
+    "load": "the same, 400 ms tails (every tail busy)",
+    "win_over_mac_median": 2.05,
+    "192k_median_pct_mac": 24.0,
+    "192k_median_pct_win": 48.8,
+    "192k_worst_pct_mac": 66.0,
+    "192k_worst_pct_win": 304.4
+   },
+   {
+    "block": 32,
+    "load": "the same + 16-key bursts every 1 ms (take-over slots full)",
+    "win_over_mac_median": 1.83,
+    "192k_median_pct_mac": 48.0,
+    "192k_median_pct_win": 88.0,
+    "192k_worst_pct_mac": 169.2,
+    "192k_worst_pct_win": 389.6
+   },
+   {
+    "block": 128,
+    "load": "16 tracks + 4 keys sounding, study off",
+    "win_over_mac_median": 1.89,
+    "192k_median_pct_mac": 8.0,
+    "192k_median_pct_win": 14.8,
+    "192k_worst_pct_mac": 18.0,
+    "192k_worst_pct_win": 62.4
+   },
+   {
+    "block": 128,
+    "load": "the same, study on, no tail sounding (idle cost)",
+    "win_over_mac_median": 1.88,
+    "192k_median_pct_mac": 8.0,
+    "192k_median_pct_win": 14.8,
+    "192k_worst_pct_mac": 20.8,
+    "192k_worst_pct_win": 34.4
+   },
+   {
+    "block": 128,
+    "load": "16 tracks a line every 9.8 ms, study off (hard cuts)",
+    "win_over_mac_median": 1.87,
+    "192k_median_pct_mac": 8.0,
+    "192k_median_pct_win": 14.8,
+    "192k_worst_pct_mac": 21.6,
+    "192k_worst_pct_win": 64.4
+   },
+   {
+    "block": 128,
+    "load": "the same, 400 ms tails (every tail busy)",
+    "win_over_mac_median": 2.03,
+    "192k_median_pct_mac": 24.8,
+    "192k_median_pct_win": 50.0,
+    "192k_worst_pct_mac": 80.4,
+    "192k_worst_pct_win": 149.2
+   },
+   {
+    "block": 128,
+    "load": "the same + 16-key bursts every 1 ms (take-over slots full)",
+    "win_over_mac_median": 1.89,
+    "192k_median_pct_mac": 45.2,
+    "192k_median_pct_win": 85.6,
+    "192k_worst_pct_mac": 66.0,
+    "192k_worst_pct_win": 324.4
+   },
+   {
+    "block": 512,
+    "load": "16 tracks + 4 keys sounding, study off",
+    "win_over_mac_median": 1.91,
+    "192k_median_pct_mac": 7.6,
+    "192k_median_pct_win": 14.8,
+    "192k_worst_pct_mac": 10.4,
+    "192k_worst_pct_win": 35.6
+   },
+   {
+    "block": 512,
+    "load": "the same, study on, no tail sounding (idle cost)",
+    "win_over_mac_median": 1.91,
+    "192k_median_pct_mac": 7.6,
+    "192k_median_pct_win": 14.8,
+    "192k_worst_pct_mac": 24.0,
+    "192k_worst_pct_win": 22.4
+   },
+   {
+    "block": 512,
+    "load": "16 tracks a line every 9.8 ms, study off (hard cuts)",
+    "win_over_mac_median": 1.85,
+    "192k_median_pct_mac": 8.4,
+    "192k_median_pct_win": 16.0,
+    "192k_worst_pct_mac": 11.6,
+    "192k_worst_pct_win": 38.4
+   },
+   {
+    "block": 512,
+    "load": "the same, 400 ms tails (every tail busy)",
+    "win_over_mac_median": 2.03,
+    "192k_median_pct_mac": 25.6,
+    "192k_median_pct_win": 52.0,
+    "192k_worst_pct_mac": 72.0,
+    "192k_worst_pct_win": 177.2
+   },
+   {
+    "block": 512,
+    "load": "the same + 16-key bursts every 1 ms (take-over slots full)",
+    "win_over_mac_median": 1.9,
+    "192k_median_pct_mac": 45.6,
+    "192k_median_pct_win": 86.8,
+    "192k_worst_pct_mac": 53.6,
+    "192k_worst_pct_win": 163.6
+   }
+  ],
+  "32_slot_saturated_upper_factor": 1.095
+ },
+ "not_in_evidence": [
+  "44.1, 96 and 192 kHz",
+  "p99 block cost",
+  "missed-deadline counts and driver dropouts",
+  "tailStats() counters (not in TB2)",
+  "round 14 end-guard table and the 1e-5 tolerance check",
+  "32-slot candidate, setSong tail drop, STOP study, refineSliceOnsets, < 4 G rule, improved browser design (all round 15, not in TB2)",
+  "owner hardware or audio drivers"
+ ]
+}
