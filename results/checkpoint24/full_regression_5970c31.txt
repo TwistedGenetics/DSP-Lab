@@ -1,0 +1,27 @@
+Full local regression, round 16 checkpoint 3
+commit 5970c31 (code of the checkpoint), clean worktree /tmp/dsp-reg
+command: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src nice -n 10 python3 -m pytest -q -p no:cacheprovider -rs
+started 22:41:45, ended 22:54:54 UTC (2026-12-10)
+skips (34): 32 product-driver tests (no DSP_LAB_TT_* driver builds in this session, as in CI), 1 shallow-clone skip (test_m2_1_baseline; CI runs it), 1 cost skip (as in CI); 1 xfailed = F-M2.2-C1 (strict)
+environment: CPython 3.13.18, numpy 2.5.3, scipy 1.18.1, Linux x86_64, shared 2-CPU
+validate-lab at the same commit: Overall PASS (PASS=198; total=198), exit 0
+
+SKIPPED [1] tests/analytic/test_m2_4_production_increment_1.py:314: 147 separate captures of the 160/147 mock: covered by the spaced capture (cost)
+SKIPPED [1] tests/analytic/test_product_pb008_r15_tools.py:163: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+SKIPPED [1] tests/analytic/test_product_pb008_r15_tools.py:176: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+SKIPPED [1] tests/analytic/test_product_pb008_r15_tools.py:188: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+SKIPPED [6] tests/analytic/test_product_pb008_r16_release_preservation.py:53: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+SKIPPED [1] tests/analytic/test_product_pb008_r16_release_preservation.py:73: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+SKIPPED [2] tests/analytic/test_product_pb008_r16_release_preservation.py:90: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+SKIPPED [1] tests/analytic/test_product_pb008_r16_release_preservation.py:104: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+SKIPPED [3] tests/analytic/test_product_pb008_r16_release_preservation.py:116: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+SKIPPED [1] tests/analytic/test_product_pb008_r16_release_preservation.py:132: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+SKIPPED [2] tests/analytic/test_product_pb008_r16_release_preservation.py:148: needs DSP_LAB_TT_C15 and DSP_LAB_TT_C14 driver builds
+SKIPPED [1] tests/analytic/test_product_pb008_r16_release_preservation.py:173: needs DSP_LAB_TT_ASAN (the C14 build with -fsanitize=address,undefined)
+SKIPPED [5] tests/analytic/test_product_pb008_r16_song_replacement.py:23: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+SKIPPED [1] tests/analytic/test_product_pb008_r16_song_replacement.py:35: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+SKIPPED [4] tests/analytic/test_product_pb008_r16_song_replacement.py:46: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+SKIPPED [1] tests/analytic/test_product_pb008_r16_song_replacement.py:63: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+SKIPPED [1] tests/analytic/test_product_pb008_r16_song_replacement.py:72: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+SKIPPED [1] tests/integration/test_m2_1_baseline.py:125: baseline commit not in this clone's history (shallow checkout)
+3204 passed, 34 skipped, 1 xfailed in 788.17s (0:13:08)
