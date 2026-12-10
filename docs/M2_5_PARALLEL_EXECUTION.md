@@ -389,3 +389,47 @@ M11 is the defect of section 7. Under `-x` it was first caught by the round-12 r
 4. Cross-machine equality is claimed to the platform tolerance only; the round-13 tests have run on Linux only.
 5. The evidence run used n = 4 per family; the equality argument does not depend on n, but nothing at n = 2000
    was run.
+
+## 11. Round 14 (TASK.md section 13): the family-level `--jobs` hang
+
+**Measured defect, now corrected (commit `44181b7`).** Limitation 1 of section 10 is resolved; limitations 2 to 5
+stand.
+
+- **Reproduction, smallest scale.** (a) Library only (`/tmp` script, not committed): `multiprocessing.Pool(2).map`
+  over 4 items, the worker of item 2 ends with `os._exit(9)`: still waiting at a 20 s limit (killed, exit 124);
+  the same with `concurrent.futures.ProcessPoolExecutor(2).map` raised `BrokenProcessPool` after 0.04 s. (b) The
+  harness's own command line (`tests/analytic/m2_5_family_jobs_driver.py`: rehearsal, harness test root, A4,
+  n = 2, `--jobs 2`, the worker running family 9 ends with `os._exit(9)`) at `091e8b6`: **still waiting at the
+  120 s limit** (M25-PAR-R14-01 FAIL). A 20 s snapshot of the same run: the parent and two workers all sleeping,
+  no CPU used after start-up, nothing printed, no record. A4 at n = 2 takes 1.5 s serially here.
+- **Root cause (CPython `multiprocessing/pool.py`, Python 3.13.18).** The pool's worker-handler thread treats any
+  worker that has exited as one that reached its task limit (`_join_exited_workers`, "exited due to reaching
+  their specified lifetime"), joins it and starts a replacement (`_maintain_pool`). The task the dead worker had
+  taken from the queue is neither re-queued nor failed, so the `MapResult` never completes and `map` waits for
+  ever. `ProcessPoolExecutor` instead waits on every worker's sentinel and marks the pool broken
+  (`wait_result_broken_or_wakeup`), failing every pending future with `BrokenProcessPool`. The defect in
+  DSP-Lab's code was the choice of `Pool.map` with no liveness check on the default path; unit mode had been
+  moved off `Pool` in round 13 (section 8.1).
+- **Fix.** `_family_pool_results` runs the families with `ProcessPoolExecutor.map` (results in family order,
+  as `Pool.map` returned them, so the record is unchanged). `BrokenProcessPool` becomes `Aborted`: **exit code 3,
+  `ABORTED (no record written)`**, as in unit mode. A family that raises an exception propagates it unchanged
+  (exit 1 with a traceback, no record), as with `--jobs 1` and as before. The serial default (`--jobs 1`) is not
+  touched. The default path has no checkpoint: after an abort a restart redraws the same population from the
+  root. `import multiprocessing` stays (hand mutation M11 of section 9 substitutes the round-12 pool).
+- **Tests** (`tests/analytic/test_m2_5_family_jobs.py`; real processes; 120 s limit per driver run, after which
+  the driver's whole process group is killed so no worker is left behind):
+
+| ID | What | `091e8b6` (before) | `44181b7` (after) |
+|---|---|---|---|
+| M25-PAR-R14-01 | a dead worker with `--jobs 2`: exit 3, "worker process died", no record, within 120 s | **FAIL**: still waiting at 120 s | PASS (1.6 s) |
+| M25-PAR-R14-02 | a family that raises, `--jobs 2` and `--jobs 1`: exit 1, the injected error on stderr, no record | PASS | PASS |
+| M25-PAR-R14-03[fork], [spawn] | `--jobs 2`, family 0 held back 2 s: record equal to `--jobs 1` as JSON apart from `timing` | PASS | PASS |
+
+  Before: `1 failed, 3 passed in 137.07s`; after: `4 passed in 18.95s`. The existing harness, parallel and
+  recovery tests (`test_m2_5_binding_harness.py`, `test_m2_5_parallel.py`, `test_m2_5_parallel_recovery.py`):
+  28 passed after the fix. The 16 mutation anchors of `scripts/m2_5/parallel_mutations.py` still occur once each.
+  Commands: `nice -n 10 python -m pytest tests/analytic/test_m2_5_family_jobs.py -q -p no:cacheprovider`
+  (Linux x64, Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1, shared 2-CPU container). Not yet run on macOS or Windows.
+- **Consequence for D6 and D8.** The family-level `--jobs` no longer hangs, but it still loses everything on an
+  abort (no checkpoint) and its speed-up is bounded by the largest family (section 1). Unit mode stays the
+  recommended way to use more than one worker in a binding run.

@@ -103,6 +103,8 @@ names, so the binding claim does not depend on cross-platform identity.
   RC-1 to RC-3 (PASS: a killed worker aborted with exit code 3 in 35 s and the restart resumed the 6 stored units; a killed process group resumed likewise; a checkpoint altered by one part in 2⁴⁰ was refused by name and, once removed, recomputed alone) and M25-PAR-R13-01 to 05.
 - **Not changed:** the family-level `--jobs` of the default path still uses `Pool.map` and would wait forever if a
   worker died. If D6 is approved, binding runs with J > 1 should use unit mode; otherwise J = 1 is the safe choice.
+  *(Round 14: reproduced and corrected; a dead worker now aborts with exit code 3 and no record. See
+  `docs/M2_5_REVIEW_EVIDENCE_R14.md`. Unit mode is still preferred: the default path has no checkpoint.)*
 - **Why resuming cannot change the outcome.** The population is a deterministic function of (frozen tree, root);
   every planned unit is used exactly once (the unit log); a stored unit is accepted only if its header (criterion,
   root, n, B, commit, harness hash) and its checksum match. A damaged file is removed and recomputed from its key,
@@ -143,7 +145,8 @@ in which other processes used 0.1 to 1.2 CPUs on average throughout. They are in
 - Worker-count scaling above 2 has not been measured anywhere and is not extrapolated.
 - All round-13 timing and memory figures come from a shared 2-CPU container with other sessions' jobs running; they
   are indicative only.
-- The family-level `--jobs` of the default path keeps the dead-worker behaviour (section 4).
+- The family-level `--jobs` of the default path keeps the dead-worker behaviour (section 4). *(Corrected in round
+  14: `docs/M2_5_REVIEW_EVIDENCE_R14.md`.)*
 - Optional stopping after an interruption is prevented procedurally, not technically (section 4).
 - A8 is unevaluated; A5(b), A6, A7, A9, A10(b, c) are UNEVALUATED (R4-6).
 - Revision 5's validation assumed Gaussian white noise; the A3(c) families were not part of it.
