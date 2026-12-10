@@ -1,4 +1,11 @@
 # Engineering changelog
+## Unreleased — round 14 (TASK.md: round 13 review and round 14 instructions; branch development/m2-advanced)
+Report: docs/reports/ROUND_14_REPORT.md. Nothing promoted, integrated or made default; no production DSP, heritage baseline or acceptance criterion changed.
+- PB-008 (product test 08): slice-point flam measured with the product's own slicer (`slicer_points.cpp`, `pb008_r14_flam.py`) and a product-rendered listening set; in-engine end-of-sample guard candidate `end_guard_candidate.diff` with `pb008_r14_guard.py` (310 renders bit-identical when off); `tail_active_candidate_r14.diff` (32 quick slots; fixes an undefined shift at 32); saturation and per-block worst-case cost (`pb008_r14_tail_worst.py`). Driver `scenario_render.cpp`: slices, PLAY THRU, stereo right channel, guard study, per-block timing. Tests LAB-PB008-R14-01..08.
+- Browser release design (3 vs 5 ms) and PF-007 engineering specification (docs/product/).
+- OctaMED-authentic experiment from the 5-8 channel player source (`octamed_r14_*`, LAB-OMED-R14-01..10), volume approaches A and B, gain-matched listening set.
+- M2.5: the default path's family-level `--jobs` no longer hangs when a worker dies (exit 3, no record); M25-PAR-R14-01..03, M25-REV-R14-01..02.
+- M2.4: exact E-T2 per-family power and supplementary-criteria arithmetic (`scripts/m2_4/e_t2_power_r14.py`, M24-ET2-R14-01..07); no seeds, no roots, E-T2 not run. M2.3, M2.6 and M2.7-M2.10 review responses (docs only).
 ## Unreleased — M2.2 corrective actions (review document 11; branch development/m2-advanced, at the M2.2 final review checkpoint)
 Reports: docs/reports/M2_2_CORRECTIVE_ACTION_REPORT.md, docs/reports/M2_2_STATISTICAL_VALIDATION_REPORT.md. M2.2 not self-certified; 6.0.0 candidate only (not approved, not default, not promoted); 5.0.0 frozen and unchanged.
 - F-M2.2-5: `impulse.secondary-paths` revision 2, a measured model-mismatch term selected by configuration 6.0.0 (5.0.0 keeps the revision-1 rule: 1291 checks and 863 values identical). Paired-echo rule; per-arrival mismatch reporting; mutation hooks.
