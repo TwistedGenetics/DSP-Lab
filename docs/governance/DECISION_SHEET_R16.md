@@ -32,6 +32,7 @@ L1 stays a listening decision.
 | P4 | **M2 acceptances, after the reviewer:** M2.2 revision 2 (after C13); M2.6 R-1 (after C11); M2.6 CQ-30 noise-colour declaration per device class | accept / not yet; declare / leave LP withheld | C11, C13 | B1, B5, B6 |
 | P5 | **Compute authorisations.** E-T2 run once preregistered (32-50 CPU minutes, after C9); M2.5 D5 (A3/A4 before A8); M2.5 D8, the machine for scaling above 2 workers and the binding run | yes / no; an otherwise idle machine with more cores (for example your Windows i9, run by hand, no self-hosted runner) / a binding CI run / later | C9, C10 | B2, B3, B4 |
 | P6 | **OctaMED reference.** Allow DSP-Lab to build UADE (with `bencode-tools`) from source here, or supply renders made elsewhere | allow / supply / neither | — | B9 |
+| P8 | **Engine acceptance profiles.** The mapping of each Twisted Tracker setting to P2, P3 or P4 (none to P1 unless declared); the product's 152 heritage renders as the immutable P2/P3 references | approve / change | reviewer C16 | TASK.md s4 (new) |
 | P7 | **M2.7-M2.10 inputs.** Q10-4 target accuracies; R8-1 one attack-time convention per profile; R7-4 perceptual width (out of scope by default); R9-1 ISO 3382-1 / IEC 61260-1 conformance (needs licensed copies) | per item | — | B11 |
 
 ## 3. Independent engineering reviewer (ChatGPT; not for the owner)
@@ -39,6 +40,7 @@ L1 stays a listening decision.
 C1-C15, with evidence, pinned sources, regressions, limitations, proposed acceptance criteria and blocking for each:
 `docs/governance/C1_C15_REVIEW_EVIDENCE_R16.md`. New this round:
 - **C15:** the release and the product's safety limiter.
+- **C16:** engine-specific acceptance profiles (`docs/product/TWISTED_TRACKER_ENGINE_PROFILES_R16.md`, TASK.md s4).
 - **C14:** now measured. The proposal is today's behaviour for anti-click tails; an ownership-based or data-change-only
   drop before long fades.
 
