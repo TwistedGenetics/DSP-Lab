@@ -63,6 +63,21 @@ rerun or modified.
 
 **All 11 checks hold.**
 
+**Re-verified at round 16 (reviewer C13: "subject to final integrity verification and owner acceptance").** The same
+script was run on a clean tree at `697f0da` (2026-12-10). The record is
+`results/m2.2/acceptance/manifest_integrity_r2_round16.json`. **I-1 to I-11 all hold.** Also run (Linux, CPython
+3.13.18, NumPy 2.5.3):
+- `test_narrowband_finding.py`, `test_m2_2_acceptance_record.py`, `test_m2_2_proposed_baseline_r2.py`,
+  `test_secondary_acceptance.py`, `test_measurement_gate.py` and `test_m2_2_proposed_baseline.py`: 45 passed and
+  1 xfailed.
+- The xfail is F-M2.2-C1, still `strict=True`.
+
+Preserved as the direction requires:
+- the 2.5 kHz minimum validated upper frequency (`gate.MIN_VALIDATED_UPPER_HZ`, I-10);
+- the strict expected failure;
+- the existing evidence hashes (I-3 to I-7: 1302 files, 0 mismatches);
+- rejection of ungated results (UNGATED marking and rejection, LIM-100; `test_measurement_gate.py`).
+
 ## 4. What acceptance would and would not change
 
 - **On approval:**
@@ -86,7 +101,9 @@ rerun or modified.
 | Regenerated baseline submitted | Claude (implementation) | checkpoint 17 report (`713eded`) |
 | Independent review; acceptance recommended subject to integrity verification and owner approval | ChatGPT (independent engineering authority) | checkpoint 18 (`docs/governance/reviews/2026-12-02_18_…`, SHA-256 615ecde5…) |
 | Final manifest integrity verification | Claude | §3 (`fd2cc08`) |
-| **Owner approval** | **owner** | §6 |
+| Independent recommendation repeated: "M2.2 revision 2 as a bounded engineering baseline, subject to final integrity verification and owner acceptance" (C13, conditional) | ChatGPT | round 16 checkpoint 1 direction (`docs/governance/reviews/2026-12-10_21_…`, SHA-256 bfdd4d43…) |
+| Final integrity re-verification after C13 | Claude | §3, round 16 (`697f0da`) |
+| **Owner approval** | **owner** (decision P4 of `DECISION_SHEET_R16_OWNER.md`) | §6 |
 
 ## 6. Owner decision (to be completed by the owner)
 
