@@ -1,0 +1,25 @@
+{
+ "what": "where slices end (gapped slice ends, default slice playback), product points against refined points; DSP-Lab reference on the CC0 loops; values re the slice peak (dB)",
+ "loops": [
+  "loop_breakbeat",
+  "loop_compus",
+  "loop_mika",
+  "loop_garzul"
+ ],
+ "product": {
+  "slices": 159,
+  "end_value_db_median": -31.591164138963897,
+  "end_value_db_p90": -8.987626990028133,
+  "last_1ms_rms_db_median": -17.7658591481921,
+  "last_1ms_rms_db_p90": -6.079532778392375,
+  "ends_above_minus40db": 105
+ },
+ "refined": {
+  "slices": 159,
+  "end_value_db_median": -46.72631913068304,
+  "end_value_db_p90": -24.351154473584337,
+  "last_1ms_rms_db_median": -20.645174838008348,
+  "last_1ms_rms_db_p90": -12.94893296235409,
+  "ends_above_minus40db": 58
+ }
+}
