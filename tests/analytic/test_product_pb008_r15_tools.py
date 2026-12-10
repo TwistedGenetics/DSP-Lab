@@ -1,7 +1,7 @@
 """PB-008 round-15 study tools (scripts/product/twisted_tracker/pb008_r15_slices.py, browser_r15_model.py,
-pb008_r15_engine.py): the facts their measurements rest on. IDs LAB-PB008-R15-01..12.
+pb008_r15_engine.py): the facts their measurements rest on. IDs LAB-PB008-R15-01..13.
 
-01-10 are analytic references with no product code. 11-12 render through the product engine (the round 15 candidate
+01-10 are analytic references with no product code. 11-13 render through the product engine (the round 15 candidate
 built from round15_candidate.diff on a read-only checkout of b3.1/checkpoint-6) and are skipped unless the two driver
 builds are named: DSP_LAB_TT_CP6=<checkpoint 6 scenario_render> DSP_LAB_TT_C15=<candidate scenario_render>."""
 import os
@@ -183,3 +183,17 @@ def test_r15_12_stop_release_continues_the_sound(tmp_path):
     x = _render(C15, tmp_path / "c15", line, {"TT_STOPREL": "3,0"})["r"]
     assert abs(x[s] - x[s - 1]) < 0.01 and abs(x[s + 1] - x[s]) < 0.01
     assert np.max(np.abs(x[s + 200:])) < 1e-6
+
+
+@engine
+def test_r15_13_stop_ends_a_long_fade_within_the_release(tmp_path):
+    """LAB-PB008-R15-13 (the product engine): STOP while a 400 ms tail (a long creative fade) runs. Without the STOP
+    study the voice is cut (a step of about 0.1) and the tail plays on after STOP; with it, everything ends within the
+    3 ms release, and no step after STOP exceeds the sound's own largest step before it."""
+    s = 5760 + 2240
+    line = [f"render r CLEAN -1 -1 0 125 6 1 0.6 p:0:0:1:-1 p:1:0:1:-1 s:{s}"]
+    off = _render(C15, tmp_path / "off", line, {"TT_TAIL": "400,1"})["r"]
+    on = _render(C15, tmp_path / "on", line, {"TT_TAIL": "400,1", "TT_STOPREL": "3,0"})["r"]
+    own = np.max(np.abs(np.diff(on[s - 300: s])))
+    assert np.max(np.abs(off[s + 200:])) > 0.1 and np.max(np.abs(np.diff(off[s - 2: s + 200]))) > 10 * own
+    assert np.max(np.abs(on[s + 200:])) < 1e-6 and np.max(np.abs(np.diff(on[s - 2: s + 200]))) <= own

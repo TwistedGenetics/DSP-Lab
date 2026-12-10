@@ -1818,6 +1818,18 @@
     "quick_peak": 16,
     "tail_peak": 32
    }
+  },
+  "C8_stop_long_fade": {
+   "tail400_only": {
+    "max_abs_after_stop_plus_4ms": 0.23851917684078217,
+    "largest_step_after_stop": 0.09985557943582535,
+    "largest_step_300_before": 0.004883907735347748
+   },
+   "tail400_stop3": {
+    "max_abs_after_stop_plus_4ms": 3.128695635901124e-10,
+    "largest_step_after_stop": 0.004482626914978027,
+    "largest_step_300_before": 0.004883907735347748
+   }
   }
  },
  "D_guard": {

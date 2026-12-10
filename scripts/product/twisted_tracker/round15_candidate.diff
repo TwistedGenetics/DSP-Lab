@@ -1,5 +1,5 @@
 diff --git a/Source/engine/Player.cpp b/Source/engine/Player.cpp
-index fc4a1d5..96b5fd4 100644
+index fc4a1d5..d6cdf51 100644
 --- a/Source/engine/Player.cpp
 +++ b/Source/engine/Player.cpp
 @@ -457,6 +457,7 @@ void Player::sendClock (int kind, int offset)
@@ -28,7 +28,7 @@ index fc4a1d5..96b5fd4 100644
      if (mode != Mode::Stopped && ! clockStartPending) sendClock (2, chunkPos);
      clockStartPending = false;
      synthAllOff();
-@@ -550,6 +555,32 @@ void Player::stop()
+@@ -550,6 +555,44 @@ void Player::stop()
      for (int i = 0; i < kMaxTracks; ++i) { voices[i].active = false; voices[i].microDelay = -1; }
  }
  
@@ -36,6 +36,18 @@ index fc4a1d5..96b5fd4 100644
 +// voice that has rendered sound: a delayed note that has not started never starts.
 +void Player::releaseSounding (int count)
 +{
++    // a tail already running (an anti-click release, or a long creative fade) finishes within the release too, from the
++    // gain it has: the fade keeps its position x = fadeOut / fadeLen and covers the rest in n samples (no step)
++    const int n = std::max (1, (int) std::lround (sampleRate * stopReleaseMs / 1000.0));
++    for (uint64_t m = tailBusy; m != 0; m &= m - 1)
++    {
++        Voice& t = tails[std::countr_zero (m)];
++        if (t.active && t.fadeOut > n)
++        {
++            const double x = (double) t.fadeOut / (double) t.fadeLen;
++            t.fadeLen = std::max (n, (int) std::lround (n / x)); t.fadeOut = n;
++        }
++    }
 +    for (int i = 0; i < count && i < kVoices; ++i)
 +        if (voices[i].active && voices[i].sounded) startTail (voices[i], i, stopReleaseMs);
 +}
@@ -61,7 +73,7 @@ index fc4a1d5..96b5fd4 100644
  // ---------------------------------------------------------------------------
  void Player::jamNoteOn (int note, int instrIndex, int velocity127, int start, int end, bool loopRegion)
  {
-@@ -830,12 +861,14 @@ void Player::triggerNote (Voice& v, const Cell& cell, int ch)
+@@ -830,12 +873,14 @@ void Player::triggerNote (Voice& v, const Cell& cell, int ch)
  }
  
  // (PB-008 study) The sound of v - about to be replaced by a new note, or cut - carries on in a tail voice and fades out.
@@ -79,7 +91,7 @@ index fc4a1d5..96b5fd4 100644
      const auto& in = song->instruments[(size_t) old];
      if (in.isPlugin() || ! in.hasData()) return;
      const int slot = ch * kTailsPerVoice + tailNext[ch];
-@@ -845,7 +878,7 @@ void Player::startTail (Voice& v, int ch)
+@@ -845,7 +890,7 @@ void Player::startTail (Voice& v, int ch)
      {
          // (candidate) the tail being taken over fades out over 1 ms in a quick slot instead of being cut dead
          ++tailsStolen;
@@ -88,7 +100,7 @@ index fc4a1d5..96b5fd4 100644
          if (q < 0)
          {
              q = 0;
-@@ -856,14 +889,21 @@ void Player::startTail (Voice& v, int ch)
+@@ -856,14 +901,21 @@ void Player::startTail (Voice& v, int ch)
          quickLen[q] = quickLeft[q] = std::max (1, (int) std::lround (sampleRate * 0.001));
          quickBlep[q].reset(); std::swap (quickBlep[q], tailBlep[slot]);
          quickBusy |= 1u << q;
@@ -114,7 +126,7 @@ index fc4a1d5..96b5fd4 100644
      t.jamNote = -1; t.microDelay = -1; t.delayTick = -1; t.tblInstr = -1; t.synthNote = -1;
      t.cmd = t.cmd2 = 0; t.param = t.param2 = 0;
      if (options.usesBlep() && ch < kVoices)
-@@ -1867,6 +1907,7 @@ float Player::endGuardGain (Voice& v, const Instrument& in, double p0, double in
+@@ -1867,6 +1919,7 @@ float Player::endGuardGain (Voice& v, const Instrument& in, double p0, double in
      {
          v.endGuard = 0; v.endGuardGain = 1.0f;
          if (looped || inc <= 0.0 || (options.model != PaulaOptions::Model::Clean && ! endGuardHeritage)) return 1.0f;
@@ -122,7 +134,7 @@ index fc4a1d5..96b5fd4 100644
          const int last = (int) in.data.size() - 1;
          if (last < 1) return 1.0f;
          const int e  = v.reverse ? std::clamp ((int) std::floor (begin), 0, last) : std::clamp ((int) std::ceil (end) - 1, 0, last);
-@@ -1878,7 +1919,9 @@ float Player::endGuardGain (Voice& v, const Instrument& in, double p0, double in
+@@ -1878,7 +1931,9 @@ float Player::endGuardGain (Voice& v, const Instrument& in, double p0, double in
          };
          if (! edge (in.data) && ! (in.isStereo() && edge (in.dataR))) return 1.0f;
          const double toEnd = std::max (1.0, (v.reverse ? p0 - begin : end - p0) / inc);   // the note's played length, in output samples
@@ -133,7 +145,7 @@ index fc4a1d5..96b5fd4 100644
          v.endGuard = 1;
          ++endGuardsArmed;
      }
-@@ -2136,6 +2179,7 @@ void Player::render (float* left, float* right, int numSamples)
+@@ -2136,6 +2191,7 @@ void Player::render (float* left, float* right, int numSamples)
          live.process (left + done, right + done, n, (double) uiTempo.load());   // (LIVE MODE's held effects: a pass-through when none)
          done += n;
      }
@@ -141,7 +153,7 @@ index fc4a1d5..96b5fd4 100644
  }
  
  void Player::outputStage (float& L, float& R, bool led)
-@@ -2425,7 +2469,7 @@ void Player::renderChunk (float* left, float* right, int numSamples)
+@@ -2425,7 +2481,7 @@ void Player::renderChunk (float* left, float* right, int numSamples)
              }
              // (PB-008 study) the release tails: each adds what is left of the sound it took over, to its own track
              // (candidate: only the busy ones, in the same order; then the 1 ms take-over fades)
@@ -151,7 +163,7 @@ index fc4a1d5..96b5fd4 100644
                  auto one = [&] (Voice& t, BlepChannel& tb, int ch, float ramp) -> bool   // false: nothing left
                  {
 diff --git a/Source/engine/Player.h b/Source/engine/Player.h
-index ff2f3ae..04a1d33 100644
+index ff2f3ae..81f833e 100644
 --- a/Source/engine/Player.h
 +++ b/Source/engine/Player.h
 @@ -103,7 +103,7 @@ public:
@@ -177,7 +189,7 @@ index ff2f3ae..04a1d33 100644
      static_assert (kTailPool <= 64 && kQuickTails >= kVoices && kQuickTails <= 32, "the busy masks are 64 and 32 bits");
      void setTailStudy (double ms, bool raisedCosine, bool onNoteOff = true) { tailStudyMs = ms; tailStudyCos = raisedCosine; tailStudyOff = onNoteOff; }
      // (checkpoint 6, study options) skipUnsounded: a note replaced before it rendered a single sample leaves no tail (it
-@@ -514,6 +519,28 @@ public:
+@@ -514,6 +519,29 @@ public:
      // its last ms of OUTPUT time (DSP-Lab round 13's 'edge' rule). 0 = off: the default, and what the app runs.
      // Heritage models (every model but CLEAN) only with heritageToo.
      void setEndGuardStudy (double ms, bool heritageToo = false) { endGuardMs = ms; endGuardHeritage = heritageToo; }
@@ -187,9 +199,10 @@ index ff2f3ae..04a1d33 100644
 +    // proposal, for experimental evaluation: it leaves very short samples unprotected)
 +    void setEndGuardStudyOptions (bool regionEnds, int shortRule) { endGuardRegions = regionEnds; endGuardShortRule = shortRule; }
 +    // (DSP-Lab round 15, PB-008 STOP study) on stop() - and on a restart that replaces sounding voices - each sounding
-+    // sample voice of the sequencer ends over ms (raised cosine, in a tail) instead of being cut dead. The transport stops
-+    // at once; a note that has not sounded yet (a delayed note) never starts. 0 = off: today's hard cut, the default and
-+    // what the app runs. Heritage models (every model but CLEAN) only with heritageToo.
++    // sample voice of the sequencer ends over ms (raised cosine, in a tail) instead of being cut dead, and a tail still
++    // running (a long creative fade) finishes within ms from the gain it has. The transport stops at once; a note that has
++    // not sounded yet (a delayed note) never starts. 0 = off: today's hard cut, the default and what the app runs.
++    // Heritage models (every model but CLEAN) only with heritageToo.
 +    void setStopReleaseStudy (double ms, bool heritageToo = false) { stopReleaseMs = ms; stopReleaseHeritage = heritageToo; }
 +    int  stopReleases = 0;       // (study) voices that STOP or a restart ended over the release instead of cutting
 +    // (DSP-Lab round 15) the study counters, published once a block for the message thread (Diagnostics): relaxed atomics,
@@ -206,7 +219,7 @@ index ff2f3ae..04a1d33 100644
      int  endGuardsArmed = 0;     // (study) notes whose end met the edge rule
      int  tailsActive() const { int n = 0; for (const auto& t : tails) n += t.active ? 1 : 0; for (const auto& t : quick) n += t.active ? 1 : 0; return n; }
      int  tailsStolen = 0;        // (study) a tail taken over before it had finished (candidate: faded over 1 ms)
-@@ -522,6 +549,15 @@ private:
+@@ -522,6 +550,15 @@ private:
      double tailStudyMs = 0.0; bool tailStudyCos = false, tailStudyOff = true;
      bool tailStudySkipUnsounded = false, tailStudyOnset = false;
      double endGuardMs = 0.0; bool endGuardHeritage = false;
@@ -222,7 +235,7 @@ index ff2f3ae..04a1d33 100644
      float endGuardGain (Voice& v, const Instrument& in, double p0, double inc, double begin, double end, bool looped);
      int onsetLimitedFade (const Voice& v, int fadeLen) const;   // (stopAtOnset) the release length, in output samples
      Voice tails[kTailPool];
-@@ -533,7 +569,7 @@ private:
+@@ -533,7 +570,7 @@ private:
      uint32_t quickBusy = 0;
      int tailNext[kVoices] = {};
      BlepChannel* blepBank = nullptr;      // (while a tail renders: its own band-limited-step channel)

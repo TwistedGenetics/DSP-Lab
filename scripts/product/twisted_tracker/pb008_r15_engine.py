@@ -284,6 +284,17 @@ def part_c(cp6, c15, m, w):
         _, st7 = run(binary, I, R7, f"{w}/C7_{label}", env)
         c7[label] = dict(zip(("stolen", "cut", "shortened", "guards", "stops", "quick_peak", "tail_peak"), st7["C7_16tracks"]))
     out["C7_stop_saturation"] = c7
+    # C8: STOP during a long creative fade (a 400 ms tail running): without the study the tail plays on for up to 400 ms
+    # after STOP; with it, the tail finishes within the release from the gain it has
+    R8 = [f"render C8_long CLEAN -1 -1 0 125 6 1 0.8 p:0:0:1:-1 p:1:0:1:-1 s:{LINE + 2240}"]
+    c8 = {}
+    for label, env in (("tail400_only", {"TT_TAIL": "400,1"}), ("tail400_stop3", {"TT_TAIL": "400,1", "TT_STOPREL": "3,0"})):
+        x = run(c15, I, R8, f"{w}/C8_{label}", env)[0]["C8_long"]
+        s8 = LINE + 2240
+        c8[label] = {"max_abs_after_stop_plus_4ms": float(np.max(np.abs(x[s8 + 200:]))),
+                     "largest_step_after_stop": float(np.max(np.abs(np.diff(x[s8 - 2: s8 + 200])))),
+                     "largest_step_300_before": float(np.max(np.abs(np.diff(x[s8 - 300: s8]))))}
+    out["C8_stop_long_fade"] = c8
     return out
 
 
