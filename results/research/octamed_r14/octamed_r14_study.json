@@ -1,0 +1,554 @@
+{
+ "R1_mix_rates_hz": {
+  "standard_PAL": 15625.09,
+  "standard_NTSC": 15768.92,
+  "hq_PAL": 28603.99,
+  "hq_NTSC": 28867.3
+ },
+ "R2_timing": {
+  "rows": [
+   {
+    "tempo": 1,
+    "bytes_standard": 220,
+    "bytes_hq": 404,
+    "bytes_slowhq": 440,
+    "replayer_bpm": 179,
+    "bpm_standard_PAL": 177.558,
+    "bpm_standard_NTSC": 179.192,
+    "hq_tick_re_standard_pct": 0.312,
+    "slowhq_tick_re_standard_pct": 9.251
+   },
+   {
+    "tempo": 2,
+    "bytes_standard": 240,
+    "bytes_hq": 440,
+    "bytes_slowhq": 480,
+    "replayer_bpm": 164,
+    "bpm_standard_PAL": 162.761,
+    "bpm_standard_NTSC": 164.26,
+    "hq_tick_re_standard_pct": 0.147,
+    "slowhq_tick_re_standard_pct": 9.251
+   },
+   {
+    "tempo": 3,
+    "bytes_standard": 260,
+    "bytes_hq": 476,
+    "bytes_slowhq": 520,
+    "replayer_bpm": 152,
+    "bpm_standard_PAL": 150.241,
+    "bpm_standard_NTSC": 151.624,
+    "hq_tick_re_standard_pct": 0.007,
+    "slowhq_tick_re_standard_pct": 9.251
+   },
+   {
+    "tempo": 4,
+    "bytes_standard": 280,
+    "bytes_hq": 512,
+    "bytes_slowhq": 560,
+    "replayer_bpm": 141,
+    "bpm_standard_PAL": 139.51,
+    "bpm_standard_NTSC": 140.794,
+    "hq_tick_re_standard_pct": -0.113,
+    "slowhq_tick_re_standard_pct": 9.251
+   },
+   {
+    "tempo": 5,
+    "bytes_standard": 300,
+    "bytes_hq": 548,
+    "bytes_slowhq": 600,
+    "replayer_bpm": 131,
+    "bpm_standard_PAL": 130.209,
+    "bpm_standard_NTSC": 131.408,
+    "hq_tick_re_standard_pct": -0.217,
+    "slowhq_tick_re_standard_pct": 9.251
+   },
+   {
+    "tempo": 6,
+    "bytes_standard": 320,
+    "bytes_hq": 584,
+    "bytes_slowhq": 640,
+    "replayer_bpm": 123,
+    "bpm_standard_PAL": 122.071,
+    "bpm_standard_NTSC": 123.195,
+    "hq_tick_re_standard_pct": -0.308,
+    "slowhq_tick_re_standard_pct": 9.251
+   },
+   {
+    "tempo": 7,
+    "bytes_standard": 340,
+    "bytes_hq": 624,
+    "bytes_slowhq": 680,
+    "replayer_bpm": 116,
+    "bpm_standard_PAL": 114.89,
+    "bpm_standard_NTSC": 115.948,
+    "hq_tick_re_standard_pct": 0.254,
+    "slowhq_tick_re_standard_pct": 9.251
+   },
+   {
+    "tempo": 8,
+    "bytes_standard": 360,
+    "bytes_hq": 660,
+    "bytes_slowhq": 720,
+    "replayer_bpm": 110,
+    "bpm_standard_PAL": 108.508,
+    "bpm_standard_NTSC": 109.506,
+    "hq_tick_re_standard_pct": 0.147,
+    "slowhq_tick_re_standard_pct": 9.251
+   },
+   {
+    "tempo": 9,
+    "bytes_standard": 380,
+    "bytes_hq": 696,
+    "bytes_slowhq": 760,
+    "replayer_bpm": 104,
+    "bpm_standard_PAL": 102.797,
+    "bpm_standard_NTSC": 103.743,
+    "hq_tick_re_standard_pct": 0.051,
+    "slowhq_tick_re_standard_pct": 9.251
+   },
+   {
+    "tempo": 10,
+    "bytes_standard": 400,
+    "bytes_hq": 732,
+    "bytes_slowhq": 800,
+    "replayer_bpm": 99,
+    "bpm_standard_PAL": 97.657,
+    "bpm_standard_NTSC": 98.556,
+    "hq_tick_re_standard_pct": -0.035,
+    "slowhq_tick_re_standard_pct": 9.251
+   }
+  ],
+  "replayer_table_matches_of_10": {
+   "PAL": 0,
+   "NTSC": 10
+  },
+  "pal_tick_re_ntsc_pct": 0.921
+ },
+ "R3_pitch_cents": {
+  "standard": {
+   "cents_min": -17.63,
+   "cents_max": -0.21,
+   "cents_mean": -4.99,
+   "C-3_cents": -2.24,
+   "B-3_cents": -2.24,
+   "C-1_cents": -17.63
+  },
+  "hq": {
+   "cents_min": -13.15,
+   "cents_max": -0.62,
+   "cents_mean": -4.11,
+   "C-3_cents": -2.01,
+   "B-3_cents": -2.3,
+   "C-1_cents": -12.28
+  }
+ },
+ "R4_oneshot_ends": [
+  {
+   "quality": "standard",
+   "instrument": 1,
+   "semitones": 0,
+   "sample_ms": 1838.8,
+   "not_played_ms": 18.46,
+   "not_played_peak_dbfs": -8.9,
+   "first_byte_not_played_dbfs": -9.7
+  },
+  {
+   "quality": "standard",
+   "instrument": 2,
+   "semitones": -2,
+   "sample_ms": 942.5,
+   "not_played_ms": 2.5,
+   "not_played_peak_dbfs": -24.1,
+   "first_byte_not_played_dbfs": -24.1
+  },
+  {
+   "quality": "standard",
+   "instrument": 2,
+   "semitones": 0,
+   "sample_ms": 840.4,
+   "not_played_ms": 1.81,
+   "not_played_peak_dbfs": -26.6,
+   "first_byte_not_played_dbfs": -26.6
+  },
+  {
+   "quality": "standard",
+   "instrument": 2,
+   "semitones": 3,
+   "sample_ms": 706.9,
+   "not_played_ms": 11.52,
+   "not_played_peak_dbfs": -3.9,
+   "first_byte_not_played_dbfs": -3.9
+  },
+  {
+   "quality": "standard",
+   "instrument": 2,
+   "semitones": 5,
+   "sample_ms": 628.3,
+   "not_played_ms": 15.29,
+   "not_played_peak_dbfs": -3.9,
+   "first_byte_not_played_dbfs": -16.1
+  },
+  {
+   "quality": "standard",
+   "instrument": 3,
+   "semitones": 0,
+   "sample_ms": 224.2,
+   "not_played_ms": 19.67,
+   "not_played_peak_dbfs": -22.1,
+   "first_byte_not_played_dbfs": -24.1
+  },
+  {
+   "quality": "standard",
+   "instrument": 4,
+   "semitones": 0,
+   "sample_ms": 429.5,
+   "not_played_ms": 20.45,
+   "not_played_peak_dbfs": -42.1,
+   "first_byte_not_played_dbfs": -42.1
+  },
+  {
+   "quality": "standard",
+   "instrument": 5,
+   "semitones": 0,
+   "sample_ms": 199.8,
+   "not_played_ms": 15.75,
+   "not_played_peak_dbfs": -36.1,
+   "first_byte_not_played_dbfs": -42.1
+  },
+  {
+   "quality": "standard",
+   "instrument": 6,
+   "semitones": 0,
+   "sample_ms": 1741.9,
+   "not_played_ms": 3.38,
+   "not_played_peak_dbfs": -42.1,
+   "first_byte_not_played_dbfs": -42.1
+  },
+  {
+   "quality": "standard",
+   "instrument": 7,
+   "semitones": -2,
+   "sample_ms": 3252.3,
+   "not_played_ms": 3.18,
+   "not_played_peak_dbfs": -42.1,
+   "first_byte_not_played_dbfs": -42.1
+  },
+  {
+   "quality": "standard",
+   "instrument": 7,
+   "semitones": 0,
+   "sample_ms": 2900.0,
+   "not_played_ms": 16.05,
+   "not_played_peak_dbfs": -42.1,
+   "first_byte_not_played_dbfs": -42.1
+  },
+  {
+   "quality": "standard",
+   "instrument": 8,
+   "semitones": -2,
+   "sample_ms": 3252.3,
+   "not_played_ms": 3.18,
+   "not_played_peak_dbfs": -42.1,
+   "first_byte_not_played_dbfs": -42.1
+  },
+  {
+   "quality": "standard",
+   "instrument": 8,
+   "semitones": 0,
+   "sample_ms": 2900.0,
+   "not_played_ms": 16.05,
+   "not_played_peak_dbfs": -36.1,
+   "first_byte_not_played_dbfs": -36.1
+  },
+  {
+   "quality": "standard",
+   "instrument": 9,
+   "semitones": 0,
+   "sample_ms": 5599.9,
+   "not_played_ms": 16.17,
+   "not_played_peak_dbfs": -42.1,
+   "first_byte_not_played_dbfs": -42.1
+  },
+  {
+   "quality": "standard",
+   "instrument": 10,
+   "semitones": 0,
+   "sample_ms": 5599.9,
+   "not_played_ms": 16.17,
+   "not_played_peak_dbfs": -42.1,
+   "first_byte_not_played_dbfs": -42.1
+  },
+  {
+   "quality": "hq",
+   "instrument": 1,
+   "semitones": 0,
+   "sample_ms": 1838.8,
+   "not_played_ms": 3.44,
+   "not_played_peak_dbfs": -22.1,
+   "first_byte_not_played_dbfs": -26.6
+  },
+  {
+   "quality": "hq",
+   "instrument": 2,
+   "semitones": -2,
+   "sample_ms": 942.5,
+   "not_played_ms": 5.62,
+   "not_played_peak_dbfs": -17.0,
+   "first_byte_not_played_dbfs": -19.2
+  },
+  {
+   "quality": "hq",
+   "instrument": 2,
+   "semitones": 0,
+   "sample_ms": 840.4,
+   "not_played_ms": 4.28,
+   "not_played_peak_dbfs": -17.0,
+   "first_byte_not_played_dbfs": -17.0
+  },
+  {
+   "quality": "hq",
+   "instrument": 2,
+   "semitones": 3,
+   "sample_ms": 706.9,
+   "not_played_ms": 13.25,
+   "not_played_peak_dbfs": -3.9,
+   "first_byte_not_played_dbfs": -19.2
+  },
+  {
+   "quality": "hq",
+   "instrument": 2,
+   "semitones": 5,
+   "sample_ms": 628.3,
+   "not_played_ms": 16.65,
+   "not_played_peak_dbfs": -3.9,
+   "first_byte_not_played_dbfs": -6.6
+  },
+  {
+   "quality": "hq",
+   "instrument": 3,
+   "semitones": 0,
+   "sample_ms": 224.2,
+   "not_played_ms": 20.27,
+   "not_played_peak_dbfs": -22.1,
+   "first_byte_not_played_dbfs": -24.1
+  },
+  {
+   "quality": "hq",
+   "instrument": 4,
+   "semitones": 0,
+   "sample_ms": 429.5,
+   "not_played_ms": 1.27,
+   "not_played_peak_dbfs": -42.1,
+   "first_byte_not_played_dbfs": -42.1
+  },
+  {
+   "quality": "hq",
+   "instrument": 5,
+   "semitones": 0,
+   "sample_ms": 199.8,
+   "not_played_ms": 16.29,
+   "not_played_peak_dbfs": -36.1,
+   "first_byte_not_played_dbfs": -42.1
+  },
+  {
+   "quality": "hq",
+   "instrument": 6,
+   "semitones": 0,
+   "sample_ms": 1741.9,
+   "not_played_ms": 8.51,
+   "not_played_peak_dbfs": -42.1,
+   "first_byte_not_played_dbfs": -42.1
+  },
+  {
+   "quality": "hq",
+   "instrument": 7,
+   "semitones": -2,
+   "sample_ms": 3252.3,
+   "not_played_ms": 13.94,
+   "not_played_peak_dbfs": -42.1,
+   "first_byte_not_played_dbfs": -42.1
+  },
+  {
+   "quality": "hq",
+   "instrument": 7,
+   "semitones": 0,
+   "sample_ms": 2900.0,
+   "not_played_ms": 4.16,
+   "not_played_peak_dbfs": -42.1,
+   "first_byte_not_played_dbfs": -42.1
+  },
+  {
+   "quality": "hq",
+   "instrument": 8,
+   "semitones": -2,
+   "sample_ms": 3252.3,
+   "not_played_ms": 13.94,
+   "not_played_peak_dbfs": -36.1,
+   "first_byte_not_played_dbfs": -36.1
+  },
+  {
+   "quality": "hq",
+   "instrument": 8,
+   "semitones": 0,
+   "sample_ms": 2900.0,
+   "not_played_ms": 4.16,
+   "not_played_peak_dbfs": -42.1,
+   "first_byte_not_played_dbfs": -42.1
+  },
+  {
+   "quality": "hq",
+   "instrument": 9,
+   "semitones": 0,
+   "sample_ms": 5599.9,
+   "not_played_ms": 12.25,
+   "not_played_peak_dbfs": -42.1,
+   "first_byte_not_played_dbfs": -42.1
+  },
+  {
+   "quality": "hq",
+   "instrument": 10,
+   "semitones": 0,
+   "sample_ms": 5599.9,
+   "not_played_ms": 12.25,
+   "not_played_peak_dbfs": -42.1,
+   "first_byte_not_played_dbfs": -42.1
+  }
+ ],
+ "R5_volume_A_vs_B": {
+  "rows": [
+   {
+    "lines": "0-23",
+    "track": 1,
+    "asked_min": 64,
+    "asked_max": 64,
+    "A_register_min": 24,
+    "A_register_max": 24,
+    "A_gain_re_asked_db_min": -8.52,
+    "A_gain_re_asked_db_max": -8.52
+   },
+   {
+    "lines": "0-23",
+    "track": 5,
+    "asked_min": 24,
+    "asked_max": 24,
+    "A_register_min": 24,
+    "A_register_max": 24,
+    "A_gain_re_asked_db_min": 0.0,
+    "A_gain_re_asked_db_max": 0.0
+   },
+   {
+    "lines": "24-31",
+    "track": 1,
+    "asked_min": 64,
+    "asked_max": 64,
+    "A_register_min": 64,
+    "A_register_max": 64,
+    "A_gain_re_asked_db_min": 0.0,
+    "A_gain_re_asked_db_max": 0.0
+   },
+   {
+    "lines": "24-31",
+    "track": 5,
+    "asked_min": 24,
+    "asked_max": 24,
+    "A_register_min": 64,
+    "A_register_max": 64,
+    "A_gain_re_asked_db_min": 8.52,
+    "A_gain_re_asked_db_max": 8.52
+   },
+   {
+    "lines": "32-39",
+    "track": 1,
+    "asked_min": 64,
+    "asked_max": 64,
+    "A_register_min": 12,
+    "A_register_max": 22,
+    "A_gain_re_asked_db_min": -14.54,
+    "A_gain_re_asked_db_max": -9.28
+   },
+   {
+    "lines": "32-39",
+    "track": 5,
+    "asked_min": 12,
+    "asked_max": 22,
+    "A_register_min": 12,
+    "A_register_max": 22,
+    "A_gain_re_asked_db_min": 0.0,
+    "A_gain_re_asked_db_max": 0.0
+   },
+   {
+    "lines": "40-47",
+    "track": 1,
+    "asked_min": 64,
+    "asked_max": 64,
+    "A_register_min": 0,
+    "A_register_max": 10,
+    "A_gain_re_asked_db_min": -200.0,
+    "A_gain_re_asked_db_max": -16.12
+   },
+   {
+    "lines": "40-47",
+    "track": 5,
+    "asked_min": 0,
+    "asked_max": 10,
+    "A_register_min": 0,
+    "A_register_max": 10,
+    "A_gain_re_asked_db_min": 0.0,
+    "A_gain_re_asked_db_max": 0.0
+   }
+  ],
+  "ticks": 323,
+  "ticks_pair_asks_differ": 323,
+  "B": "each track gets exactly the volume it asks for (gain re asked 0 dB) by construction"
+ },
+ "R6_ser_A_vs_B": [
+  {
+   "sub": 64,
+   "pad": 64,
+   "A_ser_db": 36.68,
+   "B_ser_db": 36.68
+  },
+  {
+   "sub": 32,
+   "pad": 32,
+   "A_ser_db": 36.68,
+   "B_ser_db": 31.48
+  },
+  {
+   "sub": 16,
+   "pad": 16,
+   "A_ser_db": 36.68,
+   "B_ser_db": 27.8
+  },
+  {
+   "sub": 8,
+   "pad": 8,
+   "A_ser_db": 36.68,
+   "B_ser_db": 22.66
+  },
+  {
+   "sub": 4,
+   "pad": 4,
+   "A_ser_db": 36.68,
+   "B_ser_db": 15.97
+  },
+  {
+   "sub": 64,
+   "pad": 8,
+   "A_ser_db": "not playable (one register: the later track's 8 wins, both at 8)",
+   "B_ser_db": 38.48
+  }
+ ],
+ "R7_halving_wrap": {
+  "halved": {
+   "mixed_bytes": 13440,
+   "wrapped": 0,
+   "share_pct": 0.0
+  },
+  "not_halved": {
+   "mixed_bytes": 13440,
+   "wrapped": 250,
+   "share_pct": 1.86
+  }
+ }
+}
