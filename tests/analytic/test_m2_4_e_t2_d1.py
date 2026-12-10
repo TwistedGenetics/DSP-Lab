@@ -156,6 +156,9 @@ def test_m24_et2d1_07_suite_guard_covers_the_scripts_and_refuses_protected_seeds
     assert set(P.STAGE_ROOTS.values()) | P.RETIRED_ROOTS <= guarded
     assert set(P.H.RESERVED_ROOTS) - {DEV_UNIT_TEST_ROOT} <= guarded
     assert P.TEST_ROOT not in guarded and os.environ.get(P.PROTECT_ENV) == "1"
+    # never try a protected root unless the guard is installed (a mutated conftest must not build one)
+    assert np.random.SeedSequence is conftest._GuardedSeedSequence
+    assert np.random.default_rng is conftest._guarded_default_rng
     for r in (NEW_ROOTS[1], OLD_ROOTS[1], 5275324496601373807):
         with pytest.raises(AssertionError):
             np.random.SeedSequence(r)
