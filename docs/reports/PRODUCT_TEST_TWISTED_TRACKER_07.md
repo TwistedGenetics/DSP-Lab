@@ -27,6 +27,11 @@ sines. Still no owner samples and no Ableton.
 | Key-voice take-over | Today: -32 dB above 5 kHz re the music. Candidate: -52 dB | Experimental |
 | 808/909 2 ms raised cosine (s8) | **No measurable difference from the 3 ms linear correction** (paired medians within 0.2 dB). Single hits identical | Keep the 3 ms; no drum change |
 
+**Listening set (new, real material):** `results/product/twisted_tracker/2026-12-09_pb008_round13/listening/`. Two sets
+rendered by the product's engine: CC0 break chops on one track, and a real bass retriggered. Each comes as a hard cut and
+0.5, 2 and 3 ms raised cosine. That is eight files plus `LISTENING_GUIDE.md`. They add to round 12's 61 files, which are
+kept and not regenerated.
+
 ## 2. One length or a conditional length (TASK.md section 2)
 
 `pb008_r13_release.py`: 1 234 events. Each event is an old sound cut at a point of its body (12 cuts per sound), under a

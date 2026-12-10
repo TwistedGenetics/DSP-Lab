@@ -1,0 +1,11 @@
+Full regression on a clean checkout of committed head 895dd85 (git worktree, scripts/run_m1_checks.sh), 2026-12-10
+CPython 3.13.18, NumPy 2.5.3, SciPy 1.18.1, Linux x64, OMP_NUM_THREADS=1, PYTHONPATH=<checkout>/src (shared venv)
+Shared 2-CPU cloud container. The clone is shallow, so test_m2_1_baseline skips (the M2.1 baseline commit 7349a3c is not in its history); CI runs it.
+============ 3107 passed, 2 skipped, 1 xfailed in 891.91s (0:14:51) ============
+pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0
+validate-lab: Overall: PASS (PASS=198; total=198) exit=0
+
+Skips and expected failures:
+SKIPPED [1] tests/analytic/test_m2_4_production_increment_1.py:314: 147 separate captures of the 160/147 mock: covered by the spaced capture (cost)
+SKIPPED [1] tests/integration/test_m2_1_baseline.py:125: baseline commit not in this clone's history (shallow checkout)
+XFAIL tests/negative/test_narrowband_finding.py::test_f_m2_2_c1_strong_echo_in_narrow_band - F-M2.2-C1: narrow-band self-masking in the frozen analyser (configuration 7.0.0); owner decision requested in M2_2_TARGETED_CLOSURE_REPORT.md
