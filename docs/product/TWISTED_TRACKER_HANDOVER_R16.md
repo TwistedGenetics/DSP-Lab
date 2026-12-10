@@ -136,3 +136,43 @@ items are listed here.** Details are in `TWISTED_TRACKER_TB3_READINESS_R16.md` s
   It is modelled under ASan and TSan. **Nothing is requested** until the reviewer and the owner (P2) decide. The
   separable step A ("swap the old data out of `placeInstrument` under the lock, free it after"; S5) can be scheduled
   on its own.
+
+## 8. Part 4 (round 16 checkpoint 3): what changed since part 3
+
+Read by DSP-Lab: product checkpoint 10 (`b3.1/checkpoint-7` at `2bc3a66`, code `b93777f`), read only. **Only what is
+new since part 3 is listed.** The reviewer's round 16 CP2 direction and the owner's decisions (OWNER-031) are behind
+it.
+
+**Already done by the product (verified by reading; nothing to do):**
+- P-1: the matrix reports p50, p95, p99 and p99.9 (`Tests/DspLab.cpp`).
+- PR-AUD-001 step A: NEW-030 (`app.new030`: 0 frees inside the lock for `placeInstrument`). Native check in Test
+  Build 3's engine run, as checkpoint 10 plans.
+- P-2 holds as long as nothing calls a study setter: at `2bc3a66` no application source does (only the declaration of
+  `setAuditionReleaseStudy` in `PluginProcessor.h`).
+
+**Still open for Test Build 3 (the reviewer's s8 list):**
+- P-3: run the 152 heritage renders **at the Test Build 3 commit** with every study off, and report that commit
+  (checkpoint 10's 152/152 is at `b93777f`).
+- P-4: `reclaimPreviewBuffers()` is still not called by anything (definition and declaration only). It does not block a
+  test-only Test Build 3, but it must be wired before browser protection can be considered for production.
+- STOP with effects (ROUND_16 s10): not measured on either side. Test Build 3's native run should include STOP with a
+  reverb and a delay insert active, reporting whether STOP's release or the tail drop **truncates an intentional
+  reverb or delay tail** (it must not). DSP-Lab's offline comparison from its driver build is also still to do.
+- PF-007 code 42 (ROUND_16 s12): not in Test Build 3 (no format change goes into it). The every-path validation is
+  still owed before PF-007 integration.
+- Native 192 kHz and small-buffer performance: unverified until Test Build 3's run. No universal real-time claim
+  before then.
+- Diagnostics: if a study setter is ever exposed, P-2 applies first.
+
+**PR-AUD-001 (owner P2 approved staged development, subject to the cap's validation):**
+`docs/product/PR_AUD_001_ARCHITECTURE_COMPARISON_R16_CP3.md` is the implementation specification for the reviewer's
+selection: rules O-1 to O-7, requirements R-PA-1 to R-PA-14 with a test each, and stages A (done), A2, B, C, D.
+- **One correction to part 3's design:** retire sample data when its **last message-thread owner** (versions, ring,
+  undo and redo steps) lets go, not when an action replaces it; otherwise an undo after a reclaim republishes freed
+  data (F-R16-4, s1 there).
+- **The 512 MB cap:** a bound, not an allowance. It never binds for ordinary samples. It always binds for a single
+  stereo sample above about 48 minutes at 44.1 kHz (24 if stretched), which then falls back to ending its old notes
+  over the release. The cap option is still open (s5 there).
+- **Behaviour for the owner:** notes sounding during a tempo change keep their old stretch until they end (R-PA-14).
+- **Nothing is requested before the reviewer selects the mechanism.** Stage A2 (the other sample-replacing paths out
+  of the lock) can be scheduled on its own, like step A.
