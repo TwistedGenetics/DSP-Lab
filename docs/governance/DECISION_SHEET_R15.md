@@ -1,6 +1,6 @@
 # Decisions outstanding after round 15 (TASK.md section 16)
 
-**Round 16 update (2026-12-10):** Test Build 2 has shipped (`1.01.0-beta.3.1-test.2`, checkpoint 6 engine, 24 slots); experimental integrations now target the next authorised build, Test Build 3. New: C14. Native evidence: `docs/reports/TB2_NATIVE_VALIDATION_R16.md`. The rest of the sheet is unchanged until the round 16 checkpoint.
+**Superseded by `DECISION_SHEET_R16.md` at the round 16 checkpoint (four groups, C15 added). Round 16 update (2026-12-10):** Test Build 2 has shipped (`1.01.0-beta.3.1-test.2`, checkpoint 6 engine, 24 slots); experimental integrations now target the next authorised build, Test Build 3. New: C14. Native evidence: `docs/reports/TB2_NATIVE_VALIDATION_R16.md`. The rest of the sheet is unchanged until the round 16 checkpoint.
 
 One sheet for everything genuinely open. **Part A needs listening. Part B is the owner's to decide without listening.
 Part C belongs to the independent engineering reviewer (and, for conventions, the integration authority) and is listed
