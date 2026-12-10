@@ -1,0 +1,162 @@
+diff --git a/Source/engine/Player.cpp b/Source/engine/Player.cpp
+index 0160468..669b9b4 100644
+--- a/Source/engine/Player.cpp
++++ b/Source/engine/Player.cpp
+@@ -611,6 +611,7 @@ void Player::jamNoteOn (int note, int instrIndex, int velocity127, int start, in
+     }
+     else v.pos = in.rangeStart();   // (START / END)
+     v.active = true;
++    v.guardAge = 0; v.guardOn = 0; v.guardG = 1.0f;   // (PB-008 round 14 study)
+     startShaping (v);
+     uiJamInstr[slot] = instrIndex;
+     startTable (v, -1, in.table.on && in.table.used() ? instrIndex : -1);   // (v0.99) its TABLE runs from the keys too
+@@ -968,6 +969,7 @@ void Player::triggerNoteInner (Voice& v, const Cell& cell, int ch)
+     if (v.vibWave < 4)  v.vibPos = 0;
+     if (v.tremWave < 4) v.tremPos = 0;
+     v.active = true;
++    v.guardAge = 0; v.guardOn = 0; v.guardG = 1.0f;   // (PB-008 round 14 study)
+     startShaping (v);
+ }
+ 
+@@ -1066,6 +1068,7 @@ void Player::tableRetrigger (Voice& v, double pos)
+     v.pos = pos >= 0 ? std::clamp (pos, lo, std::max (lo, hi - 1.0)) : lo;
+     if (v.reverse) v.pos = std::clamp (hi - 1.0 - (v.pos - lo), lo, std::max (lo, hi - 1.0));
+     v.active = true; v.fadeOut = 0;
++    v.guardAge = 0; v.guardOn = 0; v.guardG = 1.0f;   // (PB-008 round 14 study)
+     startShaping (v);
+ }
+ 
+@@ -1690,7 +1693,7 @@ void Player::tickCommand (Voice& v, uint8_t cmd, uint8_t param, double& vib, int
+         case 0xA: volSlide(); break;
+         case 0xE:
+             if (x == 0x9 && y > 0 && tick % y == 0 && v.synthNote >= 0) synthRetrigger (v, 0);
+-            if (x == 0x9 && y > 0 && tick % y == 0 && v.instr >= 0 && song->instruments[(size_t) v.instr].hasData()) { v.pos = v.regionStart > 0 ? v.regionStart : 0; v.active = true; }
++            if (x == 0x9 && y > 0 && tick % y == 0 && v.instr >= 0 && song->instruments[(size_t) v.instr].hasData()) { v.pos = v.regionStart > 0 ? v.regionStart : 0; v.active = true; v.guardAge = 0; v.guardOn = 0; v.guardG = 1.0f; }
+             if (x == 0xC && tick == y) { v.volume = 0; synthRelease (v); }
+             break;
+         default: break;
+@@ -1731,6 +1734,7 @@ void Player::tickEffects (int ch)
+         v.pos = v.reverse ? (v.regionEnd > 0 ? v.regionEnd : (double) ri.rangeEnd()) - 1.0 : (v.regionStart > 0 ? v.regionStart : (double) ri.rangeStart());
+         v.volume = std::clamp (v.volume + v.rollVolStep, 0, 64);
+         v.active = true;
++        v.guardAge = 0; v.guardOn = 0; v.guardG = 1.0f;   // (PB-008 round 14 study)
+         startShaping (v);
+     }
+ 
+@@ -1829,6 +1833,47 @@ void Player::advanceLine()
+ }
+ 
+ // ---------------------------------------------------------------------------
++// (PB-008 round 14, DSP-Lab candidate) the end-of-sample guard's gain for this output sample (1: none). See Player.h.
++float Player::endGuard (Voice& v, double inc, double begin, double end, bool looped, bool insideData, int last, int drop)
++{
++    const long long age = v.guardAge++;
++    if (v.guardOn < 0 || looped || inc <= 0.0 || (insideData && ! endGuardRegions)) return 1.0f;
++    const double dist = v.reverse ? v.pos - begin + 1.0 : end - v.pos;   // source frames still to play
++    const double rem = std::max (0.0, dist / inc - 0.5);                 // output samples to the end, at this speed
++    const double gn = endGuardMs * 0.001 * sampleRate;
++    if (v.guardOn == 0)
++    {
++        if (rem >= gn) return 1.0f;
++        // the window opens: decide once, from the length played and the end's value and slope
++        const double played = (double) age + rem;
++        bool on = endGuardShort == 1 ? played >= 4.0 * gn : true;
++        if (on)
++        {
++            const auto& in = song->instruments[(size_t) v.instr];
++            const auto& d = in.data;
++            const auto& dr = in.isStereo() ? in.dataR : in.data;
++            auto cv = [drop] (int s) { if (drop > 0) s = (s >> drop) * (1 << drop); return (float) s / 32768.0f; };
++            int a, b;   // the frame the voice ends on, and its neighbour inside
++            if (v.reverse) { a = std::clamp ((int) std::floor (begin), 0, last); b = std::clamp (a + 1, 0, last); }
++            else { a = std::clamp ((int) std::ceil (end) - 1, 0, last); b = std::clamp (a - 1, 0, last); }
++            const float val = std::max (std::abs (cv (d[(size_t) a])), std::abs (cv (dr[(size_t) a])));
++            const float stp = std::max (std::abs (cv (d[(size_t) a]) - cv (d[(size_t) b])), std::abs (cv (dr[(size_t) a]) - cv (dr[(size_t) b])));
++            on = val > endGuardValue || stp > endGuardStep;
++        }
++        v.guardOn = on ? 1 : -1;
++        if (! on) return 1.0f;
++        ++guardsApplied;
++        v.guardLen = endGuardShort == 1 ? gn : std::min (gn, 0.25 * played);
++    }
++    if (v.guardOn > 0)
++    {
++        const double x = std::clamp (rem / std::max (v.guardLen, 1e-9), 0.0, 1.0);
++        v.guardG = std::min (v.guardG, (float) (0.5 - 0.5 * std::cos (3.14159265358979 * x)));
++        return v.guardG;
++    }
++    return 1.0f;
++}
++
+ void Player::renderVoice (Voice& v, double inc, float& outL, float& outR, int ch)
+ {
+     outL = outR = 0.0f;
+@@ -1857,6 +1902,14 @@ void Player::renderVoice (Voice& v, double inc, float& outL, float& outR, int ch
+     }
+     const double loopLen = end - loopStart;
+     const bool ping = looped && in.pingPong && v.regionStart < 0 && loopLen >= 2.0;
++    // (PB-008 round 14 study) the end-of-sample guard: 1 unless it is on and this voice is in its last endGuardMs
++    float guard = 1.0f;
++    if (endGuardMs > 0.0)
++    {
++        const bool region = v.regionStart >= 0 && v.regionEnd > v.regionStart;
++        const bool inside = region && (v.reverse ? begin > rs + 0.5 : end < re - 0.5);   // a slice / selection ending inside the sample
++        guard = endGuard (v, inc, begin, end, looped, inside, last, drop);
++    }
+ 
+     auto conv = [drop] (int s) -> float
+     {
+@@ -1875,6 +1928,7 @@ void Player::renderVoice (Voice& v, double inc, float& outL, float& outR, int ch
+             g *= fadeGain (v);
+             if (--v.fadeOut == 0) v.active = false;
+         }
++        if (guard < 1.0f) g *= guard;   // (PB-008 round 14 study)
+         auto& bc = blepBank != nullptr ? *blepBank : blepCh[ch];
+         const double t0 = blepClock;
+         bc.begin ((long long) t0 + 1);
+@@ -2016,6 +2070,7 @@ void Player::renderVoice (Voice& v, double inc, float& outL, float& outR, int ch
+         g *= fadeGain (v);
+         if (--v.fadeOut == 0) v.active = false;
+     }
++    if (guard < 1.0f) g *= guard;   // (PB-008 round 14 study)
+     outL = L * g;
+     outR = R * g;
+ }
+diff --git a/Source/engine/Player.h b/Source/engine/Player.h
+index e34737a..0bfc54e 100644
+--- a/Source/engine/Player.h
++++ b/Source/engine/Player.h
+@@ -325,6 +325,9 @@ private:
+         double tblPitch = 1.0;
+         int    tblHops[kTableRows] { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 };
+         int    synthShift = 0;   // a synth's note played this many semitones from the note (a TABLE's NOTE past its BEND)
++        // (PB-008 round 14 study) END-OF-SAMPLE GUARD: output samples since the note (or retrigger) started; the
++        // guard's decision (0 not yet, 1 on, -1 off) and its gain so far (it only ever falls)
++        long long guardAge = 0; int guardOn = 0; float guardG = 1.0f; double guardLen = 0.0;
+     };
+ 
+     // PHRASE: a track playing an instrument's phrase (a block's track, from its note)
+@@ -500,6 +503,23 @@ private:
+     }
+     int jamNext = 0;
+ 
++    // ---- (PB-008 round 14, DSP-Lab candidate) END-OF-SAMPLE GUARD STUDY. NOT a product feature: nothing sets it but the
++    // study tool. With endGuardMs == 0 (the default, and what the app runs) none of this code changes a single sample.
++    // A one-shot sample voice about to run off its end (forwards: END or the data's end; backwards: START) fades over the
++    // last endGuardMs of OUTPUT time, as a voice gain after the 8/12-bit data conversion: the sample data is never touched.
++    // The distance to the end is read each output sample at the voice's current speed, so a slide or vibrato cannot leave
++    // the end unfaded; the gain only ever falls and reaches 0 at the end. Decided once, when the window opens: only when
++    // the end's value or slope trips the edge thresholds (either channel), never on a looping voice. A slice / selection
++    // region that ends inside the sample is guarded only with regionEnds. A note shorter than 4 x the guard is left as it
++    // is (shortRule 1) or guarded over at most a quarter of its length (shortRule 0, round 13's proposal).
++public:
++    void setEndGuardStudy (double ms, bool regionEnds = false, int shortRule = 1, float edgeValue = 1.0e-3f, float edgeStep = 1.0e-2f)
++    { endGuardMs = ms; endGuardRegions = regionEnds; endGuardShort = shortRule; endGuardValue = edgeValue; endGuardStep = edgeStep; }
++    int guardsApplied = 0;       // (study) voices the guard faded
++private:
++    double endGuardMs = 0.0; bool endGuardRegions = false; int endGuardShort = 1; float endGuardValue = 1.0e-3f, endGuardStep = 1.0e-2f;
++    float endGuard (Voice& v, double inc, double begin, double end, bool looped, bool insideData, int last, int drop);
++
+     int seqPos = 0, block = 0, line = 0, tick = 0;
+     int rowSeq = 0, rowBlock = 0, rowLine = 0, rowTicks = 0;   // the row being heard, ticks done in it
+     int pass = 0; long lastRowOrder = -1;                       // (PlayPos::pass)

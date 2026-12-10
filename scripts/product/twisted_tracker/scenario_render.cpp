@@ -1,6 +1,7 @@
 // DSP-Lab driver (outside the product repository; the product is read only): renders scenarios through the
 // production Player. A scenario file gives instruments (raw 16-bit mono files) and renders, each a list of events:
 //   inst <k> <file.s16> <rate> [start=<n>] [end=<n>] [loop=<start>:<length>] [ping=1]   (round 13: START/END, loop, ping-pong)
+//        [slices=<a>,<b>,...] [keys=1] [thru=1] [right=<file.s16>]   (round 14: slice points, SLICE TO KEYS, PLAY THRU, a stereo right channel)
 //   render <name> <model> <eight> <grit> <env> <tempo> <speed> <tracks> <seconds> <event>...
 //     model: A500 A1200 A4000 CLEAN S950 S1000;  eight / grit: -1 default, 0 off, 1 on;  env: 0/1 (volume envelope of
 //     every instrument: attack 0.001 s is NOT set - the product's defaults are used: 5 ms attack, 0.2 s release)
@@ -13,6 +14,7 @@
 //              a:<sample>                       all keys off  s:<sample>          stop
 // Key and stop events are applied at their exact sample (the render is chunked there). Output: 32-bit float stereo WAV, and an index line.
 // Round 13: TT_ZOH=0 turns STEPPED off (linear interpolation) for the Paula models.
+// Round 14: TT_GUARD="<ms>,<region ends 0/1>,<short rule 0/1>" sets the end-of-sample guard study (end_guard_candidate.diff).
 #include "engine/Player.h"
 #include "engine/BuiltinSynths.h"
 #include "engine/Song.h"
@@ -48,7 +50,7 @@ int main (int argc, char** argv)
     const int sr = argc > 3 ? std::atoi (argv[3]) : 48000;
     std::ifstream in (argv[1]); std::string line;
     std::map<int, std::pair<std::vector<int16_t>, double>> insts;
-    struct InstOpt { int start = 0, end = 0, loopStart = 0, loopLength = 0; bool ping = false; };
+    struct InstOpt { int start = 0, end = 0, loopStart = 0, loopLength = 0; bool ping = false, keys = false, thru = false; std::vector<int> slices; std::vector<int16_t> right; };
     std::map<int, InstOpt> instOpts;
     FILE* idx = std::fopen ((dir + "/index.tsv").c_str(), "w");
     const std::map<std::string, PaulaOptions::Model> models = { { "A500", PaulaOptions::Model::A500 }, { "A1200", PaulaOptions::Model::A1200 },
@@ -69,6 +71,10 @@ int main (int argc, char** argv)
                 else if (kv.rfind ("end=", 0) == 0) o.end = std::atoi (kv.c_str() + 4);
                 else if (kv.rfind ("loop=", 0) == 0) std::sscanf (kv.c_str() + 5, "%d:%d", &o.loopStart, &o.loopLength);
                 else if (kv == "ping=1") o.ping = true;
+                else if (kv == "keys=1") o.keys = true;
+                else if (kv == "thru=1") o.thru = true;
+                else if (kv.rfind ("right=", 0) == 0) { std::ifstream fr (kv.substr (6), std::ios::binary); std::vector<char> rr ((std::istreambuf_iterator<char> (fr)), std::istreambuf_iterator<char>()); o.right.resize (rr.size() / 2); std::memcpy (o.right.data(), rr.data(), o.right.size() * 2); }
+                else if (kv.rfind ("slices=", 0) == 0) { std::istringstream sl (kv.substr (7)); std::string t; while (std::getline (sl, t, ',')) o.slices.push_back (std::atoi (t.c_str())); }
             }
             instOpts[k] = o;
         }
@@ -91,6 +97,8 @@ int main (int argc, char** argv)
             {
                 I.playStart = it->second.start; I.playEnd = it->second.end;
                 I.loopStart = it->second.loopStart; I.loopLength = it->second.loopLength; I.pingPong = it->second.ping;
+                I.slices = it->second.slices; I.sliceKeys = it->second.keys; I.sliceThru = it->second.thru;
+                if (it->second.right.size() == I.data.size()) I.dataR = it->second.right;
             }
         }
         bool plays = false;
@@ -118,6 +126,9 @@ int main (int argc, char** argv)
 #ifdef HAVE_TAILSTUDY
         // (the product's own test-only release tail, b3.1/checkpoint-3 onward: TT_TAIL="<ms>,<0 linear | 1 raised cosine>")
         if (const char* tt = std::getenv ("TT_TAIL")) { double ms = 0; int c = 0; std::sscanf (tt, "%lf,%d", &ms, &c); p.setTailStudy (ms, c != 0); }
+#endif
+#ifdef HAVE_GUARDSTUDY
+        if (const char* tg = std::getenv ("TT_GUARD")) { double ms = 0; int rg = 0, sh = 1; std::sscanf (tg, "%lf,%d,%d", &ms, &rg, &sh); p.setEndGuardStudy (ms, rg != 0, sh); }
 #endif
         p.synths().factory = [] (int, const Instrument& i2, double r) { return createBuiltinSynth (i2, r); };
         p.synths().syncNow (s, sr); p.synths().prepare (sr, MixerEngine::kMaxBlock);
@@ -149,6 +160,9 @@ int main (int argc, char** argv)
             std::fprintf (idx, "%s\t%d\n", name.c_str(), sr);
 #ifdef HAVE_TAILSTUDY
             if (FILE* tf = std::fopen ((dir + "/" + name + ".tails").c_str(), "w")) { std::fprintf (tf, "%d\n", p.tailsStolen); std::fclose (tf); }
+#ifdef HAVE_GUARDSTUDY
+            if (FILE* gf = std::fopen ((dir + "/" + name + ".guards").c_str(), "w")) { std::fprintf (gf, "%d\n", p.guardsApplied); std::fclose (gf); }
+#endif
             if (tailsCutOf (p) >= 0)
                 if (FILE* tf = std::fopen ((dir + "/" + name + ".tailscut").c_str(), "w")) { std::fprintf (tf, "%d\n", tailsCutOf (p)); std::fclose (tf); }
 #endif
