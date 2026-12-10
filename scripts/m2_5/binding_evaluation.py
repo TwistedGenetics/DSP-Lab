@@ -19,6 +19,8 @@ Modes
                                                    harness behaves exactly as before. A unit that raises or a
                                                    worker that dies aborts the run: no record, exit code 3; the
                                                    checkpointed units are kept and a restart resumes (round 13).
+  Without --block-size, --jobs J > 1 runs whole families on J worker processes; a worker that dies aborts the run
+  (no record, exit code 3; round 14); a family that raises propagates its exception, as with --jobs 1.
 
 Safety (round-9 rules). A reserved root is refused without --binding. Binding mode refuses: a dirty tree; a
 missing or mismatching freeze record; a root recorded as spent; --reduced-n, --time-budget-s, --label, --root and
@@ -40,7 +42,7 @@ import functools
 import hashlib
 import json
 import math
-import multiprocessing
+import multiprocessing  # noqa: F401  (unused since round 14; hand mutation M11 of parallel_mutations.py needs it)
 import os
 import platform
 import subprocess
@@ -148,9 +150,10 @@ class Refusal(Exception):
 
 
 class Aborted(Exception):
-    """Unit mode only: a run that had begun drawing could not finish (a unit raised, or a worker process died). No
-    record is written (exit code 3). Units already delivered stay in the checkpoint directory, if one was given; a
-    restart with the same arguments resumes from them and gives the result of an uninterrupted run."""
+    """A run that had begun drawing could not finish. Unit mode: a unit raised, or a worker process died. Default
+    path with --jobs > 1 (round 14): a worker process died. No record is written (exit code 3). In unit mode, units
+    already delivered stay in the checkpoint directory, if one was given; a restart with the same arguments resumes
+    from them and gives the result of an uninterrupted run. The default path has no checkpoint: a restart redraws."""
 
 
 # ----------------------------------------------------------------------------------------------- statistics
@@ -612,6 +615,22 @@ def _pool_results(todo: list[tuple[str, int, int, int, int, int]], jobs: int) ->
         ex.shutdown(wait=True, cancel_futures=True)
 
 
+def _family_pool_results(tasks: list[tuple[str, int, int, int, float | None]], jobs: int) -> list[dict[str, Any]]:
+    """Default path with --jobs > 1: the families from ``jobs`` worker processes, returned in family order (as
+    Pool.map returned them, so the record is unchanged). A worker process that dies (killed, out of memory) raises
+    Aborted at once: no record, exit code 3. A family that raises propagates its exception unchanged, as with
+    --jobs 1. (multiprocessing.Pool, used here until round 14, starts a replacement for a dead worker but loses the
+    family it held, so map waited forever: measured in round 14, M25-PAR-R14-01.)"""
+    ex = concurrent.futures.ProcessPoolExecutor(max_workers=jobs)
+    try:
+        return list(ex.map(run_family, tasks))
+    except BrokenProcessPool as exc:
+        raise Aborted(f"a worker process died during the family-level --jobs run (no family is lost silently): "
+                      f"{exc}") from None
+    finally:
+        ex.shutdown(wait=True, cancel_futures=True)
+
+
 def _serial_results(todo: list[tuple[str, int, int, int, int, int]]) -> Any:
     """Unit results computed in the parent, in plan order; a unit that raises aborts the run (as with workers)."""
     for t in todo:
@@ -854,8 +873,7 @@ def _run(a: argparse.Namespace) -> int:
         parallel = {"block_size": a.block_size, "units": len(unit_log), "stream_rule": STREAM_RULE,
                     "threads": {v: os.environ.get(v) for v in THREAD_VARIABLES}, "unit_log": unit_log}
     elif a.jobs > 1:
-        with multiprocessing.Pool(a.jobs) as pool:
-            results = pool.map(run_family, jobs, chunksize=1)
+        results = _family_pool_results(jobs, a.jobs)
     else:
         results = []
         for j in jobs:
