@@ -74,4 +74,45 @@ naming E-T2 and the verified freeze record's SHA-256. The freeze record and the 
 
 ## 7. Freeze record and verification (not part of the frozen text)
 
-*Entered when they exist.*
+### 7.1 Sequence (git history)
+
+1. `10ba87d`: procedure and labels committed, roots not yet computed.
+2. `917cd0e`: roots computed once by `scripts/m2_4/e_t2_d1_roots.py` against `10ba87d` (no collision) and recorded;
+   script, protection layers and tests M24-ET2D1-01 to 07.
+3. `67b8591`: clean tree; `PYTHONPATH=src python scripts/m2_4/e_t2_p2.py --freeze` wrote
+   `results/m2.4/e_t2_d1/freeze_record.json`, committed next.
+
+### 7.2 Superseded and replacement hashes
+
+| Item | Superseded (round 16 CP1 freeze, `edd7688`) | Replacement (D-1 freeze, `67b8591`) |
+|---|---|---|
+| Freeze record | `results/m2.4/e_t2/freeze_record.json`, SHA-256 `49b52d08d827dc98ff214cd85eee472352433c41aa421795a1d6be63f4f367d6` (kept byte-identical) | `results/m2.4/e_t2_d1/freeze_record.json`, SHA-256 (LF) `c530bc23fd46976e6ce3abfa7e2ec5902a13551de61876d730506cde10cc5de5` |
+| Stage 1 root | 583969405450107196 (retired; exposed by D-1) | 909210084152639390 |
+| Stage 2 root | 1733417345344713010 (retired; never drawn) | 6826032830462266669 |
+| Registration s1-12 | `d3f4e5802c202c09…` | **same** |
+| P2 revision s1-9 | `afe65c2a5f291160db8049cb3a3cd340c9417fd9b3366d15e7f7fb290133a9ff` | **same** |
+| D-1 revision s1-6 | — | `3a5c858e8981a8344274430e74c8400f1e64c10092a7972e8200933297c16989` |
+| Sources | 14 files (13 harness sources incl. configuration 8.0.0, plus the script) | the same 14 files; only `scripts/m2_4/e_t2_p2.py` changed (roots, protection, authorisation) |
+
+The run's authorisation must name `c530bc23fd46976e6ce3abfa7e2ec5902a13551de61876d730506cde10cc5de5` and E-T2, and is
+given only after the reviewer has verified this record (OWNER-031 P5a).
+
+### 7.3 Verification (Linux, CPython 3.13.18, NumPy 2.5.3)
+
+- `tests/analytic/test_m2_4_e_t2_d1.py` (M24-ET2D1-01 to 07) and `tests/analytic/test_m2_4_e_t2_p2.py`
+  (M24-ET2P2-01 to 10, test 07 extended for the freeze-bound authorisation): **17 passed**.
+- **Eight hand mutations, run with an extra out-of-repository guard on `SeedSequence` that never fired** (no protected
+  root was built in any run):
+
+| Mutant | Caught by (besides M24-ET2D1-06, which catches every edit of a frozen source) |
+|---|---|
+| M1 freeze record not compared (the D-1 mutant) | M24-ET2P2-07 |
+| M2 drawing-guard call removed | M24-ET2D1-03 (the suite guard stops the draw) |
+| M3 protected-root branch removed | M24-ET2D1-03 |
+| M4 freeze hash not required by the authorisation | M24-ET2D1-05, M24-ET2P2-07 |
+| M5 retired check removed from the drawing guard | M24-ET2D1-02 |
+| M6 stage roots reverted to the retired ones | M24-ET2D1-01, 03, 04; M24-ET2P2-01 |
+| M7 rehearsal retired-label refusal removed | equivalent: the root check and the drawing guard still refuse with RETIRED_ROOT |
+| M8 suite guard not installed (`tests/conftest.py`) | M24-ET2D1-03, 04, 07 (they check the guard before touching a protected root) |
+
+- **E-T2 has not been run.** No replacement or retired root has drawn a number.
