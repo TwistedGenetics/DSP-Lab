@@ -1,4 +1,11 @@
 # Engineering changelog
+## Unreleased — round 16 (TASK.md: round 16 engineering direction; docs/tasks/ROUND_16.md; branch development/m2-advanced)
+Checkpoint report: docs/reports/ROUND_16_CHECKPOINT_1.md. Nothing promoted, integrated or made default by DSP-Lab; no production DSP, heritage baseline or acceptance criterion changed; the product repository was read only.
+- Test Build 2 native analysis (`TB2_NATIVE_VALIDATION_R16.md`), handover R16, PB-008 song replacement through the product engine (product test 10 s1, LAB-PB008-R16-01..05).
+- Product test 10 s2-s7: checkpoint 7 (`f80ab40`) holds `round15_candidate.diff` byte-identical (`f741f1f`); release preservation study `pb008_r16_release_preservation.py` (0.5/2/3 ms, 44.1-192 kHz, both builds; safety-limiter interaction C15 and A500 GRIT interaction found); candidate source review; C14 study `pb008_r16_c14_instrument_replace.py` with `c14_droptailsof_candidate.diff` and an ASan/UBSan pass. Driver hooks TT_BLOCKRND, TT_ALLOC (with a self-test), TT_STATS, `i` modes, TT_DROPOF. Tests LAB-PB008-R16-06..13.
+- C1-C15 independent review evidence package; decision sheet R16 in four groups; engine-specific acceptance profiles (C16, P8); handover R16 part 2.
+- LIM-118, LIM-119.
+
 ## Unreleased — round 15 (TASK.md: round 14 review and round 15 instructions; branch development/m2-advanced)
 Report: docs/reports/ROUND_15_REPORT.md. Nothing promoted, integrated or made default; no production DSP, heritage baseline or acceptance criterion changed; the product repository was read only.
 - PB-008 (product test 09): Twisted Tracker checkpoint 6 reviewed; `round15_candidate.diff` against it (32 quick slots, `tailStats()` counters, the end guard's region switch and short-note rule, the STOP study, `setSong` dropping tails, `refineSliceOnsets`); engine study `pb008_r15_engine.py` (bit identity, bursts, STOP C1-C8, guard cases), slice study `pb008_r15_slices.py`, cost matrix `pb008_r15_cost.py`, browser model `browser_r15_model.py`; driver hooks for checkpoint 6's options and the candidate; slice-point listening pair. Tests LAB-PB008-R15-01..13.
