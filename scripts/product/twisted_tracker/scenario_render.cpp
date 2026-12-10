@@ -14,6 +14,7 @@
 //              a:<sample>                       all keys off  s:<sample>          stop
 // Key and stop events are applied at their exact sample (the render is chunked there). Output: 32-bit float stereo WAV, and an index line.
 // Round 13: TT_ZOH=0 turns STEPPED off (linear interpolation) for the Paula models.
+// Round 14: TT_TIMING=<file> appends each render chunk's length (samples, int32) and wall time (ns, int64), for per-block cost.
 // Round 14: TT_GUARD="<ms>,<region ends 0/1>,<short rule 0/1>" sets the end-of-sample guard study (end_guard_candidate.diff).
 #include "engine/Player.h"
 #include "engine/BuiltinSynths.h"
@@ -29,6 +30,7 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include <chrono>
 using namespace prv;
 static void wav (const std::string& path, const std::vector<float>& l, const std::vector<float>& r, int sr)
 {
@@ -151,7 +153,14 @@ int main (int argc, char** argv)
                 }
                 else if (v.a > pos && v.a < next) next = (int) v.a;
             }
+            static FILE* tf = std::getenv ("TT_TIMING") ? std::fopen (std::getenv ("TT_TIMING"), "ab") : nullptr;
+            const auto t0 = std::chrono::steady_clock::now();
             p.render (L.data() + pos, R.data() + pos, next - pos);
+            if (tf != nullptr)
+            {
+                const int32_t ns_n = next - pos; const int64_t ns = std::chrono::duration_cast<std::chrono::nanoseconds> (std::chrono::steady_clock::now() - t0).count();
+                std::fwrite (&ns_n, 4, 1, tf); std::fwrite (&ns, 8, 1, tf);
+            }
             pos = next;
         }
         if (std::getenv ("TT_RAW"))   // (many short renders: one raw float file of the left channel, no WAV header)
