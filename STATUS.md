@@ -1,36 +1,39 @@
 # DSP-Lab status (branch development/m2-advanced)
 
-Updated 2026-12-09 after round 12 (`37901aa`). Latest report: `docs/reports/ROUND_12_REPORT.md`.
+Checkpoint: round 13 closed at `10b434a` (2026-12-10). Report: `docs/reports/ROUND_13_REPORT.md` (PB-008: `PRODUCT_TEST_TWISTED_TRACKER_07.md`). Instructions: `docs/tasks/ROUND_13.md`; its restrictions (s14-16: no workstation interference, Music Production Protection kept, existing infrastructure only, CI minimised, estimated vs billed reported) stand.
 
 ## Now
-- Round 12 closed: PB-008 product test 06, OctaMED primary evidence, M2 review work. No defaults changed.
+- Round 13 delivered. Everything is waiting on review, listening or owner decisions. No defaults, baselines or product changed.
 
-## Open items
-- PB-008 release lengths provisional (bass 3 ms, drums 0.5-1 ms, breaks none); criteria unvalidated until listening. See `docs/reports/PRODUCT_TEST_TWISTED_TRACKER_06.md`.
-- Not covered by the product's study tail: key-voice take-over, samples ending away from zero.
-- 808/909 2 ms raised-cosine tail not evaluated.
-- Stopped on a usage limit: M2.3 review package, M2.6 acceptance package, M2.5 timing and final review package, M2.4 E-T2 (draft in `wt/m2.4-r12`, uncommitted, not run).
-- Native cross-platform product measurement outstanding; 1e-5 tolerance provisional.
+## Implemented, awaiting review
+- PB-008: one fixed raised cosine of 2-3 ms fits all material; conditional lengths not justified. Real breaks click on about 8 % of hard cuts; 0.5 ms or more fixes them. New real-material listening set (8 files).
+- End guard (experimental): output time, `edge` trigger, capped at a quarter of the note, never on loops. Active-tail candidate (`scripts/product/twisted_tracker/tail_active_candidate.diff`): idle cost removed, 1 ms take-over fade, key-voice take-over; bit-identical when nothing is taken over.
+- 808/909: 2 ms raised cosine measures the same as the 3 ms correction. PF-007 review: `docs/product/PF_007_REVIEW_R13.md`. OctaMED experimental model and research: `docs/OCTAMED_SPLIT_CHANNEL_RESEARCH_R13.md`.
+- M2.3 claim-scope package; M2.4 E-T2 pre-registration and L0 law check; M2.5 hang fix, evidence 9/9, Revision 5 package; M2.6 acceptance package.
+
+## Outstanding (round 13 instructions)
+- No release duration approved before listening. Relative click criteria provisional; the -40 dB absolute criterion stays rejected. Ableton Simpler comparison; owner samples (local only).
+- Twisted Tracker: coordinate the candidate, end guard and PF-007 points; native measurements at its next scheduled authorised build (no redundant builds); 1e-5 tolerance provisional.
+- End guard under moving pitch; guard order inside 8- and 12-bit models.
+- OctaMED: Soundstudio manual's mixing-rate page in full; PAL or NTSC; emulator or hardware references. No integration before authenticity and compatibility review.
+- M2.2 revision 2: formal acceptance pending review and owner approval; no automatic promotion. M2.4: E-T2 not run; no binding experiment or reserved roots before approval; AC-RS-7 retained.
+- M2.5: cross-platform record hashes and round-13 tests on macOS/Windows (need a binding run); scaling above 2 workers; family-level `--jobs` hang (default path); 11.6 h run not launched. M2.6: reference-only until review and approval.
 
 ## Waiting on
-- Jamie: listening verdict (`B_bass_retrigger` set, then blind A/B); a few own samples (local only) and Simpler renders; M2.2 baseline revision 2 acceptance (`docs/M2_2_BASELINE_REVISION_2_ACCEPTANCE.md`); 8CH GRIT decision.
-- ChatGPT review: M2.4 gate validation and five answers (`docs/M2_4_TRUSTED_GATE_POWER.md`); M2.5 Revision 5 and parallel mode; M2.3 labels.
-- Twisted Tracker session: next scheduled native build with the DSP-Lab drivers and a test-only release path.
+- Jamie: listening (round 12 B/E1 sets and blind A/B, then round 13 real set); samples and Simpler renders; M2.2 acceptance; OctaMED-authentic option yes/no; E-T2 permission; M2.5 D5 and D8.
+- ChatGPT: M2.3 package; E-T2 (23, 52) or (24, 52) and the hann arm; M2.5 D1-D7; M2.6 R-1, CQ-25-34; PB-008 conclusions and the `edge` rule; PF-007 review.
+- Twisted Tracker session: the candidate, and a test-only build at its next scheduled build.
 
 ## Next
-- Resume the stopped M2 workstreams (limit resets 2026-12-13).
-- Re-measure the product's anti-click implementation once a test build exists.
+- Set the release length from listening. Re-measure natively once a test build exists. E-T2 after approval. A binding CI run when cross-platform M2.5 evidence is wanted.
 
-## Done recently
-- Round 12: product test 06; 61 listening files verified on GitHub; production-guard race fixed (CI 48420391273 green on 3 platforms).
-- Round 11: product test 05 (release study); gate scope review; M2.4 trusted-gate candidate; M2.5 Revision 5.
-- Round 10: product test 04 (Beta 3 reports); gate revision 2.1; M2.5 A3 bias explained.
-- Round 9: M2.4 binding run (five AC-RS-8 statements PASS); completion evidence.
-- Round 8: per-drum fades evaluated; 3 ms retained.
+## Accepted
+- Nothing new from ChatGPT or Jamie since round 12. Earlier decisions: `docs/governance/OWNER_DECISIONS.md`; earlier rounds' work: `docs/reports/ROUND_8_REPORT.md` to `ROUND_12_REPORT.md`.
 
 ## Decided
-- Keep the 3 ms drum retrigger correction; no 808/909 attack changes (OWNER-029, OWNER-030).
+- Keep the 3 ms drum retrigger correction; no 808/909 attack changes (OWNER-029, OWNER-030; round 13 instruction).
 - Gate revision 1 stays the default; AC-RS-7 "count <= 9" retained (OWNER-029, OWNER-030).
 - The absolute -40 dB step criterion is not universal; no binding thresholds before audibility is validated (OWNER-030).
 - Heritage sequencer protection off by default; heritage renders bit-identical when off (OWNER-030).
-- The 11.6 h M2.5 binding run is not launched yet (OWNER-030).
+- The 11.6 h M2.5 binding run is not launched yet (OWNER-030; round 13 instruction).
+- 8CH GRIT stays unchanged; an OctaMED-authentic model is a separate experiment (round 13 instruction).
