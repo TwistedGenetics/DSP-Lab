@@ -159,8 +159,11 @@ def test_M24_ET2_06_committed_l0_result_recomputes():
     again = L0.evaluate(rec, L0.bands_and_laws())
     for kind in ("m3", "configured"):
         assert again[kind]["pooled"]["count"] == d["result"][kind]["pooled"]["count"]
+        # counts and verdicts exact; the p-value (quadrature rates, NumPy convolution) is recomputed on another
+        # platform than the one that wrote the record, so it is compared within LIM-21's cross-machine bound (LIM-98).
+        # rel=1e-12 failed on macOS ARM64 only (binding run 48641754344: relative difference 2.7e-12), kept on record.
         assert again[kind]["pooled"]["two_sided_p"] == pytest.approx(d["result"][kind]["pooled"]["two_sided_p"],
-                                                                     rel=1e-12)
+                                                                     rel=1e-8)
         assert again[kind]["all_consistent"] == d["result"][kind]["all_consistent"]
     assert all(d["result"]["record_checks"].values()) and d["provenance"]["worktree_clean"]
 
