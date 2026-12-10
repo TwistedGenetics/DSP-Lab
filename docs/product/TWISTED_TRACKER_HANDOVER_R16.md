@@ -1,7 +1,7 @@
-# Twisted Tracker handover from DSP-Lab: changes since R15 (round 16, part 1: TASK.md s2-s3)
+# Twisted Tracker handover from DSP-Lab: changes since R15 (round 16, part 1: TASK.md s2-s4)
 
 Incremental to `TWISTED_TRACKER_HANDOVER_R15.md`. Only what changed is listed here; everything else in R15 stands.
-Parts for s4-s12 follow at the round 16 checkpoint. DSP-Lab does not write to the product repository.
+Parts for s5-s12 follow at the round 16 checkpoint. DSP-Lab does not write to the product repository.
 
 ## 1. Corrected timeline
 
@@ -57,3 +57,20 @@ If 192 kHz shows missed deadlines under saturation on a real machine, R15's boun
   study-only: the app's processor and editor call no study setter. Test Build 3 takes the fix with the diff.
 - **Lock holds:** the measured RENDER WAV/BOUNCE/RESAMPLE copy inside the lock (audio waits up to 17.6 ms) is a real
   audio-thread wait. DSP-Lab supports the product's measured proposal (copy outside, 0.000 ms). The fix is the product's.
+
+## 5. PB-008 song replacement: tests for the product's own suite (TASK.md s4; test-only)
+
+`setSong` dropping tails comes with the diff (unchanged since R15). DSP-Lab's evidence is in product test 10, section 1.
+Suggested product tests, each with the tail study on (400 ms, and 2 ms with `skipUnsounded`) unless stated:
+
+| ID | Stimulus | Pass |
+|---|---|---|
+| PB008-SR-01 | A note retriggered (so a tail sounds), then `replaceSong` 1 ms later with: another sample; an empty project; the used instruments missing; samples shorter than the tail's position; more instruments | Output exactly 0.0 from the load until the new song plays |
+| PB008-SR-02 | Three `replaceSong` calls within 64 samples; and STOP (with the STOP study) 1 ms before `replaceSong` | Exactly 0.0 after the first load |
+| PB008-SR-03 | The new song played 10 ms after the load, against the same load made with the old song stopped long before | Bit-identical from the load on |
+| PB008-SR-04 | Every scenario above with every study off | Bit-identical to the build without the diff |
+| PB008-SR-05 | The same as SR-01 via `exchangeSong` (whole-song undo) | As SR-01 |
+
+SR-05 is not covered by DSP-Lab's driver. It needs the processor; by code reading it takes the same `setSong` path.
+One open item is for the reviewer (C14): an instrument replaced in place, without `setSong`, leaves its tails reading
+the new data, as its voices already do. No product change is requested.

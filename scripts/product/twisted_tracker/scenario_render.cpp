@@ -23,6 +23,10 @@
 //   TT_STOPREL="<ms>,<heritage 0/1>"           round 15 candidate's setStopReleaseStudy (STOP and restart release)
 //   events: y:<sample> play the song (playSong) at that sample;  n:<sample>:<k> replace the project at that sample, as the
 //           app loads one (stop, all keys off, swap in a song whose every instrument plays instrument k's data, setSong)
+// Round 16 (PB-008 song replacement, TASK.md s4): n:<sample>:<k>:<mode>, mode 0 as above (the default); 1 an empty project
+//   (a fresh Song, same tempo and pattern length, no data); 2 the instruments used are missing (only the last slot has k's
+//   data); 3 every instrument with data has only k's first 64 frames (shorter than a tail's position); 4 slots 1-16 all
+//   have k's data (more instruments).  i:<sample>:<slot 0-based>:<k> replaces one instrument's data in place (no stop).
 //   a "<name>.stats" file: stolen cut shortened guards stops quickPeak tailPeak (-1 where the product lacks the counter)
 #include "engine/Player.h"
 #include "engine/BuiltinSynths.h"
@@ -192,8 +196,26 @@ int main (int argc, char** argv)
                     {
                         // as PaulaProcessor::loadSong does under its lock: stop, all keys off, swap, setSong
                         nextSong = std::make_unique<Song> (s);
-                        for (auto& I : nextSong->instruments) if (! I.data.empty()) { I.data = insts.at ((int) v.b).first; I.dataR.clear(); I.slices.clear(); I.playStart = I.playEnd = 0; I.loopStart = I.loopLength = 0; }
+                        const auto& kd = insts.at ((int) v.b).first;
+                        auto fill = [&] (Instrument& I, size_t frames)
+                        { I.data.assign (kd.begin(), kd.begin() + (long) std::min (frames, kd.size())); I.dataR.clear(); I.slices.clear(); I.playStart = I.playEnd = 0; I.loopStart = I.loopLength = 0; };
+                        if (v.c == 1) { nextSong = std::make_unique<Song>(); nextSong->tempo = s.tempo; nextSong->speed = s.speed; nextSong->sequence = s.sequence; nextSong->numTracks = s.numTracks; nextSong->blocks[0].lines = s.blocks[0].lines; }
+                        for (size_t i = 0; i < nextSong->instruments.size(); ++i)
+                        {
+                            auto& I = nextSong->instruments[i]; const bool had = ! I.data.empty();
+                            if (v.c == 0 && had) fill (I, kd.size());
+                            if (v.c == 2) { I.data.clear(); I.dataR.clear(); if (i + 1 == nextSong->instruments.size()) fill (I, kd.size()); }
+                            if (v.c == 3 && had) fill (I, 64);
+                            if (v.c == 4 && i < 16) fill (I, kd.size());
+                        }
                         p.stop(); p.jamAllOff(); std::swap (s, *nextSong); p.setSong (&s);
+                    }
+                    if (v.k == 'i')
+                    {
+                        // (round 16) an instrument's data replaced in place under the lock, as an undo of an instrument step,
+                        // SynthPage, Akai receive or STRETCH do: no stop, no setSong
+                        auto& I = s.instruments[(size_t) v.b];
+                        I.data = insts.at ((int) v.c).first; I.dataR.clear(); I.slices.clear(); I.playStart = I.playEnd = 0; I.loopStart = I.loopLength = 0;
                     }
                 }
                 else if (v.a > pos && v.a < next) next = (int) v.a;
