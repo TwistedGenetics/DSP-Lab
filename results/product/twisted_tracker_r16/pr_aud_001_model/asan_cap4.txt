@@ -1,0 +1,2 @@
+{"c14_old_data_freed_while_its_fade_sounded":-1,"mode":"stress","seconds":5.00,"blocks":89698,"samples_read":183907346,"reads_of_other_data":0,"published":10322,"replaced":7298,"param_edits":3024,"freed":7306,"retire_peak":4,"retire_capacity":4,"fallbacks":32,"end_requests":32,"tails_cut_saturation":0,"ring_full":0,"snapshot_retries":8778,"audio_allocations":0,"audio_deallocations":0,"sample_data_alive_after_shutdown":0}
+exit=0
