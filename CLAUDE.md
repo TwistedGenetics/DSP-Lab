@@ -47,4 +47,8 @@ The permanent engineering rules are in AGENTS.md (11 lines). Always follow them.
 - Keep every listening recording; don't regenerate a completed comparison set without a new reason. Owner samples are used
   locally only and never committed.
 - Label findings verified, inferred or unknown. Provisional reviewer support is not acceptance.
+- Before attributing product or native evidence to a candidate, check which DSP-Lab changes the build actually contains
+  (source commit, engine diff, study header), and label the results by build.
+- Never ask for a product build just for DSP-Lab analysis; experimental integrations target the next scheduled build.
+- No dependency installs or local computing on Jamie's machines without his approval (Music Production Protection).
 - Keep replies short. Show diffs or targeted edits, never whole files.
