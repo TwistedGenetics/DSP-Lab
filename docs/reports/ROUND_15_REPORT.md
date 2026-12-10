@@ -113,8 +113,25 @@ the three PB-008 engine tests, which need the product driver builds (they pass l
 
 ### 6b. Routine CI result and expenditure (after the push)
 
-(filled in below after the run)
+- **Routine CI:** run 48533505331 (m1-core, Linux x64) on `33fcc5f` **passed** (18 min). All steps succeeded, including
+  the M2.1 baseline regression that the shallow local clone skips. m2-statistics 48533505355 was skipped by its path
+  filter. Cross-platform and evidence jobs were skipped, as for every routine push.
+- **Estimated gross usage** at list rates, before the plan's included minutes:
+  - this round's one routine run: 19 Linux minutes, about **0.11 USD**;
+  - no run was cancelled; the TASK.md push was `[skip ci]`.
+- **December so far:** 34.67 USD of the 60 USD budget (routine-tier view 24.69 USD). Record:
+  `results/ci/ci_usage_2026-12-10c.json`.
+- **Actual billed expenditure is not known here.** Account billing is not reachable from the session, and the plan's
+  included allowance is not subtracted (LIM-103).
 
 ## 7. Listening links
 
-(filled in below after the push, pinned to the pushed commit and checked through the GitHub API)
+Checked through the GitHub API at the pushed commit `33fcc5f`: **all 88 listening WAVs on GitHub match the committed
+files (git blob hash and size)**: round 12's 61, round 13's 8, round 14's 4 (flam) and 10 (OctaMED), the anticlick set's
+3, and round 15's 2 (new). Round 15's two files start and end in 300 ms of digital silence (checked sample by sample).
+
+- [Round 12: bass and keyboard examples, B/E1, blind A/B](https://github.com/TwistedGenetics/DSP-Lab/tree/33fcc5f44938d9a8590111ef4c4136248cfe0b5c/results/product/twisted_tracker/2026-12-09_pb008_round12/listening)
+- [Round 13: real material](https://github.com/TwistedGenetics/DSP-Lab/tree/33fcc5f44938d9a8590111ef4c4136248cfe0b5c/results/product/twisted_tracker/2026-12-09_pb008_round13/listening)
+- [Round 14: flam comparisons](https://github.com/TwistedGenetics/DSP-Lab/tree/33fcc5f44938d9a8590111ef4c4136248cfe0b5c/results/product/twisted_tracker/2026-12-10_pb008_round14/listening)
+- [Round 14: OctaMED comparisons](https://github.com/TwistedGenetics/DSP-Lab/tree/33fcc5f44938d9a8590111ef4c4136248cfe0b5c/results/research/octamed_r14/listening)
+- [Round 15: late slice points A/B (new)](https://github.com/TwistedGenetics/DSP-Lab/tree/33fcc5f44938d9a8590111ef4c4136248cfe0b5c/results/product/twisted_tracker/2026-12-10_pb008_round15/listening)
