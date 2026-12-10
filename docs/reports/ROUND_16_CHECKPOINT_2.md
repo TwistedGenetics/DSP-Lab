@@ -12,7 +12,7 @@
 
 | | Commit |
 |---|---|
-| DSP-Lab, development | `development/m2-advanced`. Last code commit **`3e5472d`**; evidence and report commits after it touch only `docs/` and `results/`. Binding run in s3 |
+| DSP-Lab, development | `development/m2-advanced`. Last source and script commit **`3e5472d`**; last test commit **`e87a95d`** (one tolerance, s6 item 7); the commits after it touch only `docs/`, `results/` and `ci-evidence/`. Binding run **48646114431** on `e87a95d` (s3) |
 | Product, read only | Paula-s-Revenge `b3.1/checkpoint-7` at **`d1067b2`** (checkpoint 8). Since `f80ab40` the engine changed only in `Player.cpp/.h` |
 | Test Build 2 | `b341dba`, not rebuilt |
 
@@ -30,6 +30,8 @@ Code and evidence commits this checkpoint:
 | `408eaa4` | PR-AUD-001 sample-ownership design and model (TASK.md s3) |
 | `3e5472d`, `8afd1a7` | M2.5 scaling package (not run on the owner's machine); UADE plan |
 | `a436480` | Owner decision sheet, handover R16 part 3, LIM-120, changelog |
+| `337b904` | This report (draft) and the full local regression record (`results/checkpoint23/full_regression_8afd1a7.txt`) |
+| `e87a95d` | M24-ET2-06 compared within LIM-21 across platforms (s6 item 7) |
 
 ## 2. Completed engineering directions
 
@@ -54,9 +56,10 @@ Code and evidence commits this checkpoint:
 |---|---|
 | Routine CI on `697f0da` (48627674551, Linux) | success: 3178 passed, 33 skipped, 1 xfailed; validate-lab 198/198 |
 | Routine CI on `afaead8` (48632464671, Linux) | success |
-| Routine CI on `3e5472d` (48637595677, Linux) | BINDING_RESULTS_PENDING |
-| Full local regression on `8afd1a7` (code = `3e5472d`) | LOCAL_RESULTS_PENDING |
-| **Binding run** (three platforms, cross-platform comparison, evidence committed) | BINDING_RESULTS_PENDING |
+| Routine CI on `3e5472d` (48637595677, Linux) | success: 3188 passed, 33 skipped, 1 xfailed; validate-lab 198/198 |
+| Full local regression on `8afd1a7` (code = `3e5472d`) | 3187 passed, 34 skipped (32 product-driver tests, as in CI; 1 shallow clone; 1 cost), 1 strict xfail, exit 0 (`results/checkpoint23/full_regression_8afd1a7.txt`) |
+| Binding run 1, 48641754344 on `337b904` (manual, evidence committed) | **failure on macOS ARM64 only**: 1 failed (M24-ET2-06, a pre-existing test, s6 item 7), 3187 passed; Linux 3188 passed; Windows 3186 passed; validate-lab 198/198 on all three; comparison compatible. Kept on record (`ci-evidence/run-48641754344-…`) |
+| **Binding run 2, 48646114431 on `e87a95d`** (`[evidence]`, evidence committed) | **success on all three platforms**: Linux x64 3188 passed, 33 skipped, 1 xfailed; macOS ARM64 3188 passed, 33 skipped, 1 xfailed; Windows x64 3186 passed, 34 skipped, 1 xfailed; validate-lab **198/198** on each; config-verify, lock-check and license-inventory exit 0 (`ci-evidence/run-48646114431-…`) |
 | Targeted, this session (Linux) | M2.5 166 passed; M2.3 119 passed; M2.2 45 passed + 1 strict xfail; M2.6 283 passed; E-T2 P2 10 passed; CS-8 lab regression 198/198 identical |
 
 **Mutation checks (verified):**
@@ -64,7 +67,19 @@ Code and evidence commits this checkpoint:
 - claim scope: 7 of 7;
 - E-T2 P2: 7 of 7, after two tests were strengthened. See D-1 in s6.
 
-## 4. Native performance evidence
+## 4. Cross-platform consistency (binding run 2)
+
+- **Lab verdicts.** The comparison (LAB-M1-008, LAB-M1-013) is "compatible; agreement within platform tolerance":
+  - 1901 checks compared; case verdicts identical; 0 check-level verdict mismatches;
+  - largest spread 0.011 of a check's tolerance (limit 0.1).
+- **The round 16 tests**, verified in each platform's JUnit file, ran and passed on macOS ARM64 and Windows x64. They
+  are M25-EXIT-R16-01..04, M23-CS-R16-01..08 and M24-ET2P2-01..10.
+- **Rounds 13–15 too.** So did the round 13–15 M2.5 suites (family jobs: 3 of 4 on Windows, where `fork` does not
+  exist; the platform-record comparison tests).
+- **What this removes:** the limitation that the round 13–16 tests had run on Linux only.
+- **Not shown:** byte-identical M2.5 *records* across platforms. That needs the next binding evaluation run (P5).
+
+## 5. Native performance evidence
 
 - **No new native evidence.** DSP-Lab has no native hardware, and no build was requested.
 - **Product checkpoint 8 local matrix** (shared machine, indicative):
@@ -73,7 +88,7 @@ Code and evidence commits this checkpoint:
 - **Native 32 slots and native 192 kHz stay open (LIM-118)** until Test Build 3 (P1). The matrix should add median
   and p95 (P-1).
 
-## 5. M2 milestone readiness
+## 6. M2 milestone readiness
 
 | Milestone | Engineering state | Remaining condition | Owner |
 |---|---|---|---|
@@ -84,7 +99,7 @@ Code and evidence commits this checkpoint:
 | M2.6 R-1 | Ready for acceptance: A1–A5 re-verified, C11 recommends | Owner acceptance; CQ rows confirmed by the reviewer | P4 |
 | M2.7–M2.10 | Unchanged (research and specification only) | — | P7 |
 
-## 6. Remaining technical risks and deviations
+## 7. Remaining technical risks and deviations
 
 1. **Deviation D-1 (E-T2; for the reviewer).** During a mutation check, a mutant that disabled the freeze comparison
    let a test start a registered-size run in a pytest temporary directory. It drew from the registered stage-1 streams
@@ -103,8 +118,15 @@ Code and evidence commits this checkpoint:
    - the native figures are open (LIM-118).
 6. **Scaling package.** Its Windows paths are written but have never been executed (LIM-120). The first i9 run is
    also their test.
+7. **Finding F-R16-1 (verified; fixed in a test only).** M24-ET2-06 (round 13) recomputes the committed L0 result and
+   compared one p-value at 10⁻¹² relative.
+   - **What failed.** On macOS ARM64 the recomputation differs by 2.7 × 10⁻¹² (binding run 48641754344), because of
+     quadrature rates and a NumPy convolution (LIM-98). It had never run on macOS before.
+   - **The fix.** The comparison now uses LIM-21's cross-machine bound (10⁻⁸ relative). Counts and verdicts stay
+     exact. Nothing measured or judged changed.
+   - **Verified** by binding run 2 on all three platforms. The failed run is kept.
 
-## 7. Computing resources
+## 8. Computing resources
 
 **GitHub Actions, estimated gross usage** at list rates, before included minutes:
 
@@ -112,10 +134,16 @@ Code and evidence commits this checkpoint:
 |---|---|---|---|
 | 48627674551 | Linux x64 | 23 | $0.14 |
 | 48632464671 | Linux x64 | 25 | $0.15 |
-| 48637595677 | Linux x64 | BINDING_RESULTS_PENDING | |
-| binding run | Linux, macOS arm64, Windows x64, comparison, evidence | BINDING_RESULTS_PENDING | |
+| 48637595677 | Linux x64 | 34 | $0.20 |
+| 48641754344 (binding 1) | macOS 16, Windows 20, Linux 19, comparison 1, evidence 1 | 57 | $1.32 |
+| 48646114431 (binding 2) | macOS 17, Windows 35, Linux 24, comparison 1, evidence 1 | 78 | $1.55 |
+| **Total** | | **217** | **about $3.36** |
 
 - The m2-statistics runs were skipped (no minutes). Every other push was docs-only or `[skip ci]`.
+- The second binding run is due to F-R16-1. A fix claimed for macOS can only be shown on macOS, and no cheaper
+  single-platform run exists in the workflow.
+- Both binding runs are above the budget's average ($0.49) because of macOS minutes (16 and 17). Windows took 35
+  minutes in run 2, against 20 in run 1, on the same code.
 - **Actual billed expenditure:** not visible from this session. Included minutes can make it lower.
 - **Local machines:** none used. Nothing was installed on the owner's Mac or PC, and no local computing was started.
 - **Session machine** (shared 2-CPU Linux):
@@ -123,10 +151,10 @@ Code and evidence commits this checkpoint:
   - the slice study (126 files, 252 runs, about 66 s, run twice);
   - the ownership model (about 30 s of stress over five builds and runs);
   - the scaling-package mechanics test, twice, about 3 min each;
-  - the full local regression;
+  - the full local regression (16 min 36 s);
   - the M2.2 and M2.6 checks.
 
-## 8. What the reviewer is asked to decide
+## 9. What the reviewer is asked to decide
 
 - **D-1:** the E-T2 roots.
 - **The implementer's choices:**

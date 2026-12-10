@@ -8,6 +8,7 @@ Checkpoint 2 report: docs/reports/ROUND_16_CHECKPOINT_2.md (answers the round 16
 - M2.4: E-T2 package P2 preregistered and frozen (`docs/M2_4_E_T2_PREREGISTRATION_P2.md`, `scripts/m2_4/e_t2_p2.py`, freeze record); not run (P5); deviation D-1.
 - Twisted Tracker: Test Build 3 readiness review against checkpoint 8 (`docs/product/TWISTED_TRACKER_TB3_READINESS_R16.md`); slice-onset false-association study (product slicer, DSP-Lab material); PR-AUD-001 sample-ownership design and model (ASan, TSan clean).
 - UADE reference plan (P6); one simplified owner decision sheet (`docs/governance/DECISION_SHEET_R16_OWNER.md`); LIM-120.
+- F-R16-1: M24-ET2-06 compared a cross-platform recomputation at 1e-12 relative and failed on macOS ARM64 only (binding run 48641754344, kept); now within LIM-21 (1e-8), counts and verdicts exact. Binding run 48646114431 passes on Linux, macOS and Windows.
 
 Checkpoint report: docs/reports/ROUND_16_CHECKPOINT_1.md. Nothing promoted, integrated or made default by DSP-Lab; no production DSP, heritage baseline or acceptance criterion changed; the product repository was read only.
 - Test Build 2 native analysis (`TB2_NATIVE_VALIDATION_R16.md`), handover R16, PB-008 song replacement through the product engine (product test 10 s1, LAB-PB008-R16-01..05).
