@@ -1,6 +1,6 @@
 # DSP-Lab status (branch development/m2-advanced)
 
-Checkpoint: round 16 in progress (2026-12-10; ROUND_16.md s2-s5 done, s6-s23 open). Instructions: `TASK.md` (round 16 engineering direction, ChatGPT) **and** `docs/tasks/ROUND_16.md`; round 13's restrictions (s14-16), round 14's s1, s17-19 and round 15's instructions stand. Previous checkpoint: round 15 closed at `44fb623` (`docs/reports/ROUND_15_REPORT.md`; regression record `results/checkpoint22/`: 3160 passed, validate-lab 198/198). Decisions outstanding: `docs/governance/DECISION_SHEET_R15.md` (round 16 update). Limitations: LIM-117, LIM-118 (`TB2_NATIVE_VALIDATION_R16.md` s4).
+Checkpoint: **round 16 checkpoint 1** (`docs/reports/ROUND_16_CHECKPOINT_1.md`, evidence pinned to `f2d5fea`; routine CI 48613173650 passed: 3161 passed, validate-lab 198/198) (2026-12-10; ROUND_16.md s2-s5 done, s6-s23 open). Instructions: `TASK.md` (round 16 engineering direction, ChatGPT) **and** `docs/tasks/ROUND_16.md`; round 13's restrictions (s14-16), round 14's s1, s17-19 and round 15's instructions stand. Previous checkpoint: round 15 closed at `44fb623` (`docs/reports/ROUND_15_REPORT.md`; regression record `results/checkpoint22/`: 3160 passed, validate-lab 198/198). Decisions outstanding: `docs/governance/DECISION_SHEET_R16.md` (four groups; C1-C16, P1-P8, L1-L5). Limitations: LIM-117, LIM-118, LIM-119.
 
 ## Now
 - Round 16 s3-s5 and TASK.md s1 (C1-C15 package) and s3 (C14, preservation) done; nothing promoted, defaulted or integrated by DSP-Lab; product repo read only. **Checkpoint 7 moved to `f80ab40`: `f741f1f` holds `round15_candidate.diff` byte-identical** (product test 10 s2); Test Build 3 carries it. Test Build 2 shipped (`b341dba`: checkpoint 6 engine, 24 slots); no TB2 rebuild. Not possible here: building UADE for an OctaMED emulator reference (owner decision B9), M2.5 scaling above 2 workers (2-CPU machine).
@@ -22,8 +22,8 @@ Checkpoint: round 16 in progress (2026-12-10; ROUND_16.md s2-s5 done, s6-s23 ope
 - M2.5: D1-D7 and exit code 4 (review); cross-platform hashes and round 13-16 tests on macOS/Windows at the next justified binding run; scaling above 2 workers; 11.6 h run unauthorised. M2.6 reference-only. M2.7-M2.10: no new milestones; 6 citations open.
 
 ## Waiting on
-- Jamie: decision sheet A1-A6 (listening) and B1-B12 (incl. B9, building UADE for the OctaMED reference).
-- ChatGPT: C1-C15 (`C1_C15_REVIEW_EVIDENCE_R16.md`).
+- Jamie: `DECISION_SHEET_R16.md` L1-L5 (one listening session) and P1-P8 (incl. P1 Test Build 3 contents, P5 compute, P6 UADE).
+- ChatGPT: C1-C16 (`C1_C15_REVIEW_EVIDENCE_R16.md`; C16 engine profiles).
 - Twisted Tracker session: handover R16; Test Build 3 (test-only) and its native measurements.
 
 ## Next (continuation)
