@@ -1,5 +1,14 @@
 # Engineering changelog
 ## Unreleased — round 16 (TASK.md: round 16 engineering direction; docs/tasks/ROUND_16.md; branch development/m2-advanced)
+Checkpoint 2 report: docs/reports/ROUND_16_CHECKPOINT_2.md (answers the round 16 checkpoint 1 direction, C1-C16, archived as review document 21). Nothing promoted, integrated or made default; the product repository was read only.
+- C1-C16 recorded as conditional engineering decisions (`docs/governance/C1_C16_DECISIONS_R16.md`; register row 20).
+- M2.5: exit code 4 for crashed or INCOMPLETE evaluations and for a crashed platform comparison (C10); consumer audit (`docs/M2_5_EXIT_CODE_4_R16.md`); portable scaling package for the owner's i9 (`scripts/m2_5/scaling_package.py`, not run there).
+- M2.3: claim scope CS-1..CS-8 on the opt-in revision (`src/dsp_lab/runner/claim_scope.py`; C8); CS-8: 198/198 lab cases identical.
+- M2.2 I-1..I-11 re-verified (all hold); M2.6 A1-A5 re-verified; owner acceptance entries ready (P4).
+- M2.4: E-T2 package P2 preregistered and frozen (`docs/M2_4_E_T2_PREREGISTRATION_P2.md`, `scripts/m2_4/e_t2_p2.py`, freeze record); not run (P5); deviation D-1.
+- Twisted Tracker: Test Build 3 readiness review against checkpoint 8 (`docs/product/TWISTED_TRACKER_TB3_READINESS_R16.md`); slice-onset false-association study (product slicer, DSP-Lab material); PR-AUD-001 sample-ownership design and model (ASan, TSan clean).
+- UADE reference plan (P6); one simplified owner decision sheet (`docs/governance/DECISION_SHEET_R16_OWNER.md`); LIM-120.
+
 Checkpoint report: docs/reports/ROUND_16_CHECKPOINT_1.md. Nothing promoted, integrated or made default by DSP-Lab; no production DSP, heritage baseline or acceptance criterion changed; the product repository was read only.
 - Test Build 2 native analysis (`TB2_NATIVE_VALIDATION_R16.md`), handover R16, PB-008 song replacement through the product engine (product test 10 s1, LAB-PB008-R16-01..05).
 - Product test 10 s2-s7: checkpoint 7 (`f80ab40`) holds `round15_candidate.diff` byte-identical (`f741f1f`); release preservation study `pb008_r16_release_preservation.py` (0.5/2/3 ms, 44.1-192 kHz, both builds; safety-limiter interaction C15 and A500 GRIT interaction found); candidate source review; C14 study `pb008_r16_c14_instrument_replace.py` with `c14_droptailsof_candidate.diff` and an ASan/UBSan pass. Driver hooks TT_BLOCKRND, TT_ALLOC (with a self-test), TT_STATS, `i` modes, TT_DROPOF. Tests LAB-PB008-R16-06..13.

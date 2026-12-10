@@ -1,0 +1,171 @@
+# Owner decisions after round 16 checkpoint 1: one simplified sheet (TASK.md s9)
+
+For Jamie. This sheet replaces groups 1 and 2 of `DECISION_SHEET_R16.md` as the one current owner sheet. That file
+stays as the round 16 checkpoint 1 record.
+- **What is here:** only owner decisions.
+- **What is not here:** the reviewer's own decisions (C1–C16 and deviation D-1). They are in
+  `C1_C16_DECISIONS_R16.md` and the checkpoint 2 report.
+- **Nothing here is decided by DSP-Lab.** "Recommendation" is the engineering view, not a decision.
+- **Blocked?** says whether DSP-Lab work stops while a decision waits.
+
+## Listening (one session covers L1–L5)
+
+The files are the existing sets of rounds 12–15, with links in the round 15 report s7. No new files: none was
+justified this round.
+
+### L1. Anti-click release length (retrigger, note-off and STOP)
+- **In plain English:** how long the tiny fade is that stops a click when a sound is cut off: 0.5, 2 or 3 ms.
+  Measurements found no difference between 2 and 3 ms except the fade's length, so only your ears can choose. While
+  listening, also note whether a loud mix sounds briefly quieter just after a mass retrigger (the safety limiter, C15).
+- **Recommendation:** 2 ms. **Alternatives:** 3 ms, or 0.5 ms.
+- **If you approve:** the chosen length becomes the candidate for Test Build 3's test options. It is still not a
+  production default; that needs the reviewer and you again.
+- **If you defer:** all three stay test-only.
+- **Blocked?** No. The STOP study and the guard comparisons continue with all three.
+
+### L2. Slice points
+- **In plain English:**
+  - Is a 2–3 ms "flam" at slice joints audible?
+  - Do the refined slice points (B) sound better than today's (A)?
+  - Is the early burst part of the hit?
+- **New this round:** on DSP-Lab's own test breaks, the refinement often moves points that were already right back
+  into the previous hit's tail or a cymbal wash. That happened in 249 of 1143 points, by up to 20 ms, which you may
+  hear as a lag at 170 BPM. It fixes very few late points (6). The product found the same on its breaks.
+- **Recommendation:** listen to A against B. Unless B is clearly better, keep today's slicing (A). The refinement
+  stays test-only either way.
+- **Alternatives:** B; or a more cautious B2 (moves at most 5 ms, only when a point sits inside a rise).
+- **If you approve B:** it would apply only to new automatic slicing, never to saved or manual points or CHOPPAGE.
+  This needs the reviewer first.
+- **If you defer:** nothing changes for users.
+- **Blocked?** No.
+
+### L3. End-of-sample guard length
+- **In plain English:** how long the fade is that stops a click when a one-shot sample ends abruptly: 1 or 2 ms.
+- **Recommendation:** no engineering preference. The measurements do not separate them, and 2 ms is only the
+  study's default setting.
+- **If you approve:** the guard length used in Test Build 3's test option.
+- **If you defer:** the guard stays a study.
+- **Blocked?** No.
+
+### L4. Browser audition release
+- **In plain English:** the fade when you switch quickly between samples in the browser: 3 or 5 ms. Both are equally
+  robust now (0 fades cut at 1 ms switching).
+- **Recommendation:** DSP-Lab slightly prefers 5 ms (gentler on bass); the product prefers 3 ms. Your ears decide.
+- **If you approve:** the value for the test build. Production protection stays off until later approval.
+- **If you defer:** test-only.
+- **Blocked?** No.
+
+### L5. OctaMED authentic mode
+- **In plain English:**
+  - Do you want an "authentic OctaMED" playback option at all?
+  - If so, which volume handling (A, B, or both selectable), and PAL or NTSC timing?
+- **Recommendation:** pursue it as a separate selectable model, PAL first, keeping both volume variants until a
+  reference decides (see P6).
+- **Alternatives:** drop it; or one variant only.
+- **If you approve:** the UADE reference work (P6) becomes worthwhile. Nothing changes in A500, A1200, A4000 or
+  8CH GRIT.
+- **If you defer or drop:** the UADE plan is shelved.
+- **Blocked?** No (planning only).
+
+## Product, commercial and authorisation decisions (no listening)
+
+### P1. What goes into Twisted Tracker Test Build 3
+- **In plain English:**
+  - Ship the round 15 "release" package in the next test build, test-only. It is already in the product branch.
+  - That covers 32 release slots, the STOP fade option and song-load tail clearing.
+  - The reviewer now conditionally accepts it (C1).
+- **Recommendation:** yes, test-only, with Diagnostics showing the counters. Before Diagnostics exposes the study
+  switches, the product should apply DSP-Lab's requests P-1 to P-5 (`TWISTED_TRACKER_TB3_READINESS_R16.md` s3).
+- **Alternatives:** leave it out of Test Build 3.
+- **If you approve:** the native measurements (CPU at 44.1–192 kHz, missed deadlines, 32 slots) finally happen on your
+  machines, as part of the build you were going to test anyway.
+- **If you defer:** native 32-slot and 192 kHz figures stay unknown.
+- **Blocked?** The native evidence is. DSP-Lab's other work is not.
+
+### P2. Fades and instrument replacement: file format and behaviour
+- **In plain English, three linked choices:**
+  - **File format (PF-007):** songs with the new fade commands save as a new format version, v40, with a one-time v39
+    backup.
+  - **SAVE MOD:** write imported legacy E3/EF commands back, or leave them out and say how many. Fades are left
+    out either way.
+  - **New (C14):** when you replace an instrument's sample while notes are still sounding, those notes would keep
+    playing the OLD sample until they end. Today they switch to the new sample mid-note. Also: how much memory may be
+    held for such old samples (proposed cap 512 MB).
+- **Recommendation:**
+  - **File format:** as the reconciled spec has it (`PF_007_RECONCILED_SPEC_R15.md`, conditionally accepted by the
+    reviewer, C6). A song becomes v40 only if it holds a fade, with the one-time v39 backup.
+  - **SAVE MOD:** writes imported legacy E3/EF back and counts them, and leaves fades out with their own count.
+  - **Replacement behaviour:** old-sample ownership as designed in `PR_AUD_001_SAMPLE_OWNERSHIP_R16.md`, cap 512 MB.
+- **Alternatives:** no new version; write back; keep today's mid-note switch.
+- **If you approve:** the product can be asked to implement the ownership design in stages, after the reviewer, with
+  heritage renders unchanged at every stage.
+- **If you defer:** fades stay specified but unshipped, and the mid-note switch stays.
+- **Blocked?** PF-007 integration and PR-AUD-001 product work are. DSP-Lab work is not.
+
+### P3. Material
+- **In plain English:** let DSP-Lab use some of your own samples and Ableton Simpler renders as comparison material,
+  locally only and never committed.
+- **Recommendation:** yes, when convenient.
+- **If you defer:** synthetic and CC0 material only (as now).
+- **Blocked?** No.
+
+### P4. Accept two finished M2 milestones
+- **In plain English:**
+  - **M2.2 revision 2** (the impulse and echo measurement baseline) is finished, re-checked today (all 11 integrity
+    checks hold) and recommended by the reviewer (C13). It keeps its 2.5 kHz limit and one known failure.
+  - **M2.6 R-1** (the statistics reference library) is re-checked today (A1–A5 pass, 283 tests) and recommended
+    (C11). It is reference-only, with no production use.
+  - Also: who declares the noise colour per device class (CQ-30). The recommendation is to leave it undeclared for
+    now.
+- **Recommendation:** accept both, using the statements in `docs/governance/baselines/M2_2_ACCEPTANCE_RECORD.md` §6 and
+  `docs/M2_6_ACCEPTANCE_PACKAGE.md` §9. A sentence in chat is enough.
+- **If you approve:** they are recorded as accepted, and the tag `m2.2-baseline` is created if you want it.
+- **If you defer:** they stay "prepared, not accepted"; nothing else waits on them yet.
+- **Blocked?** Only M2.9 and M2.10 later.
+
+### P5. Computing authorisations (all optional; none runs without you)
+- **In plain English, three separate permissions:**
+  - **(a) Run E-T2.** The statistics experiment the reviewer chose design P2 for (C9). It is fully preregistered and
+    frozen today. It takes about 32–50 CPU minutes on one core.
+  - **(b) Run the scaling package on your Windows i9.** It checks 1, 2, 4 and 8 workers give identical results and
+    measures speed and memory. It takes a few minutes per worker count, under the Music Production guard.
+  - **(c) The 11.6-hour M2.5 binding run.**
+- **Recommendation:**
+  - (a) yes, on this cloud workspace. First the reviewer decides D-1 (the registered streams were briefly used by a
+    test mutant; output deleted unread).
+  - (b) yes, when the PC is idle.
+  - (c) not yet. Do it after (b) and the reviewer's M2.5 review.
+- **Alternatives:** any subset; a CI runner instead of your PC for (b) or (c) (costs Actions minutes).
+- **If you approve (a):** you give it an ID in `OWNER_DECISIONS.md` ("OWNER-0NN: E-T2 run authorised"). The script
+  refuses without it.
+- **If you defer:** E-T2 and AC-RS-7 stay unevaluated. Scaling above 2 workers stays unmeasured.
+- **Blocked?** M2.4 and M2.5 closure are.
+
+### P6. OctaMED reference (UADE)
+- **In plain English:** let DSP-Lab build the UADE Amiga music emulator from source in its cloud workspace (never on
+  your machines), to make reference renders. Or you supply UADE renders made elsewhere. Or neither.
+- **Recommendation:** allow, if L5 says pursue. If this workspace cannot reach UADE's source host, attach the two
+  source archives. The plan is `docs/OCTAMED_UADE_BUILD_PLAN_R16.md`.
+- **If you defer:** OctaMED stays source-level only, with no hardware-equivalence claim.
+- **Blocked?** The OctaMED authentic models are. Nothing else is.
+
+### P7. M2.7–M2.10 inputs
+- **In plain English, four details for later milestones:**
+  - target accuracies;
+  - one attack-time convention per profile;
+  - whether "perceptual width" is in scope (default: no);
+  - whether to buy the ISO 3382-1 / IEC 61260-1 standards for conformance claims.
+- **Recommendation:** answer when those milestones start. Defaults stand meanwhile.
+- **Blocked?** No new milestones now.
+
+### P8. Engine acceptance profiles
+- **In plain English:** approve how each Twisted Tracker engine is judged:
+  - Amiga and 8CH GRIT as "heritage 8-bit" (P2);
+  - Akai as "heritage sampler" (P3);
+  - CLEAN as "creative / clean" (P4);
+  - none as "reference / hi-fi" unless declared.
+
+  The product's 152 heritage renders are the fixed references. Characterise, never "correct", authentic character.
+- **Recommendation:** approve, after the reviewer has approved the complete mapping (C16 asks for it).
+- **If you defer:** the profiles stay proposed. Heritage protection applies anyway, under the policy.
+- **Blocked?** No.

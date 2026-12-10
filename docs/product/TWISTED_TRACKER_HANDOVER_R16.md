@@ -107,3 +107,32 @@ in A1.
 
 **Native matrix.** Section 3 is unchanged. Add the four properties above to the run if the study tool can, at no
 extra build.
+
+## 7. Part 3 (round 16 checkpoint 2): what changed since part 2
+
+Read by DSP-Lab: checkpoint 8 (`b3.1/checkpoint-7` at `d1067b2`), read only. It already does much of what part 2
+asked: the `tailStats` lock-free `static_assert`, the matrix tool, the retire list and the slicing study. **Only the new
+items are listed here.** Details are in `TWISTED_TRACKER_TB3_READINESS_R16.md` s3 and `PR_AUD_001_SAMPLE_OWNERSHIP_R16.md`.
+
+- **P-1. Matrix: add the median and p95** next to mean, p99 and worst, for the Test Build 3 native run. TASK.md s2 names
+  all four.
+- **P-2. Study setters.** `setTailStudy`, `setTailStudyOptions`, `setEndGuardStudy(Options)` and
+  `setStopReleaseStudy` are plain writes. If Diagnostics exposes any of them, call them inside `withLock`, or make the
+  fields atomic.
+- **P-3. Heritage suite (152)** at the Test Build 3 commit with every study off. Report the commit.
+- **P-4. Browser.** `reclaimPreviewBuffers()` is not wired to the browser timer yet. Wire it before production
+  protection is considered.
+- **P-5. Slicing.** Keep `refineSliceOnsets` test-only.
+  - DSP-Lab's independent material confirms checkpoint 8's finding: 249 of 1143 points were moved ≥ 2 ms into a
+    preceding event, up to 19.8 ms. Only 6 late points were fixed (sensitivity 0.5).
+  - A cautious variant (B2: a 5 ms cap and a rise test) cuts false moves to 60 but fixes no two-stage hit.
+  - **Side note (information only):** `detectSlices` places points inside low-frequency decays, where its 2.5 ms
+    frames ripple on a 50 Hz kick.
+- **PR-AUD-001, open question 2 (sounding notes and replaced samples).** DSP-Lab's design answers it:
+  - voices and tails capture `SampleData`;
+  - the audio thread writes an end-of-block quiescence snapshot;
+  - the message thread retires, bounded.
+
+  It is modelled under ASan and TSan. **Nothing is requested** until the reviewer and the owner (P2) decide. The
+  separable step A ("swap the old data out of `placeInstrument` under the lock, free it after"; S5) can be scheduled
+  on its own.
