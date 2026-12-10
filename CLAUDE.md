@@ -37,4 +37,10 @@ The permanent engineering rules are in AGENTS.md (11 lines). Always follow them.
 - At most 2–3 parallel agents. Each one starts from scratch and re-reads, so usage multiplies. Commit work regularly.
 - Minimise CI use (docs/governance/CI_BUDGET.md). No new infrastructure, no configuration of Jamie's Mac or PC, no self-hosted runner.
 - CI already skips pushes that only touch docs/, *.md, results/ or ci-evidence/. Run `git pull --rebase` before every push.
+- Batch related changes into as few pushes as practical; coordinate parallel sessions so routine CI is not started and then
+  cancelled. Never skip required validation to save cost. Report estimated gross GitHub Actions usage separately from
+  actual billed expenditure.
+- Keep every listening recording; don't regenerate a completed comparison set without a new reason. Owner samples are used
+  locally only and never committed.
+- Label findings verified, inferred or unknown. Provisional reviewer support is not acceptance.
 - Keep replies short. Show diffs or targeted edits, never whole files.
