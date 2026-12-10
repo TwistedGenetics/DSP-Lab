@@ -146,7 +146,24 @@ Validation: see section 9.
 
 ## 9. Validation, CI and expenditure
 
-(Completed after the push; see the section below this one.)
+**Full regression** on a clean checkout of `72f50ed`, which contains all of round 14's tested code (later commits are
+documents only):
+- 3138 passed, 2 skipped, 1 xfailed (F-M2.2-C1, retained);
+- validate-lab 198/198;
+- config, lock and licence checks pass;
+- record: `results/checkpoint21/full_regression_72f50ed.txt`.
+
+The 31 new tests are LAB-PB008-R14-01..08, M24-ET2-R14-01..07, M25-PAR-R14-01..03, M25-REV-R14-01..02 and
+LAB-OMED-R14-01..10. The two skips are round 13's:
+- the shallow clone cannot reach the M2.1 baseline commit (CI runs it);
+- one is a cost skip.
+
+**CI.**
+- The round's work was batched into **one push** (TASK.md s17).
+- The TASK.md commit was pushed alone with `[skip ci]`.
+- Round 13's last run (48440029761) finished successfully at 00:49.
+- No binding run, no `[evidence]` or `[full-ci]`.
+- Estimated usage and the routine run's result: section 9a.
 
 ## Decisions requested
 
