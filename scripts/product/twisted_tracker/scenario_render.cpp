@@ -28,6 +28,15 @@
 //   data); 3 every instrument with data has only k's first 64 frames (shorter than a tail's position); 4 slots 1-16 all
 //   have k's data (more instruments).  i:<sample>:<slot 0-based>:<k> replaces one instrument's data in place (no stop).
 //   a "<name>.stats" file: stolen cut shortened guards stops quickPeak tailPeak (-1 where the product lacks the counter)
+// Round 16 (TASK.md s5, live against offline and audio-thread checks):
+//   TT_BLOCKRND=<seed>  each render chunk is 1..TT_BLOCK samples long, from a fixed pseudo-random sequence (a host whose
+//                       buffer size varies), still ending exactly at each key / stop event
+//   TT_ALLOC=1          (Linux, glibc) counts heap allocations and frees, mutex locks and write() calls made INSIDE
+//                       Player::render, and writes "<name>.alloc": allocs frees locks writes renderCalls. Calls outside
+//                       render (setup, events, setSong) are not counted. Spin locks and other syscalls are not seen.
+//   TT_STATS=1          the "<name>.stats" file with a stereo WAV too (it was written only with TT_RAW)
+//   i:<sample>:<slot>:<k>:<mode>  (C14) mode 0 as before; 1 empty data; 2 only k's first 64 frames; 3 k's data in stereo.
+//   TT_DROPOF=1         after an i event, Player::dropTailsOf (slot) (c14_droptailsof_candidate.diff) where the product has it
 #include "engine/Player.h"
 #include "engine/BuiltinSynths.h"
 #include "engine/Song.h"
@@ -43,6 +52,37 @@
 #include <string>
 #include <vector>
 #include <chrono>
+#include <atomic>
+#if defined(__GLIBC__) && ! defined(__SANITIZE_ADDRESS__)   // (not with AddressSanitizer: it owns malloc)
+#include <dlfcn.h>
+#include <pthread.h>
+#include <unistd.h>
+#include <cerrno>
+// (round 16, TT_ALLOC) interposed in the executable: they count only while gIn is set (inside Player::render), then forward to glibc
+static std::atomic<bool> gIn { false };
+static std::atomic<long> gAllocs { 0 }, gFrees { 0 }, gLocks { 0 }, gWrites { 0 };
+extern "C"
+{
+    void* __libc_malloc (size_t); void* __libc_calloc (size_t, size_t); void* __libc_realloc (void*, size_t);
+    void  __libc_free (void*);    void* __libc_memalign (size_t, size_t); ssize_t __write (int, const void*, size_t);
+    static inline void countIf (std::atomic<long>& c) { if (gIn.load (std::memory_order_relaxed)) c.fetch_add (1, std::memory_order_relaxed); }
+    void* malloc (size_t n) { countIf (gAllocs); return __libc_malloc (n); }
+    void* calloc (size_t a, size_t b) { countIf (gAllocs); return __libc_calloc (a, b); }
+    void* realloc (void* p, size_t n) { countIf (gAllocs); return __libc_realloc (p, n); }
+    void  free (void* p) { if (p != nullptr) countIf (gFrees); __libc_free (p); }
+    void* aligned_alloc (size_t al, size_t n) { countIf (gAllocs); return __libc_memalign (al, n); }
+    void* memalign (size_t al, size_t n) { countIf (gAllocs); return __libc_memalign (al, n); }
+    int posix_memalign (void** r, size_t al, size_t n) { countIf (gAllocs); *r = __libc_memalign (al, n); return *r != nullptr ? 0 : ENOMEM; }
+    ssize_t write (int fd, const void* b, size_t n) { countIf (gWrites); return __write (fd, b, n); }
+    int pthread_mutex_lock (pthread_mutex_t* m)
+    {
+        using F = int (*) (pthread_mutex_t*);
+        static F real = (F) dlsym (RTLD_NEXT, "pthread_mutex_lock");
+        countIf (gLocks); return real (m);
+    }
+}
+#define ALLOC_HOOK 1
+#endif
 using namespace prv;
 static void wav (const std::string& path, const std::vector<float>& l, const std::vector<float>& r, int sr)
 {
@@ -70,6 +110,11 @@ template <class P> void setGuard6 (P& p, double ms, bool h) { if constexpr (requ
 template <class P> void setGuardOpt (P& p, bool rg, int sh) { if constexpr (requires { p.setEndGuardStudyOptions (true, 1); }) p.setEndGuardStudyOptions (rg, sh); }
 template <class P> void setTailOpt (P& p, bool a, bool b) { if constexpr (requires { p.setTailStudyOptions (true, true); }) p.setTailStudyOptions (a, b); }
 template <class P> bool setStopRel (P& p, double ms, bool h) { if constexpr (requires { p.setStopReleaseStudy (1.0, true); }) { p.setStopReleaseStudy (ms, h); return true; } else return false; }
+template <class P> void dropOf (P& p, int k)
+{
+    if constexpr (requires { p.dropTailsOf (0); }) p.dropTailsOf (k);
+    else { static bool said = false; if (! said) std::fprintf (stderr, "TT_DROPOF: this product has no dropTailsOf\n"); said = true; }
+}
 template <class P> void stats (const P& p, FILE* f)
 {
     auto g = [&] (auto fn) -> int { if constexpr (requires { fn (p); }) return fn (p); else return -1; };
@@ -85,6 +130,20 @@ template <class P> void stats (const P& p, FILE* f)
 }
 int main (int argc, char** argv)
 {
+#ifdef ALLOC_HOOK
+    if (std::getenv ("TT_ALLOC_SELFTEST"))   // (round 16: the hook's known-defect control: one of each, made on purpose)
+    {
+        gIn = true;
+        void* volatile x = std::malloc (16); std::free (x);
+        pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER; pthread_mutex_lock (&m); pthread_mutex_unlock (&m);
+        (void) ! ::write (2, "", 0);
+        auto v = std::make_unique<std::vector<float>> (64);
+        v.reset();
+        gIn = false;
+        std::printf ("%ld %ld %ld %ld\n", gAllocs.load(), gFrees.load(), gLocks.load(), gWrites.load());   // expected: 3 3 1 1
+        return 0;
+    }
+#endif
     if (argc < 3) { std::fprintf (stderr, "usage: scenario_render <scenario file> <out dir> [sample rate]\n"); return 2; }
     const std::string dir = argv[2];
     const int sr = argc > 3 ? std::atoi (argv[3]) : 48000;
@@ -178,10 +237,18 @@ int main (int argc, char** argv)
         p.setSong (&s); p.mixer().syncEffectsNow (s.mixer);
         const int n = (int) (seconds * sr); std::vector<float> L ((size_t) n), R ((size_t) n);
         if (plays) p.playSong();
+        uint32_t rnd = std::getenv ("TT_BLOCKRND") ? (uint32_t) std::strtoul (std::getenv ("TT_BLOCKRND"), nullptr, 10) : 0;   // (round 16: varying chunks)
+        const bool varying = std::getenv ("TT_BLOCKRND") != nullptr;
+        long renderCalls = 0;
+#ifdef ALLOC_HOOK
+        gAllocs = 0; gFrees = 0; gLocks = 0; gWrites = 0;
+#endif
         for (int pos = 0; pos < n;)
         {
             static const int maxBlock = std::getenv ("TT_BLOCK") ? std::atoi (std::getenv ("TT_BLOCK")) : 256;   // (largest block: live-like sizes)
-            int next = std::min (n, pos + maxBlock);   // (chunks end exactly at the next key / stop event, so events are sample-exact)
+            int len = maxBlock;
+            if (varying) { rnd = rnd * 1664525u + 1013904223u; len = 1 + (int) ((rnd >> 8) % (uint32_t) maxBlock); }
+            int next = std::min (n, pos + len);   // (chunks end exactly at the next key / stop event, so events are sample-exact)
             for (auto& v : evs)
             {
                 if (v.k == 'p' || v.k == 'P') continue;
@@ -216,13 +283,25 @@ int main (int argc, char** argv)
                         // SynthPage, Akai receive or STRETCH do: no stop, no setSong
                         auto& I = s.instruments[(size_t) v.b];
                         I.data = insts.at ((int) v.c).first; I.dataR.clear(); I.slices.clear(); I.playStart = I.playEnd = 0; I.loopStart = I.loopLength = 0;
+                        // (round 16, C14) i:<sample>:<slot>:<k>:<mode>: 1 empty data, 2 only k's first 64 frames, 3 k's data in stereo
+                        if (v.d == 1) I.data.clear();
+                        if (v.d == 2) I.data.resize (std::min<size_t> (64, I.data.size()));
+                        if (v.d == 3) I.dataR = I.data;
+                        if (std::getenv ("TT_DROPOF")) dropOf (p, (int) v.b);   // (the C14 candidate, where the product has it)
                     }
                 }
                 else if (v.a > pos && v.a < next) next = (int) v.a;
             }
             static FILE* tf = std::getenv ("TT_TIMING") ? std::fopen (std::getenv ("TT_TIMING"), "ab") : nullptr;
             const auto t0 = std::chrono::steady_clock::now();
+#ifdef ALLOC_HOOK
+            gIn.store (true, std::memory_order_relaxed);
+#endif
             p.render (L.data() + pos, R.data() + pos, next - pos);
+#ifdef ALLOC_HOOK
+            gIn.store (false, std::memory_order_relaxed);
+#endif
+            ++renderCalls;
             if (tf != nullptr)
             {
                 const int32_t ns_n = next - pos; const int64_t ns = std::chrono::duration_cast<std::chrono::nanoseconds> (std::chrono::steady_clock::now() - t0).count();
@@ -230,6 +309,13 @@ int main (int argc, char** argv)
             }
             pos = next;
         }
+#ifdef ALLOC_HOOK
+        if (std::getenv ("TT_ALLOC"))
+            if (FILE* af = std::fopen ((dir + "/" + name + ".alloc").c_str(), "w"))
+            { std::fprintf (af, "%ld %ld %ld %ld %ld\n", gAllocs.load(), gFrees.load(), gLocks.load(), gWrites.load(), renderCalls); std::fclose (af); }
+#else
+        (void) renderCalls;
+#endif
         if (std::getenv ("TT_RAW"))   // (many short renders: one raw float file of the left channel, no WAV header)
         {
             FILE* f = std::fopen ((dir + "/" + name + ".f32").c_str(), "wb"); std::fwrite (L.data(), 4, L.size(), f); std::fclose (f);
@@ -244,6 +330,10 @@ int main (int argc, char** argv)
             continue;
         }
         wav (dir + "/" + name + ".wav", L, R, sr);
+#ifdef HAVE_TAILSTUDY
+        if (std::getenv ("TT_STATS"))   // (round 16: the counters with a stereo WAV too)
+            if (FILE* sf = std::fopen ((dir + "/" + name + ".stats").c_str(), "w")) { stats (p, sf); std::fclose (sf); }
+#endif
         std::fprintf (idx, "%s\t%d\t%s\n", name.c_str(), sr, line.c_str());
     }
     std::fclose (idx);

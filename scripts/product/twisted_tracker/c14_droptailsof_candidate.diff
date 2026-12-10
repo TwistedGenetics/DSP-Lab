@@ -1,0 +1,40 @@
+diff --git a/Source/engine/Player.cpp b/Source/engine/Player.cpp
+index d6cdf51..baf35d2 100644
+--- a/Source/engine/Player.cpp
++++ b/Source/engine/Player.cpp
+@@ -584,6 +584,20 @@ void Player::dropTails()
+     tailBusy = 0; quickBusy = 0;
+ }
+ 
++void Player::dropTailsOf (int instrument)
++{
++    for (uint64_t m = tailBusy; m != 0; m &= m - 1)
++    {
++        const int k = std::countr_zero (m);
++        if (tails[k].instr == instrument) { tails[k].active = false; tailBlep[k].reset(); tailBusy &= ~((uint64_t) 1 << k); }
++    }
++    for (uint32_t m = quickBusy; m != 0; m &= m - 1)
++    {
++        const int q = std::countr_zero (m);
++        if (quick[q].instr == instrument) { quick[q].active = false; quickBlep[q].reset(); quickBusy &= ~(1u << q); }
++    }
++}
++
+ void Player::publishTailStats()
+ {
+     if (resetStatsPending.exchange (false, std::memory_order_relaxed)) { tailsStolen = tailsCut = tailsShortened = endGuardsArmed = stopReleases = 0; quickPeak = tailPeak = 0; }
+diff --git a/Source/engine/Player.h b/Source/engine/Player.h
+index 81f833e..e4e4c21 100644
+--- a/Source/engine/Player.h
++++ b/Source/engine/Player.h
+@@ -104,6 +104,10 @@ public:
+ 
+     void setSampleRate (double sr);
+     void setSong (const Song* s) { song = s; dropTails(); }   // (DSP-Lab round 15: a tail must never read the next song's data)
++    // (DSP-Lab round 16, C14 candidate) one instrument's data replaced in place (undo, editor, SynthPage, Akai receive,
++    // STRETCH, LOAD INSTRUMENT): its release tails and take-over fades go at once, as setSong's do, so a tail never reads
++    // the new data. Call it under the same lock as the replacement. No allocation; with no tails it does nothing.
++    void dropTailsOf (int instrument);
+     const Song* getSong() const { return song; }
+ 
+     void playSong (int seqPos = 0, int line = 0);
