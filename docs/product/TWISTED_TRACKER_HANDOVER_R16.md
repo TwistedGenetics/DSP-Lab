@@ -74,3 +74,36 @@ Suggested product tests, each with the tail study on (400 ms, and 2 ms with `ski
 SR-05 is not covered by DSP-Lab's driver. It needs the processor; by code reading it takes the same `setSong` path.
 One open item is for the reviewer (C14): an instrument replaced in place, without `setSong`, leaves its tails reading
 the new data, as its voices already do. No product change is requested.
+
+## 6. Part 2 (TASK.md round 16 s5 and the round 16 engineering direction s3): what changed since part 1
+
+**Checkpoint 7 now holds the candidate (verified).** `f741f1f` put `round15_candidate.diff` into checkpoint 7,
+byte-identical to DSP-Lab's diff on `7657b14`. Section 1's "still applies cleanly" is therefore superseded: there is
+nothing left to apply. Test Build 3 carries the candidate as the product's own code. Label Test Build 3's results by
+its source commit (`f80ab40` or later), not as "checkpoint 6".
+
+**For the product's own suite (test-only; product test 10 s3).** Four properties of the release, each checkable with
+the product's study tool:
+- (a) **Incoming note.** With the release on, the change against the study off does not depend on the incoming note
+  (< 10⁻⁶, CLEAN, below the limiter).
+- (b) **Window.** That change is 0.0 outside [event − 2, event + L + 64 samples].
+- (c) **Live and offline.** Bit-identical at 1, 64, 512 and 4096-sample blocks and at varying block sizes.
+- (d) **Audio thread.** No allocation or lock inside `render` with every study on.
+
+**Requests (information; product decisions).**
+1. `static_assert (std::atomic<int>::is_always_lock_free)` beside `tailStats()`.
+2. If Test Build 3's Diagnostics sets any study, set it under the engine lock: the setters write plain fields.
+3. Pre-existing, found while reviewing C14: `placeInstrument` (LOAD INSTRUMENT) frees the old instrument's sample data
+   inside the SpinLock. It move-assigns where the other paths swap. This is PR-AUD-001's area.
+
+**C14 (reviewer decision pending).** For Test Build 3's anti-click lengths, DSP-Lab proposes no change: today a tail
+of a replaced instrument reads the new data for at most 3 ms. `dropTailsOf` exists as a measured DSP-Lab candidate
+(`c14_droptailsof_candidate.diff`, against `f80ab40`). It is **not** proposed for Test Build 3. Long fades (PF-007)
+need a decision first.
+
+**C15 (information).** With 16 full-level tracks retriggered at once, the release's extra energy deepens the output
+stage's safety limiter (incoming notes −0.5 to −0.9 dB for up to about 150 ms). No change is proposed. Listen for it
+in A1.
+
+**Native matrix.** Section 3 is unchanged. Add the four properties above to the run if the study tool can, at no
+extra build.
