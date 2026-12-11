@@ -119,7 +119,8 @@ No production gate, contract file or configuration was changed; new code is isol
 | validate-lab (local, Linux) at `c9458ba` | 198/198 PASS; identical to `ebcc0ff` case by case (CS-8) |
 | New tests | M24-ET2D1-08; M23-CS8-R17-01; MX-Q-01, 02; INT-PVM-R17-01; CI-DIAG-R17-01, 02 (inventory regenerated; check passes) |
 | E-T2 | verification 27/27, closure audit 8/8, guarded tests 18/18 with 0 events |
-| CI `m1-core` 48793301214 (push of `3bfd089`, Linux) | **failure: 2 failed**, 3217 passed, 33 skipped, 1 xfailed; validate-lab 198/198. Both investigated (s9.1), fixed with reproductions, re-tested; a second routine Linux run on the fix push |
+| CI `m1-core` 48793301214 (push of `3bfd089`, Linux) | **failure: 2 failed**, 3217 passed, 33 skipped, 1 xfailed; validate-lab 198/198. Both investigated (s9.1), fixed with reproductions, re-tested |
+| CI `m1-core` **48797628795** (push of `8436f18`, the fixes; Linux) | **success**: 3220 passed, 33 skipped, 1 xfailed (strict XFAIL F-M2.2-C1); validate-lab 198/198; pytest, validate-lab, configuration verify, lock and licence checks exit 0; inventory up to date. A slow runner: 35 min |
 | Binding three-platform run | not run: D6 |
 
 ### 9.1 The two CI failures (investigated, not re-run blindly)
@@ -142,8 +143,8 @@ No production gate, contract file or configuration was changed; new code is isol
 
 ## 10. Computing expenditure (estimated gross, CI_BUDGET list rates; not verified billing)
 
-Round 16 total about $3.25 (closure report s5). Round 17 so far: Linux run 48793301214 (≈ 20 min, ≈ $0.12) and
-one Linux run on the fix push (≈ $0.11): about $0.23. Pushes in between carried `[skip ci]` at their tip so the code was built once. No local computing on the
+Round 16 total about $3.25 (closure report s5). Round 17 so far: Linux runs 48793301214 (20 min, ≈ $0.12) and
+48797628795 (35 min, ≈ $0.21): about $0.33. Pushes in between carried `[skip ci]` at their tip so the code was built once. No local computing on the
 owner's machines; the regression ran in the cloud workspace.
 
 ## 11. Consolidated owner decisions (one sheet: `governance/DECISION_SHEET_R16_OWNER.md`, "After checkpoint 4")
