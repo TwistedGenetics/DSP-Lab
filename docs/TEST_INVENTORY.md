@@ -241,7 +241,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 119 (1442 test functions)
+## pytest modules: 120 (1443 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -259,6 +259,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/analytic/test_line_gate_revision_2_1.py` | 27 | M2.3 line-claim gate, revision 2.1 (code revision 3; docs/M2_3_GATE_REVISION_2_CORRECTION.md). |
 | `tests/analytic/test_line_gate_scope.py` | 23 | M2.3 line-claim scope labels (docs/M2_3_GATE_SCOPE_REVIEW.md; dsp_lab.runner.line_scope; OWNER-029). |
 | `tests/analytic/test_lines.py` | 20 | M2.3 Stage B: spectral line measurement (dsp_lab.analysis.lines) against independent computations. |
+| `tests/analytic/test_m2_3_cs8_lab_regression_r17.py` | 1 | CS-8 lab-regression comparator (scripts/m2_3/cs8_lab_regression.py; M2.3 final acceptance package, R4-M23). |
 | `tests/analytic/test_m2_4_binding_harness.py` | 14 | M2.4 binding harness (scripts/m2_4/binding_evaluation.py): refusals, records and determinism. |
 | `tests/analytic/test_m2_4_e_t2_d1.py` | 8 | E-T2 deviation D-1 remediation (docs/M2_4_E_T2_D1_ROOT_REPLACEMENT.md; round 16 CP2 reviewer direction R-D1). |
 | `tests/analytic/test_m2_4_e_t2_final_r15.py` | 6 | M2.4 E-T2 round-15 final comparison (scripts/m2_4/e_t2_final_r15.py): the facts it rests on. IDs M24-ET2-R15-01..06. |

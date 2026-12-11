@@ -1,0 +1,45 @@
+{
+ "purpose": "CS-8: revision 1's verdicts unchanged in all lab cases (M2.3 final acceptance package, R4-M23)",
+ "method": "validate-lab --json on two clean trees; per case the verdict, every check's (metric, measured, expected, verdict) and the stimulus artifact hashes compared exactly",
+ "base": {
+  "commit": "ebcc0ff",
+  "report_sha256": "96fdff012f48e83c6cb2205890ad016e0113c3ce3b3395aff2b33352a4984ddc",
+  "environment": {
+   "python": {
+    "version": "3.13.18",
+    "implementation": "CPython",
+    "executable_bits": 64,
+    "reference_version": "3.13.17",
+    "is_reference_version": false
+   },
+   "platform": {
+    "system": "Linux",
+    "release": "6.18.44-fc-v1523",
+    "machine": "x86_64",
+    "platform_tag": "linux-x86_64"
+   }
+  }
+ },
+ "new": {
+  "commit": "c9458ba",
+  "report_sha256": "6be50fdfb2bdca2d8a6e076ffbb8bb18f011f790da3a1bb2eb23d70617ce6e32"
+ },
+ "identical_cases": 198,
+ "differing_cases": {},
+ "cases_only_in_base": [],
+ "cases_only_in_new": [],
+ "checks": {
+  "base": 1901,
+  "new": 1901
+ },
+ "counts": {
+  "base": {
+   "PASS": 198
+  },
+  "new": {
+   "PASS": 198
+  }
+ },
+ "all_identical": true,
+ "note": "reports not committed (about 2 MB each); their SHA-256 are recorded. One platform per comparison."
+}
