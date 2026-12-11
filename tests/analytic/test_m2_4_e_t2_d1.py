@@ -33,6 +33,12 @@ CLEAN = lambda: {"commit": "0" * 40, "clean": True}          # noqa: E731
 OLD_ROOTS = {1: 583969405450107196, 2: 1733417345344713010}
 NEW_ROOTS = {1: 909210084152639390, 2: 6826032830462266669}
 SUPERSEDED_SHA256 = "49b52d08d827dc98ff214cd85eee472352433c41aa421795a1d6be63f4f367d6"
+D1_FREEZE_SHA256 = "c530bc23fd46976e6ce3abfa7e2ec5902a13551de61876d730506cde10cc5de5"   # superseded by F-R16-8 option B
+D1_RECORD_SOURCES = 14                                     # the D-1 record's manifest: harness SOURCES + the script
+F_R16_8_FILES = {"src/dsp_lab/__init__.py", "src/dsp_lab/analysis/__init__.py", "src/dsp_lab/reference/__init__.py",
+                 "src/dsp_lab/signals/__init__.py", "src/dsp_lab/analysis/validation.py", "src/dsp_lab/config.py",
+                 "src/dsp_lab/errors.py"}                  # named by the round 17 direction s2
+CONFIG_READ_AT_LOAD = {"src/dsp_lab/configs/index.json", "src/dsp_lab/configs/approvals.json"}  # found by the audit
 P2_REVISION_SHA256 = "afe65c2a5f291160db8049cb3a3cd340c9417fd9b3366d15e7f7fb290133a9ff"
 DEV_UNIT_TEST_ROOT = 7837581508907984706     # M2.4 development unit tests: drawn by design, never evidence
 
@@ -124,25 +130,41 @@ def test_m24_et2d1_05_authorisation_names_the_verified_freeze_record():
 
 
 def test_m24_et2d1_06_superseded_record_kept_and_design_unchanged():
-    """M24-ET2D1-06. Quantity: SHA-256 (CRLF -> LF). PASS iff the superseded freeze record is unchanged, with the old roots;
-    the registration's sections 1-12 and the P2 revision's sections 1-9 keep their frozen hashes (the statistical
-    design is unchanged); and the revised freeze record, if present, records the new roots, the retired ones, the
-    superseded record's hash and the current frozen hashes."""
+    """M24-ET2D1-06. Quantity: SHA-256 (CRLF -> LF). PASS iff both superseded freeze records are unchanged (the round-13
+    one with the old roots; the D-1 one, c530bc23..., with the replacement roots, superseded by F-R16-8 option B);
+    the registration's sections 1-12, the P2 revision's sections 1-9 and the D-1 sections 1-6 keep their frozen hashes
+    in all three records (the statistical design is unchanged); and the current freeze record records the replacement
+    roots, the retired ones, both superseded records' hashes and the current frozen hashes."""
     old = P.SUPERSEDED_FREEZE
     assert P.H.lf_sha256(old) == SUPERSEDED_SHA256      # CRLF -> LF: a Windows checkout converts line endings
     rec_old = json.loads(old.read_text(encoding="utf-8"))
     assert rec_old["stage_roots"] == {str(k): v for k, v in OLD_ROOTS.items()}
     assert rec_old["revision_p2_sections_1_9_sha256_lf"] == P2_REVISION_SHA256 == P.revision_sha256()
     assert P.registration_sha256() == P.REGISTRATION_SHA256 == rec_old["registration_sections_1_12_sha256_lf"]
+    d1 = P.SUPERSEDED_D1_FREEZE
+    assert P.H.lf_sha256(d1) == D1_FREEZE_SHA256 and d1 != P.OUT_DIR / P.FREEZE_FILE
+    rec_d1 = json.loads(d1.read_text(encoding="utf-8"))
+    assert rec_d1["stage_roots"] == {str(k): v for k, v in NEW_ROOTS.items()}
+    assert len(rec_d1["sources_sha256_lf"]) == D1_RECORD_SOURCES
     new = P.OUT_DIR / P.FREEZE_FILE
-    assert new.exists(), "the revised freeze record is committed with the D-1 remediation"
+    assert new.exists(), "the F-R16-8 freeze record is committed with the option B re-freeze"
     rec = json.loads(new.read_text(encoding="utf-8"))
     assert rec["stage_roots"] == {str(k): v for k, v in NEW_ROOTS.items()}
     assert rec["retired_roots"] == sorted(OLD_ROOTS.values())
-    assert rec["supersedes"]["sha256"] == SUPERSEDED_SHA256
+    assert [(x["freeze_record"], x["sha256_lf"]) for x in rec["supersedes"]] == [
+        ("results/m2.4/e_t2/freeze_record.json", SUPERSEDED_SHA256),
+        ("results/m2.4/e_t2_d1/freeze_record.json", D1_FREEZE_SHA256)]
+    for k in ("registration_sections_1_12_sha256_lf", "revision_p2_sections_1_9_sha256_lf"):
+        assert rec[k] == rec_d1[k] == rec_old[k]
+    assert rec["revision_d1_sections_1_6_sha256_lf"] == rec_d1["revision_d1_sections_1_6_sha256_lf"] == \
+        P.revision_d1_sha256()
     assert rec["revision_p2_sections_1_9_sha256_lf"] == P2_REVISION_SHA256
-    assert rec["revision_d1_sections_1_6_sha256_lf"] == P.revision_d1_sha256()
     assert {k: rec[k] for k in P.frozen_hashes()} == P.frozen_hashes()
+    # F-R16-8 option B adds files and changes only the script's hash among those already frozen
+    assert set(rec_d1["sources_sha256_lf"]) < set(rec["sources_sha256_lf"])
+    assert {f for f, h in rec_d1["sources_sha256_lf"].items() if rec["sources_sha256_lf"][f] != h} == \
+        {"scripts/m2_4/e_t2_p2.py"}
+    assert set(rec["sources_sha256_lf"]) - set(rec_d1["sources_sha256_lf"]) == F_R16_8_FILES | CONFIG_READ_AT_LOAD
 
 
 def test_m24_et2d1_07_suite_guard_covers_the_scripts_and_refuses_protected_seeds():
@@ -165,3 +187,28 @@ def test_m24_et2d1_07_suite_guard_covers_the_scripts_and_refuses_protected_seeds
             np.random.default_rng(r)
     kids = np.random.SeedSequence(P.TEST_ROOT).spawn(6)[2].spawn(3)
     assert len(kids) == 3 and isinstance(kids[0], conftest._RealSeedSequence)
+
+
+def _audit_module():
+    spec = importlib.util.spec_from_file_location("e_t2_closure_audit", REPO / "scripts/m2_4/e_t2_closure_audit.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_m24_et2d1_08_freeze_manifest_covers_the_transitive_closure():
+    """M24-ET2D1-08 (F-R16-8 option B). Quantity: sets of repository files, exact. The closure audit walks every import
+    statically and records, in a child process under the outer stream guard, every repository file opened while the
+    script's paths run (frozen_hashes, freeze into a temporary directory, the registered run up to its authorisation
+    refusal, a two-stage rehearsal on the throwaway test label). PASS iff every audit check passes (no file outside
+    the manifest except section-frozen texts, the authorisation input and the freeze records; no unresolved dynamic
+    import; no guard event; the canary positive control logged once); the manifest contains the seven files named
+    by the direction and the two configuration files read at load; and, as a known-defect control, the D-1 record's
+    manifest leaves exactly those nine files unfrozen (the audit detects F-R16-8)."""
+    A = _audit_module()
+    res = A.audit()
+    assert res["all_pass"], {k: v for k, v in res["checks"].items() if not v} | {"not_frozen": res["not_frozen"]}
+    assert F_R16_8_FILES | CONFIG_READ_AT_LOAD <= set(P.EXTRA_SOURCES) <= set(res["frozen_sources"])
+    rec_d1 = json.loads(P.SUPERSEDED_D1_FREEZE.read_text(encoding="utf-8"))
+    _, missed = A.classify(res["touched_files"], set(rec_d1["sources_sha256_lf"]))
+    assert set(missed) == F_R16_8_FILES | CONFIG_READ_AT_LOAD

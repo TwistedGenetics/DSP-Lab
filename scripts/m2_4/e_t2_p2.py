@@ -9,8 +9,9 @@ two round-13 roots are retired and refused in every mode). Nothing here may chan
 change is a new registration with new roots.
 
 Modes
-  --freeze                          write results/m2.4/e_t2_d1/freeze_record.json ONCE on a clean committed tree (hashes
-                                    of both frozen texts, this script and every source it runs); commit that record
+  --freeze                          write results/m2.4/e_t2_d1/freeze_record_f_r16_8.json ONCE on a clean committed tree
+                                    (hashes of the frozen texts, this script and every source it runs or reads, the
+                                    closure of F-R16-8 option B); commit that record
   --run --authorisation OWNER-NNN   THE run: clean tree, freeze record matching every hash, the owner's decision
                                     OWNER-NNN in docs/governance/OWNER_DECISIONS.md naming E-T2 and the SHA-256 of
                                     that freeze record (after the reviewer verified it). Writes results/m2.4/e_t2_d1/. An interrupted run is resumed by the same command on the same
@@ -87,8 +88,15 @@ L3X_BAND = {f: ((484, 660) if f in FAMILIES[:3] else (483, 660)) for f in FAMILI
 NEAR = 1e-12                       # s11: p-values within this relative distance of a threshold are counted
 OUT_DIR = REPO / "results" / "m2.4" / "e_t2_d1"
 SUPERSEDED_FREEZE = REPO / "results" / "m2.4" / "e_t2" / "freeze_record.json"     # D-1: kept byte-identical
-FREEZE_FILE = "freeze_record.json"
-EXTRA_SOURCES = ("scripts/m2_4/e_t2_p2.py",)
+SUPERSEDED_D1_FREEZE = OUT_DIR / "freeze_record.json"                # F-R16-8 option B: kept byte-identical
+FREEZE_FILE = "freeze_record_f_r16_8.json"
+# F-R16-8 option B (round 17 direction s2): every repository file the run imports or reads beyond the harness's
+# SOURCES, found by scripts/m2_4/e_t2_closure_audit.py (static import closure and an audited runtime pass). The
+# configuration index and approvals are read by config.load(CFG) and decide which file is loaded and whether it loads.
+EXTRA_SOURCES = ("scripts/m2_4/e_t2_p2.py",
+                 "src/dsp_lab/__init__.py", "src/dsp_lab/analysis/__init__.py", "src/dsp_lab/reference/__init__.py",
+                 "src/dsp_lab/signals/__init__.py", "src/dsp_lab/analysis/validation.py", "src/dsp_lab/config.py",
+                 "src/dsp_lab/errors.py", "src/dsp_lab/configs/index.json", "src/dsp_lab/configs/approvals.json")
 
 
 class Interrupted(RuntimeError):
@@ -382,10 +390,14 @@ def freeze(*, out_dir: Path = OUT_DIR, repo: Path = REPO, git: Callable[[], dict
     rec = {"experiment": "E-T2, package P2 (exploratory; never evidence for AC-RS-7)", "freeze_commit": state["commit"],
            **frozen_hashes(repo), "stage_roots": {str(k): v for k, v in STAGE_ROOTS.items()},
            "retired_roots": sorted(RETIRED_ROOTS),
-           "supersedes": {"freeze_record": "results/m2.4/e_t2/freeze_record.json",
-                          "sha256": hashlib.sha256(SUPERSEDED_FREEZE.read_bytes()).hexdigest(),
-                          "reason": "deviation D-1 (registered stage-1 streams drawn by a test mutant; output deleted "
-                                    "unread); roots retired by reviewer direction R-D1"},
+           "supersedes": [
+               {"freeze_record": "results/m2.4/e_t2/freeze_record.json", "sha256_lf": H.lf_sha256(SUPERSEDED_FREEZE),
+                "reason": "deviation D-1 (registered stage-1 streams drawn by a test mutant; output deleted unread); "
+                          "roots retired by reviewer direction R-D1"},
+               {"freeze_record": "results/m2.4/e_t2_d1/freeze_record.json",
+                "sha256_lf": H.lf_sha256(SUPERSEDED_D1_FREEZE),
+                "reason": "F-R16-8 option B (round 17 direction s2): the manifest did not cover seven imported files "
+                          "and two configuration files read at load; roots, labels and design unchanged"}],
            "environment_at_freeze": H.environment(),
            "note": "commit this record; --run refuses any file whose hash differs from it"}
     H._write_once(Path(out_dir) / FREEZE_FILE, H._dump(rec))
