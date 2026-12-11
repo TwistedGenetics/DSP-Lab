@@ -1,0 +1,521 @@
+{
+ "label": "DSP-Lab round 17 R4-M27: deterministic prototypes for U7-1 ... U10-3 (no random numbers)",
+ "numpy": "2.5.3",
+ "python": "3.13.18",
+ "all_pass": true,
+ "rows": [
+  {
+   "question": "U8-1",
+   "claim": "mean-square detector: periodic steady state y* = c/(1-a^P) (start of period)",
+   "closed_form": 0.4981680218260763,
+   "direct": 0.49816802182607256,
+   "abs_difference": 3.7192471324942744e-15,
+   "bound": 1e-12,
+   "pass": true,
+   "mean_square_over_period": 0.5
+  },
+  {
+   "question": "U8-1",
+   "claim": "orbit closes after one period (fixed point of the period map)",
+   "closed_form": 0.4981680218260763,
+   "direct": 0.4981680218260761,
+   "abs_difference": 1.6653345369377348e-16,
+   "bound": 1e-15,
+   "pass": true,
+   "ripple_db": 0.06924196919307536,
+   "static_level_db_re_mean_square": 9.64327466553287e-16
+  },
+  {
+   "question": "U8-1",
+   "claim": "peak detector (attack 1 ms, release 100 ms): contraction fixed point with certified error bound",
+   "closed_form": 0.9685882007981255,
+   "direct": 0.9685882007981255,
+   "abs_difference": 0.0,
+   "bound": 2e-13,
+   "pass": true,
+   "contraction_factor": 0.9900498337491701,
+   "iterations": 3368
+  },
+  {
+   "question": "U8-2",
+   "claim": "feedback static curve at x = -40.0 dBFS (T -20, R 4, W 6): closed form vs bisection",
+   "closed_form": -40.0,
+   "direct": -40.0,
+   "abs_difference": 0.0,
+   "bound": 1e-12,
+   "pass": true
+  },
+  {
+   "question": "U8-2",
+   "claim": "feedback static curve at x = -24.0 dBFS (T -20, R 4, W 6): closed form vs bisection",
+   "closed_form": -24.0,
+   "direct": -24.0,
+   "abs_difference": 0.0,
+   "bound": 1e-12,
+   "pass": true
+  },
+  {
+   "question": "U8-2",
+   "claim": "feedback static curve at x = -22.0 dBFS (T -20, R 4, W 6): closed form vs bisection",
+   "closed_form": -22.05572809000084,
+   "direct": -22.05572809000084,
+   "abs_difference": 0.0,
+   "bound": 1e-12,
+   "pass": true
+  },
+  {
+   "question": "U8-2",
+   "claim": "feedback static curve at x = -20.0 dBFS (T -20, R 4, W 6): closed form vs bisection",
+   "closed_form": -20.416994755741637,
+   "direct": -20.41699475574164,
+   "abs_difference": 3.552713678800501e-15,
+   "bound": 1e-12,
+   "pass": true
+  },
+  {
+   "question": "U8-2",
+   "claim": "feedback static curve at x = -18.0 dBFS (T -20, R 4, W 6): closed form vs bisection",
+   "closed_form": -19.0,
+   "direct": -19.0,
+   "abs_difference": 0.0,
+   "bound": 1e-12,
+   "pass": true
+  },
+  {
+   "question": "U8-2",
+   "claim": "feedback static curve at x = -10.0 dBFS (T -20, R 4, W 6): closed form vs bisection",
+   "closed_form": -14.285714285714286,
+   "direct": -14.285714285714285,
+   "abs_difference": 1.7763568394002505e-15,
+   "bound": 1e-12,
+   "pass": true
+  },
+  {
+   "question": "U8-2",
+   "claim": "feedback static curve at x = 0.0 dBFS (T -20, R 4, W 6): closed form vs bisection",
+   "closed_form": -8.571428571428571,
+   "direct": -8.571428571428573,
+   "abs_difference": 1.7763568394002505e-15,
+   "bound": 1e-12,
+   "pass": true
+  },
+  {
+   "question": "U8-2",
+   "claim": "above-knee slope = R/(2R-1) = 4/7",
+   "closed_form": 0.5714285714285714,
+   "direct": 0.5714285714285715,
+   "abs_difference": 1.1102230246251565e-16,
+   "bound": 1e-14,
+   "pass": true
+  },
+  {
+   "question": "U8-3",
+   "claim": "four-parameter fit, fs 192000, f 4000, tau 0.005, 1 period(s): amplitude vs sinh(x)/x",
+   "closed_form": 1.0001041699219233,
+   "direct": 1.0000803664579367,
+   "abs_difference": 2.3803463986560303e-05,
+   "bound": 3.2053494888230554e-05,
+   "pass": true,
+   "frame_over_tau": 0.05,
+   "time_shift_over_tau": 0.00010416449661375213
+  },
+  {
+   "question": "U8-3",
+   "claim": "two-parameter fit, f 4000, tau 0.005, phase 0.4: amplitude vs (sinh x/x)(1 + eps sin 2 phi)",
+   "closed_form": 1.002958736446516,
+   "direct": 1.0029597003080686,
+   "abs_difference": 9.638615525719985e-07,
+   "bound": 1.683143494411528e-05,
+   "pass": true,
+   "max_phase_term_db": 0.034491483563761374
+  },
+  {
+   "question": "U8-3",
+   "claim": "four-parameter fit, fs 192000, f 4000, tau 0.005, 4 period(s): amplitude vs sinh(x)/x",
+   "closed_form": 1.0016675001984403,
+   "direct": 1.0016425765722818,
+   "abs_difference": 2.4923626158468437e-05,
+   "bound": 0.00013166286988823057,
+   "pass": true,
+   "frame_over_tau": 0.2,
+   "time_shift_over_tau": 0.0016661114635805104
+  },
+  {
+   "question": "U8-3",
+   "claim": "two-parameter fit, f 4000, tau 0.005, phase 0.4: amplitude vs (sinh x/x)(1 + eps sin 2 phi)",
+   "closed_form": 1.004526528888484,
+   "direct": 1.0045274942567133,
+   "abs_difference": 9.653682293553345e-07,
+   "bound": 1.683143494411528e-05,
+   "pass": true,
+   "max_phase_term_db": 0.034491483563761374
+  },
+  {
+   "question": "U8-3",
+   "claim": "four-parameter fit, fs 192000, f 1000, tau 0.01, 2 period(s): amplitude vs sinh(x)/x",
+   "closed_form": 1.0016675001984403,
+   "direct": 1.0016368921284076,
+   "abs_difference": 3.0608070032744905e-05,
+   "bound": 0.00022665147955292224,
+   "pass": true,
+   "frame_over_tau": 0.2,
+   "time_shift_over_tau": 0.0016661114635805104
+  },
+  {
+   "question": "U8-3",
+   "claim": "two-parameter fit, f 1000, tau 0.01, phase 1.0: amplitude vs (sinh x/x)(1 + eps sin 2 phi)",
+   "closed_form": 1.0089155251725295,
+   "direct": 1.008948005239453,
+   "abs_difference": 3.248006692357919e-05,
+   "bound": 6.432573977646111e-05,
+   "pass": true,
+   "max_phase_term_db": 0.06884654373354741
+  },
+  {
+   "question": "U8-3",
+   "claim": "four-parameter fit, fs 192000, f 4000, tau 0.005, 1 period(s): amplitude vs sinh(x)/x",
+   "closed_form": 1.0001041699219233,
+   "direct": 1.0000879924085553,
+   "abs_difference": 1.6177513368020868e-05,
+   "bound": 3.2053494888230554e-05,
+   "pass": true,
+   "frame_over_tau": 0.05,
+   "time_shift_over_tau": 0.00010416449661375213
+  },
+  {
+   "question": "U8-3",
+   "claim": "two-parameter fit, f 4000, tau 0.005, phase -0.7: amplitude vs (sinh x/x)(1 + eps sin 2 phi)",
+   "closed_form": 0.9961827815813481,
+   "direct": 0.9961691144747578,
+   "abs_difference": 1.3667106590342648e-05,
+   "bound": 1.683143494411528e-05,
+   "pass": true,
+   "max_phase_term_db": 0.034491483563761374
+  },
+  {
+   "question": "U8-3",
+   "claim": "four-parameter fit, fs 48000, f 4000, tau 0.005, 1 period(s): amplitude vs sinh(x)/x",
+   "closed_form": 1.0001041699219233,
+   "direct": 1.000078644207251,
+   "abs_difference": 2.5525714672403055e-05,
+   "bound": 3.2053494888230554e-05,
+   "pass": true,
+   "frame_over_tau": 0.05,
+   "time_shift_over_tau": 0.00010416449661375213
+  },
+  {
+   "question": "U8-3",
+   "claim": "four-parameter fit, fs 48000, f 1000, tau 0.01, 2 period(s): amplitude vs sinh(x)/x",
+   "closed_form": 1.0016675001984403,
+   "direct": 1.0016363113684326,
+   "abs_difference": 3.118883000774453e-05,
+   "bound": 0.00022665147955292224,
+   "pass": true,
+   "frame_over_tau": 0.2,
+   "time_shift_over_tau": 0.0016661114635805104
+  },
+  {
+   "question": "U8-4",
+   "claim": "C1 conditions at both knee edges hold exactly; E8-3 values reproduced",
+   "pass": true,
+   "values": {
+    "-23": "-23",
+    "-20": "-329/16"
+   },
+   "note": "-329/16 = -20.5625; above the knee -10 -> -17.5"
+  },
+  {
+   "question": "U9-1",
+   "claim": "EDC covariance closed form vs direct sum (first 3x3)",
+   "closed_form": 8488.232736378315,
+   "direct": 8488.232736378111,
+   "abs_difference": 2.0372681319713593e-10,
+   "bound": 8.488232736378112e-06,
+   "pass": true
+  },
+  {
+   "question": "U9-1",
+   "claim": "first-order relative s.d. of T20/T30 for a 0.5 s Polack tail at 48 kHz (points every 400 samples; reported, not judged)",
+   "pass": true,
+   "values": {
+    "T20": {
+     "relative_sd_first_order": 0.0081164001765456,
+     "points": 20
+    },
+    "T30": {
+     "relative_sd_first_order": 0.005048594573839141,
+     "points": 30
+    }
+   }
+  },
+  {
+   "question": "U9-3",
+   "claim": "band-pass EDC at n = 0: closed form (partial fractions) vs direct sum",
+   "closed_form": 1.9055792224196353,
+   "direct": 1.9055792224185821,
+   "abs_difference": 1.0531575611594235e-12,
+   "bound": 1.9055792224196354e-09,
+   "pass": true
+  },
+  {
+   "question": "U9-3",
+   "claim": "band-pass EDC at n = 4800: closed form (partial fractions) vs direct sum",
+   "closed_form": 0.00013243166641876958,
+   "direct": 0.00013243166644850388,
+   "abs_difference": 2.9734298790523583e-14,
+   "bound": 1.9055792224196354e-09,
+   "pass": true
+  },
+  {
+   "question": "U9-3",
+   "claim": "band-pass EDC at n = 12000: closed form (partial fractions) vs direct sum",
+   "closed_form": 2.098900464623845e-06,
+   "direct": 2.098900466202724e-06,
+   "abs_difference": 1.5788787310444356e-15,
+   "bound": 1.9055792224196354e-09,
+   "pass": true
+  },
+  {
+   "question": "U9-3",
+   "claim": "partial-fraction sequence equals the filtered exponential (n = 0..99)",
+   "closed_form": 0.0,
+   "direct": 2.6856294965682537e-13,
+   "abs_difference": 2.6856294965682537e-13,
+   "bound": 1e-12,
+   "pass": true
+  },
+  {
+   "question": "U9-5",
+   "claim": "streaming EDC (block 65536) vs exactly rounded sum at n = 0 of 1440000",
+   "closed_form": 13897.9234567947,
+   "direct": 13897.923456794868,
+   "abs_difference": 1.673470251262188e-10,
+   "bound": 1.38979234567947e-08,
+   "pass": true,
+   "relative_error": 1.2041153172735512e-14
+  },
+  {
+   "question": "U9-5",
+   "claim": "streaming EDC (block 65536) vs exactly rounded sum at n = 720000 of 1440000",
+   "closed_form": 7.815601703902688e-08,
+   "direct": 7.81560170390269e-08,
+   "abs_difference": 1.3234889800848443e-23,
+   "bound": 7.815601703902688e-20,
+   "pass": true,
+   "relative_error": 1.6933935866050666e-16
+  },
+  {
+   "question": "U9-5",
+   "claim": "streaming EDC (block 65536) vs exactly rounded sum at n = 1439990 of 1440000",
+   "closed_form": 1.4341603497857939e-22,
+   "direct": 1.4341603497857936e-22,
+   "abs_difference": 2.350988701644575e-38,
+   "bound": 1.4341603497857938e-34,
+   "pass": true,
+   "relative_error": 1.6392788309868687e-16
+  },
+  {
+   "question": "U10-1",
+   "claim": "Imhof equals the chi-square cdf when all weights are equal (20 dof)",
+   "closed_form": 0.798568895054464,
+   "direct": 0.7985688950229575,
+   "abs_difference": 3.150657512662747e-11,
+   "bound": 1e-08,
+   "pass": true
+  },
+  {
+   "question": "U10-1",
+   "claim": "Satterthwaite interval, PSD slope 1 to 4 over 20 bins: exact coverage (nominal 0.95)",
+   "pass": true,
+   "nu_satterthwaite": 35.31598513011153,
+   "nu_naive": 40.0,
+   "exact_coverage": 0.9507388931894507
+  },
+  {
+   "question": "U10-1",
+   "claim": "Satterthwaite interval, PSD slope 1 to 30 over 20 bins: exact coverage (nominal 0.95)",
+   "pass": true,
+   "nu_satterthwaite": 30.24766006792015,
+   "nu_naive": 40.0,
+   "exact_coverage": 0.9512691344515369
+  },
+  {
+   "question": "U10-2",
+   "claim": "periodic Hann periodogram correlation at lag 1",
+   "closed_form": 0.4444444444444444,
+   "direct": 0.4444444444444444,
+   "abs_difference": 0.0,
+   "bound": 1e-12,
+   "pass": true
+  },
+  {
+   "question": "U10-2",
+   "claim": "periodic Hann periodogram correlation at lag 2",
+   "closed_form": 0.027777777777777776,
+   "direct": 0.027777777777777766,
+   "abs_difference": 1.0408340855860843e-17,
+   "bound": 1e-12,
+   "pass": true
+  },
+  {
+   "question": "U10-2",
+   "claim": "periodic Hann periodogram correlation at lag 3",
+   "closed_form": 0.0,
+   "direct": 1.0485618586108284e-33,
+   "abs_difference": 1.0485618586108284e-33,
+   "bound": 1e-12,
+   "pass": true
+  },
+  {
+   "question": "U10-2",
+   "claim": "periodic Hann periodogram correlation at lag 4",
+   "closed_form": 0.0,
+   "direct": 4.761326806957332e-34,
+   "abs_difference": 4.761326806957332e-34,
+   "bound": 1e-12,
+   "pass": true
+  },
+  {
+   "question": "U10-3",
+   "claim": "E[1/S] for S ~ Gamma(8, 1) equals 1/(n-1)",
+   "closed_form": 0.14285714285714285,
+   "direct": 0.1428571428571428,
+   "abs_difference": 5.551115123125783e-17,
+   "bound": 1e-10,
+   "pass": true,
+   "kappa": 1.0690449676496976
+  },
+  {
+   "question": "U10-3",
+   "claim": "known coherence, n = 8: circle rho^2 = alpha^(-1/n) - 1 covers exactly 0.95",
+   "closed_form": 0.95,
+   "direct": 0.9499999999999997,
+   "abs_difference": 2.220446049250313e-16,
+   "bound": 1e-09,
+   "pass": true,
+   "radius_ratio_to_first_order": 1.1013476710563161
+  },
+  {
+   "question": "U10-3",
+   "claim": "F(2, 14) 95 % quantile closed form vs scipy",
+   "closed_form": 3.738891832440735,
+   "direct": 3.7388918324407365,
+   "abs_difference": 1.3322676295501878e-15,
+   "bound": 3.738891832440736e-09,
+   "pass": true
+  },
+  {
+   "question": "U10-3",
+   "claim": "E[1/S] for S ~ Gamma(32, 1) equals 1/(n-1)",
+   "closed_form": 0.03225806451612903,
+   "direct": 0.03225806451612771,
+   "abs_difference": 1.3183898417423734e-15,
+   "bound": 1e-10,
+   "pass": true,
+   "kappa": 1.016001016001524
+  },
+  {
+   "question": "U10-3",
+   "claim": "known coherence, n = 32: circle rho^2 = alpha^(-1/n) - 1 covers exactly 0.95",
+   "closed_form": 0.95,
+   "direct": 0.950000000000004,
+   "abs_difference": 3.9968028886505635e-15,
+   "bound": 1e-09,
+   "pass": true,
+   "radius_ratio_to_first_order": 1.0238670968182926
+  },
+  {
+   "question": "U10-3",
+   "claim": "F(2, 62) 95 % quantile closed form vs scipy",
+   "closed_form": 3.1452583770615,
+   "direct": 3.1452583770615004,
+   "abs_difference": 4.440892098500626e-16,
+   "bound": 3.1452583770615006e-09,
+   "pass": true
+  },
+  {
+   "question": "U10-3",
+   "claim": "V10-1's Monte Carlo spread ratios at g = 0.9 and 0.99 lie within 3 standard errors (14 400 values a cell) of sqrt(n/(n-1))",
+   "pass": true,
+   "kappa": {
+    "8": 1.0690449676496976,
+    "32": 1.016001016001524
+   },
+   "v10_1": {
+    "8": [
+     1.078,
+     1.074,
+     1.072,
+     1.064
+    ],
+    "32": [
+     1.025,
+     1.023,
+     1.014,
+     1.0
+    ]
+   },
+   "note": "g = 0.5 cells (1.045/1.145 at n = 8) include the non-linear magnitude/phase split the complex-error result does not address"
+  },
+  {
+   "question": "U7-3",
+   "claim": "rectangular r_w(D) = 1 - D/N at D/N = 16/4096",
+   "closed_form": 0.99609375,
+   "direct": 0.99609375,
+   "abs_difference": 0.0,
+   "bound": 1e-15,
+   "pass": true
+  },
+  {
+   "question": "U7-3",
+   "claim": "periodic Hann circular r_w(D) = 2/3 + cos(2 pi D/N)/3 at D = 16",
+   "closed_form": 0.999899606232068,
+   "direct": 0.9998996062320681,
+   "abs_difference": 1.1102230246251565e-16,
+   "bound": 1e-12,
+   "pass": true,
+   "hann_linear_coherence_bias_factor": 0.9997992225272975,
+   "rectangular_coherence_bias_factor": 0.9922027587890625
+  },
+  {
+   "question": "U7-3",
+   "claim": "rectangular r_w(D) = 1 - D/N at D/N = 64/4096",
+   "closed_form": 0.984375,
+   "direct": 0.984375,
+   "abs_difference": 0.0,
+   "bound": 1e-15,
+   "pass": true
+  },
+  {
+   "question": "U7-3",
+   "claim": "periodic Hann circular r_w(D) = 2/3 + cos(2 pi D/N)/3 at D = 64",
+   "closed_form": 0.9983949088907322,
+   "direct": 0.9983949088907323,
+   "abs_difference": 1.1102230246251565e-16,
+   "bound": 1e-12,
+   "pass": true,
+   "hann_linear_coherence_bias_factor": 0.9967923780043372,
+   "rectangular_coherence_bias_factor": 0.968994140625
+  },
+  {
+   "question": "U7-3",
+   "claim": "rectangular r_w(D) = 1 - D/N at D/N = 256/4096",
+   "closed_form": 0.9375,
+   "direct": 0.9375,
+   "abs_difference": 0.0,
+   "bound": 1e-15,
+   "pass": true
+  },
+  {
+   "question": "U7-3",
+   "claim": "periodic Hann circular r_w(D) = 2/3 + cos(2 pi D/N)/3 at D = 256",
+   "closed_form": 0.9746265108370955,
+   "direct": 0.9746265108370956,
+   "abs_difference": 1.1102230246251565e-16,
+   "bound": 1e-12,
+   "pass": true,
+   "hann_linear_coherence_bias_factor": 0.9498808576139569,
+   "rectangular_coherence_bias_factor": 0.87890625
+  }
+ ]
+}
