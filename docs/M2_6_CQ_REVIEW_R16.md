@@ -57,3 +57,17 @@ with no certification and no claim outside them. Is this sufficient for the refe
 (Recommendation: sufficient on the stated grids.)
 
 None of these questions blocks R-1's acceptance, which the owner has given within the restrictions above.
+
+## 3. Reviewer decisions (round 16 CP3 direction s3, `CP3_DECISIONS_R16.md` R3-Q1..R3-Q6)
+
+| Q | Decision | Recorded consequence |
+|---|---|---|
+| Q-1 | Calibrated arcsin interval accepted as a conservative reference | Observed coverage 0.9765–0.9805 at nominal 0.95 and width ×1.157 the delta interval stay documented. Nominal 95 % is not evidence of exact 95 % coverage. Recalibration for any production gate needs a separate reviewed proposal |
+| Q-2 | Certified-bound exactness class supported | Only where the proof covers the declared assumptions, numerical error is bounded and the `ConvergenceRecord` is kept; no certification outside the proven domain |
+| Q-3 | Certification restricted to the independent χ²_ν scale and isotropic block with known ν | Satterthwaite ν, residual-based scale and anisotropic blocks remain unsupported populations; no extrapolation |
+| Q-4 | Slope test diagnostic only | Never withholds or approves measurements; withholding use needs a preregistered conditional-coverage validation; the post-hoc 0.928 under-coverage finding is kept |
+| Q-5 | ν ≥ 4 is the reference-only validity floor under the stated model | ν ≥ 50 stays a provisional research note, neither derived nor binding; no production gate |
+| Q-6 | Convergence-record classification accepted within the tested grids | SciPy agreement (10⁻⁹ or better) is supporting validation, not proof or certification; no claim beyond the evaluated grids |
+
+These decisions authorise no further statistical experiment and no production gate change. R-1 remains a bounded
+reference-only library (OWNER-031 P4); it is not reopened.

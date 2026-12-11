@@ -144,4 +144,17 @@ Requirements R-PA-1 to R-PA-14 restate the direction's list against the rules ab
 | C | Owner counts (O-2), retire list, reclaim (O-5), cap and end-readers FIFO (O-6), with stage 4 | R-PA-7 to R-PA-12, 13 |
 | D | Lock off the audio path (stage 5) | all of the above natively on macOS ARM64 and Windows x64 |
 
-Decisions still open: the reviewer's selection (s4) and the cap option (s5, with the owner's P2 condition).
+Decisions still open at checkpoint 3: the reviewer's selection (s4) and the cap option (s5, with the owner's P2 condition).
+
+## 7. Reviewer decision (round 16 CP3 direction s4; `CP3_DECISIONS_R16.md` R3-PA, R3-CAP)
+
+- **Selected for staged implementation:** the end-of-block quiescence snapshot (s2–s3). Per-slot hazard pointers
+  (s4) are not pursued in parallel unless new evidence shows the selection cannot meet its guarantees.
+- O-2 as corrected by F-R16-4 stands: retirement starts only after the last message-thread owner has released the
+  version. Undo and redo ownership is kept.
+- Every architectural assumption is to be verified against actual product code before integration; the checks and
+  the cap scenarios are in `PR_AUD_001_STAGED_HANDOVER_R16.md`.
+- **Cap (engineering recommendation, owner to confirm before any dependent behaviour change):** option (a), a fixed
+  512 MB ceiling, additionally limited to one-eighth of physical memory; a ceiling, never a reservation or
+  preallocation. Notes are never silently discarded and live sample data is never freed to enforce it.
+- Implementation only through the product handover, stages A2–D. DSP-Lab stays read only against the product.

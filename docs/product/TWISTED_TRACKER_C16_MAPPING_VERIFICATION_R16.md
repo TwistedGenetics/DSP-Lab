@@ -79,3 +79,19 @@ not checked here (unknown).
 
 **No engine was left unmapped:** all six models, all four options, the limiter and the planned OctaMED model are
 covered by a row above, under P2, P3 or P4.
+
+## 5. Reviewer decision (round 16 CP3 direction s5; `CP3_DECISIONS_R16.md` R3-C16, R3-G1..G4, R3-MAP)
+
+The mapping is **closed** as an engineering classification within these rules. Production implementation and any
+expanded baseline acceptance stay separately governed; nothing here changes the product or a reference.
+
+| Gap | Decision | What DSP-Lab does |
+|---|---|---|
+| G-1 | The acceptance profile follows the selected engine. A500, A1200 and A4000 stay P2 with STEPPED or 8-BIT off. Neither configuration is auto-corrected | Documentation separates authentic hardware configurations (8-BIT and STEPPED on) from creative variations (either off) under the same P2 profile |
+| G-2 | The two existing GRIT renders are preserved | Supplementary coverage prepared as a separately versioned, separately reviewed specification (`TWISTED_TRACKER_G2_GRIT_COVERAGE_SPEC_R16.md`); the originals are never overwritten or regenerated |
+| G-3 | The 30 CLEAN renders stay immutable in the 152; CLEAN stays P4 | Any future approved CLEAN change needs a separately versioned reference revision with a documented intentional difference; references are never overwritten to make tests pass |
+| G-4 | LED filtering is an intentional option within the selected engine profile; on CLEAN it is P4 character; the Akai models keep the LED option inapplicable | none beyond recording |
+
+General mapping: Amiga models P2; 8CH GRIT a P2 processing option; S950 and S1000 P3; CLEAN P4; the safety limiter a
+P4 processing stage; a future OctaMED model a separate P2 reference; no engine is P1 unless explicitly declared and
+independently approved.
