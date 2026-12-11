@@ -80,3 +80,15 @@ version and the SHA-256 of every binary and player used are kept (plan s3).
 
 Source-level research continues (plan s4–s6 from published documentation only), with no hardware-equivalence claim
 and no change to the A500, A1200, A4000 or 8CH GRIT models.
+
+## 7. Round 17 check (direction s10, R4-UADE)
+
+- Requirements unchanged and confirmed: UADE 3.05, bencode-tools v1.0.1, libzakalwe v1.0.0 (s2: links, archive names,
+  SHA-256 with provenance; s4 licences; s5 build dependencies; s3 owner instructions).
+- **Alternative route (searched once, by web search; no blocked host retried):** upstream's download page points to
+  its GitLab repositories (`gitlab.com/uade-music-player/uade`, `gitlab.com/heikkiorsila/bencodetools`), which this
+  workspace refuses. No official GitHub mirror was found; a third-party GitHub fork of UADE exists but is not a
+  verified official source, so it is **not** used. No legitimate route exists inside the workspace allowlist today.
+- Owner D4 stands: attach the three archives (s3), or allow `zakalwe.fi` and `gitlab.com` for this workspace.
+  Source-level research continues without them; no hardware-equivalence claim; Amiga models, 8CH GRIT, PAL and NTSC
+  research configurations, both volume models and the separate OctaMED engine identity are preserved.

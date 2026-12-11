@@ -241,7 +241,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 122 (1446 test functions)
+## pytest modules: 123 (1448 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -325,6 +325,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/integration/test_compare_platforms_method_metadata.py` | 17 | M2.1 maintenance V-2 (review document 11 section 4.2, decision Q-2): the comparator cross-checks method |
 | `tests/integration/test_config_cli.py` | 5 | CLI behaviour of the versioned measurement configuration (LAB-M1-012). |
 | `tests/integration/test_dependency_locks.py` | 7 | LAB-M1-009 / LAB-M1-010: Python policy, hashed locks and pinned CI actions. |
+| `tests/integration/test_diagnostic_workflow_proposal_r17.py` | 2 | Proposed platform-diagnostic workflow (round 17 direction s11, R4-CI): input validation and static safety. |
 | `tests/integration/test_dsp_id_audit.py` | 3 | LAB-M1-007: every DSP-0xx claimed by a lab case or a measurement record exists in |
 | `tests/integration/test_exit_codes.py` | 6 | Non-zero failure status (M1 exit criterion) and verdict semantics. |
 | `tests/integration/test_io_and_signals.py` | 6 | File I/O normalisation and generator determinism. |

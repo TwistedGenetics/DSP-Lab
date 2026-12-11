@@ -1,0 +1,86 @@
+# PROPOSED, NOT ACTIVE (round 17 direction s11, R4-CI). Activation = adding this file as
+# .github/workflows/m1-diagnostic.yml after the reviewer has reviewed this diff (docs/ci/M1_DIAGNOSTIC_WORKFLOW_PROPOSAL_R17.md).
+#
+# Targeted platform diagnostic: one platform, a named selection of pytest node IDs, manual start only.
+# DIAGNOSTIC ONLY: a run never commits evidence, never feeds the cross-platform comparison, and never satisfies a
+# binding or cross-platform acceptance requirement (those come from m1-core binding runs only). m1-core is unchanged.
+# Inputs reach the job only through environment variables and are validated by scripts/review/diagnostic_inputs.py;
+# no input is ever expanded inside a shell command.
+name: m1-diagnostic
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: "One platform"
+        type: choice
+        options: [linux-x64, macos-arm64, windows-x64]
+        required: true
+      tests:
+        description: "Space-separated pytest node IDs under tests/ (at most 20), e.g. tests/analytic/test_x.py::test_y"
+        type: string
+        required: true
+      reason:
+        description: "Why this diagnostic is needed (recorded in the summary)"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: m1-diagnostic-${{ github.ref }}-${{ inputs.platform }}
+  cancel-in-progress: true
+
+jobs:
+  diagnostic:
+    name: "diagnostic only (not binding): ${{ inputs.platform }}"
+    runs-on: ${{ inputs.platform == 'macos-arm64' && 'macos-latest' || (inputs.platform == 'windows-x64' && 'windows-2022' || 'ubuntu-24.04') }}
+    timeout-minutes: 20
+    env:
+      DIAG_PLATFORM: ${{ inputs.platform }}
+      DIAG_TESTS: ${{ inputs.tests }}
+      DIAG_REASON: ${{ inputs.reason }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version-file: .python-version
+      - name: Validate inputs (refuses anything but known platforms and node IDs under tests/)
+        shell: bash
+        run: python scripts/review/diagnostic_inputs.py --out selection.txt
+      - name: Fresh install from hashed locks (macOS / Linux)
+        if: runner.os != 'Windows'
+        run: PYTHON="$(command -v python)" scripts/bootstrap.sh
+      - name: Fresh install from hashed locks (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\scripts\bootstrap.ps1 -Python python
+      - name: Run the selection (arguments read from the validated file by Python, no shell expansion)
+        shell: bash
+        run: |
+          PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
+          "$PY" -c "import sys, pytest; sys.exit(pytest.main(['-q', '-rs', '-p', 'no:cacheprovider', *open('selection.txt', encoding='utf-8').read().split()]))" 2>&1 | tee diagnostic.log
+          exit "${PIPESTATUS[0]}"
+      - name: Summary (diagnostic status)
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## DIAGNOSTIC ONLY: not binding, not evidence, not cross-platform acceptance"
+            echo "Platform: \`$DIAG_PLATFORM\`. Selection:"; echo '```'; cat selection.txt 2>/dev/null; echo '```'
+            echo "Reason (as given):"; echo '```'; printf '%s\n' "$DIAG_REASON"; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload log (diagnostic, 7 days)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: diagnostic-${{ inputs.platform }}-${{ github.run_id }}
+          path: |
+            diagnostic.log
+            selection.txt
+          retention-days: 7
+          if-no-files-found: ignore
