@@ -176,3 +176,31 @@ selection: rules O-1 to O-7, requirements R-PA-1 to R-PA-14 with a test each, an
 - **Behaviour for the owner:** notes sounding during a tempo change keep their old stretch until they end (R-PA-14).
 - **Nothing is requested before the reviewer selects the mechanism.** Stage A2 (the other sample-replacing paths out
   of the lock) can be scheduled on its own, like step A.
+
+## 9. Part 5 (round 16 CP3 direction): what changed since part 4
+
+Read only, from `b3.1/checkpoint-7` at `1a391ea` (application source = Test Build 3's `411fc73` = `b93777f`). Nothing
+here asks for a build; experimental work goes into the next scheduled build only. Product repository untouched.
+
+- **PR-AUD-001 selected by the reviewer** (end-of-block quiescence snapshot; hazard pointers not pursued). Staged
+  handover: `PR_AUD_001_STAGED_HANDOVER_R16.md`. New since part 4:
+  - **F-R16-10:** the message thread starts, moves and ends player slots under the lock (`jamNoteOn`, `stop()` with
+    the STOP study, `jamAllOff`, `playSong`, `playBlock`; 166 player sites by the product's own lock tool). Rule
+    **O-4a** for stages B–C; **R-PA-15** (every player-driving site a command executed at block start) is a
+    precondition of stage D; R-PA-16, R-PA-17 add their tests.
+  - The verified sample-replacing path inventory for stage A2 (s2 there), including the in-place edits.
+  - Cap scenarios; **two owner decisions** with P2: confirm min(512 MB, ⅛ RAM), and the overflow behaviour (visible
+    early end over the release, recommended, or wait). No behaviour that depends on the cap before the owner decides.
+- **Test Build 3 support** (`TWISTED_TRACKER_TB3_SUPPORT_R16.md`):
+  - Offline STOP with reverb and delay: the returns keep ringing after STOP; the 2 / 3 ms STOP release changes only
+    the first 5 ms; heritage bit-identical. For the product's next STOP study: with the 2 ms release the dry output
+    keeps a residue of about −144 dBFS RMS instead of exact zero (3 ms: exact zero); cause unknown, inaudible.
+  - **Request (new):** commit Test Build 3's profile output (the `engine-tests-macos` / `-windows` artifacts of run
+    48665048347) under `evidence/beta3_1_tb3_2026-12-10/native/`, as was done for Test Build 2. DSP-Lab's workspace
+    cannot reach the artifact storage host.
+  - PF-007 code 42: the path table (s3 there) for when PF-007 is implemented; SAVE MOD today drops every command
+    above 15 with one warning, so P2's "keep imported E3 / EF" needs an explicit mapping of code 42.
+  - Browser preview buffers: BR-1…BR-8 (s4 there). BR-1 (call `reclaimPreviewBuffers()` from the editor timer) is
+    the only behaviour change, and only while the audition study is on.
+  - Native performance: the measurement specification (s5 there) for the next scheduled native build.
+- **Unchanged:** R-PA-1…14, stages A–D, P-1…P-5, the C14 and C15 positions, every restriction of parts 1–4.
