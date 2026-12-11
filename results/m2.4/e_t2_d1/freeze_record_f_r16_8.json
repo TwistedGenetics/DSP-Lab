@@ -1,0 +1,61 @@
+{
+ "configuration": "8.0.0",
+ "environment_at_freeze": {
+  "implementation": "CPython",
+  "numpy": "2.5.3",
+  "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "scipy": "1.18.1"
+ },
+ "experiment": "E-T2, package P2 (exploratory; never evidence for AC-RS-7)",
+ "freeze_commit": "4d63efd04d6601f4626d11d449830a3c896949cd",
+ "note": "commit this record; --run refuses any file whose hash differs from it",
+ "registration_sections_1_12_sha256_lf": "d3f4e5802c202c095fc34a151be31a3140f8fe7c37d09f10828f205b58daa158",
+ "retired_roots": [
+  583969405450107196,
+  1733417345344713010
+ ],
+ "revision_d1_sections_1_6_sha256_lf": "3a5c858e8981a8344274430e74c8400f1e64c10092a7972e8200933297c16989",
+ "revision_p2_sections_1_9_sha256_lf": "afe65c2a5f291160db8049cb3a3cd340c9417fd9b3366d15e7f7fb290133a9ff",
+ "sources_sha256_lf": {
+  "docs/M2_4_PREREGISTRATION.md": "7fd307d5b43a435b2a78e4dad23211f6ea4629405fb0ee87703ed7f828737d4a",
+  "scripts/m2_4/binding_evaluation.py": "16e09b03e7e435cd132e8a5f49519e28249feba32f785f25f5eea0cab04c55f7",
+  "scripts/m2_4/e_t2_p2.py": "18494888fc8d0d6b1bc13c30a9be3bbbd089f08b455e92e160cb60f02866f803",
+  "src/dsp_lab/__init__.py": "3a294686526fa6fb1101454b99e743921f9a7dfc51cc6e4056486ac1eff1200b",
+  "src/dsp_lab/analysis/__init__.py": "9693c123079a4d7560f6fe962bce1b587cfa08790012498e208eaeb6e16ab446",
+  "src/dsp_lab/analysis/folding.py": "16a1b976469aec06f84841207a578204f0755c98cb871466e0780e81a018c680",
+  "src/dsp_lab/analysis/lines.py": "a5c44ae8a69b8dca4d2d15fb3f8ff47e86f5d02f51185a7d2eb517907bf0baa6",
+  "src/dsp_lab/analysis/resampling.py": "023f7c6ec8271847eb50abc25c5607b23b6c668d805a56deac6f944913134ea0",
+  "src/dsp_lab/analysis/resampling_trust.py": "159db3f00a84e6b166272d638d647ab5b06aa4974a28866ac54b7cc05556544b",
+  "src/dsp_lab/analysis/transfer.py": "42dae2c970a77aab9ad9a3f7768bb6b7cbbcae017bf2ce47c0a4dfcbc8c64c2f",
+  "src/dsp_lab/analysis/validation.py": "fd65bca74a9b37365396a080075c3436903197b5fe20e86c06b185a2c7e56a25",
+  "src/dsp_lab/config.py": "59bd201aff81fd455b04048beb57883fb52e70e2df0562cace0132c9bf94813f",
+  "src/dsp_lab/configs/approvals.json": "2a50128a0bd15fefecbd5aa7d8c901210d004cfe69894f676f160663d1f15ae8",
+  "src/dsp_lab/configs/index.json": "2b49e339c73541958396dcfbaf5b5ad4101b07dfb9de1577e93228dee9234a5f",
+  "src/dsp_lab/configs/measurement-config-8.0.0.json": "ae91bdcadba8c027ef7d57f1d62ed79e5cdcb69beeb083fab0a309c949ef03ff",
+  "src/dsp_lab/errors.py": "8175ed46200b82e06ae78381e12789b4b20e0d4a6bdd0e780597ef647357bb42",
+  "src/dsp_lab/reference/__init__.py": "e22158ceb544af09ccc647e5ef414fb6205772362fc4df70179f2859a0bdf95b",
+  "src/dsp_lab/reference/convergence.py": "66f5db97bc357be253f1bd01838a336f306f287b7307acbdb7a0cf89f57bea32",
+  "src/dsp_lab/reference/folding.py": "ae377a650141189f09f4f52f32036c03b5218d8c6b0a02fc36ffaa262db06443",
+  "src/dsp_lab/reference/kernels.py": "f21a790a5bf5afefe35230bec2c211c5ce3f9d384d3c9c8f70779adfa993cb19",
+  "src/dsp_lab/reference/multirate.py": "70439f9f9f7fc42b1e4098ead44ea8ad36699dae5807730b07c0da46b9f70f0f",
+  "src/dsp_lab/signals/__init__.py": "829228de1834da855928de109538f2dc0957ecb1f391b1e67954d27dd3204ef0",
+  "src/dsp_lab/signals/resamplers.py": "287f108de0cbfde4f402670839627ffe9a1de23cc03d77cb7bdcc4f1bbecf825"
+ },
+ "stage_roots": {
+  "1": 909210084152639390,
+  "2": 6826032830462266669
+ },
+ "supersedes": [
+  {
+   "freeze_record": "results/m2.4/e_t2/freeze_record.json",
+   "reason": "deviation D-1 (registered stage-1 streams drawn by a test mutant; output deleted unread); roots retired by reviewer direction R-D1",
+   "sha256_lf": "49b52d08d827dc98ff214cd85eee472352433c41aa421795a1d6be63f4f367d6"
+  },
+  {
+   "freeze_record": "results/m2.4/e_t2_d1/freeze_record.json",
+   "reason": "F-R16-8 option B (round 17 direction s2): the manifest did not cover seven imported files and two configuration files read at load; roots, labels and design unchanged",
+   "sha256_lf": "c530bc23fd46976e6ce3abfa7e2ec5902a13551de61876d730506cde10cc5de5"
+  }
+ ]
+}
