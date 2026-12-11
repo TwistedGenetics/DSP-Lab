@@ -241,7 +241,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 117 (1437 test functions)
+## pytest modules: 118 (1440 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -292,6 +292,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/analytic/test_product_pb008_r15_tools.py` | 13 | PB-008 round-15 study tools (scripts/product/twisted_tracker/pb008_r15_slices.py, browser_r15_model.py, |
 | `tests/analytic/test_product_pb008_r16_release_preservation.py` | 8 | PB-008 round 16 (ROUND_16.md s5, TASK.md s3; decision sheet C14): the fixed release candidates against the s5 |
 | `tests/analytic/test_product_pb008_r16_song_replacement.py` | 5 | PB-008 round 16 (TASK.md s4): project replacement while release tails sound, through the product engine. |
+| `tests/analytic/test_product_pb008_r16_stop_effects.py` | 3 | PB-008 round 16 CP3 (R3-TB3, ROUND_16.md s10): the analysis of the offline STOP-with-effects study |
 | `tests/analytic/test_product_pb008_tools.py` | 6 | PB-008 round-12 study tools (scripts/product/twisted_tracker): the facts the measurements rest on. |
 | `tests/analytic/test_reference_distributions.py` | 19 | Tests of ``dsp_lab.reference.distributions`` (M2.6 round 6; gap G1 and recommendation R-1 of |
 | `tests/analytic/test_reference_estimators.py` | 37 | Tests of the independent line-estimator reference ``dsp_lab.reference.estimators`` (owner: M2.6; decision CQ-2, |

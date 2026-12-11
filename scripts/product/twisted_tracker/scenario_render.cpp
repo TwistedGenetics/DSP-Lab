@@ -37,6 +37,9 @@
 //   TT_STATS=1          the "<name>.stats" file with a stereo WAV too (it was written only with TT_RAW)
 //   i:<sample>:<slot>:<k>:<mode>  (C14) mode 0 as before; 1 empty data; 2 only k's first 64 frames; 3 k's data in stereo.
 //   TT_DROPOF=1         after an i event, Player::dropTailsOf (slot) (c14_droptailsof_candidate.diff) where the product has it
+// Round 16 CP3 (R3-TB3, STOP with effects): TT_SENDS="<track>:<send A>:<send B>[,...]" sets track strips' post-fader
+//   sends (0..1) to the product's ready-made returns (A = reverb, B = delay, MixerSettings::initReturns) before the song
+//   is handed to the player; tracks are 0-based. Nothing else in the mixer is changed.
 #include "engine/Player.h"
 #include "engine/BuiltinSynths.h"
 #include "engine/Song.h"
@@ -234,6 +237,14 @@ int main (int argc, char** argv)
         std::unique_ptr<Song> nextSong;   // (event n: the song that replaces this one)
         p.synths().factory = [] (int, const Instrument& i2, double r) { return createBuiltinSynth (i2, r); };
         p.synths().syncNow (s, sr); p.synths().prepare (sr, MixerEngine::kMaxBlock);
+        if (const char* se = std::getenv ("TT_SENDS"))
+            for (const char* q = se; *q != 0;)
+            {
+                int t = -1, used = 0; float a = 0, b = 0;
+                if (std::sscanf (q, "%d:%f:%f%n", &t, &a, &b, &used) < 3 || used <= 0) { std::fprintf (stderr, "TT_SENDS: bad entry\n"); return 2; }
+                if (t >= 0 && t < kMixTracks) { s.mixer.ch[t].send[0] = a; s.mixer.ch[t].send[1] = b; }
+                q += used; if (*q == ',') ++q;
+            }
         p.setSong (&s); p.mixer().syncEffectsNow (s.mixer);
         const int n = (int) (seconds * sr); std::vector<float> L ((size_t) n), R ((size_t) n);
         if (plays) p.playSong();
