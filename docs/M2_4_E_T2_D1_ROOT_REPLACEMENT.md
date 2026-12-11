@@ -116,3 +116,32 @@ given only after the reviewer has verified this record (OWNER-031 P5a).
 | M8 suite guard not installed (`tests/conftest.py`) | M24-ET2D1-03, 04, 07 (they check the guard before touching a protected root) |
 
 - **E-T2 has not been run.** No replacement or retired root has drawn a number.
+
+### 7.4 Implementer-side independent verification for the reviewer (round 16 CP3 direction s2, R3-ET2)
+
+Evidence for the reviewer's verification; **not** the reviewer's verification, not an authorisation, and E-T2 was
+not run. `scripts/m2_4/e_t2_d1_verify_freeze.py` re-implements the hashing, section slicing and root rule from their
+documented definitions and reads git directly; it imports neither the harness nor the E-T2 script (except V2c, in a
+guarded child process). Record: `results/m2.4/e_t2_d1_verification/verification_r16_cp3.json` (Linux, CPython
+3.13.18, NumPy 2.5.3; history fetched to depth 200, which reaches `edd7688`).
+
+| Direction item | Checks | Result |
+|---|---|---|
+| Raw freeze-record hash, LF normalisation | V1a–e: LF SHA-256 = `c530bc23…cde5` (the file has no CR, so raw = LF); committed once, never modified; names `67b8591`, an ancestor of HEAD | verified |
+| Every frozen source hash against the execution tree | V2a: all 14 identical at `67b8591`, HEAD and the working tree; V2b: the list is exactly the harness's `SOURCES` plus the script; V2d: registration s1–12, P2 s1–9, D-1 s1–6 match | verified at HEAD; to re-run at the execution commit |
+| Coverage of what the run executes | **V2c fails (finding F-R16-8, below)**; V2f: every loaded but unfrozen file is byte-identical at `edd7688`, `67b8591` and HEAD | gap, mitigated only procedurally |
+| Deterministic derivation of both roots | V3a–e: SHA-256(label)[:16 hex] mod 2⁶³ reproduces 909210084152639390 and 6826032830462266669 from the s4 labels; the script's labels equal the document's; the retired roots derive from the round-13 labels; neither root occurs in `10ba87d`'s tree or among the harness's roots; no collision suffix | verified |
+| Labels committed before computation | V4a–c: `10ba87d` (labels, no root anywhere in its tree) → `917cd0e` (roots) → `67b8591` (freeze), each an ancestor of the next | verified (git ancestry) |
+| No replacement root drawn | V5a–c: only the freeze record has ever been committed under `results/m2.4/e_t2_d1/`; no workflow invokes the script; no owner decision names the hash. Runtime: the 17 E-T2 tests ran with an **outer guard** (`scripts/m2_4/outer_stream_guard.py`, own root list, layered beneath the suite guard; canary control logged 3 of 3 attempts): 17 passed, 0 guard events | verified for repository records and this run; a draw outside the repository's records cannot be excluded by inspection |
+| Three stream-protection layers | V6a–c (static) and the guarded run above | verified |
+| No statistical change | V7a–b: registration and P2 hashes identical in both records; only the script's source hash differs. V7c–d (AST, `edd7688` vs `67b8591`): every changed top-level name is a D-1 item (roots, labels, retired set, protection, authorisation, output path, `import os`); sizes, α, bands, caps, `NEAR`, capture statistics and all decision functions unchanged | verified |
+
+**F-R16-8 (verified; pre-existing, not introduced by D-1).** Importing the E-T2 script loads three repository modules
+that are not in the frozen source set: `src/dsp_lab/analysis/validation.py`, `src/dsp_lab/config.py`,
+`src/dsp_lab/errors.py` (plus four package `__init__.py` files). The frozen sources contain no deferred import of
+repository code, so this is the complete set. An edit to any of them before the run would not be refused by the
+freeze check. All seven are unchanged since before the CP1 freeze (V2f). Nothing frozen was changed in response.
+Options for the reviewer: **(a)** keep this freeze and require V2f to pass at the execution commit (a manual step);
+**(b)** add the seven files to `EXTRA_SOURCES` and re-freeze: a new freeze hash and a new verification, with roots,
+labels and design unchanged, after which the script itself refuses any edit. Engineering recommendation: (b), because
+it makes the protection mechanical; it needs the reviewer's agreement first because it changes frozen material.
