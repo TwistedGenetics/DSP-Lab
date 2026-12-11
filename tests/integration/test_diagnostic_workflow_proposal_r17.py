@@ -13,7 +13,6 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[2]
-yaml = pytest.importorskip("yaml")
 _spec = importlib.util.spec_from_file_location("diagnostic_inputs", REPO / "scripts/review/diagnostic_inputs.py")
 D = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(D)
@@ -38,21 +37,29 @@ def test_ci_diag_r17_01_inputs_are_validated_and_hostile_values_refused():
 
 
 def test_ci_diag_r17_02_workflow_is_manual_read_only_diagnostic_and_never_expands_inputs_in_shell():
-    """CI-DIAG-R17-02. PASS iff the proposal is not active (not under .github/workflows), parses, triggers only on
-    workflow_dispatch with a choice platform, has read-only permissions and no evidence or comparison job, never
-    writes `${{ inputs.` or `${{ github.event.inputs.` inside a `run:` block, pins every action to a full SHA used by
-    m1-core, and m1-core itself has no diagnostic input (existing behaviour unchanged)."""
+    """CI-DIAG-R17-02. Text checks (no YAML parser: PyYAML is not a pinned dependency). PASS iff the proposal is not
+    active (not under .github/workflows); its only trigger is workflow_dispatch with a choice platform of the three;
+    permissions are exactly contents: read with no write anywhere; it has one job and no evidence or comparison job;
+    every `${{ ... inputs. ... }}` expression sits on an allow-listed non-shell line (name, runs-on, concurrency group,
+    the three DIAG_* environment entries, the artifact name), so none is expanded inside a `run:` script; every action
+    is pinned to a full SHA that m1-core already uses; and m1-core has no diagnostic input (behaviour unchanged)."""
     assert not (REPO / ".github/workflows/m1-diagnostic.yml").exists()
-    wf = yaml.safe_load(PROPOSAL.read_text(encoding="utf-8"))
-    assert set(wf[True]) == {"workflow_dispatch"}
-    assert wf[True]["workflow_dispatch"]["inputs"]["platform"]["options"] == list(D.PLATFORMS)
-    assert wf["permissions"] == {"contents": "read"}
-    assert list(wf["jobs"]) == ["diagnostic"]
-    steps = wf["jobs"]["diagnostic"]["steps"]
-    for st in steps:
-        run = st.get("run", "")
-        assert not re.search(r"\$\{\{[^}]*inputs\.", run), st.get("name")
-    uses = [st["uses"] for st in steps if "uses" in st]
+    text = PROPOSAL.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    top = [ln for ln in lines if re.match(r"^[A-Za-z]", ln)]
+    assert top == ["name: m1-diagnostic", "on:", "permissions:", "concurrency:", "jobs:"]
+    on_block = text[text.index("\non:\n"):text.index("\npermissions:\n")]
+    assert re.findall(r"^  ([a-z_]+):", on_block, re.M) == ["workflow_dispatch"]
+    assert "options: [linux-x64, macos-arm64, windows-x64]" in on_block and list(D.PLATFORMS) == [
+        "linux-x64", "macos-arm64", "windows-x64"]
+    assert "permissions:\n  contents: read\n" in text and "write" not in text.replace("write_text", "")
+    jobs_block = text[text.index("\njobs:\n"):]
+    assert re.findall(r"^  ([A-Za-z_-]+):$", jobs_block, re.M) == ["diagnostic"]
+    allowed = ("name:", "runs-on:", "group:", "DIAG_PLATFORM:", "DIAG_TESTS:", "DIAG_REASON:")
+    for ln in lines:
+        if re.search(r"\$\{\{[^}]*inputs\.", ln):
+            assert ln.strip().startswith(allowed), ln
     core = (REPO / ".github/workflows/m1-ci.yml").read_text(encoding="utf-8")
+    uses = re.findall(r"uses: ([\w./-]+@[0-9a-f]+)", text)
     assert uses and all(re.fullmatch(r"[\w./-]+@[0-9a-f]{40}", u) and u in core for u in uses)
     assert "diagnostic" not in core.lower()
