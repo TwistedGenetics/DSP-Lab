@@ -1,0 +1,100 @@
+{
+ "probe": "G-2 preliminary: 8CH GRIT on vs off, offline driver at the TB3 source, 48 kHz, one 261.63 Hz sine at 0.6 FS, 8-BIT on, STEPPED default, stereo separation 0, left channel",
+ "grit_on_vs_off": {
+  "A500 LED off single": {
+   "max_abs_diff": 0.006136417388916016,
+   "level_change_db": 0.006575873074113032,
+   "identical": false
+  },
+  "A500 LED off paired_1+5": {
+   "max_abs_diff": 0.006903409957885742,
+   "level_change_db": 0.003076982367967356,
+   "identical": false
+  },
+  "A500 LED off unpaired_1+2": {
+   "max_abs_diff": 0.012272834777832031,
+   "level_change_db": 0.006575873074113032,
+   "identical": false
+  },
+  "A500 LED on single": {
+   "max_abs_diff": 0.004171311855316162,
+   "level_change_db": 0.006411417107720835,
+   "identical": false
+  },
+  "A500 LED on paired_1+5": {
+   "max_abs_diff": 0.00597265362739563,
+   "level_change_db": 0.003024966022916514,
+   "identical": false
+  },
+  "A500 LED on unpaired_1+2": {
+   "max_abs_diff": 0.008342623710632324,
+   "level_change_db": 0.006411417107720835,
+   "identical": false
+  },
+  "A1200 LED off single": {
+   "max_abs_diff": 0.007511019706726074,
+   "level_change_db": 0.00736119690680245,
+   "identical": false
+  },
+  "A1200 LED off paired_1+5": {
+   "max_abs_diff": 0.007978647947311401,
+   "level_change_db": 0.003279968658786008,
+   "identical": false
+  },
+  "A1200 LED off unpaired_1+2": {
+   "max_abs_diff": 0.015022039413452148,
+   "level_change_db": 0.00736119690680245,
+   "identical": false
+  },
+  "A1200 LED on single": {
+   "max_abs_diff": 0.004625290632247925,
+   "level_change_db": 0.006441327513787922,
+   "identical": false
+  },
+  "A1200 LED on paired_1+5": {
+   "max_abs_diff": 0.006378829479217529,
+   "level_change_db": 0.003035626604614084,
+   "identical": false
+  },
+  "A1200 LED on unpaired_1+2": {
+   "max_abs_diff": 0.00925058126449585,
+   "level_change_db": 0.006441327513787922,
+   "identical": false
+  },
+  "A4000 LED off single": {
+   "max_abs_diff": 0.006400167942047119,
+   "level_change_db": 0.006611869338700503,
+   "identical": false
+  },
+  "A4000 LED off paired_1+5": {
+   "max_abs_diff": 0.007019609212875366,
+   "level_change_db": 0.0030875984528671674,
+   "identical": false
+  },
+  "A4000 LED off unpaired_1+2": {
+   "max_abs_diff": 0.012800335884094238,
+   "level_change_db": 0.006611869338700503,
+   "identical": false
+  },
+  "A4000 LED on single": {
+   "max_abs_diff": 0.00424802303314209,
+   "level_change_db": 0.006414445733645935,
+   "identical": false
+  },
+  "A4000 LED on paired_1+5": {
+   "max_abs_diff": 0.006025165319442749,
+   "level_change_db": 0.0030258630492545307,
+   "identical": false
+  },
+  "A4000 LED on unpaired_1+2": {
+   "max_abs_diff": 0.00849604606628418,
+   "level_change_db": 0.006414445733645935,
+   "identical": false
+  }
+ },
+ "led_e00_vs_e01_max_abs_diff": {
+  "A500": 0.03484149090945721,
+  "A1200": 0.035703119821846485,
+  "A4000": 0.034850018098950386
+ }
+}

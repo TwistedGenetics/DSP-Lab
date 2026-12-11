@@ -169,3 +169,35 @@ justified this round.
 - **Recommendation:** approve, after the reviewer has approved the complete mapping (C16 asks for it).
 - **If you defer:** the profiles stay proposed. Heritage protection applies anyway, under the policy.
 - **Blocked?** No.
+
+---
+
+## After checkpoint 3 (11 December 2026): what is still yours (ROUND_16.md s21; CP3 direction)
+
+P1–P8 above were answered by OWNER-031 (10 December). Test Build 2 has shipped; future experimental work goes into the
+next authorised build. Nothing below is urgent, and none of it blocks the rest of DSP-Lab.
+
+### A. Listening (unchanged; one session)
+
+L1 release length (retrigger, note-off, STOP), L2 slice points (flams and refined positions), L3 end-of-sample guard,
+L4 browser audition release, L5 OctaMED character and volume behaviour. All existing listening files and links stay
+as they are; new files only for new comparisons.
+
+### B. Your approvals
+
+| # | Decision | When | Engineering recommendation |
+|---|---|---|---|
+| D1 | **E-T2 run:** name the exact freeze hash in a new owner decision | only after ChatGPT finishes verifying the freeze (DSP-Lab's evidence is ready; one gap, F-R16-8, is ChatGPT's call first) | — (yours, after the reviewer) |
+| D2 | **Instrument-replacement memory cap:** confirm "512 MB, or one-eighth of the computer's memory if that is less" | before the product builds anything that depends on it | confirm (reviewer's recommendation) |
+| D3 | **What happens when that cap is full:** old notes fade out quickly over the click-free release (you'd see a message), or the edit waits until they finish | with D2 | fade out with a message |
+| D4 | **UADE (OctaMED reference): three files to download, not two** (`OCTAMED_UADE_DEPENDENCY_MANIFEST_R16.md` s3 has the links), or allow `zakalwe.fi` and `gitlab.com` for this workspace in claude.ai's capability settings | when convenient | either works; attaching is quickest |
+| D5 | **i9 scaling run** (P5b): permission when the PC is idle | when convenient | unchanged |
+| D6 | **One full three-platform CI run** to close round 16 (new tests this round; about 35 minutes per platform; estimate at checkpoint 3's rates about $0.5 gross) | at closure | approve one consolidated run |
+| D7 | `m2.2-baseline` tag | optional | unchanged |
+| D8 | **New GRIT reference set** (SUP-GRIT-R1, 226 renders, made by the product) | after ChatGPT reviews the specification | — |
+
+### C. Not yours (ChatGPT decides; listed so nobody asks you)
+
+F-R16-8 (re-freeze E-T2 or check by hand), F-R16-10 and rule O-4a, the TB3 support findings, the M2.7–M2.10 contracts,
+the SUP-GRIT-R1 size, whether the i9 package's CPU limit (low priority + worker cap) is enough, the CI diagnostic
+option.
