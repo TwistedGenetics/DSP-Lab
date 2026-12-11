@@ -241,7 +241,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 121 (1445 test functions)
+## pytest modules: 122 (1446 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -341,6 +341,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/integration/test_m2_3_conditional_claim_census.py` | 6 | Read-only review helper scripts/review/m2_3_conditional_claim_census.py (round 12): its counting rules, on one real |
 | `tests/integration/test_m2_5_scaling_safeguards.py` | 6 | M2.5 scaling package safeguards (round 16 CP2 direction s5, R-I9; docs/M2_5_SCALING_PACKAGE_R16.md): SCL-01..05. |
 | `tests/integration/test_measurement_gate.py` | 9 | Enforceable limitation handling at the orchestration layer (review document 13 section 6). |
+| `tests/integration/test_product_validation_manifest_r17.py` | 1 | Shared product validation manifest, candidate schema tg.product-validation/0 (round 17 direction s14, R4-INT). |
 | `tests/integration/test_production_guard.py` | 14 | Music Production Mode guard (checkpoint 17 section 7, checkpoint 18 section 8; mandatory on the MacBook): |
 | `tests/integration/test_production_guard_state_race.py` | 1 | Regression test: the production guard's state file must survive concurrent writers. |
 | `tests/integration/test_report_schema3_implementation.py` | 6 | Report schema 3: controlled implementation and compatibility tests, INACTIVE (checkpoint 18 section 3): |

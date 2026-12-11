@@ -1,0 +1,109 @@
+{
+ "schema_version": "tg.product-validation/0",
+ "product": {
+  "name": "Twisted Tracker (Paula's Revenge)",
+  "repository": "TwistedGenetics/Paula-s-Revenge",
+  "platform_class": "desktop-app",
+  "release_schedule": "independent"
+ },
+ "build": {
+  "source_commit": "411fc73",
+  "label": "Test Build 3",
+  "dsp_lab_commit": "dbc5004"
+ },
+ "engines": [
+  {
+   "engine": "A1200",
+   "profile": "P2",
+   "heritage": true,
+   "intentional_characteristics": [
+    "Paula 8-bit quantisation when 8-BIT is on",
+    "authentic aliasing",
+    "LED filter option"
+   ],
+   "options": [
+    "8-BIT",
+    "STEPPED",
+    "LED"
+   ]
+  },
+  {
+   "engine": "S950",
+   "profile": "P3",
+   "heritage": true,
+   "intentional_characteristics": [
+    "Akai sampler inconsistencies",
+    "LED option does not apply"
+   ]
+  },
+  {
+   "engine": "CLEAN",
+   "profile": "P4",
+   "heritage": false,
+   "intentional_characteristics": [
+    "LED filtering as character"
+   ]
+  }
+ ],
+ "stimuli": [
+  {
+   "id": "heritage-152",
+   "kind": "reference-render",
+   "collection": "original 152"
+  }
+ ],
+ "regression": {
+  "reference_collections": [
+   {
+    "name": "original heritage renders",
+    "version": "1",
+    "count": 152,
+    "immutable": true,
+    "passed": 152
+   }
+  ],
+  "tests": [
+   "heritage.baseline",
+   "PB008-SFX-01..03"
+  ]
+ },
+ "uncertainty": {
+  "status": "not_estimated"
+ },
+ "native_performance": {
+  "state": "not_measured",
+  "platforms": [
+   "macos-arm64",
+   "windows-x64"
+  ],
+  "label": "unknown"
+ },
+ "evidence": [
+  {
+   "path": "results/round16_closure/ci_48771203772_summary.json",
+   "sha256": "27dfd3aa86d3fbb6048a862fd6a7a6c2c928562a8f76f4372fb1ca06d1cd7105",
+   "label": "verified"
+  }
+ ],
+ "limitations": [
+  "LIM-122: native profile output not reachable from DSP-Lab",
+  "LIM-123"
+ ],
+ "decisions": {
+  "engineering_recommendation": {
+   "state": "given",
+   "by": "DSP-Lab",
+   "reference": "TB3 support s2"
+  },
+  "verified_acceptance": {
+   "state": "pending",
+   "by": "independent reviewer"
+  },
+  "owner_authorisation": {
+   "state": "none"
+  },
+  "release_approval": {
+   "state": "none"
+  }
+ }
+}

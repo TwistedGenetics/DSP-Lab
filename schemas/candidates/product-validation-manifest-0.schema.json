@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TwistedGenetics/DSP-Lab/schemas/candidates/product-validation-manifest-0.schema.json",
+  "title": "Twisted Genetics product validation manifest (tg.product-validation/0, candidate)",
+  "description": "Candidate for review (round 17 direction s14, R4-INT). One manifest per product build validated by DSP-Lab. Records identity, versions, per-engine acceptance profiles, stimuli, declared intentional characteristics, regression, uncertainty, native performance, evidence and the four separate decision states. Not a production contract; no product is required to adopt it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "product", "build", "engines", "stimuli", "regression", "evidence", "decisions"],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+    "profile": {"enum": ["P1", "P2", "P3", "P4"]},
+    "label": {"enum": ["verified", "inferred", "unknown"]},
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": {"enum": ["none", "pending", "given", "refused"]},
+        "by": {"type": "string"},
+        "reference": {"type": "string"},
+        "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {"const": "tg.product-validation/0"},
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "repository", "platform_class"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "repository": {"type": "string", "pattern": "^TwistedGenetics/[A-Za-z0-9._-]+$"},
+        "platform_class": {"enum": ["desktop-app", "plugin", "standalone-device", "firmware", "web"]},
+        "release_schedule": {"const": "independent"}
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_commit", "label"],
+      "properties": {
+        "source_commit": {"$ref": "#/$defs/commit"},
+        "label": {"type": "string"},
+        "shared_engines": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["name", "version"],
+            "properties": {"name": {"type": "string"}, "version": {"type": "string"},
+                           "source_commit": {"$ref": "#/$defs/commit"}}
+          }
+        },
+        "dsp_lab_commit": {"$ref": "#/$defs/commit"}
+      }
+    },
+    "engines": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["engine", "profile", "intentional_characteristics"],
+        "properties": {
+          "engine": {"type": "string"},
+          "profile": {"$ref": "#/$defs/profile"},
+          "heritage": {"type": "boolean"},
+          "intentional_characteristics": {
+            "type": "array",
+            "description": "Declared character that is measured and characterised, never corrected (heritage policy).",
+            "items": {"type": "string"}
+          },
+          "options": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "stimuli": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "kind"],
+        "properties": {"id": {"type": "string"}, "kind": {"enum": ["closed-form", "reference-render", "capture"]},
+                       "sha256": {"$ref": "#/$defs/sha256"}, "collection": {"type": "string"}}
+      }
+    },
+    "regression": {
+      "type": "object", "additionalProperties": false, "required": ["reference_collections"],
+      "properties": {
+        "reference_collections": {
+          "type": "array",
+          "items": {"type": "object", "additionalProperties": false,
+                    "required": ["name", "version", "count", "immutable"],
+                    "properties": {"name": {"type": "string"}, "version": {"type": "string"},
+                                   "count": {"type": "integer", "minimum": 0}, "immutable": {"const": true},
+                                   "passed": {"type": "integer", "minimum": 0}}}
+        },
+        "tests": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "properties": {"status": {"enum": ["not_estimated", "statistical_only", "budget"]}}
+    },
+    "native_performance": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "state": {"enum": ["not_measured", "measured", "not_applicable"]},
+        "platforms": {"type": "array", "items": {"type": "string"}},
+        "sample_rates_hz": {"type": "array", "items": {"type": "integer"}},
+        "buffer_sizes": {"type": "array", "items": {"type": "integer"}},
+        "label": {"$ref": "#/$defs/label"}
+      }
+    },
+    "evidence": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+                "properties": {"path": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha256"},
+                               "label": {"$ref": "#/$defs/label"}}}
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "decisions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engineering_recommendation", "verified_acceptance", "owner_authorisation", "release_approval"],
+      "properties": {
+        "engineering_recommendation": {"$ref": "#/$defs/decision"},
+        "verified_acceptance": {"$ref": "#/$defs/decision"},
+        "owner_authorisation": {"$ref": "#/$defs/decision"},
+        "release_approval": {"$ref": "#/$defs/decision"}
+      }
+    }
+  }
+}

@@ -103,3 +103,7 @@ Native performance evidence for each stage follows `TWISTED_TRACKER_TB3_SUPPORT_
 
 Only: the reviewer's selection; F-R16-10 with O-4a and R-PA-15…17; the verified path inventory (s2); the cap
 scenarios and the two owner decisions (s3). R-PA-1…14 and stages A–D are unchanged.
+
+**Superseded in part (round 17 direction s3, R4-CAP).** The overflow recommendation of s3 (visible early end of the
+oldest readers) is replaced by refuse-or-defer, with separate accounting (R-PA-24) and the command queue before stage D
+(R-PA-18..23): `TWISTED_TRACKER_HANDOVER_R17.md` s1. The text above is kept as the round 16 record.

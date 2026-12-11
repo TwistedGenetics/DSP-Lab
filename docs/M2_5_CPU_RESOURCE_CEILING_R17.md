@@ -114,3 +114,8 @@ Each check has a negative control (the same check with the job setting removed m
    BENCH-LP and record-hash identity.
 
 The 11.6-hour binding evaluation stays deferred (P5c).
+
+**Coordination (read only).** TG-Development's Build Manager design (BM-001, 07 s5, at `da600ae`) uses the same
+mechanism for Windows jobs: a job object with BELOW_NORMAL priority, a CPU-rate hard cap, a job memory limit and
+kill-on-close, without administrator rights. Its development is suspended (BM-OWNER-009), so this package does not
+depend on it.
