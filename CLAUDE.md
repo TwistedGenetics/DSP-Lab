@@ -63,6 +63,13 @@ The permanent engineering rules are in AGENTS.md (11 lines). Always follow them.
   cross-platform checks, and never start an experiment that still needs owner approval.
 - A test or mutation check of an experiment script must stop before any registered or reserved random stream is drawn.
 - A test that recomputes a committed result on another platform compares floats within LIM-21 (1e-8 relative) and
-  counts and verdicts exactly (LIM-98).
+  counts and verdicts exactly (LIM-98); never for bit-identical heritage renders, cryptographic hashes or measurement
+  acceptance thresholds.
+- Keep apart in every record: deterministic regression tests, numerical cross-platform checks, performance
+  measurements, experimental statistical evidence and production acceptance. Never weaken a test to get green CI.
+- Never claim ISO, IEC or AES conformance unless the normative requirements were verified from the licensed text;
+  no licensed-standard purchase without Jamie's approval.
+- Never overwrite or regenerate an existing reference render to make a test pass; new reference coverage is
+  separately versioned and reviewed.
 - Before a product-side study, read the product's latest checkpoint report and test only what it does not already cover.
 - Keep replies short. Show diffs or targeted edits, never whole files.
