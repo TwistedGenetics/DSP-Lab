@@ -1,5 +1,15 @@
 # Engineering changelog
 ## Unreleased — round 16 (TASK.md: round 16 engineering direction; docs/tasks/ROUND_16.md; branch development/m2-advanced)
+Checkpoint 4 report (closure candidate): docs/reports/ROUND_16_CHECKPOINT_4.md (answers the round 16 CP3 direction, archived as review document 23; `CP3_DECISIONS_R16.md`, register row 22). Nothing promoted, integrated, tagged or made default; E-T2 not run; the product repository was read only.
+- E-T2 D-1 freeze: implementer-side independent verification, 28 of 29 checks (`scripts/m2_4/e_t2_d1_verify_freeze.py`, outer stream guard); F-R16-8: three loaded modules outside the frozen set, for the reviewer.
+- Test inventory regenerated (119 modules); the generator counts class and async tests (INV-01..02); a 1 s check in `m1-core`'s Linux leg (R3-INV).
+- LIM-21 states the 10^-8 relative recomputation convention and its exclusions (R3-TOL); M2.6 Q-1..Q-6 recorded; C16 closed; PR-AUD-001 quiescence selection recorded.
+- PR-AUD-001 staged handover checked against the product code; F-R16-10 (message-thread slot changes) with O-4a and R-PA-15..17; cap scenarios and two owner decisions.
+- TB3 support: offline STOP with reverb and delay (`TT_SENDS` in `scenario_render`; PB008-SFX-01..03); PF-007 code-42 path table; browser BR-1..8; native measurement specification.
+- UADE dependency manifest: three archives (libzakalwe added, F-R16-9) with cross-checked SHA-256.
+- M2.7-M2.10 contracts, unsupported conditions, regression requirements and open questions; 8 citation records; 22 expected outcomes (MX-EO-01).
+- SUP-GRIT-R1 specification with a GRIT/LED probe (G-2); product integration record standard (s20); owner decision sheet after CP3 (s21); LIM-122, LIM-123; F-R16-11 (i9 CPU limit) for the reviewer.
+
 Checkpoint 2 report: docs/reports/ROUND_16_CHECKPOINT_2.md (answers the round 16 checkpoint 1 direction, C1-C16, archived as review document 21). Nothing promoted, integrated or made default; the product repository was read only.
 - C1-C16 recorded as conditional engineering decisions (`docs/governance/C1_C16_DECISIONS_R16.md`; register row 20).
 - M2.5: exit code 4 for crashed or INCOMPLETE evaluations and for a crashed platform comparison (C10); consumer audit (`docs/M2_5_EXIT_CODE_4_R16.md`); portable scaling package for the owner's i9 (`scripts/m2_5/scaling_package.py`, not run there).

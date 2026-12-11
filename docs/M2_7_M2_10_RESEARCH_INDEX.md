@@ -57,6 +57,8 @@ Command: `PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /tmp/venvt/bin
 
 ## Sources not confirmed in this round
 
+*Round 16 CP3 update:* the remaining records are confirmed at catalogue level, with what stays unconfirmed, in `M2_7_M2_10_CONTRACTS_R16.md` s2; round 15's seven in `M2_7_M2_10_PROGRESS_R15.md` s2.
+
 Each is marked **Unconfirmed** in its plan:
 - ISO 3382-1:2009 clause 6 and Annex A (EDT, regression, noise requirement, onset rule);
 - ISO 3382-2;
