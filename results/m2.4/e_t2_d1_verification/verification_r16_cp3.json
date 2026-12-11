@@ -1,0 +1,345 @@
+{
+ "verification": "E-T2 D-1 freeze record, round 16 CP3 direction s2 (R3-ET2)",
+ "head": "9910910ff130023125d1d5cc694308ded8521929",
+ "expected_freeze_sha256_lf": "c530bc23fd46976e6ce3abfa7e2ec5902a13551de61876d730506cde10cc5de5",
+ "python": "3.13.18",
+ "all_pass": false,
+ "checks": [
+  {
+   "id": "V1a",
+   "check": "freeze record SHA-256 after CRLF->LF equals the submitted hash",
+   "pass": true,
+   "detail": {
+    "lf": "c530bc23fd46976e6ce3abfa7e2ec5902a13551de61876d730506cde10cc5de5",
+    "raw": "c530bc23fd46976e6ce3abfa7e2ec5902a13551de61876d730506cde10cc5de5",
+    "contains_cr": false
+   }
+  },
+  {
+   "id": "V1b",
+   "check": "working file equals the committed blob at HEAD",
+   "pass": true,
+   "detail": {
+    "head": "9910910ff130023125d1d5cc694308ded8521929"
+   }
+  },
+  {
+   "id": "V1c",
+   "check": "the record was committed once and never modified",
+   "pass": true,
+   "detail": {
+    "commits_touching_record": [
+     "c1701a4df596845415edad56ccb3c0574b9c73dc"
+    ]
+   }
+  },
+  {
+   "id": "V1d",
+   "check": "record names the D-1 freeze commit",
+   "pass": true,
+   "detail": {
+    "freeze_commit": "67b85914df1a2a9866840244c4336519c6de7a67"
+   }
+  },
+  {
+   "id": "V1e",
+   "check": "record's commit is an ancestor of HEAD",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "V2a",
+   "check": "all 14 frozen sources match at the freeze commit, HEAD and the working tree",
+   "pass": true,
+   "detail": {
+    "n": 14
+   }
+  },
+  {
+   "id": "V2b",
+   "check": "frozen source list = harness SOURCES + the E-T2 script (nothing missing, nothing extra)",
+   "pass": true,
+   "detail": {
+    "missing": [
+     "docs/M2_4_PREREGISTRATION.md",
+     "scripts/m2_4/binding_evaluation.py",
+     "src/dsp_lab/analysis/folding.py",
+     "src/dsp_lab/analysis/lines.py",
+     "src/dsp_lab/analysis/resampling.py",
+     "src/dsp_lab/analysis/resampling_trust.py",
+     "src/dsp_lab/analysis/transfer.py",
+     "src/dsp_lab/configs/measurement-config-8.0.0.json",
+     "src/dsp_lab/reference/convergence.py",
+     "src/dsp_lab/reference/folding.py",
+     "src/dsp_lab/reference/kernels.py",
+     "src/dsp_lab/reference/multirate.py",
+     "src/dsp_lab/signals/resamplers.py"
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "V2d",
+   "check": "frozen document sections (registration s1-12, P2 s1-9, D-1 s1-6) match the record",
+   "pass": true,
+   "detail": {
+    "registration_sections_1_12_sha256_lf": "d3f4e5802c202c095fc34a151be31a3140f8fe7c37d09f10828f205b58daa158",
+    "revision_p2_sections_1_9_sha256_lf": "afe65c2a5f291160db8049cb3a3cd340c9417fd9b3366d15e7f7fb290133a9ff",
+    "revision_d1_sections_1_6_sha256_lf": "3a5c858e8981a8344274430e74c8400f1e64c10092a7972e8200933297c16989"
+   }
+  },
+  {
+   "id": "V2e",
+   "check": "tracked tree clean apart from verification outputs",
+   "pass": true,
+   "detail": {
+    "porcelain": []
+   }
+  },
+  {
+   "id": "V3a",
+   "check": "root = int(SHA-256(label)[:16 hex]) mod 2^63 reproduces both replacement roots from the s4 labels",
+   "pass": true,
+   "detail": {
+    "labels": {
+     "1": "DSP-LAB M2.4 round 16 E-T2 P2 tail calibration stage 1, D-1 replacement (exploratory; never evidence for AC-RS-7)",
+     "2": "DSP-LAB M2.4 round 16 E-T2 P2 tail calibration stage 2, D-1 replacement (exploratory; never evidence for AC-RS-7)"
+    },
+    "derived": {
+     "1": 909210084152639390,
+     "2": 6826032830462266669
+    },
+    "record": {
+     "1": 909210084152639390,
+     "2": 6826032830462266669
+    }
+   }
+  },
+  {
+   "id": "V3b",
+   "check": "the script's labels equal the document's labels",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "V3c",
+   "check": "the retired roots derive from the retired round-13 labels",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "V3d",
+   "check": "no replacement root occurs in the label commit's tracked text or among the harness's roots",
+   "pass": true,
+   "detail": {
+    "tree_hits": {}
+   }
+  },
+  {
+   "id": "V3e",
+   "check": "no collision suffix was needed (labels carry none)",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "V4a",
+   "check": "label commit precedes the roots commit, which precedes the freeze commit",
+   "pass": true,
+   "detail": {
+    "cp1_freeze": "edd76888e4283b2500c2a3117bd09e6cee737a01",
+    "labels": "10ba87dbe02953d9ad254e2a0a00cab74c8b6217",
+    "roots": "917cd0ec097abaec602088abdb8e80f351d1d86e",
+    "d1_freeze": "67b85914df1a2a9866840244c4336519c6de7a67"
+   }
+  },
+  {
+   "id": "V4b",
+   "check": "the label commit contains both labels verbatim and neither root anywhere in its tree",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "V4c",
+   "check": "the roots commit records both roots",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "V5a",
+   "check": "no file other than the freeze record has ever been committed under results/m2.4/e_t2_d1/",
+   "pass": true,
+   "detail": {
+    "ever_committed": [
+     "results/m2.4/e_t2_d1/freeze_record.json"
+    ],
+    "on_disk": [
+     "results/m2.4/e_t2_d1/freeze_record.json"
+    ]
+   }
+  },
+  {
+   "id": "V5b",
+   "check": "no workflow invokes the E-T2 run",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "V5c",
+   "check": "no owner decision names the freeze hash yet (the authorisation layer would refuse a run)",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "V6a",
+   "check": "script layer: assert_drawable precedes the only stream construction in _stage; retired roots refused in every mode; protected roots refused under pytest or the protection variable",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "V6b",
+   "check": "suite layer: conftest replaces SeedSequence and default_rng before test modules load, protects both replacement and both retired roots, sets the variable for child processes",
+   "pass": true,
+   "detail": {
+    "conftest_roots": 21
+   }
+  },
+  {
+   "id": "V6c",
+   "check": "authorisation layer: a run needs an OWNER-NNN row naming E-T2 and the record's LF SHA-256",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "V7a",
+   "check": "registration and P2 section hashes identical in the superseded and replacement records",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "V7b",
+   "check": "only the E-T2 script's source hash differs between the two records",
+   "pass": true,
+   "detail": {
+    "differing": [
+     "scripts/m2_4/e_t2_p2.py"
+    ]
+   }
+  },
+  {
+   "id": "V7c",
+   "check": "every changed top-level name of the script is a D-1 item (roots, protection, authorisation, output path; import of os for the protection variable); sizes, alpha, bands, caps, rules, capture statistics and decisions unchanged",
+   "pass": true,
+   "detail": {
+    "changed": [
+     "OUT_DIR",
+     "PROTECT_ENV",
+     "RETIRED_LABELS",
+     "RETIRED_ROOTS",
+     "REVISION_D1",
+     "REVISION_D1_END",
+     "REVISION_D1_START",
+     "STAGE_LABELS",
+     "STAGE_ROOTS",
+     "SUPERSEDED_FREEZE",
+     "__doc__",
+     "__imports__",
+     "_stage",
+     "assert_drawable",
+     "check_authorisation",
+     "freeze",
+     "frozen_hashes",
+     "protected_roots",
+     "revision_d1_sha256",
+     "run"
+    ],
+    "imports_added": [
+     "os"
+    ],
+    "imports_removed": [],
+    "outside_d1_scope": []
+   }
+  },
+  {
+   "id": "V7d",
+   "check": "named statistical constants and decision functions byte-for-byte unchanged (AST)",
+   "pass": true,
+   "detail": {
+    "names": [
+     "N_PER_FAMILY",
+     "ALPHA_T",
+     "FAMILIES",
+     "HANN_FAMILIES",
+     "LAW_LEVELS",
+     "STAGE1_REJECT_AT",
+     "STAGE2_REJECT_AT",
+     "L1_BAND",
+     "L2_BAND",
+     "L3_BAND",
+     "H1_BAND",
+     "H2_BAND",
+     "H3_MAX",
+     "CAP_REJECT_AT",
+     "L3X_BAND",
+     "NEAR",
+     "capture_stats",
+     "run_family",
+     "integrity_ok",
+     "stage1_rules",
+     "family_rules",
+     "decide_stage1",
+     "decide_final"
+    ]
+   }
+  },
+  {
+   "id": "V2c",
+   "check": "repository modules loaded by the E-T2 script (the frozen sources contain no deferred import of repository code, so this is the closure) are all frozen, apart from package __init__ files",
+   "pass": false,
+   "detail": {
+    "loaded": [
+     "scripts/m2_4/binding_evaluation.py",
+     "src/dsp_lab/__init__.py",
+     "src/dsp_lab/analysis/__init__.py",
+     "src/dsp_lab/analysis/folding.py",
+     "src/dsp_lab/analysis/lines.py",
+     "src/dsp_lab/analysis/resampling.py",
+     "src/dsp_lab/analysis/resampling_trust.py",
+     "src/dsp_lab/analysis/transfer.py",
+     "src/dsp_lab/analysis/validation.py",
+     "src/dsp_lab/config.py",
+     "src/dsp_lab/errors.py",
+     "src/dsp_lab/reference/__init__.py",
+     "src/dsp_lab/reference/convergence.py",
+     "src/dsp_lab/reference/folding.py",
+     "src/dsp_lab/reference/kernels.py",
+     "src/dsp_lab/signals/__init__.py",
+     "src/dsp_lab/signals/resamplers.py"
+    ],
+    "not_frozen": [
+     "src/dsp_lab/analysis/validation.py",
+     "src/dsp_lab/config.py",
+     "src/dsp_lab/errors.py"
+    ],
+    "stderr": ""
+   }
+  },
+  {
+   "id": "V2f",
+   "check": "every loaded but unfrozen module (incl. package __init__) is byte-identical at the CP1 freeze, the D-1 freeze and HEAD (mitigation for V2c; must be re-run at the execution commit)",
+   "pass": true,
+   "detail": {
+    "unfrozen_loaded": [
+     "src/dsp_lab/__init__.py",
+     "src/dsp_lab/analysis/__init__.py",
+     "src/dsp_lab/analysis/validation.py",
+     "src/dsp_lab/config.py",
+     "src/dsp_lab/errors.py",
+     "src/dsp_lab/reference/__init__.py",
+     "src/dsp_lab/signals/__init__.py"
+    ],
+    "changed_since_cp1_freeze": []
+   }
+  }
+ ],
+ "not_checked_here": "runtime protection (guarded pytest run, recorded with this file); a draw outside the repository's records cannot be excluded by inspection"
+}

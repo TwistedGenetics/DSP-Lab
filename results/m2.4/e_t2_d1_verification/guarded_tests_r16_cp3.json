@@ -1,0 +1,10 @@
+{
+ "run": "E-T2 protection tests under the outer stream guard (R3-ET2, V6 runtime)",
+ "head": "9910910ff130023125d1d5cc694308ded8521929",
+ "command": "DSP_LAB_OUTER_GUARD_LOG=<log> PYTHONPATH=scripts/m2_4:src python -m pytest -p outer_stream_guard -q -p no:cacheprovider tests/analytic/test_m2_4_e_t2_d1.py tests/analytic/test_m2_4_e_t2_p2.py",
+ "result": "17 passed in 2.08s",
+ "outer_guard_events": [],
+ "positive_control": "DSP_LAB_OUTER_GUARD_CANARY=12345: SeedSequence, default_rng and PCG64 each refused and logged (3 of 3); conftest's _RealSeedSequence is OuterGuardedSeedSequence, i.e. the outer guard sits beneath the suite guard",
+ "python": "3.13.18",
+ "numpy": "2.5.3"
+}
