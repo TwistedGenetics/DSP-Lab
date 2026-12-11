@@ -119,12 +119,31 @@ No production gate, contract file or configuration was changed; new code is isol
 | validate-lab (local, Linux) at `c9458ba` | 198/198 PASS; identical to `ebcc0ff` case by case (CS-8) |
 | New tests | M24-ET2D1-08; M23-CS8-R17-01; MX-Q-01, 02; INT-PVM-R17-01; CI-DIAG-R17-01, 02 (inventory regenerated; check passes) |
 | E-T2 | verification 27/27, closure audit 8/8, guarded tests 18/18 with 0 events |
-| CI | one routine Linux run on the push of this checkpoint (result in the next chat if still running at wrap). **No binding three-platform run**: D6 |
+| CI `m1-core` 48793301214 (push of `3bfd089`, Linux) | **failure: 2 failed**, 3217 passed, 33 skipped, 1 xfailed; validate-lab 198/198. Both investigated (s9.1), fixed with reproductions, re-tested; a second routine Linux run on the fix push |
+| Binding three-platform run | not run: D6 |
+
+### 9.1 The two CI failures (investigated, not re-run blindly)
+
+- **F-R17-3 (verified; introduced this checkpoint, tooling only).** M24-ET2D1-08 failed on CI because CI builds its
+  virtual environment inside the checkout (`.venv/`), so the closure audit counted NumPy and SciPy files as
+  repository files. Reproduced here by building the same `.venv` with `scripts/bootstrap.sh`: the old audit fails,
+  the fixed one passes. Fix: only git-tracked files are repository files; third-party files of a virtual environment
+  inside the checkout are environment; **any other untracked file touched is reported and fails the audit** (a
+  shadowing risk the freeze cannot see). The verifier's F2c got the same rule. Regression: M24-ET2D1-08 now also
+  checks the split. Audit under the in-checkout `.venv`: 8/8 (`closure_audit_r17_f8_in_repo_venv.json`, 634
+  environment files classified, none untracked). The freeze, its hash and the E-T2 script are unaffected (the audit
+  and the verifier are not in the manifest).
+- **F-R17-2 (verified; pre-existing race in the test's stand-in, not in the package).** SCL-01 expects three recorded
+  processes after a memory-limit stop, but the stand-in's workers wrote their PIDs only **after** allocating, so a
+  stop on a slow runner could end a worker before its PID existed (CI saw 1 of 3). The package stopped the whole tree
+  correctly. Fix: the stand-in harness records each worker's PID when it starts it. Regression test **SCL-01b**: with
+  the workers' own PID write delayed 10 s, the fixed order records 3 of 3 (all dead) and the old order records fewer
+  than 3, so the race is real and the fix is what removes it. No assertion of SCL-01 was relaxed.
 
 ## 10. Computing expenditure (estimated gross, CI_BUDGET list rates; not verified billing)
 
-Round 16 total about $3.25 (closure report s5). Round 17 so far: one Linux run expected on this checkpoint's push
-(≈ $0.11). Pushes in between carried `[skip ci]` at their tip so the code was built once. No local computing on the
+Round 16 total about $3.25 (closure report s5). Round 17 so far: Linux run 48793301214 (≈ 20 min, ≈ $0.12) and
+one Linux run on the fix push (≈ $0.11): about $0.23. Pushes in between carried `[skip ci]` at their tip so the code was built once. No local computing on the
 owner's machines; the regression ran in the cloud workspace.
 
 ## 11. Consolidated owner decisions (one sheet: `governance/DECISION_SHEET_R16_OWNER.md`, "After checkpoint 4")

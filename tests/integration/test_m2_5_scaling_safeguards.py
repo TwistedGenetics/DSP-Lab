@@ -96,6 +96,30 @@ def test_scl_01_memory_limit_stops_the_whole_tree(fake, tmp_path, monkeypatch):
     _all_dead(fake, 3)
 
 
+def test_scl_01b_every_started_process_is_recorded_before_a_memory_stop(fake, tmp_path, monkeypatch):
+    """SCL-01b (F-R17-2). The stand-in's workers allocate, then wait 10 s before writing their own PID. PASS iff, with
+    the harness recording each worker's PID when it starts it (the fix), all three processes are recorded and dead
+    after the MEMORY_LIMIT stop; and, with the old order restored (worker-only PID files), fewer than three are
+    recorded, i.e. the race CI 48793301214 hit is real and the fix is what removes it."""
+    monkeypatch.setenv("FAKE_ALLOC_MB", "120")
+    monkeypatch.setenv("FAKE_WORKER_PID_DELAY_S", "10")
+    r = SP.run_harness(["--jobs", "2"], tmp_path / "out", tmp_path / "ck", total_units=100,
+                       max_memory_bytes=100 * 2**20, guard_status=lambda: _St(False))
+    assert r["aborted"] and r["aborted"].startswith("MEMORY_LIMIT")
+    _all_dead(fake, 3)
+    legacy = tmp_path / "legacy_pids"
+    monkeypatch.setitem(SP._STATE, "abort", None)                # a fresh package state for the second run
+    monkeypatch.setitem(SP._STATE, "proc", None)
+    monkeypatch.setenv("FAKE_PID_DIR", str(legacy))
+    monkeypatch.setenv("FAKE_PID_FROM_WORKER_ONLY", "1")
+    r = SP.run_harness(["--jobs", "2"], tmp_path / "out2", tmp_path / "ck2", total_units=100,
+                       max_memory_bytes=100 * 2**20, guard_status=lambda: _St(False))
+    assert r["aborted"] and r["aborted"].startswith("MEMORY_LIMIT")
+    pids = _pids(legacy)
+    assert len(pids) < 3, pids
+    assert _wait_for(lambda: not any(alive(p) for p in pids), 15.0)
+
+
 def test_scl_02_production_mode_during_a_run_stops_it(fake, tmp_path, monkeypatch):
     """SCL-02. Production mode becomes active while the harness runs (the package's own watchdog, independent of the
     guard around it): PASS iff the run is stopped with PRODUCTION_MODE and every process of its tree is dead."""

@@ -214,6 +214,14 @@ def _repo_rel(path: str, tmp: str | None) -> str | None:
     return str(rel)
 
 
+def split_touched(touched, tracked) -> tuple[list[str], list[str], list[str]]:
+    """(tracked repository files, third-party files of a virtual environment inside the checkout, other untracked
+    files). The last group is a shadowing risk the freeze cannot see and fails the audit."""
+    env = sorted(r for r in touched if r not in tracked and "site-packages" in Path(r).parts)
+    other = sorted(r for r in touched if r not in tracked and r not in env)
+    return sorted(r for r in touched if r in tracked), env, other
+
+
 def classify(files, frozen) -> tuple[dict[str, str], list[str]]:
     """Each repository file the run touches, against a freeze manifest; returns (classification, files not frozen)."""
     classified, not_frozen = {}, []
@@ -241,12 +249,17 @@ def audit() -> dict:
     st = static_closure()
     rt = runtime_closure()
     tmp = rt.get("tmp")
-    runtime_files = sorted({r for r in (_repo_rel(x, tmp) for x in rt.get("open", []) + rt.get("modules", []))
-                            if r and (REPO / r).is_file()})
+    tracked = set(subprocess.run(["git", "ls-files", "-z"], cwd=REPO, capture_output=True, text=True).stdout
+                  .split("\0")) - {""}
+    touched = sorted({r for r in (_repo_rel(x, tmp) for x in rt.get("open", []) + rt.get("modules", []))
+                      if r and (REPO / r).is_file()})
+    # A virtual environment inside the checkout (CI's .venv) holds third-party packages, not repository files: they
+    # are environment, recorded below. Any other untracked file under the checkout that the run touches is a
+    # shadowing risk the freeze cannot see, and fails the audit.
+    runtime_files, environment, unclassified = split_touched(touched, tracked)
     frozen = set(rt.get("steps", {}).get("frozen_hashes", []))
     union = sorted(set(st["files"]) | set(runtime_files))
     classified, not_frozen = classify(union, frozen)
-    unclassified: list[str] = []
     third_party = sorted({Path(m).parts[Path(m).parts.index("site-packages") + 1]
                           for m in rt.get("modules", []) if "site-packages" in Path(m).parts})
     listdirs = sorted({r for r in (_repo_rel(x, tmp) for x in rt.get("listdir", [])) if r is not None})
@@ -263,6 +276,7 @@ def audit() -> dict:
     return {"audit": "E-T2 transitive dependency closure (round 17 direction s2, F-R16-8 option B)", "head": head,
             "python": sys.version.split()[0], "all_pass": all(checks.values()), "checks": checks,
             "frozen_sources": sorted(frozen), "classification": classified, "not_frozen": not_frozen,
+            "untracked_touched": unclassified, "environment_files_inside_checkout": len(environment),
             "touched_files": union,
             "static": st, "runtime": {"steps": rt.get("steps"), "repository_files": runtime_files,
                                       "repository_directories_listed": listdirs,

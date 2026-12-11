@@ -118,8 +118,11 @@ def main(argv: list[str] | None = None) -> int:
             "list(sys.modules.values())) if f and pathlib.Path(f).resolve().is_relative_to(r))\n"
             "print(json.dumps(fs))\n")
     p = subprocess.run([sys.executable, "-B", "-c", code], cwd=REPO, env=env, capture_output=True, text=True)
-    loaded = [f for f in (json.loads(p.stdout) if p.returncode == 0 else [])
-              if not f.startswith("scripts/m2_4/outer_stream_guard")]
+    tracked = set(git("ls-files", "-z").split("\0")) - {""}
+    loaded_all = [f for f in (json.loads(p.stdout) if p.returncode == 0 else [])
+                  if not f.startswith("scripts/m2_4/outer_stream_guard")]
+    # a virtual environment inside the checkout is environment, not repository content; anything else untracked fails
+    loaded = [f for f in loaded_all if f in tracked or "site-packages" not in Path(f).parts]
     check("F2c", "every repository module loaded by importing the E-T2 script is frozen (package __init__ files "
                  "included; no exception list)", p.returncode == 0 and loaded and set(loaded) <= listed,
           {"loaded": loaded, "not_frozen": sorted(set(loaded) - listed), "stderr": p.stderr[-500:]})

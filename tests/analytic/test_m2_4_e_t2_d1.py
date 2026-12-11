@@ -212,3 +212,10 @@ def test_m24_et2d1_08_freeze_manifest_covers_the_transitive_closure():
     rec_d1 = json.loads(P.SUPERSEDED_D1_FREEZE.read_text(encoding="utf-8"))
     _, missed = A.classify(res["touched_files"], set(rec_d1["sources_sha256_lf"]))
     assert set(missed) == F_R16_8_FILES | CONFIG_READ_AT_LOAD
+    # CI's layout (F-R17-3): a virtual environment inside the checkout is environment, not repository content; an
+    # untracked file elsewhere in the checkout is a shadowing risk and is reported
+    tracked, env, other = A.split_touched(
+        [".venv/lib/python3.13/site-packages/numpy/__init__.py", "src/dsp_lab/config.py", "src/dsp_lab/shadow.py"],
+        {"src/dsp_lab/config.py"})
+    assert (tracked, env, other) == (["src/dsp_lab/config.py"], [".venv/lib/python3.13/site-packages/numpy/__init__.py"],
+                                     ["src/dsp_lab/shadow.py"])

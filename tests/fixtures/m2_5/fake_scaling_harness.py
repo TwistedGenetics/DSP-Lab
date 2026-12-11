@@ -12,9 +12,14 @@ import sys
 import time
 from pathlib import Path
 
+# The harness records each worker's PID itself, right after starting it (F-R17-2). Before that fix only the worker
+# wrote its PID, after allocating its memory, so a memory-limit stop could end a worker before its PID was recorded and
+# SCL-01 saw fewer processes than it started (CI 48793301214). FAKE_PID_FROM_WORKER_ONLY=1 restores that old order and
+# FAKE_WORKER_PID_DELAY_S widens its window; both exist only for the regression test SCL-01b.
 WORKER = ("import os, sys, time\n"
           "mb = int(sys.argv[2])\n"
           "hold = b'\\x01' * (mb * 2**20) if mb else b''\n"
+          "time.sleep(float(os.environ.get('FAKE_WORKER_PID_DELAY_S', '0')))\n"
           "open(sys.argv[1], 'w').write(str(os.getpid()))\n"
           "while True:\n"
           "    time.sleep(0.2)\n")
@@ -30,8 +35,12 @@ def main() -> int:
     pid_dir.mkdir(parents=True, exist_ok=True)
     (pid_dir / f"harness_{os.getpid()}.pid").write_text(str(os.getpid()))
     mb = int(os.environ.get("FAKE_ALLOC_MB", "0"))
-    kids = [subprocess.Popen([sys.executable, "-c", WORKER, str(pid_dir / f"worker_{i}_{os.getpid()}.pid"), str(mb)])
-            for i in range(a.jobs)]
+    kids = []
+    for i in range(a.jobs):
+        path = pid_dir / f"worker_{i}_{os.getpid()}.pid"
+        kids.append(subprocess.Popen([sys.executable, "-c", WORKER, str(path), str(mb)]))
+        if not os.environ.get("FAKE_PID_FROM_WORKER_ONLY"):
+            path.write_text(str(kids[-1].pid))              # recorded before the worker can allocate anything
     a.checkpoint_dir.mkdir(parents=True, exist_ok=True)
     finish = float(os.environ.get("FAKE_FINISH_S", "0"))
     t0, i = time.monotonic(), 0
