@@ -34,12 +34,17 @@ The permanent engineering rules are in AGENTS.md (11 lines). Always follow them.
 - Don't retry an archive, host or environment that refused access; record the gap and ask Jamie.
 - Product handovers are incremental: what changed since the last one, not a repeat.
 - Keep listening decisions (Jamie), other owner decisions and reviewer decisions apart; never ask Jamie to approve what belongs to the reviewer.
+- Keep four things apart in every record and report: engineering recommendation, verified acceptance, owner authorisation
+  and production release approval.
+- Never pause DSP-Lab while waiting for listening decisions, native measurements or local-computing permission; carry on
+  with every workstream that isn't blocked.
 - Don't change other repositories without explicit authorisation. Product testing of Twisted Tracker is read-only:
   never modify Paula-s-Revenge or interrupt its development session.
 - Listening WAVs are force-added (`*.wav` is ignored) and checked on GitHub through the API before any link is given;
   every listening file must start and end in silence.
 - At most 2–3 parallel agents. Each one starts from scratch and re-reads, so usage multiplies. Commit work regularly.
-- Minimise CI use (docs/governance/CI_BUDGET.md). No new infrastructure, no configuration of Jamie's Mac or PC, no self-hosted runner.
+- Minimise CI use (docs/governance/CI_BUDGET.md) and stay within the owner's monthly GitHub spending limit. No new
+  infrastructure, no configuration of Jamie's Mac or PC, no self-hosted runner.
 - CI already skips pushes that only touch docs/, *.md, results/ or ci-evidence/. Run `git pull --rebase` before every push.
 - Batch related changes into as few pushes as practical; coordinate parallel sessions so routine CI is not started and then
   cancelled. Never skip required validation to save cost. Report estimated gross GitHub Actions usage separately from
