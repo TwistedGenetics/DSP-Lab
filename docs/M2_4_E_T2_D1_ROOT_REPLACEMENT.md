@@ -145,3 +145,32 @@ Options for the reviewer: **(a)** keep this freeze and require V2f to pass at th
 **(b)** add the seven files to `EXTRA_SOURCES` and re-freeze: a new freeze hash and a new verification, with roots,
 labels and design unchanged, after which the script itself refuses any edit. Engineering recommendation: (b), because
 it makes the protection mechanical; it needs the reviewer's agreement first because it changes frozen material.
+
+### 7.5 Option B re-freeze after F-R16-8 (round 17 direction s2, R4-ET2; E-T2 not run)
+
+The reviewer selected option (b). The roots, labels, registration s1–12, P2 s1–9, these sections 1–6, sizes,
+multiplicity, bands, caps and decision rules are unchanged; only the manifest and the record's file name changed.
+
+| Item | Value |
+|---|---|
+| Code commit (freeze commit) | `4d63efd`: `EXTRA_SOURCES` = the script + the seven files named by the direction + `src/dsp_lab/configs/index.json` and `approvals.json`; `FREEZE_FILE` = `freeze_record_f_r16_8.json`; `freeze()` lists both superseded records |
+| New freeze record | `results/m2.4/e_t2_d1/freeze_record_f_r16_8.json` (commit `532bd88`), 23 files, **SHA-256 (LF) `b71d6f34b4dd92ee1455790f0e53bbe5385cdb71b4bced2d484e412f2777632d`** (no CR in the file, so raw = LF) |
+| Superseded, kept byte-identical in place | `results/m2.4/e_t2/freeze_record.json` `49b52d08…` (D-1) and `results/m2.4/e_t2_d1/freeze_record.json` `c530bc23…` (F-R16-8); the output directory stays `results/m2.4/e_t2_d1/` as s6 requires |
+| Closure audit | `scripts/m2_4/e_t2_closure_audit.py`: static AST import closure (imports at any depth, literal `importlib` loads, parent packages) and a runtime pass in a child process under the outer guard with an audit hook on every open, listing and subprocess (frozen hashes; freeze into a temporary directory; the registered run to its `NOT_AUTHORISED` refusal; a two-stage rehearsal on the throwaway test label, n = 2). Record `results/m2.4/e_t2_d1_verification/closure_audit_r17_f8.json`: 8/8 checks pass; every repository file touched is frozen whole, frozen by section (the three texts), the authorisation input (`OWNER_DECISIONS.md`) or a freeze record; no unresolved dynamic import; 0 guard events; canary control logged |
+| Verification | `scripts/m2_4/e_t2_f8_verify_freeze.py` (reuses the D-1 verifier's independent helpers; imports the script only in guarded child processes). Record `verification_r17_f8.json`: **27 of 27 checks pass** (F1 hash, single commit, freeze commit; F2 every frozen file at the freeze commit, HEAD and the working tree, manifest = harness `SOURCES` + `EXTRA_SOURCES`, import closure with no exception list, closure audit, section hashes; F3 roots re-derived; F4 labels → roots → D-1 freeze → option B freeze; F5 nothing but the two records ever committed under the output directory, no workflow, no owner decision naming either hash; F6 three protection layers; F7 section hashes identical in all records, only the script's hash differs among shared files, the nine added files byte-identical at `edd7688`, `67b8591` and `4d63efd`, every changed script name an option B item, every statistical, root, protection and run name unchanged (AST); F8 both superseded records intact). Negative control: one appended line in `errors.py` fails F2a and F2f |
+| Runtime protection | the 18 E-T2 tests under the outer guard: 18 passed, 0 guard events; canary 3 of 3 refused and logged (`guarded_tests_r17_f8.json`) |
+| Tests | M24-ET2D1-06 (both superseded records, all section hashes, manifest delta = the nine files), M24-ET2D1-08 (closure audit passes; known-defect control: the D-1 manifest leaves exactly the nine files unfrozen) |
+
+**F-R17-1 (verified).** The CP4 statement that the seven files were "the complete set" covered imported modules
+only. `config.load("8.0.0")` also reads `src/dsp_lab/configs/index.json` (which file is loaded and its released
+hash) and `approvals.json` (status, and a refusal if an approval names other content). Both were outside the D-1
+manifest, both are unchanged since before the CP1 freeze (F7c), and both are now frozen.
+
+**Consequence (LIM-124).** Until E-T2 has run, a change to any of the 23 frozen files (among them `config.py`,
+`errors.py`, `analysis/validation.py`, the four package `__init__` files and the configuration index and approvals)
+makes the run refuse with `FREEZE_MISMATCH`, and would need a new freeze, verification and owner decision. Round 17
+work that needs a new error code, configuration version or package export does it without touching these files, or
+waits for E-T2. Python, NumPy and SciPy are recorded, not hashed (unchanged design).
+
+Still required before execution: the reviewer's own verification of `b71d6f34…`, then owner decision D1 naming that
+exact hash. No owner decision names it.

@@ -1,0 +1,377 @@
+{
+ "verification": "E-T2 freeze record after F-R16-8 option B, round 17 direction s2 (R4-ET2)",
+ "head": "532bd883a68c35d861c1bd3ba6ac992ddbaca2bd",
+ "expected_freeze_sha256_lf": "b71d6f34b4dd92ee1455790f0e53bbe5385cdb71b4bced2d484e412f2777632d",
+ "python": "3.13.18",
+ "all_pass": true,
+ "checks": [
+  {
+   "id": "F1a",
+   "check": "freeze record SHA-256 after CRLF->LF equals the submitted hash",
+   "pass": true,
+   "detail": {
+    "lf": "b71d6f34b4dd92ee1455790f0e53bbe5385cdb71b4bced2d484e412f2777632d",
+    "raw": "b71d6f34b4dd92ee1455790f0e53bbe5385cdb71b4bced2d484e412f2777632d",
+    "contains_cr": false
+   }
+  },
+  {
+   "id": "F1b",
+   "check": "working file equals the committed blob at HEAD",
+   "pass": true,
+   "detail": {
+    "head": "532bd883a68c35d861c1bd3ba6ac992ddbaca2bd"
+   }
+  },
+  {
+   "id": "F1c",
+   "check": "the record was committed once and never modified",
+   "pass": true,
+   "detail": {
+    "commits": [
+     "532bd883a68c35d861c1bd3ba6ac992ddbaca2bd"
+    ]
+   }
+  },
+  {
+   "id": "F1d",
+   "check": "the record names the option B code commit as its freeze commit",
+   "pass": true,
+   "detail": {
+    "freeze_commit": "4d63efd04d6601f4626d11d449830a3c896949cd"
+   }
+  },
+  {
+   "id": "F1e",
+   "check": "freeze commit descends from the D-1 freeze and is an ancestor of HEAD",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "F2a",
+   "check": "all 23 frozen files match at the freeze commit, HEAD and the working tree",
+   "pass": true,
+   "detail": {
+    "n": 23
+   }
+  },
+  {
+   "id": "F2b",
+   "check": "manifest = harness SOURCES + EXTRA_SOURCES, and EXTRA_SOURCES = the script + the seven named files + the configuration index and approvals",
+   "pass": true,
+   "detail": {
+    "missing": [
+     "docs/M2_4_PREREGISTRATION.md",
+     "scripts/m2_4/binding_evaluation.py",
+     "src/dsp_lab/analysis/folding.py",
+     "src/dsp_lab/analysis/lines.py",
+     "src/dsp_lab/analysis/resampling.py",
+     "src/dsp_lab/analysis/resampling_trust.py",
+     "src/dsp_lab/analysis/transfer.py",
+     "src/dsp_lab/configs/measurement-config-8.0.0.json",
+     "src/dsp_lab/reference/convergence.py",
+     "src/dsp_lab/reference/folding.py",
+     "src/dsp_lab/reference/kernels.py",
+     "src/dsp_lab/reference/multirate.py",
+     "src/dsp_lab/signals/resamplers.py"
+    ],
+    "extra": [],
+    "extra_sources": [
+     "scripts/m2_4/e_t2_p2.py",
+     "src/dsp_lab/__init__.py",
+     "src/dsp_lab/analysis/__init__.py",
+     "src/dsp_lab/reference/__init__.py",
+     "src/dsp_lab/signals/__init__.py",
+     "src/dsp_lab/analysis/validation.py",
+     "src/dsp_lab/config.py",
+     "src/dsp_lab/errors.py",
+     "src/dsp_lab/configs/index.json",
+     "src/dsp_lab/configs/approvals.json"
+    ]
+   }
+  },
+  {
+   "id": "F2c",
+   "check": "every repository module loaded by importing the E-T2 script is frozen (package __init__ files included; no exception list)",
+   "pass": true,
+   "detail": {
+    "loaded": [
+     "scripts/m2_4/binding_evaluation.py",
+     "src/dsp_lab/__init__.py",
+     "src/dsp_lab/analysis/__init__.py",
+     "src/dsp_lab/analysis/folding.py",
+     "src/dsp_lab/analysis/lines.py",
+     "src/dsp_lab/analysis/resampling.py",
+     "src/dsp_lab/analysis/resampling_trust.py",
+     "src/dsp_lab/analysis/transfer.py",
+     "src/dsp_lab/analysis/validation.py",
+     "src/dsp_lab/config.py",
+     "src/dsp_lab/errors.py",
+     "src/dsp_lab/reference/__init__.py",
+     "src/dsp_lab/reference/convergence.py",
+     "src/dsp_lab/reference/folding.py",
+     "src/dsp_lab/reference/kernels.py",
+     "src/dsp_lab/signals/__init__.py",
+     "src/dsp_lab/signals/resamplers.py"
+    ],
+    "not_frozen": [],
+    "stderr": ""
+   }
+  },
+  {
+   "id": "F2d",
+   "check": "transitive closure audit (static imports at any depth; audited runtime pass of frozen_hashes, freeze to a temporary directory, the run to its authorisation refusal, a two-stage throwaway rehearsal): every repository file touched is frozen, section-frozen, the authorisation input or a freeze record",
+   "pass": true,
+   "detail": {
+    "checks": {
+     "child_completed": true,
+     "run_refused_before_any_stream": true,
+     "rehearsal_covered_both_stages": true,
+     "static_closure_within_runtime_view": true,
+     "no_unresolved_dynamic_import": true,
+     "every_repository_file_frozen_or_classified": true,
+     "outer_guard_no_events": true,
+     "outer_guard_live_canary_refused_and_logged": true
+    },
+    "not_frozen": [],
+    "classification": {
+     "docs/M2_4_E_T2_D1_ROOT_REPLACEMENT.md": "frozen by section: D-1 sections 1-6",
+     "docs/M2_4_E_T2_PREREGISTRATION_P2.md": "frozen by section: P2 revision sections 1-9",
+     "docs/M2_4_PREREGISTRATION.md": "frozen (whole file, LF SHA-256)",
+     "docs/M2_4_TRUSTED_GATE_TAIL_CALIBRATION_E_T2.md": "frozen by section: registration sections 1-12 (also checked against a constant)",
+     "docs/governance/OWNER_DECISIONS.md": "authorisation input: the owner's decision is added after the freeze; it must name the freeze hash",
+     "results/m2.4/e_t2/freeze_record.json": "freeze record (the run compares against it; superseded records are kept byte-identical)",
+     "results/m2.4/e_t2_d1/freeze_record.json": "freeze record (the run compares against it; superseded records are kept byte-identical)",
+     "results/m2.4/e_t2_d1/freeze_record_f_r16_8.json": "freeze record (the run compares against it; superseded records are kept byte-identical)",
+     "scripts/m2_4/binding_evaluation.py": "frozen (whole file, LF SHA-256)",
+     "scripts/m2_4/e_t2_p2.py": "frozen (whole file, LF SHA-256)",
+     "scripts/m2_4/outer_stream_guard.py": "audit tooling (not part of a run)",
+     "src/dsp_lab/__init__.py": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/analysis/__init__.py": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/analysis/folding.py": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/analysis/lines.py": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/analysis/resampling.py": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/analysis/resampling_trust.py": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/analysis/transfer.py": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/analysis/validation.py": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/config.py": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/configs/approvals.json": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/configs/index.json": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/configs/measurement-config-8.0.0.json": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/errors.py": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/reference/__init__.py": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/reference/convergence.py": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/reference/folding.py": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/reference/kernels.py": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/reference/multirate.py": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/signals/__init__.py": "frozen (whole file, LF SHA-256)",
+     "src/dsp_lab/signals/resamplers.py": "frozen (whole file, LF SHA-256)"
+    },
+    "third_party": [
+     "_distutils_hack",
+     "charset_normalizer",
+     "numpy",
+     "scipy",
+     "tarfile_data_filter_default.py"
+    ]
+   }
+  },
+  {
+   "id": "F2e",
+   "check": "frozen document sections (registration s1-12, P2 s1-9, D-1 s1-6) match the record",
+   "pass": true,
+   "detail": {
+    "registration_sections_1_12_sha256_lf": "d3f4e5802c202c095fc34a151be31a3140f8fe7c37d09f10828f205b58daa158",
+    "revision_p2_sections_1_9_sha256_lf": "afe65c2a5f291160db8049cb3a3cd340c9417fd9b3366d15e7f7fb290133a9ff",
+    "revision_d1_sections_1_6_sha256_lf": "3a5c858e8981a8344274430e74c8400f1e64c10092a7972e8200933297c16989"
+   }
+  },
+  {
+   "id": "F2f",
+   "check": "tracked tree clean apart from verification outputs",
+   "pass": true,
+   "detail": {
+    "porcelain": []
+   }
+  },
+  {
+   "id": "F3a",
+   "check": "both replacement roots re-derive from the D-1 s4 labels and equal those of the D-1 record",
+   "pass": true,
+   "detail": {
+    "derived": {
+     "1": 909210084152639390,
+     "2": 6826032830462266669
+    }
+   }
+  },
+  {
+   "id": "F3b",
+   "check": "the script's labels equal the document's; the retired roots derive from the round-13 labels and equal the record's",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "F4a",
+   "check": "label commit -> roots commit -> D-1 freeze -> option B freeze (git ancestry)",
+   "pass": true,
+   "detail": {
+    "cp1_freeze": "edd76888e4283b2500c2a3117bd09e6cee737a01",
+    "labels": "10ba87dbe02953d9ad254e2a0a00cab74c8b6217",
+    "roots": "917cd0ec097abaec602088abdb8e80f351d1d86e",
+    "d1_freeze": "67b85914df1a2a9866840244c4336519c6de7a67",
+    "f8_freeze": "4d63efd04d6601f4626d11d449830a3c896949cd"
+   }
+  },
+  {
+   "id": "F4b",
+   "check": "the label commit contains neither replacement root anywhere in its tree",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "F5a",
+   "check": "nothing but the two freeze records has ever been committed under results/m2.4/e_t2_d1/ (no started, checkpoint or result file)",
+   "pass": true,
+   "detail": {
+    "ever_committed": [
+     "results/m2.4/e_t2_d1/freeze_record.json",
+     "results/m2.4/e_t2_d1/freeze_record_f_r16_8.json"
+    ],
+    "on_disk": [
+     "results/m2.4/e_t2_d1/freeze_record.json",
+     "results/m2.4/e_t2_d1/freeze_record_f_r16_8.json"
+    ]
+   }
+  },
+  {
+   "id": "F5b",
+   "check": "no workflow invokes the E-T2 script",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "F5c",
+   "check": "no owner decision names the new or the superseded hash (the authorisation layer refuses a run)",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "F6a",
+   "check": "script layer: assert_drawable precedes the only stream construction; retired roots refused in every mode; protected roots refused under pytest or the protection variable",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "F6b",
+   "check": "suite layer: conftest guards both replacement and both retired roots and sets the variable for child processes",
+   "pass": true,
+   "detail": {
+    "conftest_roots": 21
+   }
+  },
+  {
+   "id": "F6c",
+   "check": "authorisation layer: a run needs an OWNER-NNN row naming E-T2 and the LF SHA-256 of the record in FREEZE_FILE, which is the option B record",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "F7a",
+   "check": "registration, P2 and D-1 section hashes identical in the D-1 and option B records (and the registration and P2 ones in the round-13 record)",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "id": "F7b",
+   "check": "the D-1 manifest is a subset of the new one; among shared files only the E-T2 script's hash differs; the added files are exactly the nine",
+   "pass": true,
+   "detail": {
+    "shared_changed": [
+     "scripts/m2_4/e_t2_p2.py"
+    ]
+   }
+  },
+  {
+   "id": "F7c",
+   "check": "each added file is byte-identical (LF) at the CP1 freeze, the D-1 freeze and the option B freeze (nothing executed by E-T2 changed while it was unfrozen)",
+   "pass": true,
+   "detail": {
+    "changed": {}
+   }
+  },
+  {
+   "id": "F7d",
+   "check": "every top-level name of the script changed since the D-1 freeze is an option B item (manifest, record name, superseded record, freeze function, docstring); imports unchanged",
+   "pass": true,
+   "detail": {
+    "changed": [
+     "EXTRA_SOURCES",
+     "FREEZE_FILE",
+     "SUPERSEDED_D1_FREEZE",
+     "__doc__",
+     "freeze"
+    ],
+    "outside_scope": []
+   }
+  },
+  {
+   "id": "F7e",
+   "check": "sizes, alpha, bands, caps, NEAR, capture statistics, decisions, labels, roots, protection, authorisation and the run byte-for-byte unchanged since the D-1 freeze (AST); the statistical ones also since the CP1 freeze",
+   "pass": true,
+   "detail": {
+    "names": [
+     "N_PER_FAMILY",
+     "ALPHA_T",
+     "FAMILIES",
+     "HANN_FAMILIES",
+     "LAW_LEVELS",
+     "STAGE1_REJECT_AT",
+     "STAGE2_REJECT_AT",
+     "L1_BAND",
+     "L2_BAND",
+     "L3_BAND",
+     "H1_BAND",
+     "H2_BAND",
+     "H3_MAX",
+     "CAP_REJECT_AT",
+     "L3X_BAND",
+     "NEAR",
+     "capture_stats",
+     "run_family",
+     "integrity_ok",
+     "stage1_rules",
+     "family_rules",
+     "decide_stage1",
+     "decide_final",
+     "STAGE_LABELS",
+     "STAGE_ROOTS",
+     "RETIRED_LABELS",
+     "RETIRED_ROOTS",
+     "_stage",
+     "run",
+     "assert_drawable",
+     "protected_roots",
+     "check_authorisation",
+     "frozen_hashes"
+    ]
+   }
+  },
+  {
+   "id": "F8a",
+   "check": "both superseded freeze records are byte-identical (LF) to their recorded hashes, committed once, and listed in the new record's supersedes",
+   "pass": true,
+   "detail": {
+    "results/m2.4/e_t2/freeze_record.json": {
+     "lf": "49b52d08d827dc98ff214cd85eee472352433c41aa421795a1d6be63f4f367d6",
+     "commits": 1
+    },
+    "results/m2.4/e_t2_d1/freeze_record.json": {
+     "lf": "c530bc23fd46976e6ce3abfa7e2ec5902a13551de61876d730506cde10cc5de5",
+     "commits": 1
+    }
+   }
+  }
+ ],
+ "not_checked_here": "the reviewer's own verification; the owner's authorisation (D1); runtime protection of the 18 E-T2 tests is recorded separately (guarded pytest run); a draw outside the repository's records cannot be excluded by inspection"
+}

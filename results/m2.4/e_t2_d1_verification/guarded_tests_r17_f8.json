@@ -1,0 +1,10 @@
+{
+ "run": "E-T2 tests under the outer stream guard after F-R16-8 option B (R4-ET2, F6 runtime)",
+ "head": "532bd883a68c35d861c1bd3ba6ac992ddbaca2bd",
+ "command": "DSP_LAB_OUTER_GUARD_LOG=<log> PYTHONPATH=scripts/m2_4:src python -m pytest -p outer_stream_guard -q -p no:cacheprovider tests/analytic/test_m2_4_e_t2_d1.py tests/analytic/test_m2_4_e_t2_p2.py",
+ "result": "18 passed in 4.32s",
+ "outer_guard_events": [],
+ "positive_control": "DSP_LAB_OUTER_GUARD_CANARY=12345: SeedSequence, default_rng and PCG64 each refused and logged (3 of 3)",
+ "python": "3.13.18",
+ "numpy": "2.5.3"
+}
