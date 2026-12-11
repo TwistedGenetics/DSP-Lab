@@ -1,0 +1,31 @@
+{
+ "run_id": "48771203772",
+ "workflow": "m1-core",
+ "event": "push",
+ "head_sha": "dbc5004f8eebe40c05385caf749729a6a06dbbca",
+ "branch": "development/m2-advanced",
+ "url": "https://github.com/TwistedGenetics/DSP-Lab/actions/runs/48771203772",
+ "conclusion": "success",
+ "started": "2026-12-11T11:14:24Z",
+ "completed": "2026-12-11T11:32:24Z",
+ "jobs": {
+  "linux-x64": "success",
+  "commit evidence to branch": "skipped (single-platform run)",
+  "cross-platform comparison": "skipped (single-platform run)"
+ },
+ "pytest": "=========== 3212 passed, 33 skipped, 1 xfailed in 745.68s (0:12:25) ============",
+ "validate_lab": "Overall: PASS (PASS=198; total=198) exit=0",
+ "exit_codes": "pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0",
+ "inventory": "inventory up to date",
+ "configuration_equivalence": [
+  "{\"checks_compared\": 264, \"checks_with_changed_tolerance_expected_or_verdict\": 0, \"max_abs_measured_difference\": 0.0, \"measurements_not_identical\": 0, \"cases_add",
+  "\"checks_compared\": 906,",
+  "\"checks_compared\": 1503,",
+  "{\"checks_compared\": 884, \"checks_with_changed_tolerance_expected_or_verdict\": 0, \"max_abs_measured_difference\": 0.0, \"measurements_not_identical\": 0, \"cases_add"
+ ],
+ "not_binding": "Linux leg only; no macOS or Windows leg, so this is regression evidence, not the binding three-platform validation (R4-BIND, owner D6)",
+ "artifacts": "not downloaded: the artifact storage host is refused by this workspace (LIM-122); the job log is kept instead",
+ "estimated_gross_usd": "about 0.11 (18 Linux minutes x $0.006; CI_BUDGET rates; not verified billing)",
+ "log_file": "ci_48771203772_linux-x64.log",
+ "log_sha256": "604bb4da055f7e1ba7b0aabe3b6d26ba2413baecdc746141abc789737721cd44"
+}

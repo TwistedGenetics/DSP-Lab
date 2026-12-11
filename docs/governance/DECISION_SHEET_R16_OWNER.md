@@ -201,3 +201,32 @@ as they are; new files only for new comparisons.
 F-R16-8 (re-freeze E-T2 or check by hand), F-R16-10 and rule O-4a, the TB3 support findings, the M2.7–M2.10 contracts,
 the SUP-GRIT-R1 size, whether the i9 package's CPU limit (low priority + worker cap) is enough, the CI diagnostic
 option.
+
+## After checkpoint 4 (11 December 2026): the one current list (round 17 direction s16)
+
+This replaces the two lists above for anything still open. Nothing here is urgent, and none of it stops the rest of
+DSP-Lab. Decisions you have already made (OWNER-001 to OWNER-031) are not asked again.
+
+### A. Listening (unchanged; one session)
+
+L1 release length (retrigger, note-off, STOP) · L2 slice points (flams and refined positions) · L3 end-of-sample
+guard · L4 browser audition release · L5 OctaMED character and volume behaviour.
+
+### B. Your approvals
+
+| # | Decision | When | Engineering recommendation |
+|---|---|---|---|
+| D1 | **E-T2 run:** a new owner decision naming the exact freeze hash `b71d6f34b4dd92ee1455790f0e53bbe5385cdb71b4bced2d484e412f2777632d` (the corrected freeze; the old `c530bc23…` is superseded and must not be named) | only after ChatGPT has verified that hash | — (yours, after the reviewer) |
+| D2 | **Instrument-replacement memory ceiling:** "512 MB, or one-eighth of the computer's memory if that is less" — a maximum, never memory set aside | before the product builds anything that depends on it | confirm |
+| D3 | **What happens when that ceiling is full:** the edit is **refused** with a clear message, or **waits** (deferred, with a message) until old sounds have finished and memory is free. Notes are never cut short and sample data still in use is never freed | with D2 | **changed after the review:** refuse or defer (the earlier "fade the old notes out" option is no longer recommended) |
+| D4 | **UADE (OctaMED reference):** attach the three archives (UADE 3.05, bencode-tools v1.0.1, libzakalwe v1.0.0; links and file names in `OCTAMED_UADE_DEPENDENCY_MANIFEST_R16.md`), or allow `zakalwe.fi` and `gitlab.com` for this workspace | when convenient | either works; attaching is quickest |
+| D5 | **i9 scaling run:** permission when the PC is idle | after ChatGPT reviews the new CPU-limit design (round 17) | wait for that design |
+| D6 | **One full three-platform CI run** on the final round 16 source (about $0.5 gross) | now that round 16 is closing | approve one consolidated run |
+| D7 | `m2.2-baseline` tag | optional | unchanged |
+| D8 | **New GRIT reference set** (SUP-GRIT-R1, 226 renders, made by the Twisted Tracker session; the 152 existing renders untouched) | ChatGPT has approved the test design, so this is now yours | approve when convenient |
+
+### C. Not yours (ChatGPT decides; listed so nobody asks you)
+
+Verification of the corrected E-T2 freeze; the PR-AUD-001 implementation checks at each product stage; the CPU-limit
+design; the diagnostic workflow change; the M2.3 acceptance package; the M2.7–M2.10 roadmap and prototypes; the
+shared product validation contract.
