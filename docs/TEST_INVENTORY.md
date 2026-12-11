@@ -241,7 +241,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 118 (1440 test functions)
+## pytest modules: 119 (1441 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -283,6 +283,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/analytic/test_m2_5_revision5.py` | 7 | Pre-registration Revision 5 of M2.5 (A3(b) on the cross-capture standardised error, R5-2) and its harness code. |
 | `tests/analytic/test_m2_5_round4_facts.py` | 13 | M2.5 round 4 (checkpoint 18): regression tests for the facts that pre-registration Revision 2 and V1b-R1 rest on. |
 | `tests/analytic/test_m2_6_shared_statistics.py` | 13 | M2.6 round 5, item 1: numerical agreement of the duplicate and near-duplicate implementations listed in |
+| `tests/analytic/test_m2_7_m2_10_expected_outcomes_r16.py` | 1 | M2.7-M2.10 expected outcomes (docs/M2_7_M2_10_CONTRACTS_R16.md s3; round 16 CP3 R3-M27): MX-EO-01. |
 | `tests/analytic/test_measurement_config.py` | 36 | LAB-M1-012: versioned measurement configuration. |
 | `tests/analytic/test_nonlinear_models_stage_e.py` | 26 | M2.3 Stage E: nonlinear and quantiser aliasing models and the image role (docs/M2_3_STAGE_E_DESIGN.md). |
 | `tests/analytic/test_oscillator_models_stage_d.py` | 15 | M2.3 Stage D: oscillator reference models (docs/M2_3_STAGE_D_DESIGN.md): D-1, D-7, D-8 (mutations), D-9. |
