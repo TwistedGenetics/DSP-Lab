@@ -72,4 +72,9 @@ The permanent engineering rules are in AGENTS.md (11 lines). Always follow them.
 - Never overwrite or regenerate an existing reference render to make a test pass; new reference coverage is
   separately versioned and reviewed.
 - Before a product-side study, read the product's latest checkpoint report and test only what it does not already cover.
+- Repository audits and verifiers count only git-tracked files: CI builds `.venv` inside the checkout (F-R17-3).
+- Tests depend only on pinned packages; a test module that needs an unpinned one (e.g. PyYAML) is silently
+  skipped in CI.
+- Push a freeze's code commit and its record together before any `git pull --rebase`: a rebase rewrites the commit
+  hash the freeze record names.
 - Keep replies short. Show diffs or targeted edits, never whole files.
