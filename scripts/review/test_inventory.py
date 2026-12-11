@@ -19,11 +19,22 @@ from dsp_lab.runner import selftest  # noqa: E402
 from dsp_lab.runner.framework import IMPLEMENTED_DSP_IDS  # noqa: E402
 
 
+def count_test_functions(tree: ast.Module) -> int:
+    """Test functions pytest collects by default: top-level ``test_*`` (sync or async) and ``test*`` methods of
+    top-level ``Test*`` classes (round 16 CP3 R3-INV: class-based tests were previously not counted; none existed)."""
+    funcs = (ast.FunctionDef, ast.AsyncFunctionDef)
+    n = sum(1 for node in tree.body if isinstance(node, funcs) and node.name.startswith("test_"))
+    for node in tree.body:
+        if isinstance(node, ast.ClassDef) and node.name.startswith("Test"):
+            n += sum(1 for m in node.body if isinstance(m, funcs) and m.name.startswith("test"))
+    return n
+
+
 def _pytest_modules() -> list[tuple[str, int, str]]:
     rows = []
     for p in sorted((ROOT / "tests").rglob("test_*.py")):
         tree = ast.parse(p.read_text(encoding="utf-8"))
-        n = sum(1 for node in tree.body if isinstance(node, ast.FunctionDef) and node.name.startswith("test_"))
+        n = count_test_functions(tree)
         doc = (ast.get_docstring(tree) or "").strip().splitlines()
         rows.append((str(p.relative_to(ROOT)).replace("\\", "/"), n, doc[0] if doc else ""))
     return rows

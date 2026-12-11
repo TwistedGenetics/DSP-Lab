@@ -178,6 +178,11 @@ jobs:
           path: results/m1/${{ steps.tag.outputs.tag }}/
           if-no-files-found: error
           retention-days: 90
+      - name: Test inventory consistency (R3-INV; Linux leg only, about 1 s)
+        # docs/TEST_INVENTORY.md must match scripts/review/test_inventory.py; after the evidence upload so a stale
+        # inventory never withholds platform evidence, but it still fails the job.
+        if: always() && runner.os == 'Linux'
+        run: .venv/bin/python scripts/review/test_inventory.py --check
 
   compare:
     # LAB-M1-013: the three platforms' evidence must be compatible (same commit,

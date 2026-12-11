@@ -241,7 +241,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 100 (1326 test functions)
+## pytest modules: 117 (1437 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -260,6 +260,10 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/analytic/test_line_gate_scope.py` | 23 | M2.3 line-claim scope labels (docs/M2_3_GATE_SCOPE_REVIEW.md; dsp_lab.runner.line_scope; OWNER-029). |
 | `tests/analytic/test_lines.py` | 20 | M2.3 Stage B: spectral line measurement (dsp_lab.analysis.lines) against independent computations. |
 | `tests/analytic/test_m2_4_binding_harness.py` | 14 | M2.4 binding harness (scripts/m2_4/binding_evaluation.py): refusals, records and determinism. |
+| `tests/analytic/test_m2_4_e_t2_d1.py` | 7 | E-T2 deviation D-1 remediation (docs/M2_4_E_T2_D1_ROOT_REPLACEMENT.md; round 16 CP2 reviewer direction R-D1). |
+| `tests/analytic/test_m2_4_e_t2_final_r15.py` | 6 | M2.4 E-T2 round-15 final comparison (scripts/m2_4/e_t2_final_r15.py): the facts it rests on. IDs M24-ET2-R15-01..06. |
+| `tests/analytic/test_m2_4_e_t2_p2.py` | 10 | E-T2 package P2 script (scripts/m2_4/e_t2_p2.py; docs/M2_4_E_T2_PREREGISTRATION_P2.md; reviewer decision C9). |
+| `tests/analytic/test_m2_4_e_t2_power_r14.py` | 7 | E-T2 round-14 clarifications (docs/M2_4_E_T2_CLARIFICATIONS_R14.md): the exact arithmetic of |
 | `tests/analytic/test_m2_4_mock_converter_fixtures.py` | 5 | M2.4 round 4: the specified mock-converter fixtures (``tests/analytic/m2_4_mock_converters.py``) are the round-3 |
 | `tests/analytic/test_m2_4_production_increment_1.py` | 23 | M2.4 production increment 1: ``analysis/resampling.py`` and ``signals/resamplers.py`` against the independent |
 | `tests/analytic/test_m2_4_production_increment_2.py` | 23 | M2.4 production increment 2: ``fractional_delay_error``, ``latency``, ``round_trip`` and the batched unplanned |
@@ -268,10 +272,14 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/analytic/test_m2_4_trusted_gate_power.py` | 4 | Exact arithmetic of docs/M2_4_TRUSTED_GATE_POWER.md (round 12): second computations, boundaries, mutations. |
 | `tests/analytic/test_m2_4_trusted_gate_tail_calibration.py` | 7 | E-T2 (docs/M2_4_TRUSTED_GATE_TAIL_CALIBRATION_E_T2.md): the design arithmetic, its registered bands, the L0 check |
 | `tests/analytic/test_m2_5_binding_harness.py` | 9 | Safety and determinism of scripts/m2_5/binding_evaluation.py (pre-registration Revision 4, round-9 rules). |
+| `tests/analytic/test_m2_5_exit_code_4_r16.py` | 4 | Exit code 4 for an incomplete (crashed) M2.5 evaluation (reviewer decision C10, round 16 checkpoint 1). |
+| `tests/analytic/test_m2_5_family_jobs.py` | 3 | Family-level ``--jobs`` of the default path of scripts/m2_5/binding_evaluation.py (round 14, TASK.md section 13; |
 | `tests/analytic/test_m2_5_parallel.py` | 10 | Opt-in unit mode of scripts/m2_5/binding_evaluation.py (docs/M2_5_PARALLEL_EXECUTION.md, round 12, OWNER-030). |
 | `tests/analytic/test_m2_5_parallel_recovery.py` | 5 | Failure recovery of the unit mode of scripts/m2_5/binding_evaluation.py (round 13, TASK.md section 12; |
+| `tests/analytic/test_m2_5_platform_records_r15.py` | 6 | M2.5 cross-platform record comparison (scripts/m2_5/compare_platform_records.py), prepared for the next binding |
 | `tests/analytic/test_m2_5_production_increment_1.py` | 22 | M2.5 production increment 1 (docs/M2_5_PRODUCTION_INCREMENT_1.md): dsp_lab.analysis.nonlinear_lines and |
 | `tests/analytic/test_m2_5_production_increment_2.py` | 23 | M2.5 production increment 2 (docs/M2_5_PRODUCTION_INCREMENT_2.md): dsp_lab.analysis.imd and |
+| `tests/analytic/test_m2_5_review_r14.py` | 2 | Targeted review evidence for M2.5 Revision 5 decisions D2 and D7 (round 14, TASK.md section 13; |
 | `tests/analytic/test_m2_5_revision5.py` | 7 | Pre-registration Revision 5 of M2.5 (A3(b) on the cross-capture standardised error, R5-2) and its harness code. |
 | `tests/analytic/test_m2_5_round4_facts.py` | 13 | M2.5 round 4 (checkpoint 18): regression tests for the facts that pre-registration Revision 2 and V1b-R1 rest on. |
 | `tests/analytic/test_m2_6_shared_statistics.py` | 13 | M2.6 round 5, item 1: numerical agreement of the duplicate and near-duplicate implementations listed in |
@@ -280,6 +288,10 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/analytic/test_oscillator_models_stage_d.py` | 15 | M2.3 Stage D: oscillator reference models (docs/M2_3_STAGE_D_DESIGN.md): D-1, D-7, D-8 (mutations), D-9. |
 | `tests/analytic/test_product_anticlick_tools.py` | 3 | The outgoing-release study tools (scripts/product/twisted_tracker): the identities they rest on. |
 | `tests/analytic/test_product_pb008_r13_tools.py` | 9 | PB-008 round-13 release study tools (scripts/product/twisted_tracker/pb008_r13_release.py): the facts its |
+| `tests/analytic/test_product_pb008_r14_tools.py` | 8 | PB-008 round-14 study tools (scripts/product/twisted_tracker/pb008_r14_flam.py, pb008_r14_guard.py): the facts their |
+| `tests/analytic/test_product_pb008_r15_tools.py` | 13 | PB-008 round-15 study tools (scripts/product/twisted_tracker/pb008_r15_slices.py, browser_r15_model.py, |
+| `tests/analytic/test_product_pb008_r16_release_preservation.py` | 8 | PB-008 round 16 (ROUND_16.md s5, TASK.md s3; decision sheet C14): the fixed release candidates against the s5 |
+| `tests/analytic/test_product_pb008_r16_song_replacement.py` | 5 | PB-008 round 16 (TASK.md s4): project replacement while release tails sound, through the product engine. |
 | `tests/analytic/test_product_pb008_tools.py` | 6 | PB-008 round-12 study tools (scripts/product/twisted_tracker): the facts the measurements rest on. |
 | `tests/analytic/test_reference_distributions.py` | 19 | Tests of ``dsp_lab.reference.distributions`` (M2.6 round 6; gap G1 and recommendation R-1 of |
 | `tests/analytic/test_reference_estimators.py` | 37 | Tests of the independent line-estimator reference ``dsp_lab.reference.estimators`` (owner: M2.6; decision CQ-2, |
@@ -296,7 +308,9 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/analytic/test_reference_nonlinear_round3.py` | 19 | Round-3 tests of ``dsp_lab.reference.nonlinear`` (M2.5 workstream; checkpoint 17). |
 | `tests/analytic/test_reference_selfcheck.py` | 8 | Check the closed-form references themselves against brute-force summation |
 | `tests/analytic/test_reference_series.py` | 45 | Tests of the independent oscillator-spectra reference ``dsp_lab.reference.series`` (C13 owner: M2.6). |
+| `tests/analytic/test_research_octamed_r14.py` | 10 | Round 14 experimental OctaMED split-channel model (scripts/research/octamed_r14_model.py) and its listening set. |
 | `tests/analytic/test_research_octamed_split_model.py` | 4 | Round 13 experimental OctaMED split-channel model (scripts/research/octamed_split_model.py): the documented facts |
+| `tests/analytic/test_test_inventory_generator.py` | 2 | Test inventory generator (scripts/review/test_inventory.py; round 16 CP3 direction s11, R3-INV): INV-01 to INV-02. |
 | `tests/analytic/test_thd_order_limit.py` | 9 | LAB-M1-005: limited-order THD is labelled as such and the excluded orders are reported. |
 | `tests/analytic/test_transfer_reference.py` | 20 | M2.1 reference and independence tests. |
 | `tests/analytic/test_twisted_tracker_reference.py` | 6 | Retained Twisted Tracker reference renders (scripts/product/twisted_tracker/reference.py): the fixed-point storage |
@@ -315,12 +329,15 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/integration/test_m2_1_closure_addendum.py` | 4 | M2.1 maintenance addendum (review document 13, section 5; corrected under review document 16, section 19 step 4). |
 | `tests/integration/test_m2_1_maintenance_verification.py` | 5 | M2.1 maintenance: remaining targeted verification of V-1 and V-2 (review document 12, section 13). |
 | `tests/integration/test_m2_2_acceptance_record.py` | 2 | M2.2 acceptance record prepared for owner approval (checkpoint 18 section 1): LAB-ACR-001..002. |
+| `tests/integration/test_m2_2_baseline_record.py` | 2 | M2.2 accepted baseline record (round 16 CP2 direction s3, OWNER-031 P4): LAB-ACR-003..004. |
 | `tests/integration/test_m2_2_proposed_baseline.py` | 4 | The PROPOSED M2.2 baseline manifest (review document 13 section 11; not accepted, tag not created). |
 | `tests/integration/test_m2_2_proposed_baseline_r2.py` | 5 | Regenerated proposed M2.2 baseline, revision 2 (checkpoint 17, section 1). |
 | `tests/integration/test_m2_3_claim_scope_census_r13.py` | 5 | Read-only review helper scripts/review/m2_3_claim_scope_census_r13.py (round 13): its counting rules on real |
+| `tests/integration/test_m2_3_claim_scope_cs_r16.py` | 11 | M2.3 spectral claim scope on the opt-in measurement revision: requirements CS-1 to CS-7 (reviewer decision C8, round 16; |
 | `tests/integration/test_m2_3_conditional_claim_census.py` | 6 | Read-only review helper scripts/review/m2_3_conditional_claim_census.py (round 12): its counting rules, on one real |
+| `tests/integration/test_m2_5_scaling_safeguards.py` | 6 | M2.5 scaling package safeguards (round 16 CP2 direction s5, R-I9; docs/M2_5_SCALING_PACKAGE_R16.md): SCL-01..05. |
 | `tests/integration/test_measurement_gate.py` | 9 | Enforceable limitation handling at the orchestration layer (review document 13 section 6). |
-| `tests/integration/test_production_guard.py` | 13 | Music Production Mode guard (checkpoint 17 section 7, checkpoint 18 section 8; mandatory on the MacBook): |
+| `tests/integration/test_production_guard.py` | 14 | Music Production Mode guard (checkpoint 17 section 7, checkpoint 18 section 8; mandatory on the MacBook): |
 | `tests/integration/test_production_guard_state_race.py` | 1 | Regression test: the production guard's state file must survive concurrent writers. |
 | `tests/integration/test_report_schema3_implementation.py` | 6 | Report schema 3: controlled implementation and compatibility tests, INACTIVE (checkpoint 18 section 3): |
 | `tests/integration/test_report_schema3_proposal.py` | 8 | Report schema dsp-lab.report/3 PROPOSAL (checkpoint 17 section 3; LIM-99): LAB-RS3-001..008. |
