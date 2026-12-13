@@ -32,18 +32,29 @@ running music application is supplementary:
   protected paths     a command naming a path inside an audio plug-in, driver or application location is refused
                       (exit 73): DSP-Lab never writes to Ableton, Core Audio, interface drivers or production plug-ins
   no background work  no daemon, no service, no runner: the guard runs only while it wraps a workload
+  boot binding (G-1)  the permission is bound to the current boot (Linux boot_id, macOS boot session UUID, Windows
+                      kernel boot time and boot counter): a restart revokes it, and a permission or boot identity that
+                      cannot be verified counts as NOT permitted (fail closed; V1.0 direction s5, LAB-MPM-015)
+  Windows job object  on Windows every workload runs inside a job object (scripts/local/job_control.py): process-tree
+                      containment without breakaway, kill-on-close, BELOW_NORMAL priority for every process, the
+                      memory budget as a hard job memory limit, and with `--profile SAFE-n` a hard CPU-rate ceiling of
+                      n % of all logical processors (default BENCH-LP: no CPU ceiling, so a wrapped package that sets
+                      its own ceiling is not throttled). POSIX: a CPU ceiling is not enforceable and is refused (exit
+                      78), never claimed
 State: ~/.config/twisted-genetics/dsp-lab/ (state.json, events.jsonl, queue/). Exit codes: 0 or the workload's own
-code; 73 protected path; 75 production mode (refused or stopped); 77 awaiting the owner's permission; 130 cancelled
-by the owner.
+code; 73 protected path; 75 production mode (refused or stopped); 77 awaiting the owner's permission (also: boot
+identity changed or unverifiable); 78 a requested resource ceiling cannot be applied here (refused, nothing started);
+130 cancelled by the owner.
 
   python scripts/local/production_guard.py status            exit 0 clear and permitted, 75 active, 77 not permitted
   python scripts/local/production_guard.py enter [--reason TEXT] | leave | permit [--note TEXT]
-  python scripts/local/production_guard.py run -- CMD ...    run CMD under the guard
+  python scripts/local/production_guard.py run [--profile BENCH-LP|SAFE-n] -- CMD ...    run CMD under the guard
   python scripts/local/production_guard.py queue | requeue ID | drop ID
 """
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import signal
@@ -59,6 +70,7 @@ from typing import Any, Callable
 EX_PRODUCTION = 75   # EX_TEMPFAIL: refused or stopped because production mode is active; try again later
 EX_NOPERM = 77       # EX_NOPERM: the owner has not permitted local computing since the last mode change or stop
 EX_PROTECTED = 73    # EX_CANTCREAT: the command names a protected audio location
+EX_CONFIG = 78       # EX_CONFIG: a requested resource ceiling cannot be applied on this platform; nothing started
 EX_CANCELLED = 130   # the owner cancelled the guard (Ctrl+C, or SIGTERM / SIGHUP / CTRL_BREAK to the guard): the
                      # workload and its processes are stopped first; the stop revokes the permission
 STOP_GRACE_S = 10.0
@@ -71,6 +83,21 @@ APPS_EXACT = {"live", "reaper", "reason", "renoise", "mpc", "mainstage", "logic 
 APPS_PREFIX = ("ableton live", "logic pro", "bitwig", "cubase", "nuendo", "studio one", "pro tools", "fl studio",
                "fl64", "maschine", "mpc ", "reaper", "renoise", "mainstage")
 POLL_S = 5.0
+
+
+def _load_job_control():
+    """scripts/local/job_control.py, loaded by path (the guard runs without an install)."""
+    name = "dsp_lab_job_control"
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).resolve().with_name("job_control.py"))
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod                                     # dataclasses resolve annotations through sys.modules
+    spec.loader.exec_module(mod)
+    return mod
+
+
+JC = _load_job_control()
 
 
 def config_dir() -> Path:
@@ -220,17 +247,77 @@ def leave() -> bool:
     return existed
 
 
+def _windows_boot_identity() -> str | None:
+    """Kernel boot time (NtQuerySystemInformation, SystemTimeOfDayInformation; whole seconds) plus the boot counter
+    (registry PrefetchParameters BootId) when readable. A clock step that moves the recorded boot time revokes the
+    permission too: fail closed. Windows Fast Startup "Shut down" resumes the same kernel session, so it is not a
+    new boot (documented limitation; a Restart is)."""
+    import ctypes
+
+    class _TOD(ctypes.Structure):
+        _fields_ = [("BootTime", ctypes.c_int64), ("CurrentTime", ctypes.c_int64), ("TimeZoneBias", ctypes.c_int64),
+                    ("TimeZoneId", ctypes.c_uint32), ("Reserved", ctypes.c_uint32), ("BootTimeBias", ctypes.c_uint64),
+                    ("SleepTimeBias", ctypes.c_uint64)]
+    tod, n = _TOD(), ctypes.c_uint32(0)
+    nt = ctypes.WinDLL("ntdll")                                             # type: ignore[attr-defined]
+    nt.NtQuerySystemInformation.restype = ctypes.c_int32
+    nt.NtQuerySystemInformation.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_uint32,
+                                            ctypes.POINTER(ctypes.c_uint32)]
+    if nt.NtQuerySystemInformation(3, ctypes.byref(tod), ctypes.sizeof(tod), ctypes.byref(n)) != 0 or not tod.BootTime:
+        return None
+    ident = f"windows-boot-time:{tod.BootTime // 10_000_000}"
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\Session Manager"
+                                                       r"\Memory Management\PrefetchParameters") as k:
+            ident += f";boot-id:{int(winreg.QueryValueEx(k, 'BootId')[0])}"
+    except (OSError, ValueError):
+        pass
+    return ident
+
+
+def boot_id() -> str | None:
+    """Identity of the current boot (guard gap G-1), or None when it cannot be determined (callers fail closed)."""
+    try:
+        if sys.platform.startswith("linux"):
+            v = Path("/proc/sys/kernel/random/boot_id").read_text(encoding="ascii").strip()
+            return f"linux-boot-id:{v}" if v else None
+        if sys.platform == "darwin":
+            v = subprocess.run(["sysctl", "-n", "kern.bootsessionuuid"], capture_output=True, text=True,
+                               timeout=10).stdout.strip()
+            if v:
+                return f"darwin-boot-session:{v}"
+            import re
+            m = re.search(r"sec = (\d+), usec = (\d+)", subprocess.run(["sysctl", "-n", "kern.boottime"],
+                                                                         capture_output=True, text=True,
+                                                                         timeout=10).stdout)
+            return f"darwin-boot-time:{m.group(1)}.{m.group(2)}" if m else None
+        if os.name == "nt":
+            return _windows_boot_identity()
+    except Exception:                                                       # noqa: BLE001 - fail closed
+        return None
+    return None
+
+
 def permit(note: str = "", check: Callable[[], "Status"] | None = None) -> tuple[bool, str]:
-    """Owner's permission to resume local computing. Refused while production mode is active."""
+    """Owner's permission to resume local computing, bound to the current boot (G-1). Refused while production mode
+    is active, and refused when the boot identity cannot be determined (fail closed)."""
     st = (check or status)()
     if st.active:
         return False, "production mode is active: " + "; ".join(st.reasons)
-    _event("permitted", note=note)
-    return True, "local computing permitted"
+    bid = boot_id()
+    if bid is None:
+        return False, "the boot identity of this machine cannot be determined: local computing stays refused (G-1)"
+    _event("permitted", note=note, boot_id=bid)
+    st2 = _load_state()
+    st2["permitted_boot_id"] = bid
+    _save_state(st2)
+    return True, "local computing permitted until the next restart, stop or mode change"
 
 
 def permission() -> tuple[bool, str]:
-    """Permitted iff the last permission is later than the last entry, leave and stop (and a permission exists)."""
+    """Permitted iff a permission exists, is later than the last entry, leave and stop, was given in THIS boot
+    (G-1), and the boot identity can be verified now. Anything unverifiable is not permitted (fail closed)."""
     st = _load_state()
     p = st.get("permitted_at")
     if p is None:
@@ -238,7 +325,15 @@ def permission() -> tuple[bool, str]:
     later = {k: st[k] for k in ("entered_at", "left_at", "stopped_at") if k in st and st[k] >= p}
     if later:
         return False, f"permission predates {', '.join(sorted(k[:-3] for k in later))}: run `production_guard.py permit`"
-    return True, f"permitted at {st.get('permitted_utc')}"
+    granted = st.get("permitted_boot_id")
+    if not granted:
+        return False, "the permission is not bound to a boot (recorded before G-1): run `production_guard.py permit`"
+    now = boot_id()
+    if now is None:
+        return False, "the boot identity cannot be verified now (fail closed): run `production_guard.py permit`"
+    if now != granted:
+        return False, "the machine has restarted since the permission: run `production_guard.py permit`"
+    return True, f"permitted at {st.get('permitted_utc')} (this boot)"
 
 
 _ENV_KEEP = ("OMP_", "OPENBLAS_", "MKL_", "VECLIB_", "NUMEXPR_", "DSPLAB_", "PYTHONPATH")
@@ -418,18 +513,23 @@ def low_priority_description() -> str:
 
 # ------------------------------------------------------------------ guarded execution
 
-def _kill_tree(p: subprocess.Popen, grace_s: float = STOP_GRACE_S) -> None:
-    """Safe stop: ask the whole process group to terminate, wait up to grace_s, then force."""
-    if p.poll() is not None:
-        return
+def _kill_tree(p: subprocess.Popen, grace_s: float = STOP_GRACE_S, job: Any = None) -> None:
+    """Safe stop: ask the whole process group to terminate, wait up to grace_s, then force (Windows with a job:
+    TerminateJobObject, which ends every process of the tree, including any that left the process group)."""
     if os.name == "nt":
-        try:
-            p.send_signal(signal.CTRL_BREAK_EVENT)
-            p.wait(timeout=grace_s)
-        except (subprocess.TimeoutExpired, OSError, ValueError):
-            pass
         if p.poll() is None:
+            try:
+                p.send_signal(signal.CTRL_BREAK_EVENT)
+                p.wait(timeout=grace_s)
+            except (subprocess.TimeoutExpired, OSError, ValueError):
+                pass
+        if job is not None:
+            job.terminate(1)
+            JC.wait_gone(job, grace_s)
+        elif p.poll() is None:
             subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True)
+        return
+    if p.poll() is not None:
         return
     try:
         os.killpg(p.pid, signal.SIGTERM)
@@ -469,14 +569,23 @@ def install_cancel_handlers() -> None:
                 pass
 
 
+def default_limits(profile: str = "BENCH-LP") -> Any:
+    """The guard's job limits: the profile's CPU cap; Windows additionally the memory budget as a hard job memory
+    limit (POSIX: no job; the budget is reported, not enforced by the guard)."""
+    _, cap = JC.parse_profile(profile)
+    return JC.Limits(cpu_cap_percent=cap, max_memory_bytes=memory_budget_bytes() if os.name == "nt" else None)
+
+
 def run_guarded(cmd: list[str], *, env: dict | None = None, cwd: str | None = None, poll_s: float = POLL_S,
                 capture: bool = False, check: Callable[[], Status] = status, require_permission: bool = True,
                 record: bool = True, grace_s: float = STOP_GRACE_S,
-                request_id: str | None = None) -> tuple[int, Status | None, str]:
+                request_id: str | None = None, limits: Any = None) -> tuple[int, Status | None, str]:
     """Run ``cmd`` at low priority under the guard. Returns (exit code, the Status that refused or stopped it or None,
     captured stdout). Exit codes: EX_PRODUCTION refused or stopped by production mode; EX_NOPERM no permission;
-    EX_PROTECTED protected path. With ``record`` a refused or stopped request is preserved in the queue and a stop
-    revokes the permission."""
+    EX_PROTECTED protected path; EX_CONFIG a requested resource ceiling cannot be applied (nothing started). With
+    ``record`` a refused or stopped request is preserved in the queue and a stop revokes the permission. Windows:
+    the workload runs in a job object with ``limits`` (default ``default_limits()``)."""
+    limits = default_limits() if limits is None else limits
     def keep(status_: str, reason: str) -> None:
         if not record:
             return
@@ -492,6 +601,9 @@ def run_guarded(cmd: list[str], *, env: dict | None = None, cwd: str | None = No
         if record:
             _event("refused_protected_path", command=list(cmd), paths=hits)
         return EX_PROTECTED, st, ""
+    why_not = JC.refuse_on_posix(limits)
+    if why_not:
+        return EX_CONFIG, Status(active=False, reasons=[why_not], checked_utc=_now(), action="refused_ceiling"), ""
     st = check()
     if st.active:
         st.action = "refused"
@@ -507,11 +619,16 @@ def run_guarded(cmd: list[str], *, env: dict | None = None, cwd: str | None = No
     if capture:
         kw["stdout"] = subprocess.PIPE
         kw["text"] = True
+    job = None
     if os.name == "nt":
-        kw["creationflags"] = subprocess.BELOW_NORMAL_PRIORITY_CLASS | subprocess.CREATE_NEW_PROCESS_GROUP
+        try:
+            p, job = JC.launch_in_job(list(cmd), limits, **kw)          # BELOW_NORMAL + new process group + job
+        except JC.JobError as e:
+            return EX_CONFIG, Status(active=False, reasons=[f"job object: {e}"], checked_utc=_now(),
+                                     action="refused_ceiling"), ""
     else:
         kw["start_new_session"] = True
-    p = subprocess.Popen(low_priority_prefix() + list(cmd), **kw)
+        p = subprocess.Popen(low_priority_prefix() + list(cmd), **kw)
     tripped: list[Status] = []
     done = threading.Event()
 
@@ -521,7 +638,7 @@ def run_guarded(cmd: list[str], *, env: dict | None = None, cwd: str | None = No
             if s.active:
                 s.action = "stopped"
                 tripped.append(s)
-                _kill_tree(p, grace_s)
+                _kill_tree(p, grace_s, job)
                 return
 
     t = threading.Thread(target=watch, daemon=True)
@@ -530,8 +647,10 @@ def run_guarded(cmd: list[str], *, env: dict | None = None, cwd: str | None = No
         out = _wait_interruptibly(p, capture)
     except KeyboardInterrupt:
         done.set()
-        _kill_tree(p, grace_s)
+        _kill_tree(p, grace_s, job)
         t.join(timeout=poll_s + 10)
+        if job is not None:
+            job.close()
         why = "cancelled by the owner (Ctrl+C or a stop signal to the guard)"
         if record:
             _event("stopped", command=list(cmd), reasons=[why])
@@ -540,6 +659,15 @@ def run_guarded(cmd: list[str], *, env: dict | None = None, cwd: str | None = No
     p.wait()
     done.set()
     t.join(timeout=poll_s + 10)
+    if job is not None:                       # cleanup: nothing of the tree may outlive the workload (kill on close)
+        acct = job.accounting()
+        if acct["active_processes"]:
+            job.terminate(1)
+            JC.wait_gone(job)
+        if record and (acct["active_processes"] or job.limit_violations()):
+            _event("job_cleanup", command=list(cmd), leftover_processes=acct["active_processes"],
+                   limit_violations=job.limit_violations())
+        job.close()
     if tripped:
         if record:
             _event("stopped", command=list(cmd), reasons=tripped[0].reasons)
@@ -561,6 +689,9 @@ def main(argv=None) -> int:
     pm.add_argument("--note", default="")
     r = sub.add_parser("run")
     r.add_argument("--poll-s", type=float, default=POLL_S)
+    r.add_argument("--profile", default="BENCH-LP",
+                   help="resource profile: BENCH-LP (no CPU ceiling) or SAFE-n (hard CPU ceiling of n %% of all "
+                        "logical processors, 5 <= n <= 100; Windows only, refused elsewhere)")
     r.add_argument("command", nargs=argparse.REMAINDER)
     sub.add_parser("queue")
     rq = sub.add_parser("requeue")
@@ -571,8 +702,10 @@ def main(argv=None) -> int:
     if a.cmd == "status":
         st = status()
         ok, why = permission()
-        rec = {**asdict(st), "permitted": ok, "permission": why, "max_workers": max_workers(),
-               "memory_budget_bytes": memory_budget_bytes(), "queued_requests": len(list_queue())}
+        rec = {**asdict(st), "permitted": ok, "permission": why, "boot_identity_available": boot_id() is not None,
+               "max_workers": max_workers(), "memory_budget_bytes": memory_budget_bytes(),
+               "cpu_ceiling": "Windows job object (run --profile SAFE-n)" if os.name == "nt" else JC.NOT_ENFORCEABLE,
+               "queued_requests": len(list_queue())}
         print(json.dumps(rec, indent=1))
         return EX_PRODUCTION if st.active else (0 if ok else EX_NOPERM)
     if a.cmd == "enter":
@@ -585,7 +718,7 @@ def main(argv=None) -> int:
     if a.cmd == "permit":
         ok, why = permit(a.note)
         print(why, file=sys.stdout if ok else sys.stderr)
-        return 0 if ok else EX_PRODUCTION
+        return 0 if ok else (EX_PRODUCTION if why.startswith("production mode") else EX_NOPERM)
     if a.cmd == "queue":
         print(json.dumps(list_queue(), indent=1))
         return 0
@@ -603,9 +736,16 @@ def main(argv=None) -> int:
         cmd = a.command[1:] if a.command[:1] == ["--"] else a.command
         if not cmd:
             ap.error("run needs a command after --")
+        try:
+            limits = default_limits(a.profile)
+        except ValueError as e:
+            print(f"DSP-Lab guard: {e}; nothing started", file=sys.stderr)
+            return EX_CONFIG
         install_cancel_handlers()
-        code, st, _ = run_guarded(cmd)
-    if st is not None:
+        code, st, _ = run_guarded(cmd, limits=limits)
+    if st is not None and st.action == "refused_ceiling":
+        print("DSP-Lab guard: refused, nothing started: " + "; ".join(st.reasons), file=sys.stderr)
+    elif st is not None:
         print(f"DSP-Lab guard: workload {st.action}; nothing from it is kept; the request is preserved in the queue. "
               + "; ".join(st.reasons), file=sys.stderr)
     return code

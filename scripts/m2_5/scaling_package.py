@@ -33,6 +33,16 @@ Safeguards (round 16 CP2 direction s5, R-I9; docs/M2_5_SCALING_PACKAGE_R16.md):
   cleanup        after every harness run, any process of its tree still alive is killed and counted; a leftover is
                  a failure
   priority       the harness runs at low priority (Windows BELOW_NORMAL, inherited by its workers; POSIX niceness 10)
+  job object     (Windows; V1.0 direction s5, docs/M2_5_CPU_RESOURCE_CEILING_R17.md) the harness runs inside a job
+                 object created and limited before it starts (scripts/local/job_control.py): the profile's hard CPU
+                 ceiling, the memory limit as a hard job memory limit, an active-process limit of the largest worker
+                 count + 4, BELOW_NORMAL for every process, no breakaway, kill-on-close, race-free start through a
+                 trampoline; a stop ends with TerminateJobObject; job accounting is recorded per run
+  profiles       --profile BENCH-LP (no CPU ceiling; scaling benchmarks: a point whose CPU share reaches the cap less 2
+                 points is invalid) or SAFE-n (hard ceiling n %, 5..100; timings never compared with BENCH-LP).
+                 Default SAFE-50 on Windows, BENCH-LP elsewhere, where a CPU ceiling is not enforceable and SAFE-n is
+                 refused by the preflight (exit 2). The record keeps system-relative CPU, worker-relative CPU
+                 (approximate on hybrid processors) and the priority apart
 Exit codes: 0 PASS; 1 FAIL; 2 refused by the preflight; 3 ABORTED (cancelled, production mode or memory limit; the
 partial result file says which; never evidence); 4 the package itself crashed (its harness trees are stopped first).
 
@@ -83,13 +93,14 @@ def _load_guard():
 
 
 GUARD = _load_guard()
+JC = GUARD.JC                      # scripts/local/job_control.py, loaded once by the guard
 
 
 class Abort(Exception):
     """The package was asked to stop: cancelled by a signal, production mode, or the memory limit."""
 
 
-_STATE: dict[str, Any] = {"proc": None, "seen": {}, "abort": None}
+_STATE: dict[str, Any] = {"proc": None, "seen": {}, "abort": None, "job": None, "limits": None}
 
 
 def processes() -> dict[int, tuple[int, int, float]]:
@@ -176,9 +187,11 @@ def _locked_versions() -> dict[str, str]:
 
 def preflight(scratch: Path, workers: list[int], max_memory_gib: float,
               guard_status: Callable[[], Any] | None = None, guard_permission: Callable[[], tuple] | None = None,
-              procs: Callable[[], dict] | None = None) -> dict[str, dict[str, Any]]:
+              procs: Callable[[], dict] | None = None, limits: Any = None) -> dict[str, dict[str, Any]]:
     """Every check: {"ok": bool, "detail": str}. Nothing is started or written."""
     c: dict[str, dict[str, Any]] = {}
+    ok_ceiling, why_ceiling = JC.probe(limits if limits is not None else JC.Limits())
+    c["resource_ceiling"] = {"ok": ok_ceiling, "detail": why_ceiling}
 
     def check(name: str, ok: bool, detail: str) -> None:
         c[name] = {"ok": bool(ok), "detail": detail}
@@ -242,8 +255,21 @@ def install_signal_handlers() -> None:
         signal.signal(s, _signal_stop)
 
 
-def stop_tree(proc: subprocess.Popen, grace_s: float = STOP_GRACE_S) -> None:
-    """Ask the harness's process group to stop, wait, then force; then kill any process of its tree still alive."""
+def stop_tree(proc: subprocess.Popen, grace_s: float = STOP_GRACE_S, job: Any = None) -> None:
+    """Ask the harness's process group to stop, wait, then force (Windows with a job: TerminateJobObject); then kill
+    any process of its tree still alive."""
+    job = job if job is not None else _STATE.get("job")
+    if WINDOWS and job is not None:
+        if proc.poll() is None:
+            try:
+                proc.send_signal(signal.CTRL_BREAK_EVENT)
+                proc.wait(timeout=grace_s)
+            except (subprocess.TimeoutExpired, OSError, ValueError):
+                pass
+        job.terminate(1)
+        JC.wait_gone(job, grace_s)
+        kill_leftovers(proc.pid)
+        return
     if proc.poll() is None:
         try:
             if WINDOWS:
@@ -315,9 +341,18 @@ def run_harness(args: list[str], out_dir: Path, ck: Path, *, kill_worker_at: flo
     log_out, log_err = out_dir.parent / f"{out_dir.name}.stdout.txt", out_dir.parent / f"{out_dir.name}.stderr.txt"
     log_out.parent.mkdir(parents=True, exist_ok=True)
     fo, fe = open(log_out, "w", encoding="utf-8"), open(log_err, "w", encoding="utf-8")
-    proc = subprocess.Popen(GUARD.low_priority_prefix() + cmd, cwd=REPO, env=env, stdout=fo, stderr=fe, text=True,
-                            **kw)
-    _STATE["proc"], _STATE["seen"] = proc, {}
+    limits, job = _STATE.get("limits"), None
+    if WINDOWS and limits is not None:
+        try:
+            proc, job = JC.launch_in_job(cmd, limits, cwd=REPO, env=env, stdout=fo, stderr=fe, text=True)
+        except JC.JobError as e:
+            fo.close()
+            fe.close()
+            raise Abort(f"RESOURCE_CEILING job object refused: {e}") from e
+    else:
+        proc = subprocess.Popen(GUARD.low_priority_prefix() + cmd, cwd=REPO, env=env, stdout=fo, stderr=fe,
+                                text=True, **kw)
+    _STATE["proc"], _STATE["seen"], _STATE["job"] = proc, {}, job
     peak, cpu, done = 0, 0.0, {"killed": None, "cancelled": False, "abort": None}
     out_lines: list[str] = []
     check_mode = guard_status or GUARD.status
@@ -333,6 +368,12 @@ def run_harness(args: list[str], out_dir: Path, ck: Path, *, kill_worker_at: flo
             k += 1
             if max_memory_bytes is not None and peak > max_memory_bytes and done["abort"] is None:
                 done["abort"] = f"MEMORY_LIMIT {peak / GIB:.2f} GiB > {max_memory_bytes / GIB:.2f} GiB"
+            if job is not None and done["abort"] is None:
+                viol = job.limit_violations()
+                if "JOB_MEMORY_LIMIT" in viol:
+                    done["abort"] = "MEMORY_LIMIT job memory limit reached (allocation refused inside the job)"
+                elif "ACTIVE_PROCESS_LIMIT" in viol:
+                    done["abort"] = "WORKER_LIMIT job active-process limit reached (a process was refused)"
             if k % WATCH_EVERY == 0 and done["abort"] is None:
                 st = check_mode()
                 if st.active:
@@ -369,13 +410,24 @@ def run_harness(args: list[str], out_dir: Path, ck: Path, *, kill_worker_at: flo
     finally:
         th.join(timeout=STOP_GRACE_S + 5)
         left = kill_leftovers(proc.pid)
-        _STATE["proc"] = None
+        acct = None
+        if job is not None:
+            acct = job.accounting()
+            if acct["active_processes"]:                # anything of the tree still alive: end it, count it
+                job.terminate(1)
+                JC.wait_gone(job)
+            if done["abort"] is None and job.limit_violations():
+                done["abort"] = "JOB_LIMIT " + ", ".join(job.limit_violations())
+            job.close()
+        _STATE["proc"], _STATE["job"] = None, None
         fo.close()
         fe.close()
     wall = time.monotonic() - t0
     out = log_out.read_text(encoding="utf-8", errors="replace")
     err = log_err.read_text(encoding="utf-8", errors="replace")
-    if not WINDOWS:
+    if acct is not None:
+        cpu = acct["user_s"] + acct["kernel_s"]                         # job accounting: the whole tree, exact
+    elif not WINDOWS:
         try:
             import resource                                                 # (POSIX only: children's rusage)
             r = resource.getrusage(resource.RUSAGE_CHILDREN)
@@ -389,6 +441,7 @@ def run_harness(args: list[str], out_dir: Path, ck: Path, *, kill_worker_at: flo
             "cpu_seconds_cumulative": cpu, "record_sha256": canonical_sha(rec) if rec else None,
             "units_stored": len(list(ck.glob("*.json"))) if ck.is_dir() else 0, "killed_pid": done["killed"],
             "cancelled": done["cancelled"], "aborted": done["abort"], "leftover_processes_killed": left,
+            "job_accounting": acct, "job_leftover_processes": acct["active_processes"] if acct else None,
             "stderr_tail": err[-600:], "stdout_tail": out_lines[-3:]}
 
 
@@ -403,11 +456,22 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-memory-gb", type=float, default=(budget / GIB) if budget else 4.0,
                     help="stop a harness run whose process tree exceeds this resident memory (default: the guard's "
                          "budget, half of physical memory; DSPLAB_MEMORY_BUDGET_GIB lowers it)")
+    ap.add_argument("--profile", default=JC.DEFAULT_PROFILE if WINDOWS else JC.BENCH,
+                    help="BENCH-LP (no CPU ceiling; scaling benchmarks) or SAFE-n (hard CPU ceiling n %% of all "
+                         "logical processors, 5..100; Windows only). Default: SAFE-50 on Windows, BENCH-LP elsewhere")
     ap.add_argument("--preflight-only", action="store_true", help="print the checks and stop")
     a = ap.parse_args(argv)
     scratch = a.scratch.resolve()
     workers = [int(w) for w in a.workers.split(",")]
-    checks = preflight(scratch, workers, a.max_memory_gb)
+    try:
+        a.profile, cap = JC.parse_profile(a.profile)
+    except ValueError as e:
+        print(f"REFUSED: {e}; nothing was started", file=sys.stderr)
+        return EXIT_REFUSED
+    limits = JC.Limits(cpu_cap_percent=cap, max_memory_bytes=int(a.max_memory_gb * GIB),
+                       max_active_processes=max(workers) + 4)
+    _STATE["limits"] = limits
+    checks = preflight(scratch, workers, a.max_memory_gb, limits=limits)
     for name, v in checks.items():
         print(f"preflight {'ok  ' if v['ok'] else 'FAIL'} {name}: {v['detail']}", flush=True)
     if not all(v["ok"] for v in checks.values()):
@@ -445,6 +509,7 @@ def _write_partial(scratch: Path, outcome: str, reason: str, checks: dict) -> No
 
 def _run_all(a: argparse.Namespace, scratch: Path, workers: list[int], checks: dict) -> int:
     limit = int(a.max_memory_gb * GIB)
+    cap = _STATE["limits"].cpu_cap_percent if _STATE.get("limits") is not None else 100
     base = ["--criterion", a.criterion, "--rehearsal", "--label", LABEL, "--reduced-n", str(a.n),
             "--block-size", str(a.block_size)]
     families = 24 if a.criterion == "A3" else 16
@@ -460,6 +525,10 @@ def _run_all(a: argparse.Namespace, scratch: Path, workers: list[int], checks: d
         r["workers"] = j
         before = rows[-1]["cpu_seconds_cumulative"] if rows and not WINDOWS else 0.0   # POSIX rusage accumulates
         r["cpu_utilisation"] = (r["cpu_seconds_cumulative"] - before) / (r["wall_seconds"] * ncpu)
+        r["resource_profile"] = a.profile
+        r.update(JC.cpu_shares(r["cpu_seconds_cumulative"] - before, r["wall_seconds"], j, ncpu,
+                               cap if WINDOWS else None))
+        r["valid_for_scaling"] = a.profile == JC.BENCH and not r["cap_bound"]
         rows.append(r)
         print(f"workers {j}: exit {r['exit_code']} wall {r['wall_seconds']} s peak {r['peak_rss_mb']} MB "
               f"cpu {r['cpu_utilisation']:.2f} hash {str(r['record_sha256'])[:12]}", flush=True)
@@ -484,14 +553,21 @@ def _run_all(a: argparse.Namespace, scratch: Path, workers: list[int], checks: d
               "environment": {"python": platform.python_version(), "platform": platform.platform(),
                               "machine": platform.machine(), "processor": platform.processor()},
               "preflight": checks, "max_memory_gb": a.max_memory_gb, "rows": rows, "recovery": rec,
+              "resource_profile": a.profile, "resource_limits": _STATE["limits"].describe(),
+              "priority": GUARD.low_priority_description(), "cpu_topology": JC.cpu_topology(),
+              "timings_comparable_with_bench_lp": a.profile == JC.BENCH,
               "record_hash_identity": len(complete) == len(rows) and len({r["record_sha256"] for r in rows}) == 1,
               "no_crash": all(r["exit_code"] != 4 for r in rows),
-              "no_leftover_processes": all(not r["leftover_processes_killed"] for r in rows) and all(
-                  not v[k]["leftover_processes_killed"] for v in rec.values() for k in ("interrupted", "restart")),
+              "no_leftover_processes": all(not r["leftover_processes_killed"] and not r["job_leftover_processes"]
+                                           for r in rows) and all(
+                  not v[k]["leftover_processes_killed"] and not v[k]["job_leftover_processes"]
+                  for v in rec.values() for k in ("interrupted", "restart")),
               "note": "throwaway label, reduced n: never evidence for a criterion; send this file back"}
     result["outcome"] = "COMPLETE"
+    result["scaling_points_valid"] = (all(r["valid_for_scaling"] for r in rows) if a.profile == JC.BENCH
+                                      else "not applicable (SAFE profile: timings not comparable)")
     result["pass"] = bool(result["record_hash_identity"] and result["no_crash"] and result["no_leftover_processes"]
-                          and all(v["pass"] for v in rec.values()))
+                          and all(v["pass"] for v in rec.values()) and result["scaling_points_valid"] is not False)
     (scratch / "scaling_package_result.json").write_text(json.dumps(result, indent=1, default=str) + "\n",
                                                          encoding="utf-8")
     print(f"overall: {'PASS' if result['pass'] else 'FAIL'}; {scratch / 'scaling_package_result.json'}")
