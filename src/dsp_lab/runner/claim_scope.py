@@ -48,6 +48,11 @@ CLAIM_SCOPE_RULE = ("an aggregate printed or used without a condition contains o
                     "reason and never treated as absent; a verdict may use a conditional aggregate only if the case "
                     "declares the condition; every aggregate is a sum of cell quantities")
 SEVERAL_CONDITIONS = "conditional on more than one condition ({}): listed, counted in no aggregate (never absent)"
+# The only aggregate fields a verdict may read (F-V1-2): every other field (lists, label counts, text) is refused, so
+# an empty list or a table of zeros can never reach a check that could pass on it.
+VERDICT_QUANTITIES = ("identified_alias_power", "intended_power", "identified_image_power", "alias_to_signal_db",
+                      "image_to_signal_db", "identified_alias_power_below", "alias_to_signal_below_db",
+                      "worst_identified_alias")
 
 
 def identify(x: Any, fs: Any, components: Sequence[folding.Component], *, probes: Sequence[Any] = (),
@@ -176,12 +181,14 @@ def aggregate_for_verdict(res: dict[str, Any], quantity: str, *, condition: str 
                                "(claim_scope.identify)")
     if condition not in CLAIM_SCOPE_CONDITIONS:
         raise ValueError(f"unknown aggregate condition {condition!r}; one of {CLAIM_SCOPE_CONDITIONS}")
+    if quantity not in VERDICT_QUANTITIES:
+        raise ValueError(f"{quantity!r} is not a verdict quantity; one of {VERDICT_QUANTITIES}")
     if condition != UNCONDITIONAL and condition not in declared:
         raise MeasurementError("CONDITION_NOT_DECLARED", f"the aggregate {quantity!r} {CONDITION_TEXT[condition]} "
                                "is used by a verdict, but the case does not declare that condition")
     agg = res["aggregates"] if condition == UNCONDITIONAL else res["conditional_aggregates"][condition]
     counted = lines_counted(agg)
-    if counted.get(quantity, 1) == 0 or agg.get(quantity) is None:
+    if counted.get(quantity, 1) == 0 or agg.get(quantity) is None:     # worst_identified_alias: None when empty
         raise MeasurementError("NO_QUALIFYING_MEASUREMENTS",
                                f"the aggregate {quantity!r} {CONDITION_TEXT[condition]} contains no qualifying "
                                "measurement: not a pass and not zero (S8)")
@@ -194,6 +201,12 @@ def lines_counted(agg: dict[str, Any]) -> dict[str, int]:
          for q in ("identified_alias_power", "intended_power", "identified_image_power")}
     c["alias_to_signal_db"] = min(c["identified_alias_power"], c["intended_power"])
     c["image_to_signal_db"] = min(c["identified_image_power"], c["intended_power"])
+    # F-V1-2: the below-frequency sum rests only on the alias lines below the declared frequency (none without one)
+    below = agg.get("below_hz")
+    c["identified_alias_power_below"] = (0 if below is None else
+                                         sum(e["quantity"] == "identified_alias_power"
+                                             and Fraction(e["observed_hz"]) < Fraction(below) for e in agg["lines"]))
+    c["alias_to_signal_below_db"] = min(c["identified_alias_power_below"], c["intended_power"])
     return c
 
 
