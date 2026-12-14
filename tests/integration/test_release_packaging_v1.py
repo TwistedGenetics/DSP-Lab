@@ -124,7 +124,10 @@ def test_rel_05_one_version_identity(bundles, tmp_path, capsys):
         assert {n.split("/", 1)[0] for n in t.getnames()} == {f"dsp-lab-{v}"}
     with zipfile.ZipFile(a / f"dsp_lab-{v}-py3-none-any.whl") as z:
         meta = z.read(f"dsp_lab-{v}.dist-info/METADATA").decode()
-    assert f"\nVersion: {v}\n" in meta
+    # A wheel built on Windows writes METADATA with CRLF (D6 run 49271596935; F-V1-13, LIM-129): the version line is
+    # what is checked, exactly, whatever the line ending
+    assert f"\nVersion: {v}\n" in meta.replace("\r\n", "\n")
+    assert meta.replace("\r\n", "\n").count("\nVersion: ") == 1
     spec = importlib.util.spec_from_file_location("build_release", BUILD)
     B = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(B)
