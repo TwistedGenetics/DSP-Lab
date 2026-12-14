@@ -1,4 +1,4 @@
-"""V1.0 release packaging (V1.0 direction s7): REL-01..04. No network: the bundle is built from the committed tree
+"""V1.0 release packaging (V1.0 direction s7): REL-01..06. No network: the bundle is built from the committed tree
 (git archive of HEAD) with the pinned setuptools; installation itself, which downloads the locked wheels, is the
 smoke test scripts/release/smoke_install.py (run in authorised environments, recorded separately).
 """
@@ -139,3 +139,20 @@ def test_rel_05_one_version_identity(bundles, tmp_path, capsys):
         proj.write_text(proj_text or '[project]\nversion = "1.2.3"\n', encoding="utf-8")
         with pytest.raises(SystemExit, match="REFUSED"):
             B.version_identity(tmp_path, label)
+
+
+def test_rel_06_the_manifest_status_matches_the_version_kind(bundles):
+    """REL-06 (V1.0 final package, OWNER-032). A final version's manifest does not call it a release candidate and
+    never states its own approval (V2 is the owner's, recorded outside the bundle); a pre-release label is still
+    a release candidate. Known-defect control: the RC2 builder wrote the release-candidate status for every label."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("build_release", BUILD)
+    B = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(B)
+    final, rc = B.manifest_status("1.0.0"), B.manifest_status("1.0.0rc2")
+    assert "release candidate" not in final and "OWNER-014" in final and "approved" not in final
+    assert rc.startswith("release candidate:")
+    for label in ("1.0.0rc2", "1.0.0a1", "1.0.0.dev1", "1.0.0.post1", "1.0"):
+        assert B.manifest_status(label) == rc
+    (_, m), _ = bundles
+    assert m["status"] == B.manifest_status(m["label"])

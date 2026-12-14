@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dsp-lab"
-version = "1.0.0rc2"
+version = "1.0.0"
 description = "Twisted Genetics DSP-Lab: independent audio DSP measurement and regression laboratory (M1 core)."
 readme = "README.md"
 # LAB-M1-009: Python 3.13 is the only supported series (reference patch in

@@ -241,7 +241,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 130 (1490 test functions)
+## pytest modules: 130 (1491 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -351,7 +351,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/integration/test_production_guard.py` | 15 | Music Production Mode guard (checkpoint 17 section 7, checkpoint 18 section 8; mandatory on the MacBook): |
 | `tests/integration/test_production_guard_boot.py` | 2 | Music Production Mode guard: the permission is bound to the boot (guard gap G-1, docs/M2_5_CPU_RESOURCE_CEILING_R17.md |
 | `tests/integration/test_production_guard_state_race.py` | 1 | Regression test: the production guard's state file must survive concurrent writers. |
-| `tests/integration/test_release_packaging_v1.py` | 5 | V1.0 release packaging (V1.0 direction s7): REL-01..04. No network: the bundle is built from the committed tree |
+| `tests/integration/test_release_packaging_v1.py` | 6 | V1.0 release packaging (V1.0 direction s7): REL-01..06. No network: the bundle is built from the committed tree |
 | `tests/integration/test_report_schema3_implementation.py` | 6 | Report schema 3: controlled implementation and compatibility tests, INACTIVE (checkpoint 18 section 3): |
 | `tests/integration/test_report_schema3_proposal.py` | 8 | Report schema dsp-lab.report/3 PROPOSAL (checkpoint 17 section 3; LIM-99): LAB-RS3-001..008. |
 | `tests/integration/test_retained_fixtures.py` | 5 | Retained compact lossless fixtures (review document 13 section 9; docs/governance/EVIDENCE_RETENTION_POLICY.md). |

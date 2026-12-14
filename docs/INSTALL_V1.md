@@ -29,19 +29,19 @@ as `dsp-lab-<version>-source.tar.gz` (the label must equal the package version, 
 
 ```bash
 # build (from a clean checkout, with the bootstrap environment)
-.venv/bin/python scripts/release/build_release.py --label 1.0.0rc2 --out dist/1.0.0rc2
+.venv/bin/python scripts/release/build_release.py --label 1.0.0 --out dist/1.0.0
 
 # verify and install (macOS / Linux), from the bundle directory
-cd dist/1.0.0rc2
+cd dist/1.0.0
 sha256sum -c SHA256SUMS.txt            # macOS: shasum -a 256 -c SHA256SUMS.txt (the installer checks it too)
-./install.sh --prefix ~/dsp-lab/1.0.0rc2 --python python3.13              # add --with-tests for pytest/jsonschema
-~/dsp-lab/1.0.0rc2/bin/dsp-lab --version
+./install.sh --prefix ~/dsp-lab/1.0.0 --python python3.13              # add --with-tests for pytest/jsonschema
+~/dsp-lab/1.0.0/bin/dsp-lab --version
 ```
 
 ```powershell
 # Windows x64 (PowerShell), from the bundle directory
-.\install.ps1 -Prefix C:\Tools\dsp-lab\1.0.0rc2                           # -Python C:\Path\python.exe, -WithTests
-C:\Tools\dsp-lab\1.0.0rc2\Scripts\dsp-lab.exe --version
+.\install.ps1 -Prefix C:\Tools\dsp-lab\1.0.0                           # -Python C:\Path\python.exe, -WithTests
+C:\Tools\dsp-lab\1.0.0\Scripts\dsp-lab.exe --version
 ```
 
 The installer refuses, before installing anything: a file that does not match `SHA256SUMS.txt` (REL-03), a prefix
@@ -71,7 +71,7 @@ Music Production Mode guard; `OPERATIONS_GUIDE_V1.md` s9).
 
 | | Release bundle | Source checkout |
 |---|---|---|
-| Upgrade | install the new bundle under a **new** prefix (`~/dsp-lab/v1.0-rc2`); check it (`dsp-lab config verify`); then use the new path | `git fetch && git checkout <new commit> && scripts/bootstrap.sh` (recreates `.venv` from the locks) |
+| Upgrade | install the new bundle under a **new** prefix (`~/dsp-lab/v1.0`); check it (`dsp-lab config verify`); then use the new path | `git fetch && git checkout <new commit> && scripts/bootstrap.sh` (recreates `.venv` from the locks) |
 | Rollback | keep using the previous prefix: it is untouched by the upgrade | `git checkout <previous commit> && scripts/bootstrap.sh` |
 | Uninstall | delete the prefix directory; nothing else was written | delete the checkout |
 | Your data | reports and evidence live wherever you write them (`--out-dir`, `--json`), never inside the prefix unless you choose so | same |

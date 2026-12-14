@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build a reproducible DSP-Lab release-candidate bundle (V1.0 direction s7). Standard library plus the pinned
+"""Build a reproducible DSP-Lab release bundle (V1.0 direction s7). Standard library plus the pinned
 setuptools of the development lock; run it with the bootstrap environment's interpreter.
 
-    .venv/bin/python scripts/release/build_release.py --label 1.0.0rc2 --out dist/1.0.0rc2
+    .venv/bin/python scripts/release/build_release.py --label 1.0.0 --out dist/1.0.0
 
 From the committed tree at HEAD only (refused when the working tree has changes, so a bundle always names one
 commit). The tree is exported with `git archive` into a temporary directory, so nothing local leaks in. Output:
@@ -31,6 +31,7 @@ import io
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -70,6 +71,16 @@ def version_identity(src: Path, label: str) -> str:
     return pkg
 
 
+def manifest_status(label: str) -> str:
+    """The manifest's status line. A pre-release label (e.g. 1.0.0rc2) is a release candidate; a final version
+    (e.g. 1.0.0) is the internal distribution, which stays unpublished (OWNER-014) and is released only by the
+    owner's approval of that commit and bundle (V2). The bundle never states its own approval."""
+    if re.fullmatch(r"\d+\.\d+\.\d+", label):
+        return ("final internal distribution: never published (OWNER-014); released only by the owner's approval of "
+                "this source commit and bundle SHA-256")
+    return "release candidate: not a release, not published, not tagged; owner approval needed for any release"
+
+
 def build(label: str, out: Path, allow_dirty: bool = False) -> dict:
     dirty = git("status", "--porcelain", "--untracked-files=no")
     if dirty and not allow_dirty:
@@ -106,8 +117,7 @@ def build(label: str, out: Path, allow_dirty: bool = False) -> dict:
     import setuptools
     files = sorted(p.name for p in out.iterdir())
     manifest = {
-        "label": label, "status": "release candidate: not a release, not published, not tagged; owner approval "
-                                  "needed for any release",
+        "label": label, "status": manifest_status(label),
         "package_version": pkg_version, "source_commit": commit, "source_date_epoch": epoch,
         "supported_python": "CPython 3.13 (reference patch in .python-version)",
         "supported_platforms": ["macos-arm64", "windows-x64", "linux-x64"],
@@ -123,7 +133,7 @@ def build(label: str, out: Path, allow_dirty: bool = False) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--label", required=True, help="the package version, e.g. 1.0.0rc2")
+    ap.add_argument("--label", required=True, help="the package version, e.g. 1.0.0")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--allow-dirty", action="store_true", help="tests only: never a release bundle")
     a = ap.parse_args(argv)
