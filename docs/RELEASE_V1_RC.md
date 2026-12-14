@@ -57,7 +57,7 @@ The file was restored byte-identical and the interface got its own entry point (
 | Locks | consistent for macos-arm64, windows-x64, linux-x64 (CPython 3.13.17) | `check_locks.txt` |
 | Licences | 14 distributions, all with licence information; 4 known bundled-library items (GCC runtime, libquadmath in NumPy and SciPy), unchanged | `licenses_linux_x64.json` |
 | Test inventory | up to date (`--check` exit 0) | `docs/TEST_INVENTORY.md` |
-| CI | routine m1-core (Linux) on the push of this candidate: see STATUS.md once it has run; estimated gross ≈ $0.04 (CI_BUDGET rates, not billing) | — |
+| CI | routine m1-core Linux run **49186867652 success** at `206dab1` (code identical to `ab49721`): 3254 passed, 39 skipped, 1 xfailed; validate-lab 198/198; configuration equivalence, M2.1 baseline regression and inventory checks pass; the binding-only release-smoke step correctly skipped. Estimated gross ≈ $0.04 (CI_BUDGET rates, not billing) | GitHub Actions |
 
 The bundle itself is not committed (AGENTS rule 8: no binaries in Git; the source archive alone is 140 MB): it is
 rebuilt from the commit and checked against `bundle/SHA256SUMS.txt`.

@@ -23,7 +23,7 @@ in `results/v1.0-rc/` unless stated.
 | V1-AC-06 | Dependency integrity | `check_locks.py` consistent for the three platforms; `pip check` clean; installs only with `--require-hashes` | **PASS** | `check_locks.txt`; smoke install row |
 | V1-AC-07 | Test inventory consistency | `scripts/review/test_inventory.py --check` exit 0 | **PASS** | at the RC commit |
 | V1-AC-08 | Licence inventory | every distribution has licence information; bundled-library items already reviewed; internal use only (OWNER-001, OWNER-014) | **PASS** | `licenses_linux_x64.json` (14 distributions; 4 known bundled-library items, unchanged dependencies) |
-| V1-AC-09 | Complete deterministic regression | the full pytest suite on all three platforms with no failure | Linux **PASS** (local; CI routine run pending at RC1); macOS, Windows **NOT RUN** | `full_regression_*.txt`; D6 |
+| V1-AC-09 | Complete deterministic regression | the full pytest suite on all three platforms with no failure | Linux **PASS** (local 3253 passed; CI 49186867652: 3254 passed, 39 skipped, 1 xfailed); macOS, Windows **NOT RUN** | `full_regression_*.txt`; D6 |
 | V1-AC-10 | 198/198 lab validation cases | `dsp-lab validate-lab` 198 PASS on all three platforms | Linux **PASS** 198/198; others **NOT RUN** | `validate-lab_linux_x64.json`; D6 |
 | V1-AC-11 | Strict expected failure preserved | F-M2.2-C1 remains one strict XFAIL | **PASS** (Linux: 1 xfailed) | full regression |
 | V1-AC-12 | Supported cross-platform operation | binding run's cross-platform comparison passes | **NOT RUN** | D6 |
