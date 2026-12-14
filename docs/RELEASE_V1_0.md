@@ -49,6 +49,7 @@ E-T2-frozen files are unchanged (except the permitted version line). No heritage
 |---|---|---|
 | Full pytest at `9b58fda` | 3262 passed, 41 skipped, 1 xfailed (F-M2.2-C1, strict), 0 failed. One skip more than RC2: the M2.1 baseline history test, because this clone was shallow; after fetching the baseline commits it passes (6/6) | `full_regression_9b58fda.txt` |
 | Full pytest at `71c9075` | **3263 passed, 40 skipped (the same 40 as RC2, each with its reason), 1 xfailed, 0 failed**; validate-lab 198/198 with all 1160 measurements identical to RC2 | `full_regression_71c9075.txt`, `validate_lab_comparison_rc2_71c9075.json` |
+| CI, routine `m1-core` Linux run 49252703872 at `71c9075` | **success**: 3263 passed, 40 skipped, 1 xfailed; validate-lab 198/198; configuration equivalence, M2.1 baseline regression and inventory checks pass; the binding-only release smoke correctly skipped (routine, not binding) | GitHub Actions |
 | CRLF suite (`crlf_suite.sh`) at `bb1e832` | **1 failed** (F-V1-10), 3262 passed, 40 skipped, 1 xfailed; the failed record is kept | `crlf_suite_bb1e832_FAILED.txt` |
 | CRLF and LF, `test_m2_4_e_t2_isolation.py` at `71c9075` | 3/3 and 3/3 | this report |
 | Lab self-validation | 198/198 PASS at `9b58fda` and `71c9075`; verdicts, tolerances, expected values and all 1160 numeric measurements identical to RC2 | `validate_lab_comparison_rc2_9b58fda.json`, `validate-lab_linux_x64_71c9075.json` |
