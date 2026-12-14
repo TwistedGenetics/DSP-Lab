@@ -95,4 +95,10 @@ The permanent engineering rules are in AGENTS.md (11 lines). Always follow them.
   descendant is release-blocking, and a skipped or inconclusive containment test is never PASS.
 - Cross-platform release payload comparisons (`scripts/release/payload_manifest.py`) permit only P1 (text, CRLF vs LF)
   and P2 (wheel RECORD, each side consistent); bundle bytes differ across build machines by design (LIM-129).
+- Tags: this environment cannot create tags (a git push of `refs/tags` and the API both return 403). Prepare the exact
+  commands; Jamie creates and pushes the tag from his own clone; then verify with `git ls-remote --tags origin` that it
+  peels to the approved commit.
+- CI artifacts: the artifact storage host (`productionresultssa14.blob.core.windows.net`) is outside the session
+  allowlist; don't retry it. Ask Jamie to download the artifacts from the run page, accept a zip only if its SHA-256 and
+  size match the API's artifact record, and commit recovered evidence labelled as committed by DSP-Lab, never as a CI job.
 - Keep replies short. Show diffs or targeted edits, never whole files.
