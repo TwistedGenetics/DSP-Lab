@@ -7,7 +7,8 @@ else with exit 2. pytest later reads that file as arguments (no shell expansion 
 become a shell command, an option (nothing may start with ``-``), or a path outside tests/.
 
 Usage (in the workflow):  python scripts/review/diagnostic_inputs.py --out selection.txt
-Environment: DIAG_PLATFORM, DIAG_TESTS (space-separated node IDs), DIAG_REASON (free text, recorded only).
+Environment: DIAG_PLATFORM, DIAG_TESTS (space-separated node IDs), DIAG_REASON (free text, recorded only: 1 to 200
+printable ASCII characters without backticks, so it cannot leave the code fence it is printed in; V1.0 review).
 """
 from __future__ import annotations
 
@@ -21,6 +22,7 @@ REPO = Path(__file__).resolve().parents[2]
 PLATFORMS = ("linux-x64", "macos-arm64", "windows-x64")
 MAX_TESTS = 20
 MAX_LEN = 2000
+MAX_REASON = 200
 NODE = re.compile(r"tests/[A-Za-z0-9_][A-Za-z0-9_/]*\.py(::[A-Za-z_][A-Za-z0-9_]*(\[[A-Za-z0-9_.,=-]{1,80}\])?)?")
 
 
@@ -45,12 +47,21 @@ def validate(platform: str, tests: str, repo: Path = REPO) -> list[str]:
     return ids
 
 
+def validate_reason(reason: str) -> str:
+    """The reason is only printed into the step summary inside a code fence (never a shell argument); it is still
+    limited to printable ASCII without backticks so it cannot close the fence and add markup (V1.0 review, s9)."""
+    if not reason or len(reason) > MAX_REASON or not reason.isascii() or not reason.isprintable() or "`" in reason:
+        raise InputRefused(f"reason must be 1 to {MAX_REASON} printable ASCII characters without backticks")
+    return reason
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
     try:
         ids = validate(os.environ.get("DIAG_PLATFORM", ""), os.environ.get("DIAG_TESTS", ""))
+        validate_reason(os.environ.get("DIAG_REASON", ""))
     except InputRefused as e:
         print(f"REFUSED: {e}", file=sys.stderr)
         return 2
