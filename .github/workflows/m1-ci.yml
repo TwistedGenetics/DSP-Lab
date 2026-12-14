@@ -129,8 +129,17 @@ jobs:
           VERSION="$(PYTHONPATH=src "$PY" -c 'import dsp_lab; print(dsp_lab.__version__)')"
           "$PY" scripts/release/build_release.py --label "$VERSION" --out "$RUNNER_TEMP/bundle" | tee "$OUT/build.txt"
           cp "$RUNNER_TEMP/bundle/RELEASE_MANIFEST.json" "$RUNNER_TEMP/bundle/SHA256SUMS.txt" "$OUT/"
+          # D6b review (LIM-129): the uncompressed payload is recorded whatever the smoke result, so the bundles of the
+          # three platforms can be compared by content; either failure fails this step
+          set +e
           python scripts/release/smoke_install.py --bundle "$RUNNER_TEMP/bundle" --work "$RUNNER_TEMP/smoke" \
             --python "$(python -c 'import sys; print(sys.executable)')" --record "$OUT/smoke.json"
+          SMOKE_RC=$?
+          "$PY" scripts/release/payload_manifest.py "$RUNNER_TEMP/bundle" --out "$OUT/payload_manifest.json"
+          PAYLOAD_RC=$?
+          set -e
+          echo "smoke exit=$SMOKE_RC payload-manifest exit=$PAYLOAD_RC"
+          [ "$SMOKE_RC" -eq 0 ] && [ "$PAYLOAD_RC" -eq 0 ]
       - name: M1 checks (macOS / Linux)
         if: runner.os != 'Windows'
         run: scripts/run_m1_checks.sh
@@ -139,12 +148,18 @@ jobs:
         shell: pwsh
         run: .\scripts\run_m1_checks.ps1
       - name: Configuration equivalence with pre-configuration code (LAB-M1-012)
+        # W-3 (D6 review): an independent check of the lab report; it still runs after an unrelated failure of the
+        # checks step (that failure keeps failing the job), and is skipped only if the report it needs does not exist
+        if: ${{ !cancelled() && hashFiles(format('results/m1/{0}/validate-lab.json', steps.tag.outputs.tag)) != '' }}
         shell: bash
         run: |
           PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
           "$PY" scripts/review/pre_config_equivalence.py "results/m1/${{ steps.tag.outputs.tag }}/validate-lab.json" \
             --commit "$PRE_CONFIG_COMMIT" --out "results/m1/${{ steps.tag.outputs.tag }}/config-equivalence.json"
       - name: M1 cases identical under configuration 1.0.0 and the default configuration (M2.1 corrective actions)
+        # W-3 (D6 review): an independent check of the lab report; it still runs after an unrelated failure of the
+        # checks step (that failure keeps failing the job), and is skipped only if the report it needs does not exist
+        if: ${{ !cancelled() && hashFiles(format('results/m1/{0}/validate-lab.json', steps.tag.outputs.tag)) != '' }}
         shell: bash
         run: |
           PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
@@ -155,6 +170,9 @@ jobs:
           "$PY" scripts/review/compare_lab_checks.py "$OUT/validate-lab-m1-config-1.0.0.json" "$OUT/validate-lab.json" \
             --out "$OUT/config-1.0.0-vs-default.json"
       - name: M1 and M2.1 cases identical under candidate configuration 5.0.0 and the default (M2.2 superset)
+        # W-3 (D6 review): an independent check of the lab report; it still runs after an unrelated failure of the
+        # checks step (that failure keeps failing the job), and is skipped only if the report it needs does not exist
+        if: ${{ !cancelled() && hashFiles(format('results/m1/{0}/validate-lab.json', steps.tag.outputs.tag)) != '' }}
         shell: bash
         run: |
           PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
@@ -165,6 +183,9 @@ jobs:
           "$PY" scripts/review/compare_lab_checks.py "$OUT/validate-lab-config-5.0.0.json" "$OUT/validate-lab.json" \
             --require-identical-measurements --out "$OUT/config-5.0.0-vs-default.json"
       - name: Regression against the accepted M2.1 baseline (same runner, identical measurements)
+        # W-3 (D6 review): an independent check of the lab report; it still runs after an unrelated failure of the
+        # checks step (that failure keeps failing the job), and is skipped only if the report it needs does not exist
+        if: ${{ !cancelled() && hashFiles(format('results/m1/{0}/validate-lab.json', steps.tag.outputs.tag)) != '' }}
         shell: bash
         run: |
           PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
