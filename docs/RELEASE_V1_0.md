@@ -8,7 +8,7 @@ implementation evidence · independent engineering verification · owner authori
 |---|---|
 | Owner decisions | OWNER-032 (14 Dec 2026): **V1 approved**, **D6 approved** (one run, at the final 1.0.0 source commit), **V2 withheld** |
 | Package version | **`1.0.0`** everywhere (`pyproject.toml`, `__version__`, both commands, file names, manifest; REL-05) |
-| Final 1.0.0 source commit | the branch head at the D6c dispatch (code = `dcbd114`; OWNER-034); D6 (`495c7c9`) and D6b (`6427cb1`) kept as failed evidence |
+| Final 1.0.0 source commit | **`a6981814a659b0aa2751b4a7638bb1abea0be2a3`** (D6c, s6C: all three platforms pass); D6 (`495c7c9`) and D6b (`6427cb1`) kept as failed evidence |
 | Distribution | `.venv/bin/python scripts/release/build_release.py --label 1.0.0 --out dist/1.0.0` from a clean checkout of the source commit (REL-01: byte-identical on rebuild); internal use only (OWNER-014) |
 | Install | `docs/INSTALL_V1.md` (verify `SHA256SUMS.txt`, then `install.sh` / `install.ps1` into a new prefix) |
 | Acceptance entries | `RELEASE_V1_RC2_ACCEPTANCE_ENTRIES.md` A1–A8; reviewer direction of 14 Dec 2026 (`docs/tasks/V1_0_D6_RELEASE_VALIDATION_DIRECTION.md`, approvals register row 24): conditional recommendations, s7 |
@@ -226,25 +226,61 @@ OWNER-033 authorised one run. To validate the exact final source and distributio
 ≈ $2.00) is needed; alternatively the reviewer could accept D6b's evidence for the unchanged package and the local
 reproduction for the test, which would not meet the owner's "exact final source" condition.
 
+## 6C. D6c results: run 49339345877 at `a698181` — **all three platforms PASS; comparison and evidence commit not started (Actions budget)**
+
+One manual binding run (OWNER-034), dispatched 16:47 UTC at the branch head `a6981814…` (run head SHA checked; code
+identical to the preflight commit `dcbd114`; targeted doc-reading tests 284 passed at `a698181`). The three platform
+jobs **succeeded**. The two follow-on jobs, the cross-platform comparison and the evidence commit, **did not start**:
+GitHub annotated both "The job was not started because an Actions budget is preventing further use." The per-platform
+evidence was uploaded as run artifacts (kept until 2027-03-14), but the artifact storage host is outside this
+session's network allowlist, so the evidence below comes from the job logs and job records fetched through the GitHub
+API (`results/v1.0/d6c_a698181/ci_logs/`).
+
+| Check | Linux x64 | macOS ARM64 | Windows x64 |
+|---|---|---|---|
+| Full regression | **3267 passed**, 41 skipped, 1 xfailed, **0 failed** | **3267 passed**, 41 skipped, 1 xfailed, **0 failed** | **3270 passed**, 37 skipped, 1 xfailed, **0 failed** |
+| 198 lab cases | 198/198 PASS | 198/198 PASS | 198/198 PASS |
+| `config verify`, locks, licences | exit 0, 0, 0 | exit 0, 0, 0 | exit 0, 0, 0 |
+| Equivalence: pre-config (264), config 1.0.0 (906), 5.0.0 (1503); M2.1 baseline (884) | all identical (0 measurements differ) | all identical | all identical |
+| Bundle built at `a698181`, version 1.0.0; clean install + 23 commands | 23/23 PASS | 23/23 PASS | 23/23 PASS |
+| Payload record (`payload_manifest.py`) | 3643 source files, 99 wheel members, 6 copied; RECORD consistent | same counts; RECORD consistent | same counts; RECORD consistent |
+| Test inventory | up to date | — | — |
+| **Windows Job Object containment** | — | — | CRL-T1, T2, T3, **T3b**, T4, T5, T6, T9: run and passed (no failure; the only skips on Windows are CRL-T8, SCL-07 and LAB-MPM-016, the POSIX-signal tests, and product driver builds); SCL-01..06, SCL-08, LAB-MPM-015/015b passed |
+| Cross-platform comparison (LAB-M1-013) | **NOT RUN** (job not started: Actions budget) | | |
+| Evidence commit to `ci-evidence/` | **NOT RUN** (job not started: Actions budget); artifacts retained on GitHub | | |
+
+Estimated gross ≈ $1.78 (Linux 38 min, macOS 21 min, Windows 25 min); December ≈ $48.27 over 77 runs (estimates from
+job timings, plan allowance not subtracted; not billing). The run's overall conclusion is failure only because of the
+two jobs that never started.
+
+**Local distribution at `a698181`** (this workspace): built twice, `SHA256SUMS.txt` identical (REL-01); contents tied
+to the commit (decompressed source archive = `git archive`, wheel files = committed source, RECORD holds, copied files
+= blobs: PASS); clean install 23/23; archive audit clean (3643 files, no forbidden paths or secret patterns; wheel holds
+the package only). Not yet compared with the legs' payload records (they are in the unretrieved artifacts).
+
+**To finish the evidence:** either re-run only the two jobs that never started (`gh run rerun 49339345877 --failed`;
+≈ 2 Linux minutes, ≈ $0.02 estimated; needs the Actions budget raised), which runs the comparison and commits all
+three platforms' evidence exactly as designed; or allow the artifact host in this session's network settings so the
+same comparison script can be run here on the downloaded evidence (no Actions cost, but not the CI job).
+
 ## 7. Engineering acceptance evidence
 
-Reviewer direction of 14 Dec 2026 (conditional recommendations, not independently executed tests or source-level
-verification, and not final acceptance): A1 M2.3 bounded opt-in supported; A2 M2.4 increments 1–2 supported within
-the deterministic scope; A3 supported in principle, Windows acceptance needs CRL-T1–T6 and T9 on Windows; A4
-supported within scope; A5 dedicated E-T2 checkout and M24-ET2D1-06 supported; A6 awaits D6; A7 architecture
-supported, final acceptance needs clean install and 23 smoke tests on every platform; A8 supported, preflight in
-s5.1. F-V1-9 and F-V1-10 corrections supported; F-V1-5 deferred to V1.1; the E-T2 freeze verification is not a V1.0
-blocker. Final engineering acceptance follows the D6 evidence (direction step 9).
+Bounded records for A1–A8 and the V1.0 findings at the final commit: `RELEASE_V1_0_ACCEPTANCE_RECORDS.md`. The
+reviewer's directions of 14 Dec 2026 (approvals rows 24–26) are conditional recommendations, not independently executed
+tests, source-level verification or final acceptance. Final engineering acceptance is pending for every record.
 
-## 8. Unresolved release blockers
+## 8. Unresolved release blockers (after D6c)
 
-1. D6 failed on Linux (F-V1-11) and Windows (F-V1-12, F-V1-13, F-V1-14): corrections made, not yet binding-validated.
-2. Reviewer: confirm F-V1-11..14 (especially F-V1-14's CRL-T3/CRL-T3b), LIM-129 and W-3.
-3. Owner: one more binding run (D6b) at the corrected final source commit; then the bundle there (row 18).
-4. Independent engineering acceptance of the D6 evidence (rows 01d–01f, 01h).
-5. Owner V2 (row 20).
+1. The D6c cross-platform comparison and evidence commit did not start (Actions budget, s6C): checklist row 12, the
+   payload correspondence of the final commit (row 18) and the committed evidence (OWNER-009) wait for them.
+2. Independent final engineering acceptance (rows 01d–01f, 01h) on the complete D6c evidence.
+3. Owner V2 (row 20).
 
-## 9. Owner approval V2 (to be asked only when 1–4 are done)
+No product defect is open. F-V1-5 is deferred to V1.1 by the reviewer.
 
-"Approve the release of DSP-Lab 1.0.0 at commit `<final source commit>`, bundle `SHA256SUMS.txt` SHA-256 `<…>`, and a tag on
-that commit (proposed name `v1.0.0`)." Not asked yet: the evidence it would rest on does not exist.
+## 9. Owner approval V2 (draft; to be asked when s8 items 1 and 2 are done)
+
+"Approve the release of DSP-Lab 1.0.0 at commit `a6981814a659b0aa2751b4a7638bb1abea0be2a3`, the distribution whose
+payload `SHA256SUMS.txt` lines are those of the Linux and macOS D6c legs (to be filled from the committed evidence),
+and a tag on that commit (proposed `v1.0.0`)." Not asked yet: the comparison and the evidence commit have not run,
+and final engineering acceptance has not been given.

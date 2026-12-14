@@ -305,3 +305,17 @@ test file, so the exact final source has not yet had a clean three-platform run,
 | **D6c** | Authorise one more consolidated binding run at the F-V1-15 commit | one manual run on GitHub-hosted runners (Linux x64, macOS ARM64, Windows x64), same checks as D6b; estimated gross ≈ $2.00 (D6 ≈ $1.97, D6b ≈ $1.98; December ≈ $46.49 so far, estimates, not billing); nothing on your machines |
 
 Still withheld: V2 (after D6c and the reviewer's final acceptance).
+
+## After D6c (14 December 2026): Actions budget
+
+D6c (run 49339345877, final commit `a698181`) passed on all three platforms (every test, 198/198, 23/23, all Windows
+Job Object tests). The two short follow-on jobs, the cross-platform comparison and the evidence commit, were not
+started by GitHub: "an Actions budget is preventing further use". The platform evidence is kept as run artifacts until
+2027-03-14, but this session cannot download from the artifact host.
+
+| # | Your decision | Exactly what it allows |
+|---|---|---|
+| **B1** (recommended) | Raise the GitHub Actions budget enough for about 2 Linux minutes, then let DSP-Lab re-run only the two jobs that never started | `gh run rerun 49339345877 --failed`: the comparison and the evidence commit, exactly as designed; ≈ $0.02 estimated gross; no platform tests repeated |
+| **B2** | Instead, allow the artifact host (`productionresultssa*.blob.core.windows.net`) in this session's network settings | the same comparison script run in the cloud workspace on the downloaded evidence, and the evidence committed by DSP-Lab rather than by the workflow; no Actions cost; not the CI job |
+
+Then: the reviewer's final acceptance, then V2. December so far ≈ $48.27 estimated gross (not billing).

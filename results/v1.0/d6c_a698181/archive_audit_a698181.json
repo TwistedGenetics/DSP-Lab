@@ -1,0 +1,38 @@
+{
+ "audit": "release archive content (V1.0 final package; same checks as the RC2 audit)",
+ "bundle": "1.0.0 at a698181",
+ "source_archive": {
+  "file": "dsp-lab-1.0.0-source.tar.gz",
+  "files": 3643,
+  "uncompressed_bytes": 594930447,
+  "by_top_level": {
+   "ci-evidence": 2316,
+   "results": 555,
+   "docs": 275,
+   "scripts": 221,
+   "tests": 161,
+   "src": 93,
+   "other root files": 9,
+   "requirements": 5,
+   ".github": 4,
+   "schemas": 4
+  },
+  "excluded_by_construction": "git archive of HEAD: tracked files only",
+  "path_hits": [],
+  "secret_hits": [],
+  "audio": {
+   "wav_files": 88,
+   "bytes": 100266184
+  },
+  "largest": [
+   "results/product/twisted_tracker/reference_4f3c585/drums_909_48000.xz (9.1 MB)",
+   "results/product/twisted_tracker/reference_4f3c585/drums_909_44100.xz (8.4 MB)"
+  ]
+ },
+ "wheel": {
+  "file": "dsp_lab-1.0.0-py3-none-any.whl",
+  "files": 99,
+  "outside_the_package": []
+ },
+ "verdict": "PASS"
+}

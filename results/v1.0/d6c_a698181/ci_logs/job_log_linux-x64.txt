@@ -1,0 +1,1197 @@
+﻿2026-12-14T16:47:34.7804708Z Current runner version: '2.338.2'
+2026-12-14T16:47:34.7843736Z ##[group]Runner Image Provisioner
+2026-12-14T16:47:34.7845252Z Hosted Compute Agent
+2026-12-14T16:47:34.7846333Z Version: 20261111.635
+2026-12-14T16:47:34.7848236Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T16:47:34.7849555Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T16:47:34.7851253Z Worker ID: {91884ebb-39b4-4594-beb3-10dea2ad7db5}
+2026-12-14T16:47:34.7852874Z Region: westus2
+2026-12-14T16:47:34.7853952Z Cloud: Azure
+2026-12-14T16:47:34.7855094Z ##[endgroup]
+2026-12-14T16:47:34.7858050Z ##[group]Operating System
+2026-12-14T16:47:34.7859163Z Ubuntu
+2026-12-14T16:47:34.7860761Z 24.04.5
+2026-12-14T16:47:34.7861786Z LTS
+2026-12-14T16:47:34.7862872Z ##[endgroup]
+2026-12-14T16:47:34.7863888Z ##[group]Runner Image
+2026-12-14T16:47:34.7864892Z Image: ubuntu-24.04
+2026-12-14T16:47:34.7865979Z Version: 20261129.29.1
+2026-12-14T16:47:34.7868164Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-14T16:47:34.7871423Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-14T16:47:34.7873351Z ##[endgroup]
+2026-12-14T16:47:34.7875559Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T16:47:34.7878713Z Contents: read
+2026-12-14T16:47:34.7879877Z Metadata: read
+2026-12-14T16:47:34.7881098Z ##[endgroup]
+2026-12-14T16:47:34.7884345Z Secret source: Actions
+2026-12-14T16:47:34.7885927Z Cache mode: write
+2026-12-14T16:47:34.7887792Z Prepare workflow directory
+2026-12-14T16:47:34.8683390Z Prepare all required actions
+2026-12-14T16:47:34.8756750Z Getting action download info
+2026-12-14T16:47:35.4631720Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-14T16:47:35.6238487Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-14T16:47:35.7423173Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-14T16:47:36.0207080Z Complete job name: linux-x64
+2026-12-14T16:47:36.1284628Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-14T16:47:36.1285686Z with:
+2026-12-14T16:47:36.1286091Z   fetch-depth: 0
+2026-12-14T16:47:36.1286540Z   persist-credentials: false
+2026-12-14T16:47:36.1287069Z   repository: TwistedGenetics/DSP-Lab
+2026-12-14T16:47:36.1291219Z   token: ***
+2026-12-14T16:47:36.1291647Z   ssh-strict: true
+2026-12-14T16:47:36.1292067Z   ssh-user: git
+2026-12-14T16:47:36.1292471Z   clean: true
+2026-12-14T16:47:36.1292896Z   sparse-checkout-cone-mode: true
+2026-12-14T16:47:36.1293408Z   fetch-tags: false
+2026-12-14T16:47:36.1293837Z   show-progress: true
+2026-12-14T16:47:36.1294266Z   lfs: false
+2026-12-14T16:47:36.1294657Z   submodules: false
+2026-12-14T16:47:36.1295083Z   set-safe-directory: true
+2026-12-14T16:47:36.1295577Z   allow-unsafe-pr-checkout: false
+2026-12-14T16:47:36.1296338Z env:
+2026-12-14T16:47:36.1296909Z   PRE_CONFIG_COMMIT: 614ab9054a2ce95536d663688dadac5842984917
+2026-12-14T16:47:36.1297709Z   M2_1_BASELINE_COMMIT: 7349a3cfeae556eaab136eb15af413d25dab8e02
+2026-12-14T16:47:36.1298347Z ##[endgroup]
+2026-12-14T16:47:36.4297289Z Syncing repository: TwistedGenetics/DSP-Lab
+2026-12-14T16:47:36.4300758Z ##[group]Getting Git version info
+2026-12-14T16:47:36.4302737Z Working directory is '/home/runner/work/DSP-Lab/DSP-Lab'
+2026-12-14T16:47:36.4304461Z [command]/usr/bin/git version
+2026-12-14T16:47:36.4362812Z git version 2.56.1
+2026-12-14T16:47:36.4390775Z ##[endgroup]
+2026-12-14T16:47:36.4402309Z Temporarily overriding HOME='/home/runner/work/_temp/4cd3554c-07b3-46ee-b5dc-12475f7a7ba9' before making global git config changes
+2026-12-14T16:47:36.4405781Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T16:47:36.4410907Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/DSP-Lab/DSP-Lab
+2026-12-14T16:47:36.4468864Z Deleting the contents of '/home/runner/work/DSP-Lab/DSP-Lab'
+2026-12-14T16:47:36.4474649Z ##[group]Determining repository object format
+2026-12-14T16:47:36.4476456Z ##[endgroup]
+2026-12-14T16:47:36.4477997Z ##[group]Initializing the repository
+2026-12-14T16:47:36.4480893Z [command]/usr/bin/git init /home/runner/work/DSP-Lab/DSP-Lab
+2026-12-14T16:47:36.4601015Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T16:47:36.4603075Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T16:47:36.4605183Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T16:47:36.4608292Z hint: call:
+2026-12-14T16:47:36.4609164Z hint:
+2026-12-14T16:47:36.4610692Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T16:47:36.4611905Z hint:
+2026-12-14T16:47:36.4613007Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T16:47:36.4615029Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T16:47:36.4616649Z hint:
+2026-12-14T16:47:36.4617602Z hint: 	git branch -m <name>
+2026-12-14T16:47:36.4618689Z hint:
+2026-12-14T16:47:36.4619980Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T16:47:36.4625037Z Initialized empty Git repository in /home/runner/work/DSP-Lab/DSP-Lab/.git/
+2026-12-14T16:47:36.4631726Z [command]/usr/bin/git remote add origin https://github.com/TwistedGenetics/DSP-Lab
+2026-12-14T16:47:36.4687807Z ##[endgroup]
+2026-12-14T16:47:36.4693378Z ##[group]Disabling automatic garbage collection
+2026-12-14T16:47:36.4694657Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T16:47:36.4733079Z ##[endgroup]
+2026-12-14T16:47:36.4735516Z ##[group]Setting up auth
+2026-12-14T16:47:36.4737593Z Removing SSH command configuration
+2026-12-14T16:47:36.4741264Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T16:47:36.4781311Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T16:47:36.5270345Z Removing HTTP extra header
+2026-12-14T16:47:36.5272478Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T16:47:36.5281808Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T16:47:36.5525215Z Removing includeIf entries pointing to credentials config files
+2026-12-14T16:47:36.5526794Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T16:47:36.5574082Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T16:47:36.5827825Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-3d6be6da-b795-4662-94b0-e105629dc255.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T16:47:36.5873862Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git.path /home/runner/work/_temp/git-credentials-3d6be6da-b795-4662-94b0-e105629dc255.config
+2026-12-14T16:47:36.5911835Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-3d6be6da-b795-4662-94b0-e105629dc255.config
+2026-12-14T16:47:36.5952541Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-3d6be6da-b795-4662-94b0-e105629dc255.config
+2026-12-14T16:47:36.5989836Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-3d6be6da-b795-4662-94b0-e105629dc255.config
+2026-12-14T16:47:36.6025618Z ##[endgroup]
+2026-12-14T16:47:36.6027570Z ##[group]Fetching the repository
+2026-12-14T16:47:36.6034216Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-14T16:47:40.3096998Z From https://github.com/TwistedGenetics/DSP-Lab
+2026-12-14T16:47:40.3098451Z  * [new branch]      development/m1-core     -> origin/development/m1-core
+2026-12-14T16:47:40.3202587Z  * [new branch]      development/m2-advanced -> origin/development/m2-advanced
+2026-12-14T16:47:40.3204020Z  * [new branch]      experiment/e-t2-b71d6f34 -> origin/experiment/e-t2-b71d6f34
+2026-12-14T16:47:40.3220881Z  * [new branch]      main                    -> origin/main
+2026-12-14T16:47:40.3223705Z  * [new tag]         v0.2.0-m1               -> v0.2.0-m1
+2026-12-14T16:47:40.3226371Z [command]/usr/bin/git branch --list --remote origin/development/m2-advanced
+2026-12-14T16:47:40.3227465Z   origin/development/m2-advanced
+2026-12-14T16:47:40.3229970Z [command]/usr/bin/git rev-parse refs/remotes/origin/development/m2-advanced
+2026-12-14T16:47:40.3231338Z a6981814a659b0aa2751b4a7638bb1abea0be2a3
+2026-12-14T16:47:40.3233491Z ##[endgroup]
+2026-12-14T16:47:40.3234403Z ##[group]Determining the checkout info
+2026-12-14T16:47:40.3235406Z ##[endgroup]
+2026-12-14T16:47:40.3236102Z [command]/usr/bin/git sparse-checkout disable
+2026-12-14T16:47:40.3289761Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-14T16:47:40.3332359Z ##[group]Checking out the ref
+2026-12-14T16:47:40.3333948Z [command]/usr/bin/git checkout --progress --force -B development/m2-advanced refs/remotes/origin/development/m2-advanced
+2026-12-14T16:47:41.3418425Z Updating files:  97% (3566/3643)
+2026-12-14T16:47:41.3463498Z Updating files:  98% (3571/3643)
+2026-12-14T16:47:41.3503835Z Updating files:  99% (3607/3643)
+2026-12-14T16:47:41.3520759Z Updating files: 100% (3643/3643)
+2026-12-14T16:47:41.3535809Z Updating files: 100% (3643/3643), done.
+2026-12-14T16:47:41.3610826Z Switched to a new branch 'development/m2-advanced'
+2026-12-14T16:47:41.3612561Z branch 'development/m2-advanced' set up to track 'origin/development/m2-advanced'.
+2026-12-14T16:47:41.3717550Z ##[endgroup]
+2026-12-14T16:47:41.3769461Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T16:47:41.3803040Z a6981814a659b0aa2751b4a7638bb1abea0be2a3
+2026-12-14T16:47:41.3811967Z ##[group]Removing auth
+2026-12-14T16:47:41.3812837Z Removing SSH command configuration
+2026-12-14T16:47:41.3817176Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T16:47:41.3856879Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T16:47:41.4112383Z Removing HTTP extra header
+2026-12-14T16:47:41.4116074Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T16:47:41.4152697Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T16:47:41.4430989Z Removing includeIf entries pointing to credentials config files
+2026-12-14T16:47:41.4432372Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T16:47:41.4454053Z includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git.path
+2026-12-14T16:47:41.4464912Z includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git/worktrees/*.path
+2026-12-14T16:47:41.4466052Z includeif.gitdir:/github/workspace/.git.path
+2026-12-14T16:47:41.4466973Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-14T16:47:41.4469236Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git.path
+2026-12-14T16:47:41.4494844Z /home/runner/work/_temp/git-credentials-3d6be6da-b795-4662-94b0-e105629dc255.config
+2026-12-14T16:47:41.4516751Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-3d6be6da\-b795\-4662\-94b0\-e105629dc255\.config
+2026-12-14T16:47:41.4555166Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git/worktrees/*.path
+2026-12-14T16:47:41.4600627Z /home/runner/work/_temp/git-credentials-3d6be6da-b795-4662-94b0-e105629dc255.config
+2026-12-14T16:47:41.4613279Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/DSP-Lab/DSP-Lab/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-3d6be6da\-b795\-4662\-94b0\-e105629dc255\.config
+2026-12-14T16:47:41.4668726Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-14T16:47:41.4721266Z /github/runner_temp/git-credentials-3d6be6da-b795-4662-94b0-e105629dc255.config
+2026-12-14T16:47:41.4776806Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-3d6be6da\-b795\-4662\-94b0\-e105629dc255\.config
+2026-12-14T16:47:41.4801143Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-14T16:47:41.4855015Z /github/runner_temp/git-credentials-3d6be6da-b795-4662-94b0-e105629dc255.config
+2026-12-14T16:47:41.4866745Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-3d6be6da\-b795\-4662\-94b0\-e105629dc255\.config
+2026-12-14T16:47:41.4921822Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T16:47:41.5377491Z Removing credentials config '/home/runner/work/_temp/git-credentials-3d6be6da-b795-4662-94b0-e105629dc255.config'
+2026-12-14T16:47:41.5401221Z ##[endgroup]
+2026-12-14T16:47:41.5684193Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+2026-12-14T16:47:41.5684628Z with:
+2026-12-14T16:47:41.5684845Z   python-version-file: .python-version
+2026-12-14T16:47:41.5685119Z   check-latest: false
+2026-12-14T16:47:41.5687816Z   token: ***
+2026-12-14T16:47:41.5688144Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-14T16:47:41.5688541Z   update-environment: true
+2026-12-14T16:47:41.5688780Z   allow-prereleases: false
+2026-12-14T16:47:41.5689003Z   freethreaded: false
+2026-12-14T16:47:41.5689211Z env:
+2026-12-14T16:47:41.5689463Z   PRE_CONFIG_COMMIT: 614ab9054a2ce95536d663688dadac5842984917
+2026-12-14T16:47:41.5689857Z   M2_1_BASELINE_COMMIT: 7349a3cfeae556eaab136eb15af413d25dab8e02
+2026-12-14T16:47:41.5690337Z ##[endgroup]
+2026-12-14T16:47:41.7005607Z Resolved .python-version as 3.13.17
+2026-12-14T16:47:41.7006846Z ##[group]Installed versions
+2026-12-14T16:47:41.7031972Z Version 3.13.17 was not found in the local cache
+2026-12-14T16:47:42.6816183Z Version 3.13.17 is available for downloading
+2026-12-14T16:47:42.6817900Z Download from "https://github.com/actions/python-versions/releases/download/3.13.17-39711892467/python-3.13.17-linux-24.04-x64.tar.gz"
+2026-12-14T16:47:43.5373787Z Extract downloaded archive
+2026-12-14T16:47:43.5968360Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/f08b76e2-9a11-4545-8588-6eb4c74365fa -f /home/runner/work/_temp/9cd7040e-e9f0-4619-b567-cb7ae2942ff1
+2026-12-14T16:47:46.1941643Z Execute installation script
+2026-12-14T16:47:46.2071151Z Check if Python hostedtoolcache folder exist...
+2026-12-14T16:47:46.2081714Z Create Python 3.13.17 folder
+2026-12-14T16:47:46.2082493Z Copy Python binaries to hostedtoolcache folder
+2026-12-14T16:47:47.1078784Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-12-14T16:47:47.1123356Z Upgrading pip...
+2026-12-14T16:47:49.0975117Z Collecting pip
+2026-12-14T16:47:49.1585712Z Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+2026-12-14T16:47:49.1718371Z Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+2026-12-14T16:47:49.2544230Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 29.5 MB/s  0:00:00
+2026-12-14T16:47:49.2545069Z 
+2026-12-14T16:47:49.3459735Z Installing collected packages: pip
+2026-12-14T16:47:49.3462234Z Attempting uninstall: pip
+2026-12-14T16:47:49.3490316Z Found existing installation: pip 26.2.2
+2026-12-14T16:47:49.3820910Z Uninstalling pip-26.2.2:
+2026-12-14T16:47:49.3878815Z Successfully uninstalled pip-26.2.2
+2026-12-14T16:47:50.3946627Z Successfully installed pip-26.3.1
+2026-12-14T16:47:50.4451266Z Create complete file
+2026-12-14T16:47:50.4486699Z Successfully set up CPython (3.13.17)
+2026-12-14T16:47:50.4487888Z ##[endgroup]
+2026-12-14T16:47:50.4682900Z ##[group]Run python -c "import platform, sys; m = platform.machine(); print(sys.version, m); sys.exit(0 if m == 'x86_64' else 1)"
+2026-12-14T16:47:50.4683859Z [36;1mpython -c "import platform, sys; m = platform.machine(); print(sys.version, m); sys.exit(0 if m == 'x86_64' else 1)"[0m
+2026-12-14T16:47:50.4684890Z [36;1mpython -c "import platform, sys; ref = open('.python-version').read().strip(); v = platform.python_version(); print('python', v, 'reference', ref); sys.exit(0 if v == ref else 1)"[0m
+2026-12-14T16:47:50.4733454Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T16:47:50.4733803Z env:
+2026-12-14T16:47:50.4734068Z   PRE_CONFIG_COMMIT: 614ab9054a2ce95536d663688dadac5842984917
+2026-12-14T16:47:50.4734481Z   M2_1_BASELINE_COMMIT: 7349a3cfeae556eaab136eb15af413d25dab8e02
+2026-12-14T16:47:50.4734895Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:47:50.4735378Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+2026-12-14T16:47:50.4735800Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:47:50.4736172Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:47:50.4736545Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:47:50.4736925Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+2026-12-14T16:47:50.4737241Z ##[endgroup]
+2026-12-14T16:47:50.5001272Z 3.13.17 (main, Oct 22 2026, 02:40:32) [GCC 13.3.0] x86_64
+2026-12-14T16:47:50.5211555Z python 3.13.17 reference 3.13.17
+2026-12-14T16:47:50.5277850Z ##[group]Run echo "tag=$(python -c 'import sys, platform; print(f"{sys.platform}-{platform.machine().lower()}")')" >> "$GITHUB_OUTPUT"
+2026-12-14T16:47:50.5278764Z [36;1mecho "tag=$(python -c 'import sys, platform; print(f"{sys.platform}-{platform.machine().lower()}")')" >> "$GITHUB_OUTPUT"[0m
+2026-12-14T16:47:50.5320727Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T16:47:50.5321069Z env:
+2026-12-14T16:47:50.5321336Z   PRE_CONFIG_COMMIT: 614ab9054a2ce95536d663688dadac5842984917
+2026-12-14T16:47:50.5321736Z   M2_1_BASELINE_COMMIT: 7349a3cfeae556eaab136eb15af413d25dab8e02
+2026-12-14T16:47:50.5322135Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:47:50.5322569Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+2026-12-14T16:47:50.5322985Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:47:50.5323358Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:47:50.5323760Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:47:50.5324139Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+2026-12-14T16:47:50.5324453Z ##[endgroup]
+2026-12-14T16:47:50.5653157Z ##[group]Run PYTHON="$(command -v python)" scripts/bootstrap.sh 2>&1 | tee bootstrap.log; exit "${PIPESTATUS[0]}"
+2026-12-14T16:47:50.5653928Z [36;1mPYTHON="$(command -v python)" scripts/bootstrap.sh 2>&1 | tee bootstrap.log; exit "${PIPESTATUS[0]}"[0m
+2026-12-14T16:47:50.5694770Z shell: /usr/bin/bash -e {0}
+2026-12-14T16:47:50.5695011Z env:
+2026-12-14T16:47:50.5695275Z   PRE_CONFIG_COMMIT: 614ab9054a2ce95536d663688dadac5842984917
+2026-12-14T16:47:50.5695690Z   M2_1_BASELINE_COMMIT: 7349a3cfeae556eaab136eb15af413d25dab8e02
+2026-12-14T16:47:50.5696273Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:47:50.5696709Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+2026-12-14T16:47:50.5697130Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:47:50.5697513Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:47:50.5697898Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:47:50.5698308Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+2026-12-14T16:47:50.5698627Z ##[endgroup]
+2026-12-14T16:47:50.5813072Z + /opt/hostedtoolcache/Python/3.13.17/x64/bin/python scripts/check_python.py
+2026-12-14T16:47:50.6045351Z Python 3.13.17 (reference patch release)
+2026-12-14T16:47:50.6084951Z + /opt/hostedtoolcache/Python/3.13.17/x64/bin/python -m venv .venv
+2026-12-14T16:47:53.3996767Z + .venv/bin/python -m pip install --require-hashes --only-binary=:all: --no-input -r requirements/dev.lock.txt
+2026-12-14T16:47:54.0195196Z Ignoring colorama: markers 'sys_platform == "win32"' don't match your environment
+2026-12-14T16:47:54.4832598Z Collecting numpy==2.5.3 (from -r /home/runner/work/DSP-Lab/DSP-Lab/requirements/runtime.lock.txt (line 5))
+2026-12-14T16:47:54.5447047Z   Downloading numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+2026-12-14T16:47:54.9317845Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 45.9 MB/s  0:00:00
+2026-12-14T16:47:55.1060988Z Collecting scipy==1.18.1 (from -r /home/runner/work/DSP-Lab/DSP-Lab/requirements/runtime.lock.txt (line 72))
+2026-12-14T16:47:55.1142713Z   Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+2026-12-14T16:47:55.3385719Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 158.6 MB/s  0:00:00
+2026-12-14T16:47:55.4066891Z Collecting pytest==9.1.1 (from -r requirements/dev.lock.txt (line 6))
+2026-12-14T16:47:55.4140584Z   Downloading pytest-9.1.1-py3-none-any.whl (386 kB)
+2026-12-14T16:47:55.4331067Z Collecting iniconfig==2.3.0 (from -r requirements/dev.lock.txt (line 9))
+2026-12-14T16:47:55.4400935Z   Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+2026-12-14T16:47:55.4591075Z Collecting packaging==26.3 (from -r requirements/dev.lock.txt (line 12))
+2026-12-14T16:47:55.4660941Z   Downloading packaging-26.3-py3-none-any.whl (129 kB)
+2026-12-14T16:47:55.4821560Z Collecting pluggy==1.6.0 (from -r requirements/dev.lock.txt (line 15))
+2026-12-14T16:47:55.4892064Z   Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+2026-12-14T16:47:55.5100601Z Collecting pygments==2.21.0 (from -r requirements/dev.lock.txt (line 18))
+2026-12-14T16:47:55.5172890Z   Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-14T16:47:55.5245983Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 220.5 MB/s  0:00:00
+2026-12-14T16:47:55.5491956Z Collecting jsonschema==4.26.0 (from -r requirements/dev.lock.txt (line 24))
+2026-12-14T16:47:55.5562343Z   Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+2026-12-14T16:47:55.5752291Z Collecting jsonschema-specifications==2025.9.1 (from -r requirements/dev.lock.txt (line 27))
+2026-12-14T16:47:55.5828290Z   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+2026-12-14T16:47:55.6047214Z Collecting referencing==0.37.0 (from -r requirements/dev.lock.txt (line 30))
+2026-12-14T16:47:55.6107734Z   Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+2026-12-14T16:47:55.8851607Z Collecting rpds-py==2026.6.3 (from -r requirements/dev.lock.txt (line 33))
+2026-12-14T16:47:55.8930470Z   Downloading rpds_py-2026.6.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (365 kB)
+2026-12-14T16:47:55.9109961Z Collecting attrs==26.1.0 (from -r requirements/dev.lock.txt (line 150))
+2026-12-14T16:47:55.9178540Z   Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-14T16:47:55.9869374Z Collecting setuptools==84.2.1 (from -r requirements/dev.lock.txt (line 153))
+2026-12-14T16:47:55.9942786Z   Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+2026-12-14T16:47:56.0005924Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 169.2 MB/s  0:00:00
+2026-12-14T16:47:56.0722227Z Installing collected packages: setuptools, rpds-py, pygments, pluggy, packaging, numpy, iniconfig, attrs, scipy, referencing, pytest, jsonschema-specifications, jsonschema
+2026-12-14T16:48:04.4590928Z 
+2026-12-14T16:48:04.4598208Z Successfully installed attrs-26.1.0 iniconfig-2.3.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 numpy-2.5.3 packaging-26.3 pluggy-1.6.0 pygments-2.21.0 pytest-9.1.1 referencing-0.37.0 rpds-py-2026.6.3 scipy-1.18.1 setuptools-84.2.1
+2026-12-14T16:48:04.4607587Z 
+2026-12-14T16:48:04.4608095Z [notice] A new release of pip is available: 26.2.2 -> 26.3.1
+2026-12-14T16:48:04.4609265Z [notice] To update, run: /home/runner/work/DSP-Lab/DSP-Lab/.venv/bin/python -m pip install --upgrade pip
+2026-12-14T16:48:04.5357184Z + .venv/bin/python -m pip install --no-deps --no-build-isolation --no-input -e .
+2026-12-14T16:48:04.8744781Z Obtaining file:///home/runner/work/DSP-Lab/DSP-Lab
+2026-12-14T16:48:04.8758596Z   Checking if build backend supports build_editable: started
+2026-12-14T16:48:05.0541481Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-14T16:48:05.0545172Z   Preparing editable metadata (pyproject.toml): started
+2026-12-14T16:48:05.2751620Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-14T16:48:05.2793803Z Building wheels for collected packages: dsp-lab
+2026-12-14T16:48:05.2801825Z   Building editable for dsp-lab (pyproject.toml): started
+2026-12-14T16:48:05.5315368Z   Building editable for dsp-lab (pyproject.toml): finished with status 'done'
+2026-12-14T16:48:05.5317476Z   Created wheel for dsp-lab: filename=dsp_lab-1.0.0-0.editable-py3-none-any.whl size=4474 sha256=482a2440f65214b171fa577d93cbcc284db13e8b1b9fd31451e3c0ef1961da18
+2026-12-14T16:48:05.5331319Z   Stored in directory: /tmp/pip-ephem-wheel-cache-sggsr_f9/wheels/4d/47/df/b69dcd3913b270878444df4c05f09a5154d96579760f01a8e1
+2026-12-14T16:48:05.5332472Z Successfully built dsp-lab
+2026-12-14T16:48:05.5440936Z Installing collected packages: dsp-lab
+2026-12-14T16:48:05.5530882Z Successfully installed dsp-lab-1.0.0
+2026-12-14T16:48:05.5534527Z 
+2026-12-14T16:48:05.5535156Z [notice] A new release of pip is available: 26.2.2 -> 26.3.1
+2026-12-14T16:48:05.5536887Z [notice] To update, run: /home/runner/work/DSP-Lab/DSP-Lab/.venv/bin/python -m pip install --upgrade pip
+2026-12-14T16:48:05.6034316Z + .venv/bin/python -m pip check
+2026-12-14T16:48:05.8355607Z No broken requirements found.
+2026-12-14T16:48:05.8666230Z + .venv/bin/python -m dsp_lab env
+2026-12-14T16:48:07.4095559Z {
+2026-12-14T16:48:07.4096493Z   "lab_version": "1.0.0",
+2026-12-14T16:48:07.4097109Z   "lab_revision": {
+2026-12-14T16:48:07.4097709Z     "commit": "a6981814a659b0aa2751b4a7638bb1abea0be2a3",
+2026-12-14T16:48:07.4098421Z     "branch": "development/m2-advanced",
+2026-12-14T16:48:07.4099003Z     "working_tree": "clean"
+2026-12-14T16:48:07.4099554Z   },
+2026-12-14T16:48:07.4099991Z   "python": {
+2026-12-14T16:48:07.4100689Z     "version": "3.13.17",
+2026-12-14T16:48:07.4101218Z     "implementation": "CPython",
+2026-12-14T16:48:07.4101771Z     "executable_bits": 64,
+2026-12-14T16:48:07.4102305Z     "reference_version": "3.13.17",
+2026-12-14T16:48:07.4102880Z     "is_reference_version": true
+2026-12-14T16:48:07.4103389Z   },
+2026-12-14T16:48:07.4103807Z   "platform": {
+2026-12-14T16:48:07.4104569Z     "system": "Linux",
+2026-12-14T16:48:07.4105107Z     "release": "7.0.0-1020-azure",
+2026-12-14T16:48:07.4105654Z     "machine": "x86_64",
+2026-12-14T16:48:07.4106154Z     "platform_tag": "linux-x86_64"
+2026-12-14T16:48:07.4106668Z   },
+2026-12-14T16:48:07.4107096Z   "analyzer_methods": {
+2026-12-14T16:48:07.4107592Z     "aliasing.identify": 1,
+2026-12-14T16:48:07.4108128Z     "time.discontinuities": 1,
+2026-12-14T16:48:07.4108667Z     "distortion.harmonic-ls": 1,
+2026-12-14T16:48:07.4109243Z     "frequency.weighted-vp-sine-fit": 1,
+2026-12-14T16:48:07.4110307Z     "fundamental.harmonic-comb": 1,
+2026-12-14T16:48:07.4110889Z     "nonlinear.imd-products": 1,
+2026-12-14T16:48:07.4111430Z     "impulse.response": 3,
+2026-12-14T16:48:07.4111973Z     "latency.xcorr-phase-slope": 1,
+2026-12-14T16:48:07.4112513Z     "levels": 1,
+2026-12-14T16:48:07.4113011Z     "transfer.linearity-assessment": 2,
+2026-12-14T16:48:07.4113588Z     "spectrum.lines": 1,
+2026-12-14T16:48:07.4114095Z     "nonlinear.harmonic-lines": 1,
+2026-12-14T16:48:07.4114662Z     "resampling.converter": 1,
+2026-12-14T16:48:07.4115240Z     "resampling.trusted_detection": 1,
+2026-12-14T16:48:07.4115828Z     "impulse.secondary-paths": 3,
+2026-12-14T16:48:07.4116372Z     "spectrum": 1,
+2026-12-14T16:48:07.4116862Z     "nonlinear.static-curve": 1,
+2026-12-14T16:48:07.4117396Z     "transfer.h-estimate": 5,
+2026-12-14T16:48:07.4117906Z     "integrity": 1
+2026-12-14T16:48:07.4118361Z   },
+2026-12-14T16:48:07.4118818Z   "packages": {
+2026-12-14T16:48:07.4119288Z     "numpy": "2.5.3",
+2026-12-14T16:48:07.4119758Z     "scipy": "1.18.1",
+2026-12-14T16:48:07.4120378Z     "pip": "26.2.2",
+2026-12-14T16:48:07.4120857Z     "setuptools": "84.2.1"
+2026-12-14T16:48:07.4121342Z   },
+2026-12-14T16:48:07.4121775Z   "float64_eps": 2.220446049250313e-16
+2026-12-14T16:48:07.4122321Z }
+2026-12-14T16:48:07.4928010Z ##[group]Run PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
+2026-12-14T16:48:07.4928592Z [36;1mPY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe[0m
+2026-12-14T16:48:07.4929001Z [36;1m"$PY" scripts/deps/check_locks.py[0m
+2026-12-14T16:48:07.4972006Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T16:48:07.4972362Z env:
+2026-12-14T16:48:07.4972627Z   PRE_CONFIG_COMMIT: 614ab9054a2ce95536d663688dadac5842984917
+2026-12-14T16:48:07.4973036Z   M2_1_BASELINE_COMMIT: 7349a3cfeae556eaab136eb15af413d25dab8e02
+2026-12-14T16:48:07.4973446Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:48:07.4973892Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+2026-12-14T16:48:07.4974344Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:48:07.4974735Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:48:07.4975145Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:48:07.4975526Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+2026-12-14T16:48:07.4975844Z ##[endgroup]
+2026-12-14T16:48:07.5979472Z Hashed locks consistent: exact pins, SHA-256 hashes, transitive closure and wheel coverage for macos-arm64, windows-x64, linux-x64 (CPython 3.13.17).
+2026-12-14T16:48:07.6138030Z ##[group]Run PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
+2026-12-14T16:48:07.6138636Z [36;1mPY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe[0m
+2026-12-14T16:48:07.6139059Z [36;1mOUT="results/m1/linux-x86_64/release-smoke"[0m
+2026-12-14T16:48:07.6139364Z [36;1mmkdir -p "$OUT"[0m
+2026-12-14T16:48:07.6139743Z [36;1mVERSION="$(PYTHONPATH=src "$PY" -c 'import dsp_lab; print(dsp_lab.__version__)')"[0m
+2026-12-14T16:48:07.6140855Z [36;1m"$PY" scripts/release/build_release.py --label "$VERSION" --out "$RUNNER_TEMP/bundle" | tee "$OUT/build.txt"[0m
+2026-12-14T16:48:07.6141586Z [36;1mcp "$RUNNER_TEMP/bundle/RELEASE_MANIFEST.json" "$RUNNER_TEMP/bundle/SHA256SUMS.txt" "$OUT/"[0m
+2026-12-14T16:48:07.6142299Z [36;1m# D6b review (LIM-129): the uncompressed payload is recorded whatever the smoke result, so the bundles of the[0m
+2026-12-14T16:48:07.6142939Z [36;1m# three platforms can be compared by content; either failure fails this step[0m
+2026-12-14T16:48:07.6143362Z [36;1mset +e[0m
+2026-12-14T16:48:07.6143793Z [36;1mpython scripts/release/smoke_install.py --bundle "$RUNNER_TEMP/bundle" --work "$RUNNER_TEMP/smoke" \[0m
+2026-12-14T16:48:07.6144446Z [36;1m  --python "$(python -c 'import sys; print(sys.executable)')" --record "$OUT/smoke.json"[0m
+2026-12-14T16:48:07.6144874Z [36;1mSMOKE_RC=$?[0m
+2026-12-14T16:48:07.6145516Z [36;1m"$PY" scripts/release/payload_manifest.py "$RUNNER_TEMP/bundle" --out "$OUT/payload_manifest.json"[0m
+2026-12-14T16:48:07.6145990Z [36;1mPAYLOAD_RC=$?[0m
+2026-12-14T16:48:07.6146214Z [36;1mset -e[0m
+2026-12-14T16:48:07.6146508Z [36;1mecho "smoke exit=$SMOKE_RC payload-manifest exit=$PAYLOAD_RC"[0m
+2026-12-14T16:48:07.6146922Z [36;1m[ "$SMOKE_RC" -eq 0 ] && [ "$PAYLOAD_RC" -eq 0 ][0m
+2026-12-14T16:48:07.6189366Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T16:48:07.6189701Z env:
+2026-12-14T16:48:07.6189964Z   PRE_CONFIG_COMMIT: 614ab9054a2ce95536d663688dadac5842984917
+2026-12-14T16:48:07.6190671Z   M2_1_BASELINE_COMMIT: 7349a3cfeae556eaab136eb15af413d25dab8e02
+2026-12-14T16:48:07.6191068Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:48:07.6191495Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+2026-12-14T16:48:07.6191913Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:48:07.6192303Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:48:07.6192684Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:48:07.6193062Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+2026-12-14T16:48:07.6193376Z ##[endgroup]
+2026-12-14T16:48:26.9726738Z {
+2026-12-14T16:48:26.9727524Z  "label": "1.0.0",
+2026-12-14T16:48:26.9728269Z  "package_version": "1.0.0",
+2026-12-14T16:48:26.9729013Z  "source_commit": "a6981814a659b0aa2751b4a7638bb1abea0be2a3"
+2026-12-14T16:48:26.9729710Z }
+2026-12-14T16:48:26.9730638Z d761e85906942f4363d4298b838e4820724e5a51f54563a7d863edf5b258a3a4  .python-version
+2026-12-14T16:48:26.9731793Z 423922e4e9ec09e41f9a7230888a6a6403ff1939e26c907b7ff9f0ec1a406c3b  check_python.py
+2026-12-14T16:48:26.9732845Z f0b4c4870822632794d4b57b3c905e6a80a241f26df2344013ab0458d86752de  dev.lock.txt
+2026-12-14T16:48:26.9733975Z 5bdd475b33f65a94dc740185c126340c6dc2bbf25bd0c497dc198838083c7839  dsp-lab-1.0.0-source.tar.gz
+2026-12-14T16:48:26.9735208Z 9d9ab71d61d1e0dca5fbfe08ecc044bfc44c864b2dbf16a15bb4b60637a49be0  dsp_lab-1.0.0-py3-none-any.whl
+2026-12-14T16:48:26.9736460Z 074f57f16fae5d5cc715f871bf890b97199c90eb449132172c174277a4eb6f19  install.ps1
+2026-12-14T16:48:26.9737530Z 56c089ef5d69f6e99778f7b262bf7f7cf3e2e5e6ca5fc4e12c57a051b60f7ba2  install.sh
+2026-12-14T16:48:26.9738568Z ae9660701652e894ff533aa09836961e70af43f05c9c5c0acbd180cfd443c191  runtime.lock.txt
+2026-12-14T16:48:42.5476668Z PASS  install (install.sh)  (exit 0, expected 0)
+2026-12-14T16:48:42.5541117Z PASS  install refuses an existing prefix  (exit 73, expected 73)
+2026-12-14T16:48:45.0771384Z PASS  version  (exit 0, expected 0)
+2026-12-14T16:48:45.9787725Z PASS  environment  (exit 0, expected 0)
+2026-12-14T16:48:46.1371963Z PASS  configurations listed  (exit 0, expected 0)
+2026-12-14T16:48:46.2947960Z PASS  configurations verified  (exit 0, expected 0)
+2026-12-14T16:48:47.3253302Z PASS  lab cases listed  (exit 0, expected 0)
+2026-12-14T16:48:48.3807575Z PASS  lab subset  (exit 0, expected 0)
+2026-12-14T16:48:49.4404139Z PASS  no matching case is an ERROR  (exit 2, expected 2)
+2026-12-14T16:48:50.3713132Z PASS  generate sine  (exit 0, expected 0)
+2026-12-14T16:48:51.8066705Z PASS  analyse with expectations  (exit 0, expected 0)
+2026-12-14T16:48:53.2107277Z PASS  analyse a failing expectation  (exit 1, expected 1)
+2026-12-14T16:48:53.6943516Z PASS  analyse a missing file  (exit 2, expected 2)
+2026-12-14T16:48:54.6082870Z PASS  generate impulse  (exit 0, expected 0)
+2026-12-14T16:48:55.5243421Z PASS  latency of an identical response  (exit 0, expected 0)
+2026-12-14T16:48:55.6783219Z PASS  report re-rendered  (exit 0, expected 0)
+2026-12-14T16:48:55.7194671Z PASS  product schema  (exit 0, expected 0)
+2026-12-14T16:48:56.7559330Z PASS  reference integration  (exit 0, expected 0)
+2026-12-14T16:48:56.8116923Z PASS  product validate  (exit 0, expected 0)
+2026-12-14T16:48:56.8550311Z PASS  product migrate  (exit 0, expected 0)
+2026-12-14T16:48:56.8977190Z PASS  product validate a draft is invalid  (exit 1, expected 1)
+2026-12-14T16:48:56.9874125Z PASS  guard status  (exit 77, expected 77)
+2026-12-14T16:48:57.1311552Z PASS  tests importable (pytest from the dev lock)  (exit 0, expected 0)
+2026-12-14T16:48:57.1350977Z smoke: PASS (23/23)
+2026-12-14T16:48:59.5833310Z {"files": {"source": 3643, "wheel": 99, "copied": 6}, "wheel_record_consistent": true}
+2026-12-14T16:48:59.5910942Z smoke exit=0 payload-manifest exit=0
+2026-12-14T16:48:59.5965163Z ##[group]Run scripts/run_m1_checks.sh
+2026-12-14T16:48:59.5965729Z [36;1mscripts/run_m1_checks.sh[0m
+2026-12-14T16:48:59.6027507Z shell: /usr/bin/bash -e {0}
+2026-12-14T16:48:59.6027927Z env:
+2026-12-14T16:48:59.6028361Z   PRE_CONFIG_COMMIT: 614ab9054a2ce95536d663688dadac5842984917
+2026-12-14T16:48:59.6029090Z   M2_1_BASELINE_COMMIT: 7349a3cfeae556eaab136eb15af413d25dab8e02
+2026-12-14T16:48:59.6029815Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:48:59.6030852Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+2026-12-14T16:48:59.6031661Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:48:59.6032368Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:48:59.6033078Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T16:48:59.6033801Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+2026-12-14T16:48:59.6034394Z ##[endgroup]
+2026-12-14T16:49:09.0309394Z ============================= test session starts ==============================
+2026-12-14T16:49:09.0310643Z platform linux -- Python 3.13.17, pytest-9.1.1, pluggy-1.6.0
+2026-12-14T16:49:09.0311601Z rootdir: /home/runner/work/DSP-Lab/DSP-Lab
+2026-12-14T16:49:09.0312471Z configfile: pyproject.toml
+2026-12-14T16:49:09.0313082Z testpaths: tests
+2026-12-14T16:49:09.0313618Z collected 3309 items
+2026-12-14T16:49:09.0314058Z 
+2026-12-14T16:49:14.9506902Z tests/analytic/test_aliasing_entry_gate_revision_2.py .................. [  0%]
+2026-12-14T16:49:19.2352512Z ..................                                                       [  1%]
+2026-12-14T16:49:42.8061203Z tests/analytic/test_aliasing_stage_c.py ..............................   [  1%]
+2026-12-14T16:49:55.0531562Z tests/analytic/test_audio_measure.py ..................                  [  2%]
+2026-12-14T16:50:02.2629605Z tests/analytic/test_band_power_edges.py ................................ [  3%]
+2026-12-14T16:50:02.2803959Z ..                                                                       [  3%]
+2026-12-14T16:50:02.3176700Z tests/analytic/test_band_power_endpoints.py ............................ [  4%]
+2026-12-14T16:50:02.3667711Z ...............................                                          [  5%]
+2026-12-14T16:50:02.8110938Z tests/analytic/test_discontinuity.py ......................              [  6%]
+2026-12-14T16:50:03.2590648Z tests/analytic/test_folding.py ..............................            [  6%]
+2026-12-14T16:50:10.8711316Z tests/analytic/test_fundamental_inference.py ........................... [  7%]
+2026-12-14T16:50:14.9222233Z ......................                                                   [  8%]
+2026-12-14T16:50:14.9249318Z tests/analytic/test_lab_case_identifiers.py ..                           [  8%]
+2026-12-14T16:50:19.6941351Z tests/analytic/test_lab_registry_analytic.py ........................... [  9%]
+2026-12-14T16:51:22.7496078Z ........................................................................ [ 11%]
+2026-12-14T16:53:13.5302871Z ...........................................                              [ 12%]
+2026-12-14T16:53:14.8455527Z tests/analytic/test_line_gate_revision_2.py ............................ [ 13%]
+2026-12-14T16:53:16.1362908Z ......................                                                   [ 14%]
+2026-12-14T16:53:16.6010878Z tests/analytic/test_line_gate_revision_2_1.py .......................... [ 15%]
+2026-12-14T16:53:28.2111545Z ..................................                                       [ 16%]
+2026-12-14T16:53:29.6281749Z tests/analytic/test_line_gate_scope.py ................................. [ 17%]
+2026-12-14T16:53:30.4421955Z ..........................                                               [ 17%]
+2026-12-14T16:53:46.3721201Z tests/analytic/test_lines.py ........................................... [ 19%]
+2026-12-14T16:53:46.9431880Z ................                                                         [ 19%]
+2026-12-14T16:53:46.9491266Z tests/analytic/test_m2_3_cs8_lab_regression_r17.py .                     [ 19%]
+2026-12-14T16:53:59.4051308Z tests/analytic/test_m2_4_binding_harness.py ..............               [ 20%]
+2026-12-14T16:54:02.9962020Z tests/analytic/test_m2_4_e_t2_d1.py .........                            [ 20%]
+2026-12-14T16:54:03.0206865Z tests/analytic/test_m2_4_e_t2_final_r15.py ......                        [ 20%]
+2026-12-14T16:54:03.1371730Z tests/analytic/test_m2_4_e_t2_isolation.py ...                           [ 20%]
+2026-12-14T16:54:11.4251286Z tests/analytic/test_m2_4_e_t2_p2.py ..........                           [ 20%]
+2026-12-14T16:54:29.8359274Z tests/analytic/test_m2_4_e_t2_power_r14.py .......                       [ 21%]
+2026-12-14T16:54:29.8835156Z tests/analytic/test_m2_4_mock_converter_fixtures.py ...................  [ 21%]
+2026-12-14T16:54:31.8825463Z tests/analytic/test_m2_4_production_increment_1.py ..................... [ 22%]
+2026-12-14T16:54:41.3825381Z .........s.........................................................      [ 24%]
+2026-12-14T16:54:42.1258525Z tests/analytic/test_m2_4_production_increment_2.py ..................... [ 25%]
+2026-12-14T16:55:12.8171248Z .......................................                                  [ 26%]
+2026-12-14T16:55:13.3155293Z tests/analytic/test_m2_4_round5_deterministic.py .............           [ 26%]
+2026-12-14T16:55:26.1641470Z tests/analytic/test_m2_4_trusted_gate.py ......................          [ 27%]
+2026-12-14T16:55:28.0403899Z tests/analytic/test_m2_4_trusted_gate_power.py ....                      [ 27%]
+2026-12-14T16:55:35.6967566Z tests/analytic/test_m2_4_trusted_gate_tail_calibration.py .......        [ 27%]
+2026-12-14T16:55:55.6017599Z tests/analytic/test_m2_5_binding_harness.py .........                    [ 27%]
+2026-12-14T16:55:57.5817616Z tests/analytic/test_m2_5_exit_code_4_r16.py ....                         [ 27%]
+2026-12-14T16:56:29.0106369Z tests/analytic/test_m2_5_family_jobs.py ....                             [ 28%]
+2026-12-14T16:58:33.1851223Z tests/analytic/test_m2_5_parallel.py .............                       [ 28%]
+2026-12-14T16:59:06.7512220Z tests/analytic/test_m2_5_parallel_recovery.py ......                     [ 28%]
+2026-12-14T16:59:06.8039619Z tests/analytic/test_m2_5_platform_records_r15.py ......                  [ 28%]
+2026-12-14T16:59:26.4181355Z tests/analytic/test_m2_5_production_increment_1.py ..................... [ 29%]
+2026-12-14T16:59:29.4771538Z ................                                                         [ 29%]
+2026-12-14T16:59:34.3211607Z tests/analytic/test_m2_5_production_increment_2.py ..................... [ 30%]
+2026-12-14T16:59:47.9901267Z ............................                                             [ 31%]
+2026-12-14T17:00:15.8871321Z tests/analytic/test_m2_5_review_r14.py ..                                [ 31%]
+2026-12-14T17:00:17.8271789Z tests/analytic/test_m2_5_revision5.py .......                            [ 31%]
+2026-12-14T17:00:17.9474424Z tests/analytic/test_m2_5_round4_facts.py .............................   [ 32%]
+2026-12-14T17:00:21.0781842Z tests/analytic/test_m2_6_shared_statistics.py .......................... [ 33%]
+2026-12-14T17:00:21.0891139Z ..                                                                       [ 33%]
+2026-12-14T17:00:21.1671744Z tests/analytic/test_m2_7_m2_10_expected_outcomes_r16.py .                [ 33%]
+2026-12-14T17:00:22.1655607Z tests/analytic/test_m2_7_m2_10_questions_r17.py ..                       [ 33%]
+2026-12-14T17:00:22.2113868Z tests/analytic/test_measurement_config.py .............................. [ 34%]
+2026-12-14T17:01:27.9266548Z .................................................                        [ 35%]
+2026-12-14T17:01:58.9518809Z tests/analytic/test_nonlinear_models_stage_e.py ........................ [ 36%]
+2026-12-14T17:01:59.7291232Z ........................                                                 [ 37%]
+2026-12-14T17:02:02.7762068Z tests/analytic/test_oscillator_models_stage_d.py ....................... [ 38%]
+2026-12-14T17:02:02.8684291Z .......                                                                  [ 38%]
+2026-12-14T17:02:02.8888055Z tests/analytic/test_product_anticlick_tools.py .............             [ 38%]
+2026-12-14T17:02:02.9086720Z tests/analytic/test_product_pb008_r13_tools.py .................         [ 39%]
+2026-12-14T17:02:02.9249146Z tests/analytic/test_product_pb008_r14_tools.py ........                  [ 39%]
+2026-12-14T17:02:03.6376306Z tests/analytic/test_product_pb008_r15_tools.py ..........sss             [ 39%]
+2026-12-14T17:02:03.6439127Z tests/analytic/test_product_pb008_r16_release_preservation.py ssssssssss [ 40%]
+2026-12-14T17:02:03.6486547Z sssssss                                                                  [ 40%]
+2026-12-14T17:02:03.6560581Z tests/analytic/test_product_pb008_r16_song_replacement.py ssssssssssss   [ 40%]
+2026-12-14T17:02:03.6684165Z tests/analytic/test_product_pb008_r16_stop_effects.py ...                [ 40%]
+2026-12-14T17:02:03.7785930Z tests/analytic/test_product_pb008_tools.py .........                     [ 41%]
+2026-12-14T17:02:09.1623700Z tests/analytic/test_reference_distributions.py ......................... [ 41%]
+2026-12-14T17:02:09.1630481Z                                                                          [ 41%]
+2026-12-14T17:02:09.3540884Z tests/analytic/test_reference_estimators.py ............................ [ 42%]
+2026-12-14T17:02:12.1161697Z ................................................                         [ 44%]
+2026-12-14T17:02:12.8341580Z tests/analytic/test_reference_estimators_round4.py ..................... [ 44%]
+2026-12-14T17:02:15.3401444Z .............                                                            [ 45%]
+2026-12-14T17:02:17.5187864Z tests/analytic/test_reference_estimators_round5.py ..................... [ 45%]
+2026-12-14T17:02:24.8391251Z ...............                                                          [ 46%]
+2026-12-14T17:02:41.3781570Z tests/analytic/test_reference_estimators_round6.py ..................... [ 46%]
+2026-12-14T17:02:46.7077049Z ...                                                                      [ 46%]
+2026-12-14T17:02:47.2682115Z tests/analytic/test_reference_independence.py ...                        [ 47%]
+2026-12-14T17:02:47.3367503Z tests/analytic/test_reference_kernels.py ............................... [ 47%]
+2026-12-14T17:02:47.9723145Z ........................................................................ [ 50%]
+2026-12-14T17:02:48.0653861Z ........................................................................ [ 52%]
+2026-12-14T17:02:48.3305386Z ........................................................................ [ 54%]
+2026-12-14T17:02:48.4761836Z ........................................................................ [ 56%]
+2026-12-14T17:02:50.5503816Z ..................................................................       [ 58%]
+2026-12-14T17:02:51.6121856Z tests/analytic/test_reference_kernels_conditioning.py .................. [ 59%]
+2026-12-14T17:02:52.2731538Z .............................                                            [ 60%]
+2026-12-14T17:02:52.4741636Z tests/analytic/test_reference_kernels_validation.py .................... [ 60%]
+2026-12-14T17:02:52.5832626Z ......................................                                   [ 61%]
+2026-12-14T17:02:52.6973797Z tests/analytic/test_reference_multirate.py ............................. [ 62%]
+2026-12-14T17:02:52.9804015Z ................................................                         [ 64%]
+2026-12-14T17:02:53.0157652Z tests/analytic/test_reference_multirate_round4.py ...................... [ 64%]
+2026-12-14T17:02:53.0193234Z .                                                                        [ 64%]
+2026-12-14T17:02:53.1114638Z tests/analytic/test_reference_nonlinear.py ............................. [ 65%]
+2026-12-14T17:02:53.7857187Z ........................................................................ [ 67%]
+2026-12-14T17:02:53.7950929Z .                                                                        [ 67%]
+2026-12-14T17:02:53.8244641Z tests/analytic/test_reference_nonlinear_round3.py ...................... [ 68%]
+2026-12-14T17:02:54.1441587Z .............................                                            [ 69%]
+2026-12-14T17:02:54.1828334Z tests/analytic/test_reference_selfcheck.py ............                  [ 69%]
+2026-12-14T17:02:55.2481794Z tests/analytic/test_reference_series.py ................................ [ 70%]
+2026-12-14T17:02:56.1791585Z .........................                                                [ 71%]
+2026-12-14T17:02:56.6089503Z tests/analytic/test_research_octamed_r14.py ..........                   [ 71%]
+2026-12-14T17:02:56.6271582Z tests/analytic/test_research_octamed_split_model.py ....                 [ 72%]
+2026-12-14T17:02:57.9767871Z tests/analytic/test_test_inventory_generator.py ..                       [ 72%]
+2026-12-14T17:03:18.0441264Z tests/analytic/test_thd_order_limit.py ...........                       [ 72%]
+2026-12-14T17:03:18.2672351Z tests/analytic/test_transfer_reference.py .............................. [ 73%]
+2026-12-14T17:03:18.3708157Z .                                                                        [ 73%]
+2026-12-14T17:03:18.5567916Z tests/analytic/test_twisted_tracker_reference.py ......                  [ 73%]
+2026-12-14T17:03:18.5734710Z tests/integration/test_ci_budget_policy.py .............                 [ 73%]
+2026-12-14T17:05:52.5512780Z tests/integration/test_cli.py ..............                             [ 74%]
+2026-12-14T17:05:54.6326457Z tests/integration/test_comparator_malformed_evidence.py ................ [ 74%]
+2026-12-14T17:07:33.8378394Z ...................................                                      [ 75%]
+2026-12-14T17:07:45.9449808Z tests/integration/test_compare_platforms.py ............................ [ 76%]
+2026-12-14T17:08:04.0807289Z ...................                                                      [ 77%]
+2026-12-14T17:08:21.4253638Z tests/integration/test_compare_platforms_method_metadata.py ............ [ 77%]
+2026-12-14T17:08:47.4006057Z ............                                                             [ 78%]
+2026-12-14T17:08:48.1331321Z tests/integration/test_config_cli.py .....                               [ 78%]
+2026-12-14T17:08:48.6866967Z tests/integration/test_dependency_locks.py .........                     [ 78%]
+2026-12-14T17:08:48.6896845Z tests/integration/test_diagnostic_workflow_proposal_r17.py ..            [ 78%]
+2026-12-14T17:08:48.7619648Z tests/integration/test_diagnostic_workflow_review_v1.py .                [ 78%]
+2026-12-14T17:08:49.2061832Z tests/integration/test_dsp_id_audit.py ...                               [ 78%]
+2026-12-14T17:08:49.3215992Z tests/integration/test_exit_codes.py .............................       [ 79%]
+2026-12-14T17:08:49.3319510Z tests/integration/test_io_and_signals.py .......                         [ 79%]
+2026-12-14T17:08:50.1901320Z tests/integration/test_lines_reference_m2_6.py ...............           [ 80%]
+2026-12-14T17:08:50.4295839Z tests/integration/test_m2_1_baseline.py ......                           [ 80%]
+2026-12-14T17:08:51.5794714Z tests/integration/test_m2_1_closure_addendum.py .........                [ 80%]
+2026-12-14T17:08:55.3834483Z tests/integration/test_m2_1_maintenance_verification.py .....            [ 80%]
+2026-12-14T17:08:55.3876678Z tests/integration/test_m2_2_acceptance_record.py ..                      [ 80%]
+2026-12-14T17:08:55.3915032Z tests/integration/test_m2_2_baseline_record.py ..                        [ 80%]
+2026-12-14T17:08:55.9395870Z tests/integration/test_m2_2_proposed_baseline.py .....                   [ 81%]
+2026-12-14T17:08:56.6094670Z tests/integration/test_m2_2_proposed_baseline_r2.py .......              [ 81%]
+2026-12-14T17:08:57.6819387Z tests/integration/test_m2_3_acceptance_v1.py ..............              [ 81%]
+2026-12-14T17:08:57.7371706Z tests/integration/test_m2_3_claim_scope_census_r13.py .....              [ 81%]
+2026-12-14T17:09:00.4612373Z tests/integration/test_m2_3_claim_scope_cs_r16.py ..............         [ 82%]
+2026-12-14T17:09:00.4911427Z tests/integration/test_m2_3_conditional_claim_census.py ......           [ 82%]
+2026-12-14T17:09:02.0053480Z tests/integration/test_m2_5_cpu_ceiling.py ...s....sssssss               [ 82%]
+2026-12-14T17:09:12.4942365Z tests/integration/test_m2_5_scaling_safeguards.py .........              [ 83%]
+2026-12-14T17:09:16.2242881Z tests/integration/test_measurement_gate.py ...........                   [ 83%]
+2026-12-14T17:09:18.5441784Z tests/integration/test_product_validation_interface_v1.py ........       [ 83%]
+2026-12-14T17:09:18.5768233Z tests/integration/test_product_validation_manifest_r17.py .              [ 83%]
+2026-12-14T17:09:26.3262772Z tests/integration/test_production_guard.py ................              [ 84%]
+2026-12-14T17:09:26.5072982Z tests/integration/test_production_guard_boot.py ..                       [ 84%]
+2026-12-14T17:09:27.4117574Z tests/integration/test_production_guard_state_race.py .                  [ 84%]
+2026-12-14T17:10:13.5845588Z tests/integration/test_release_packaging_v1.py .......                   [ 84%]
+2026-12-14T17:10:36.3551962Z tests/integration/test_report_schema3_implementation.py ..............   [ 84%]
+2026-12-14T17:10:55.0559864Z tests/integration/test_report_schema3_proposal.py .............          [ 85%]
+2026-12-14T17:10:55.1277121Z tests/integration/test_retained_fixtures.py ............................ [ 86%]
+2026-12-14T17:11:05.8072054Z ...................                                                      [ 86%]
+2026-12-14T17:11:08.9569742Z tests/integration/test_runtime_guard.py ....                             [ 86%]
+2026-12-14T17:11:18.9141886Z tests/integration/test_secondary_acceptance.py .............             [ 87%]
+2026-12-14T17:11:19.5752193Z tests/integration/test_transfer_cli.py ......                            [ 87%]
+2026-12-14T17:11:21.3611530Z tests/integration/test_transfer_cli_corrective.py ...................... [ 88%]
+2026-12-14T17:11:21.8096425Z ....                                                                     [ 88%]
+2026-12-14T17:11:21.8123800Z tests/integration/test_workflow_failure_propagation.py .                 [ 88%]
+2026-12-14T17:11:51.2337211Z tests/negative/test_analyzer_mutations.py ..........................     [ 89%]
+2026-12-14T17:11:52.1996156Z tests/negative/test_corrective_mutations.py ...............              [ 89%]
+2026-12-14T17:11:53.5304782Z tests/negative/test_defective_signals.py ..........................      [ 90%]
+2026-12-14T17:11:54.5571241Z tests/negative/test_e2_e3_thresholds.py ...................              [ 90%]
+2026-12-14T17:11:54.9721820Z tests/negative/test_final_corrections.py ..............................  [ 91%]
+2026-12-14T17:11:56.2571295Z tests/negative/test_fit_conditioning.py ..............                   [ 92%]
+2026-12-14T17:12:00.9731469Z tests/negative/test_kernel_model_mutation_fixtures.py ........           [ 92%]
+2026-12-14T17:12:02.5581560Z tests/negative/test_lab_registry_negative.py ........................... [ 93%]
+2026-12-14T17:12:06.7815128Z ...............................                                          [ 94%]
+2026-12-14T17:12:07.0380934Z tests/negative/test_latency_validity.py ..............................   [ 95%]
+2026-12-14T17:12:07.3033920Z tests/negative/test_m2_1_maintenance.py ...............                  [ 95%]
+2026-12-14T17:12:11.1401755Z tests/negative/test_mismatch_contract_mutations.py ..................... [ 96%]
+2026-12-14T17:12:21.9582049Z ....................................                                     [ 97%]
+2026-12-14T17:12:24.0261710Z tests/negative/test_narrowband_finding.py .......x                       [ 97%]
+2026-12-14T17:13:02.6208780Z tests/negative/test_secondary_paths.py ................................  [ 98%]
+2026-12-14T17:13:12.4001328Z tests/negative/test_secondary_paths_rev2.py .........                    [ 98%]
+2026-12-14T17:13:48.2072168Z tests/negative/test_secondary_paths_rev3.py ..............               [ 99%]
+2026-12-14T17:14:01.3360516Z tests/negative/test_transfer_mutations.py ..........................     [100%]
+2026-12-14T17:14:01.3370779Z 
+2026-12-14T17:14:01.3371497Z - generated xml file: /home/runner/work/DSP-Lab/DSP-Lab/results/m1/linux-x86_64/pytest-junit.xml -
+2026-12-14T17:14:01.3372495Z =========================== short test summary info ============================
+2026-12-14T17:14:01.3373635Z SKIPPED [1] tests/analytic/test_m2_4_production_increment_1.py:314: 147 separate captures of the 160/147 mock: covered by the spaced capture (cost)
+2026-12-14T17:14:01.3375323Z SKIPPED [1] tests/analytic/test_product_pb008_r15_tools.py:163: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+2026-12-14T17:14:01.3377023Z SKIPPED [1] tests/analytic/test_product_pb008_r15_tools.py:176: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+2026-12-14T17:14:01.3378706Z SKIPPED [1] tests/analytic/test_product_pb008_r15_tools.py:188: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+2026-12-14T17:14:01.3380405Z SKIPPED [6] tests/analytic/test_product_pb008_r16_release_preservation.py:53: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+2026-12-14T17:14:01.3381902Z SKIPPED [1] tests/analytic/test_product_pb008_r16_release_preservation.py:73: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+2026-12-14T17:14:01.3383315Z SKIPPED [2] tests/analytic/test_product_pb008_r16_release_preservation.py:90: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+2026-12-14T17:14:01.3384759Z SKIPPED [1] tests/analytic/test_product_pb008_r16_release_preservation.py:104: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+2026-12-14T17:14:01.3386165Z SKIPPED [3] tests/analytic/test_product_pb008_r16_release_preservation.py:116: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+2026-12-14T17:14:01.3387569Z SKIPPED [1] tests/analytic/test_product_pb008_r16_release_preservation.py:132: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+2026-12-14T17:14:01.3388988Z SKIPPED [2] tests/analytic/test_product_pb008_r16_release_preservation.py:148: needs DSP_LAB_TT_C15 and DSP_LAB_TT_C14 driver builds
+2026-12-14T17:14:01.3390724Z SKIPPED [1] tests/analytic/test_product_pb008_r16_release_preservation.py:173: needs DSP_LAB_TT_ASAN (the C14 build with -fsanitize=address,undefined)
+2026-12-14T17:14:01.3392434Z SKIPPED [5] tests/analytic/test_product_pb008_r16_song_replacement.py:23: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+2026-12-14T17:14:01.3394204Z SKIPPED [1] tests/analytic/test_product_pb008_r16_song_replacement.py:35: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+2026-12-14T17:14:01.3395964Z SKIPPED [4] tests/analytic/test_product_pb008_r16_song_replacement.py:46: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+2026-12-14T17:14:01.3397720Z SKIPPED [1] tests/analytic/test_product_pb008_r16_song_replacement.py:63: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+2026-12-14T17:14:01.3399429Z SKIPPED [1] tests/analytic/test_product_pb008_r16_song_replacement.py:72: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+2026-12-14T17:14:01.3401280Z SKIPPED [1] tests/integration/test_m2_5_cpu_ceiling.py:159: NOT RUN: Windows job objects (CRL design s6); runs on a GitHub-hosted Windows runner only
+2026-12-14T17:14:01.3402808Z SKIPPED [1] tests/integration/test_m2_5_cpu_ceiling.py:245: NOT RUN: Windows job objects (CRL design s6); runs on a GitHub-hosted Windows runner only
+2026-12-14T17:14:01.3404912Z SKIPPED [1] tests/integration/test_m2_5_cpu_ceiling.py:257: NOT RUN: Windows job objects (CRL design s6); runs on a GitHub-hosted Windows runner only
+2026-12-14T17:14:01.3406802Z SKIPPED [1] tests/integration/test_m2_5_cpu_ceiling.py:311: NOT RUN: Windows job objects (CRL design s6); runs on a GitHub-hosted Windows runner only
+2026-12-14T17:14:01.3408538Z SKIPPED [1] tests/integration/test_m2_5_cpu_ceiling.py:334: NOT RUN: Windows job objects (CRL design s6); runs on a GitHub-hosted Windows runner only
+2026-12-14T17:14:01.3410260Z SKIPPED [1] tests/integration/test_m2_5_cpu_ceiling.py:381: NOT RUN: Windows job objects (CRL design s6); runs on a GitHub-hosted Windows runner only
+2026-12-14T17:14:01.3411777Z SKIPPED [1] tests/integration/test_m2_5_cpu_ceiling.py:394: NOT RUN: Windows job objects (CRL design s6); runs on a GitHub-hosted Windows runner only
+2026-12-14T17:14:01.3413304Z SKIPPED [1] tests/integration/test_m2_5_cpu_ceiling.py:430: NOT RUN: Windows job objects (CRL design s6); runs on a GitHub-hosted Windows runner only
+2026-12-14T17:14:01.3415450Z XFAIL tests/negative/test_narrowband_finding.py::test_f_m2_2_c1_strong_echo_in_narrow_band - F-M2.2-C1: narrow-band self-masking in the frozen analyser (configuration 7.0.0); owner decision requested in M2_2_TARGETED_CLOSURE_REPORT.md
+2026-12-14T17:14:01.3417616Z =========== 3267 passed, 41 skipped, 1 xfailed in 1498.73s (0:24:58) ===========
+2026-12-14T17:17:13.8783313Z PASS          LAB-FFT-001      FFT equals independent direct DFT (even and odd N)
+2026-12-14T17:17:13.8785265Z PASS          LAB-FFT-002      FFT of off-bin cosine equals closed-form Dirichlet kernel (all bins)
+2026-12-14T17:17:13.8786733Z PASS          LAB-FFT-003      Window sums, coherent gain and ENBW equal cosine-sum closed forms
+2026-12-14T17:17:13.8787933Z PASS          LAB-FFT-004      Windows equal SciPy's independent periodic window implementations
+2026-12-14T17:17:13.8789138Z PASS          LAB-FFT-005      Amplitude spectrum scaling: interior, DC and Nyquist bins
+2026-12-14T17:17:13.8790526Z PASS          LAB-FFT-006      PSD normalisation: Parseval (rectangular) and coherent sine power (Hann)
+2026-12-14T17:17:13.8791554Z PASS          LAB-LVL-001      RMS of coherent sine equals A/sqrt(2)
+2026-12-14T17:17:13.8792504Z PASS          LAB-LVL-002      RMS of non-coherent sine with DC equals Dirichlet closed form
+2026-12-14T17:17:13.8793714Z PASS          LAB-LVL-003      Sample peak: exact peak sample and sample-peak below continuous peak
+2026-12-14T17:17:13.8795065Z PASS          LAB-LVL-004      dBFS conventions, DC and digital silence (-inf represented explicitly)
+2026-12-14T17:17:13.8796310Z PASS          LAB-LVL-005      RMS of float32-quantised sine within float32 rounding bound
+2026-12-14T17:17:13.8797469Z PASS          LAB-FRQ-001      Frequency of off-bin tones across the audio band
+2026-12-14T17:17:13.8798348Z PASS          LAB-FRQ-002      Frequency across sample rates 44.1-192 kHz
+2026-12-14T17:17:13.8799246Z PASS          LAB-FRQ-003      Pitch: nearest 12-TET note and cents offset (A4 = 440 Hz)
+2026-12-14T17:17:13.8800515Z PASS          LAB-FRQ-004      Frequency in white noise (60 dB SNR) within 5x the estimator's theoretical std
+2026-12-14T17:17:13.8801580Z PASS          LAB-FRQ-005      Frequency of harmonic-rich and low-cycle tones
+2026-12-14T17:17:13.8802491Z PASS          LAB-THD-001      THD and THD+N of a known non-coherent harmonic mix
+2026-12-14T17:17:13.8803395Z PASS          LAB-THD-002      Pure sine: THD and THD+N at numerical floor
+2026-12-14T17:17:13.8804333Z PASS          LAB-THD-003      THD+N with deterministic inharmonic and out-of-band tones
+2026-12-14T17:17:13.8805403Z PASS          LAB-THD-004      THD+N of sine plus seeded white noise within statistical bound
+2026-12-14T17:17:13.8806535Z PASS          LAB-THD-005      THD of a hard-clipped coherent sine equals direct Fourier projection
+2026-12-14T17:17:13.8808171Z PASS          LAB-THD-006      Band edge: harmonic at band edge counted, aliased harmonic excluded
+2026-12-14T17:17:13.8809413Z PASS          LAB-LAT-001      Integer latency of delayed Kronecker impulses (two independent methods)
+2026-12-14T17:17:13.8810710Z PASS          LAB-LAT-002      Integer latency of delayed seeded white noise
+2026-12-14T17:17:13.8811880Z PASS          LAB-LAT-003      Fractional latency of band-limited pulses
+2026-12-14T17:17:13.8812912Z PASS          LAB-LAT-004      Latency of linear-phase FIR processors equals (L-1)/2
+2026-12-14T17:17:13.8814039Z PASS          LAB-LAT-005      Inverted-polarity response: latency and polarity reported
+2026-12-14T17:17:13.8815104Z PASS          LAB-IO-001       float32 WAV round trip is bit-exact
+2026-12-14T17:17:13.8816010Z PASS          LAB-IO-N01       Missing and malformed WAV files are ERRORs
+2026-12-14T17:17:13.8817015Z PASS          LAB-INT-N01      NaN in signal: every analyzer returns ERROR NON_FINITE
+2026-12-14T17:17:13.8818134Z PASS          LAB-INT-N02      +Inf / -Inf in signal: every analyzer returns ERROR NON_FINITE
+2026-12-14T17:17:13.8819232Z PASS          LAB-INT-N03      Empty signal, wrong shape and invalid sample rates are ERRORs
+2026-12-14T17:17:13.8820637Z PASS          LAB-INT-N04      Render contract: truncated length, wrong channels, wrong rate are ERRORs
+2026-12-14T17:17:13.8822005Z PASS          LAB-INT-N05      Invalid thresholds and missing measurements are ERROR, never PASS
+2026-12-14T17:17:13.8823225Z PASS          LAB-INT-N06      Integrity counts: NaN, Inf, float32 subnormals, over-full-scale samples
+2026-12-14T17:17:13.8824480Z PASS          LAB-LVL-N01      Gain errors: 0.05 dB detected (FAIL), 0.005 dB within draft tolerance (PASS)
+2026-12-14T17:17:13.8825604Z PASS          LAB-LVL-N02      Incorrect scaling (unnormalised int16) detected
+2026-12-14T17:17:13.8826507Z PASS          LAB-LVL-N03      DC offset defect quantified exactly
+2026-12-14T17:17:13.8827554Z PASS          LAB-FRQ-N01      Detuning: +0.5 cent detected (FAIL), +0.05 cent within draft tolerance (PASS)
+2026-12-14T17:17:13.8828830Z PASS          LAB-FRQ-N02      Wrong declared sample rate (48 kHz audio analysed as 44.1 kHz) detected
+2026-12-14T17:17:13.8830190Z PASS          LAB-FRQ-N03      No tone: silence, DC only and white noise return ERROR NO_FUNDAMENTAL
+2026-12-14T17:17:13.8831476Z PASS          LAB-THD-N01      Injected -60 dBc third harmonic quantified and fails -90 dBc draft target
+2026-12-14T17:17:13.8832764Z PASS          LAB-THD-N02      Slight clipping (0.99 FS) quantified and fails -90 dBc draft target
+2026-12-14T17:17:13.8833966Z PASS          LAB-THD-N03      THD without a valid fundamental is ERROR (noise only, out-of-band tone)
+2026-12-14T17:17:13.8835299Z PASS          LAB-LAT-N01      Off-by-one latency vs declared latency fails zero-discrepancy draft target
+2026-12-14T17:17:13.8836441Z PASS          LAB-LAT-N02      Response without the stimulus is ERROR NO_CORRELATION
+2026-12-14T17:17:13.8837678Z PASS          LAB-FRQ-006      Weak fundamental: H2 or H3 strongest - dominant frequency and fundamental reported separately
+2026-12-14T17:17:13.8839028Z PASS          LAB-FRQ-007      Harmonic-rich oscillators: sawtooth, square and triangle fundamentals
+2026-12-14T17:17:13.8840353Z PASS          LAB-FRQ-008      Missing fundamental inferred from H2..H6 and reported as missing
+2026-12-14T17:17:13.8841705Z PASS          LAB-FRQ-009      Interfering inharmonic tone: fundamental unaffected, interferer reported as unexplained
+2026-12-14T17:17:13.8843038Z PASS          LAB-FRQ-010      Explicit fundamental hint resolves an octave-ambiguous spectrum
+2026-12-14T17:17:13.8844310Z PASS          LAB-FRQ-N04      Octave-ambiguous spectrum is reported as ambiguous, never silently resolved
+2026-12-14T17:17:13.8845593Z PASS          LAB-FRQ-N05      Missing fundamental makes THD an ERROR; an inconsistent hint is an ERROR
+2026-12-14T17:17:13.8846885Z PASS          LAB-LAT-006      All-pass response: fitted delay and phase residual equal the closed-form values
+2026-12-14T17:17:13.8848543Z PASS          LAB-LAT-007      Broadband stimuli give a unique, reliable latency (noise, exponential sweep)
+2026-12-14T17:17:13.8849874Z PASS          LAB-LAT-N03      Dispersive responses (all-pass, Butterworth IIR) are ERROR LATENCY_MODEL_INVALID
+2026-12-14T17:17:13.8851273Z PASS          LAB-LAT-N04      Comb filtering and multiple delayed components are rejected
+2026-12-14T17:17:13.8852724Z PASS          LAB-LAT-N05      Periodic and sparse-spectrum stimuli are ERROR LATENCY_AMBIGUOUS
+2026-12-14T17:17:13.8854015Z PASS          LAB-FIT-001      Well-posed harmonic fits report rank, effective observations and condition number
+2026-12-14T17:17:13.8855299Z PASS          LAB-FIT-N01      Underdetermined and observation-starved harmonic models are ERRORs
+2026-12-14T17:17:13.8856472Z PASS          LAB-FIT-N02      Rank-deficient and ill-conditioned harmonic models are ERRORs
+2026-12-14T17:17:13.8858028Z PASS          LAB-THD-007      Low-frequency sawtooth with energy above harmonic 50: limited-order THD flagged, full-band estimate and THD+N match analytic values
+2026-12-14T17:17:13.8859831Z PASS          LAB-FFT-007      Band power edge rule: fractional weighting is unbiased for white noise; a tone on the edge counts half
+2026-12-14T17:17:13.8861801Z PASS          LAB-FFT-008      Band power at DC and Nyquist (even and odd N): full-band conservation, additivity, narrow endpoint bands, DC-only and Nyquist-only signals
+2026-12-14T17:17:13.8863895Z PASS          LAB-THD-008      Full-band THD estimate is labelled: exact without excluded orders, estimate when resolved and clean, not_valid when noise-dominated or unresolved
+2026-12-14T17:17:13.8865825Z PASS          LAB-TF-001       Unity gain: H = 1, zero phase and group delay; IR is a unit impulse at t = 0
+2026-12-14T17:17:13.8867124Z PASS          LAB-TF-002       Fixed attenuation 0.5 (-6.0206 dB): flat magnitude, zero phase
+2026-12-14T17:17:13.8868289Z PASS          LAB-TF-003       Polarity inversion: H = -1 (phase +/-pi on every bin), periodic multisine
+2026-12-14T17:17:13.8869650Z PASS          LAB-TF-004       Integer delay D = 37: H = e^{-jwD}, group delay 37 samples = 0.771 ms; latency preserved in the IR
+2026-12-14T17:17:13.8871422Z PASS          LAB-TF-005       Fractional delay d = 0.37 (ideal band-limited, periodic): phase -w d and group delay 0.37 samples on every excited bin
+2026-12-14T17:17:13.8873008Z PASS          LAB-TF-006       First-order low-pass y = (1-a)x + a y[n-1], a = 0.9: closed-form response, group delay and IR
+2026-12-14T17:17:13.8874431Z PASS          LAB-TF-007       First-order high-pass a = 0.95 (zero at DC): DC is a response null, group delay 1/2 + pole term
+2026-12-14T17:17:13.8875806Z PASS          LAB-TF-008       First-order all-pass a = -0.6: |H| = 1, dispersive group delay (1-a^2)/(1+2a cos w+a^2)
+2026-12-14T17:17:13.8877211Z PASS          LAB-TF-009       RBJ biquads (low-pass, high-pass, band-pass, peaking +6 dB): response, phase, group delay, IR
+2026-12-14T17:17:13.8878671Z PASS          LAB-TF-010       Resonant low-pass (RBJ, 2 kHz, Q = 10): resonance peak, steep phase and group-delay peak
+2026-12-14T17:17:13.8880374Z PASS          LAB-TF-011       Notch (RBJ, 1 kHz, Q = 5, zeros on the unit circle): phase not unwrapped across the null, no group delay at the null
+2026-12-14T17:17:13.8881931Z PASS          LAB-TF-012       Feedback comb y = x + 0.7 y[n-50]: resonant comb response and closed-form IR h[50m] = 0.7^m
+2026-12-14T17:17:13.8883274Z PASS          LAB-TF-013       Linear-phase FIR (63-tap Hann-windowed sinc): constant group delay 31 samples
+2026-12-14T17:17:13.8884747Z PASS          LAB-TF-014       Minimum-phase FIR (all zeros inside the unit circle): response, group delay and fastest energy build-up
+2026-12-14T17:17:13.8886563Z PASS          LAB-TF-015       Known 4th-order IIR (stated poles and zeros, unit-circle zero pair at 0.75 pi): response, group delay and IR by partial fractions
+2026-12-14T17:17:13.8895097Z PASS          LAB-TF-016       Single echo g = 0.02 (-34 dB) at 37 samples (the M1 undetected-echo case): visible in H and IR
+2026-12-14T17:17:13.8896858Z PASS          LAB-TF-017       Multiple echoes (23: 0.5, 61: -0.25, 149: 0.1), periodic multisine: H and circular IR
+2026-12-14T17:17:13.8898479Z PASS          LAB-TF-018       Spectral nulls (y = x - x[n-64]): 33 exact nulls masked as response nulls, phase split into 32 segments, no phase or group delay at a null
+2026-12-14T17:17:13.8901123Z PASS          LAB-TF-019       Band-limited excitation (faded sweep 100 Hz - 10 kHz): unexcited bins masked, never divided; regularised IR bias reported and bounding the in-band error
+2026-12-14T17:17:13.8903300Z PASS          LAB-TF-020       Noisy capture: H1 unbiased and H2 biased by 1 + 1/SNR with output noise; the converse with input-measurement noise; low-coherence bins masked
+2026-12-14T17:17:13.8905273Z PASS          LAB-TF-021       Inadequate excitation: an unexcited band is masked (no interpolation); a single tone or silence is ERROR INSUFFICIENT_EXCITATION
+2026-12-14T17:17:13.8907408Z PASS          LAB-TF-022       Truncated impulse response: a capture ending before the response decays is ERROR CAPTURE_TRUNCATED; the same device captured long enough is measured correctly
+2026-12-14T17:17:13.8909671Z PASS          LAB-TF-023       Incorrect capture sample rate: declared rate mismatch is ERROR RATE_MISMATCH (no resampling); a 1000 ppm or 10 ppm clock offset is ERROR NON_STATIONARY
+2026-12-14T17:17:13.8912876Z PASS          LAB-TF-024       Nonlinear distortion (tanh) is classified level-dependent (best linear approximation, not a universal H); an LTI biquad under the same tests shows no level dependence, and its deterministic re-render is an unverified repeat, so it is not claimed lti_consistent (OWNER-022, D8)
+2026-12-14T17:17:13.8915544Z PASS          LAB-TF-025       Time-varying processing (2 Hz gain LFO, depth 0.2) is classified time_varying; no single H is claimed
+2026-12-14T17:17:13.8916981Z PASS          LAB-TF-N01       Defective attenuator (0.5 dB gain error) is rejected against its declared response
+2026-12-14T17:17:13.8918189Z PASS          LAB-TF-N02       Defective inverter (polarity not inverted) is rejected
+2026-12-14T17:17:13.8919208Z PASS          LAB-TF-N03       Defective delay (38 samples instead of 37) is rejected
+2026-12-14T17:17:13.8920570Z PASS          LAB-TF-N04       Defective biquad (a1 perturbed by 1e-3) is rejected against the declared RBJ peaking filter
+2026-12-14T17:17:13.8921921Z PASS          LAB-TF-N05       Defective one-pole low-pass (pole sign error) is rejected
+2026-12-14T17:17:13.8923821Z PASS          LAB-TF-026       Periodic delay ambiguity: D, D + P and D + 2P give identical estimates, reported modulo P and never as absolute; an aperiodic capture of the same three delays resolves them absolutely (LAB-M2-001)
+2026-12-14T17:17:13.8926923Z PASS          LAB-TF-027       Phase-difference representative range |tau| < N/4: with N = next_pow2(len x + len y) (the revision-1 grid) a 50 000-sample delay aliases to -15 536 and is flagged not absolute; the revision-2 default grid N >= 4 max(len x, len y) reports it absolutely (LAB-M2-001)
+2026-12-14T17:17:13.8929991Z PASS          LAB-TF-028       Signed circular time index for odd and even N, impulses either side of the circular boundary: odd N is symmetric (index (N-1)/2 -> +(N-1)/2); even N maps index N/2 to -N/2 (documented midpoint) (LAB-M2-002)
+2026-12-14T17:17:13.8933088Z PASS          LAB-TF-029       Per-bin stationarity: a weak component whose amplitude changes every period at bin 300 passes the global RMS check yet is masked non_stationary at its bin; the same component held constant is valid (LAB-M2-003)
+2026-12-14T17:17:13.8936278Z PASS          LAB-TF-N06       Periodic stimulus contract: a stream whose first period is at half amplitude, a wrong declared period, an incomplete final period, a phase-shifted period and a stream/capture length mismatch are ERRORs, never attributed to the device (LAB-M2-004)
+2026-12-14T17:17:13.8940227Z PASS          LAB-TF-N07       Linearity evidence integrity: identical or reshaped level stimuli are rejected, a bit-identical repeat is unverified, no common band is insufficient - none is classified LTI, nonlinear or time-varying; genuine evidence still classifies tanh as level-dependent with the measured level difference (LAB-M2-005)
+2026-12-14T17:17:13.8944555Z PASS          LAB-TF-036       Independent captures of an LTI biquad through a modelled measurement chain (own converter noise in every capture, noise-only references) are lti_consistent; the same capture submitted twice is an unverified repeat (LAB-M2-005, OWNER-022 / D8)
+2026-12-14T17:17:13.8947855Z PASS          LAB-TF-N08       Truncation by a late isolated echo: main path 1.0, echo 0.0005 (-66 dB) 5 000 samples before the end of a 200 000-sample capture. Tail RMS -106 dB passes the -100 dB RMS rule (revision 1 accepted the capture); the tail-peak rule rejects it (LAB-M2-007)
+2026-12-14T17:17:13.8951084Z PASS          LAB-TF-N09       Truncation against a noise reference: a 256-sample tone burst at 4 sigma near the end of the capture raises neither the whole-tail RMS nor the tail peak above the noise limits, but the short-window RMS does (LAB-M2-007)
+2026-12-14T17:17:13.8954832Z PASS          LAB-TF-N10       Invalid-bin IR content is never trusted: an 18 kHz interference burst present in the noise capture is masked low_snr; the raw IR keeps a -30 dB 'echo' at t = 500 that does not rise above the trust floor, the reported peak comes from the validated reconstruction, and a burst stronger than the direct path cannot become the reported arrival (LAB-M2-008)
+2026-12-14T17:17:13.8958555Z PASS          LAB-TF-030       Masking ringing of the validated reconstruction: identity device, stimulus with an unexcited band; validated IR = IDFT(M W) equals its direct cosine synthesis (M the valid-bin mask, W the regularisation weight) (LAB-M2-008)
+2026-12-14T17:17:13.8961700Z PASS          LAB-TF-031       Odd, even and non-power-of-two periods (1001, 4095, 4800, 3000) and sample rates 44.1, 96 and 192 kHz: RBJ peaking response, phase and group delay against the closed form; group delay in seconds scales with 1/Fs (LAB-M2-009)
+2026-12-14T17:17:13.8964929Z PASS          LAB-TF-032       Delays near N/2 and near-Nyquist bins: periodic P = 4096 with D = 2047 (last positive index) and D = 2048 (midpoint, reported -2048 by convention); the phase-difference method gives no value beyond |tau| < N/4; a high-pass response checked up to the Nyquist bin (LAB-M2-009)
+2026-12-14T17:17:13.8968121Z PASS          LAB-TF-033       High Q, sharp phase and a severe null: RBJ peaking Q = 30 (+12 dB), second-order all-pass with pole radius 0.999 and RBJ notch Q = 50 at 7 kHz - response, phase, phase steps and group delay against the closed form (LAB-M2-009)
+2026-12-14T17:17:13.8971037Z PASS          LAB-TF-034       Short and long aperiodic captures on the revision-2 default grid: 256-sample and 2^18-sample impulse records through a one-pole low-pass; both group-delay methods absolute and correct (LAB-M2-009)
+2026-12-14T17:17:13.8974350Z PASS          LAB-TF-035       Characterisation (E1): the LAB-TF-011 notch (RBJ 1 kHz, Q 5) on the revision-2 default grid N = 2^17. The IR-ramp error stays within its bound except on the two bins straddling the unit-circle zero, where the near-null rounding is largest; the values are recorded, the historical bound is not widened
+2026-12-14T17:17:13.8978506Z PASS          LAB-TF-037       IR-ramp qualification with delayed secondary arrivals (E3): direct path at 37 and an echo at 537 (inside P/4) are qualified and accurate; an echo at 1537 (between P/4 and P/2) cannot be told from one at 1537 - P, so the result is not qualified and carries no value, while its raw values are kept; an aperiodic capture of the same device is absolute and accurate
+2026-12-14T17:17:13.8983239Z PASS          LAB-TF-038       Circularly aliased responses (E3): an arrival at P + 100 folds exactly onto t = 100, so the wrap criterion qualifies it and the IR-ramp value equals that of the folded device - the criterion is not an error bound; only the modulo-P label (absolute: false) and an aperiodic capture reveal the true arrival. A feedback comb (D = 1000, g = 0.8) ringing far beyond P is not qualified
+2026-12-14T17:17:13.8987958Z PASS          LAB-TF-039       Near-null response bins (E3): RBJ notch, Q 2, with its unit-circle zero 0.001 bin from bin 85 of P = 4096. The wrap bound grows as 1/|H|, so only bin 85 (|H| about -87 dB) is not qualified - and its IR-ramp value does miss the IR-ramp bound - while every qualified value meets it
+2026-12-14T17:17:13.8999749Z PASS          LAB-TF-040       Phase-difference boundary (LAB-M2-011): pure delays at and around the quarter period, positive and negative, are reported with the right sign or not at all; the review counterexample (N = 4096, D = 1536, steps of -135 deg, a permitted max_phase_step_rad of 2.4 rad) gives 1536, not -512; steps one sample either side of a configured boundary are accepted and rejected
+2026-12-14T17:17:13.9004054Z PASS          LAB-TF-N11       Zero-mean periodic stationarity (LAB-M2-012): analysed periods of opposite sign cancel to a zero mean while each carries signal - NON_STATIONARY, not a perfect -inf dB; a silent capture is reported as silent (not assessable); global and per-bin states agree
+2026-12-14T17:17:13.9007706Z PASS          LAB-TF-N12       Silent and zero-energy responses (LAB-M2-013, M2.1 part): a silent capture gives an explicitly absent impulse-response peak - no arrival at t = 0 - for direct, aperiodic and periodic reconstruction, raw and validated responses are kept, and a genuine arrival at t = 0 is still reported
+2026-12-14T17:17:13.9012597Z PASS          LAB-TF-N13       Cause of too few usable bins (M2.1 maintenance V-1): a non-strict periodic estimate whose excited bins all vary between periods is NON_STATIONARY, not INSUFFICIENT_EXCITATION; a capture buried in the noise reference is LOW_SNR; an output unrelated to the input is LOW_COHERENCE (Welch); an unexcited stimulus is still INSUFFICIENT_EXCITATION; with a gap and time variance together the excited bins decide; a silent capture is not an error
+2026-12-14T17:17:13.9016657Z PASS          LAB-SP-001       Identity response: one main arrival at t = 0, no secondary arrival and no ringing (direct, aperiodic impulse, periodic multisine, masked-band sweep with beta = 1e-3)
+2026-12-14T17:17:13.9019026Z PASS          LAB-SP-002       Pure positive delay: integer 100 samples (direct, aperiodic: absolute time) and fractional 100.37 (periodic ideal delay: time modulo the period); no secondary arrival
+2026-12-14T17:17:13.9021145Z PASS          LAB-SP-003       Single secondary echo g = 0.25 at 113 samples: detected, delay, amplitude, polarity, level and energy
+2026-12-14T17:17:13.9023368Z PASS          LAB-SP-004       Mandatory echo g = 0.02 (-34 dB) at 37 samples: detected and quantified (direct, aperiodic, periodic, masked-band sweep with beta = 1e-3); with white noise (amplitude 20 sigma) detected in every one of 20 seeded captures
+2026-12-14T17:17:13.9025838Z PASS          LAB-SP-005       Multiple secondary paths (23: 0.5, 61: -0.25, 149: 0.1, 400: 0.01): every path detected and quantified, nothing else reported (direct, masked-band sweep)
+2026-12-14T17:17:13.9027534Z PASS          LAB-SP-006       Positive and negative polarity echoes (+0.1 at 50, -0.1 at 90): polarity reported
+2026-12-14T17:17:13.9029328Z PASS          LAB-SP-007       Fractional-sample delays: main path 10.3 and echo 0.05 at 57.65 (relative 47.35) through ideal band-limited delays; no interpolation sidelobe reported as an arrival
+2026-12-14T17:17:13.9032971Z PASS          LAB-SP-008       Overlapping arrivals: 0.5 at 3 samples resolved with a full-band kernel; with a band-limited kernel (sweep) 0.5 at 1 (inside the half-amplitude main lobe), 0.5 at 3 (a single arrival beside the main) and 0.3 at 8 (within the kernel's resolution width, F-M2.2-3) are ambiguous, 0.3 at 12 is resolved; parameters estimated exactly and never merged into the main arrival
+2026-12-14T17:17:13.9036293Z PASS          LAB-SP-009       High-Q filters (RBJ peaking Q 10 +12 dB and lowpass Q 10 at 1 kHz): ringing characterised (pre/post energy, decay rate), never reported as an echo
+2026-12-14T17:17:13.9040429Z PASS          LAB-SP-010       All-pass filters (first order a = 0.999; second order r = 0.995 at 2 kHz): long ringing, no arrival reported; post-ringing energy (1 - h0^2)/h0^2 from unit energy. First order a = 0.45 through the masked-band sweep (100 Hz - 10 kHz, beta = 1e-3): its in-band dispersion leaves a residual near the main arrival that is ambiguous, never a secondary arrival (calibration findings F-M2.2-1, F-M2.2-3)
+2026-12-14T17:17:13.9045430Z PASS          LAB-SP-011       Minimum-phase FIR (8 taps, zeros inside the unit circle): sparse main-path response, every tap estimated; ringing energies equal the tap sums; no secondary arrival. A 5-tap minimum-phase FIR through the masked-band sweep (beta = 1e-3), whose best single arrival lies before t = 0: its band-limited response stays one main-path response, no secondary arrival (calibration finding F-M2.2-2)
+2026-12-14T17:17:13.9048830Z PASS          LAB-SP-012       Linear-phase FIR (63-tap Hann-windowed sinc, fc 0.25): symmetric pre- and post-ringing equal to the tap sums; no arrival reported
+2026-12-14T17:17:13.9051417Z PASS          LAB-SP-013       Oversampling and sample-rate-conversion filters: a 2x up/down round trip (127-tap Hann lowpass at the doubled rate) and a long resampler-style lowpass (255 taps, fc 0.45): linear-phase ringing, no arrival
+2026-12-14T17:17:13.9054242Z PASS          LAB-SP-014       Masked frequency bands (sweep 100 Hz - 10 kHz): the combined kernel's sidelobes are modelled, not reported; the echo is quantified; masked-bin content appears only as reconstruction artifacts (R13-1, R13-2)
+2026-12-14T17:17:13.9056784Z PASS          LAB-SP-015       Regularised reconstruction (beta = 1e-3, sweep): the regularisation weight W is part of the kernel, so amplitudes are unbiased although W departs from 1 on valid bins
+2026-12-14T17:17:13.9059756Z PASS          LAB-SP-016       Gaussian noise: echo-free responses stay within the false-alarm target (direct with a noise reference, aperiodic with a noise reference, direct without one); detection probability of a -46 dB echo agrees with the closed-form single-sample detector
+2026-12-14T17:17:13.9062721Z PASS          LAB-SP-017       Coloured (AR(1), pole 0.95) noise with a noise reference: no false detection beyond the target; the 0.02 echo at 37 still detected
+2026-12-14T17:17:13.9064659Z PASS          LAB-SP-018       Quantisation noise (16-bit capture with TPDF dither, sweep): no false detection; echo at -60 dB still detected
+2026-12-14T17:17:13.9066606Z PASS          LAB-SP-019       Periodic interference (50 Hz hum with harmonics at -60 dB re the impulse) in capture and noise reference: not reported as an arrival; the echo is still found
+2026-12-14T17:17:13.9068633Z PASS          LAB-SP-020       Silent responses: no arrival is invented (not assessable, absent peak) for a direct capture and for a periodic deconvolution
+2026-12-14T17:17:13.9071282Z PASS          LAB-SP-021       Time-varying responses: a strongly modulated echo path is refused by the strict periodic estimate; analysed non-strictly, every arrival is untrusted (time variance); external evidence also removes trust (R13-5)
+2026-12-14T17:17:13.9074496Z PASS          LAB-SP-022       Circularly aliased arrivals (periodic): an echo at P + 37 is reported at 37 modulo P (not absolute); an echo at exactly P folds onto the main arrival (gain 1.02, no arrival: resolution limit); a response longer than the period is flagged as time-aliased and untrusted
+2026-12-14T17:17:13.9078175Z PASS          LAB-SP-023       Delayed parallel-path leakage: wet path with 200 samples latency plus a dry leak at -40 dB arrives 200 samples early: reported, matched to its declaration with zero misalignment; an absent declared path gets an upper bound; a misaligned leak (203) is matched with misalignment 3
+2026-12-14T17:17:13.9081453Z PASS          LAB-SP-024       Physical cause only from independent evidence: an arrival is confirmed by a second measurement with the path removed; not confirmed when the main path also changed
+2026-12-14T17:17:13.9084182Z PASS          LAB-SP-025       Raw measurement, model and residual are preserved: observed = model + residual exactly, the raw impulse response is kept unchanged, and the residual of an exact fixture is at rounding level
+2026-12-14T17:17:13.9086967Z PASS          LAB-SP-N01       Interference confined to masked bins (LAB-TF-N10 type): the raw reconstruction shows it, the validated analysis reports no arrival; it appears only as untrusted reconstruction artifacts (R13-2)
+2026-12-14T17:17:13.9089155Z PASS          LAB-SP-N02       Configuration 4.0.0 has no secondary-path settings: the analysis refuses (CONFIG_INVALID) instead of guessing
+2026-12-14T17:17:13.9091684Z PASS          LAB-SP-N03       Invalid settings and arguments are rejected: false-alarm probability 0 and 0.7, component limit 0, deconvolution without its estimate, a mismatched estimate, a noise array for a deconvolution, a malformed declared path
+2026-12-14T17:17:13.9094157Z PASS          LAB-LINE-001     Coherent lines recovered exactly: DC, three interior lines (amplitudes 1, 0.3, 1e-6) and Nyquist, rectangular and hann weighting
+2026-12-14T17:17:13.9096006Z PASS          LAB-LINE-002     Non-coherent lines recovered exactly at known frequencies (bins 37.3, 203.71, 811.45, 1500.2), rectangular and hann weighting
+2026-12-14T17:17:13.9098239Z PASS          LAB-LINE-003     Stage A to Stage B: 60 harmonics of a 1/k series at f0 = 5/96 fs fold and collide (Stage A coherent sums); every observed line is measured equal to the brute-force DFT of the sampled signal
+2026-12-14T17:17:13.9101043Z PASS          LAB-LINE-004     Resolution: a pair 0.2 bins apart (hann; canonical correlation 0.959) is not separately resolvable and its detection is withheld; a pair 1.5 bins apart is resolved
+2026-12-14T17:17:13.9103645Z PASS          LAB-LINE-005     Seeded noisy capture: three lines detected with standardised errors below 4.5; a complete model passes the model check; noise alone gives no detection; an unmodelled line is flagged
+2026-12-14T17:17:13.9106657Z PASS          LAB-LINE-N01     Invalid inputs are measurement errors with stable codes: non-finite, too short, float or duplicated or out-of-range frequency, unknown weighting, rank deficiency, ill-conditioning, configuration without the lines settings
+2026-12-14T17:17:13.9109956Z PASS          LAB-ALIAS-001    Identification without collisions: an over-extended additive saw (f0 1997 Hz, 19 harmonics, 13..19 fold) gives 19 model_consistent lines matching the independently folded reference; identified alias power equals the closed form
+2026-12-14T17:17:13.9113147Z PASS          LAB-ALIAS-002    Collisions and edges are never attributed: f0 = fs/24 puts every alias on an intended harmonic (collision_unresolved) and harmonic 12 on fs/2 (not_identifiable); no alias power is counted
+2026-12-14T17:17:13.9115989Z PASS          LAB-ALIAS-003    Sweep: harmonics 13..19 are attributed to their fold origin over three fundamentals (same zone and direction, slope k sign(r)); a static spur is a black_box_anomaly in every condition and never attributed
+2026-12-14T17:17:13.9118886Z PASS          LAB-ALIAS-004    Negative controls report no alias claim: noise only; a band-limited saw with probes at the would-be alias frequencies (below_noise_floor with a detection limit, never absent); a non-coherent sine
+2026-12-14T17:17:13.9121865Z PASS          LAB-ALIAS-005    LIM-101 enforcement: coloured noise, an unresolved pair, too few residual dof and low SNR each withhold their claims; withheld lines are listed, never counted and never reported absent
+2026-12-14T17:17:13.9124365Z PASS          LAB-ALIAS-006    Naive saw at a coherent fundamental (37/509 fs): the reference-based spectral error power equals the exact DFT reference; no line is attributed
+2026-12-14T17:17:13.9126700Z PASS          LAB-ALIAS-N01    Invalid inputs are measurement errors with stable codes: a probe on a predicted line, a probe above fs/2, an empty model, an intended component off the line grid
+2026-12-14T17:17:13.9129841Z PASS          LAB-OSC-001      Each oscillator device equals its reference model: coherent saw, square, pulse, triangle and hard-synced saw (exact sampled lines); PM (beta 1, 5) and FM with a non-zero integration constant (Jacobi-Anger, folded and reflected)
+2026-12-14T17:17:13.9133084Z PASS          LAB-OSC-002      Band-limited oscillators (saw, square, triangle, pulse at duties 1/10, 1/4, 1/2): every line is intended and model_consistent, and no alias is identified
+2026-12-14T17:17:13.9135826Z PASS          LAB-OSC-003      PM oscillator (beta 5) with sidebands folded at fs/2 and reflected below 0 Hz: no line contradicts the Jacobi-Anger model, every strong folded sideband is identified, and the identified alias power equals the model's
+2026-12-14T17:17:13.9139296Z PASS          LAB-OSC-004      Wavetable oscillator (64-sample table, three harmonics): the linear read equals the kernel model within its image bound; the hold read converges to its model as images are added; the first image of the linear read is weaker than the hold read's by the factor of the kernel spectra
+2026-12-14T17:17:13.9143201Z PASS          LAB-OSC-005      Coherent trivial oscillators (saw, square, pulse 1/4, triangle, hard-synced saw): the measured alias error power equals the exact reference; the saw's alias-to-intended ratio over three fundamentals equals the reference (frequency-dependent aliasing)
+2026-12-14T17:17:13.9146197Z PASS          LAB-OSC-006      Harmonic collision identification: for each fixture fundamental the Stage A collision structure equals an independent grouping by zone-reflection fold
+2026-12-14T17:17:13.9148655Z PASS          LAB-OSC-007      Reference convergence: the folded partial sums of the saw series approach the exact sampled lines within the bound 2 / (pi q (M - 1/2)) for M = 10, 100, 1000 complete fold pairs
+2026-12-14T17:17:13.9151131Z PASS          LAB-OSC-N01      Invalid model requests are rejected: unknown waveform, wavetable harmonic beyond L/2, non-coprime sampled model, unknown kernel
+2026-12-14T17:17:13.9154270Z PASS          LAB-NLA-001      Each device equals its declared model on a coherent record: polynomial waveshaper, hard clip (symmetric, asymmetric), quantisers (mid-tread, mid-rise; 8, 12, 16 bits), ADAA1 polynomial, oversampled polynomial (2x, 4x, 8x) and oversampled clip (4x, certified tail bound), four polyphase converters
+2026-12-14T17:17:13.9158481Z PASS          LAB-NLA-002      Polynomial waveshaper at a non-coherent fundamental (5001 Hz, degree 7): all 8 lines are model_consistent, harmonics 5 to 7 are identified as aliases and the identified alias power equals the Chebyshev model's; a cubic and a linear device give no alias role and probes at the would-be alias frequencies are not detected (never absent)
+2026-12-14T17:17:13.9162647Z PASS          LAB-NLA-003      Hard clip at a coherent fundamental (37/509 fs): the reference-based spectral error power equals the exact sampled reference and no line is attributed; the folded closed-form clip series converges to the exact sampled lines within its certified bound V / (pi K)
+2026-12-14T17:17:13.9166263Z PASS          LAB-NLA-004      Quantisers (mid-tread and mid-rise; 8, 12 and 16 bits) at a coherent fundamental: the quantisation error power against the intended tone equals the exact sampled reference; no line is attributed and nothing is judged (quantisation lines are a characteristic)
+2026-12-14T17:17:13.9169637Z PASS          LAB-NLA-005      First-order ADAA of the polynomial waveshaper: every line matches the exact ADAA1 model, the residual alias power equals the model's, and the measured alias reduction against the memoryless device equals the predicted one
+2026-12-14T17:17:13.9173252Z PASS          LAB-NLA-006      Oversampled polynomial waveshaper (2x, 4x, 8x) with a declared decimation filter: every line matches the series times the filter response; the residual alias power equals the model's; residual aliases below the floor are reported as not detected with a detection limit
+2026-12-14T17:17:13.9177319Z PASS          LAB-NLA-007      Image role of declared conversion kernels: interpolation images (linear and hold, 3/1), folded images (3/2) and a decimation alias (1/2) are classified from the declared kernel; image power is kept apart from alias power; an image colliding with the wanted tone is not attributed
+2026-12-14T17:17:13.9181221Z PASS          LAB-NLA-008      Unexplained and withheld: an unmodelled tone next to a converter's images is a black_box_anomaly, never image or alias power; without a noise reference an undetected residual alias is withheld, listed and never reported absent
+2026-12-14T17:17:13.9184543Z PASS          LAB-NLA-N01      Invalid model requests are rejected: reversed clip levels, a sample on a quantiser threshold, a non-coprime sampled model, an unknown quantiser rule, an oversampling factor of 0; a probe on a declared image line is a measurement error
+2026-12-14T17:17:13.9187912Z PASS          LAB-RS-001       2x half-band windowed-sinc interpolator: prototype recovered bitwise with full phase coverage (route A), exact latency in the four C15 units, every output line within the per-line rule (route B), and the input samples preserved (Nyquist(2) residual)
+2026-12-14T17:17:13.9191101Z PASS          LAB-RS-002       2x decimator with the same filter and tones above fs_out/2: decimation aliases are classed decimation_alias and match the reference per line; prototype recovered bitwise
+2026-12-14T17:17:13.9193788Z PASS          LAB-RS-003       4x Kaiser-sinc interpolator, 129 taps: certified passband ripple and stopband level enclose the refined extrema, agree with the reference certificate, and the certificate gap is at most 0.01 dB
+2026-12-14T17:17:13.9197163Z PASS          LAB-RS-004       3/2 and 2/3 polyphase converters: every output line within the per-line rule, plan bins equal the reference, prototype recovered bitwise; a planned collision is reported collision_unresolved with the complete contributor list and its coherent sum matches the reference (AC-RS-9)
+2026-12-14T17:17:13.9201113Z PASS          LAB-RS-006       Round trips 2x and 4x with matched, mismatched and single-tap filters: taps within both a-priori bounds of the reference, and the linear-phase classification and delay equal the reference rule exactly; the passband magnitude is a reported field (not judged, R4-1)
+2026-12-14T17:17:13.9204063Z PASS          LAB-RS-007       Hold-by-Q upsampler (Q = 2, 4, 8): every output line equals the discrete hold kernel prediction per line; prototype recovered bitwise
+2026-12-14T17:17:13.9206154Z PASS          LAB-RS-008       Linear-interpolation upsampler (L = 4, 8): every output line equals the linear kernel prediction per line; prototype recovered bitwise
+2026-12-14T17:17:13.9208249Z PASS          LAB-RS-N01       Defect: zero-stuffing without an anti-imaging filter is exposed on image lines against the declared prototype; every component is at A/L
+2026-12-14T17:17:13.9410302Z PASS          LAB-RS-N03       Defect: polyphase branches in the wrong order is exposed by route A (permuted taps) and by the per-line rule
+2026-12-14T17:17:13.9412200Z PASS          LAB-RS-N04       Defect: missing gain normalisation (1/L) is exposed by route A (taps scaled), by the DC gain and on the intended lines
+2026-12-14T17:17:13.9413749Z PASS          LAB-RS-N05       Defect: decimator without an anti-alias filter is exposed on decimation_alias lines; the alias is at full level
+2026-12-14T17:17:13.9415567Z PASS          LAB-RS-N06       Defect: one perturbed prototype tap is exposed by route A at exactly that index, and the stopband of the recovered taps exceeds the certified bound of the declared taps
+2026-12-14T17:17:13.9417610Z PASS          LAB-RS-N09       Defect: fixed-point rounding inside the converter gives unplanned lines reported black_box_anomaly, never an image or alias class; the correct converter gives none
+2026-12-14T17:17:13.9419370Z PASS          LAB-RS-N11       Defect: output length inconsistent with the declared ratio (dropped samples) is rejected with LENGTH_MISMATCH
+2026-12-14T17:17:13.9421857Z PASS          LAB-RSH-002      Heritage (pre-registered fixture LAB-RS-H02): drop-sample playback at rho = 7/5 is measured against its declared hold kernel (every line within the per-line rule); its images are reported and never classed as a defect
+2026-12-14T17:17:13.9424712Z PASS          LAB-RSH-003      Heritage (pre-registered fixture LAB-RS-H03): linear-interpolation playback at rho = 3/8 is measured against its declared linear kernel (every line within the per-line rule); its images are reported and never classed as a defect
+2026-12-14T17:17:13.9427872Z PASS          LAB-NL-001       A1: harmonic lines and relative phases of the complete noise-free grid (polynomial waveshapers, Chebyshev shapers with and without a fundamental, hard clips, tanh saturation, 8-bit and clipped 12-bit quantisers; plans P1, P2 and the folding plan P3; two drive phases) equal their declared models
+2026-12-14T17:17:13.9430940Z PASS          LAB-NL-002       A1(D): a declared linear gain with an undeclared cubic term at -100 dBc (D-NL-05) is measured correctly, and its third-order line deviates from the declaration by far more than the tolerance
+2026-12-14T17:17:13.9433314Z PASS          LAB-NL-003       A2: limited-order THD of the grid equals the THD of the reference lines, the full-order value is labelled an estimate, and on the polynomial fixtures it equals M1 distortion.harmonic-ls revision 1
+2026-12-14T17:17:13.9436029Z PASS          LAB-NL-004       A4(a): every intermodulation product to order 5 of three polynomial waveshapers on the two collision-free layouts and on 19 + 20 kHz at 192 kHz equals the exact enumeration; the one colliding line at 192 kHz is reported unresolved with its contributors and no attribution
+2026-12-14T17:17:13.9438793Z PASS          LAB-NL-005       A4(a), Revision 4 R4-1: 19 + 20 kHz at 48 kHz is measured to order 3 on the cubic P-a3 (two colliding lines, unresolved, no attribution), and the plan is refused at orders 4 and 5, where a tone would share its bin with another product
+2026-12-14T17:17:13.9441641Z PASS          LAB-NL-006       A5(a): static curve, compression gain and 1 dB point of a cubic waveshaper (no truncation) and of a hard clip at 0.5 (certified truncation bound) over 21 levels equal their declared models; the curve is given only after the memory tests report no memory
+2026-12-14T17:17:13.9443213Z 
+2026-12-14T17:17:13.9443484Z Overall: PASS (PASS=198; total=198) exit=0
+2026-12-14T17:17:13.9444074Z JSON report: results/m1/linux-x86_64/validate-lab.json
+2026-12-14T17:17:13.9444700Z HTML report: results/m1/linux-x86_64/validate-lab.html
+2026-12-14T17:17:14.0347162Z pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0
+2026-12-14T17:17:14.1125999Z ##[group]Run PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
+2026-12-14T17:17:14.1126551Z [36;1mPY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe[0m
+2026-12-14T17:17:14.1127119Z [36;1m"$PY" scripts/review/pre_config_equivalence.py "results/m1/linux-x86_64/validate-lab.json" \[0m
+2026-12-14T17:17:14.1127770Z [36;1m  --commit "$PRE_CONFIG_COMMIT" --out "results/m1/linux-x86_64/config-equivalence.json"[0m
+2026-12-14T17:17:14.1170373Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T17:17:14.1170742Z env:
+2026-12-14T17:17:14.1171011Z   PRE_CONFIG_COMMIT: 614ab9054a2ce95536d663688dadac5842984917
+2026-12-14T17:17:14.1171414Z   M2_1_BASELINE_COMMIT: 7349a3cfeae556eaab136eb15af413d25dab8e02
+2026-12-14T17:17:14.1171828Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:17:14.1172269Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+2026-12-14T17:17:14.1172720Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:17:14.1173098Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:17:14.1173472Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:17:14.1173850Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+2026-12-14T17:17:14.1174383Z ##[endgroup]
+2026-12-14T17:17:38.2922712Z {"checks_compared": 264, "checks_with_changed_tolerance_expected_or_verdict": 0, "max_abs_measured_difference": 0.0, "measurements_not_identical": 0, "cases_added_in_after": ["LAB-ALIAS-001", "LAB-ALIAS-002", "LAB-ALIAS-003", "LAB-ALIAS-004", "LAB-ALIAS-005", "LAB-ALIAS-006", "LAB-ALIAS-N01", "LAB-FFT-008", "LAB-LINE-001", "LAB-LINE-002", "LAB-LINE-003", "LAB-LINE-004", "LAB-LINE-005", "LAB-LINE-N01", "LAB-NL-001", "LAB-NL-002", "LAB-NL-003", "LAB-NL-004", "LAB-NL-005", "LAB-NL-006", "LAB-NLA-001", "LAB-NLA-002", "LAB-NLA-003", "LAB-NLA-004", "LAB-NLA-005", "LAB-NLA-006", "LAB-NLA-007", "LAB-NLA-008", "LAB-NLA-N01", "LAB-OSC-001", "LAB-OSC-002", "LAB-OSC-003", "LAB-OSC-004", "LAB-OSC-005", "LAB-OSC-006", "LAB-OSC-007", "LAB-OSC-N01", "LAB-RS-001", "LAB-RS-002", "LAB-RS-003", "LAB-RS-004", "LAB-RS-006", "LAB-RS-007", "LAB-RS-008", "LAB-RS-N01", "LAB-RS-N03", "LAB-RS-N04", "LAB-RS-N05", "LAB-RS-N06", "LAB-RS-N09", "LAB-RS-N11", "LAB-RSH-002", "LAB-RSH-003", "LAB-SP-001", "LAB-SP-002", "LAB-SP-003", "LAB-SP-004", "LAB-SP-005", "LAB-SP-006", "LAB-SP-007", "LAB-SP-008", "LAB-SP-009", "LAB-SP-010", "LAB-SP-011", "LAB-SP-012", "LAB-SP-013", "LAB-SP-014", "LAB-SP-015", "LAB-SP-016", "LAB-SP-017", "LAB-SP-018", "LAB-SP-019", "LAB-SP-020", "LAB-SP-021", "LAB-SP-022", "LAB-SP-023", "LAB-SP-024", "LAB-SP-025", "LAB-SP-N01", "LAB-SP-N02", "LAB-SP-N03", "LAB-TF-001", "LAB-TF-002", "LAB-TF-003", "LAB-TF-004", "LAB-TF-005", "LAB-TF-006", "LAB-TF-007", "LAB-TF-008", "LAB-TF-009", "LAB-TF-010", "LAB-TF-011", "LAB-TF-012", "LAB-TF-013", "LAB-TF-014", "LAB-TF-015", "LAB-TF-016", "LAB-TF-017", "LAB-TF-018", "LAB-TF-019", "LAB-TF-020", "LAB-TF-021", "LAB-TF-022", "LAB-TF-023", "LAB-TF-024", "LAB-TF-025", "LAB-TF-026", "LAB-TF-027", "LAB-TF-028", "LAB-TF-029", "LAB-TF-030", "LAB-TF-031", "LAB-TF-032", "LAB-TF-033", "LAB-TF-034", "LAB-TF-035", "LAB-TF-036", "LAB-TF-037", "LAB-TF-038", "LAB-TF-039", "LAB-TF-040", "LAB-TF-N01", "LAB-TF-N02", "LAB-TF-N03", "LAB-TF-N04", "LAB-TF-N05", "LAB-TF-N06", "LAB-TF-N07", "LAB-TF-N08", "LAB-TF-N09", "LAB-TF-N10", "LAB-TF-N11", "LAB-TF-N12", "LAB-TF-N13", "LAB-THD-008"]}
+2026-12-14T17:17:38.3791821Z ##[group]Run PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
+2026-12-14T17:17:38.3792819Z [36;1mPY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe[0m
+2026-12-14T17:17:38.3793520Z [36;1mOUT="results/m1/linux-x86_64"[0m
+2026-12-14T17:17:38.3794772Z [36;1mSEL=$("$PY" -c "from dsp_lab.runner import selftest; print(' '.join(c.case_id for c in selftest.select() if not c.case_id.startswith(('LAB-TF-', 'LAB-SP-'))))")[0m
+2026-12-14T17:17:38.3796430Z [36;1m"$PY" -m dsp_lab --config 1.0.0 validate-lab --select $SEL --json "$OUT/validate-lab-m1-config-1.0.0.json" \[0m
+2026-12-14T17:17:38.3797451Z [36;1m  > "$OUT/validate-lab-m1-config-1.0.0.log" 2>&1[0m
+2026-12-14T17:17:38.3798513Z [36;1m"$PY" scripts/review/compare_lab_checks.py "$OUT/validate-lab-m1-config-1.0.0.json" "$OUT/validate-lab.json" \[0m
+2026-12-14T17:17:38.3799562Z [36;1m  --out "$OUT/config-1.0.0-vs-default.json"[0m
+2026-12-14T17:17:38.3861299Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T17:17:38.3861906Z env:
+2026-12-14T17:17:38.3862354Z   PRE_CONFIG_COMMIT: 614ab9054a2ce95536d663688dadac5842984917
+2026-12-14T17:17:38.3863081Z   M2_1_BASELINE_COMMIT: 7349a3cfeae556eaab136eb15af413d25dab8e02
+2026-12-14T17:17:38.3863807Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:17:38.3864565Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+2026-12-14T17:17:38.3865348Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:17:38.3866018Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:17:38.3866657Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:17:38.3867368Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+2026-12-14T17:17:38.3867955Z ##[endgroup]
+2026-12-14T17:20:02.7267406Z {
+2026-12-14T17:20:02.7268109Z   "before": {
+2026-12-14T17:20:02.7268893Z     "file": "results/m1/linux-x86_64/validate-lab-m1-config-1.0.0.json",
+2026-12-14T17:20:02.7269753Z     "commit": "a6981814a659b0aa2751b4a7638bb1abea0be2a3",
+2026-12-14T17:20:02.7270767Z     "platform": "linux-x86_64",
+2026-12-14T17:20:02.7271353Z     "schema_version": "dsp-lab.report/2"
+2026-12-14T17:20:02.7271914Z   },
+2026-12-14T17:20:02.7272335Z   "after": {
+2026-12-14T17:20:02.7272856Z     "file": "results/m1/linux-x86_64/validate-lab.json",
+2026-12-14T17:20:02.7273560Z     "commit": "a6981814a659b0aa2751b4a7638bb1abea0be2a3",
+2026-12-14T17:20:02.7274205Z     "platform": "linux-x86_64",
+2026-12-14T17:20:02.7274759Z     "schema_version": "dsp-lab.report/2",
+2026-12-14T17:20:02.7275345Z     "measurement_config": {
+2026-12-14T17:20:02.7275872Z       "config_id": "dsp-lab-m2",
+2026-12-14T17:20:02.7276397Z       "version": "4.0.0",
+2026-12-14T17:20:02.7277128Z       "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"
+2026-12-14T17:20:02.7278045Z     }
+2026-12-14T17:20:02.7278496Z   },
+2026-12-14T17:20:02.7278971Z   "checks_before": 906,
+2026-12-14T17:20:02.7279537Z   "checks_after": 1901,
+2026-12-14T17:20:02.7280269Z   "checks_compared": 906,
+2026-12-14T17:20:02.7280971Z   "checks_with_changed_tolerance_expected_or_verdict": 0,
+2026-12-14T17:20:02.7281700Z   "missing_in_after": [],
+2026-12-14T17:20:02.7282243Z   "changed": [],
+2026-12-14T17:20:02.7282774Z   "cases_added_in_after": [
+2026-12-14T17:20:02.7283315Z     "LAB-SP-001",
+2026-12-14T17:20:02.7283773Z     "LAB-SP-002",
+2026-12-14T17:20:02.7284234Z     "LAB-SP-003",
+2026-12-14T17:20:02.7284682Z     "LAB-SP-004",
+2026-12-14T17:20:02.7285148Z     "LAB-SP-005",
+2026-12-14T17:20:02.7285621Z     "LAB-SP-006",
+2026-12-14T17:20:02.7286112Z     "LAB-SP-007",
+2026-12-14T17:20:02.7286575Z     "LAB-SP-008",
+2026-12-14T17:20:02.7287027Z     "LAB-SP-009",
+2026-12-14T17:20:02.7287487Z     "LAB-SP-010",
+2026-12-14T17:20:02.7287951Z     "LAB-SP-011",
+2026-12-14T17:20:02.7288468Z     "LAB-SP-012",
+2026-12-14T17:20:02.7288975Z     "LAB-SP-013",
+2026-12-14T17:20:02.7289467Z     "LAB-SP-014",
+2026-12-14T17:20:02.7289970Z     "LAB-SP-015",
+2026-12-14T17:20:02.7308376Z     "LAB-SP-016",
+2026-12-14T17:20:02.7316067Z     "LAB-SP-017",
+2026-12-14T17:20:02.7316752Z     "LAB-SP-018",
+2026-12-14T17:20:02.7317335Z     "LAB-SP-019",
+2026-12-14T17:20:02.7317856Z     "LAB-SP-020",
+2026-12-14T17:20:02.7318408Z     "LAB-SP-021",
+2026-12-14T17:20:02.7318926Z     "LAB-SP-022",
+2026-12-14T17:20:02.7319430Z     "LAB-SP-023",
+2026-12-14T17:20:02.7319962Z     "LAB-SP-024",
+2026-12-14T17:20:02.7320877Z     "LAB-SP-025",
+2026-12-14T17:20:02.7321382Z     "LAB-SP-N01",
+2026-12-14T17:20:02.7321889Z     "LAB-SP-N02",
+2026-12-14T17:20:02.7322425Z     "LAB-SP-N03",
+2026-12-14T17:20:02.7322965Z     "LAB-TF-001",
+2026-12-14T17:20:02.7323475Z     "LAB-TF-002",
+2026-12-14T17:20:02.7323978Z     "LAB-TF-003",
+2026-12-14T17:20:02.7324485Z     "LAB-TF-004",
+2026-12-14T17:20:02.7325007Z     "LAB-TF-005",
+2026-12-14T17:20:02.7325489Z     "LAB-TF-006",
+2026-12-14T17:20:02.7325973Z     "LAB-TF-007",
+2026-12-14T17:20:02.7326440Z     "LAB-TF-008",
+2026-12-14T17:20:02.7326934Z     "LAB-TF-009",
+2026-12-14T17:20:02.7327407Z     "LAB-TF-010",
+2026-12-14T17:20:02.7327850Z     "LAB-TF-011",
+2026-12-14T17:20:02.7328324Z     "LAB-TF-012",
+2026-12-14T17:20:02.7328828Z     "LAB-TF-013",
+2026-12-14T17:20:02.7329309Z     "LAB-TF-014",
+2026-12-14T17:20:02.7329842Z     "LAB-TF-015",
+2026-12-14T17:20:02.7330569Z     "LAB-TF-016",
+2026-12-14T17:20:02.7331025Z     "LAB-TF-017",
+2026-12-14T17:20:02.7331510Z     "LAB-TF-018",
+2026-12-14T17:20:02.7331991Z     "LAB-TF-019",
+2026-12-14T17:20:02.7332444Z     "LAB-TF-020",
+2026-12-14T17:20:02.7332895Z     "LAB-TF-021",
+2026-12-14T17:20:02.7333331Z     "LAB-TF-022",
+2026-12-14T17:20:02.7333774Z     "LAB-TF-023",
+2026-12-14T17:20:02.7334224Z     "LAB-TF-024",
+2026-12-14T17:20:02.7334669Z     "LAB-TF-025",
+2026-12-14T17:20:02.7335118Z     "LAB-TF-026",
+2026-12-14T17:20:02.7336004Z     "LAB-TF-027",
+2026-12-14T17:20:02.7336468Z     "LAB-TF-028",
+2026-12-14T17:20:02.7336937Z     "LAB-TF-029",
+2026-12-14T17:20:02.7337397Z     "LAB-TF-030",
+2026-12-14T17:20:02.7337892Z     "LAB-TF-031",
+2026-12-14T17:20:02.7338366Z     "LAB-TF-032",
+2026-12-14T17:20:02.7338844Z     "LAB-TF-033",
+2026-12-14T17:20:02.7339307Z     "LAB-TF-034",
+2026-12-14T17:20:02.7339796Z     "LAB-TF-035",
+2026-12-14T17:20:02.7340491Z     "LAB-TF-036",
+2026-12-14T17:20:02.7341068Z     "LAB-TF-037",
+2026-12-14T17:20:02.7341552Z     "LAB-TF-038",
+2026-12-14T17:20:02.7342022Z     "LAB-TF-039",
+2026-12-14T17:20:02.7342494Z     "LAB-TF-040",
+2026-12-14T17:20:02.7342964Z     "LAB-TF-N01",
+2026-12-14T17:20:02.7343439Z     "LAB-TF-N02",
+2026-12-14T17:20:02.7343911Z     "LAB-TF-N03",
+2026-12-14T17:20:02.7344378Z     "LAB-TF-N04",
+2026-12-14T17:20:02.7344836Z     "LAB-TF-N05",
+2026-12-14T17:20:02.7345318Z     "LAB-TF-N06",
+2026-12-14T17:20:02.7345791Z     "LAB-TF-N07",
+2026-12-14T17:20:02.7346267Z     "LAB-TF-N08",
+2026-12-14T17:20:02.7346772Z     "LAB-TF-N09",
+2026-12-14T17:20:02.7347249Z     "LAB-TF-N10",
+2026-12-14T17:20:02.7347727Z     "LAB-TF-N11",
+2026-12-14T17:20:02.7348271Z     "LAB-TF-N12",
+2026-12-14T17:20:02.7348843Z     "LAB-TF-N13"
+2026-12-14T17:20:02.7349922Z   ],
+2026-12-14T17:20:02.7350996Z   "numeric_measurements_compared": 487,
+2026-12-14T17:20:02.7351480Z   "max_abs_measured_difference": 0.0,
+2026-12-14T17:20:02.7351906Z   "measurements_not_identical": 0,
+2026-12-14T17:20:02.7352318Z   "measurement_differences": [],
+2026-12-14T17:20:02.7352733Z   "require_identical_measurements": false
+2026-12-14T17:20:02.7353143Z }
+2026-12-14T17:20:02.8205262Z ##[group]Run PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
+2026-12-14T17:20:02.8206241Z [36;1mPY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe[0m
+2026-12-14T17:20:02.8206757Z [36;1mOUT="results/m1/linux-x86_64"[0m
+2026-12-14T17:20:02.8207568Z [36;1mSEL=$("$PY" -c "from dsp_lab.runner import selftest; print(' '.join(c.case_id for c in selftest.select() if not c.case_id.startswith('LAB-SP-')))")[0m
+2026-12-14T17:20:02.8208449Z [36;1m"$PY" -m dsp_lab --config 5.0.0 validate-lab --select $SEL --json "$OUT/validate-lab-config-5.0.0.json" \[0m
+2026-12-14T17:20:02.8209036Z [36;1m  > "$OUT/validate-lab-config-5.0.0.log" 2>&1[0m
+2026-12-14T17:20:02.8209608Z [36;1m"$PY" scripts/review/compare_lab_checks.py "$OUT/validate-lab-config-5.0.0.json" "$OUT/validate-lab.json" \[0m
+2026-12-14T17:20:02.8210541Z [36;1m  --require-identical-measurements --out "$OUT/config-5.0.0-vs-default.json"[0m
+2026-12-14T17:20:02.8252310Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T17:20:02.8252663Z env:
+2026-12-14T17:20:02.8252937Z   PRE_CONFIG_COMMIT: 614ab9054a2ce95536d663688dadac5842984917
+2026-12-14T17:20:02.8253348Z   M2_1_BASELINE_COMMIT: 7349a3cfeae556eaab136eb15af413d25dab8e02
+2026-12-14T17:20:02.8253770Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:20:02.8254207Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+2026-12-14T17:20:02.8254637Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:20:02.8255015Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:20:02.8255404Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:20:02.8255786Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+2026-12-14T17:20:02.8256106Z ##[endgroup]
+2026-12-14T17:22:33.2230374Z {
+2026-12-14T17:22:33.2231315Z   "before": {
+2026-12-14T17:22:33.2232129Z     "file": "results/m1/linux-x86_64/validate-lab-config-5.0.0.json",
+2026-12-14T17:22:33.2233038Z     "commit": "a6981814a659b0aa2751b4a7638bb1abea0be2a3",
+2026-12-14T17:22:33.2233751Z     "platform": "linux-x86_64",
+2026-12-14T17:22:33.2234340Z     "schema_version": "dsp-lab.report/2"
+2026-12-14T17:22:33.2234921Z   },
+2026-12-14T17:22:33.2235380Z   "after": {
+2026-12-14T17:22:33.2235935Z     "file": "results/m1/linux-x86_64/validate-lab.json",
+2026-12-14T17:22:33.2236645Z     "commit": "a6981814a659b0aa2751b4a7638bb1abea0be2a3",
+2026-12-14T17:22:33.2237754Z     "platform": "linux-x86_64",
+2026-12-14T17:22:33.2238322Z     "schema_version": "dsp-lab.report/2",
+2026-12-14T17:22:33.2238908Z     "measurement_config": {
+2026-12-14T17:22:33.2239427Z       "config_id": "dsp-lab-m2",
+2026-12-14T17:22:33.2239968Z       "version": "4.0.0",
+2026-12-14T17:22:33.2240950Z       "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"
+2026-12-14T17:22:33.2241834Z     }
+2026-12-14T17:22:33.2242296Z   },
+2026-12-14T17:22:33.2242771Z   "checks_before": 1503,
+2026-12-14T17:22:33.2243347Z   "checks_after": 1901,
+2026-12-14T17:22:33.2243913Z   "checks_compared": 1503,
+2026-12-14T17:22:33.2244590Z   "checks_with_changed_tolerance_expected_or_verdict": 0,
+2026-12-14T17:22:33.2245318Z   "missing_in_after": [],
+2026-12-14T17:22:33.2245873Z   "changed": [],
+2026-12-14T17:22:33.2246378Z   "cases_added_in_after": [
+2026-12-14T17:22:33.2246872Z     "LAB-SP-001",
+2026-12-14T17:22:33.2247388Z     "LAB-SP-002",
+2026-12-14T17:22:33.2247869Z     "LAB-SP-003",
+2026-12-14T17:22:33.2248318Z     "LAB-SP-004",
+2026-12-14T17:22:33.2248782Z     "LAB-SP-005",
+2026-12-14T17:22:33.2249264Z     "LAB-SP-006",
+2026-12-14T17:22:33.2249706Z     "LAB-SP-007",
+2026-12-14T17:22:33.2250357Z     "LAB-SP-008",
+2026-12-14T17:22:33.2250945Z     "LAB-SP-009",
+2026-12-14T17:22:33.2251465Z     "LAB-SP-010",
+2026-12-14T17:22:33.2251962Z     "LAB-SP-011",
+2026-12-14T17:22:33.2252469Z     "LAB-SP-012",
+2026-12-14T17:22:33.2252987Z     "LAB-SP-013",
+2026-12-14T17:22:33.2253495Z     "LAB-SP-014",
+2026-12-14T17:22:33.2254360Z     "LAB-SP-015",
+2026-12-14T17:22:33.2254924Z     "LAB-SP-016",
+2026-12-14T17:22:33.2255441Z     "LAB-SP-017",
+2026-12-14T17:22:33.2255950Z     "LAB-SP-018",
+2026-12-14T17:22:33.2256437Z     "LAB-SP-019",
+2026-12-14T17:22:33.2256940Z     "LAB-SP-020",
+2026-12-14T17:22:33.2257441Z     "LAB-SP-021",
+2026-12-14T17:22:33.2257914Z     "LAB-SP-022",
+2026-12-14T17:22:33.2258403Z     "LAB-SP-023",
+2026-12-14T17:22:33.2258930Z     "LAB-SP-024",
+2026-12-14T17:22:33.2259430Z     "LAB-SP-025",
+2026-12-14T17:22:33.2259897Z     "LAB-SP-N01",
+2026-12-14T17:22:33.2260590Z     "LAB-SP-N02",
+2026-12-14T17:22:33.2261112Z     "LAB-SP-N03"
+2026-12-14T17:22:33.2261626Z   ],
+2026-12-14T17:22:33.2262155Z   "numeric_measurements_compared": 896,
+2026-12-14T17:22:33.2262790Z   "max_abs_measured_difference": 0.0,
+2026-12-14T17:22:33.2263395Z   "measurements_not_identical": 0,
+2026-12-14T17:22:33.2263988Z   "measurement_differences": [],
+2026-12-14T17:22:33.2264603Z   "require_identical_measurements": true
+2026-12-14T17:22:33.2265195Z }
+2026-12-14T17:22:33.3077702Z ##[group]Run PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
+2026-12-14T17:22:33.3078682Z [36;1mPY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe[0m
+2026-12-14T17:22:33.3079701Z [36;1m"$PY" scripts/review/pre_config_equivalence.py "results/m1/linux-x86_64/validate-lab.json" \[0m
+2026-12-14T17:22:33.3081233Z [36;1m  --commit "$M2_1_BASELINE_COMMIT" --require-identical-measurements \[0m
+2026-12-14T17:22:33.3082120Z [36;1m  --out "results/m1/linux-x86_64/m2.1-baseline-regression.json"[0m
+2026-12-14T17:22:33.3141866Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T17:22:33.3142459Z env:
+2026-12-14T17:22:33.3142913Z   PRE_CONFIG_COMMIT: 614ab9054a2ce95536d663688dadac5842984917
+2026-12-14T17:22:33.3143640Z   M2_1_BASELINE_COMMIT: 7349a3cfeae556eaab136eb15af413d25dab8e02
+2026-12-14T17:22:33.3144376Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:22:33.3145201Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+2026-12-14T17:22:33.3145963Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:22:33.3146618Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:22:33.3147315Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:22:33.3148072Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+2026-12-14T17:22:33.3149005Z ##[endgroup]
+2026-12-14T17:23:10.6673204Z {"checks_compared": 884, "checks_with_changed_tolerance_expected_or_verdict": 0, "max_abs_measured_difference": 0.0, "measurements_not_identical": 0, "cases_added_in_after": ["LAB-ALIAS-001", "LAB-ALIAS-002", "LAB-ALIAS-003", "LAB-ALIAS-004", "LAB-ALIAS-005", "LAB-ALIAS-006", "LAB-ALIAS-N01", "LAB-LINE-001", "LAB-LINE-002", "LAB-LINE-003", "LAB-LINE-004", "LAB-LINE-005", "LAB-LINE-N01", "LAB-NL-001", "LAB-NL-002", "LAB-NL-003", "LAB-NL-004", "LAB-NL-005", "LAB-NL-006", "LAB-NLA-001", "LAB-NLA-002", "LAB-NLA-003", "LAB-NLA-004", "LAB-NLA-005", "LAB-NLA-006", "LAB-NLA-007", "LAB-NLA-008", "LAB-NLA-N01", "LAB-OSC-001", "LAB-OSC-002", "LAB-OSC-003", "LAB-OSC-004", "LAB-OSC-005", "LAB-OSC-006", "LAB-OSC-007", "LAB-OSC-N01", "LAB-RS-001", "LAB-RS-002", "LAB-RS-003", "LAB-RS-004", "LAB-RS-006", "LAB-RS-007", "LAB-RS-008", "LAB-RS-N01", "LAB-RS-N03", "LAB-RS-N04", "LAB-RS-N05", "LAB-RS-N06", "LAB-RS-N09", "LAB-RS-N11", "LAB-RSH-002", "LAB-RSH-003", "LAB-SP-001", "LAB-SP-002", "LAB-SP-003", "LAB-SP-004", "LAB-SP-005", "LAB-SP-006", "LAB-SP-007", "LAB-SP-008", "LAB-SP-009", "LAB-SP-010", "LAB-SP-011", "LAB-SP-012", "LAB-SP-013", "LAB-SP-014", "LAB-SP-015", "LAB-SP-016", "LAB-SP-017", "LAB-SP-018", "LAB-SP-019", "LAB-SP-020", "LAB-SP-021", "LAB-SP-022", "LAB-SP-023", "LAB-SP-024", "LAB-SP-025", "LAB-SP-N01", "LAB-SP-N02", "LAB-SP-N03", "LAB-TF-N13"]}
+2026-12-14T17:23:10.6784070Z ##[group]Run mkdir -p "$OUT"
+2026-12-14T17:23:10.6784404Z [36;1mmkdir -p "$OUT"[0m
+2026-12-14T17:23:10.6784757Z [36;1m[ -f bootstrap.log ] && cp bootstrap.log "$OUT/bootstrap.log"[0m
+2026-12-14T17:23:10.6785144Z [36;1mpython - <<'EOF'[0m
+2026-12-14T17:23:10.6785381Z [36;1mimport json, os[0m
+2026-12-14T17:23:10.6785821Z [36;1mkeys = ["GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_RUN_NUMBER", "GITHUB_JOB",[0m
+2026-12-14T17:23:10.6786478Z [36;1m        "GITHUB_SHA", "GITHUB_REF", "GITHUB_WORKFLOW", "RUNNER_OS", "RUNNER_ARCH", "RUNNER_NAME",[0m
+2026-12-14T17:23:10.6786956Z [36;1m        "ImageOS", "ImageVersion"][0m
+2026-12-14T17:23:10.6787275Z [36;1mmeta = {k: os.environ.get(k) for k in keys}[0m
+2026-12-14T17:23:10.6787593Z [36;1mmeta["matrix_label"] = "linux-x64"[0m
+2026-12-14T17:23:10.6788113Z [36;1mmeta["run_url"] = f"https://github.com/{meta['GITHUB_REPOSITORY']}/actions/runs/{meta['GITHUB_RUN_ID']}"[0m
+2026-12-14T17:23:10.6788807Z [36;1mwith open(os.path.join(os.environ["OUT"], "ci-run.json"), "w", encoding="utf-8") as fh:[0m
+2026-12-14T17:23:10.6789269Z [36;1m    json.dump(meta, fh, indent=2)[0m
+2026-12-14T17:23:10.6789532Z [36;1mEOF[0m
+2026-12-14T17:23:10.6831235Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T17:23:10.6831587Z env:
+2026-12-14T17:23:10.6831854Z   PRE_CONFIG_COMMIT: 614ab9054a2ce95536d663688dadac5842984917
+2026-12-14T17:23:10.6832263Z   M2_1_BASELINE_COMMIT: 7349a3cfeae556eaab136eb15af413d25dab8e02
+2026-12-14T17:23:10.6832663Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:23:10.6833083Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+2026-12-14T17:23:10.6833524Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:23:10.6833895Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:23:10.6834268Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:23:10.6834659Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+2026-12-14T17:23:10.6834992Z   OUT: results/m1/linux-x86_64
+2026-12-14T17:23:10.6835221Z ##[endgroup]
+2026-12-14T17:23:10.7240499Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-14T17:23:10.7240933Z with:
+2026-12-14T17:23:10.7241137Z   name: m1-results-linux-x64
+2026-12-14T17:23:10.7241388Z   path: results/m1/linux-x86_64/
+2026-12-14T17:23:10.7241640Z   if-no-files-found: error
+2026-12-14T17:23:10.7241863Z   retention-days: 90
+2026-12-14T17:23:10.7242074Z   compression-level: 6
+2026-12-14T17:23:10.7242282Z   overwrite: false
+2026-12-14T17:23:10.7242692Z   include-hidden-files: false
+2026-12-14T17:23:10.7242928Z   archive: true
+2026-12-14T17:23:10.7243108Z env:
+2026-12-14T17:23:10.7243351Z   PRE_CONFIG_COMMIT: 614ab9054a2ce95536d663688dadac5842984917
+2026-12-14T17:23:10.7243739Z   M2_1_BASELINE_COMMIT: 7349a3cfeae556eaab136eb15af413d25dab8e02
+2026-12-14T17:23:10.7244133Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:23:10.7244550Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+2026-12-14T17:23:10.7245000Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:23:10.7245371Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:23:10.7245745Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:23:10.7246119Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+2026-12-14T17:23:10.7246428Z ##[endgroup]
+2026-12-14T17:23:10.8977095Z With the provided path, there will be 27 files uploaded
+2026-12-14T17:23:10.8977975Z Artifact name is valid!
+2026-12-14T17:23:10.8978416Z Root directory input is valid!
+2026-12-14T17:23:11.3073559Z Uploading artifact: m1-results-linux-x64.zip
+2026-12-14T17:23:11.3114681Z Beginning upload of artifact content to blob storage
+2026-12-14T17:23:12.0676858Z Uploaded bytes 739732
+2026-12-14T17:23:12.1427226Z Finished uploading artifact content to blob storage!
+2026-12-14T17:23:12.1430252Z SHA256 digest of uploaded artifact is a5ac29d384570ace2dd79a8058012627e0e085070f5e8972f9524ce6a0a5a720
+2026-12-14T17:23:12.1431594Z Finalizing artifact upload
+2026-12-14T17:23:12.6731520Z Artifact m1-results-linux-x64 successfully finalized. Artifact ID 16788267995
+2026-12-14T17:23:12.6733178Z Artifact m1-results-linux-x64 has been successfully uploaded! Final size is 739732 bytes. Artifact ID is 16788267995
+2026-12-14T17:23:12.6736596Z Artifact download URL: https://github.com/TwistedGenetics/DSP-Lab/actions/runs/49339345877/artifacts/16788267995
+2026-12-14T17:23:12.6879816Z ##[group]Run .venv/bin/python scripts/review/test_inventory.py --check
+2026-12-14T17:23:12.6880757Z [36;1m.venv/bin/python scripts/review/test_inventory.py --check[0m
+2026-12-14T17:23:12.6922134Z shell: /usr/bin/bash -e {0}
+2026-12-14T17:23:12.6922383Z env:
+2026-12-14T17:23:12.6922659Z   PRE_CONFIG_COMMIT: 614ab9054a2ce95536d663688dadac5842984917
+2026-12-14T17:23:12.6923074Z   M2_1_BASELINE_COMMIT: 7349a3cfeae556eaab136eb15af413d25dab8e02
+2026-12-14T17:23:12.6923489Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:23:12.6923921Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib/pkgconfig
+2026-12-14T17:23:12.6924347Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:23:12.6924728Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:23:12.6925121Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.17/x64
+2026-12-14T17:23:12.6925543Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.17/x64/lib
+2026-12-14T17:23:12.6925908Z ##[endgroup]
+2026-12-14T17:23:14.1747761Z inventory up to date
+2026-12-14T17:23:14.2929511Z Post job cleanup.
+2026-12-14T17:23:14.4399282Z Post job cleanup.
+2026-12-14T17:23:14.5721028Z [command]/usr/bin/git version
+2026-12-14T17:23:14.5811185Z git version 2.56.1
+2026-12-14T17:23:14.5891341Z Temporarily overriding HOME='/home/runner/work/_temp/cee36056-9ffe-4656-afcd-af11dcc19f53' before making global git config changes
+2026-12-14T17:23:14.5913588Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T17:23:14.5933258Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/DSP-Lab/DSP-Lab
+2026-12-14T17:23:14.5973411Z Removing SSH command configuration
+2026-12-14T17:23:14.5991538Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T17:23:14.6042652Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T17:23:14.6360302Z Removing HTTP extra header
+2026-12-14T17:23:14.6367654Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T17:23:14.6412708Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T17:23:14.6685713Z Removing includeIf entries pointing to credentials config files
+2026-12-14T17:23:14.6686852Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T17:23:14.6726357Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T17:23:14.7156722Z Cleaning up orphan processes
