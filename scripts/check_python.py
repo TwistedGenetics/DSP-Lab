@@ -13,7 +13,9 @@ from pathlib import Path
 
 
 def main() -> int:
-    ref = (Path(__file__).resolve().parents[1] / ".python-version").read_text(encoding="utf-8").strip()
+    here = Path(__file__).resolve().parent                  # a release bundle keeps .python-version beside this file
+    ref_file = here / ".python-version" if (here / ".python-version").is_file() else here.parent / ".python-version"
+    ref = ref_file.read_text(encoding="utf-8").strip()
     version = platform.python_version()
     if platform.python_implementation() != "CPython":
         print(f"ERROR: CPython required, got {platform.python_implementation()}", file=sys.stderr)
