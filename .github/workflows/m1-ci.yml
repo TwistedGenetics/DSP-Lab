@@ -111,6 +111,20 @@ jobs:
         run: |
           PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
           "$PY" scripts/deps/check_locks.py
+      - name: V1.0 release bundle and clean-install smoke (binding runs only; V1.0 direction s7, s15)
+        # Builds the reproducible bundle from the pristine checkout (before any check writes into the tree), installs
+        # it with its own installer into a new prefix and runs the documented commands (scripts/release/
+        # smoke_install.py). Routine Linux-only pushes skip it (CI_BUDGET). Evidence: <tag>/release-smoke/.
+        if: github.event_name != 'push' || github.ref == 'refs/heads/main' || contains(github.event.head_commit.message, '[evidence]') || contains(github.event.head_commit.message, '[full-ci]')
+        shell: bash
+        run: |
+          PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
+          OUT="results/m1/${{ steps.tag.outputs.tag }}/release-smoke"
+          mkdir -p "$OUT"
+          "$PY" scripts/release/build_release.py --label rc-ci --out "$RUNNER_TEMP/bundle" | tee "$OUT/build.txt"
+          cp "$RUNNER_TEMP/bundle/RELEASE_MANIFEST.json" "$RUNNER_TEMP/bundle/SHA256SUMS.txt" "$OUT/"
+          python scripts/release/smoke_install.py --bundle "$RUNNER_TEMP/bundle" --work "$RUNNER_TEMP/smoke" \
+            --python "$(python -c 'import sys; print(sys.executable)')" --record "$OUT/smoke.json"
       - name: M1 checks (macOS / Linux)
         if: runner.os != 'Windows'
         run: scripts/run_m1_checks.sh
