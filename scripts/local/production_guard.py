@@ -569,6 +569,27 @@ def install_cancel_handlers() -> None:
                 pass
 
 
+def _defer_cancel() -> Callable[[], list[int]]:
+    """Until the returned function is called, record (instead of raising) Ctrl+C and the cancel signals; the call
+    restores the previous handlers and returns the signals received. Off the main thread nothing is deferred."""
+    got: list[int] = []
+    saved: dict[int, Any] = {}
+    if threading.current_thread() is threading.main_thread():
+        for name in ("SIGINT", "SIGTERM", "SIGHUP", "SIGBREAK"):
+            s = getattr(signal, name, None)
+            if s is not None:
+                try:
+                    saved[s] = signal.signal(s, lambda signum, frame: got.append(signum))
+                except (ValueError, OSError):
+                    pass
+
+    def restore() -> list[int]:
+        for s, h in saved.items():
+            signal.signal(s, h)
+        return list(got)
+    return restore
+
+
 def default_limits(profile: str = "BENCH-LP") -> Any:
     """The guard's job limits: the profile's CPU cap; Windows additionally the memory budget as a hard job memory
     limit (POSIX: no job; the budget is reported, not enforced by the guard)."""
@@ -620,15 +641,31 @@ def run_guarded(cmd: list[str], *, env: dict | None = None, cwd: str | None = No
         kw["stdout"] = subprocess.PIPE
         kw["text"] = True
     job = None
-    if os.name == "nt":
-        try:
-            p, job = JC.launch_in_job(list(cmd), limits, **kw)          # BELOW_NORMAL + new process group + job
-        except JC.JobError as e:
-            return EX_CONFIG, Status(active=False, reasons=[f"job object: {e}"], checked_utc=_now(),
-                                     action="refused_ceiling"), ""
-    else:
-        kw["start_new_session"] = True
-        p = subprocess.Popen(low_priority_prefix() + list(cmd), **kw)
+    # F-V1-8 (RC2 review: cancellation during workload start): a cancel that arrives while the workload is being
+    # started is deferred until the process is known, then handled like any other cancel, so the workload never
+    # outlives the guard. Handlers, not the signal mask, so the workload does not inherit blocked signals.
+    deferred = _defer_cancel()
+    try:
+        if os.name == "nt":
+            try:
+                p, job = JC.launch_in_job(list(cmd), limits, **kw)      # BELOW_NORMAL + new process group + job
+            except JC.JobError as e:
+                return EX_CONFIG, Status(active=False, reasons=[f"job object: {e}"], checked_utc=_now(),
+                                         action="refused_ceiling"), ""
+        else:
+            kw["start_new_session"] = True
+            p = subprocess.Popen(low_priority_prefix() + list(cmd), **kw)
+    finally:
+        pending = deferred()
+    if pending:
+        _kill_tree(p, grace_s, job)
+        if job is not None:
+            job.close()
+        why = f"cancelled by the owner while the workload was starting (signal {pending[0]})"
+        if record:
+            _event("stopped", command=list(cmd), reasons=[why])
+        keep("interrupted", why)
+        return EX_CANCELLED, Status(active=False, reasons=[why], checked_utc=_now(), action="cancelled"), ""
     tripped: list[Status] = []
     done = threading.Event()
 

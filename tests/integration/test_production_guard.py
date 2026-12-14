@@ -314,3 +314,44 @@ def test_cancelling_the_guard_stops_its_workload_first(clean_home, tmp_path, how
     assert not _alive(work_pid) and not _alive(child_pid), "the workload outlived its guard"
     assert any(q["status"] == "interrupted" for q in PG.list_queue())
     assert PG.permission()[0] is False
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX signal delivery; the Windows path defers CTRL_BREAK the same way "
+                                            "and is exercised at D6 by LAB-MPM-014")
+def test_lab_mpm_016_a_cancel_while_the_workload_starts_still_stops_it(clean_home, monkeypatch):
+    """LAB-MPM-016 (F-V1-8, RC2 review: cancellation during workload start). Ctrl+C reaches the guard just after the
+    workload process was created and before the guard holds it (reproduced before the fix: the interrupt escaped
+    and the workload, in its own session, kept running). PASS iff the guard returns EX_CANCELLED with action
+    "cancelled", the workload ends within 15 s, and the request is kept as interrupted."""
+    import signal as _s
+    real, started = subprocess.Popen, []
+
+    def popen(*a, **k):
+        p = real(*a, **k)
+        if "time.sleep(60)" in " ".join(map(str, a[0] if a else k.get("args", []))):   # the workload only
+            started.append(p)
+            os.kill(os.getpid(), _s.SIGINT)                # the owner's Ctrl+C, at the worst moment
+        return p
+    assert PG.permit(check=lambda: PG.status(NONE))[0]
+    monkeypatch.setattr(PG.subprocess, "Popen", popen)
+    try:
+        code, st, _ = PG.run_guarded([sys.executable, "-c", "import time; time.sleep(60)"],
+                                     check=lambda: PG.status(NONE), poll_s=0.1, grace_s=2.0)
+    except KeyboardInterrupt:
+        pytest.fail("the cancel escaped while the workload was starting")
+    finally:
+        monkeypatch.setattr(PG.subprocess, "Popen", real)
+        for p in started:
+            if p.poll() is None and not _wait_dead(p, 15.0):
+                p.kill()
+                pytest.fail("the workload outlived the cancelled guard")
+    assert code == PG.EX_CANCELLED and st is not None and st.action == "cancelled", (code, st)
+    assert any(q["status"] == "interrupted" for q in PG.list_queue())
+
+
+def _wait_dead(p: subprocess.Popen, timeout: float) -> bool:
+    try:
+        p.wait(timeout=timeout)
+        return True
+    except subprocess.TimeoutExpired:
+        return False

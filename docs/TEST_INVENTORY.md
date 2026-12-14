@@ -241,7 +241,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 130 (1488 test functions)
+## pytest modules: 130 (1489 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -348,7 +348,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/integration/test_measurement_gate.py` | 9 | Enforceable limitation handling at the orchestration layer (review document 13 section 6). |
 | `tests/integration/test_product_validation_interface_v1.py` | 8 | Shared product validation interface tg.product-validation/1 (V1.0 direction s6): INT-PVI-01..07. |
 | `tests/integration/test_product_validation_manifest_r17.py` | 1 | Shared product validation manifest, candidate schema tg.product-validation/0 (round 17 direction s14, R4-INT). |
-| `tests/integration/test_production_guard.py` | 14 | Music Production Mode guard (checkpoint 17 section 7, checkpoint 18 section 8; mandatory on the MacBook): |
+| `tests/integration/test_production_guard.py` | 15 | Music Production Mode guard (checkpoint 17 section 7, checkpoint 18 section 8; mandatory on the MacBook): |
 | `tests/integration/test_production_guard_boot.py` | 2 | Music Production Mode guard: the permission is bound to the boot (guard gap G-1, docs/M2_5_CPU_RESOURCE_CEILING_R17.md |
 | `tests/integration/test_production_guard_state_race.py` | 1 | Regression test: the production guard's state file must survive concurrent writers. |
 | `tests/integration/test_release_packaging_v1.py` | 5 | V1.0 release packaging (V1.0 direction s7): REL-01..04. No network: the bundle is built from the committed tree |
