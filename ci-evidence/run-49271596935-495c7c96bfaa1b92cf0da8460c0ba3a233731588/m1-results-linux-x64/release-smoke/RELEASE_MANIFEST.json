@@ -1,0 +1,28 @@
+{
+ "label": "1.0.0",
+ "status": "final internal distribution: never published (OWNER-014); released only by the owner's approval of this source commit and bundle SHA-256",
+ "package_version": "1.0.0",
+ "source_commit": "495c7c96bfaa1b92cf0da8460c0ba3a233731588",
+ "source_date_epoch": 1797243658,
+ "supported_python": "CPython 3.13 (reference patch in .python-version)",
+ "supported_platforms": [
+  "macos-arm64",
+  "windows-x64",
+  "linux-x64"
+ ],
+ "build_environment": {
+  "python": "3.13.17",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "setuptools": "84.2.1"
+ },
+ "files": {
+  ".python-version": "d761e85906942f4363d4298b838e4820724e5a51f54563a7d863edf5b258a3a4",
+  "check_python.py": "423922e4e9ec09e41f9a7230888a6a6403ff1939e26c907b7ff9f0ec1a406c3b",
+  "dev.lock.txt": "f0b4c4870822632794d4b57b3c905e6a80a241f26df2344013ab0458d86752de",
+  "dsp-lab-1.0.0-source.tar.gz": "03a51cb63cacb8d4d1ad58831d50ead032df1359f54d45bc2f82277f09eb25f3",
+  "dsp_lab-1.0.0-py3-none-any.whl": "56d87f7f0cef117d9ec0aeab6720ba9d3d8c03c98c8546fddef2751ffdcc7ae1",
+  "install.ps1": "074f57f16fae5d5cc715f871bf890b97199c90eb449132172c174277a4eb6f19",
+  "install.sh": "56c089ef5d69f6e99778f7b262bf7f7cf3e2e5e6ca5fc4e12c57a051b60f7ba2",
+  "runtime.lock.txt": "ae9660701652e894ff533aa09836961e70af43f05c9c5c0acbd180cfd443c191"
+ }
+}
