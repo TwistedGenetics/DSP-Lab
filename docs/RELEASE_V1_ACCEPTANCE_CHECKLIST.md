@@ -37,6 +37,8 @@ and this file at `e7ca824`; RC1 statuses: `RELEASE_V1_RC.md` and this file at `5
 | V1-AC-19 | Heritage protections | no heritage code or reference changed; heritage engines only under P2/P3 in manifests | **PASS** | no heritage source or reference changed in V1.0 (`git diff df713f4 a698181`: release scripts, scaling package memory query, E-T2 closure audit paths, tests, workflow, docs) |
 | V1-AC-20 | Owner approvals | V1 (boundary), D6 (run), V2 (release and tag) | **PASS** | V2 approved by the owner (OWNER-035: release of 1.0.0 at `a698181`, `SHA256SUMS.txt` `c3d2d073…`, payload manifest `c6015b71…`, tag `v1.0.0`), conditional on final engineering acceptance, which is recorded (row 28; FA-01..FA-17 17/17). Before: V1 (OWNER-032), D6/D6b/D6c (OWNER-032..034) approved; V2 withheld until final acceptance |
 
+**Released:** tag `v1.0.0` (object `c0dd0d98…`) verified at `a698181` on 14 Dec 2026; V1.0 complete, phase closed.
+
 **Final, at `a698181`: 27 of 27 rows PASS (01c, 01d–01f, 01g and 01h bounded), 0 FAIL, 0 NOT RUN, 0 BLOCKED; every acceptance
 condition satisfied, no condition weakened.** Final engineering acceptance: ENGINEERING_APPROVALS row 28 (bounded, on the
 submitted evidence), with DSP-Lab's checks FA-01..FA-17 17/17 PASS; owner V2: OWNER-035. Rows 12 and 18 rest on the

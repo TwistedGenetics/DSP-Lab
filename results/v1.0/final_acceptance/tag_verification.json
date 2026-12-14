@@ -1,0 +1,18 @@
+{
+  "schema": "dsp-lab.v1-tag-verification/1",
+  "verified": "2026-12-14T20:50Z",
+  "tag": "v1.0.0",
+  "tag_object": "c0dd0d9858ae4b8e2f960d1fdfa906c8f69a1f63",
+  "type": "annotated",
+  "tagger": "Jamie Hanslip, 2026-12-14T20:49:16Z (owner, from his own clone)",
+  "peels_to_commit": "a6981814a659b0aa2751b4a7638bb1abea0be2a3",
+  "expected_commit": "a6981814a659b0aa2751b4a7638bb1abea0be2a3",
+  "result": "PASS",
+  "commands": [
+    "git ls-remote --tags origin 'v1.0.0*'",
+    "gh api repos/TwistedGenetics/DSP-Lab/git/refs/tags/v1.0.0",
+    "gh api repos/TwistedGenetics/DSP-Lab/git/tags/c0dd0d9858ae4b8e2f960d1fdfa906c8f69a1f63"
+  ],
+  "ci_after_tag": "no new workflow run (latest run 49339345877, 2026-12-14T16:47:29Z)",
+  "github_release": "none created (OWNER-014)"
+}

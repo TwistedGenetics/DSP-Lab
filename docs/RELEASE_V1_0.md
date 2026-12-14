@@ -1,4 +1,4 @@
-# DSP-Lab V1.0 (1.0.0): final release package — accepted (row 28) and approved for internal release (V2, OWNER-035)
+# DSP-Lab V1.0 (1.0.0): **released internally** — tag `v1.0.0` at `a698181` (accepted, row 28; V2, OWNER-035)
 
 **Not a release.** Nothing was published, tagged or promoted, nothing ran on the owner's machines, E-T2 was not run,
 no product repository was changed and no workflow was added or activated. Four things are kept apart: submitted
@@ -384,8 +384,10 @@ published (OWNER-014); rebuildable byte-for-byte from the commit (s4). Instructi
 Linux; s5 checksums), `OPERATIONS_GUIDE_V1.md`, `integration/PRODUCT_INTEGRATION_INSTRUCTIONS_V1.md`,
 `integration/PRODUCT_VALIDATION_INTERFACE_V1.md`.
 
-**Tag:** the annotated tag `v1.0.0` at `a6981814a659b0aa2751b4a7638bb1abea0be2a3` was created after acceptance (tag object
-`e87d9ac365275f05cf0cec9813ba34b5b8470f9d` in the DSP-Lab workspace), but **its push was refused** by this session's git
+**Tag (verified):** the owner created and pushed the annotated tag `v1.0.0` from his own clone at 20:49 UTC; on GitHub
+it is tag object `c0dd0d9858ae4b8e2f960d1fdfa906c8f69a1f63`, which peels to `a6981814a659b0aa2751b4a7638bb1abea0be2a3`
+(`results/v1.0/final_acceptance/tag_verification.json`); no workflow ran and no GitHub Release exists. Before that, the
+tag DSP-Lab created after acceptance (workspace object `e87d9ac`, discarded) **could not be pushed** by this session's git
 proxy (HTTP 403 on `git-receive-pack` for `refs/tags/`; branch pushes work). With the owner's authorisation, one attempt
 through the repository API (`POST /git/tags`) was also refused (HTTP 403: write access to that API path is not permitted
 through this session's proxy); nothing was created on GitHub. The owner creates the tag from his own clone. No workflow starts on a tag push (FA-17); no CI was used in this completion.
@@ -393,6 +395,8 @@ through this session's proxy); nothing was created on GitHub. The owner creates 
 **Limitations:** this exact bundle was installed on Linux x64 only; macOS and Windows installed their own builds of the
 same commit (LIM-129); the comparison ran here under CPython 3.13.18 (the legs: 3.13.17).
 
-**V1.0 status:** every acceptance condition is satisfied. The release is complete once `v1.0.0` exists on GitHub at
-`a698181`; this development phase then closes. V1.1 does not start automatically (the reviewer's V1.1 roadmap review
-comes first).
+**V1.0 status: COMPLETE (14 Dec 2026).** Every acceptance condition is satisfied, the owner's V2 is met and the tag is
+verified at the exact validated commit. The internal installation package (`DSP-Lab-1.0.0-internal.zip`: the approved
+bundle unchanged, plus `INSTALL_V1.md` and the two product integration documents) was delivered to the owner. **The V1.0
+development phase is closed.** V1.1 does not start automatically: it needs the owner to open it and the reviewer's
+V1.1 roadmap review first.
