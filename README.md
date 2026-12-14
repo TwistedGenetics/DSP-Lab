@@ -1,9 +1,9 @@
 # Twisted Genetics DSP-Lab
 
 Independent, reusable audio DSP measurement and regression laboratory for Twisted Genetics desktop apps, plugins
-and hardware. **Status: V1.0 release candidate 1** on `development/m2-advanced` (not a release: the release boundary,
-the final validation run and the release itself need the owner's approval; see
-[RELEASE_V1_RC.md](docs/RELEASE_V1_RC.md)). Internal engineering application, private and proprietary: see
+and hardware. **Status: V1.0, version 1.0.0** on `development/m2-advanced` (scope approved by the owner, OWNER-032; not a
+release until the consolidated validation run, independent engineering acceptance and the owner's release approval
+V2; see the [checklist](docs/RELEASE_V1_ACCEPTANCE_CHECKLIST.md)). Internal engineering application, private and proprietary: see
 [LICENSE](LICENSE) (OWNER-001, OWNER-014).
 
 ## Quick start
@@ -11,7 +11,7 @@ the final validation run and the release itself need the owner's approval; see
 | | |
 |---|---|
 | Install | [docs/INSTALL_V1.md](docs/INSTALL_V1.md): CPython 3.13 only; macOS arm64, Windows x64, Linux x64; dependencies only from SHA-256 hashed locks; release bundle (isolated prefix) or source checkout (`scripts/bootstrap.sh`, `scripts\bootstrap.ps1`) |
-| Use | [docs/OPERATIONS_GUIDE_V1.md](docs/OPERATIONS_GUIDE_V1.md): every command verified at the release candidate |
+| Use | [docs/OPERATIONS_GUIDE_V1.md](docs/OPERATIONS_GUIDE_V1.md): every command verified at the release candidates and 1.0.0 |
 | Products | [docs/integration/PRODUCT_VALIDATION_INTERFACE_V1.md](docs/integration/PRODUCT_VALIDATION_INTERFACE_V1.md) (`dsp-lab-product`) and [product instructions](docs/integration/PRODUCT_INTEGRATION_INSTRUCTIONS_V1.md) |
 | Release | [checklist](docs/RELEASE_V1_ACCEPTANCE_CHECKLIST.md) · [roadmap and V1.1](docs/RELEASE_V1_ROADMAP.md) · [owner decisions](docs/governance/DECISION_SHEET_R16_OWNER.md) |
 

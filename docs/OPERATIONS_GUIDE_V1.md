@@ -1,7 +1,8 @@
 # DSP-Lab V1.0 operations guide
 
 How to run the laboratory without asking anyone. **Every command in sections 3–12 was run at the release candidate**
-(Linux x64; `scripts/release/smoke_install.py` repeats sections 3–7 and 10 on every platform of the consolidated run).
+(Linux x64; `scripts/release/smoke_install.py` repeats sections 3–7 and 10 at 1.0.0 and on every platform of the
+consolidated run).
 Commands that exist only on Windows and have not yet run on Windows are marked **(Windows: not yet run)**.
 
 Paths: with a release install, `dsp-lab` is `<prefix>/bin/dsp-lab` (Windows `<prefix>\Scripts\dsp-lab.exe`) and

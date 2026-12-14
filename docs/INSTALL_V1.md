@@ -1,7 +1,8 @@
-# Installing DSP-Lab V1.0 (release candidate)
+# Installing DSP-Lab V1.0 (1.0.0)
 
-Every command below was run at this release candidate (records in `results/v1.0-rc/`); Linux x64 here, macOS arm64
-and Windows x64 at the consolidated validation run (owner D6). **Do not install anything on the owner's MacBook or
+Every command below was run at the release candidates (records in `results/v1.0-rc/`, `results/v1.0-rc2/`) and at 1.0.0
+(`results/v1.0/`); Linux x64 here, macOS arm64 and Windows x64 at the consolidated validation run (owner D6).
+1.0.0 is released only by the owner's approval of its commit and bundle (V2); until then it is not a release. **Do not install anything on the owner's MacBook or
 i9 without the owner's own decision**: these instructions are for authorised machines.
 
 ## 1. Supported
