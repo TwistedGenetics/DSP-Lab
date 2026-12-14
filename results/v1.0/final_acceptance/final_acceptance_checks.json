@@ -1,0 +1,466 @@
+{
+  "schema": "dsp-lab.v1-final-acceptance-checks/1",
+  "source_commit": "a6981814a659b0aa2751b4a7638bb1abea0be2a3",
+  "run_id": 49339345877,
+  "scope": "DSP-Lab bounded checks of committed evidence and the final bundle; no tests, lab validation or CI executed; not an independent source review",
+  "checks": [
+    {
+      "id": "FA-01",
+      "check": "every leg ran the final source commit; lab commit and clean working tree recorded",
+      "result": "PASS",
+      "detail": {
+        "ci_run_sha": {
+          "linux-x64": "a6981814a659b0aa2751b4a7638bb1abea0be2a3",
+          "macos-arm64": "a6981814a659b0aa2751b4a7638bb1abea0be2a3",
+          "windows-x64": "a6981814a659b0aa2751b4a7638bb1abea0be2a3"
+        },
+        "lab_commits": {
+          "linux-x86_64 (CI)": "a6981814a659b0aa2751b4a7638bb1abea0be2a3",
+          "darwin-arm64 (CI)": "a6981814a659b0aa2751b4a7638bb1abea0be2a3",
+          "win32-amd64 (CI)": "a6981814a659b0aa2751b4a7638bb1abea0be2a3"
+        },
+        "working_trees": {
+          "linux-x86_64 (CI)": "clean",
+          "darwin-arm64 (CI)": "clean",
+          "win32-amd64 (CI)": "clean"
+        }
+      }
+    },
+    {
+      "id": "FA-02",
+      "check": "since a698181 the branch changed only non-code paths (docs/, results/, ci-evidence/, root *.md)",
+      "result": "PASS",
+      "detail": {
+        "files_changed": 114,
+        "outside_non_code": [],
+        "root_markdown_changed": [
+          "CLAUDE.md",
+          "STATUS.md",
+          "TASK.md"
+        ]
+      }
+    },
+    {
+      "id": "FA-03",
+      "check": "recovered zips equal GitHub's digests; every committed evidence file matches MANIFEST.json; provenance stated",
+      "result": "PASS",
+      "detail": {
+        "manifest_files": 80,
+        "mismatched": [],
+        "zip_digests_match": true,
+        "matrix_result": "success/not-started",
+        "committed_by": "DSP-Lab (Claude), not the CI evidence job: the run's comparison and evidence jobs never started (Actions budget)"
+      }
+    },
+    {
+      "id": "FA-04",
+      "check": "per leg: 0 failed, passed/skipped as recorded in s6C, exactly one xfail, every recorded exit code 0",
+      "result": "PASS",
+      "detail": {
+        "junit": {
+          "linux-x64": {
+            "passed": 3267,
+            "skipped": 41,
+            "xfail": 1,
+            "failed": 0
+          },
+          "macos-arm64": {
+            "passed": 3267,
+            "skipped": 41,
+            "xfail": 1,
+            "failed": 0
+          },
+          "windows-x64": {
+            "passed": 3270,
+            "skipped": 37,
+            "xfail": 1,
+            "failed": 0
+          }
+        },
+        "exit_codes": {
+          "linux-x64": [
+            "pytest",
+            "exit=0",
+            "validate-lab",
+            "exit=0",
+            "config-verify",
+            "exit=0",
+            "lock-check",
+            "exit=0",
+            "license-inventory",
+            "exit=0"
+          ],
+          "macos-arm64": [
+            "pytest",
+            "exit=0",
+            "validate-lab",
+            "exit=0",
+            "config-verify",
+            "exit=0",
+            "lock-check",
+            "exit=0",
+            "license-inventory",
+            "exit=0"
+          ],
+          "windows-x64": [
+            "pytest",
+            "exit=0",
+            "validate-lab",
+            "exit=0",
+            "config-verify",
+            "exit=0",
+            "lock-check",
+            "exit=0",
+            "license-inventory",
+            "exit=0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "FA-05",
+      "check": "validate-lab: 198 PASS, nothing else, on every leg",
+      "result": "PASS",
+      "detail": {
+        "linux-x64": {
+          "PASS": 198,
+          "FAIL": 0,
+          "SKIP": 0,
+          "ERROR": 0,
+          "NOT_EVALUATED": 0
+        },
+        "macos-arm64": {
+          "PASS": 198,
+          "FAIL": 0,
+          "SKIP": 0,
+          "ERROR": 0,
+          "NOT_EVALUATED": 0
+        },
+        "windows-x64": {
+          "PASS": 198,
+          "FAIL": 0,
+          "SKIP": 0,
+          "ERROR": 0,
+          "NOT_EVALUATED": 0
+        }
+      }
+    },
+    {
+      "id": "FA-06",
+      "check": "A1: M23-V1-01..06 pass on every leg",
+      "result": "PASS",
+      "detail": {
+        "failures": [],
+        "tests_per_id": {
+          "linux-x64:m23_v1_01": 4,
+          "linux-x64:m23_v1_02": 1,
+          "linux-x64:m23_v1_03": 6,
+          "linux-x64:m23_v1_04": 1,
+          "linux-x64:m23_v1_05": 1,
+          "linux-x64:m23_v1_06": 1,
+          "macos-arm64:m23_v1_01": 4,
+          "macos-arm64:m23_v1_02": 1,
+          "macos-arm64:m23_v1_03": 6,
+          "macos-arm64:m23_v1_04": 1,
+          "macos-arm64:m23_v1_05": 1,
+          "macos-arm64:m23_v1_06": 1,
+          "windows-x64:m23_v1_01": 4,
+          "windows-x64:m23_v1_02": 1,
+          "windows-x64:m23_v1_03": 6,
+          "windows-x64:m23_v1_04": 1,
+          "windows-x64:m23_v1_05": 1,
+          "windows-x64:m23_v1_06": 1
+        }
+      }
+    },
+    {
+      "id": "FA-07",
+      "check": "A2/A5: ET2-ISO-01..03 and M24-ET2D1-01..09 pass on every leg",
+      "result": "PASS",
+      "detail": {
+        "failures": [],
+        "tests_per_id": {
+          "linux-x64:et2_iso_01": 1,
+          "linux-x64:et2_iso_02": 1,
+          "linux-x64:et2_iso_03": 1,
+          "linux-x64:m24_et2d1_01": 1,
+          "linux-x64:m24_et2d1_02": 1,
+          "linux-x64:m24_et2d1_03": 1,
+          "linux-x64:m24_et2d1_04": 1,
+          "linux-x64:m24_et2d1_05": 1,
+          "linux-x64:m24_et2d1_06": 1,
+          "linux-x64:m24_et2d1_07": 1,
+          "linux-x64:m24_et2d1_08": 1,
+          "linux-x64:m24_et2d1_09": 1,
+          "macos-arm64:et2_iso_01": 1,
+          "macos-arm64:et2_iso_02": 1,
+          "macos-arm64:et2_iso_03": 1,
+          "macos-arm64:m24_et2d1_01": 1,
+          "macos-arm64:m24_et2d1_02": 1,
+          "macos-arm64:m24_et2d1_03": 1,
+          "macos-arm64:m24_et2d1_04": 1,
+          "macos-arm64:m24_et2d1_05": 1,
+          "macos-arm64:m24_et2d1_06": 1,
+          "macos-arm64:m24_et2d1_07": 1,
+          "macos-arm64:m24_et2d1_08": 1,
+          "macos-arm64:m24_et2d1_09": 1,
+          "windows-x64:et2_iso_01": 1,
+          "windows-x64:et2_iso_02": 1,
+          "windows-x64:et2_iso_03": 1,
+          "windows-x64:m24_et2d1_01": 1,
+          "windows-x64:m24_et2d1_02": 1,
+          "windows-x64:m24_et2d1_03": 1,
+          "windows-x64:m24_et2d1_04": 1,
+          "windows-x64:m24_et2d1_05": 1,
+          "windows-x64:m24_et2d1_06": 1,
+          "windows-x64:m24_et2d1_07": 1,
+          "windows-x64:m24_et2d1_08": 1,
+          "windows-x64:m24_et2d1_09": 1
+        }
+      }
+    },
+    {
+      "id": "FA-08",
+      "check": "A3 Windows: CRL-T1..T6, T3b, T9, SCL-01..06, SCL-08, LAB-MPM-015/015b pass (none skipped)",
+      "result": "PASS",
+      "detail": {
+        "failures": [],
+        "tests_per_id": {
+          "windows-x64:crl_t1": 1,
+          "windows-x64:crl_t2": 1,
+          "windows-x64:crl_t3": 1,
+          "windows-x64:crl_t4": 1,
+          "windows-x64:crl_t5": 1,
+          "windows-x64:crl_t6": 1,
+          "windows-x64:crl_t3b": 1,
+          "windows-x64:crl_t9": 1,
+          "windows-x64:scl_01": 1,
+          "windows-x64:scl_02": 1,
+          "windows-x64:scl_03": 1,
+          "windows-x64:scl_04": 1,
+          "windows-x64:scl_05": 1,
+          "windows-x64:scl_06": 1,
+          "windows-x64:scl_08": 1,
+          "windows-x64:lab_mpm_015": 1,
+          "windows-x64:lab_mpm_015b": 1
+        }
+      }
+    },
+    {
+      "id": "FA-09",
+      "check": "A3 Linux/macOS: SCL-01..08, CRL-S1..S5, CRL-T7, CRL-T8, LAB-MPM-015/015b/016 pass",
+      "result": "PASS",
+      "detail": {
+        "failures": [],
+        "tests_per_id": {
+          "linux-x64:scl_01": 1,
+          "linux-x64:scl_02": 1,
+          "linux-x64:scl_03": 1,
+          "linux-x64:scl_04": 1,
+          "linux-x64:scl_05": 1,
+          "linux-x64:scl_06": 1,
+          "linux-x64:scl_07": 1,
+          "linux-x64:scl_08": 1,
+          "linux-x64:crl_s1": 1,
+          "linux-x64:crl_s2": 1,
+          "linux-x64:crl_s3": 1,
+          "linux-x64:crl_s4": 1,
+          "linux-x64:crl_s5": 1,
+          "linux-x64:crl_t7": 1,
+          "linux-x64:crl_t8": 1,
+          "linux-x64:lab_mpm_015": 1,
+          "linux-x64:lab_mpm_015b": 1,
+          "linux-x64:lab_mpm_016": 1,
+          "macos-arm64:scl_01": 1,
+          "macos-arm64:scl_02": 1,
+          "macos-arm64:scl_03": 1,
+          "macos-arm64:scl_04": 1,
+          "macos-arm64:scl_05": 1,
+          "macos-arm64:scl_06": 1,
+          "macos-arm64:scl_07": 1,
+          "macos-arm64:scl_08": 1,
+          "macos-arm64:crl_s1": 1,
+          "macos-arm64:crl_s2": 1,
+          "macos-arm64:crl_s3": 1,
+          "macos-arm64:crl_s4": 1,
+          "macos-arm64:crl_s5": 1,
+          "macos-arm64:crl_t7": 1,
+          "macos-arm64:crl_t8": 1,
+          "macos-arm64:lab_mpm_015": 1,
+          "macos-arm64:lab_mpm_015b": 1,
+          "macos-arm64:lab_mpm_016": 1
+        }
+      }
+    },
+    {
+      "id": "FA-10",
+      "check": "A4: INT-PVI-01..08 pass on every leg",
+      "result": "PASS",
+      "detail": {
+        "failures": [],
+        "tests_per_id": {
+          "linux-x64:int_pvi_01": 1,
+          "linux-x64:int_pvi_02": 1,
+          "linux-x64:int_pvi_03": 1,
+          "linux-x64:int_pvi_04": 1,
+          "linux-x64:int_pvi_05": 1,
+          "linux-x64:int_pvi_06": 1,
+          "linux-x64:int_pvi_07": 1,
+          "linux-x64:int_pvi_08": 1,
+          "macos-arm64:int_pvi_01": 1,
+          "macos-arm64:int_pvi_02": 1,
+          "macos-arm64:int_pvi_03": 1,
+          "macos-arm64:int_pvi_04": 1,
+          "macos-arm64:int_pvi_05": 1,
+          "macos-arm64:int_pvi_06": 1,
+          "macos-arm64:int_pvi_07": 1,
+          "macos-arm64:int_pvi_08": 1,
+          "windows-x64:int_pvi_01": 1,
+          "windows-x64:int_pvi_02": 1,
+          "windows-x64:int_pvi_03": 1,
+          "windows-x64:int_pvi_04": 1,
+          "windows-x64:int_pvi_05": 1,
+          "windows-x64:int_pvi_06": 1,
+          "windows-x64:int_pvi_07": 1,
+          "windows-x64:int_pvi_08": 1
+        }
+      }
+    },
+    {
+      "id": "FA-11",
+      "check": "A5/A7: REL-01..07 pass on every leg",
+      "result": "PASS",
+      "detail": {
+        "failures": [],
+        "tests_per_id": {
+          "linux-x64:rel_01": 1,
+          "linux-x64:rel_02": 1,
+          "linux-x64:rel_03": 1,
+          "linux-x64:rel_04": 1,
+          "linux-x64:rel_05": 1,
+          "linux-x64:rel_06": 1,
+          "linux-x64:rel_07": 1,
+          "macos-arm64:rel_01": 1,
+          "macos-arm64:rel_02": 1,
+          "macos-arm64:rel_03": 1,
+          "macos-arm64:rel_04": 1,
+          "macos-arm64:rel_05": 1,
+          "macos-arm64:rel_06": 1,
+          "macos-arm64:rel_07": 1,
+          "windows-x64:rel_01": 1,
+          "windows-x64:rel_02": 1,
+          "windows-x64:rel_03": 1,
+          "windows-x64:rel_04": 1,
+          "windows-x64:rel_05": 1,
+          "windows-x64:rel_06": 1,
+          "windows-x64:rel_07": 1
+        }
+      }
+    },
+    {
+      "id": "FA-12",
+      "check": "A8: WF-01 passes on every leg",
+      "result": "PASS",
+      "detail": {
+        "failures": [],
+        "tests_per_id": {
+          "linux-x64:wf_01": 1,
+          "macos-arm64:wf_01": 1,
+          "windows-x64:wf_01": 1
+        }
+      }
+    },
+    {
+      "id": "FA-13",
+      "check": "every leg: clean install and 23/23 commands; manifest version 1.0.0 from a698181",
+      "result": "PASS",
+      "detail": {
+        "linux-x64": {
+          "smoke": "23/23",
+          "version": "1.0.0",
+          "source_commit": "a6981814a659b0aa2751b4a7638bb1abea0be2a3"
+        },
+        "macos-arm64": {
+          "smoke": "23/23",
+          "version": "1.0.0",
+          "source_commit": "a6981814a659b0aa2751b4a7638bb1abea0be2a3"
+        },
+        "windows-x64": {
+          "smoke": "23/23",
+          "version": "1.0.0",
+          "source_commit": "a6981814a659b0aa2751b4a7638bb1abea0be2a3"
+        }
+      }
+    },
+    {
+      "id": "FA-14",
+      "check": "comparison of the D6c evidence (run by DSP-Lab outside CI): compatible, 0 verdict mismatches, no problems",
+      "result": "PASS",
+      "detail": {
+        "status": "compatible; agreement within platform tolerance",
+        "checks_compared": 1901,
+        "checks_bitwise_identical": 1320,
+        "checks_differing": 581,
+        "largest_cross_platform_difference_over_tolerance": 0.011102230246251565
+      }
+    },
+    {
+      "id": "FA-15",
+      "check": "six payload comparisons PASS; Linux and macOS payload manifests equal the approved payload SHA-256",
+      "result": "PASS",
+      "detail": {
+        "comparisons": {
+          "payload_compare_linux_vs_macos.json": "PASS",
+          "payload_compare_linux_vs_windows.json": "PASS",
+          "payload_compare_local_vs_linux.json": "PASS",
+          "payload_compare_local_vs_macos.json": "PASS",
+          "payload_compare_local_vs_windows.json": "PASS",
+          "payload_compare_macos_vs_windows.json": "PASS"
+        },
+        "leg_payload_manifest_sha256": {
+          "linux-x64": "c6015b71849bdebaa8b96d63c226907fd3b31c65e93021227afbbe9361764d29",
+          "macos-arm64": "c6015b71849bdebaa8b96d63c226907fd3b31c65e93021227afbbe9361764d29"
+        }
+      }
+    },
+    {
+      "id": "FA-16",
+      "check": "final bundle: every file matches SHA256SUMS.txt; its SHA-256 and the payload manifest equal the approved values; equal to the committed record",
+      "result": "PASS",
+      "detail": {
+        "files": 9,
+        "files_match": true,
+        "sha256sums_sha256": "c3d2d073731a6d23c582cc30a0e37970edc341193f63170100d2ec359fd57381",
+        "payload_manifest_sha256": "c6015b71849bdebaa8b96d63c226907fd3b31c65e93021227afbbe9361764d29"
+      }
+    },
+    {
+      "id": "FA-17",
+      "check": "every workflow's push trigger names branches and no tags (a tag push starts nothing)",
+      "result": "PASS",
+      "detail": {
+        "workflows": {
+          "m1-ci.yml": {
+            "push_has_branches": true,
+            "mentions_tags": false
+          },
+          "m2-statistics.yml": {
+            "push_has_branches": true,
+            "mentions_tags": false
+          },
+          "locks.yml": {
+            "push_has_branches": true,
+            "mentions_tags": false
+          }
+        },
+        "listed": [
+          "locks.yml",
+          "m1-ci.yml",
+          "m2-statistics.yml"
+        ]
+      }
+    }
+  ],
+  "passed": 17,
+  "total": 17
+}
