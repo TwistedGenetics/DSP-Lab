@@ -63,6 +63,28 @@ E-T2-frozen files are unchanged (except the permitted version line). No heritage
 The final bundle is built at the final source commit, after the reviewer's conditions (s5), and its `SHA256SUMS.txt`
 goes here and into V2. The pre-validation bundle at `bb1e832` (superseded) is in `prevalidation/bundle_bb1e832/`.
 
+**Final bundle at `a698181`:** `.venv/bin/python scripts/release/build_release.py --label 1.0.0 --out dist/1.0.0` from a
+clean worktree of the commit, built at D6c and rebuilt on 14 Dec 2026 with an identical `SHA256SUMS.txt` (REL-01;
+`results/v1.0/d6c_a698181/bundle_local/`); every file checks against it; payload manifest `c6015b71…`, identical to
+the Linux and macOS D6c legs (s6D). `SHA256SUMS.txt` (its own SHA-256
+`c3d2d073731a6d23c582cc30a0e37970edc341193f63170100d2ec359fd57381`):
+
+```
+d761e85906942f4363d4298b838e4820724e5a51f54563a7d863edf5b258a3a4  .python-version
+85e020531a91034edc93fae57c8e371f210e367d5b8133a8681862d16100b7ba  RELEASE_MANIFEST.json
+423922e4e9ec09e41f9a7230888a6a6403ff1939e26c907b7ff9f0ec1a406c3b  check_python.py
+f0b4c4870822632794d4b57b3c905e6a80a241f26df2344013ab0458d86752de  dev.lock.txt
+9b4ffd61d63ca32cd0b67a5ea4e23005a0dd47085b95e2ad6e8ed24a3958e14f  dsp-lab-1.0.0-source.tar.gz
+b3e1edda4bfbd295c580aa80836d58a67833206d576be1e534b0e352b320333e  dsp_lab-1.0.0-py3-none-any.whl
+074f57f16fae5d5cc715f871bf890b97199c90eb449132172c174277a4eb6f19  install.ps1
+56c089ef5d69f6e99778f7b262bf7f7cf3e2e5e6ca5fc4e12c57a051b60f7ba2  install.sh
+ae9660701652e894ff533aa09836961e70af43f05c9c5c0acbd180cfd443c191  runtime.lock.txt
+```
+
+Clean install and the 23 commands passed on this bundle here at D6c (s6C), and the same bytes need no repeat. The
+bundle is not committed (OWNER-009: bundle files are not retained) and not published (OWNER-014); it can be rebuilt
+byte-for-byte from the commit with the command above.
+
 ## 5. Reviewer direction, A8 preflight and the consolidated run (D6)
 
 The reviewer's direction (14 Dec 2026, reviewed head `5b308b8`) is archived verbatim
@@ -267,6 +289,46 @@ artifact IDs, sizes and SHA-256 digests in `results/v1.0/d6c_a698181/artifact_in
 permission: the owner downloads the three zips from the run page and attaches them; each is accepted only if its SHA-256
 matches the recorded digest.
 
+## 6D. D6c evidence recovery, comparison and payload correspondence (14 Dec 2026; reviewer direction in TASK.md)
+
+No platform suite was repeated and no CI was used. The artifact host was refused by this session's proxy, also after
+the owner named it (`artifact_index.json`, attempts), so the owner downloaded the run's three artifacts from the run
+page and attached them. Each zip's SHA-256 and size equal GitHub's recorded artifact digest (verified):
+
+| Artifact | Bytes | SHA-256 (= GitHub digest) |
+|---|---|---|
+| `m1-results-linux-x64` | 739,732 | `a5ac29d384570ace2dd79a8058012627e0e085070f5e8972f9524ce6a0a5a720` |
+| `m1-results-macos-arm64` | 739,773 | `f3948e1b9ca16f177d472210819e9841a7f8fb93a05a78f0bd262e509a943e01` |
+| `m1-results-windows-x64` | 835,163 | `c04f89da160c5e2e25ab491b3d8747fd15f17b6d54c35d1bf118735808a3fcfc` |
+
+Their contents (each `ci-run.json`: run 49339345877, attempt 1, `GITHUB_SHA` `a698181`) are committed unchanged at
+`ci-evidence/run-49339345877-a6981814a659b0aa2751b4a7638bb1abea0be2a3/` (HTML removed, as the CI evidence job does),
+with a hashed `MANIFEST.json` that states they were **committed by DSP-Lab, not by the CI evidence job**
+(`matrix_result` `success/not-started`).
+
+**Cross-platform comparison (LAB-M1-013), run outside CI on the binding run's evidence:** `compare_platforms.py` from a
+worktree at `a698181`, environment from the hashed lock (CPython 3.13.18 here; the legs ran 3.13.17): **compatible;
+agreement within platform tolerance, exit 0**. 1901 checks, 1320 bitwise identical, 581 differing within tolerance;
+largest spread 0.0111 of the tolerance (limit 0.1); 0 verdict mismatches; case verdicts equal; no problems.
+Measurement configuration 4.0.0 (`1ea98024…`) on all three. Every count equals D6b's comparison (run 49306526011).
+Output in `comparison/`; log and environment in `results/v1.0/d6c_a698181/recovery/`.
+
+**Payload correspondence (REL-07, LIM-129):** `payload_manifest.py --compare`, six pairs, **all PASS**
+(`recovery/payload/`). Linux, macOS and this workspace's bundle: 3643 source files, 99 wheel members and 6 copied
+files identical; `payload_manifest.json` byte-identical on all three (SHA-256
+`c6015b71849bdebaa8b96d63c226907fd3b31c65e93021227afbbe9361764d29`). Windows against each: P1 only (2713 source,
+95 wheel, 6 copied text files, CRLF vs LF) and P2 only for the one wheel RECORD; the rest identical; RECORD consistent
+on every side; every manifest names version 1.0.0 and `a698181`.
+
+**Release files:** the Linux and macOS legs' `SHA256SUMS.txt` agree on every file except `RELEASE_MANIFEST.json`,
+whose only difference is `build_environment.platform` (LIM-129). The runners' bundle bytes were never retained (A8,
+by design), so the distribution is the bundle built here (s4): payload identical to both legs; its source archive and
+wheel differ in compressed bytes only (zlib, LIM-129).
+
+Limitation: the comparison and the evidence commit were executed by DSP-Lab, not by the CI jobs, as the reviewer's
+direction asks; the reviewer decides whether this satisfies rows 12 and 18 for final acceptance. Checklist: rows 12
+and 18 PASS on this evidence.
+
 ## 7. Engineering acceptance evidence
 
 Bounded records for A1–A8 and the V1.0 findings at the final commit: `RELEASE_V1_0_ACCEPTANCE_RECORDS.md`. The
@@ -275,16 +337,22 @@ tests, source-level verification or final acceptance. Final engineering acceptan
 
 ## 8. Unresolved release blockers (after D6c)
 
-1. The D6c cross-platform comparison and evidence commit did not start (Actions budget, s6C): checklist row 12, the
-   payload correspondence of the final commit (row 18) and the committed evidence (OWNER-009) wait for them.
-2. Independent final engineering acceptance (rows 01d–01f, 01h) on the complete D6c evidence.
-3. Owner V2 (row 20).
+1. ~~The D6c cross-platform comparison and evidence commit~~: done on the recovered, digest-verified evidence (s6D);
+   rows 12 and 18 PASS; evidence committed (OWNER-009). The reviewer decides whether the outside-CI route is sufficient.
+2. Independent final engineering acceptance (rows 01d–01f, 01h; A1–A8) on the complete D6c evidence: **submitted**.
+3. Owner V2 (row 20), after item 2.
 
 No product defect is open. F-V1-5 is deferred to V1.1 by the reviewer.
 
-## 9. Owner approval V2 (draft; to be asked when s8 items 1 and 2 are done)
+## 9. Owner approval V2 (final request; to be decided after the reviewer's final engineering acceptance)
 
-"Approve the release of DSP-Lab 1.0.0 at commit `a6981814a659b0aa2751b4a7638bb1abea0be2a3`, the distribution whose
-payload `SHA256SUMS.txt` lines are those of the Linux and macOS D6c legs (to be filled from the committed evidence),
-and a tag on that commit (proposed `v1.0.0`)." Not asked yet: the comparison and the evidence commit have not run,
-and final engineering acceptance has not been given.
+"Approve the internal release (OWNER-014) of DSP-Lab 1.0.0 at commit `a6981814a659b0aa2751b4a7638bb1abea0be2a3`;
+the distribution is the bundle built from that commit by `build_release.py --label 1.0.0` whose `SHA256SUMS.txt` has
+SHA-256 `c3d2d073731a6d23c582cc30a0e37970edc341193f63170100d2ec359fd57381` (lines in s4), with payload manifest
+`c6015b71849bdebaa8b96d63c226907fd3b31c65e93021227afbbe9361764d29`, identical to the Linux and macOS D6c legs; and an
+annotated tag on that commit (proposed `v1.0.0`)."
+
+Change from the earlier draft, for the reviewer: the draft named the Linux and macOS legs' `SHA256SUMS.txt` lines, but
+those bundle bytes were never retained (A8), and their `RELEASE_MANIFEST.json` lines differ by build platform. The
+request therefore names the reproducible bundle built here and ties it to both legs through the identical payload
+manifest. Nothing is published or tagged before final engineering acceptance and this approval.
