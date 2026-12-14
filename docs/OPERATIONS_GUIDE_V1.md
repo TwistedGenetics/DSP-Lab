@@ -35,7 +35,7 @@ dsp-lab validate-lab --out-dir out/validate-lab          # validate-lab.json + v
 ```
 
 The 198 cases check DSP-Lab's own analyzers against closed-form references and known-defect signals (the
-laboratory validates itself before it assesses anything else). At the release candidate: 198/198 PASS in about 2 minutes on two cores (`results/v1.0-rc/`).
+laboratory validates itself before it assesses anything else). At the release candidates: 198/198 PASS in about 2 minutes on two cores (`results/v1.0-rc/`, `results/v1.0-rc2/`).
 
 ## 4. Run individual lab tests
 
@@ -136,7 +136,10 @@ dsp-lab-product schema > product-validation-1.schema.json
 ```
 
 Evidence = the JSON reports and any files a result names, each with its SHA-256 in the manifest; `--evidence-root`
-recomputes every hash. The manifest's `acceptance.status` must equal the status derived from its results. Product
+recomputes every hash. The manifest's `acceptance.status` must equal the status derived from its results. Since
+1.0.0rc2 (F-V1-6) a PASS needs evidence for every PASS result and `--evidence-root` (without it, or with a missing
+or altered file, the derived status is at best INCOMPLETE), and a DSP-Lab report used as evidence must agree with
+the result's verdict. Product
 steps: `docs/integration/PRODUCT_INTEGRATION_INSTRUCTIONS_V1.md`; contract: `PRODUCT_VALIDATION_INTERFACE_V1.md`.
 
 ## 11. Stop a workload safely

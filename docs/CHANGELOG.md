@@ -1,4 +1,14 @@
 # Engineering changelog
+## 1.0.0rc2 — V1.0 release candidate 2 (TASK.md: V1.0 RC1 final engineering direction, 14 Dec 2026)
+Report: docs/RELEASE_V1_RC2.md. A release candidate, not a release: nothing published, tagged or promoted; E-T2 not run.
+- F-V1-1 option B: E-T2 isolated in a dedicated checkout pinned at `569b620` (branch `experiment/e-t2-b71d6f34`; `docs/M2_4_E_T2_ISOLATED_CHECKOUT.md`); verified there 27/27, 8/8, 18 guarded tests, isolation 13/13; the development checkout cannot run E-T2 (ET2-ISO-01..03).
+- Version identity 1.0.0rc2 in `pyproject.toml`, `__version__`, both commands, wheel and source-archive names and the manifest; the bundle builder refuses a label that is not the version (REL-05).
+- F-V1-6 fixed: in `tg.product-validation/1` a supplied PASS no longer stands over failed, missing or unverified evidence (INT-PVI-08).
+- F-V1-7 fixed (Windows, not yet run there): the job-object trampoline avoids the venv redirector and verifies its own job membership, fail closed (CRL-S5, CRL-T9).
+- F-V1-8 fixed: a cancel during workload start no longer leaves the workload running (guard LAB-MPM-016; scaling package SCL-07).
+- m1-core release-smoke step: package-version label (W-1); a smoke failure keeps the platform's other checks and still fails the job (W-2).
+- F-V1-5 reported, not changed: an interrupted E-T2 run cannot resume as its docstring says (clean-tree rule); options for the reviewer.
+
 ## Unreleased — round 16 (TASK.md: round 16 engineering direction; docs/tasks/ROUND_16.md; branch development/m2-advanced)
 Checkpoint 4 report (closure candidate): docs/reports/ROUND_16_CHECKPOINT_4.md (answers the round 16 CP3 direction, archived as review document 23; `CP3_DECISIONS_R16.md`, register row 22). Nothing promoted, integrated, tagged or made default; E-T2 not run; the product repository was read only.
 - E-T2 D-1 freeze: implementer-side independent verification, 28 of 29 checks (`scripts/m2_4/e_t2_d1_verify_freeze.py`, outer stream guard); F-R16-8: three loaded modules outside the frozen set, for the reviewer.
