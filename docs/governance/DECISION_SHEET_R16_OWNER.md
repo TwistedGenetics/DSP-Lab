@@ -262,3 +262,16 @@ M2.3 acceptance entry; M2.4 and M2.5 production acceptance within scope; the res
 G-1; the version-string option F-V1-1 (A/B/C); the E-T2 freeze verification; the product validation interface `/1`;
 the diagnostic workflow diff (with F-V1-3); the binding-only release-smoke step in m1-core; the M2.7–M2.10 roadmap;
 the PR-AUD-001 stage checks.
+
+## After release candidate 2 (14 December 2026): the release-critical approvals (V1.0 RC1 final direction s15)
+
+Nothing below is inferred from the engineering direction. Three approvals decide V1.0; nothing else blocks it.
+
+| # | Your decision | Exactly what it allows |
+|---|---|---|
+| **V1** | Approve the fixed V1.0 boundary (`RELEASE_V1_RC2.md` s1) | the release scope; deferred items (E-T2, AC-RS-7, the 11.6-hour evaluation, M2.7–M2.10, OctaMED research, POSIX CPU ceilings, the M2.3 default switch, product experiments) stay outside and are never described as done |
+| **D6** | Approve one consolidated three-platform run of `m1-core` at the RC2 code (`RELEASE_V1_RC2.md` s5) | one manual binding run on GitHub-hosted runners (Linux x64, macOS ARM64, Windows x64), estimated gross ≈ $0.60–$1.00 (CI_BUDGET rates, not billing); nothing on your machines |
+| **V2** | After every checklist row passes: approve the final release, its version `1.0.0`, its commit and bundle SHA-256, and the tag | the release; until then nothing is published, tagged or promoted |
+
+No longer needed for V1.0: **D1** (the reviewer chose F-V1-1 option B; E-T2 stays isolated and unrun). D2–D5, D7,
+D8 and L1–L5 still do not block V1.0.

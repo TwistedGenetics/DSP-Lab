@@ -1,0 +1,28 @@
+{
+ "label": "1.0.0rc2",
+ "status": "release candidate: not a release, not published, not tagged; owner approval needed for any release",
+ "package_version": "1.0.0rc2",
+ "source_commit": "df713f41b25cde5ff7c7511cacc6f1a59ccda61b",
+ "source_date_epoch": 1797214135,
+ "supported_python": "CPython 3.13 (reference patch in .python-version)",
+ "supported_platforms": [
+  "macos-arm64",
+  "windows-x64",
+  "linux-x64"
+ ],
+ "build_environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "setuptools": "84.2.1"
+ },
+ "files": {
+  ".python-version": "d761e85906942f4363d4298b838e4820724e5a51f54563a7d863edf5b258a3a4",
+  "check_python.py": "423922e4e9ec09e41f9a7230888a6a6403ff1939e26c907b7ff9f0ec1a406c3b",
+  "dev.lock.txt": "f0b4c4870822632794d4b57b3c905e6a80a241f26df2344013ab0458d86752de",
+  "dsp-lab-1.0.0rc2-source.tar.gz": "74d41c666d8cccba5218b79e02e9c372c9dd3ac91a20867f3e42150b5196eb22",
+  "dsp_lab-1.0.0rc2-py3-none-any.whl": "018a349b9b2a3f1a08883850caa7dddca08d20a71462320ace17acfe48ebfe7c",
+  "install.ps1": "ea53149bd198f480e7a766eba349cb0f41aa91a0fac821886fdaf662f87c01f8",
+  "install.sh": "021120c8d21c6563bc055186597f1eee64fbf863f22899feeaca5e4754407441",
+  "runtime.lock.txt": "ae9660701652e894ff533aa09836961e70af43f05c9c5c0acbd180cfd443c191"
+ }
+}

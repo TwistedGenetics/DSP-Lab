@@ -1,0 +1,29 @@
+{
+ "comparison": "validate-lab RC1 (ab49721, 0.3.0.dev1) vs RC2 (df713f4, 1.0.0rc2), Linux x64, CPython 3.13.18",
+ "cases_rc1": 198,
+ "cases_rc2": 198,
+ "same_case_set": true,
+ "verdict_differences": [],
+ "records_differing_beyond_duration": {
+  "LAB-IO-N01": [
+   "checks"
+  ]
+ },
+ "explanation": "LAB-IO-N01: two check messages name a temporary directory (tmp path), nothing else differs",
+ "summary_rc2": {
+  "total": 198,
+  "counts": {
+   "PASS": 198,
+   "FAIL": 0,
+   "SKIP": 0,
+   "ERROR": 0,
+   "NOT_EVALUATED": 0
+  },
+  "overall": "PASS",
+  "exit_code": 0
+ },
+ "tool_rc2": {
+  "name": "dsp-lab",
+  "version": "1.0.0rc2"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "audit": "release archive content (V1.0 RC1 final direction s7)",
+ "bundle": "1.0.0rc2 at df713f4",
+ "source_archive": {
+  "file": "dsp-lab-1.0.0rc2-source.tar.gz",
+  "files": 3411,
+  "uncompressed_bytes": 553492865,
+  "by_top_level": {
+   "ci-evidence": 2173,
+   "results": 479,
+   "docs": 264,
+   "scripts": 220,
+   "tests": 160,
+   "src": 93,
+   "requirements": 5,
+   ".github": 4,
+   "schemas": 4,
+   "other root files": 9
+  },
+  "excluded_by_construction": "git archive of HEAD: tracked files only",
+  "path_checks": "no .venv/venv, __pycache__, .pytest_cache, node_modules, scratch, *.pyc, .env, .DS_Store, editor or temporary files, keys or credential files: 0 hits",
+  "content_checks": "GitHub tokens, GitHub fine-grained tokens, AWS access keys, Slack tokens, private key blocks, OpenAI-style and Google API keys: 0 hits in every file under 20 MB (all files)",
+  "audio": {
+   "wav_files": 88,
+   "bytes": 100266184,
+   "note": "lab listening renders under results/product/twisted_tracker/*/listening (force-added by rule; lab-generated; owner samples are never committed)"
+  },
+  "largest": [
+   "results/product/twisted_tracker/reference_4f3c585/drums_909_48000.xz (9.5 MB)",
+   "results/m2.2/cycle3/calibration.json (7.5 MB)"
+  ]
+ },
+ "wheel": {
+  "file": "dsp_lab-1.0.0rc2-py3-none-any.whl",
+  "files": 99,
+  "outside_the_package": []
+ },
+ "reproducible": "two builds of df713f4: SHA256SUMS identical (REL-01)",
+ "refusal_check": "--label rc-ci refused: label is not the package version (REL-05)"
+}
