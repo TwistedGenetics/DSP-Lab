@@ -181,20 +181,23 @@ def test_rel_07_uncompressed_payload_correspondence(bundles):
     res = PM.compare(ra, rb)
     assert res["verdict"] == "PASS" and set(res["classes"]["source"]) == {"identical"}, res["classes"]
     lf = (REPO / "pyproject.toml").read_bytes().replace(b"\r\n", b"\n")
-    assert ra["source"]["pyproject.toml"] == hashlib.sha256(lf).hexdigest()
+    # A bundle built on Windows holds the CRLF form (git archive converts there; F-V1-15, D6b run 49306526011): the
+    # content is checked in its LF form, exactly
+    assert PM._lf(ra["source"]["pyproject.toml"]) == hashlib.sha256(lf).hexdigest()
+    other_form = lf if isinstance(ra["source"]["pyproject.toml"], dict) else lf.replace(b"\n", b"\r\n")
 
     def variant(edit):
         r = copy.deepcopy(ra)
         edit(r)
         return PM.compare(ra, r)
 
-    crlf = variant(lambda r: r["source"].__setitem__("pyproject.toml", PM._entry(lf.replace(b"\n", b"\r\n"))))
+    crlf = variant(lambda r: r["source"].__setitem__("pyproject.toml", PM._entry(other_form)))
     assert crlf["verdict"] == "PASS" and crlf["classes"]["source"]["P1"] == 1
     rec = next(n for n in ra["wheel"] if n.endswith(".dist-info/RECORD"))
     p2 = variant(lambda r: r["wheel"].__setitem__(rec, "0" * 64))
     assert p2["verdict"] == "PASS" and p2["classes"]["wheel"]["P2"] == 1
     for edit in (
-            lambda r: r["source"].__setitem__("pyproject.toml", {"raw": "1" * 64, "lf": ra["source"]["pyproject.toml"],
+            lambda r: r["source"].__setitem__("pyproject.toml", {"raw": "1" * 64, "lf": PM._lf(ra["source"]["pyproject.toml"]),
                                                                  "text": False}),      # binary, CRLF bytes only
             lambda r: r["source"].__setitem__("pyproject.toml", {"raw": "1" * 64, "lf": "2" * 64, "text": True}),
             lambda r: r["source"].pop("pyproject.toml"),
