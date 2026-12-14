@@ -8,7 +8,7 @@ implementation evidence · independent engineering verification · owner authori
 |---|---|
 | Owner decisions | OWNER-032 (14 Dec 2026): **V1 approved**, **D6 approved** (one run, at the final 1.0.0 source commit), **V2 withheld** |
 | Package version | **`1.0.0`** everywhere (`pyproject.toml`, `__version__`, both commands, file names, manifest; REL-05) |
-| Final 1.0.0 source commit | the branch head when D6 is dispatched (code unchanged since `71c9075`; the commit adds only the reviewer's direction, this preflight and records); named in s5 once fixed |
+| Final 1.0.0 source commit | **not final**: D6 ran at `495c7c9` and failed on Linux and Windows (s6); the corrected head `a401327` (code) is the candidate for D6b |
 | Distribution | `.venv/bin/python scripts/release/build_release.py --label 1.0.0 --out dist/1.0.0` from a clean checkout of the source commit (REL-01: byte-identical on rebuild); internal use only (OWNER-014) |
 | Install | `docs/INSTALL_V1.md` (verify `SHA256SUMS.txt`, then `install.sh` / `install.ps1` into a new prefix) |
 | Acceptance entries | `RELEASE_V1_RC2_ACCEPTANCE_ENTRIES.md` A1–A8; reviewer direction of 14 Dec 2026 (`docs/tasks/V1_0_D6_RELEASE_VALIDATION_DIRECTION.md`, approvals register row 24): conditional recommendations, s7 |
@@ -106,9 +106,58 @@ reproduce the cause, fix it with a regression test, run the focused validation; 
 timings: **≈ $42.33** over 73 runs (`results/v1.0/ci_usage_2026-12-14.json`; not billing, plan allowance not
 subtracted), more than half the $72–78 planning figure before mid-month: no discretionary runs, only D6.
 
-## 6. Cross-platform results
+## 6. D6 results: run 49271596935 at `495c7c9` — **FAILED on Linux and Windows; macOS passed**
 
-**NOT RUN** (D6 not started). The last three-platform binding evidence is still run 48675690850 (round 16).
+One manual binding run (OWNER-032), dispatched 11:04 UTC at the branch head `495c7c96bfaa…` (run head SHA checked; every
+leg's `ci-run.json` and bundle manifest name that commit). Evidence: `ci-evidence/run-49271596935-495c7c9…/`
+(committed by the run, `0be8835`); summary `results/v1.0/d6_495c7c9/d6_run_49271596935_summary.json`. Failed
+evidence is kept as recorded.
+
+| Check | Linux x64 | macOS ARM64 | Windows x64 |
+|---|---|---|---|
+| Full regression | **1 failed** (SCL-05), 3262 passed, 40 skipped, 1 xfailed | **3263 passed**, 40 skipped, 1 xfailed | **3 failed + 1 error** (M24-ET2D1-08, CRL-T3 + its teardown, REL-05), 3262 passed, 37 skipped, 1 xfailed |
+| 198 lab cases | 198/198 PASS | 198/198 PASS | 198/198 PASS |
+| Strict F-M2.2-C1 | 1 xfailed | 1 xfailed | 1 xfailed |
+| `config verify`, locks, licences | exit 0, 0, 0 | exit 0, 0, 0 | exit 0, 0, 0 |
+| Bundle + clean install + 23 commands | 23/23 PASS | 23/23 PASS | 23/23 PASS |
+| Configuration equivalence (1.0.0, 5.0.0), M2.1 baseline regression | skipped (after the failed checks step) | all PASS | skipped (after the failed checks step) |
+| Test inventory (Linux leg) | PASS | — | — |
+| Windows resource protection | — | — | CRL-T1, T2, T4, T5, T6, **T9** PASS; **CRL-T3 FAIL**; SCL-01..06 PASS (SCL-05 via CTRL_BREAK); LAB-MPM-015/015b PASS |
+
+**Cross-platform comparison (LAB-M1-013): compatible, agreement within platform tolerance**: 1901 checks compared,
+1321 bitwise identical, 580 within tolerance, all case verdicts equal. Workflow result: failure (legs), evidence and
+comparison jobs succeeded. Estimated gross for the run (CI_BUDGET rates, job minutes rounded up; not billing): **≈ $1.97** (Linux 30 min $0.18, macOS 23 min
+$1.43, Windows 35 min $0.35, comparison and evidence $0.01), **above the $0.60–$1.00 estimate given for D6**: the RC2
+estimate understated macOS minutes. December so far ≈ $44.51 over 75 runs (`results/v1.0/ci_usage_2026-12-14_after_d6.json`).
+
+### 6.1 Findings from D6 (all reproduced or verified; failed evidence kept)
+
+| ID | Leg | Finding | Label | Correction (not yet binding-validated) |
+|---|---|---|---|---|
+| F-V1-11 | Linux | the scaling package's memory preflight used free pages (`SC_AVPHYS_PAGES` = MemFree); after the run's file I/O the page cache held most of RAM, so SCL-05 was refused with "2.2 GiB available" on a 16 GB runner. A real safeguard defect (spurious refusal), not a test defect | **verified, reproduced here** (page cache filled: 1.4 GiB "available" with MemAvailable 7.3 GiB; SCL-05 fails on the old code) | MemAvailable from `/proc/meminfo`, free pages only as fallback; SCL-08 (fails on the old code); SCL-05 passes with the cache filled (`902646a`) |
+| F-V1-12 | Windows | the E-T2 closure audit (not E-T2-frozen) wrote `src\dsp_lab\…` paths, so every touched file looked unfrozen (M24-ET2D1-08); the audit had never run on Windows | verified (evidence) | POSIX relative paths; M24-ET2D1-09 (`0b77f2e`) |
+| F-V1-13 | Windows | REL-05 assumed LF in the wheel `METADATA`; a wheel built on Windows writes CRLF (LIM-129). The version itself was correct | verified (evidence) | the version line is checked exactly after line-ending normalisation, and only one Version line (`bcae8da`) |
+| F-V1-14 | Windows | CRL-T3: the `CREATE_BREAKAWAY_FROM_JOB` grandchild started. The stand-in was started with `sys.executable`, which in a Windows venv is the redirector; the redirector runs Python in its **own job with silent breakaway**, nested inside ours, and that inner job granted the breakaway. Whether the granted process stayed in **our** job was not recorded. Also: the helper left its Popen unreaped (the teardown error) | cause **inferred** (CPython launcher behaviour; Microsoft nested-job rules); membership **unknown** | **proposed, for the reviewer:** CRL-T3 starts the stand-in on the base interpreter (only our job; criterion unchanged: refused); new CRL-T3b keeps the production-like redirector path and requires every descendant, including a granted breakaway, to be in our job; the helper reaps its Popen (`a401327`) |
+
+Also observed (workflow, unchanged): on a leg whose checks step fails, the configuration-equivalence and M2.1
+baseline steps are skipped, so those legs have no such evidence (W-3, for the reviewer; no workflow change made).
+
+### 6.2 Distribution identity (LIM-129 check)
+
+The Linux and macOS legs built **byte-identical** payloads (source archive `03a51cb6…`, wheel `56d87f7f…`, locks,
+installers; only the manifest differs, by build machine). The Windows leg's payload differs in every text file (CRLF)
+and in both compressed files. This workspace (zlib-ng) built the same uncompressed files but different compressed
+bytes; its bundle is tied to the commit by content: decompressed source archive = `git archive` of `495c7c9`, every
+wheel file = the committed source, RECORD hashes hold, copied files = committed blobs
+(`bundle_correspondence_vs_ci_495c7c9.json`: PASS). So the distribution to approve is the Linux/macOS build of the
+final commit (reproducible on standard zlib); Windows installs its own CRLF build of the same commit (LIM-129).
+
+### 6.3 What this means
+
+D6 did not produce passing binding evidence: checklist rows 09, 14 and 16 fail at `495c7c9`. The corrections change
+code, so the final source commit changes and the 1.0.0 distribution must be validated again at it. That needs one
+more binding run (**D6b**, estimated gross **≈ $2.00** on this run's timings), which is outside OWNER-032: it needs the owner's
+authorisation, and F-V1-14's proposed correction needs the reviewer's confirmation first.
 
 ## 7. Engineering acceptance evidence
 
@@ -122,9 +171,9 @@ blocker. Final engineering acceptance follows the D6 evidence (direction step 9)
 
 ## 8. Unresolved release blockers
 
-1. Preflight done (s5.1); LIM-129 declared (s5.2).
-2. D6 evidence on all three platforms (checklist rows 02–04, 09, 10, 12–14, 16).
-3. The final source commit and the bundle built at it (row 18 at 1.0.0).
+1. D6 failed on Linux (F-V1-11) and Windows (F-V1-12, F-V1-13, F-V1-14): corrections made, not yet binding-validated.
+2. Reviewer: confirm F-V1-11..14 (especially F-V1-14's CRL-T3/CRL-T3b), LIM-129 and W-3.
+3. Owner: one more binding run (D6b) at the corrected final source commit; then the bundle there (row 18).
 4. Independent engineering acceptance of the D6 evidence (rows 01d–01f, 01h).
 5. Owner V2 (row 20).
 

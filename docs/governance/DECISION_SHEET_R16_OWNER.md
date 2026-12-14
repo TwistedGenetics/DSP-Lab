@@ -279,3 +279,16 @@ D8 and L1–L5 still do not block V1.0.
 **Owner answer (14 December 2026, OWNER-032):** **V1 approved.** **D6 approved** — one run, at the final `1.0.0`
 source commit (not the RC2 code), once the pre-validation engineering conditions are met. **V2 withheld** until the
 complete binding evidence and independent engineering acceptance are presented. Still to ask: V2 only.
+
+## After D6 (14 December 2026): one more binding run (D6b)
+
+D6 (run 49271596935, `495c7c9`) failed on Linux and Windows (`RELEASE_V1_0.md` s6); macOS passed. The four findings
+are corrected (one, F-V1-14, waits for the reviewer's confirmation). The corrections change the source, so the 1.0.0
+distribution has to be validated again at the corrected commit. OWNER-032 authorised one run.
+
+| # | Your decision | Exactly what it allows |
+|---|---|---|
+| **D6b** | Authorise one more consolidated binding run on GitHub-hosted runners (Linux x64, macOS ARM64, Windows x64) at the corrected final source commit, after the reviewer confirms F-V1-14 | one manual run, same checks as D6; estimated gross **≈ $2.00** (D6 itself: ≈ $1.97, above the $0.60–$1.00 estimate it was approved with, because macOS minutes were understated); within your monthly limit; nothing on your machines |
+
+Still withheld: V2 (after D6b and the reviewer's final acceptance). Technical choices (F-V1-11..14, LIM-129, W-3) are
+the reviewer's, not yours.

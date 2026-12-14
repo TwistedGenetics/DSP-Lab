@@ -1,0 +1,55 @@
+{
+ "purpose": "content correspondence of the release bundle with its source commit (RELEASE_V1_0.md s5.2)",
+ "bundle": "/home/claude/v1run/final/bundle_a",
+ "commit": "495c7c96bfaa1b92cf0da8460c0ba3a233731588",
+ "label": "1.0.0",
+ "checks": [
+  {
+   "id": "B1 manifest names the commit and version",
+   "pass": true,
+   "detail": {
+    "label": "1.0.0",
+    "package_version": "1.0.0",
+    "source_commit": "495c7c96bfaa1b92cf0da8460c0ba3a233731588",
+    "status": "final internal distribution: never published (OWNER-014); released only by the owner's approval of this source commit and bundle SHA-256"
+   }
+  },
+  {
+   "id": "B2 SHA256SUMS matches every file",
+   "pass": true,
+   "detail": {
+    "files": 9,
+    "mismatched": []
+   }
+  },
+  {
+   "id": "B3 decompressed source archive == git archive of the commit (no line-ending conversion)",
+   "pass": true,
+   "detail": {
+    "tar_sha256": "2933b9ba8939c9ce6a9e957f3f7af8ba23d9f24606e854730b79ba614c75c2a9",
+    "git_archive_sha256": "2933b9ba8939c9ce6a9e957f3f7af8ba23d9f24606e854730b79ba614c75c2a9"
+   }
+  },
+  {
+   "id": "B4 every wheel package file == the committed source; RECORD hashes hold; nothing outside the package",
+   "pass": true,
+   "detail": {
+    "wheel_files": 99,
+    "package_files": 93,
+    "committed_files_under_src_dsp_lab": 93,
+    "mismatched": [],
+    "extra": [],
+    "record_mismatch": []
+   }
+  },
+  {
+   "id": "B5 copied files == the committed blobs",
+   "pass": true,
+   "detail": {
+    "mismatched": []
+   }
+  }
+ ],
+ "verdict": "PASS",
+ "per_file_vs_ci_legs": {}
+}
