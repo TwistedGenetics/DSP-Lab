@@ -285,43 +285,6 @@ def cmd_env(args: argparse.Namespace, argv: list[str]) -> int:
     return EXIT_PASS
 
 
-def cmd_product(args: argparse.Namespace, argv: list[str]) -> int:
-    """Shared product validation interface (tg.product-validation/1; V1.0 direction s6). validate: 0 valid, 1 invalid,
-    2 unreadable; migrate: writes a /1 draft of a /0 manifest and lists what to complete (0); schema: prints the
-    JSON Schema (0)."""
-    from dsp_lab.integration import manifest as M
-    if args.action == "schema":
-        print(M.schema_path().read_text(encoding="utf-8"), end="")
-        return EXIT_PASS
-    try:
-        data = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
-        print(f"ERROR manifest not readable: {type(exc).__name__}: {exc}", file=sys.stderr)
-        return EXIT_ERROR
-    if args.action == "migrate":
-        if data.get("schema_version") != M.SCHEMA_V0:
-            print(f"ERROR only {M.SCHEMA_V0} manifests are migrated", file=sys.stderr)
-            return EXIT_ERROR
-        draft, todo = M.migrate_v0(data)
-        Path(args.out).write_text(json.dumps(draft, indent=1) + "\n", encoding="utf-8")
-        print(f"draft {M.SCHEMA_V1} written to {args.out}; complete before it validates:")
-        for t in todo:
-            print(f"  - {t}")
-        return EXIT_PASS
-    res = M.validate(data, evidence_root=args.evidence_root)
-    if args.json:
-        Path(args.json).write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
-    print(f"{'VALID' if res['valid'] else 'INVALID'}  {res['schema_version']}  derived status: "
-          f"{res['derived_status'] or 'n/a'}")
-    for e in res["errors"]:
-        print(f"  error: {e}")
-    for w in res["warnings"]:
-        print(f"  warning: {w}")
-    if res["schema_version"] not in M.READABLE:
-        return EXIT_ERROR
-    return EXIT_PASS if res["valid"] else EXIT_FAIL
-
-
 # ---------------------------------------------------------------- parser
 
 def build_parser() -> argparse.ArgumentParser:
@@ -443,19 +406,6 @@ def build_parser() -> argparse.ArgumentParser:
 
     e = sub.add_parser("env", help="print environment / provenance JSON")
     e.set_defaults(func=cmd_env)
-
-    pv = sub.add_parser("product", help="shared product validation manifests (tg.product-validation/1)")
-    pv_sub = pv.add_subparsers(dest="action", required=True)
-    pvv = pv_sub.add_parser("validate", help="check a manifest: exit 0 valid, 1 invalid, 2 unreadable")
-    pvv.add_argument("manifest")
-    pvv.add_argument("--evidence-root", help="directory the manifest's evidence paths are relative to; every listed "
-                                             "SHA-256 is recomputed (without it the hashes are not checked)")
-    pvv.add_argument("--json", help="write the validation result as JSON")
-    pvm = pv_sub.add_parser("migrate", help="write a tg.product-validation/1 draft of a /0 manifest")
-    pvm.add_argument("manifest")
-    pvm.add_argument("--out", required=True)
-    pv_sub.add_parser("schema", help="print the tg.product-validation/1 JSON Schema")
-    pv.set_defaults(func=cmd_product, manifest=None)
     return p
 
 

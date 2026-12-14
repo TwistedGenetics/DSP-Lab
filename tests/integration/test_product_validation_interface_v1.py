@@ -18,7 +18,7 @@ from pathlib import Path
 import pytest
 
 from dsp_lab import config
-from dsp_lab.cli import main as cli
+from dsp_lab.integration.cli import main as cli
 from dsp_lab.integration import manifest as M
 
 REPO = Path(__file__).resolve().parents[2]
@@ -164,13 +164,13 @@ def test_int_pvi_04_the_derived_status_never_passes_missing_data():
 
 def test_int_pvi_05_compatibility_and_migration_from_v0(tmp_path, capsys):
     """INT-PVI-05. PASS iff the round 17 /0 example still validates as /0 (structure only, with the superseded
-    warning and no status); `dsp-lab product migrate` writes a /1 draft that lists what is missing and invents
+    warning and no status); `dsp-lab-product migrate` writes a /1 draft that lists what is missing and invents
     nothing (status NOT_EVALUATED, no results, no versions); the draft is invalid until completed; an unknown schema
     version is refused with exit 2."""
     res = M.validate(TB3_V0)
     assert res["valid"] and res["derived_status"] is None and "superseded" in res["warnings"][0]
     draft = tmp_path / "draft.json"
-    assert cli(["product", "migrate", str(TB3_V0), "--out", str(draft)]) == 0
+    assert cli(["migrate", str(TB3_V0), "--out", str(draft)]) == 0
     printed = capsys.readouterr().out
     assert "$.measurement" in printed and "$.engines[0].version" in printed and "regression.results" in printed
     d = json.loads(draft.read_text(encoding="utf-8"))
@@ -180,7 +180,7 @@ def test_int_pvi_05_compatibility_and_migration_from_v0(tmp_path, capsys):
     assert not M.validate(d)["valid"]
     bad = tmp_path / "v9.json"
     bad.write_text(json.dumps({"schema_version": "tg.product-validation/9"}), encoding="utf-8")
-    assert cli(["product", "validate", str(bad)]) == 2
+    assert cli(["validate", str(bad)]) == 2
 
 
 def test_int_pvi_06_published_schema_agrees_with_the_validator(ref):
@@ -198,19 +198,19 @@ def test_int_pvi_06_published_schema_agrees_with_the_validator(ref):
 
 
 def test_int_pvi_07_command_line_exit_codes(ref, tmp_path, capsys):
-    """INT-PVI-07. PASS iff `dsp-lab product validate` exits 0 for the valid manifest (hashes recomputed), 1 for an
-    invalid one, 2 for an unreadable file, writes its result as JSON on request, and `dsp-lab product schema` prints
+    """INT-PVI-07. PASS iff `dsp-lab-product validate` exits 0 for the valid manifest (hashes recomputed), 1 for an
+    invalid one, 2 for an unreadable file, writes its result as JSON on request, and `dsp-lab-product schema` prints
     the published schema unchanged."""
     out, m = ref
-    assert cli(["product", "validate", str(out / "manifest.json"), "--evidence-root", str(out), "--json",
+    assert cli(["validate", str(out / "manifest.json"), "--evidence-root", str(out), "--json",
                 str(tmp_path / "r.json")]) == 0
     assert json.loads((tmp_path / "r.json").read_text(encoding="utf-8"))["valid"] is True
     bad = copy.deepcopy(m)
     bad["acceptance"]["status"] = "FAIL"
     (tmp_path / "bad.json").write_text(json.dumps(bad), encoding="utf-8")
-    assert cli(["product", "validate", str(tmp_path / "bad.json")]) == 1
+    assert cli(["validate", str(tmp_path / "bad.json")]) == 1
     (tmp_path / "broken.json").write_text("{not json", encoding="utf-8")
-    assert cli(["product", "validate", str(tmp_path / "broken.json")]) == 2
+    assert cli(["validate", str(tmp_path / "broken.json")]) == 2
     capsys.readouterr()
-    assert cli(["product", "schema"]) == 0
+    assert cli(["schema"]) == 0
     assert json.loads(capsys.readouterr().out) == json.loads(M.schema_path().read_text(encoding="utf-8"))

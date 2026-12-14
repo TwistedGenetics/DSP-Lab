@@ -51,10 +51,12 @@ def main(argv: list[str] | None = None) -> int:
                                       str(bundle / "install.ps1"), "-Prefix", str(prefix), "-Python", a.python,
                                       "-WithTests"], cwd=bundle)
         py, exe = prefix / "Scripts" / "python.exe", prefix / "Scripts" / "dsp-lab.exe"
+        pexe = prefix / "Scripts" / "dsp-lab-product.exe"
     else:
         run("install (install.sh)", ["bash", str(bundle / "install.sh"), "--prefix", str(prefix), "--python",
                                      a.python, "--with-tests"], cwd=bundle)
         py, exe = prefix / "bin" / "python", prefix / "bin" / "dsp-lab"
+        pexe = prefix / "bin" / "dsp-lab-product"
     run("install refuses an existing prefix",
         (["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(bundle / "install.ps1"), "-Prefix",
           str(prefix)] if WINDOWS else ["bash", str(bundle / "install.sh"), "--prefix", str(prefix)]),
@@ -89,15 +91,15 @@ def main(argv: list[str] | None = None) -> int:
                                              "--declared-latency", "0", "--tolerance-samples", "0.01", "--json",
                                              D("l.json")], contains="Overall: PASS")
     run("report re-rendered", [str(exe), "report", D("a.json"), "--html", D("a2.html")])
-    run("product schema", [str(exe), "product", "schema"], contains="tg.product-validation/1")
+    run("product schema", [str(pexe), "schema"], contains="tg.product-validation/1")
     run("reference integration", [str(py), str(src / "scripts/integration/reference_integration.py"), "--out",
                                   D("ri")], contains="derived status: PASS")
-    run("product validate", [str(exe), "product", "validate", D("ri", "manifest.json"), "--evidence-root", D("ri")],
+    run("product validate", [str(pexe), "validate", D("ri", "manifest.json"), "--evidence-root", D("ri")],
         contains="VALID")
-    run("product migrate", [str(exe), "product", "migrate",
+    run("product migrate", [str(pexe), "migrate",
                             str(src / "docs/integration/examples/twisted_tracker_tb3_example.json"), "--out",
                             D("draft.json")], contains="complete before it validates")
-    run("product validate a draft is invalid", [str(exe), "product", "validate", D("draft.json")], expect=1)
+    run("product validate a draft is invalid", [str(pexe), "validate", D("draft.json")], expect=1)
     run("guard status", [str(py), str(src / "scripts/local/production_guard.py"), "status"],
         expect=77, contains="boot_identity_available")
     run("tests importable (pytest from the dev lock)", [str(py), "-m", "pytest", "--version"], cwd=src)

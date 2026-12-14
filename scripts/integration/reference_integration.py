@@ -7,7 +7,7 @@ closed-form DSP-Lab stimulus; DSP-Lab measures the render with its own, independ
 line (level and frequency of a sine render with ``analyse``; delay of an impulse render with ``latency``, since a
 periodic stimulus is ambiguous for delay); a bit-identity regression compares the impulse render's SHA-256 (exactly
 representable samples, so identical on every platform) with the reference collection recorded below; the script writes a ``tg.product-validation/1`` manifest with
-every evidence file's SHA-256 and validates it with ``dsp-lab product validate`` (hashes recomputed).
+every evidence file's SHA-256 and validates it with ``dsp-lab-product validate`` (hashes recomputed).
 
 Usage:  python scripts/integration/reference_integration.py --out DIR [--break-engine]
         (--break-engine makes the engine's gain 0.501: the level check and the bit identity then FAIL, the manifest's
@@ -28,6 +28,7 @@ import numpy as np
 
 from dsp_lab import __version__, config
 from dsp_lab.cli import main as dsp_lab
+from dsp_lab.integration.cli import main as dsp_lab_product
 from dsp_lab.integration import manifest as M
 from dsp_lab.io import read_wav, write_wav_float32
 
@@ -116,8 +117,8 @@ def run(out: Path, gain: float) -> int:
     }
     m["acceptance"]["status"] = M.derive_status(m)
     (out / "manifest.json").write_text(json.dumps(m, indent=1) + "\n", encoding="utf-8")
-    return dsp_lab(["product", "validate", str(out / "manifest.json"), "--evidence-root", str(out),
-                    "--json", str(out / "validation.json")])
+    return dsp_lab_product(["validate", str(out / "manifest.json"), "--evidence-root", str(out),
+                            "--json", str(out / "validation.json")])
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -26,15 +26,15 @@ command line, and a demonstrated reference integration. The owner decides which 
 | Acceptance status | `acceptance.status` (engineering status) | **must equal the status derived from the results**: NOT_EVALUATED (nothing), FAIL, ERROR, INCOMPLETE (anything skipped, not run, unsupported or unaccounted), PASS only when complete |
 | Four decisions | `decisions` (engineering recommendation, verified acceptance, owner authorisation, release approval) | given/refused needs by, date, reference; verified acceptance only on a complete PASS; release approval needs both verified acceptance and owner authorisation |
 
-Machine-readable: `src/dsp_lab/schemas/product-validation-1.schema.json` (also `dsp-lab product schema`); the
+Machine-readable: `src/dsp_lab/schemas/product-validation-1.schema.json` (also `dsp-lab-product schema`); the
 schema holds the structure, the validator (`dsp_lab.integration.manifest`, standard library only) holds both layers.
 
 ## 2. Commands (verified at this release candidate; see `docs/OPERATIONS_GUIDE_V1.md`)
 
 ```
-dsp-lab product validate MANIFEST.json --evidence-root DIR [--json RESULT.json]   # 0 valid, 1 invalid, 2 unreadable
-dsp-lab product migrate OLD_V0.json --out DRAFT_V1.json                           # lists what to complete
-dsp-lab product schema > product-validation-1.schema.json
+dsp-lab-product validate MANIFEST.json --evidence-root DIR [--json RESULT.json]   # 0 valid, 1 invalid, 2 unreadable
+dsp-lab-product migrate OLD_V0.json --out DRAFT_V1.json                           # lists what to complete
+dsp-lab-product schema > product-validation-1.schema.json
 python scripts/integration/reference_integration.py --out DIR [--break-engine]    # the reference integration
 ```
 
@@ -58,7 +58,7 @@ migrated draft lists what the product session must complete (engine versions, co
 |---|---|
 | Versioning | `tg.product-validation/N`; a change that makes a valid manifest invalid, or changes a member's meaning, is a new N. Adding an optional member is not |
 | Reading | this DSP-Lab reads `/0` (structure only, never a status, with a "superseded" warning) and `/1` |
-| Migration | `/0` → `/1` by `dsp-lab product migrate`: the draft keeps every recorded value, invents nothing, sets NOT_EVALUATED and lists the missing members; it validates only when they are completed |
+| Migration | `/0` → `/1` by `dsp-lab-product migrate`: the draft keeps every recorded value, invents nothing, sets NOT_EVALUATED and lists the missing members; it validates only when they are completed |
 | Retention | a published manifest is never rewritten; a corrected one is a new manifest that names the old one's SHA-256 in `notes` |
 | Deprecation | `/0` is read until the owner retires it; no product has adopted it |
 | Schema changes | reviewed independently before release, like a measurement revision |

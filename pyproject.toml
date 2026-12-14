@@ -39,6 +39,9 @@ dev = [
 
 [project.scripts]
 dsp-lab = "dsp_lab.cli:main"
+# Shared product validation interface (V1.0). A separate entry point: src/dsp_lab/cli.py is an M2.2 baseline
+# gate-enforcement file (LAB-BL22R2-005) and changes only in a new, reviewed baseline revision.
+dsp-lab-product = "dsp_lab.integration.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

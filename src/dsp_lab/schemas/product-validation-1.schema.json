@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TwistedGenetics/DSP-Lab/src/dsp_lab/schemas/product-validation-1.schema.json",
   "title": "Twisted Genetics product validation manifest (tg.product-validation/1)",
-  "description": "One manifest per product build validated with DSP-Lab (V1.0 direction s6). Structure only: the rules a schema cannot express (derived engineering status, the four separate decisions, heritage profiles, native performance, uncertainty domain, evidence hashes, configuration hash) are checked by `dsp-lab product validate` (dsp_lab.integration.manifest). Contract: docs/integration/PRODUCT_VALIDATION_INTERFACE_V1.md. Status: release candidate of the interface, for independent review; no product is required to adopt it.",
+  "description": "One manifest per product build validated with DSP-Lab (V1.0 direction s6). Structure only: the rules a schema cannot express (derived engineering status, the four separate decisions, heritage profiles, native performance, uncertainty domain, evidence hashes, configuration hash) are checked by `dsp-lab-product validate` (dsp_lab.integration.manifest). Contract: docs/integration/PRODUCT_VALIDATION_INTERFACE_V1.md. Status: release candidate of the interface, for independent review; no product is required to adopt it.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "product", "build", "engines", "measurement", "stimuli", "regression", "evidence",

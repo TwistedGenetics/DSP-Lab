@@ -20,7 +20,7 @@ repositories: each product session confirms them (label: inferred).
 4. *product*: the first reviewed renders become reference collection **v1** (count and hashes). It is never
    regenerated; new coverage is v2, reviewed separately.
 5. Write the manifest (the reference integration `scripts/integration/reference_integration.py` is the worked
-   example) and run `dsp-lab product validate MANIFEST --evidence-root DIR`. The `acceptance.status` must be the
+   example) and run `dsp-lab-product validate MANIFEST --evidence-root DIR`. The `acceptance.status` must be the
    derived one; a partial suite is INCOMPLETE, never PASS.
 6. Native performance: `not_measured` / `unknown` until the product's own instrumentation measures it (CPU
    median/p95/p99/max, missed deadlines, underruns, memory); never claimed from inaccessible output.
@@ -36,7 +36,7 @@ decision. Until then a DSP-Lab session (or the owner) runs step 3 against export
 
 | Product | Platform class (inferred) | Likely engines and profiles | Render route | Starting point |
 |---|---|---|---|---|
-| **Twisted Tracker** (JUCE desktop app, repo `Paula-s-Revenge`) | desktop-app | A500/A1200/A4000 and 8CH GRIT (P2), S950 and Akai models (P3), CLEAN (P4); future OctaMED models separately (PF-023) | the existing driver builds and `scenario_render` from a read-only checkout (round 16-17) | the /0 example: run `dsp-lab product migrate`, complete engine versions, configuration 4.0.0, per-test verdicts; 152 renders = collection "original heritage renders" v1, immutable |
+| **Twisted Tracker** (JUCE desktop app, repo `Paula-s-Revenge`) | desktop-app | A500/A1200/A4000 and 8CH GRIT (P2), S950 and Akai models (P3), CLEAN (P4); future OctaMED models separately (PF-023) | the existing driver builds and `scenario_render` from a read-only checkout (round 16-17) | the /0 example: run `dsp-lab-product migrate`, complete engine versions, configuration 4.0.0, per-test verdicts; 152 renders = collection "original heritage renders" v1, immutable |
 | **Paula's Revenge** (native A1200 version) | standalone-device | Paula playback (P2) | emulator or hardware captures; the UADE route stays blocked (owner D4) | captures as `capture` stimuli with hashes; no hardware-equivalence claim (C7) |
 | **SONIC-VAULT** (macOS sample manager) | desktop-app | whatever processing it applies to audio (conversion, normalisation): P1 unless declared character | an offline export of processed samples | level and frequency checks on its exports; uncertainty `not_estimated` |
 | **MUTATOR** (planned hardware Eurorack module) | standalone-device | its DSP blocks, P4 character unless declared reference | a desktop build of its DSP code, or line-level captures | start at adoption level 0 once the design is fixed |

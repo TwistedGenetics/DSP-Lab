@@ -346,7 +346,7 @@ def _structure_v0(v: _V, m: dict) -> None:
         if not isinstance((m.get("decisions") or {}).get(k), dict) or "state" not in m["decisions"][k]:
             v.err(f"$.decisions.{k}", "missing its state")
     v.warnings.append(f"{SCHEMA_V0} is the superseded round 17 candidate: structure only, no engineering status; "
-                      "migrate it with `dsp-lab product migrate`")
+                      "migrate it with `dsp-lab-product migrate`")
 
 
 def validate(manifest: Any, evidence_root: str | Path | None = None) -> dict[str, Any]:
