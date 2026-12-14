@@ -241,7 +241,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 130 (1483 test functions)
+## pytest modules: 130 (1485 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -263,7 +263,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/analytic/test_m2_4_binding_harness.py` | 14 | M2.4 binding harness (scripts/m2_4/binding_evaluation.py): refusals, records and determinism. |
 | `tests/analytic/test_m2_4_e_t2_d1.py` | 8 | E-T2 deviation D-1 remediation (docs/M2_4_E_T2_D1_ROOT_REPLACEMENT.md; round 16 CP2 reviewer direction R-D1). |
 | `tests/analytic/test_m2_4_e_t2_final_r15.py` | 6 | M2.4 E-T2 round-15 final comparison (scripts/m2_4/e_t2_final_r15.py): the facts it rests on. IDs M24-ET2-R15-01..06. |
-| `tests/analytic/test_m2_4_e_t2_isolation.py` | 2 | E-T2 isolation in a dedicated pinned checkout (F-V1-1 option B, V1.0 RC1 final direction s2). |
+| `tests/analytic/test_m2_4_e_t2_isolation.py` | 3 | E-T2 isolation in a dedicated pinned checkout (F-V1-1 option B, V1.0 RC1 final direction s2). |
 | `tests/analytic/test_m2_4_e_t2_p2.py` | 10 | E-T2 package P2 script (scripts/m2_4/e_t2_p2.py; docs/M2_4_E_T2_PREREGISTRATION_P2.md; reviewer decision C9). |
 | `tests/analytic/test_m2_4_e_t2_power_r14.py` | 7 | E-T2 round-14 clarifications (docs/M2_4_E_T2_CLARIFICATIONS_R14.md): the exact arithmetic of |
 | `tests/analytic/test_m2_4_mock_converter_fixtures.py` | 5 | M2.4 round 4: the specified mock-converter fixtures (``tests/analytic/m2_4_mock_converters.py``) are the round-3 |
@@ -351,7 +351,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/integration/test_production_guard.py` | 14 | Music Production Mode guard (checkpoint 17 section 7, checkpoint 18 section 8; mandatory on the MacBook): |
 | `tests/integration/test_production_guard_boot.py` | 2 | Music Production Mode guard: the permission is bound to the boot (guard gap G-1, docs/M2_5_CPU_RESOURCE_CEILING_R17.md |
 | `tests/integration/test_production_guard_state_race.py` | 1 | Regression test: the production guard's state file must survive concurrent writers. |
-| `tests/integration/test_release_packaging_v1.py` | 4 | V1.0 release packaging (V1.0 direction s7): REL-01..04. No network: the bundle is built from the committed tree |
+| `tests/integration/test_release_packaging_v1.py` | 5 | V1.0 release packaging (V1.0 direction s7): REL-01..04. No network: the bundle is built from the committed tree |
 | `tests/integration/test_report_schema3_implementation.py` | 6 | Report schema 3: controlled implementation and compatibility tests, INACTIVE (checkpoint 18 section 3): |
 | `tests/integration/test_report_schema3_proposal.py` | 8 | Report schema dsp-lab.report/3 PROPOSAL (checkpoint 17 section 3; LIM-99): LAB-RS3-001..008. |
 | `tests/integration/test_retained_fixtures.py` | 5 | Retained compact lossless fixtures (review document 13 section 9; docs/governance/EVIDENCE_RETENTION_POLICY.md). |

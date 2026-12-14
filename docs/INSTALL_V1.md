@@ -24,24 +24,24 @@ i9 without the owner's own decision**: these instructions are for authorised mac
 ### 2.1 Release bundle
 
 A bundle is built from one commit (`scripts/release/build_release.py`) and contains the wheel, the whole repository
-as `dsp-lab-<label>-source.tar.gz`, the two hashed locks, the installers, `RELEASE_MANIFEST.json` and
+as `dsp-lab-<version>-source.tar.gz` (the label must equal the package version, REL-05), the two hashed locks, the installers, `RELEASE_MANIFEST.json` and
 `SHA256SUMS.txt`. Building twice from the same commit gives identical files (REL-01).
 
 ```bash
 # build (from a clean checkout, with the bootstrap environment)
-.venv/bin/python scripts/release/build_release.py --label v1.0-rc1 --out dist/v1.0-rc1
+.venv/bin/python scripts/release/build_release.py --label 1.0.0rc2 --out dist/1.0.0rc2
 
 # verify and install (macOS / Linux), from the bundle directory
-cd dist/v1.0-rc1
+cd dist/1.0.0rc2
 sha256sum -c SHA256SUMS.txt            # macOS: shasum -a 256 -c SHA256SUMS.txt (the installer checks it too)
-./install.sh --prefix ~/dsp-lab/v1.0-rc1 --python python3.13              # add --with-tests for pytest/jsonschema
-~/dsp-lab/v1.0-rc1/bin/dsp-lab --version
+./install.sh --prefix ~/dsp-lab/1.0.0rc2 --python python3.13              # add --with-tests for pytest/jsonschema
+~/dsp-lab/1.0.0rc2/bin/dsp-lab --version
 ```
 
 ```powershell
 # Windows x64 (PowerShell), from the bundle directory
-.\install.ps1 -Prefix C:\Tools\dsp-lab\v1.0-rc1                           # -Python C:\Path\python.exe, -WithTests
-C:\Tools\dsp-lab\v1.0-rc1\Scripts\dsp-lab.exe --version
+.\install.ps1 -Prefix C:\Tools\dsp-lab\1.0.0rc2                           # -Python C:\Path\python.exe, -WithTests
+C:\Tools\dsp-lab\1.0.0rc2\Scripts\dsp-lab.exe --version
 ```
 
 The installer refuses, before installing anything: a file that does not match `SHA256SUMS.txt` (REL-03), a prefix

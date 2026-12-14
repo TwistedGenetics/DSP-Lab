@@ -8,6 +8,6 @@ All analysis is float64. Measurements that cannot be made validly raise
 :class:`dsp_lab.errors.MeasurementError`; they are never reported as PASS.
 """
 
-__version__ = "0.3.0.dev1"
+__version__ = "1.0.0rc2"
 
 __all__ = ["__version__"]

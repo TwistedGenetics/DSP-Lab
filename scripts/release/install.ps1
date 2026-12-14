@@ -1,6 +1,6 @@
 # Isolated install of a DSP-Lab release-candidate bundle (V1.0 direction s7). Windows x64, PowerShell.
 #
-#   .\install.ps1 -Prefix C:\Tools\dsp-lab\v1.0-rc1 [-Python C:\Path\to\python.exe] [-WithTests]
+#   .\install.ps1 -Prefix C:\Tools\dsp-lab\1.0.0rc2 [-Python C:\Path\to\python.exe] [-WithTests]
 #
 # Run from the unpacked bundle directory (the one holding SHA256SUMS.txt). The same steps as install.sh: verify every
 # file against SHA256SUMS.txt; CPython 3.13; a NEW virtual environment at -Prefix (refused if it exists); dependencies

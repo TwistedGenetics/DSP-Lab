@@ -66,3 +66,20 @@ def test_et2_iso_02_negative_controls():
     assert I.lf_sha256(I.version_normalised(text.replace(b'__all__', b'__all__ ', 1))) != frozen
     swapped = I.VERSION_LINE.sub(b'__version__ = "7.7.7"', text.replace(b"\r\n", b"\n"))
     assert I.lf_sha256(I.version_normalised(swapped)) == frozen
+
+
+def test_et2_iso_03_the_development_checkout_cannot_run_e_t2():
+    """ET2-ISO-03. Quantity: SHA-256 (CRLF -> LF) of the working tree against the freeze record, exact sets. PASS iff
+    the freeze record and both superseded records are preserved here; no frozen file differs except
+    src/dsp_lab/__init__.py, which equals its frozen content once its version line is set back to 0.3.0.dev1; and the
+    E-T2 script's own freeze predicate (run(): record vs frozen_hashes()) reports a mismatch on exactly that source,
+    so `--run` from this checkout refuses with FREEZE_MISMATCH (F-V1-1 option B)."""
+    checks = [c for c in I.development_checks(REPO) if c["id"].startswith("D")]
+    assert [c["id"] for c in checks] == ["D1", "D2", "D3"] and all(c["pass"] for c in checks), checks
+    assert not I.development_can_run(REPO)
+    P = _load("m2_4_e_t2_p2", "scripts/m2_4/e_t2_p2.py")
+    rec = json.loads((P.OUT_DIR / P.FREEZE_FILE).read_text(encoding="utf-8"))
+    here = P.frozen_hashes()
+    assert {k: rec.get(k) for k in here} != here                       # the script's FREEZE_MISMATCH condition
+    assert {f for f, h in here["sources_sha256_lf"].items() if rec["sources_sha256_lf"][f] != h} == {I.VERSION_FILE}
+    assert P.H.lf_sha256(P.OUT_DIR / P.FREEZE_FILE) == I.FREEZE_SHA256_LF

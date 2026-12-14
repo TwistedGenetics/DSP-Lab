@@ -2,7 +2,7 @@
 """Build a reproducible DSP-Lab release-candidate bundle (V1.0 direction s7). Standard library plus the pinned
 setuptools of the development lock; run it with the bootstrap environment's interpreter.
 
-    .venv/bin/python scripts/release/build_release.py --label v1.0-rc1 --out dist/v1.0-rc1
+    .venv/bin/python scripts/release/build_release.py --label 1.0.0rc2 --out dist/1.0.0rc2
 
 From the committed tree at HEAD only (refused when the working tree has changes, so a bundle always names one
 commit). The tree is exported with `git archive` into a temporary directory, so nothing local leaks in. Output:
@@ -17,8 +17,10 @@ commit). The tree is exported with `git archive` into a temporary directory, so 
   RELEASE_MANIFEST.json                        label, package version, commit, build environment, every file's hash
   SHA256SUMS.txt                               `<sha256>  <file>` for every file above (sha256sum -c / shasum -c)
 
-It publishes, tags and uploads nothing (`Private :: Do Not Upload`). The package version is the one in the source
-(`src/dsp_lab/__init__.py`, E-T2-frozen: finding F-V1-1); the label names the candidate.
+It publishes, tags and uploads nothing (`Private :: Do Not Upload`). Version identity (V1.0 RC1 final direction s2):
+the label must equal the package version, and `__version__` in `src/dsp_lab/__init__.py` must equal the
+`[project] version` of `pyproject.toml`, or the build is refused; so the wheel, the source archive, its prefix and
+the manifest all carry one version. (F-V1-1 was resolved by isolating E-T2 in a dedicated checkout, option B.)
 """
 from __future__ import annotations
 
@@ -34,6 +36,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import tomllib
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -51,10 +54,27 @@ def sha256(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def version_identity(src: Path, label: str) -> str:
+    """The package version of the source tree ``src``; refused unless ``__version__`` and the pyproject version agree
+    and the label is that version."""
+    lines = [ln for ln in (src / "src/dsp_lab/__init__.py").read_text(encoding="utf-8").splitlines()
+             if ln.startswith("__version__")]
+    if len(lines) != 1:
+        raise SystemExit(f"REFUSED: expected one __version__ line, found {len(lines)}")
+    pkg = lines[0].split('"')[1]
+    meta = tomllib.loads((src / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+    if meta != pkg:
+        raise SystemExit(f"REFUSED: pyproject version {meta!r} differs from __version__ {pkg!r}")
+    if label != pkg:
+        raise SystemExit(f"REFUSED: label {label!r} is not the package version {pkg!r}")
+    return pkg
+
+
 def build(label: str, out: Path, allow_dirty: bool = False) -> dict:
     dirty = git("status", "--porcelain", "--untracked-files=no")
     if dirty and not allow_dirty:
         raise SystemExit(f"REFUSED: the working tree has uncommitted changes:\n{dirty}")
+    version_identity(REPO, label)                     # before anything is written; the exported tree is checked too
     commit, epoch = git("rev-parse", "HEAD"), int(git("show", "-s", "--format=%ct", "HEAD"))
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
@@ -80,8 +100,7 @@ def build(label: str, out: Path, allow_dirty: bool = False) -> dict:
             raise SystemExit(f"wheel build failed:\n{r.stdout[-2000:]}\n{r.stderr[-2000:]}")
         wheel = wheel_dir / r.stdout.strip().splitlines()[-1]
         shutil.copy2(wheel, out / wheel.name)
-        pkg_version = next(ln.split('"')[1] for ln in (src / "src/dsp_lab/__init__.py").read_text().splitlines()
-                           if ln.startswith("__version__"))
+        pkg_version = version_identity(src, label)
     for rel, name in COPIED.items():
         shutil.copyfile(REPO / rel, out / name)
     import setuptools
@@ -104,7 +123,7 @@ def build(label: str, out: Path, allow_dirty: bool = False) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--label", required=True, help="candidate label, e.g. v1.0-rc1")
+    ap.add_argument("--label", required=True, help="the package version, e.g. 1.0.0rc2")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--allow-dirty", action="store_true", help="tests only: never a release bundle")
     a = ap.parse_args(argv)

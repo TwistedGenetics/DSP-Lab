@@ -159,7 +159,17 @@ def test_m24_et2d1_06_superseded_record_kept_and_design_unchanged():
     assert rec["revision_d1_sections_1_6_sha256_lf"] == rec_d1["revision_d1_sections_1_6_sha256_lf"] == \
         P.revision_d1_sha256()
     assert rec["revision_p2_sections_1_9_sha256_lf"] == P2_REVISION_SHA256
-    assert {k: rec[k] for k in P.frozen_hashes()} == P.frozen_hashes()
+    # F-V1-1 option B (V1.0 RC1 final direction s2): E-T2 runs only from the dedicated checkout pinned at 569b620,
+    # where every frozen hash is checked byte-exact (ET2-ISO-01; the script itself). This development tree must equal
+    # the record in everything except the package version line of src/dsp_lab/__init__.py (ET2-ISO-03).
+    here = P.frozen_hashes()
+    assert {k: rec[k] for k in here if k != "sources_sha256_lf"} == {k: v for k, v in here.items()
+                                                                     if k != "sources_sha256_lf"}
+    differing = {f for f, h in rec["sources_sha256_lf"].items() if here["sources_sha256_lf"].get(f) != h}
+    assert differing <= {"src/dsp_lab/__init__.py"} and set(here["sources_sha256_lf"]) == set(rec["sources_sha256_lf"])
+    for f in differing:
+        I = _isolation_module()
+        assert I.lf_sha256(I.version_normalised((REPO / f).read_bytes())) == rec["sources_sha256_lf"][f]
     # F-R16-8 option B adds files and changes only the script's hash among those already frozen
     assert set(rec_d1["sources_sha256_lf"]) < set(rec["sources_sha256_lf"])
     assert {f for f, h in rec_d1["sources_sha256_lf"].items() if rec["sources_sha256_lf"][f] != h} == \
@@ -191,6 +201,13 @@ def test_m24_et2d1_07_suite_guard_covers_the_scripts_and_refuses_protected_seeds
 
 def _audit_module():
     spec = importlib.util.spec_from_file_location("e_t2_closure_audit", REPO / "scripts/m2_4/e_t2_closure_audit.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _isolation_module():
+    spec = importlib.util.spec_from_file_location("e_t2_isolation", REPO / "scripts/m2_4/e_t2_isolation.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod

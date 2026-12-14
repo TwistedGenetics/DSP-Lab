@@ -68,7 +68,8 @@ def main(argv: list[str] | None = None) -> int:
     d = work / "cmd"
     d.mkdir()
     D = lambda *p: str(d.joinpath(*p))  # noqa: E731
-    run("version", [str(exe), "--version"], contains="dsp-lab ")
+    version = json.loads((bundle / "RELEASE_MANIFEST.json").read_text(encoding="utf-8"))["package_version"]
+    run("version", [str(exe), "--version"], contains=f"dsp-lab {version}")   # the manifest's version exactly
     run("environment", [str(exe), "env"], contains='"numpy"')
     run("configurations listed", [str(exe), "config", "list"], contains="* 4.0.0")
     run("configurations verified", [str(exe), "config", "verify"], contains="OK     8.0.0")

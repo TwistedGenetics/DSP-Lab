@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Isolated install of a DSP-Lab release-candidate bundle (V1.0 direction s7). macOS arm64, Linux x64.
 #
-#   ./install.sh --prefix ~/dsp-lab/v1.0-rc1 [--python python3.13] [--with-tests]
+#   ./install.sh --prefix ~/dsp-lab/1.0.0rc2 [--python python3.13] [--with-tests]
 #
 # Run from the unpacked bundle directory (the one holding SHA256SUMS.txt). Steps, each refused on failure:
 #   1. every file of the bundle matches SHA256SUMS.txt;

@@ -20,8 +20,13 @@ BUILD = REPO / "scripts" / "release" / "build_release.py"
 WINDOWS = os.name == "nt"
 
 
+def _version() -> str:
+    return next(ln.split('"')[1] for ln in (REPO / "src/dsp_lab/__init__.py").read_text(encoding="utf-8").splitlines()
+                if ln.startswith("__version__"))
+
+
 def _build(out: Path) -> dict:
-    r = subprocess.run([sys.executable, str(BUILD), "--label", "test", "--out", str(out), "--allow-dirty"],
+    r = subprocess.run([sys.executable, str(BUILD), "--label", _version(), "--out", str(out), "--allow-dirty"],
                        capture_output=True, text=True, cwd=REPO)
     assert r.returncode == 0, r.stderr[-1500:]
     return json.loads((out / "RELEASE_MANIFEST.json").read_text(encoding="utf-8"))
@@ -94,3 +99,43 @@ def test_rel_04_the_interpreter_check_works_inside_a_bundle(bundles):
     r = subprocess.run([sys.executable, str(a / "check_python.py")], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     assert (a / ".python-version").read_text().strip() == (REPO / ".python-version").read_text().strip()
+
+
+def test_rel_05_one_version_identity(bundles, tmp_path, capsys):
+    """REL-05 (V1.0 RC1 final direction s2). One version everywhere: pyproject metadata, __version__, both commands'
+    --version output, the wheel and source-archive file names, the archive prefix and the manifest. Known-defect
+    controls: the builder refuses a label that is not the version, a pyproject version that differs from
+    __version__, and a file with two version lines."""
+    import importlib.util
+    import tomllib
+    v = _version()
+    assert tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"] == v
+    from dsp_lab import cli, __version__
+    from dsp_lab.integration import cli as pcli
+    assert __version__ == v
+    for main, expected in ((cli.main, f"dsp-lab {v}"), (pcli.main, f"dsp-lab-product {v} (")):
+        with pytest.raises(SystemExit) as e:
+            main(["--version"])
+        assert e.value.code == 0 and capsys.readouterr().out.startswith(expected)
+    (a, m), _ = bundles
+    assert m["package_version"] == m["label"] == v
+    assert f"dsp_lab-{v}-py3-none-any.whl" in m["files"] and f"dsp-lab-{v}-source.tar.gz" in m["files"]
+    with tarfile.open(a / f"dsp-lab-{v}-source.tar.gz") as t:
+        assert {n.split("/", 1)[0] for n in t.getnames()} == {f"dsp-lab-{v}"}
+    with zipfile.ZipFile(a / f"dsp_lab-{v}-py3-none-any.whl") as z:
+        meta = z.read(f"dsp_lab-{v}.dist-info/METADATA").decode()
+    assert f"\nVersion: {v}\n" in meta
+    spec = importlib.util.spec_from_file_location("build_release", BUILD)
+    B = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(B)
+    (tmp_path / "src/dsp_lab").mkdir(parents=True)
+    init, proj = tmp_path / "src/dsp_lab/__init__.py", tmp_path / "pyproject.toml"
+    init.write_text('__version__ = "1.2.3"\n', encoding="utf-8")
+    proj.write_text('[project]\nversion = "1.2.3"\n', encoding="utf-8")
+    assert B.version_identity(tmp_path, "1.2.3") == "1.2.3"
+    for label, init_text, proj_text in (("v1.2.3", None, None), ("1.2.3", None, '[project]\nversion = "1.2.4"\n'),
+                                        ("1.2.3", '__version__ = "1.2.3"\n__version__ = "1.2.3"\n', None)):
+        init.write_text(init_text or '__version__ = "1.2.3"\n', encoding="utf-8")
+        proj.write_text(proj_text or '[project]\nversion = "1.2.3"\n', encoding="utf-8")
+        with pytest.raises(SystemExit, match="REFUSED"):
+            B.version_identity(tmp_path, label)
