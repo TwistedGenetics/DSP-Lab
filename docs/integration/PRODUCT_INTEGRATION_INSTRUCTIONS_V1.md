@@ -21,7 +21,9 @@ repositories: each product session confirms them (label: inferred).
    regenerated; new coverage is v2, reviewed separately.
 5. Write the manifest (the reference integration `scripts/integration/reference_integration.py` is the worked
    example) and run `dsp-lab-product validate MANIFEST --evidence-root DIR`. The `acceptance.status` must be the
-   derived one; a partial suite is INCOMPLETE, never PASS.
+   derived one; a partial suite is INCOMPLETE, never PASS. Every PASS result cites its evidence file, and PASS is
+   derived only when the evidence root is given and every listed file matches its hash; a DSP-Lab report used
+   as evidence must agree with the result's verdict (F-V1-6).
 6. Native performance: `not_measured` / `unknown` until the product's own instrumentation measures it (CPU
    median/p95/p99/max, missed deadlines, underruns, memory); never claimed from inaccessible output.
 7. Decisions: the product session may set `engineering_recommendation`; only the independent reviewer sets

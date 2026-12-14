@@ -145,9 +145,12 @@ def test_int_pvi_04_the_derived_status_never_passes_missing_data():
     """INT-PVI-04. PASS iff: no result and no collection is NOT_EVALUATED; one NOT_RUN, SKIP or UNSUPPORTED among
     passes is INCOMPLETE; a collection with members not run, or counts that do not add up, or a count of 0 is
     INCOMPLETE; any FAIL (a result or a collection member) is FAIL; an ERROR without FAIL is ERROR; only complete
-    passes are PASS."""
-    def m(verdicts=(), colls=()):
-        return {"regression": {"results": [{"test_id": str(i), "verdict": v} for i, v in enumerate(verdicts)],
+    passes are PASS; and (F-V1-6) a PASS result without evidence, or evidence that was not verified, is INCOMPLETE
+    and a verified DSP-Lab report's verdict replaces the declared one."""
+    def m(verdicts=(), colls=(), evidence=True):
+        return {"regression": {"results": [{"test_id": str(i), "verdict": v, **({"evidence": f"e{i}.json"} if evidence
+                                                                                 else {})}
+                                           for i, v in enumerate(verdicts)],
                                "reference_collections": list(colls)}}
     c = lambda count, p, f, n: {"count": count, "passed": p, "failed": f, "not_run": n}  # noqa: E731
     assert M.derive_status(m()) == "NOT_EVALUATED"
@@ -160,6 +163,10 @@ def test_int_pvi_04_the_derived_status_never_passes_missing_data():
     assert M.derive_status(m(("PASS",), (c(2, 1, 1, 0),))) == "FAIL"
     assert M.derive_status(m(("PASS", "ERROR", "NOT_RUN"))) == "ERROR"
     assert M.derive_status(m(("PASS", "PASS"), (c(2, 2, 0, 0),))) == "PASS"
+    assert M.derive_status(m(("PASS", "PASS"), evidence=False)) == "INCOMPLETE"
+    assert M.derive_status(m(("PASS", "PASS")), evidence_verified=False) == "INCOMPLETE"
+    assert M.derive_status(m(("PASS", "PASS")), report_verdicts={1: "FAIL"}) == "FAIL"
+    assert M.derive_status(m(("PASS", "PASS")), report_verdicts={0: "NOT_RUN"}) == "INCOMPLETE"
 
 
 def test_int_pvi_05_compatibility_and_migration_from_v0(tmp_path, capsys):
@@ -214,3 +221,44 @@ def test_int_pvi_07_command_line_exit_codes(ref, tmp_path, capsys):
     capsys.readouterr()
     assert cli(["schema"]) == 0
     assert json.loads(capsys.readouterr().out) == json.loads(M.schema_path().read_text(encoding="utf-8"))
+
+
+def test_int_pvi_08_a_supplied_pass_never_overrides_failed_or_missing_evidence(ref, tmp_path, capsys):
+    """INT-PVI-08 (F-V1-6, V1.0 RC1 final direction s6; each case reproduced before the fix, when all four were VALID
+    with derived PASS). On the reference integration's valid PASS manifest: (a) one PASS result without its evidence,
+    (b) a DSP-Lab report whose own overall verdict is FAIL under a result declared PASS (hash updated, so integrity
+    holds), (c) no evidence root, and (d) no evidence root with a listed file that does not exist. PASS iff each is
+    INVALID with a derived status other than PASS and the command exits 1, while the unchanged manifest with its
+    evidence root stays VALID PASS (exit 0)."""
+    import copy
+    import hashlib
+    import shutil
+    root, m = ref
+    assert M.validate(m, root)["valid"] and M.validate(m, root)["derived_status"] == "PASS"
+    a = copy.deepcopy(m)
+    a["regression"]["results"][0].pop("evidence")
+    d = tmp_path / "ev"
+    shutil.copytree(root, d)
+    rep = json.loads((d / "analyse.json").read_text(encoding="utf-8"))
+    rep["summary"]["overall"] = "FAIL"
+    (d / "analyse.json").write_text(json.dumps(rep), encoding="utf-8")
+    b = copy.deepcopy(m)
+    for e in b["evidence"]:
+        if e["path"] == "analyse.json":
+            e["sha256"] = hashlib.sha256((d / "analyse.json").read_bytes()).hexdigest()
+    c4 = copy.deepcopy(m)
+    c4["evidence"][0]["path"] = "missing.json"
+    for t in c4["regression"]["results"]:
+        if t.get("evidence") == m["evidence"][0]["path"]:
+            t["evidence"] = "missing.json"
+    cases = {"a": (a, root, "INCOMPLETE"), "b": (b, d, "FAIL"), "c": (m, None, "INCOMPLETE"),
+             "d": (c4, None, "INCOMPLETE")}
+    for name, (man, r, want) in cases.items():
+        res = M.validate(man, r)
+        assert not res["valid"] and res["derived_status"] == want, (name, res)
+        f = tmp_path / f"{name}.json"
+        f.write_text(json.dumps(man), encoding="utf-8")
+        args = ["validate", str(f)] + (["--evidence-root", str(r)] if r is not None else [])
+        assert cli(args) == 1, name
+    assert any("reports FAIL" in e for e in M.validate(b, d)["errors"])
+    capsys.readouterr()

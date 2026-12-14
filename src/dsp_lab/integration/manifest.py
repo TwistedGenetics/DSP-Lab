@@ -11,7 +11,10 @@ needs no JSON-schema package) and checks two layers:
   approval needs verified acceptance and owner authorisation; verified acceptance needs a complete PASS); heritage
   engines are never under the transparent profile P1; native performance is never claimed without measured metrics;
   an uncertainty budget needs a validated domain; every result's evidence is listed and, with an evidence root, every
-  listed hash is recomputed; a known measurement configuration must carry its released hash.
+  listed hash is recomputed; a known measurement configuration must carry its released hash;
+* a supplied PASS never stands over failed or missing evidence (F-V1-6): a PASS result needs evidence, PASS needs
+  every listed evidence file verified under an evidence root, and a result whose evidence is a DSP-Lab report is
+  judged by the more conservative of the two verdicts (a different declared verdict is an error).
 
 ``tg.product-validation/0`` (the round 17 candidate) is read for compatibility: structure only, never an acceptance
 status, and ``migrate_v0`` turns it into a /1 draft that lists what is missing.
@@ -226,14 +229,22 @@ def _structure_v1(v: _V, m: dict) -> None:
 
 # ------------------------------------------------------------------ rules
 
-def derive_status(m: dict) -> str:
+def derive_status(m: dict, *, evidence_verified: bool = True, report_verdicts: dict[int, str] | None = None) -> str:
     """The engineering status the results support: FAIL if anything failed; ERROR if anything errored; INCOMPLETE if
     anything was skipped, not run or unsupported, or a collection is not fully accounted for; NOT_EVALUATED if there
-    is no result at all; PASS only when every result and every collection member passed."""
+    is no result at all; PASS only when every result and every collection member passed.
+
+    F-V1-6 (V1.0 RC1 final direction s6: a supplied PASS label never overrides failed or missing evidence): a PASS
+    result that cites no evidence is INCOMPLETE; nothing is PASS unless the evidence was verified
+    (``evidence_verified``: every listed file found under the evidence root with its hash); and where a result's
+    evidence is a verified DSP-Lab report, the more conservative of the report's verdict and the declared one
+    (``report_verdicts``, by result index) is used: evidence can lower a declared verdict, never raise it."""
     r = m.get("regression") or {}
-    results = [t for t in r.get("results", []) if isinstance(t, dict)]
+    rv = report_verdicts or {}
+    raw = r.get("results", []) if isinstance(r.get("results", []), list) else []
+    results = [(rv.get(i, t.get("verdict")), t) for i, t in enumerate(raw) if isinstance(t, dict)]
     colls = [c for c in r.get("reference_collections", []) if isinstance(c, dict)]
-    verdicts = [t.get("verdict") for t in results]
+    verdicts = [v for v, _ in results]
     if not verdicts and not colls:
         return "NOT_EVALUATED"
 
@@ -248,15 +259,83 @@ def derive_status(m: dict) -> str:
             n(c, "not_run") or n(c, "passed") + n(c, "failed") + n(c, "not_run") != n(c, "count") or not n(c, "count")
             for c in colls)):
         return "INCOMPLETE"
+    if any(v == "PASS" and not t.get("evidence") for v, t in results) or not evidence_verified:
+        return "INCOMPLETE"
     return "PASS"
 
 
+def report_verdict(data: bytes) -> str | None:
+    """The verdict of a DSP-Lab JSON report (``tool.name`` "dsp-lab", ``summary.overall``), or None when the file is
+    not one. PASS only when at least one check passed (a report of measurements alone is not a pass); FAIL and ERROR
+    as reported; anything else NOT_RUN."""
+    try:
+        rep = json.loads(data.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        return None
+    if not (isinstance(rep, dict) and isinstance(rep.get("tool"), dict) and rep["tool"].get("name") == "dsp-lab"
+            and isinstance(rep.get("summary"), dict)):
+        return None
+    s = rep["summary"]
+    counts = s.get("counts") if isinstance(s.get("counts"), dict) else {}
+    passed = counts.get("PASS", 0)
+    if s.get("overall") == "PASS":
+        return "PASS" if isinstance(passed, int) and not isinstance(passed, bool) and passed > 0 else "NOT_RUN"
+    return s.get("overall") if s.get("overall") in ("FAIL", "ERROR") else "NOT_RUN"
+
+
+def _evidence_v1(v: _V, m: dict, evidence_root: Path | None) -> tuple[bool, dict[int, str]]:
+    """Every referenced evidence path is listed; with an evidence root, every listed file is found under it with its
+    hash. Returns (all evidence verified, verdicts of results whose verified evidence is a DSP-Lab report)."""
+    np_ = m.get("native_performance") if isinstance(m.get("native_performance"), dict) else {}
+    listed = {e.get("path"): e for e in (m.get("evidence") or []) if isinstance(e, dict)}
+    raw = (m.get("regression") or {}).get("results") or []
+    needed = [t.get("evidence") for t in raw if isinstance(t, dict)]
+    needed.append(np_.get("evidence"))
+    n_err = len(v.errors)
+    for pth in needed:
+        if pth and pth not in listed:
+            v.err("$.evidence", f"{pth!r} is referenced but not listed with its hash")
+    verified: dict[str, bytes] = {}
+    if evidence_root is None:
+        v.warnings.append("evidence hashes not recomputed (no evidence root given): the derived status is never PASS "
+                          "without verified evidence")
+    else:
+        for pth, e in listed.items():
+            f = (evidence_root / str(pth)).resolve()
+            if evidence_root.resolve() not in (f, *f.parents):
+                v.err(f"$.evidence[{pth}]", "path leaves the evidence root")
+            elif not f.is_file():
+                v.err(f"$.evidence[{pth}]", "file not found under the evidence root")
+            elif hashlib.sha256(data := f.read_bytes()).hexdigest() != e.get("sha256"):
+                v.err(f"$.evidence[{pth}]", "SHA-256 differs from the manifest")
+            else:
+                verified[pth] = data
+    ok = evidence_root is not None and len(v.errors) == n_err
+    reports: dict[int, str] = {}
+    for i, t in enumerate(raw):
+        if isinstance(t, dict) and t.get("evidence") in verified:
+            rep = report_verdict(verified[t["evidence"]])
+            if rep is not None:
+                rank = {"FAIL": 0, "ERROR": 1, "SKIP": 2, "NOT_RUN": 2, "UNSUPPORTED": 2, "PASS": 3}
+                # the more conservative of the two: evidence lowers a declared verdict, never raises it
+                reports[i] = min((rep, t.get("verdict")), key=lambda x: rank.get(x, 3))
+                if rep != t.get("verdict"):
+                    v.err(f"$.regression.results[{i}].verdict", f"declared {t.get('verdict')} but its DSP-Lab evidence "
+                                                                f"{t['evidence']!r} reports {rep}")
+    return ok, reports
+
+
 def _rules_v1(v: _V, m: dict, evidence_root: Path | None) -> str:
-    derived = derive_status(m)
+    evidence_ok, reports = _evidence_v1(v, m, evidence_root)
+    derived = derive_status(m, evidence_verified=evidence_ok, report_verdicts=reports)
     a = m.get("acceptance") if isinstance(m.get("acceptance"), dict) else {}
     if a.get("status") in STATUSES and a.get("status") != derived:
-        v.err("$.acceptance.status", f"declared {a.get('status')} but the results give {derived} (a partial or "
-                                     "failed result is never PASS)")
+        unbacked = any(isinstance(t, dict) and t.get("verdict") == "PASS" and not t.get("evidence")
+                       for t in (m.get("regression") or {}).get("results") or [])
+        why = ("a PASS result needs its evidence" if derived == "INCOMPLETE" and unbacked else
+               "PASS needs every evidence file verified under the evidence root"
+               if derived == "INCOMPLETE" and not evidence_ok else "a partial or failed result is never PASS")
+        v.err("$.acceptance.status", f"declared {a.get('status')} but the results give {derived} ({why})")
     d = m.get("decisions") if isinstance(m.get("decisions"), dict) else {}
     st = {k: (d.get(k) or {}).get("state") if isinstance(d.get(k), dict) else None for k in DECISIONS}
     for k in DECISIONS:
@@ -296,23 +375,6 @@ def _rules_v1(v: _V, m: dict, evidence_root: Path | None) -> str:
     un = m.get("uncertainty") if isinstance(m.get("uncertainty"), dict) else {}
     if un.get("status") == "budget" and not un.get("domain_reference"):
         v.err("$.uncertainty", "an uncertainty budget needs the reference of its validated domain")
-    listed = {e.get("path"): e for e in (m.get("evidence") or []) if isinstance(e, dict)}
-    needed = [t.get("evidence") for t in ((m.get("regression") or {}).get("results") or []) if isinstance(t, dict)]
-    needed.append(np_.get("evidence"))
-    for pth in needed:
-        if pth and pth not in listed:
-            v.err("$.evidence", f"{pth!r} is referenced but not listed with its hash")
-    if evidence_root is None:
-        v.warnings.append("evidence hashes not recomputed (no evidence root given)")
-    else:
-        for pth, e in listed.items():
-            f = (evidence_root / str(pth)).resolve()
-            if evidence_root.resolve() not in (f, *f.parents):
-                v.err(f"$.evidence[{pth}]", "path leaves the evidence root")
-            elif not f.is_file():
-                v.err(f"$.evidence[{pth}]", "file not found under the evidence root")
-            elif hashlib.sha256(f.read_bytes()).hexdigest() != e.get("sha256"):
-                v.err(f"$.evidence[{pth}]", "SHA-256 differs from the manifest")
     ms = m.get("measurement") if isinstance(m.get("measurement"), dict) else {}
     ver = ms.get("configuration_version")
     if isinstance(ver, str):

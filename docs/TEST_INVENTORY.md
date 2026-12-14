@@ -241,7 +241,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 130 (1485 test functions)
+## pytest modules: 130 (1486 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -346,7 +346,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/integration/test_m2_5_cpu_ceiling.py` | 12 | M2.5 CPU resource ceiling (docs/M2_5_CPU_RESOURCE_CEILING_R17.md s6; V1.0 direction s5): CRL-T1..T8 and CRL-S1..S4. |
 | `tests/integration/test_m2_5_scaling_safeguards.py` | 7 | M2.5 scaling package safeguards (round 16 CP2 direction s5, R-I9; docs/M2_5_SCALING_PACKAGE_R16.md): SCL-01..05. |
 | `tests/integration/test_measurement_gate.py` | 9 | Enforceable limitation handling at the orchestration layer (review document 13 section 6). |
-| `tests/integration/test_product_validation_interface_v1.py` | 7 | Shared product validation interface tg.product-validation/1 (V1.0 direction s6): INT-PVI-01..07. |
+| `tests/integration/test_product_validation_interface_v1.py` | 8 | Shared product validation interface tg.product-validation/1 (V1.0 direction s6): INT-PVI-01..07. |
 | `tests/integration/test_product_validation_manifest_r17.py` | 1 | Shared product validation manifest, candidate schema tg.product-validation/0 (round 17 direction s14, R4-INT). |
 | `tests/integration/test_production_guard.py` | 14 | Music Production Mode guard (checkpoint 17 section 7, checkpoint 18 section 8; mandatory on the MacBook): |
 | `tests/integration/test_production_guard_boot.py` | 2 | Music Production Mode guard: the permission is bound to the boot (guard gap G-1, docs/M2_5_CPU_RESOURCE_CEILING_R17.md |
