@@ -45,7 +45,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 # Versioned measurement configurations (LAB-M1-012) ship with the package.
-dsp_lab = ["configs/*.json"]
+dsp_lab = ["configs/*.json", "schemas/*.json"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"
