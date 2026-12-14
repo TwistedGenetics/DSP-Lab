@@ -273,24 +273,34 @@ def _open_query(pid: int):
     return k, h
 
 
-def _tree(tmp_path: Path, limits, flags_extra: int = 0, monkeypatch=None) -> dict:
+def _tree(tmp_path: Path, limits, flags_extra: int = 0, monkeypatch=None, python: str | None = None) -> dict:
+    """The stand-in's process tree in a job. ``python`` starts the stand-in: by default ``sys.executable`` (in a
+    Windows venv, the venv redirector, which runs the base interpreter in its own job with silent breakaway nested
+    inside ours: F-V1-14); ``JC.trampoline_python()`` gives the base interpreter, with no job but ours. Records whether
+    the child and, if one started, the CREATE_BREAKAWAY_FROM_JOB process are in our job."""
     if flags_extra:
         monkeypatch.setattr(JC, "LIMIT_KILL_ON_JOB_CLOSE", JC.LIMIT_KILL_ON_JOB_CLOSE | flags_extra)
     pidfile = tmp_path / "tree.json"
-    p, job = JC.launch_in_job([sys.executable, str(STANDIN), "tree", str(pidfile)], limits)
+    p, job = JC.launch_in_job([python or sys.executable, str(STANDIN), "tree", str(pidfile)], limits)
     try:
         assert _wait_for(lambda: pidfile.exists() and pidfile.stat().st_size > 0, 60.0), "stand-in never wrote"
         time.sleep(0.2)
         info = json.loads(pidfile.read_text(encoding="utf-8"))
-        k, h = _open_query(info["child"])
-        try:
-            info["child_in_job"] = job.contains(h)
-        finally:
-            k.CloseHandle(h)
+        for key, pid_key in (("child_in_job", "child"), ("breakaway_in_job", "breakaway_pid")):
+            if info.get(pid_key):
+                k, h = _open_query(info[pid_key])
+                try:
+                    info[key] = job.contains(h)
+                finally:
+                    k.CloseHandle(h)
         return info
     finally:
         job.terminate(1)
         job.close()
+        try:                                     # reap the launcher's Popen (D6: an unreaped Popen raised a
+            p.wait(timeout=30)                   # ResourceWarning at teardown, F-V1-14)
+        except subprocess.TimeoutExpired:
+            pass
 
 
 @windows_only
@@ -299,16 +309,36 @@ def test_crl_t3_a_grandchild_is_in_the_job_and_cannot_break_away(tmp_path, monke
     the grandchild is in the job (IsProcessInJob) and the breakaway is refused. Negative control: with BREAKAWAY_OK
     set on the job the breakaway is not refused (if an enclosing job of the runner itself forbids breakaway, the
     control is inconclusive and reported as skipped, never as passed)."""
-    info = _tree(tmp_path, JC.Limits())
+    # The stand-in runs on the base interpreter, so the only job is ours (F-V1-14: through the venv redirector it ran
+    # inside the redirector's own silent-breakaway job, and the breakaway was granted by that inner job; CRL-T3b)
+    base = JC.trampoline_python()
+    info = _tree(tmp_path, JC.Limits(), python=base)
+    if info.get("breakaway_pid"):
+        _kill(info["breakaway_pid"])
     assert info["child_in_job"] is True and info["breakaway"] == "refused", info
     (tmp_path / "ctrl").mkdir()
-    ctrl = _tree(tmp_path / "ctrl", JC.Limits(), JC.LIMIT_BREAKAWAY_OK, monkeypatch)
+    ctrl = _tree(tmp_path / "ctrl", JC.Limits(), JC.LIMIT_BREAKAWAY_OK, monkeypatch, python=base)
     if ctrl.get("breakaway_pid"):
         _kill(ctrl["breakaway_pid"])
     if ctrl["breakaway"] == "refused":
         pytest.skip("negative control inconclusive: an enclosing job forbids breakaway (" +
                     ctrl.get("breakaway_error", "") + ")")
     assert ctrl["breakaway"] == "started", ctrl
+
+
+@windows_only
+def test_crl_t3b_through_the_venv_redirector_every_descendant_stays_in_the_job(tmp_path):
+    """CRL-T3b (F-V1-14; D6 run 49271596935). The production-like path: the stand-in is started with sys.executable,
+    which in a Windows venv is the redirector; the redirector runs the base interpreter in its own job (kill on close,
+    silent breakaway), nested inside ours. Quantity: IsProcessInJob against our job for the ordinary grandchild and,
+    if CREATE_BREAKAWAY_FROM_JOB was granted (by the inner job), for that process. PASS iff both are in our job: our
+    job (no breakaway flags) still contains every descendant. A breakaway process outside our job is a containment
+    failure, never a skip."""
+    info = _tree(tmp_path, JC.Limits())
+    if info.get("breakaway_pid"):
+        _kill(info["breakaway_pid"])
+    assert info["child_in_job"] is True, info
+    assert info["breakaway"] == "refused" or info.get("breakaway_in_job") is True, info
 
 
 LAUNCHER = ("import importlib.util, sys, time\n"

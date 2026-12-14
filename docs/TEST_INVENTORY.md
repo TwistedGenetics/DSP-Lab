@@ -241,7 +241,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 130 (1492 test functions)
+## pytest modules: 130 (1494 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -261,7 +261,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/analytic/test_lines.py` | 20 | M2.3 Stage B: spectral line measurement (dsp_lab.analysis.lines) against independent computations. |
 | `tests/analytic/test_m2_3_cs8_lab_regression_r17.py` | 1 | CS-8 lab-regression comparator (scripts/m2_3/cs8_lab_regression.py; M2.3 final acceptance package, R4-M23). |
 | `tests/analytic/test_m2_4_binding_harness.py` | 14 | M2.4 binding harness (scripts/m2_4/binding_evaluation.py): refusals, records and determinism. |
-| `tests/analytic/test_m2_4_e_t2_d1.py` | 8 | E-T2 deviation D-1 remediation (docs/M2_4_E_T2_D1_ROOT_REPLACEMENT.md; round 16 CP2 reviewer direction R-D1). |
+| `tests/analytic/test_m2_4_e_t2_d1.py` | 9 | E-T2 deviation D-1 remediation (docs/M2_4_E_T2_D1_ROOT_REPLACEMENT.md; round 16 CP2 reviewer direction R-D1). |
 | `tests/analytic/test_m2_4_e_t2_final_r15.py` | 6 | M2.4 E-T2 round-15 final comparison (scripts/m2_4/e_t2_final_r15.py): the facts it rests on. IDs M24-ET2-R15-01..06. |
 | `tests/analytic/test_m2_4_e_t2_isolation.py` | 3 | E-T2 isolation in a dedicated pinned checkout (F-V1-1 option B, V1.0 RC1 final direction s2). |
 | `tests/analytic/test_m2_4_e_t2_p2.py` | 10 | E-T2 package P2 script (scripts/m2_4/e_t2_p2.py; docs/M2_4_E_T2_PREREGISTRATION_P2.md; reviewer decision C9). |
@@ -343,7 +343,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/integration/test_m2_3_claim_scope_census_r13.py` | 5 | Read-only review helper scripts/review/m2_3_claim_scope_census_r13.py (round 13): its counting rules on real |
 | `tests/integration/test_m2_3_claim_scope_cs_r16.py` | 11 | M2.3 spectral claim scope on the opt-in measurement revision: requirements CS-1 to CS-7 (reviewer decision C8, round 16; |
 | `tests/integration/test_m2_3_conditional_claim_census.py` | 6 | Read-only review helper scripts/review/m2_3_conditional_claim_census.py (round 12): its counting rules, on one real |
-| `tests/integration/test_m2_5_cpu_ceiling.py` | 14 | M2.5 CPU resource ceiling (docs/M2_5_CPU_RESOURCE_CEILING_R17.md s6; V1.0 direction s5): CRL-T1..T8 and CRL-S1..S4. |
+| `tests/integration/test_m2_5_cpu_ceiling.py` | 15 | M2.5 CPU resource ceiling (docs/M2_5_CPU_RESOURCE_CEILING_R17.md s6; V1.0 direction s5): CRL-T1..T8 and CRL-S1..S4. |
 | `tests/integration/test_m2_5_scaling_safeguards.py` | 9 | M2.5 scaling package safeguards (round 16 CP2 direction s5, R-I9; docs/M2_5_SCALING_PACKAGE_R16.md): SCL-01..05. |
 | `tests/integration/test_measurement_gate.py` | 9 | Enforceable limitation handling at the orchestration layer (review document 13 section 6). |
 | `tests/integration/test_product_validation_interface_v1.py` | 8 | Shared product validation interface tg.product-validation/1 (V1.0 direction s6): INT-PVI-01..07. |
