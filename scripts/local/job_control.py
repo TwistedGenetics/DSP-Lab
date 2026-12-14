@@ -17,7 +17,12 @@ can start anything:
                        process of the job ends
   race-free start      the workload is started through a trampoline (`python -I -c`) that waits on its standard input
                        before running anything; the launcher assigns the trampoline to the job, checks IsProcessInJob,
-                       and only then writes the release line. No grandchild can exist before the job does
+                       and only then writes the release line. No grandchild can exist before the job does.
+                       F-V1-7 (RC2 review): a venv's python.exe is a redirector that starts the base interpreter as
+                       a child at once, possibly before the assignment, so that child (which runs the workload) could
+                       stay outside the job. The trampoline therefore runs on the base interpreter, and after the
+                       release line it opens the job by its unique name and checks its OWN membership
+                       (IsProcessInJob); not in the job, or not verifiable: exit 2, nothing run (fail closed)
   cancellation         CTRL_BREAK to the workload's process group, a grace period, then TerminateJobObject
   accounting           user and kernel CPU time, processes, peak job memory, limit notifications (completion port)
 
@@ -38,6 +43,7 @@ import re
 import subprocess
 import sys
 import time
+import uuid
 from dataclasses import asdict, dataclass
 from typing import Any
 
@@ -47,7 +53,8 @@ DEFAULT_PROFILE = "SAFE-50"
 BENCH = "BENCH-LP"
 NOT_ENFORCEABLE = "not enforceable on this platform"
 RELEASE_LINE = b"GO\n"
-REFUSED_BY_TRAMPOLINE = 2          # the trampoline never ran the command (no release line)
+REFUSED_BY_TRAMPOLINE = 2          # the trampoline never ran the command (no release line, or not in its job)
+ERROR_ALREADY_EXISTS = 183
 
 # Portable fixed-width types (ctypes.wintypes.DWORD is 8 bytes on LP64 POSIX; these match Windows x64 everywhere, so
 # the structure layouts can be checked on any 64-bit platform).
@@ -155,16 +162,44 @@ TRAMPOLINE = (
     "        signal.signal(getattr(signal, _n), signal.SIG_IGN)\n"
     "if sys.stdin.readline() != 'GO\\n':\n"
     "    sys.exit(2)\n"
+    "if len(sys.argv) > 2:\n"
+    "    if sys.platform != 'win32':\n"
+    "        sys.stderr.write('REFUSED: job membership cannot be verified on this platform\\n'); sys.exit(2)\n"
+    "    import ctypes\n"
+    "    k = ctypes.WinDLL('kernel32', use_last_error=True)\n"
+    "    k.OpenJobObjectW.restype, k.OpenJobObjectW.argtypes = ctypes.c_void_p, [ctypes.c_uint32, ctypes.c_int32, "
+    "ctypes.c_wchar_p]\n"
+    "    k.IsProcessInJob.restype = ctypes.c_int32\n"
+    "    k.IsProcessInJob.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.POINTER(ctypes.c_int32)]\n"
+    "    k.CloseHandle.argtypes = [ctypes.c_void_p]\n"
+    "    h, r = k.OpenJobObjectW(0x0004, 0, sys.argv[2]), ctypes.c_int32(0)\n"
+    "    ok = bool(h) and bool(k.IsProcessInJob(ctypes.c_void_p(-1), h, ctypes.byref(r))) and bool(r.value)\n"
+    "    if h:\n"
+    "        k.CloseHandle(h)\n"
+    "    if not ok:\n"
+    "        sys.stderr.write('REFUSED: the trampoline is not in its job\\n'); sys.exit(2)\n"
     "rc = subprocess.call(json.loads(sys.argv[1]), stdin=subprocess.DEVNULL)\n"
     "sys.exit(rc if rc >= 0 else 128 - rc)\n")
 
 
-def trampoline_argv(cmd: list[str], python: str | None = None) -> list[str]:
+def trampoline_python() -> str:
+    """The interpreter for the trampoline. In a Windows venv, ``sys.executable`` is a redirector that starts the base
+    interpreter as a child immediately (F-V1-7), so the base interpreter is used, as multiprocessing does; it runs only
+    the standard library with -I. Elsewhere, ``sys.executable``."""
+    base = getattr(sys, "_base_executable", None)
+    if WINDOWS and base and os.path.isfile(base) and os.path.normcase(base) != os.path.normcase(sys.executable):
+        return base
+    return sys.executable
+
+
+def trampoline_argv(cmd: list[str], python: str | None = None, job_name: str | None = None) -> list[str]:
     """The trampoline: an isolated interpreter that ignores Ctrl+C / Ctrl+Break itself (so it can report the
     workload's exit code), waits for exactly the release line on its standard input, then runs ``cmd`` (standard
     input closed) and exits with its code. End of input without the release line (the launcher refused or died):
-    exit 2, nothing run."""
-    return [python or sys.executable, "-I", "-c", TRAMPOLINE, json.dumps(list(cmd))]
+    exit 2, nothing run. With ``job_name`` it first verifies that it is itself in that job (Windows; elsewhere a job
+    name is refused): exit 2, nothing run, when it is not or cannot tell."""
+    return [python or trampoline_python(), "-I", "-c", TRAMPOLINE, json.dumps(list(cmd)),
+            *([job_name] if job_name else [])]
 
 
 # ------------------------------------------------------------------ Windows job object
@@ -202,9 +237,16 @@ class Job:
         if not WINDOWS:
             raise JobError(f"job objects: {NOT_ENFORCEABLE}")
         self.limits, self.k = limits, _k32()
-        self.handle = self.k.CreateJobObjectW(None, None)               # not inheritable: no child can keep it open
+        # Unique session-local name, so the trampoline can verify its own membership (F-V1-7); not inheritable, so no
+        # child keeps the job open. A name that already exists is refused (never join a job somebody else made).
+        self.name = f"Local\\dsplab-job-{os.getpid()}-{uuid.uuid4().hex}"
+        ctypes.set_last_error(0)                                          # type: ignore[attr-defined]
+        self.handle = self.k.CreateJobObjectW(None, self.name)
         if not self.handle:
             raise _fail("CreateJobObjectW")
+        if ctypes.get_last_error() == ERROR_ALREADY_EXISTS:              # type: ignore[attr-defined]
+            self.k.CloseHandle(self.handle)
+            raise JobError(f"CreateJobObjectW: {self.name} already exists")
         self.port, self.msg_counts, self.active, self.peak_active = None, {}, 0, 0
         try:
             self._limit(limits)
@@ -325,7 +367,8 @@ def launch_in_job(cmd: list[str], limits: Limits, **popen_kw: Any) -> tuple[subp
     job = Job(limits)
     flags = popen_kw.pop("creationflags", 0) | CREATE_NEW_PROCESS_GROUP | BELOW_NORMAL_PRIORITY_CLASS
     try:
-        p = subprocess.Popen(trampoline_argv(cmd), stdin=subprocess.PIPE, creationflags=flags, **popen_kw)
+        p = subprocess.Popen(trampoline_argv(cmd, job_name=job.name), stdin=subprocess.PIPE, creationflags=flags,
+                             **popen_kw)
     except BaseException:
         job.close()
         raise

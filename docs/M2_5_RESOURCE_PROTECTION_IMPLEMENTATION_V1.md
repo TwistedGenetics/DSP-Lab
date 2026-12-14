@@ -14,7 +14,8 @@ service or install was added. The 11.6-hour evaluation stays deferred (P5c).
 | Configurable memory ceiling | job memory limit = `--max-memory-gb` (guard: the memory budget); the sampled limit stays the early stop; a refused allocation is a `MEMORY_LIMIT` abort (exit 3) | Windows (POSIX: sampled limit, unchanged) |
 | Process-tree containment | every descendant in the job; `BREAKAWAY_OK` / `SILENT_BREAKAWAY_OK` never set; `IsProcessInJob` verified before release | Windows (POSIX: process group, unchanged) |
 | Kill-on-close | `KILL_ON_JOB_CLOSE`; the job handle is not inheritable, so only the launcher holds it | Windows |
-| Race-free workload attachment | trampoline `python -I -c` that runs nothing until exactly `GO\n` arrives on its standard input; assign, verify, then release; end of input → exit 2, nothing run | protocol on every platform (CRL-S2); attachment Windows |
+| Race-free workload attachment | trampoline `python -I -c` that runs nothing until exactly `GO\n` arrives on its standard input; assign, verify, then release; end of input → exit 2, nothing run | protocol on every platform (CRL-S2); attachment Windows 
+| F-V1-7 (RC2 review, inferred from the code and CPython's documented venv behaviour; not reproduced, no Windows here) | a Windows venv's `python.exe` is a redirector that starts the base interpreter as a child at once, possibly before the assignment, so the interpreter that runs the workload could stay outside the job while `IsProcessInJob` on the redirector passes. Fixed: the trampoline runs on `sys._base_executable` in a Windows venv (as `multiprocessing` does), the job has a unique session-local name (an existing name is refused), and after the release line the trampoline checks its **own** membership of that job and exits 2, nothing run, when it is not in it or cannot tell (fail closed) | CRL-S5 (Linux PASS: fail-closed branch, argument, interpreter choice); CRL-T9 Windows NOT RUN |
 | Reliable cancellation | CTRL_BREAK to the workload's process group, grace period, `TerminateJobObject` | Windows (POSIX: SIGTERM, then SIGKILL to the group, unchanged) |
 | Reliable child-process cleanup | after every run: job `ActiveProcesses` must be 0, else terminated and counted as a leftover (a failure in the scaling package) | Windows |
 | Low-priority scheduling | job priority class `BELOW_NORMAL` for every process | Windows (POSIX: niceness 10, macOS utility QoS, unchanged) |
@@ -44,6 +45,8 @@ Files: `scripts/local/job_control.py` (new, standard library only), `scripts/loc
 | CRL-T7 | cap 0, 101, malformed → exit 2, nothing created; rate control unavailable → preflight `resource_ceiling` fails | PASS | at the next binding run |
 | CRL-T8 | POSIX: SAFE-n refused with "not enforceable"; guard `run --profile SAFE-50` exit 78, nothing started; BENCH-LP control runs | PASS | macOS at the next binding run |
 | LAB-MPM-015 | restart → refused (77), request queued; identity unavailable → permit and permission refused; pre-G-1 state refused; fresh permit restores | PASS | at the next binding run |
+| CRL-S5 | F-V1-7: a trampoline told to check a job refuses (exit 2, nothing run) when it cannot verify membership; job name passed; base interpreter in a Windows venv | PASS | — |
+| CRL-T9 | F-V1-7: a trampoline outside its named job exits 2, nothing run; control through `launch_in_job` runs | NOT RUN | Windows: NOT RUN (D6) |
 | LAB-MPM-015b | the real boot identity is readable, named and stable; `permit` then `status` valid in this boot | PASS (Linux) | at the next binding run |
 
 Regression: LAB-MPM-001..014 (16 tests) and SCL-01..06 (7) pass on Linux after the change. Their Windows paths now go

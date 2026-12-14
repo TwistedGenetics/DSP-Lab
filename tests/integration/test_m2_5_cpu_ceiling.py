@@ -129,6 +129,52 @@ def test_crl_s2_trampoline_runs_nothing_before_the_release_line(tmp_path):
     assert p3.wait(timeout=60) == JC.REFUSED_BY_TRAMPOLINE and not m3.exists()
 
 
+def test_crl_s5_the_trampoline_verifies_its_own_job_and_avoids_the_venv_redirector(tmp_path, monkeypatch):
+    """CRL-S5 (F-V1-7, RC2 review of the race-free attachment). PASS iff (a) a trampoline given a job name runs
+    nothing after the release line when it cannot verify that it is in that job (here: not Windows): exit 2, the
+    command never ran; (b) the job name is passed as the trampoline's last argument; (c) in a Windows venv the
+    trampoline runs on the base interpreter (sys._base_executable), never on the venv's redirector python.exe, which
+    starts the real interpreter as a child possibly before the job assignment; outside a venv, or off Windows,
+    sys.executable."""
+    marker = tmp_path / "ran"
+    code = f"open(r'{marker}', 'w').close()"
+    argv = JC.trampoline_argv([sys.executable, "-c", code], job_name="Local\\dsplab-job-test")
+    assert argv[-1] == "Local\\dsplab-job-test" and argv[-2] == json.dumps([sys.executable, "-c", code])
+    if not WINDOWS:
+        p = subprocess.Popen(argv, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+        _, err = p.communicate(JC.RELEASE_LINE, timeout=60)
+        assert p.returncode == JC.REFUSED_BY_TRAMPOLINE and not marker.exists() and b"REFUSED" in err
+    base = tmp_path / "base-python.exe"
+    base.write_bytes(b"")
+    monkeypatch.setattr(sys, "_base_executable", str(base), raising=False)
+    monkeypatch.setattr(JC, "WINDOWS", True)
+    assert JC.trampoline_python() == str(base) and JC.trampoline_argv(["x"])[0] == str(base)
+    monkeypatch.setattr(sys, "_base_executable", sys.executable, raising=False)
+    assert JC.trampoline_python() == sys.executable
+    monkeypatch.setattr(sys, "_base_executable", str(base), raising=False)
+    monkeypatch.setattr(JC, "WINDOWS", False)
+    assert JC.trampoline_python() == sys.executable
+
+
+@windows_only
+def test_crl_t9_a_trampoline_outside_its_job_runs_nothing(tmp_path):
+    """CRL-T9 (F-V1-7). A trampoline started outside the job it is told to check (the situation a venv redirector
+    can create) is released: PASS iff it exits 2 and the command never ran. Positive control: the same command
+    through launch_in_job runs (exit 0, marker written)."""
+    marker = tmp_path / "ran"
+    code = f"open(r'{marker}', 'w').close()"
+    with JC.Job(JC.Limits()) as job:
+        p = subprocess.Popen(JC.trampoline_argv([sys.executable, "-c", code], job_name=job.name),
+                             stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+        _, err = p.communicate(JC.RELEASE_LINE, timeout=60)
+    assert p.returncode == JC.REFUSED_BY_TRAMPOLINE and not marker.exists() and b"not in its job" in err
+    p, job = JC.launch_in_job([sys.executable, "-c", code], JC.Limits())
+    try:
+        assert p.wait(timeout=60) == 0 and marker.exists()
+    finally:
+        job.close()
+
+
 def test_crl_s3_the_three_cpu_quantities_are_kept_apart():
     """CRL-S3 (design s2). 8 CPU-seconds in 10 s on 16 logical processors with 4 workers: system-relative 5 %,
     worker-relative 20 %; a 25 % cap is not bound; 4 CPU-seconds a second on 16 is 25 %, bound by a 25 % cap
