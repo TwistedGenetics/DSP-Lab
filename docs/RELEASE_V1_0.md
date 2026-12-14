@@ -8,10 +8,10 @@ implementation evidence · independent engineering verification · owner authori
 |---|---|
 | Owner decisions | OWNER-032 (14 Dec 2026): **V1 approved**, **D6 approved** (one run, at the final 1.0.0 source commit), **V2 withheld** |
 | Package version | **`1.0.0`** everywhere (`pyproject.toml`, `__version__`, both commands, file names, manifest; REL-05) |
-| Intended final source commit | **not yet fixed**: the code at `71c9075` plus whatever the reviewer's pre-validation conditions require (s5). Its message will carry `[evidence]`, so its push is the one D6 run |
+| Final 1.0.0 source commit | the branch head when D6 is dispatched (code unchanged since `71c9075`; the commit adds only the reviewer's direction, this preflight and records); named in s5 once fixed |
 | Distribution | `.venv/bin/python scripts/release/build_release.py --label 1.0.0 --out dist/1.0.0` from a clean checkout of the source commit (REL-01: byte-identical on rebuild); internal use only (OWNER-014) |
 | Install | `docs/INSTALL_V1.md` (verify `SHA256SUMS.txt`, then `install.sh` / `install.ps1` into a new prefix) |
-| Acceptance entries | `RELEASE_V1_RC2_ACCEPTANCE_ENTRIES.md` A1–A8 (unchanged since RC2; the reviewer's answer is not in the repository, s5) |
+| Acceptance entries | `RELEASE_V1_RC2_ACCEPTANCE_ENTRIES.md` A1–A8; reviewer direction of 14 Dec 2026 (`docs/tasks/V1_0_D6_RELEASE_VALIDATION_DIRECTION.md`, approvals register row 24): conditional recommendations, s7 |
 | Checklist | `RELEASE_V1_ACCEPTANCE_CHECKLIST.md` (the fixed 27 rows, at 1.0.0 pre-validation) |
 | Records | `results/v1.0/` (pre-validation records in `prevalidation/`) |
 
@@ -63,27 +63,48 @@ E-T2-frozen files are unchanged (except the permitted version line). No heritage
 The final bundle is built at the final source commit, after the reviewer's conditions (s5), and its `SHA256SUMS.txt`
 goes here and into V2. The pre-validation bundle at `bb1e832` (superseded) is in `prevalidation/bundle_bb1e832/`.
 
-## 5. The consolidated run (D6): prepared, not started
+## 5. Reviewer direction, A8 preflight and the consolidated run (D6)
 
-**Why not started.** D6 runs "once the outstanding pre-validation engineering conditions have been satisfied"
-(OWNER-032), and the RC1 final direction s8 requires the workflow review (entry A8) before D6. The reviewer's answer to
-RC2 — the brief "V1.0 Final Validation and Release Completion" (14 Dec 2026, reviewed head `e7ca824`) — holds both,
-but it is not in the repository. Running D6 without it could spend the single authorised run on a source the reviewer
-then asks to change. **Needed: that brief, pasted.**
+The reviewer's direction (14 Dec 2026, reviewed head `5b308b8`) is archived verbatim
+(`docs/tasks/V1_0_D6_RELEASE_VALIDATION_DIRECTION.md`; `governance/reviews/2026-12-14_26_…`, SHA-256 `a624c77c…`).
+It asks for a focused preflight against the actual implementation and workflow before D6.
 
-**When it is in hand:** apply its conditions; full local regression and the CRLF suite on the committed head; commit
-the final source with `[evidence]` in its message; push (that push is the one binding run: three platforms,
-`fail-fast: false`, full regression including CRL-T1..T6 and T9 on Windows, LAB-MPM, SCL, INT-PVI, REL, ET2-ISO; the
-198 cases; strict F-M2.2-C1; configuration integrity and equivalence; locks; licences; release bundle and 23-command
-clean-install smoke per platform; product interface; cross-platform comparison LAB-M1-013; evidence commit); no other
-push to the branch until it ends; build the bundle locally at the same commit and compare checksums with the Linux leg.
-On a platform failure: keep the evidence, find and reproduce the cause, fix it with a regression test, run the focused
-validation, and repeat the binding run only if the corrected source requires it. No criterion is relaxed.
+### 5.1 Preflight against `.github/workflows/m1-ci.yml` (read at this commit; nothing changed)
+
+| Condition | Finding | Label |
+|---|---|---|
+| A8: required failures reach the final result | Regression, lab, configuration and lock failures fail `run_m1_checks.sh`/`.ps1` (each exit code checked; pwsh keeps python's `$LASTEXITCODE` through `Tee-Object`), so the leg fails. The release smoke is `continue-on-error` so the leg's other checks still run, and the last step fails the leg when its `outcome` is `failure` (W-2); `shell: bash` runs with `-eo pipefail`, so a builder failure inside `\| tee` fails the smoke step. Test inventory runs `always()` on Linux. The comparison job runs `always()` on binding runs and fails on disagreement or incompatible evidence. A failed job makes the workflow fail even though the evidence job succeeds | verified (workflow text) |
+| A8: evidence retained | Each leg uploads `results/m1/<tag>/` with `always()` (90 days), including `release-smoke/` (build output, `RELEASE_MANIFEST.json`, `SHA256SUMS.txt`, `smoke.json`); the evidence job (`always()`, manual run with `commit_evidence`) commits every leg and the comparison to `ci-evidence/run-<id>-<sha>/` with a hashed manifest and the matrix result in the message. **The bundle files themselves are not retained**, only their manifest and checksums | verified (workflow text) |
+| A8: exact release source | A manual run checks out `github.sha`, the branch head at dispatch; each leg's builder exports `HEAD` with `git archive` and records it as `source_commit`; `ci-run.json` records `GITHUB_SHA`; the comparison requires one commit. The run's head SHA is checked against the intended commit right after dispatch, and nothing is pushed to the branch until the run ends | verified (workflow text); run check at dispatch |
+| One trigger | D6 is the manual run (`gh workflow run m1-ci.yml --ref development/m2-advanced -f commit_evidence=true`). The final source commit changes only `docs/`, `*.md` and `results/`, so its push starts no run (`paths-ignore`), and no `[evidence]` push is made | verified |
+| Duration | latest binding run 48675690850: Linux 33.5 min, Windows 27.5 min, macOS 17.6 min; job limit 60 min; the suite grew by 43 tests and the smoke adds a few minutes | inferred (no timeout expected) |
+| A3: CRL-T1..T6, T9 run on Windows | `windows_only` tests; CRL-T3 skips as "negative control inconclusive" if the runner's own job forbids breakaway. A SKIP is not a PASS: row 16 then stays open for the reviewer | verified (test text); outcome at D6 |
+| F-V1-10 on LF and CRLF | ET2-ISO-01..03 pass on both checkouts at `71c9075`; the mutation check shows that on CRLF the old control removed nothing and was not refused, while the corrected control removes the line and is refused on both | verified (`prevalidation/f_v1_10_*`) |
+| REL-06 mandatory | an ordinary test in the suite on every platform; no skip marker | verified |
+
+### 5.2 Release identity across build machines (limitation LIM-129, declared before D6)
+
+`git archive` applies the checkout's line-ending conversion (checked here with `core.autocrlf=true`), and the
+Windows runner checks out with CRLF, so the Windows leg builds and installs a CRLF variant of the same commit. The
+manifest records the build machine (platform string, Python patch), so `SHA256SUMS.txt` differs between machines by
+design, and the deflate output of the source archive and the wheel depends on the zlib implementation (this workspace:
+zlib-ng 1.3.1; GitHub runners: their own build). Byte identity between this workspace's bundle and the CI legs is
+therefore not assumed. The correspondence check after D6 is: every leg's manifest names the final source commit and
+version `1.0.0`; the uncompressed payload files are compared by hash; and the distribution built here is shown to
+contain exactly the commit (decompressed source archive = `git archive` of the commit; every wheel file = the
+committed source or its RECORD entry).
+
+### 5.3 The run
+
+Fix the final source commit; full local regression and the CRLF suite on it; build the bundle here twice (REL-01);
+push (no run starts); dispatch the one manual run; check its head SHA; wait; record every leg independently, keep
+failed evidence, compare; then fill s3–s8 and the checklist. On a platform failure: keep the evidence, find and
+reproduce the cause, fix it with a regression test, run the focused validation; a second binding run needs the owner
+(outside OWNER-032). No criterion is relaxed.
 
 **Cost.** Estimated gross $0.60–$1.00 (CI_BUDGET rates, not billing). December so far, estimated gross from job
 timings: **≈ $42.33** over 73 runs (`results/v1.0/ci_usage_2026-12-14.json`; not billing, plan allowance not
-subtracted). That is more than half the $72–78 planning figure before mid-month, so CI_BUDGET s4.5 applies: no
-discretionary runs; only D6, which the owner authorised.
+subtracted), more than half the $72–78 planning figure before mid-month: no discretionary runs, only D6.
 
 ## 6. Cross-platform results
 
@@ -91,13 +112,17 @@ discretionary runs; only D6, which the owner authorised.
 
 ## 7. Engineering acceptance evidence
 
-Entries A1–A8 (`RELEASE_V1_RC2_ACCEPTANCE_ENTRIES.md`) stand as submitted at RC2. The reviewer's decisions on A1–A4,
-A8, the M24-ET2D1-06 scope change, F-V1-5 and the E-T2 freeze verification are in the missing brief; none is recorded
-here as accepted. F-V1-9 and F-V1-10 are new for the reviewer.
+Reviewer direction of 14 Dec 2026 (conditional recommendations, not independently executed tests or source-level
+verification, and not final acceptance): A1 M2.3 bounded opt-in supported; A2 M2.4 increments 1–2 supported within
+the deterministic scope; A3 supported in principle, Windows acceptance needs CRL-T1–T6 and T9 on Windows; A4
+supported within scope; A5 dedicated E-T2 checkout and M24-ET2D1-06 supported; A6 awaits D6; A7 architecture
+supported, final acceptance needs clean install and 23 smoke tests on every platform; A8 supported, preflight in
+s5.1. F-V1-9 and F-V1-10 corrections supported; F-V1-5 deferred to V1.1; the E-T2 freeze verification is not a V1.0
+blocker. Final engineering acceptance follows the D6 evidence (direction step 9).
 
 ## 8. Unresolved release blockers
 
-1. The reviewer's RC2 brief (s5): pre-validation conditions, A8 before D6, decisions A1–A4.
+1. Preflight done (s5.1); LIM-129 declared (s5.2).
 2. D6 evidence on all three platforms (checklist rows 02–04, 09, 10, 12–14, 16).
 3. The final source commit and the bundle built at it (row 18 at 1.0.0).
 4. Independent engineering acceptance of the D6 evidence (rows 01d–01f, 01h).

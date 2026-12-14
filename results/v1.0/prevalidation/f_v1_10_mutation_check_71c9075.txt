@@ -1,0 +1,2 @@
+checkout=LF old_form_line_removed=True old_form_refused=True corrected_form_line_removed=True corrected_form_refused=True
+checkout=CRLF old_form_line_removed=False old_form_refused=False corrected_form_line_removed=True corrected_form_refused=True
