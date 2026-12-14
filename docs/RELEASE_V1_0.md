@@ -8,7 +8,7 @@ implementation evidence · independent engineering verification · owner authori
 |---|---|
 | Owner decisions | OWNER-032 (14 Dec 2026): **V1 approved**, **D6 approved** (one run, at the final 1.0.0 source commit), **V2 withheld** |
 | Package version | **`1.0.0`** everywhere (`pyproject.toml`, `__version__`, both commands, file names, manifest; REL-05) |
-| Final 1.0.0 source commit | **not final**: D6b at `6427cb1` passed except REL-07 on Windows (F-V1-15, s6B); the fix is the candidate for D6c |
+| Final 1.0.0 source commit | the branch head at the D6c dispatch (code = `dcbd114`; OWNER-034); D6 (`495c7c9`) and D6b (`6427cb1`) kept as failed evidence |
 | Distribution | `.venv/bin/python scripts/release/build_release.py --label 1.0.0 --out dist/1.0.0` from a clean checkout of the source commit (REL-01: byte-identical on rebuild); internal use only (OWNER-014) |
 | Install | `docs/INSTALL_V1.md` (verify `SHA256SUMS.txt`, then `install.sh` / `install.ps1` into a new prefix) |
 | Acceptance entries | `RELEASE_V1_RC2_ACCEPTANCE_ENTRIES.md` A1–A8; reviewer direction of 14 Dec 2026 (`docs/tasks/V1_0_D6_RELEASE_VALIDATION_DIRECTION.md`, approvals register row 24): conditional recommendations, s7 |
