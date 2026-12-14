@@ -77,4 +77,10 @@ The permanent engineering rules are in AGENTS.md (11 lines). Always follow them.
   skipped in CI.
 - Push a freeze's code commit and its record together before any `git pull --rebase`: a rebase rewrites the commit
   hash the freeze record names.
+- Never edit `src/dsp_lab/cli.py` or any other M2.2 baseline gate-enforcement file (LAB-BL22R2-005): add a new
+  command as its own entry point. Before editing anything under `src/`, check it against the E-T2 freeze record and
+  the baseline manifests (F-V1-4).
+- Run the full local regression on the committed head before every push that changes code, not only before binding
+  runs: freeze, baseline and inventory guards fail only there.
+- Anything that can only be checked on another platform is reported NOT RUN until it has run there, never as passed.
 - Keep replies short. Show diffs or targeted edits, never whole files.
