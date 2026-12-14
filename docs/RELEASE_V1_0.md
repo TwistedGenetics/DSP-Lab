@@ -8,7 +8,7 @@ implementation evidence · independent engineering verification · owner authori
 |---|---|
 | Owner decisions | OWNER-032 (14 Dec 2026): **V1 approved**, **D6 approved** (one run, at the final 1.0.0 source commit), **V2 withheld** |
 | Package version | **`1.0.0`** everywhere (`pyproject.toml`, `__version__`, both commands, file names, manifest; REL-05) |
-| Final 1.0.0 source commit | the branch head at the D6b dispatch (s6A); D6 ran at `495c7c9` and failed on Linux and Windows (s6) |
+| Final 1.0.0 source commit | **not final**: D6b at `6427cb1` passed except REL-07 on Windows (F-V1-15, s6B); the fix is the candidate for D6c |
 | Distribution | `.venv/bin/python scripts/release/build_release.py --label 1.0.0 --out dist/1.0.0` from a clean checkout of the source commit (REL-01: byte-identical on rebuild); internal use only (OWNER-014) |
 | Install | `docs/INSTALL_V1.md` (verify `SHA256SUMS.txt`, then `install.sh` / `install.ps1` into a new prefix) |
 | Acceptance entries | `RELEASE_V1_RC2_ACCEPTANCE_ENTRIES.md` A1–A8; reviewer direction of 14 Dec 2026 (`docs/tasks/V1_0_D6_RELEASE_VALIDATION_DIRECTION.md`, approvals register row 24): conditional recommendations, s7 |
@@ -181,6 +181,50 @@ estimated gross (OWNER-033). D6's failed evidence stays as committed (`0be8835`,
 
 After D6b: every platform recorded independently; the payload records compared pairwise and with this workspace's
 bundle (Linux and macOS expected identical; Windows expected P1/P2 only); the checklist and s3–s9 from the evidence.
+
+## 6B. D6b results: run 49306526011 at `6427cb1` — Linux and macOS PASS; Windows 1 test failed (F-V1-15, in REL-07 itself)
+
+One manual binding run (OWNER-033), dispatched 14:15 UTC at the branch head `6427cb18…` (run head SHA checked; every
+leg's `ci-run.json` and bundle manifest name it; the code push carried a `[skip ci]` tip, so no other run started).
+Evidence: `ci-evidence/run-49306526011-6427cb1…/` (evidence commit `57a006b`); summary
+`results/v1.0/d6b_6427cb1/d6b_run_49306526011_summary.json`.
+
+| Check | Linux x64 | macOS ARM64 | Windows x64 |
+|---|---|---|---|
+| Full regression | **3267 passed**, 41 skipped, 1 xfailed, **0 failed** | **3267 passed**, 41 skipped, 1 xfailed, **0 failed** | 3269 passed, 37 skipped, 1 xfailed, **1 failed** (REL-07, F-V1-15) |
+| 198 lab cases | 198/198 PASS | 198/198 PASS | 198/198 PASS |
+| Strict F-M2.2-C1 | 1 xfailed | 1 xfailed | 1 xfailed |
+| `config verify`, locks, licences | exit 0, 0, 0 | exit 0, 0, 0 | exit 0, 0, 0 |
+| Configuration equivalence (pre-config 264 checks; 1.0.0 906; 5.0.0 1503) and M2.1 baseline regression (884) | all identical | all identical | all identical (ran after the failed checks step: W-3 works) |
+| Bundle + clean install + 23 commands | 23/23 PASS | 23/23 PASS | 23/23 PASS |
+| Test inventory | PASS | — | — |
+| **Windows Job Object containment** | — | — | **CRL-T1, T2, T3, T3b, T4, T5, T6, T9 PASS**: hard CPU cap binds (T1) and does not bind at 100 % (T2); breakaway refused by our job (T3); through the venv redirector the stand-in, its parent, the grandchild and the granted breakaway are all in our specific job and none survives its termination and close (T3b); launcher killed ends the whole job (T4); CTRL_BREAK cancellation through the guard (T5); job memory limit (T6); trampoline outside its job runs nothing (T9). SCL-01..06, SCL-08, LAB-MPM-015/015b PASS; SCL-07 and LAB-MPM-016 are POSIX-signal tests (their Windows path is SCL-05 and LAB-MPM-014, both PASS) |
+
+**Cross-platform comparison:** compatible, agreement within platform tolerance (1901 checks, 1320 bitwise identical,
+all case verdicts equal). **Payload correspondence (LIM-129, `payload_comparison/`): PASS for every pair**: Linux =
+macOS = this workspace, file for file (3534 source files, 99 wheel members, 6 copied files identical); Windows differs
+only by permitted classes: P1 in 2632 source files, 95 wheel members and the 6 copied files (CRLF vs LF, text), P2 in
+the wheel RECORD; 902 source files and 3 wheel members byte-identical. Linux and macOS built byte-identical compressed
+files too (source archive `5c9e6a85…`, wheel `a2ec4f56…`). Estimated gross for the run ≈ $1.98 (Linux 39 min, macOS
+21 min, Windows 44 min); December ≈ $46.49 over 76 runs (estimates, not billing).
+
+| ID | Finding | Label | Correction |
+|---|---|---|---|
+| F-V1-15 | REL-07 (added for LIM-129 before D6b) asserted the LF form of `pyproject.toml` inside the bundle's source archive; on Windows `git archive` writes the CRLF form, so the assertion failed before the test's comparisons ran. The payload record and comparison themselves worked on Windows (above). A test defect, not a product or distribution defect | **verified, reproduced here** (every git call with `core.autocrlf=true`: REL-07 fails, REL-01..06 pass) | the content is checked in its LF form, exactly, and the P1 control uses the other form; REL-01..07 pass with and without the conversion (`f_v1_15_*`) |
+
+Preflight lesson: the CRLF suite converted the checkout but not `git archive`; the local Windows emulation now also
+sets `core.autocrlf=true` for every git call (run before any further binding run).
+
+Preflight for D6c at `dcbd114` (the F-V1-15 commit; Linux x64, this workspace, not binding): full regression **3267 passed,
+41 skipped, 1 xfailed, 0 failed**; validate-lab 198/198, all 1160 measurements identical to RC2; config, locks,
+licences exit 0; CRLF checkout **with `core.autocrlf=true` for every git call** 3267 passed, 41 skipped, 1 xfailed,
+0 failed; test inventory current (`results/v1.0/d6c_preflight_dcbd114/`).
+
+**What it means.** Everything required passed on all three platforms except REL-07 on Windows, a test-only defect now
+fixed. The fix changes the source (one test file), so the exact final distribution has not yet had a clean binding run.
+OWNER-033 authorised one run. To validate the exact final source and distribution as required, one more run (**D6c**,
+≈ $2.00) is needed; alternatively the reviewer could accept D6b's evidence for the unchanged package and the local
+reproduction for the test, which would not meet the owner's "exact final source" condition.
 
 ## 7. Engineering acceptance evidence
 

@@ -292,3 +292,16 @@ distribution has to be validated again at the corrected commit. OWNER-032 author
 
 Still withheld: V2 (after D6b and the reviewer's final acceptance). Technical choices (F-V1-11..14, LIM-129, W-3) are
 the reviewer's, not yours.
+
+## After D6b (14 December 2026): one more binding run (D6c)
+
+D6b (run 49306526011, `6427cb1`) passed on Linux and macOS, and on Windows passed everything except one test: REL-07,
+added for the reviewer's payload check, assumed Linux line endings inside a Windows-built archive (F-V1-15, a test
+defect; the Windows package itself checked out). Every Windows Job Object containment test passed. The fix changes one
+test file, so the exact final source has not yet had a clean three-platform run, as OWNER-033 requires.
+
+| # | Your decision | Exactly what it allows |
+|---|---|---|
+| **D6c** | Authorise one more consolidated binding run at the F-V1-15 commit | one manual run on GitHub-hosted runners (Linux x64, macOS ARM64, Windows x64), same checks as D6b; estimated gross ≈ $2.00 (D6 ≈ $1.97, D6b ≈ $1.98; December ≈ $46.49 so far, estimates, not billing); nothing on your machines |
+
+Still withheld: V2 (after D6c and the reviewer's final acceptance).

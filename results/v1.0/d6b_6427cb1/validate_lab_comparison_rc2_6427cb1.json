@@ -1,0 +1,31 @@
+{
+  "before": {
+    "file": "results/v1.0-rc2/validate-lab_linux_x64.json",
+    "commit": "df713f41b25cde5ff7c7511cacc6f1a59ccda61b",
+    "platform": "linux-x86_64",
+    "schema_version": "dsp-lab.report/2"
+  },
+  "after": {
+    "file": "results/v1.0/d6b_6427cb1/validate-lab_linux_x64_6427cb1.json",
+    "commit": "6427cb18d85fe168bd1bfd29bca7af3667debd52",
+    "platform": "linux-x86_64",
+    "schema_version": "dsp-lab.report/2",
+    "measurement_config": {
+      "config_id": "dsp-lab-m2",
+      "version": "4.0.0",
+      "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"
+    }
+  },
+  "checks_before": 1901,
+  "checks_after": 1901,
+  "checks_compared": 1901,
+  "checks_with_changed_tolerance_expected_or_verdict": 0,
+  "missing_in_after": [],
+  "changed": [],
+  "cases_added_in_after": [],
+  "numeric_measurements_compared": 1160,
+  "max_abs_measured_difference": 0.0,
+  "measurements_not_identical": 0,
+  "measurement_differences": [],
+  "require_identical_measurements": true
+}

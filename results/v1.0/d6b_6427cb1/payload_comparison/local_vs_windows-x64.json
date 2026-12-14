@@ -1,0 +1,36 @@
+{
+ "identity": {
+  "label": [
+   "1.0.0",
+   "1.0.0"
+  ],
+  "package_version": [
+   "1.0.0",
+   "1.0.0"
+  ],
+  "source_commit": [
+   "6427cb18d85fe168bd1bfd29bca7af3667debd52",
+   "6427cb18d85fe168bd1bfd29bca7af3667debd52"
+  ]
+ },
+ "wheel_record_consistent": [
+  true,
+  true
+ ],
+ "classes": {
+  "source": {
+   "P1": 2632,
+   "identical": 902
+  },
+  "wheel": {
+   "P1": 95,
+   "P2": 1,
+   "identical": 3
+  },
+  "copied": {
+   "P1": 6
+  }
+ },
+ "failures": [],
+ "verdict": "PASS"
+}
