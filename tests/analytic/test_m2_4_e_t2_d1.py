@@ -236,3 +236,21 @@ def test_m24_et2d1_08_freeze_manifest_covers_the_transitive_closure():
         {"src/dsp_lab/config.py"})
     assert (tracked, env, other) == (["src/dsp_lab/config.py"], [".venv/lib/python3.13/site-packages/numpy/__init__.py"],
                                      ["src/dsp_lab/shadow.py"])
+
+
+def test_m24_et2d1_09_closure_audit_reports_posix_paths():
+    """M24-ET2D1-09 (F-V1-12; D6 run 49271596935, M24-ET2D1-08 on the Windows runner). Quantity: the audit's
+    repository-relative path strings. The freeze record keys are POSIX ("src/dsp_lab/config.py"); on Windows the
+    audit wrote str() of a relative path ("src\\dsp_lab\\config.py"), so every touched file looked unfrozen. PASS iff
+    the static closure and the runtime path normaliser return POSIX strings that are freeze-record keys, here and on
+    every platform (on Windows this test runs with real Windows paths). Known-defect control: str() of the same
+    relative path in Windows form is not a key."""
+    import pathlib
+    A = _audit_module()
+    frozen = set(json.loads((REPO / "results/m2.4/e_t2_d1/freeze_record_f_r16_8.json").read_text(encoding="utf-8"))
+                 ["sources_sha256_lf"])
+    files = A.static_closure()["files"]
+    assert files and all("\\" not in f and pathlib.PurePosixPath(f).as_posix() == f for f in files), files[:5]
+    rel = A._repo_rel(str(REPO / "src" / "dsp_lab" / "config.py"), None)
+    assert rel == "src/dsp_lab/config.py"
+    assert rel in frozen and str(pathlib.PureWindowsPath("src", "dsp_lab", "config.py")) not in frozen

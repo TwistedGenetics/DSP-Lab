@@ -78,7 +78,7 @@ def static_closure() -> dict:
     todo, seen, dynamic = [REPO / SCRIPT], {}, []
     while todo:
         f = todo.pop()
-        rel = str(f.resolve().relative_to(REPO.resolve()))
+        rel = f.resolve().relative_to(REPO.resolve()).as_posix()        # POSIX separators on Windows too (F-V1-12)
         if rel in seen:
             continue
         seen[rel] = []
@@ -114,7 +114,7 @@ def static_closure() -> dict:
                     found.append(mf)
                 found += _package_inits(m)
         for x in found:
-            seen[rel].append(str(x.resolve().relative_to(REPO.resolve())))
+            seen[rel].append(x.resolve().relative_to(REPO.resolve()).as_posix())
             todo.append(x)
     return {"files": sorted(seen), "edges": {k: sorted(set(v)) for k, v in sorted(seen.items())},
             "unresolved_dynamic_imports": dynamic}
@@ -211,7 +211,7 @@ def _repo_rel(path: str, tmp: str | None) -> str | None:
         return None
     if "__pycache__" in rel.parts:                        # compiled cache of a source: count the source
         rel = rel.parent.parent / (rel.name.split(".")[0] + ".py")
-    return str(rel)
+    return rel.as_posix()                                 # POSIX separators on Windows too (F-V1-12)
 
 
 def split_touched(touched, tracked) -> tuple[list[str], list[str], list[str]]:
