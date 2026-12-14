@@ -386,8 +386,9 @@ Linux; s5 checksums), `OPERATIONS_GUIDE_V1.md`, `integration/PRODUCT_INTEGRATION
 
 **Tag:** the annotated tag `v1.0.0` at `a6981814a659b0aa2751b4a7638bb1abea0be2a3` was created after acceptance (tag object
 `e87d9ac365275f05cf0cec9813ba34b5b8470f9d` in the DSP-Lab workspace), but **its push was refused** by this session's git
-proxy (HTTP 403 on `git-receive-pack` for `refs/tags/`; branch pushes work). Not retried and not routed around: the
-owner creates the tag on GitHub. No workflow starts on a tag push (FA-17); no CI was used in this completion.
+proxy (HTTP 403 on `git-receive-pack` for `refs/tags/`; branch pushes work). With the owner's authorisation, one attempt
+through the repository API (`POST /git/tags`) was also refused (HTTP 403: write access to that API path is not permitted
+through this session's proxy); nothing was created on GitHub. The owner creates the tag from his own clone. No workflow starts on a tag push (FA-17); no CI was used in this completion.
 
 **Limitations:** this exact bundle was installed on Linux x64 only; macOS and Windows installed their own builds of the
 same commit (LIM-129); the comparison ran here under CPython 3.13.18 (the legs: 3.13.17).
