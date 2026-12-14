@@ -231,6 +231,30 @@ def test_scl_06_macos_available_memory_from_vm_stat():
         assert (SP._available_memory_bytes() or 0) > 0
 
 
+def test_scl_08_linux_available_memory_is_memavailable_not_free_pages(monkeypatch):
+    """SCL-08 (F-V1-11; D6 run 49271596935, SCL-05 on the Linux runner). Quantity: the preflight's available memory on
+    Linux. PASS iff the /proc/meminfo parser returns MemAvailable x 1024 for a real-format sample, None when the field
+    is missing or not in kB; and the Linux path reports MemAvailable, not free pages, when the page cache holds most
+    of RAM (sample: MemFree 2 GiB, MemAvailable 12 GiB). Known-defect control: the free-pages value the preflight used
+    before (SC_AVPHYS_PAGES, which is MemFree) would be 2 GiB and refuse a run that needs 2.9 GiB. Without
+    MemAvailable the path falls back to free pages (conservative)."""
+    sample = ("MemTotal:       16374420 kB\nMemFree:         2097152 kB\nMemAvailable:   12582912 kB\n"
+              "Buffers:          123456 kB\nCached:         10000000 kB\n")
+    assert SP.linux_available_bytes(sample) == 12582912 * 1024
+    assert SP.linux_available_bytes(sample.replace("MemAvailable", "MemAvail")) is None
+    assert SP.linux_available_bytes(sample.replace("12582912 kB", "12582912 MB")) is None
+    monkeypatch.setattr(SP, "WINDOWS", False)
+    monkeypatch.setattr(SP.sys, "platform", "linux")
+    monkeypatch.setattr(SP.os, "sysconf", lambda name: {"SC_PAGE_SIZE": 4096, "SC_AVPHYS_PAGES": 2097152 // 4}[name],
+                        raising=False)                                   # os.sysconf does not exist on Windows
+    real_read_text = Path.read_text
+    for meminfo, expected in ((sample, 12582912 * 1024), (sample.replace("MemAvailable", "MemAvail"), 2097152 * 1024)):
+        monkeypatch.setattr(Path, "read_text", lambda self, *a, _m=meminfo, **k:
+                            _m if self.as_posix() == "/proc/meminfo" else real_read_text(self, *a, **k))
+        assert SP._available_memory_bytes() == expected
+    assert 2097152 * 1024 < (SP.estimated_peak_gib(1) + 2.0) * SP.GIB <= 12582912 * 1024   # the D6 refusal, now passed
+
+
 @pytest.mark.skipif(WINDOWS, reason="POSIX signal delivery; the Windows CTRL_BREAK path is deferred the same way and "
                                     "exercised at D6 by SCL-05")
 def test_scl_07_a_stop_signal_while_the_harness_starts_still_stops_it(fake, tmp_path, monkeypatch):

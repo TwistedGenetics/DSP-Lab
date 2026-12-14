@@ -159,10 +159,28 @@ def _available_memory_bytes() -> int | None:
                                                          timeout=20).stdout)
         except (OSError, subprocess.SubprocessError, ValueError):
             return None
-    try:
+    if sys.platform.startswith("linux"):         # MemAvailable, not free pages (F-V1-11): see linux_available_bytes
+        try:
+            avail = linux_available_bytes(Path("/proc/meminfo").read_text(encoding="ascii"))
+        except (OSError, ValueError):
+            avail = None
+        if avail is not None:
+            return avail
+    try:                                         # other POSIX, or a kernel without MemAvailable: free pages only
         return os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_AVPHYS_PAGES")
     except (ValueError, OSError, AttributeError):
         return None
+
+
+def linux_available_bytes(meminfo: str) -> int | None:
+    """Available memory on Linux: ``MemAvailable`` of /proc/meminfo (kB), the kernel's estimate of memory available
+    for a new workload without swapping, which counts reclaimable page cache as Windows' ullAvailPhys and the macOS
+    free + inactive + speculative estimate do. ``SC_AVPHYS_PAGES`` is free pages only: after heavy file I/O the page
+    cache holds most of RAM, and the preflight refused with 2.2 GiB "available" on a 16 GB runner (D6 run 49271596935,
+    SCL-05; F-V1-11). None when the field is missing or not in kB (the caller then falls back to free pages)."""
+    import re
+    m = re.search(r"^MemAvailable:\s+(\d+) kB$", meminfo, re.M)
+    return int(m.group(1)) * 1024 if m else None
 
 
 def darwin_available_bytes(vm_stat: str) -> int | None:
