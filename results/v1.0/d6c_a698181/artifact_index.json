@@ -5,19 +5,53 @@
   "run_id": 49339345877,
   "head_sha": "a6981814a659b0aa2751b4a7638bb1abea0be2a3",
   "artifacts": [
-    {"id": 16788267995, "name": "m1-results-linux-x64", "size_bytes": 739732, "digest": "sha256:a5ac29d384570ace2dd79a8058012627e0e085070f5e8972f9524ce6a0a5a720", "expires_at": "2027-03-14T16:47:30Z"},
-    {"id": 16786315836, "name": "m1-results-macos-arm64", "size_bytes": 739773, "digest": "sha256:f3948e1b9ca16f177d472210819e9841a7f8fb93a05a78f0bd262e509a943e01", "expires_at": "2027-03-14T16:47:30Z"},
-    {"id": 16788395554, "name": "m1-results-windows-x64", "size_bytes": 835163, "digest": "sha256:c04f89da160c5e2e25ab491b3d8747fd15f17b6d54c35d1bf118735808a3fcfc", "expires_at": "2027-03-14T16:47:30Z"}
+    {
+      "id": 16788267995,
+      "name": "m1-results-linux-x64",
+      "size_bytes": 739732,
+      "digest": "sha256:a5ac29d384570ace2dd79a8058012627e0e085070f5e8972f9524ce6a0a5a720",
+      "expires_at": "2027-03-14T16:47:30Z"
+    },
+    {
+      "id": 16786315836,
+      "name": "m1-results-macos-arm64",
+      "size_bytes": 739773,
+      "digest": "sha256:f3948e1b9ca16f177d472210819e9841a7f8fb93a05a78f0bd262e509a943e01",
+      "expires_at": "2027-03-14T16:47:30Z"
+    },
+    {
+      "id": 16788395554,
+      "name": "m1-results-windows-x64",
+      "size_bytes": 835163,
+      "digest": "sha256:c04f89da160c5e2e25ab491b3d8747fd15f17b6d54c35d1bf118735808a3fcfc",
+      "expires_at": "2027-03-14T16:47:30Z"
+    }
   ],
   "unstarted_jobs": [
-    {"id": 151857552053, "name": "cross-platform comparison", "steps": 0},
-    {"id": 151857577516, "name": "commit evidence to branch", "steps": 0}
+    {
+      "id": 151857552053,
+      "name": "cross-platform comparison",
+      "steps": 0
+    },
+    {
+      "id": 151857577516,
+      "name": "commit evidence to branch",
+      "steps": 0
+    }
   ],
   "download_host": {
     "host": "productionresultssa14.blob.core.windows.net",
     "scheme": "https",
     "method": "GET (signed URL from the 302 of api.github.com .../actions/artifacts/{id}/zip)",
-    "status_in_this_session": "outside the network allowlist; host not contacted (redirect read with --max-redirs 0)"
+    "status_in_this_session": "outside the network allowlist; host not contacted (redirect read with --max-redirs 0)",
+    "attempts": [
+      {
+        "when": "2026-12-14T20:13Z",
+        "after": "owner named the host in chat",
+        "method": "curl -L via api.github.com artifact zip redirect, one attempt per artifact",
+        "result": "refused by the session proxy: CONNECT 403 connect_rejected (host not in this session's network settings); nothing downloaded"
+      }
+    ]
   },
   "verification_rule": "Any retrieved zip is accepted as D6c evidence only if its SHA-256 equals the digest above.",
   "commands": [
