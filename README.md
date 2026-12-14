@@ -1,42 +1,34 @@
 # Twisted Genetics DSP-Lab
 
-Independent, reusable audio DSP measurement and regression laboratory for desktop plugins, DAWs and embedded hardware. Status: **M1 on branch `development/m1-core`, provisionally accepted; acceptance conditions LAB-M1-009..012 addressed, pending final M1 review and product-owner approval** (see [M1 final acceptance report](docs/reports/M1_FINAL_ACCEPTANCE_REPORT.md), [completion report](docs/reports/M1_COMPLETION_REPORT.md) and [review response](docs/reports/M1_INDEPENDENT_REVIEW_RESPONSE.md)). M1 validates the laboratory's own analyzers only; no product measurements, baselines or certification. Private and proprietary: see [LICENSE](LICENSE).
+Independent, reusable audio DSP measurement and regression laboratory for Twisted Genetics desktop apps, plugins
+and hardware. **Status: V1.0 release candidate 1** on `development/m2-advanced` (not a release: the release boundary,
+the final validation run and the release itself need the owner's approval; see
+[RELEASE_V1_RC.md](docs/RELEASE_V1_RC.md)). Internal engineering application, private and proprietary: see
+[LICENSE](LICENSE) (OWNER-001, OWNER-014).
 
-## M1 quick start
+## Quick start
 
-Requires CPython 3.13 (reference patch release in [`.python-version`](.python-version): 3.13.17). Supported: macOS Apple Silicon, Windows x64; Linux x64 for portable CI. Dependencies install only from SHA-256 hashed lock files ([dependency management](docs/DEPENDENCY_MANAGEMENT.md)).
+| | |
+|---|---|
+| Install | [docs/INSTALL_V1.md](docs/INSTALL_V1.md): CPython 3.13 only; macOS arm64, Windows x64, Linux x64; dependencies only from SHA-256 hashed locks; release bundle (isolated prefix) or source checkout (`scripts/bootstrap.sh`, `scripts\bootstrap.ps1`) |
+| Use | [docs/OPERATIONS_GUIDE_V1.md](docs/OPERATIONS_GUIDE_V1.md): every command verified at the release candidate |
+| Products | [docs/integration/PRODUCT_VALIDATION_INTERFACE_V1.md](docs/integration/PRODUCT_VALIDATION_INTERFACE_V1.md) (`dsp-lab-product`) and [product instructions](docs/integration/PRODUCT_INTEGRATION_INSTRUCTIONS_V1.md) |
+| Release | [checklist](docs/RELEASE_V1_ACCEPTANCE_CHECKLIST.md) · [roadmap and V1.1](docs/RELEASE_V1_ROADMAP.md) · [owner decisions](docs/governance/DECISION_SHEET_R16_OWNER.md) |
 
 ```bash
-# macOS / Linux
-scripts/bootstrap.sh                 # venv + hashed locked dependencies (--require-hashes, wheels only) + editable install
-.venv/bin/dsp-lab validate-lab --out-dir out/validate-lab
-scripts/run_m1_checks.sh             # full evidence set -> results/m1/<platform>/
+scripts/bootstrap.sh                                   # source checkout: .venv from the hashed locks
+.venv/bin/dsp-lab validate-lab --out-dir out/validate-lab      # the 198 lab self-validation cases
+.venv/bin/dsp-lab generate sine --out s.wav --frequency 1000 --amplitude 0.5 --duration 1.0
+.venv/bin/dsp-lab analyse s.wav --expect-frequency 1000 --tolerance-cents 0.5 --json a.json
+.venv/bin/dsp-lab-product validate manifest.json --evidence-root evidence/
 ```
 
-```powershell
-# Windows x64 (PowerShell)
-.\scripts\bootstrap.ps1
-.\.venv\Scripts\dsp-lab.exe validate-lab --out-dir out\validate-lab
-.\scripts\run_m1_checks.ps1
-```
-
-Commands (`dsp-lab` or `python -m dsp_lab`):
-
-| Command | Purpose |
-|---|---|
-| `validate-lab [--select GLOB] [--out-dir DIR]` | Run the 65 analytic and negative lab self-tests; JSON + HTML report |
-| `generate sine\|harmonics\|impulse\|noise\|silence --out F.wav ...` | Deterministic float32 WAV stimulus + JSON sidecar with SHA-256 |
-| `analyse F.wav [--expect-frequency HZ --tolerance-cents C] [--fundamental HZ] [--max-thd-db DB] ...` | Integrity, RMS/peak/DC, spectrum, dominant frequency and inferred fundamental, THD (order-limited, flagged), THD+N |
-| `latency --stimulus A.wav --response B.wav [--declared-latency N --tolerance-samples T]` | Processing latency (integer + fractional) with pure-delay and ambiguity checks |
-| `transfer STIM.wav CAPTURE.wav [--mode aperiodic\|periodic\|cross-spectral\|impulse] [--period P] [--noise N.wav] [--repeat R.wav] [--level-stimulus S2.wav --level-capture C2.wav] [--out-dir DIR]` | M2.1: transfer function, magnitude, phase, group delay and impulse response with validity masks, `.npy` artifacts (SHA-256) and an LTI / level-dependent / time-varying label |
-| `report R.json --html R.html` | Re-render HTML from a JSON report |
-| `config list\|show\|verify` | Versioned measurement configurations: list released versions, show settings, verify hashes |
-| `env` | Environment and lab commit provenance |
-
-Global option `--config VERSION_OR_PATH` (before the command) selects the [measurement configuration](docs/MEASUREMENT_CONFIGURATION.md); default 1.0.0. Every report records the configuration version, hash, overrides and settings.
-
-Exit codes: `0` all mandatory results pass, `1` any FAIL (or mandatory SKIP), `2` any ERROR, missing file, invalid input or usage error.
-Missing or non-finite data is always ERROR, never PASS. Report schema: [`schemas/dsp-lab-report.schema.json`](schemas/dsp-lab-report.schema.json) (`dsp-lab.report/2`; version 1 archived in `schemas/archive/`).
+Commands: `dsp-lab validate-lab | generate | analyse | latency | transfer | report | config | env` and
+`dsp-lab-product validate | migrate | schema`. Global option `--config VERSION_OR_PATH` selects the measurement
+configuration (default 4.0.0); every report records its version and SHA-256. Exit codes: `0` all mandatory results
+pass, `1` any FAIL (or mandatory SKIP), `2` any ERROR, missing file, invalid input or usage error. Missing or
+non-finite data is always ERROR, never PASS. Report schema `dsp-lab.report/2`
+([`schemas/dsp-lab-report.schema.json`](schemas/dsp-lab-report.schema.json)).
 
 ## Start here
 - [Master specification](docs/MASTER_SPECIFICATION.md)

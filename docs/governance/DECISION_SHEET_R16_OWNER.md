@@ -230,3 +230,35 @@ guard · L4 browser audition release · L5 OctaMED character and volume behaviou
 Verification of the corrected E-T2 freeze; the PR-AUD-001 implementation checks at each product stage; the CPU-limit
 design; the diagnostic workflow change; the M2.3 acceptance package; the M2.7–M2.10 roadmap and prototypes; the
 shared product validation contract.
+
+## After the V1.0 release candidate (14 December 2026): the one current list (V1.0 direction s17)
+
+This replaces the list above. Decisions already made (OWNER-001 to OWNER-031) are not asked again, and nothing here is
+inferred from the V1.0 direction: it grants no expenditure, experiment, local-computing or release permission.
+
+### A. Listening (unchanged; one session) — does not block V1.0
+
+L1 release length (retrigger, note-off, STOP) · L2 slice points (flams and refined positions) · L3 end-of-sample
+guard · L4 browser audition release · L5 OctaMED character and volume behaviour. These affect Twisted Tracker only.
+
+### B. Your approvals
+
+| # | Decision | Blocks V1.0? | Engineering recommendation |
+|---|---|---|---|
+| **V1** | **The V1.0 release boundary** (`RELEASE_V1_ROADMAP.md` s1: M1, M2.1, M2.2 bounded, M2.3 opt-in, M2.4 production increments without E-T2/AC-RS-7, M2.5 without the 11.6-hour evaluation, M2.6 R-1, the product validation interface, installation and documentation; the rest to V1.1) | **yes** (it defines V1.0) | approve as proposed |
+| **D6** | **One consolidated three-platform validation run** at the release-candidate commit: full regression, 198 lab cases, clean-install and command smoke, interface checks, configuration and dependency verification, cross-platform comparison. About $0.6–1.0 gross (estimate, not billing) | **yes** (final validation) | approve one run, after the reviewer has checked the RC |
+| D1 | E-T2 run on the freeze `b71d6f34b4dd92ee1455790f0e53bbe5385cdb71b4bced2d484e412f2777632d`, after the reviewer's verification | only if the reviewer picks option A for the version string (F-V1-1); otherwise no | yours, after the reviewer |
+| D2 | Instrument-replacement memory ceiling: 512 MB, or ⅛ of the computer's memory if less | no (Twisted Tracker) | confirm |
+| D3 | When that ceiling is full: refuse or defer, with a message; notes never cut short | no (Twisted Tracker) | refuse or defer |
+| D4 | UADE archives (or allow two hosts) | no (OctaMED research, V1.1) | attach when convenient |
+| D5 | i9 run (idle PC) | no (V1.1; the Windows safeguards are validated on GitHub runners first) | after the reviewer accepts the CPU-ceiling implementation and D6 shows it on Windows |
+| D7 | `m2.2-baseline` tag | no | optional |
+| D8 | SUP-GRIT-R1 new GRIT reference set (226 renders; the 152 untouched) | no (Twisted Tracker) | approve when convenient |
+| **V2** | **Final release approval and tag** of V1.0 (version, commit, bundle SHA-256) | yes, last step | only after every checklist row passes |
+
+### C. Not yours (the reviewer decides; listed so nobody asks you)
+
+M2.3 acceptance entry; M2.4 and M2.5 production acceptance within scope; the resource-protection implementation and
+G-1; the version-string option F-V1-1 (A/B/C); the E-T2 freeze verification; the product validation interface `/1`;
+the diagnostic workflow diff (with F-V1-3); the binding-only release-smoke step in m1-core; the M2.7–M2.10 roadmap;
+the PR-AUD-001 stage checks.
