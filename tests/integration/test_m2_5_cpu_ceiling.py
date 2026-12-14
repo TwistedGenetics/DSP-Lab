@@ -286,9 +286,14 @@ def _tree(tmp_path: Path, limits, flags_extra: int = 0, monkeypatch=None, python
         assert _wait_for(lambda: pidfile.exists() and pidfile.stat().st_size > 0, 60.0), "stand-in never wrote"
         time.sleep(0.2)
         info = json.loads(pidfile.read_text(encoding="utf-8"))
-        for key, pid_key in (("child_in_job", "child"), ("breakaway_in_job", "breakaway_pid")):
-            if info.get(pid_key):
-                k, h = _open_query(info[pid_key])
+        for key, pid_key in (("self_in_job", "self"), ("parent_in_job", "parent"), ("child_in_job", "child"),
+                             ("breakaway_in_job", "breakaway_pid")):
+            if info.get(pid_key):                # IsProcessInJob against OUR job handle, not "any job" (D6b review)
+                try:
+                    k, h = _open_query(info[pid_key])
+                except AssertionError:           # the process is already gone (cannot be opened): not in our job
+                    info[key] = None
+                    continue
                 try:
                     info[key] = job.contains(h)
                 finally:
@@ -328,17 +333,24 @@ def test_crl_t3_a_grandchild_is_in_the_job_and_cannot_break_away(tmp_path, monke
 
 @windows_only
 def test_crl_t3b_through_the_venv_redirector_every_descendant_stays_in_the_job(tmp_path):
-    """CRL-T3b (F-V1-14; D6 run 49271596935). The production-like path: the stand-in is started with sys.executable,
-    which in a Windows venv is the redirector; the redirector runs the base interpreter in its own job (kill on close,
-    silent breakaway), nested inside ours. Quantity: IsProcessInJob against our job for the ordinary grandchild and,
-    if CREATE_BREAKAWAY_FROM_JOB was granted (by the inner job), for that process. PASS iff both are in our job: our
-    job (no breakaway flags) still contains every descendant. A breakaway process outside our job is a containment
-    failure, never a skip."""
+    """CRL-T3b (F-V1-14; D6 run 49271596935; D6b review). The production-like path: the stand-in is started with
+    sys.executable, which in a Windows venv is the redirector; the redirector runs the base interpreter in its own job
+    (kill on close, silent breakaway), nested inside ours. Quantities: IsProcessInJob against OUR job handle (the
+    specific controlling job, not any job) for the stand-in, its parent (the redirector, when there is one), the
+    ordinary grandchild and, if CREATE_BREAKAWAY_FROM_JOB was granted by the inner job, that process; then, after our
+    job is terminated and closed (kill on close), whether any of them is still alive. PASS iff every one is in our
+    job and none survives. An escaped or surviving descendant is a containment failure (release-blocking), never a
+    skip; every process it started is reaped or killed before the test ends."""
     info = _tree(tmp_path, JC.Limits())
-    if info.get("breakaway_pid"):
-        _kill(info["breakaway_pid"])
-    assert info["child_in_job"] is True, info
+    pids = [info[k] for k in ("self", "parent", "child", "breakaway_pid") if info.get(k)]
+    survivors = [] if _wait_for(lambda: not any(_alive(x) for x in pids), 10.0) else [x for x in pids if _alive(x)]
+    for x in survivors:                          # cleanup first, then the verdict (never leave an escaped process)
+        _kill(x)
+    # the parent is the redirector (in a venv) or the trampoline: either way it must be in our job; a process that
+    # could not be opened (None) is not evidence of containment
+    assert all(info.get(k) is True for k in ("self_in_job", "parent_in_job", "child_in_job")), info
     assert info["breakaway"] == "refused" or info.get("breakaway_in_job") is True, info
+    assert not survivors, {"survivors": survivors, **info}
 
 
 LAUNCHER = ("import importlib.util, sys, time\n"

@@ -3,7 +3,7 @@ Pure Python, no install, no random number, never evidence for anything. Modes:
 
   busy W SECONDS        W processes (itself and W - 1 children) spin for SECONDS, then exit 0
   tree PIDFILE          start one child that sleeps, try a second child with CREATE_BREAKAWAY_FROM_JOB (Windows), write
-                        {"self", "child", "breakaway": "refused" | "started" | "not windows", "breakaway_pid"} to
+                        {"self", "parent", "child", "breakaway": "refused" | "started" | "not windows", "breakaway_pid"} to
                         PIDFILE, then sleep 120 s
   alloc MB              allocate and touch MB MiB: exit 0 if it succeeded, 4 on MemoryError
   sleep SECONDS         sleep, then exit 0
@@ -27,7 +27,7 @@ def main() -> int:
         exec(SPIN.format(s=s))                                                    # noqa: S102 - fixed text above
         return max([k.wait() for k in kids], default=0)
     if mode == "tree":
-        out = {"self": os.getpid()}
+        out = {"self": os.getpid(), "parent": os.getppid()}       # parent: the venv redirector, if one started us
         child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"])
         out["child"] = child.pid
         if os.name == "nt":
