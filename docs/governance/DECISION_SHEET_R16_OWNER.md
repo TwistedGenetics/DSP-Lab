@@ -275,3 +275,7 @@ Nothing below is inferred from the engineering direction. Three approvals decide
 
 No longer needed for V1.0: **D1** (the reviewer chose F-V1-1 option B; E-T2 stays isolated and unrun). D2–D5, D7,
 D8 and L1–L5 still do not block V1.0.
+
+**Owner answer (14 December 2026, OWNER-032):** **V1 approved.** **D6 approved** — one run, at the final `1.0.0`
+source commit (not the RC2 code), once the pre-validation engineering conditions are met. **V2 withheld** until the
+complete binding evidence and independent engineering acceptance are presented. Still to ask: V2 only.
