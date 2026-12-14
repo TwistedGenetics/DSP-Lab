@@ -1,0 +1,6 @@
+{
+ "test_id": "REF-INT-BIT-01",
+ "render_sha256": "0160d802237436fcef92a130a272731d0c750fb98a014819e3357ca9bde6125a",
+ "reference_sha256": "0160d802237436fcef92a130a272731d0c750fb98a014819e3357ca9bde6125a",
+ "verdict": "PASS"
+}

@@ -1,0 +1,134 @@
+{
+ "schema_version": "tg.product-validation/1",
+ "product": {
+  "name": "DSP-Lab isolated reference integration",
+  "repository": "TwistedGenetics/DSP-Lab",
+  "platform_class": "desktop-app",
+  "release_schedule": "independent"
+ },
+ "build": {
+  "source_commit": "44a1d0c8cbd7d7bd3c79266c81b7c82573030c65",
+  "label": "reference integration (scripts/integration)",
+  "dsp_lab": {
+   "version": "0.3.0.dev1",
+   "commit": "44a1d0c8cbd7d7bd3c79266c81b7c82573030c65"
+  }
+ },
+ "engines": [
+  {
+   "engine": "ref-gain-delay",
+   "version": "1.0.0",
+   "profile": "P1",
+   "heritage": false,
+   "intentional_characteristics": [
+    "gain 0.5",
+    "pure delay of 3 samples"
+   ]
+  }
+ ],
+ "measurement": {
+  "configuration_version": "4.0.0",
+  "configuration_sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"
+ },
+ "stimuli": [
+  {
+   "id": "sine-1k-0.5",
+   "kind": "closed-form",
+   "sha256": "d0258b1fc53093e297da400f4f30aa7466dd58e76852f81d7de40aec682aca3d",
+   "description": "dsp-lab generate sine 1000 Hz, peak 0.5, 1 s, 48 kHz, float32"
+  },
+  {
+   "id": "impulse-100-0.5",
+   "kind": "closed-form",
+   "sha256": "454c08d13fc576d9859c532a54106574c0e921b0de46851ac683989c9806b7a7",
+   "description": "dsp-lab generate impulse at sample 100, 0.5, 4800 samples, 48 kHz, float32"
+  },
+  {
+   "id": "impulse-render",
+   "kind": "reference-render",
+   "sha256": "0160d802237436fcef92a130a272731d0c750fb98a014819e3357ca9bde6125a",
+   "collection": "ref-gain-delay renders v1"
+  }
+ ],
+ "regression": {
+  "reference_collections": [
+   {
+    "name": "ref-gain-delay renders",
+    "version": "1",
+    "count": 1,
+    "immutable": true,
+    "passed": 1,
+    "failed": 0,
+    "not_run": 0
+   }
+  ],
+  "results": [
+   {
+    "test_id": "REF-INT-LVL-01",
+    "engine": "ref-gain-delay",
+    "verdict": "PASS",
+    "evidence": "analyse.json",
+    "note": "RMS -15.0515 dBFS +/- 0.01 dB and 1000 Hz +/- 0.5 cent"
+   },
+   {
+    "test_id": "REF-INT-LAT-01",
+    "engine": "ref-gain-delay",
+    "verdict": "PASS",
+    "evidence": "latency.json",
+    "note": "declared latency 3 samples +/- 0.01"
+   },
+   {
+    "test_id": "REF-INT-BIT-01",
+    "engine": "ref-gain-delay",
+    "verdict": "PASS",
+    "evidence": "render_identity.json",
+    "note": "render bit-identical to the reference collection"
+   }
+  ]
+ },
+ "uncertainty": {
+  "status": "not_estimated"
+ },
+ "native_performance": {
+  "state": "not_applicable",
+  "label": "unknown"
+ },
+ "evidence": [
+  {
+   "path": "analyse.json",
+   "sha256": "94b90bbec77d712462d02f6338a1a4e6a65221d486f0da20a8750803ac05240f",
+   "label": "verified"
+  },
+  {
+   "path": "latency.json",
+   "sha256": "1943257e3642f4a7d3fe35fc3d82100709c5c8ab5280bc1cb8be59a97fe563e1",
+   "label": "verified"
+  },
+  {
+   "path": "render_identity.json",
+   "sha256": "460712996769bd67ee2becbf594fad50529f5c6eac9265a85be33cb32cf83772",
+   "label": "verified"
+  }
+ ],
+ "acceptance": {
+  "status": "PASS",
+  "basis": "derived from the three results and the collection"
+ },
+ "decisions": {
+  "engineering_recommendation": {
+   "state": "none"
+  },
+  "verified_acceptance": {
+   "state": "none"
+  },
+  "owner_authorisation": {
+   "state": "none"
+  },
+  "release_approval": {
+   "state": "none"
+  }
+ },
+ "limitations": [
+  "demonstration of the interface only; the engine is a closed-form reference, not a product"
+ ]
+}

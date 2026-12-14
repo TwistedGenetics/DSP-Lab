@@ -1,0 +1,65 @@
+{
+  "schema_version": "dsp-lab.stimulus/1",
+  "created_utc": "2026-12-14T00:02:06Z",
+  "file": "impulse.wav",
+  "file_sha256": "454c08d13fc576d9859c532a54106574c0e921b0de46851ac683989c9806b7a7",
+  "format": "WAV IEEE float32, mono",
+  "float32_samples_sha256_float64_le": "a2488addbf990387e31cbae7f519610c1904fe66675249300a8fe3cfd7e3fe3d",
+  "parameters": {
+    "kind": "impulse",
+    "sample_rate": 48000.0,
+    "samples": 4800,
+    "index": 100,
+    "amplitude": 0.5
+  },
+  "environment": {
+    "lab_version": "0.3.0.dev1",
+    "lab_revision": {
+      "commit": "44a1d0c8cbd7d7bd3c79266c81b7c82573030c65",
+      "branch": "development/m2-advanced",
+      "working_tree": "clean"
+    },
+    "python": {
+      "version": "3.13.18",
+      "implementation": "CPython",
+      "executable_bits": 64,
+      "reference_version": "3.13.17",
+      "is_reference_version": false
+    },
+    "platform": {
+      "system": "Linux",
+      "release": "6.18.44-fc-v1607",
+      "machine": "x86_64",
+      "platform_tag": "linux-x86_64"
+    },
+    "analyzer_methods": {
+      "aliasing.identify": 1,
+      "time.discontinuities": 1,
+      "distortion.harmonic-ls": 1,
+      "frequency.weighted-vp-sine-fit": 1,
+      "fundamental.harmonic-comb": 1,
+      "nonlinear.imd-products": 1,
+      "impulse.response": 3,
+      "latency.xcorr-phase-slope": 1,
+      "levels": 1,
+      "transfer.linearity-assessment": 2,
+      "spectrum.lines": 1,
+      "nonlinear.harmonic-lines": 1,
+      "resampling.converter": 1,
+      "resampling.trusted_detection": 1,
+      "impulse.secondary-paths": 3,
+      "spectrum": 1,
+      "nonlinear.static-curve": 1,
+      "transfer.h-estimate": 5,
+      "integrity": 1
+    },
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "pip": "26.2.2",
+      "setuptools": "84.2.1"
+    },
+    "float64_eps": 2.220446049250313e-16
+  },
+  "reproduction_command": "python -m dsp_lab generate impulse --out docs/integration/examples/reference_integration_v1/impulse.wav --index 100 --amplitude 0.5 --samples 4800"
+}
