@@ -142,6 +142,12 @@ estimate understated macOS minutes. December so far ≈ $44.51 over 75 runs (`re
 Also observed (workflow, unchanged): on a leg whose checks step fails, the configuration-equivalence and M2.1
 baseline steps are skipped, so those legs have no such evidence (W-3, for the reviewer; no workflow change made).
 
+Local validation of the corrections (Linux x64, this workspace; not binding): full regression at `a401327` **3265
+passed, 41 skipped** (CRL-T3b is Windows-only), **1 xfailed, 0 failed**; validate-lab 198/198 with all 1160 measurements
+identical to RC2; `config verify`, locks and licences exit 0; CRLF suite at `59bcb26` (code = `a401327`) 3265 passed,
+41 skipped, 1 xfailed, 0 failed; test inventory current (`results/v1.0/corrected/`). The Windows-only corrections
+(F-V1-12 path form, F-V1-13, F-V1-14) can only be shown on Windows: **NOT RUN** until D6b.
+
 ### 6.2 Distribution identity (LIM-129 check)
 
 The Linux and macOS legs built **byte-identical** payloads (source archive `03a51cb6…`, wheel `56d87f7f…`, locks,
