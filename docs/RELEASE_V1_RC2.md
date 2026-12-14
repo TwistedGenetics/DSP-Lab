@@ -60,6 +60,7 @@ was weakened; `src/dsp_lab/cli.py` and the other M2.2 enforcement files are unch
 | Check | Result | Record (`results/v1.0-rc2/`) |
 |---|---|---|
 | Full pytest suite at `df713f4` | **3262 passed, 40 skipped, 1 xfailed (F-M2.2-C1, strict), 0 failed**, 13 min 53 s; skips state their reason (Windows-only CRL-T1..T6 and T9, product driver builds, one stated cost skip) | `full_regression_df713f4….txt` |
+| CI | routine m1-core Linux run **49198253008 success** at `64f08c9` (code identical to `df713f4`): 3262 passed, 40 skipped, 1 xfailed; validate-lab 198/198; configuration equivalence, M2.1 baseline regression and inventory checks pass; the binding-only release-smoke step correctly skipped. Estimated gross ≈ $0.16 (26 Linux minutes at the CI_BUDGET rate; not billing) | GitHub Actions |
 | Full pytest suite at the version commit `973ca38` | 3258 passed, 39 skipped, 1 xfailed, 0 failed | `full_regression_973ca38….txt` |
 | Lab self-validation | **198/198 PASS**; verdicts and check records identical to RC1 except durations and one temporary path | `validate-lab_linux_x64.json`, `validate_lab_comparison_rc1_rc2.json` |
 | E-T2 isolation | dedicated checkout 27/27 + 8/8 + 18 guarded + 13/13; development checkout cannot run E-T2 | `results/m2.4/e_t2_d1_verification/isolated_checkout_569b620/` |
