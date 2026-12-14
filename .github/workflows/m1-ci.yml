@@ -115,13 +115,19 @@ jobs:
         # Builds the reproducible bundle from the pristine checkout (before any check writes into the tree), installs
         # it with its own installer into a new prefix and runs the documented commands (scripts/release/
         # smoke_install.py). Routine Linux-only pushes skip it (CI_BUDGET). Evidence: <tag>/release-smoke/.
+        # RC2 review: the label is the package version (the builder refuses anything else, REL-05); a smoke failure
+        # no longer skips this platform's regression and lab checks (continue-on-error), and the last step of the
+        # job fails the job when it failed (W-2), so the workflow result stays failing and every check is recorded.
+        id: release_smoke
+        continue-on-error: true
         if: github.event_name != 'push' || github.ref == 'refs/heads/main' || contains(github.event.head_commit.message, '[evidence]') || contains(github.event.head_commit.message, '[full-ci]')
         shell: bash
         run: |
           PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
           OUT="results/m1/${{ steps.tag.outputs.tag }}/release-smoke"
           mkdir -p "$OUT"
-          "$PY" scripts/release/build_release.py --label rc-ci --out "$RUNNER_TEMP/bundle" | tee "$OUT/build.txt"
+          VERSION="$(PYTHONPATH=src "$PY" -c 'import dsp_lab; print(dsp_lab.__version__)')"
+          "$PY" scripts/release/build_release.py --label "$VERSION" --out "$RUNNER_TEMP/bundle" | tee "$OUT/build.txt"
           cp "$RUNNER_TEMP/bundle/RELEASE_MANIFEST.json" "$RUNNER_TEMP/bundle/SHA256SUMS.txt" "$OUT/"
           python scripts/release/smoke_install.py --bundle "$RUNNER_TEMP/bundle" --work "$RUNNER_TEMP/smoke" \
             --python "$(python -c 'import sys; print(sys.executable)')" --record "$OUT/smoke.json"
@@ -197,6 +203,12 @@ jobs:
         # inventory never withholds platform evidence, but it still fails the job.
         if: always() && runner.os == 'Linux'
         run: .venv/bin/python scripts/review/test_inventory.py --check
+      - name: Release smoke result (fails the job when the release smoke failed; RC2 review W-2)
+        if: always() && steps.release_smoke.outcome == 'failure'
+        shell: bash
+        run: |
+          echo "release bundle or clean-install smoke FAILED on ${{ matrix.label }}: see release-smoke/ in the evidence"
+          exit 1
 
   compare:
     # LAB-M1-013: the three platforms' evidence must be compatible (same commit,
