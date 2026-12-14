@@ -1,0 +1,97 @@
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+................................F....................................... [ 21%]
+............................s........................................... [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+..................ssssssssssssssssssssssssssssssss...................... [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+..................................................................s....s [ 82%]
+sssss................................................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+......................................................x................. [ 98%]
+................................................................         [100%]
+=================================== FAILURES ===================================
+______________________ test_et2_iso_02_negative_controls _______________________
+
+    def test_et2_iso_02_negative_controls():
+        """ET2-ISO-02. Known-defect controls for the isolation checks. PASS iff (a) only a modified authorisation input
+        and new files in the output directory are permitted after the pin (a modified or re-added freeze record, an edited
+        frozen source, a deletion, a rename entry or a file elsewhere are each refused); (b) the version normalisation
+        refuses a file with no or two version lines; (c) a non-version edit of the package file is still a mismatch after
+        normalisation, while a version-only edit is not."""
+        ok = [["M", I.AUTHORISATION_INPUT], ["A", I.OUTPUT_DIR + "started.json"], ["A", I.OUTPUT_DIR + "result.json"]]
+        assert I.illegal_changes(ok) == []
+        bad = [["M", I.FREEZE_RECORD], ["A", I.FREEZE_RECORD], ["M", "results/m2.4/e_t2_d1/freeze_record.json"],
+               ["M", "src/dsp_lab/config.py"], ["D", I.AUTHORISATION_INPUT], ["A", "results/m2.4/elsewhere.json"],
+               ["M", "scripts/m2_4/e_t2_p2.py"], ["R100", I.AUTHORISATION_INPUT, "x"]]
+        assert I.illegal_changes(bad) == bad
+        frozen = json.loads((REPO / I.FREEZE_RECORD).read_text(encoding="utf-8"))["sources_sha256_lf"][I.VERSION_FILE]
+        text = (REPO / I.VERSION_FILE).read_bytes()
+        assert I.lf_sha256(I.version_normalised(text)) == frozen                     # the version line is the only change
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/analytic/test_m2_4_e_t2_isolation.py:62: Failed
+=========================== short test summary info ============================
+SKIPPED [1] tests/analytic/test_m2_4_production_increment_1.py:314: 147 separate captures of the 160/147 mock: covered by the spaced capture (cost)
+SKIPPED [1] tests/analytic/test_product_pb008_r15_tools.py:163: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+SKIPPED [1] tests/analytic/test_product_pb008_r15_tools.py:176: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+SKIPPED [1] tests/analytic/test_product_pb008_r15_tools.py:188: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+SKIPPED [6] tests/analytic/test_product_pb008_r16_release_preservation.py:53: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+SKIPPED [1] tests/analytic/test_product_pb008_r16_release_preservation.py:73: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+SKIPPED [2] tests/analytic/test_product_pb008_r16_release_preservation.py:90: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+SKIPPED [1] tests/analytic/test_product_pb008_r16_release_preservation.py:104: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+SKIPPED [3] tests/analytic/test_product_pb008_r16_release_preservation.py:116: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+SKIPPED [1] tests/analytic/test_product_pb008_r16_release_preservation.py:132: needs DSP_LAB_TT_CP6 and DSP_LAB_TT_C15 driver builds
+SKIPPED [2] tests/analytic/test_product_pb008_r16_release_preservation.py:148: needs DSP_LAB_TT_C15 and DSP_LAB_TT_C14 driver builds
+SKIPPED [1] tests/analytic/test_product_pb008_r16_release_preservation.py:173: needs DSP_LAB_TT_ASAN (the C14 build with -fsanitize=address,undefined)
+SKIPPED [5] tests/analytic/test_product_pb008_r16_song_replacement.py:23: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+SKIPPED [1] tests/analytic/test_product_pb008_r16_song_replacement.py:35: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+SKIPPED [4] tests/analytic/test_product_pb008_r16_song_replacement.py:46: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+SKIPPED [1] tests/analytic/test_product_pb008_r16_song_replacement.py:63: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+SKIPPED [1] tests/analytic/test_product_pb008_r16_song_replacement.py:72: needs the checkpoint 6 and round 15 candidate driver builds (DSP_LAB_TT_CP6, DSP_LAB_TT_C15)
+SKIPPED [1] tests/integration/test_m2_5_cpu_ceiling.py:159: NOT RUN: Windows job objects (CRL design s6); runs on a GitHub-hosted Windows runner only
+SKIPPED [1] tests/integration/test_m2_5_cpu_ceiling.py:245: NOT RUN: Windows job objects (CRL design s6); runs on a GitHub-hosted Windows runner only
+SKIPPED [1] tests/integration/test_m2_5_cpu_ceiling.py:257: NOT RUN: Windows job objects (CRL design s6); runs on a GitHub-hosted Windows runner only
+SKIPPED [1] tests/integration/test_m2_5_cpu_ceiling.py:296: NOT RUN: Windows job objects (CRL design s6); runs on a GitHub-hosted Windows runner only
+SKIPPED [1] tests/integration/test_m2_5_cpu_ceiling.py:339: NOT RUN: Windows job objects (CRL design s6); runs on a GitHub-hosted Windows runner only
+SKIPPED [1] tests/integration/test_m2_5_cpu_ceiling.py:352: NOT RUN: Windows job objects (CRL design s6); runs on a GitHub-hosted Windows runner only
+SKIPPED [1] tests/integration/test_m2_5_cpu_ceiling.py:388: NOT RUN: Windows job objects (CRL design s6); runs on a GitHub-hosted Windows runner only
+XFAIL tests/negative/test_narrowband_finding.py::test_f_m2_2_c1_strong_echo_in_narrow_band - F-M2.2-C1: narrow-band self-masking in the frozen analyser (configuration 7.0.0); owner decision requested in M2_2_TARGETED_CLOSURE_REPORT.md
+FAILED tests/analytic/test_m2_4_e_t2_isolation.py::test_et2_iso_02_negative_controls
+1 failed, 3262 passed, 40 skipped, 1 xfailed in 1208.45s (0:20:08)
