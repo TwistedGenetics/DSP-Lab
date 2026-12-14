@@ -83,4 +83,16 @@ The permanent engineering rules are in AGENTS.md (11 lines). Always follow them.
 - Run the full local regression on the committed head before every push that changes code, not only before binding
   runs: freeze, baseline and inventory guards fail only there.
 - Anything that can only be checked on another platform is reported NOT RUN until it has run there, never as passed.
+- Before every binding run: the full local regression on the committed head, and the Windows emulation with git's
+  line-ending conversion on for every git call (`GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.autocrlf
+  GIT_CONFIG_VALUE_0=true scripts/review/crlf_suite.sh`; retained by the reviewer, D6c direction).
+- A binding run needs the owner's authorisation each time: one manual dispatch (`gh workflow run m1-ci.yml --ref
+  <branch> -f commit_evidence=true`), head SHA checked, nothing pushed until it ends. Estimate ≈ $2.00 gross per
+  three-platform run (macOS ≈ 70 %), and check the Actions budget has room first: GitHub can refuse the follow-on jobs.
+- When a binding run is already authorised for the same code, push that code with a `[skip ci]` tip so the binding run
+  is its only CI (this overrides "push code commits on their own" in that case only).
+- Every workload descendant must stay in its controlling Windows job (IsProcessInJob against that job); an escaped
+  descendant is release-blocking, and a skipped or inconclusive containment test is never PASS.
+- Cross-platform release payload comparisons (`scripts/release/payload_manifest.py`) permit only P1 (text, CRLF vs LF)
+  and P2 (wheel RECORD, each side consistent); bundle bytes differ across build machines by design (LIM-129).
 - Keep replies short. Show diffs or targeted edits, never whole files.
