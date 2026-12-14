@@ -1,0 +1,96 @@
+{
+ "isolation": "E-T2 dedicated checkout, F-V1-1 option B (V1.0 RC1 final direction s2)",
+ "checkout": "execution",
+ "head": "569b620b699ad06f1207515b87f22fc0820c5d33",
+ "pin": {
+  "commit": "569b620b699ad06f1207515b87f22fc0820c5d33",
+  "tree": "d95e5c782d7997614d902ba42c6a51060e41d0ab",
+  "branch": "experiment/e-t2-b71d6f34",
+  "freeze_sha256_lf": "b71d6f34b4dd92ee1455790f0e53bbe5385cdb71b4bced2d484e412f2777632d"
+ },
+ "all_pass": true,
+ "checks": [
+  {
+   "id": "P1",
+   "pass": true,
+   "check": "pinned commit 569b620 present, tree d95e5c7"
+  },
+  {
+   "id": "P2",
+   "pass": true,
+   "check": "freeze record at the pin is b71d6f34"
+  },
+  {
+   "id": "P3",
+   "pass": true,
+   "check": "both superseded freeze records intact at the pin"
+  },
+  {
+   "id": "P4",
+   "pass": true,
+   "check": "all 23 frozen files at the pin match the freeze record",
+   "detail": []
+  },
+  {
+   "id": "X1",
+   "pass": true,
+   "check": "HEAD 569b620 is the pin 569b620 or descends from it"
+  },
+  {
+   "id": "X2",
+   "pass": true,
+   "check": "since the pin: only the authorisation input modified and new run outputs added"
+  },
+  {
+   "id": "X3",
+   "pass": true,
+   "check": "clean tree, untracked files included (the run's own DIRTY_TREE rule)"
+  },
+  {
+   "id": "X4",
+   "pass": true,
+   "check": "freeze record in the working tree is b71d6f34"
+  },
+  {
+   "id": "X5",
+   "pass": true,
+   "check": "both superseded freeze records intact in the working tree"
+  },
+  {
+   "id": "X6",
+   "pass": true,
+   "check": "all 23 frozen files in the working tree match the record",
+   "detail": []
+  },
+  {
+   "id": "X7",
+   "pass": true,
+   "check": "the three frozen texts identical (LF) to the pin (their section hashes are the E-T2 script's own check)"
+  },
+  {
+   "id": "X8",
+   "pass": true,
+   "check": "dependency locks identical to the pin"
+  },
+  {
+   "id": "X9",
+   "pass": true,
+   "check": "interpreter, NumPy and SciPy equal the freeze record's environment (the platform string is recorded, not compared)",
+   "detail": {
+    "found": {
+     "implementation": "CPython",
+     "python": "3.13.18",
+     "numpy": "2.5.3",
+     "scipy": "1.18.1"
+    },
+    "frozen": {
+     "implementation": "CPython",
+     "python": "3.13.18",
+     "numpy": "2.5.3",
+     "scipy": "1.18.1"
+    }
+   }
+  }
+ ],
+ "not_checked_here": "the freeze verifier (e_t2_f8_verify_freeze.py, 27 checks) and the closure audit (e_t2_closure_audit.py, 8 checks), run in the execution checkout by the procedure; the reviewer's verification; the owner's D1"
+}
