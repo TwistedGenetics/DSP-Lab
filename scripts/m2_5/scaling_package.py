@@ -342,17 +342,31 @@ def run_harness(args: list[str], out_dir: Path, ck: Path, *, kill_worker_at: flo
     log_out.parent.mkdir(parents=True, exist_ok=True)
     fo, fe = open(log_out, "w", encoding="utf-8"), open(log_err, "w", encoding="utf-8")
     limits, job = _STATE.get("limits"), None
-    if WINDOWS and limits is not None:
+    # F-V1-8 (RC2 review): a stop signal during the start is deferred until the harness is registered, then handled
+    # by the usual handler (stop the tree, abort), so the harness never outlives the package
+    deferred = GUARD._defer_cancel()                                     # noqa: SLF001 - shared guard helper
+    try:
+        if WINDOWS and limits is not None:
+            try:
+                proc, job = JC.launch_in_job(cmd, limits, cwd=REPO, env=env, stdout=fo, stderr=fe, text=True)
+            except JC.JobError as e:
+                fo.close()
+                fe.close()
+                raise Abort(f"RESOURCE_CEILING job object refused: {e}") from e
+        else:
+            proc = subprocess.Popen(GUARD.low_priority_prefix() + cmd, cwd=REPO, env=env, stdout=fo, stderr=fe,
+                                    text=True, **kw)
+        _STATE["proc"], _STATE["seen"], _STATE["job"] = proc, {}, job
+    finally:
+        pending = deferred()
+    if pending:
         try:
-            proc, job = JC.launch_in_job(cmd, limits, cwd=REPO, env=env, stdout=fo, stderr=fe, text=True)
-        except JC.JobError as e:
+            _signal_stop(pending[0], None)                               # stops the registered tree, raises Abort
+        finally:
             fo.close()
             fe.close()
-            raise Abort(f"RESOURCE_CEILING job object refused: {e}") from e
-    else:
-        proc = subprocess.Popen(GUARD.low_priority_prefix() + cmd, cwd=REPO, env=env, stdout=fo, stderr=fe,
-                                text=True, **kw)
-    _STATE["proc"], _STATE["seen"], _STATE["job"] = proc, {}, job
+            if job is not None:
+                job.close()                                              # kill on close: nothing of it survives
     peak, cpu, done = 0, 0.0, {"killed": None, "cancelled": False, "abort": None}
     out_lines: list[str] = []
     check_mode = guard_status or GUARD.status

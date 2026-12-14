@@ -229,3 +229,38 @@ def test_scl_06_macos_available_memory_from_vm_stat():
     assert SP.darwin_available_bytes(sample.replace("page size of 16384 bytes", "")) is None
     if sys.platform == "darwin":
         assert (SP._available_memory_bytes() or 0) > 0
+
+
+@pytest.mark.skipif(WINDOWS, reason="POSIX signal delivery; the Windows CTRL_BREAK path is deferred the same way and "
+                                    "exercised at D6 by SCL-05")
+def test_scl_07_a_stop_signal_while_the_harness_starts_still_stops_it(fake, tmp_path, monkeypatch):
+    """SCL-07 (F-V1-8, RC2 review: cancellation during workload start). SIGTERM reaches the package just after the
+    harness process was created and before the package registered it (reproduced before the fix: the handler found
+    no process to stop, aborted, and the harness, in its own session, kept running). PASS iff the run aborts with
+    SIGNAL and the harness ends within 15 s."""
+    real, started = subprocess.Popen, []
+
+    def popen(*a, **k):
+        p = real(*a, **k)
+        if str(FAKE) in " ".join(map(str, a[0] if a else k.get("args", []))):
+            started.append(p)
+            os.kill(os.getpid(), signal.SIGTERM)           # the guard's stop, at the worst moment
+        return p
+    saved = {s: signal.getsignal(s) for s in (signal.SIGINT, signal.SIGTERM)}
+    SP.install_signal_handlers()
+    monkeypatch.setattr(SP.subprocess, "Popen", popen)
+    try:
+        with pytest.raises(SP.Abort, match="SIGNAL"):
+            SP.run_harness(["--jobs", "1"], tmp_path / "out", tmp_path / "ck", total_units=10,
+                           guard_status=lambda: _St(False))
+    finally:
+        monkeypatch.setattr(SP.subprocess, "Popen", real)
+        for s, h in saved.items():
+            signal.signal(s, h)
+        for p in started:
+            try:
+                p.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                p.kill()
+                pytest.fail("the harness outlived the stopped package")
+    assert started
