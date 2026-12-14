@@ -8,7 +8,7 @@ implementation evidence · independent engineering verification · owner authori
 |---|---|
 | Owner decisions | OWNER-032 (14 Dec 2026): **V1 approved**, **D6 approved** (one run, at the final 1.0.0 source commit), **V2 withheld** |
 | Package version | **`1.0.0`** everywhere (`pyproject.toml`, `__version__`, both commands, file names, manifest; REL-05) |
-| Final 1.0.0 source commit | **not final**: D6 ran at `495c7c9` and failed on Linux and Windows (s6); the corrected head `a401327` (code) is the candidate for D6b |
+| Final 1.0.0 source commit | the branch head at the D6b dispatch (s6A); D6 ran at `495c7c9` and failed on Linux and Windows (s6) |
 | Distribution | `.venv/bin/python scripts/release/build_release.py --label 1.0.0 --out dist/1.0.0` from a clean checkout of the source commit (REL-01: byte-identical on rebuild); internal use only (OWNER-014) |
 | Install | `docs/INSTALL_V1.md` (verify `SHA256SUMS.txt`, then `install.sh` / `install.ps1` into a new prefix) |
 | Acceptance entries | `RELEASE_V1_RC2_ACCEPTANCE_ENTRIES.md` A1–A8; reviewer direction of 14 Dec 2026 (`docs/tasks/V1_0_D6_RELEASE_VALIDATION_DIRECTION.md`, approvals register row 24): conditional recommendations, s7 |
@@ -164,6 +164,23 @@ D6 did not produce passing binding evidence: checklist rows 09, 14 and 16 fail a
 code, so the final source commit changes and the 1.0.0 distribution must be validated again at it. That needs one
 more binding run (**D6b**, estimated gross **≈ $2.00** on this run's timings), which is outside OWNER-032: it needs the owner's
 authorisation, and F-V1-14's proposed correction needs the reviewer's confirmation first.
+
+## 6A. D6b: reviewer conditions, corrections and preflight (OWNER-033)
+
+The D6 failure review (14 Dec 2026, reviewed head `33f6a89`; `docs/tasks/V1_0_D6B_DIRECTION.md`, approvals row 25)
+conditionally supports F-V1-11..14 and LIM-129, and the owner authorised one more binding run, D6b, at ≈ $2.00
+estimated gross (OWNER-033). D6's failed evidence stays as committed (`0be8835`, `results/v1.0/d6_495c7c9/`).
+
+| Condition | Done | Commit |
+|---|---|---|
+| F-V1-11, F-V1-12, F-V1-13 | as submitted | `902646a`, `0b77f2e`, `bcae8da` |
+| F-V1-14: membership of the specific controlling job; nested jobs, descendant membership, cleanup, kill on close; helpers reaped; a skip or an inconclusive result never PASS | CRL-T3 (base interpreter, only our job: breakaway must be refused). CRL-T3b (production-like path through the venv redirector, so the redirector's own job is nested in ours): `IsProcessInJob` against **our job handle** for the stand-in, its parent (redirector or trampoline), the grandchild and any granted breakaway; then none of them may survive our job's termination and close (kill on close). A process that cannot be opened counts as not contained; survivors are killed before the verdict; no skip path except "not Windows". Cancellation and kill on close of the nested path are also covered by CRL-T4 (launcher killed: whole job ends) and CRL-T5 (CTRL_BREAK through the guard), both passed on Windows at D6 | `a401327`, `feb1e3c` |
+| LIM-129: uncompressed payload correspondence, only permitted differences | `scripts/release/payload_manifest.py` records each leg's payload (every source-archive file, wheel member and copied file) inside the release smoke step and compares two records: identical, or P1 (text file, CRLF vs LF), or P2 (wheel RECORD, each side consistent); anything else fails. REL-07 (five known-defect controls) | `5e558bb`, `97f22fe` |
+| W-3: mandatory equivalence and M2.1 checks kept; independent checks run after an unrelated failure; nothing hidden | the four equivalence/baseline steps run `if: !cancelled()` and the lab report exists; the checks step keeps no `continue-on-error`, so its failure still fails the job; the release smoke step records smoke and payload whatever happens and fails if either failed (W-2). WF-01 reads the workflow and detects three known-defect mutations | `97f22fe` |
+| A8 preflight again | failure propagation, evidence retention and exact source as in s5.1, plus the W-3 steps and the payload record in the retained evidence; one manual dispatch, nothing pushed until it ends, head SHA checked. The workflow syntax was checked only by WF-01's reader (installing an external workflow linter was blocked here); a syntax error would stop the dispatch before any job runs | this commit |
+
+After D6b: every platform recorded independently; the payload records compared pairwise and with this workspace's
+bundle (Linux and macOS expected identical; Windows expected P1/P2 only); the checklist and s3–s9 from the evidence.
 
 ## 7. Engineering acceptance evidence
 
