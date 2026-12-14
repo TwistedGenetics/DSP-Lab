@@ -241,7 +241,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | DSP-015 | Latency: pure-delay processing latency with validity and ambiguity checks |
 | DSP-022 | Numerical stability: finite-sample detection only (recovery is not tested in M1) |
 
-## pytest modules: 130 (1494 test functions)
+## pytest modules: 131 (1496 test functions)
 
 | Module | Test functions | Purpose |
 |---|---|---|
@@ -351,7 +351,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/integration/test_production_guard.py` | 15 | Music Production Mode guard (checkpoint 17 section 7, checkpoint 18 section 8; mandatory on the MacBook): |
 | `tests/integration/test_production_guard_boot.py` | 2 | Music Production Mode guard: the permission is bound to the boot (guard gap G-1, docs/M2_5_CPU_RESOURCE_CEILING_R17.md |
 | `tests/integration/test_production_guard_state_race.py` | 1 | Regression test: the production guard's state file must survive concurrent writers. |
-| `tests/integration/test_release_packaging_v1.py` | 6 | V1.0 release packaging (V1.0 direction s7): REL-01..06. No network: the bundle is built from the committed tree |
+| `tests/integration/test_release_packaging_v1.py` | 7 | V1.0 release packaging (V1.0 direction s7): REL-01..07. No network: the bundle is built from the committed tree |
 | `tests/integration/test_report_schema3_implementation.py` | 6 | Report schema 3: controlled implementation and compatibility tests, INACTIVE (checkpoint 18 section 3): |
 | `tests/integration/test_report_schema3_proposal.py` | 8 | Report schema dsp-lab.report/3 PROPOSAL (checkpoint 17 section 3; LIM-99): LAB-RS3-001..008. |
 | `tests/integration/test_retained_fixtures.py` | 5 | Retained compact lossless fixtures (review document 13 section 9; docs/governance/EVIDENCE_RETENTION_POLICY.md). |
@@ -359,6 +359,7 @@ Analytic: 141; negative (defective input, device or threshold): 57.
 | `tests/integration/test_secondary_acceptance.py` | 12 | Gate enforcement across acceptance paths (review document 16, section 19 step 2). |
 | `tests/integration/test_transfer_cli.py` | 5 | `dsp-lab transfer`: end-to-end from WAV files to a schema-valid report with |
 | `tests/integration/test_transfer_cli_corrective.py` | 14 | `dsp-lab transfer` after the M2.1 corrective actions: periodic stimulus |
+| `tests/integration/test_workflow_failure_propagation.py` | 1 | WF-01 (W-2 RC2 review, W-3 D6 review). The binding workflow's failure propagation, read from the workflow text |
 | `tests/negative/test_analyzer_mutations.py` | 1 | Mutation tests: deliberately defective ANALYZERS must be caught by the |
 | `tests/negative/test_corrective_mutations.py` | 6 | Mutation tests for the M2.1 corrective actions: each correction is reverted |
 | `tests/negative/test_defective_signals.py` | 9 | Direct negative tests on analyzers with deliberately defective signals. |

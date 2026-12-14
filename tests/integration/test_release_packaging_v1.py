@@ -1,4 +1,4 @@
-"""V1.0 release packaging (V1.0 direction s7): REL-01..06. No network: the bundle is built from the committed tree
+"""V1.0 release packaging (V1.0 direction s7): REL-01..07. No network: the bundle is built from the committed tree
 (git archive of HEAD) with the pinned setuptools; installation itself, which downloads the locked wheels, is the
 smoke test scripts/release/smoke_install.py (run in authorised environments, recorded separately).
 """
@@ -159,3 +159,45 @@ def test_rel_06_the_manifest_status_matches_the_version_kind(bundles):
         assert B.manifest_status(label) == rc
     (_, m), _ = bundles
     assert m["status"] == B.manifest_status(m["label"])
+
+
+def test_rel_07_uncompressed_payload_correspondence(bundles):
+    """REL-07 (LIM-129; D6b review). Quantity: per-file SHA-256 of the uncompressed payload (decompressed source
+    archive, wheel members, copied files). PASS iff two builds of the same commit correspond file by file (all
+    identical here), the wheel RECORD matches its members, and the comparison permits only P1 (a text file differing
+    by CRLF vs LF) and P2 (RECORD, each side consistent). Known-defect controls: a binary file that differs only by
+    CRLF bytes, a text difference beyond line endings, a missing member, an inconsistent RECORD and another source
+    commit each fail."""
+    import copy
+    import hashlib
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("payload_manifest", REPO / "scripts/release/payload_manifest.py")
+    PM = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(PM)
+    (a, m), (b, _) = bundles
+    ra, rb = PM.record(a), PM.record(b)
+    assert ra["source_commit"] == m["source_commit"] and ra["package_version"] == _version()
+    assert ra["wheel_record_consistent"] and len(ra["source"]) > 1000 and len(ra["wheel"]) > 50 and len(ra["copied"]) == 6
+    res = PM.compare(ra, rb)
+    assert res["verdict"] == "PASS" and set(res["classes"]["source"]) == {"identical"}, res["classes"]
+    lf = (REPO / "pyproject.toml").read_bytes().replace(b"\r\n", b"\n")
+    assert ra["source"]["pyproject.toml"] == hashlib.sha256(lf).hexdigest()
+
+    def variant(edit):
+        r = copy.deepcopy(ra)
+        edit(r)
+        return PM.compare(ra, r)
+
+    crlf = variant(lambda r: r["source"].__setitem__("pyproject.toml", PM._entry(lf.replace(b"\n", b"\r\n"))))
+    assert crlf["verdict"] == "PASS" and crlf["classes"]["source"]["P1"] == 1
+    rec = next(n for n in ra["wheel"] if n.endswith(".dist-info/RECORD"))
+    p2 = variant(lambda r: r["wheel"].__setitem__(rec, "0" * 64))
+    assert p2["verdict"] == "PASS" and p2["classes"]["wheel"]["P2"] == 1
+    for edit in (
+            lambda r: r["source"].__setitem__("pyproject.toml", {"raw": "1" * 64, "lf": ra["source"]["pyproject.toml"],
+                                                                 "text": False}),      # binary, CRLF bytes only
+            lambda r: r["source"].__setitem__("pyproject.toml", {"raw": "1" * 64, "lf": "2" * 64, "text": True}),
+            lambda r: r["source"].pop("pyproject.toml"),
+            lambda r: r.__setitem__("wheel_record_consistent", False),
+            lambda r: r.__setitem__("source_commit", "0" * 40)):
+        assert variant(edit)["verdict"] == "FAIL"
