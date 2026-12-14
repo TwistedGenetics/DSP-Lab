@@ -2,7 +2,8 @@
 
 Every command below was run at the release candidates (records in `results/v1.0-rc/`, `results/v1.0-rc2/`) and at 1.0.0
 (`results/v1.0/`); Linux x64 here, macOS arm64 and Windows x64 at the consolidated validation run (owner D6).
-1.0.0 is released only by the owner's approval of its commit and bundle (V2); until then it is not a release. **Do not install anything on the owner's MacBook or
+1.0.0 is approved for **internal** release by the owner (V2, OWNER-035) at commit `a6981814a659b0aa2751b4a7638bb1abea0be2a3`
+(tag `v1.0.0`); it is never published (OWNER-014). **Do not install anything on the owner's MacBook or
 i9 without the owner's own decision**: these instructions are for authorised machines.
 
 ## 1. Supported
@@ -80,6 +81,32 @@ Music Production Mode guard; `OPERATIONS_GUIDE_V1.md` s9).
 Reports name the DSP-Lab version, commit (from the source checkout) and configuration hash, so results from two
 installed versions are never confused.
 
-## 5. Checksums of this candidate
+## 5. Checksums of the 1.0.0 release
 
-`RELEASE_V1_RC.md` lists the bundle built at the candidate commit with every SHA-256.
+The approved bundle is built from `a698181` with the command in s2.1 (byte-identical on rebuild, REL-01). Before
+installing, check the checksum file itself, then every file against it (the installers repeat the second check):
+
+| | SHA-256 |
+|---|---|
+| `SHA256SUMS.txt` (approved, OWNER-035) | `c3d2d073731a6d23c582cc30a0e37970edc341193f63170100d2ec359fd57381` |
+| payload manifest (`payload_manifest.py`; approved) | `c6015b71849bdebaa8b96d63c226907fd3b31c65e93021227afbbe9361764d29` |
+
+```bash
+# macOS                                   # Linux
+shasum -a 256 SHA256SUMS.txt              # sha256sum SHA256SUMS.txt
+shasum -a 256 -c SHA256SUMS.txt           # sha256sum -c SHA256SUMS.txt
+```
+
+```powershell
+# Windows x64 (PowerShell)
+(Get-FileHash .\SHA256SUMS.txt -Algorithm SHA256).Hash.ToLower()
+Get-Content .\SHA256SUMS.txt | ForEach-Object { $h, $f = $_ -split '  ', 2
+  if ((Get-FileHash $f -Algorithm SHA256).Hash.ToLower() -ne $h) { "MISMATCH $f" } }
+```
+
+The file list and every line are in `RELEASE_V1_0.md` s4. Where this exact bundle was installed: Linux x64 (this
+workspace, clean install and 23/23 commands). macOS ARM64 and Windows x64 installed their own build of the same commit
+at D6c (23/23 each): macOS with a payload identical to this bundle, Windows with CRLF text (P1) and its own RECORD (P2)
+(LIM-129). Installing this exact bundle on macOS or Windows has **not** been run.
+
+Earlier candidates: `RELEASE_V1_RC.md`, `RELEASE_V1_RC2.md`.

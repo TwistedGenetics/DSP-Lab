@@ -1,5 +1,8 @@
 # Product integration instructions (V1.0 direction s6)
 
+Applies to DSP-Lab **1.0.0** (internal release, tag `v1.0.0` at `a698181`; owner V2, OWNER-035). Install the laboratory
+from the release bundle (`docs/INSTALL_V1.md`); product repositories stay read-only for DSP-Lab (s3).
+
 For each product session that chooses to adopt `tg.product-validation/1` (`PRODUCT_VALIDATION_INTERFACE_V1.md`).
 **DSP-Lab does not change any product repository**; every step marked *product* is done by that product's own session
 with the owner's authorisation. Product descriptions below come from the owner's descriptions, not from reading those

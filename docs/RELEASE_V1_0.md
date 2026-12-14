@@ -1,4 +1,4 @@
-# DSP-Lab V1.0 (1.0.0): final release package — status after the owner's V1 and D6 approvals (OWNER-032)
+# DSP-Lab V1.0 (1.0.0): final release package — accepted (row 28) and approved for internal release (V2, OWNER-035)
 
 **Not a release.** Nothing was published, tagged or promoted, nothing ran on the owner's machines, E-T2 was not run,
 no product repository was changed and no workflow was added or activated. Four things are kept apart: submitted
@@ -344,7 +344,7 @@ tests, source-level verification or final acceptance. Final engineering acceptan
 
 No product defect is open. F-V1-5 is deferred to V1.1 by the reviewer.
 
-## 9. Owner approval V2 (final request; to be decided after the reviewer's final engineering acceptance)
+## 9. Owner approval V2 (requested; **approved as OWNER-035**, conditional on final engineering acceptance, which is met: s10)
 
 "Approve the internal release (OWNER-014) of DSP-Lab 1.0.0 at commit `a6981814a659b0aa2751b4a7638bb1abea0be2a3`;
 the distribution is the bundle built from that commit by `build_release.py --label 1.0.0` whose `SHA256SUMS.txt` has
@@ -356,3 +356,42 @@ Change from the earlier draft, for the reviewer: the draft named the Linux and m
 those bundle bytes were never retained (A8), and their `RELEASE_MANIFEST.json` lines differ by build platform. The
 request therefore names the reproducible bundle built here and ties it to both legs through the identical payload
 manifest. Nothing is published or tagged before final engineering acceptance and this approval.
+
+## 10. Final engineering acceptance, owner V2 and release completion (14 Dec 2026)
+
+**Final engineering acceptance** (reviewer, ENGINEERING_APPROVALS row 28; bounded, on the submitted evidence): bounded
+acceptance of A1–A8 supported; the outside-CI comparison and evidence-recovery method accepted for V1.0 with its
+provenance; closure of F-V1-1..F-V1-15 supported except F-V1-5 (V1.1). It is **not** a successfully executed GitHub
+comparison job: the comparison and evidence jobs of run 49339345877 never ran and the run's conclusion on GitHub stays
+"failure". Neither the reviewer nor DSP-Lab verified source code independently or executed tests for this acceptance.
+
+**DSP-Lab final bounded acceptance checks** (`results/v1.0/final_acceptance/`; they read the committed evidence and the
+final bundle, and run no test, lab validation or CI): **FA-01..FA-17, 17/17 PASS** — source identity of every leg;
+only non-code paths changed since `a698181`; evidence integrity and provenance; per-leg regression (0 failed, one
+xfail, exit codes 0); 198/198; the IDs behind A1–A8 (M23-V1, ET2-ISO, M24-ET2D1, CRL-T1..T6/T3b/T9 on Windows with
+none skipped, SCL, LAB-MPM, CRL-S, INT-PVI, REL-01..07, WF-01); 23/23 installs; comparison; payload correspondence;
+final checksums; no tag trigger. The first run failed FA-02 on `CLAUDE.md` (standing rules added at `b3e3d24`); the
+check's definition of non-code was aligned with the workflows' own `paths-ignore` (root `*.md`), and the file stays
+listed in the result.
+
+**Checklist:** 27/27 PASS, no condition weakened (`RELEASE_V1_ACCEPTANCE_CHECKLIST.md`). **Owner V2:** OWNER-035; its
+condition (final engineering acceptance) is met.
+
+**Distribution:** checksums verified (FA-16): `SHA256SUMS.txt` `c3d2d073731a6d23c582cc30a0e37970edc341193f63170100d2ec359fd57381`,
+payload manifest `c6015b71849bdebaa8b96d63c226907fd3b31c65e93021227afbbe9361764d29`, every file matching. The internal
+installation package is that bundle (139 MB), prepared in the DSP-Lab workspace; not committed (OWNER-009) and never
+published (OWNER-014); rebuildable byte-for-byte from the commit (s4). Instructions: `INSTALL_V1.md` (macOS, Windows,
+Linux; s5 checksums), `OPERATIONS_GUIDE_V1.md`, `integration/PRODUCT_INTEGRATION_INSTRUCTIONS_V1.md`,
+`integration/PRODUCT_VALIDATION_INTERFACE_V1.md`.
+
+**Tag:** the annotated tag `v1.0.0` at `a6981814a659b0aa2751b4a7638bb1abea0be2a3` was created after acceptance (tag object
+`e87d9ac365275f05cf0cec9813ba34b5b8470f9d` in the DSP-Lab workspace), but **its push was refused** by this session's git
+proxy (HTTP 403 on `git-receive-pack` for `refs/tags/`; branch pushes work). Not retried and not routed around: the
+owner creates the tag on GitHub. No workflow starts on a tag push (FA-17); no CI was used in this completion.
+
+**Limitations:** this exact bundle was installed on Linux x64 only; macOS and Windows installed their own builds of the
+same commit (LIM-129); the comparison ran here under CPython 3.13.18 (the legs: 3.13.17).
+
+**V1.0 status:** every acceptance condition is satisfied. The release is complete once `v1.0.0` exists on GitHub at
+`a698181`; this development phase then closes. V1.1 does not start automatically (the reviewer's V1.1 roadmap review
+comes first).
