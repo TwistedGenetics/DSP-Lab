@@ -1,36 +1,38 @@
-DSP-Lab — Final Evidence Recovery and V1.0 Release Completion
-Reviewed head: `9540e927916fca407d37b0ee83d8dc7e30f1bad9`
+DSP-Lab — V1.0 Final Engineering Acceptance and Owner Release Approval
+Reviewed head: `1ff02cebaed016f8c63ddb8382392f8bd94d68c6`
 Final validated source:
 `a6981814a659b0aa2751b4a7638bb1abea0be2a3`
-The submitted D6c results demonstrate successful regression, laboratory validation, installation and computing-protection tests on all three supported platforms.
-No further product development is required unless new technical evidence identifies a defect.
-Engineering direction
+The recovered D6c evidence has been reviewed. The original artifact digests and sizes match GitHub's artifact records.
+The independent engineering direction supports bounded acceptance of A1–A8 on the submitted evidence.
+Accept the outside-CI comparison and evidence recovery method for V1.0, preserving its provenance. Do not represent it as a successfully executed GitHub comparison job.
+Support closure of F-V1-1 through F-V1-15, except F-V1-5, which remains deferred to V1.1.
+Complete and record the final bounded acceptance checks against the committed evidence and implementation. Do not claim independent source verification or test execution that has not occurred.
+OWNER V2 — APPROVED, conditional on completed final engineering acceptance
+I approve the internal release of DSP-Lab version 1.0.0 at source commit:
+`a6981814a659b0aa2751b4a7638bb1abea0be2a3`
+Approved distribution SHA256SUMS.txt SHA-256:
+`c3d2d073731a6d23c582cc30a0e37970edc341193f63170100d2ec359fd57381`
+Approved payload manifest SHA-256:
+`c6015b71849bdebaa8b96d63c226907fd3b31c65e93021227afbbe9361764d29`
+Approved release tag:
+`v1.0.0`
+Final delivery
 
-1. Preserve the exact final validated source commit.
-2. Do not repeat the Linux, macOS or Windows validation suites.
-3. Preserve all existing D6c artifacts and job logs.
-4. Prioritise retrieving the existing artifacts through an authorised method.
-5. Execute the existing cross-platform comparison against the original D6c evidence.
-6. Complete the final distribution payload correspondence checks.
-7. Preserve source identity, evidence hashes and all mandatory acceptance requirements.
+* Complete all 27 acceptance requirements without weakening any condition.
+* Record the final engineering acceptance accurately.
+* Verify the final distribution checksums.
+* Create the annotated release tag at the exact validated source commit once acceptance is complete.
+* Prevent any additional CI expenditure or automatic tag-triggered build.
+* Prepare the internal installation package.
+* Provide macOS, Windows and Linux installation instructions.
+* Provide the shared product integration instructions.
+* Update STATUS.md and the release records.
+* Record V1.0 as complete only when all acceptance conditions have been satisfied.
 
-If artifact access requires a network permission, identify the exact required host and permission.
-Do not bypass network restrictions.
-If the remaining comparison and evidence jobs must instead be executed through GitHub Actions, prepare to rerun only the failed or unstarted jobs from run `49339345877`.
-Do not dispatch a new full binding run.
-The estimated remaining cost is approximately $0.02.
-Do not increase the GitHub spending budget without explicit owner permission.
-Final acceptance
-Once the existing D6c evidence has been recovered and compared:
-
-* Complete the 27-row acceptance checklist.
-* Submit the bounded A1–A8 acceptance records.
-* Confirm final cross-platform numerical agreement.
-* Confirm distribution payload correspondence.
-* Preserve the final release checksums.
-* Prepare the installation package.
-* Present the final V2 approval request.
-
-No additional features, experiments, local computing, discretionary CI or V1.1 research.
-Do not publish or tag V1.0 before final independent engineering acceptance and owner approval.
-Proceed with all authorised evidence-recovery work. The objective is release completion without repeating successful tests.
+No public distribution.
+No further validation runs unless a genuine defect is identified and separately authorised.
+No local computing activation.
+No additional V1.0 features.
+Preserve all heritage DSP behaviour, immutable baselines and experimental freeze records.
+Once V1.0 is complete, close this development phase. Do not automatically begin V1.1 research.
+Proceed to final release completion.
