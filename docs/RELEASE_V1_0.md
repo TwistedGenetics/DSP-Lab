@@ -262,6 +262,10 @@ the package only). Not yet compared with the legs' payload records (they are in 
 ≈ 2 Linux minutes, ≈ $0.02 estimated; needs the Actions budget raised), which runs the comparison and commits all
 three platforms' evidence exactly as designed; or allow the artifact host in this session's network settings so the
 same comparison script can be run here on the downloaded evidence (no Actions cost, but not the CI job).
+The exact host is `productionresultssa14.blob.core.windows.net` (HTTPS GET; read from the API's redirect, not contacted);
+artifact IDs, sizes and SHA-256 digests in `results/v1.0/d6c_a698181/artifact_index.json`. A third route needs no network
+permission: the owner downloads the three zips from the run page and attaches them; each is accepted only if its SHA-256
+matches the recorded digest.
 
 ## 7. Engineering acceptance evidence
 
