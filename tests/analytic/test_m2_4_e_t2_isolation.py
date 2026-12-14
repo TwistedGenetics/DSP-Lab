@@ -59,8 +59,13 @@ def test_et2_iso_02_negative_controls():
     frozen = json.loads((REPO / I.FREEZE_RECORD).read_text(encoding="utf-8"))["sources_sha256_lf"][I.VERSION_FILE]
     text = (REPO / I.VERSION_FILE).read_bytes()
     assert I.lf_sha256(I.version_normalised(text)) == frozen                     # the version line is the only change
+    # The control removes the line from the LF form: on a CRLF checkout (Windows) VERSION_LINE does not match the raw
+    # bytes ('"' is followed by '\r'), so removing it from `text` changed nothing and the control could not fail
+    # (F-V1-10, found by scripts/review/crlf_suite.sh). The removal is checked, so the control cannot be vacuous.
+    no_line = I.VERSION_LINE.sub(b"", text.replace(b"\r\n", b"\n"))
+    assert not I.VERSION_LINE.search(no_line)
     with pytest.raises(ValueError):
-        I.version_normalised(I.VERSION_LINE.sub(b"", text))
+        I.version_normalised(no_line)
     with pytest.raises(ValueError):
         I.version_normalised(text + b'\n__version__ = "9"\n')
     assert I.lf_sha256(I.version_normalised(text.replace(b'__all__', b'__all__ ', 1))) != frozen
