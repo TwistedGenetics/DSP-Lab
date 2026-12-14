@@ -1,0 +1,14 @@
+# Cross-platform comparison (LAB-M1-008, LAB-M1-013)
+
+Mode: `same-revision`. Status: **compatible; agreement within platform tolerance** (exit code 0).
+
+| Platform | lab commit | Python | NumPy | SciPy | OS / runner image | validate-lab | pytest (tests/fail/err/skip) | exit codes |
+|---|---|---|---|---|---|---|---|---|
+| linux-x86_64 (CI) | `a6981814a6` | 3.13.17 | 2.5.3 | 1.18.1 | Linux 7.0.0-1020-azure / ubuntu24 20261129.29.1 | 198/198 PASS, exit 0 | 3309/0/0/42 | pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0 |
+| darwin-arm64 (CI) | `a6981814a6` | 3.13.17 | 2.5.3 | 1.18.1 | Darwin 25.6.0 / macos26 20261207.0551.1 | 198/198 PASS, exit 0 | 3309/0/0/42 | pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0 |
+| win32-amd64 (CI) | `a6981814a6` | 3.13.17 | 2.5.3 | 1.18.1 | Windows 2022Server / win22 20261207.389.1 | 198/198 PASS, exit 0 | 3308/0/0/38 | pytest exit=0 validate-lab exit=0 config-verify exit=0 lock-check exit=0 license-inventory exit=0 |
+
+- Measurement configuration: {"version": "4.0.0", "sha256": "1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14"} (identical on all platforms).
+- Platform tolerance source: measurement_config recorded in the reports (identical on all platforms).
+- Checks compared: 1901; bitwise identical measured values: 1320; differing: 581.
+- Case verdicts identical: True; check-level verdict mismatches: 0.

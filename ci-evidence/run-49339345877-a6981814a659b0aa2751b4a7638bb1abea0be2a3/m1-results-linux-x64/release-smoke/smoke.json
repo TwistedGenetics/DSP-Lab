@@ -1,0 +1,367 @@
+{
+ "bundle": "/home/runner/work/_temp/bundle",
+ "python": "3.13.17",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "rows": [
+  {
+   "name": "install (install.sh)",
+   "argv": [
+    "bash",
+    "/home/runner/work/_temp/bundle/install.sh",
+    "--prefix",
+    "/home/runner/work/_temp/smoke/prefix",
+    "--python",
+    "/opt/hostedtoolcache/Python/3.13.17/x64/bin/python",
+    "--with-tests"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": null,
+   "verdict": "PASS",
+   "output_tail": "(Hann)\nPASS          LAB-FFT-007      Band power edge rule: fractional weighting is unbiased for white noise; a tone on the edge counts half\nPASS          LAB-FFT-008      Band power at DC and Nyquist (even and odd N): full-band conservation, additivity, narrow endpoint bands, DC-only and Nyquist-only signals\n\nOverall: PASS (PASS=8; total=8) exit=0\nJSON report: /home/runner/work/_temp/smoke/prefix/install-smoke/validate-lab.json\nHTML report: /home/runner/work/_temp/smoke/prefix/install-smoke/validate-lab.html\nDSP-Lab installed in /home/runner/work/_temp/smoke/prefix (run: /home/runner/work/_temp/smoke/prefix/bin/dsp-lab --help)\n\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /home/runner/work/_temp/smoke/prefix/bin/python -m pip install --upgrade pip\n"
+  },
+  {
+   "name": "install refuses an existing prefix",
+   "argv": [
+    "bash",
+    "/home/runner/work/_temp/bundle/install.sh",
+    "--prefix",
+    "/home/runner/work/_temp/smoke/prefix"
+   ],
+   "expected_exit": 73,
+   "exit": 73,
+   "expected_text": null,
+   "verdict": "PASS",
+   "output_tail": "REFUSED: /home/runner/work/_temp/smoke/prefix already exists; choose a new prefix (an install never overwrites)\n"
+  },
+  {
+   "name": "version",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab",
+    "--version"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": "dsp-lab 1.0.0",
+   "verdict": "PASS",
+   "output_tail": "dsp-lab 1.0.0\n"
+  },
+  {
+   "name": "environment",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab",
+    "env"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": "\"numpy\"",
+   "verdict": "PASS",
+   "output_tail": "rm_tag\": \"linux-x86_64\"\n  },\n  \"analyzer_methods\": {\n    \"aliasing.identify\": 1,\n    \"time.discontinuities\": 1,\n    \"distortion.harmonic-ls\": 1,\n    \"frequency.weighted-vp-sine-fit\": 1,\n    \"fundamental.harmonic-comb\": 1,\n    \"nonlinear.imd-products\": 1,\n    \"impulse.response\": 3,\n    \"latency.xcorr-phase-slope\": 1,\n    \"levels\": 1,\n    \"transfer.linearity-assessment\": 2,\n    \"spectrum.lines\": 1,\n    \"nonlinear.harmonic-lines\": 1,\n    \"resampling.converter\": 1,\n    \"resampling.trusted_detection\": 1,\n    \"impulse.secondary-paths\": 3,\n    \"spectrum\": 1,\n    \"nonlinear.static-curve\": 1,\n    \"transfer.h-estimate\": 5,\n    \"integrity\": 1\n  },\n  \"packages\": {\n    \"numpy\": \"2.5.3\",\n    \"scipy\": \"1.18.1\",\n    \"pip\": \"26.2.2\",\n    \"setuptools\": \"84.2.1\"\n  },\n  \"float64_eps\": 2.220446049250313e-16\n}\n"
+  },
+  {
+   "name": "configurations listed",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab",
+    "config",
+    "list"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": "* 4.0.0",
+   "verdict": "PASS",
+   "output_tail": "elects the measured model-mismatch term (F-M2.2-5); not approved; not the default; not promoted]\n  7.0.0    c0db2209bba1ad3f3a6518cfc87594f0fdb0b39d503330378bcf1edd9ea26016  measurement-config-7.0.0.json  [candidate (M2.2 corrective cycle 3, review document 12): every 6.0.0 setting unchanged; three added method settings select the revision-3 behaviour (noise-weighted arrival fit, symmetric-mirror rule, bounded pursuit search); not approved; not the default; not promoted]\n  8.0.0    de1e0b0666fd5c41da50f8313ae20f0129832d14c1280aab749026dbfd0a9961  measurement-config-8.0.0.json  [candidate (M2.3 Stage B, checkpoint 17 section 4): every 7.0.0 setting unchanged; spectral line measurement settings added (pre-registered); proposed engineering values; not approved; not the default; not promoted]\n"
+  },
+  {
+   "name": "configurations verified",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab",
+    "config",
+    "verify"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": "OK     8.0.0",
+   "verdict": "PASS",
+   "output_tail": "OK     1.0.0  f4b840f30eb935d1580dc7d1bd90724cff2f31b4ef96ea1a24c4227b9d0d32b5\nOK     2.0.0  b7d6184b223ce015fc95d062e39f4579a0c3d7b2e2816ff553e46a4c6a1d7a8d\nOK     3.0.0  4d73289714cd22e62bfa89199d944d91afbf4a509e7dc66020042d91f5e5f0cd\nOK     4.0.0  1ea98024dc38fa6ed616c56aab37a9bcbfde9d111ce602ee92fd20d6afffdb14\nOK     5.0.0  199dcff0b42fc6e561c65090a0aee332a75b24509ccf8dc990df435ebe8c41f4\nOK     6.0.0  8daa3a178dce5c50c966163542886045be7d21de6027ebc651837764e086cbd2\nOK     7.0.0  c0db2209bba1ad3f3a6518cfc87594f0fdb0b39d503330378bcf1edd9ea26016\nOK     8.0.0  de1e0b0666fd5c41da50f8313ae20f0129832d14c1280aab749026dbfd0a9961\n"
+  },
+  {
+   "name": "lab cases listed",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab",
+    "validate-lab",
+    "--list"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": "LAB-LVL-001",
+   "verdict": "PASS",
+   "output_tail": " 5 of three polynomial waveshapers on the two collision-free layouts and on 19 + 20 kHz at 192 kHz equals the exact enumeration; the one colliding line at 192 kHz is reported unresolved with its contributors and no attribution\nLAB-NL-005    analytic  -                 A4(a), Revision 4 R4-1: 19 + 20 kHz at 48 kHz is measured to order 3 on the cubic P-a3 (two colliding lines, unresolved, no attribution), and the plan is refused at orders 4 and 5, where a tone would share its bin with another product\nLAB-NL-006    analytic  -                 A5(a): static curve, compression gain and 1 dB point of a cubic waveshaper (no truncation) and of a hard clip at 0.5 (certified truncation bound) over 21 levels equal their declared models; the curve is given only after the memory tests report no memory\n"
+  },
+  {
+   "name": "lab subset",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab",
+    "validate-lab",
+    "--select",
+    "LAB-LVL-*",
+    "--out-dir",
+    "/home/runner/work/_temp/smoke/cmd/lab"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": "Overall: PASS",
+   "verdict": "PASS",
+   "output_tail": "LVL-002      RMS of non-coherent sine with DC equals Dirichlet closed form\nPASS          LAB-LVL-003      Sample peak: exact peak sample and sample-peak below continuous peak\nPASS          LAB-LVL-004      dBFS conventions, DC and digital silence (-inf represented explicitly)\nPASS          LAB-LVL-005      RMS of float32-quantised sine within float32 rounding bound\nPASS          LAB-LVL-N01      Gain errors: 0.05 dB detected (FAIL), 0.005 dB within draft tolerance (PASS)\nPASS          LAB-LVL-N02      Incorrect scaling (unnormalised int16) detected\nPASS          LAB-LVL-N03      DC offset defect quantified exactly\n\nOverall: PASS (PASS=8; total=8) exit=0\nJSON report: /home/runner/work/_temp/smoke/cmd/lab/validate-lab.json\nHTML report: /home/runner/work/_temp/smoke/cmd/lab/validate-lab.html\n"
+  },
+  {
+   "name": "no matching case is an ERROR",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab",
+    "validate-lab",
+    "--select",
+    "NO-SUCH-*",
+    "--json",
+    "/home/runner/work/_temp/smoke/cmd/empty.json"
+   ],
+   "expected_exit": 2,
+   "exit": 2,
+   "expected_text": null,
+   "verdict": "PASS",
+   "output_tail": "\nOverall: ERROR (; total=0) exit=2\nJSON report: /home/runner/work/_temp/smoke/cmd/empty.json\nNo cases match ['NO-SUCH-*']\n"
+  },
+  {
+   "name": "generate sine",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab",
+    "generate",
+    "sine",
+    "--out",
+    "/home/runner/work/_temp/smoke/cmd/s.wav",
+    "--frequency",
+    "1000",
+    "--amplitude",
+    "0.5",
+    "--duration",
+    "1.0"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": null,
+   "verdict": "PASS",
+   "output_tail": "Wrote /home/runner/work/_temp/smoke/cmd/s.wav (48000 samples, 48000 Hz) sha256=d0258b1fc53093e297da400f4f30aa7466dd58e76852f81d7de40aec682aca3d\nSidecar /home/runner/work/_temp/smoke/cmd/s.wav.json\n"
+  },
+  {
+   "name": "analyse with expectations",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab",
+    "analyse",
+    "/home/runner/work/_temp/smoke/cmd/s.wav",
+    "--expect-frequency",
+    "1000",
+    "--tolerance-cents",
+    "0.5",
+    "--max-thd-db",
+    "-100",
+    "--json",
+    "/home/runner/work/_temp/smoke/cmd/a.json",
+    "--html",
+    "/home/runner/work/_temp/smoke/cmd/a.html"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": "Overall: PASS",
+   "verdict": "PASS",
+   "output_tail": "PASS          MEAS-INT-ch0     Sample integrity, channel 0\nNOT_EVALUATED MEAS-LVL-ch0     Levels, channel 0\nNOT_EVALUATED MEAS-FFT-ch0     Amplitude spectrum of the signal (not a transfer function), channel 0\nPASS          MEAS-FRQ-ch0     Frequency and pitch, channel 0\nPASS          MEAS-THD-ch0     Harmonic distortion and THD+N, channel 0\n\nOverall: PASS (PASS=3, NOT_EVALUATED=2; total=5) exit=0\nJSON report: /home/runner/work/_temp/smoke/cmd/a.json\nHTML report: /home/runner/work/_temp/smoke/cmd/a.html\n"
+  },
+  {
+   "name": "analyse a failing expectation",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab",
+    "analyse",
+    "/home/runner/work/_temp/smoke/cmd/s.wav",
+    "--expect-frequency",
+    "1010",
+    "--tolerance-cents",
+    "0.5",
+    "--json",
+    "/home/runner/work/_temp/smoke/cmd/af.json"
+   ],
+   "expected_exit": 1,
+   "exit": 1,
+   "expected_text": null,
+   "verdict": "PASS",
+   "output_tail": "PASS          MEAS-INT-ch0     Sample integrity, channel 0\nNOT_EVALUATED MEAS-LVL-ch0     Levels, channel 0\nNOT_EVALUATED MEAS-FFT-ch0     Amplitude spectrum of the signal (not a transfer function), channel 0\nFAIL          MEAS-FRQ-ch0     Frequency and pitch, channel 0\n    FAIL: pitch error (inferred fundamental) - |-17.2264| > 0.5 cents\nNOT_EVALUATED MEAS-THD-ch0     Harmonic distortion and THD+N, channel 0\n\nOverall: FAIL (PASS=1, FAIL=1, NOT_EVALUATED=3; total=5) exit=1\nJSON report: /home/runner/work/_temp/smoke/cmd/af.json\n"
+  },
+  {
+   "name": "analyse a missing file",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab",
+    "analyse",
+    "/home/runner/work/_temp/smoke/cmd/missing.wav"
+   ],
+   "expected_exit": 2,
+   "exit": 2,
+   "expected_text": null,
+   "verdict": "PASS",
+   "output_tail": "ERROR FILE_NOT_FOUND: audio file not found: /home/runner/work/_temp/smoke/cmd/missing.wav\n"
+  },
+  {
+   "name": "generate impulse",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab",
+    "generate",
+    "impulse",
+    "--out",
+    "/home/runner/work/_temp/smoke/cmd/i.wav",
+    "--index",
+    "100",
+    "--amplitude",
+    "0.5",
+    "--samples",
+    "4800"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": null,
+   "verdict": "PASS",
+   "output_tail": "Wrote /home/runner/work/_temp/smoke/cmd/i.wav (4800 samples, 48000 Hz) sha256=454c08d13fc576d9859c532a54106574c0e921b0de46851ac683989c9806b7a7\nSidecar /home/runner/work/_temp/smoke/cmd/i.wav.json\n"
+  },
+  {
+   "name": "latency of an identical response",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab",
+    "latency",
+    "--stimulus",
+    "/home/runner/work/_temp/smoke/cmd/i.wav",
+    "--response",
+    "/home/runner/work/_temp/smoke/cmd/i.wav",
+    "--declared-latency",
+    "0",
+    "--tolerance-samples",
+    "0.01",
+    "--json",
+    "/home/runner/work/_temp/smoke/cmd/l.json"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": "Overall: PASS",
+   "verdict": "PASS",
+   "output_tail": "PASS          MEAS-LAT         Processing latency, channel 0\n\nOverall: PASS (PASS=1; total=1) exit=0\nJSON report: /home/runner/work/_temp/smoke/cmd/l.json\n"
+  },
+  {
+   "name": "report re-rendered",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab",
+    "report",
+    "/home/runner/work/_temp/smoke/cmd/a.json",
+    "--html",
+    "/home/runner/work/_temp/smoke/cmd/a2.html"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": null,
+   "verdict": "PASS",
+   "output_tail": "HTML report: /home/runner/work/_temp/smoke/cmd/a2.html\n"
+  },
+  {
+   "name": "product schema",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab-product",
+    "schema"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": "tg.product-validation/1",
+   "verdict": "PASS",
+   "output_tail": "onalProperties\": false, \"required\": [\"status\", \"basis\"],\n      \"properties\": {\"status\": {\"enum\": [\"PASS\", \"FAIL\", \"ERROR\", \"INCOMPLETE\", \"NOT_EVALUATED\"]},\n                     \"basis\": {\"$ref\": \"#/$defs/text\"}, \"scope\": {\"type\": \"string\"}}\n    },\n    \"limitations\": {\"type\": \"array\", \"items\": {\"$ref\": \"#/$defs/text\"}},\n    \"decisions\": {\n      \"type\": \"object\", \"additionalProperties\": false,\n      \"required\": [\"engineering_recommendation\", \"verified_acceptance\", \"owner_authorisation\", \"release_approval\"],\n      \"properties\": {\n        \"engineering_recommendation\": {\"$ref\": \"#/$defs/decision\"},\n        \"verified_acceptance\": {\"$ref\": \"#/$defs/decision\"},\n        \"owner_authorisation\": {\"$ref\": \"#/$defs/decision\"},\n        \"release_approval\": {\"$ref\": \"#/$defs/decision\"}\n      }\n    }\n  }\n}\n"
+  },
+  {
+   "name": "reference integration",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/python",
+    "/home/runner/work/_temp/smoke/source/dsp-lab-1.0.0/scripts/integration/reference_integration.py",
+    "--out",
+    "/home/runner/work/_temp/smoke/cmd/ri"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": "derived status: PASS",
+   "verdict": "PASS",
+   "output_tail": " samples, 48000 Hz) sha256=d0258b1fc53093e297da400f4f30aa7466dd58e76852f81d7de40aec682aca3d\nSidecar /home/runner/work/_temp/smoke/cmd/ri/stimulus.wav.json\nWrote /home/runner/work/_temp/smoke/cmd/ri/impulse.wav (4800 samples, 48000 Hz) sha256=454c08d13fc576d9859c532a54106574c0e921b0de46851ac683989c9806b7a7\nSidecar /home/runner/work/_temp/smoke/cmd/ri/impulse.wav.json\nPASS          MEAS-LVL-ch0     Levels, channel 0\nPASS          MEAS-FRQ-ch0     Frequency and pitch, channel 0\n\nOverall: PASS (PASS=2; total=2) exit=0\nJSON report: /home/runner/work/_temp/smoke/cmd/ri/analyse.json\nPASS          MEAS-LAT         Processing latency, channel 0\n\nOverall: PASS (PASS=1; total=1) exit=0\nJSON report: /home/runner/work/_temp/smoke/cmd/ri/latency.json\nVALID  tg.product-validation/1  derived status: PASS\n"
+  },
+  {
+   "name": "product validate",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab-product",
+    "validate",
+    "/home/runner/work/_temp/smoke/cmd/ri/manifest.json",
+    "--evidence-root",
+    "/home/runner/work/_temp/smoke/cmd/ri"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": "VALID",
+   "verdict": "PASS",
+   "output_tail": "VALID  tg.product-validation/1  derived status: PASS\n"
+  },
+  {
+   "name": "product migrate",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab-product",
+    "migrate",
+    "/home/runner/work/_temp/smoke/source/dsp-lab-1.0.0/docs/integration/examples/twisted_tracker_tb3_example.json",
+    "--out",
+    "/home/runner/work/_temp/smoke/cmd/draft.json"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": "complete before it validates",
+   "verdict": "PASS",
+   "output_tail": "draft tg.product-validation/1 written to /home/runner/work/_temp/smoke/cmd/draft.json; complete before it validates:\n  - $.build.dsp_lab.version\n  - $.engines[0].version\n  - $.engines[1].version\n  - $.engines[2].version\n  - $.measurement (configuration_version, configuration_sha256)\n  - $.regression.results (verdicts for 2 named test(s): heritage.baseline, PB008-SFX-01..03)\n  - $.regression.reference_collections[0].failed\n  - $.regression.reference_collections[0].not_run\n"
+  },
+  {
+   "name": "product validate a draft is invalid",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/dsp-lab-product",
+    "validate",
+    "/home/runner/work/_temp/smoke/cmd/draft.json"
+   ],
+   "expected_exit": 1,
+   "exit": 1,
+   "expected_text": null,
+   "verdict": "PASS",
+   "output_tail": "ngines[2]: missing required member 'version'\n  error: $.measurement: must be an object\n  error: $.regression.reference_collections[0]: missing required member 'failed'\n  error: $.regression.reference_collections[0]: missing required member 'not_run'\n  error: $.regression.reference_collections[0]: missing required member 'failed'\n  error: $.regression.reference_collections[0]: missing required member 'not_run'\n  error: $.acceptance.status: declared NOT_EVALUATED but the results give INCOMPLETE (PASS needs every evidence file verified under the evidence root)\n  error: $.decisions.engineering_recommendation: a decision that is given needs 'by', 'date' and 'reference'\n  warning: evidence hashes not recomputed (no evidence root given): the derived status is never PASS without verified evidence\n"
+  },
+  {
+   "name": "guard status",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/python",
+    "/home/runner/work/_temp/smoke/source/dsp-lab-1.0.0/scripts/local/production_guard.py",
+    "status"
+   ],
+   "expected_exit": 77,
+   "exit": 77,
+   "expected_text": "boot_identity_available",
+   "verdict": "PASS",
+   "output_tail": "{\n \"active\": false,\n \"reasons\": [],\n \"platform\": \"linux\",\n \"checked_utc\": \"2026-12-14T16:48:56Z\",\n \"action\": \"\",\n \"permitted\": false,\n \"permission\": \"no permission recorded on this machine: run `production_guard.py permit`\",\n \"boot_identity_available\": true,\n \"max_workers\": 2,\n \"memory_budget_bytes\": 4158955520,\n \"cpu_ceiling\": \"not enforceable on this platform\",\n \"queued_requests\": 0\n}\n"
+  },
+  {
+   "name": "tests importable (pytest from the dev lock)",
+   "argv": [
+    "/home/runner/work/_temp/smoke/prefix/bin/python",
+    "-m",
+    "pytest",
+    "--version"
+   ],
+   "expected_exit": 0,
+   "exit": 0,
+   "expected_text": null,
+   "verdict": "PASS",
+   "output_tail": "pytest 9.1.1\n"
+  }
+ ],
+ "passed": 23,
+ "total": 23,
+ "verdict": "PASS"
+}
